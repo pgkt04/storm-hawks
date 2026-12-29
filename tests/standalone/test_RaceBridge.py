@@ -3,6 +3,7 @@
 import unittest
 from types import SimpleNamespace
 
+from standalone.bridge import racing
 from standalone.bridge.racing import _Pot, _Summary, _pump_pots
 
 
@@ -86,6 +87,40 @@ class RaceTriggers(unittest.TestCase):
         self.point.position = (12, 0, 0)
         self.sample()
         self.assertEqual(self.events, [(True, 1)])
+
+
+class RaceSettlement(unittest.TestCase):
+    def setUp(self):
+        self.race = SimpleNamespace(targetWaypoint=-1, laps=1, lapsToFinish=2)
+        self.pilot = SimpleNamespace(gold=280)
+        self.addCleanup(setattr, racing, '_session', racing._session)
+        racing._session = racing._Session(self.race)
+        racing._session.player = self.pilot
+
+        def award(pilot, amount):
+            pilot.gold += amount
+            return pilot.gold
+        self.credit = racing.reward_policy(award)
+
+    def settle(self):
+        return racing.dialog('summary', position='1st place!', crystals='2', boosts='1',
+                             gold='+125', callback=lambda: None)
+
+    def test_forfeit_after_lap_one_earns_neither_placement_nor_pickups(self):
+        self.assertEqual(self.settle().text, 'No gold awarded')
+        self.credit(self.pilot, 125)
+        self.assertEqual(self.pilot.gold, 280)
+
+    def test_finish_pays_once_only_to_the_current_racer(self):
+        self.race.laps = 2
+        with self.assertRaises(ValueError):
+            self.credit(self.pilot, 125)
+        self.assertIn('+125 gold', self.settle().text)
+        with self.assertRaises(ValueError):
+            self.credit(SimpleNamespace(gold=280), 125)
+        self.credit(self.pilot, 125)
+        self.credit(self.pilot, 125)
+        self.assertEqual(self.pilot.gold, 405)
 
 
 class ResultDismissal(unittest.TestCase):

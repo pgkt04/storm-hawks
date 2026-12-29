@@ -429,6 +429,7 @@ def boot():
     Bitcasters.mode.__all__ = ['Loading', 'WorldMode', 'RaceMode']
     import BWPersonality
     BW = BWPersonality
+    BW.add_gold = racing.reward_policy(BW.add_gold)
     import Bitcasters.mode.CharSelection
     BW.CharSelection = Bitcasters.mode.CharSelection
     import Bitcasters.mode.handlers
@@ -539,12 +540,10 @@ def action(key):
             racing.accept()
         return
     p = state.player
-    if not p:
+    if not p or racing.controls_locked():
         return
     state.notice = ''
     info = racing.info()
-    if info['result']:
-        return
     if key == 'quit_race':
         racing.abandon()
     elif not info['gates'] and key in ('race', 'cave'):
@@ -574,7 +573,12 @@ def update(dt, turn, forward, pitch, jump):
         BW.do('click_done')
     p = state.player
     if p is not None:
-        p.motion.step(p, dt, turn, forward, pitch, jump)
+        # Keep the script clock and outstanding animation callbacks alive,
+        # but stop driving the race avatar as soon as the run is over.
+        if racing.controls_locked():
+            p.motion.speed = 0.
+        else:
+            p.motion.step(p, dt, turn, forward, pitch, jump)
         racing.tick(dt)
         if len(state.spaces) > 1 and not racing.info()['gates']:
             # Release only unloaded spaces. A race retains the previous avatar

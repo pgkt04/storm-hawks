@@ -25,7 +25,6 @@ def build(cmake, refresh):
     subprocess.run([cmake, '--build', directory, '--config', 'Release', '--parallel', '6'], check=True)
     subprocess.run([cmake.with_name('ctest.exe'), '--test-dir', directory, '-C', 'Release',
                     '--output-on-failure', '--no-tests=error'], check=True)
-    subprocess.run([APP.parent/'SkyRace.exe', '--probe'], check=True, timeout=30)
 
 
 def default_cmake():
@@ -47,6 +46,7 @@ if __name__ == '__main__':
         parser.error('requires Windows with Visual Studio 2022 x86 tools and --cmake PATH')
     build(args.cmake, args.refresh)
     launcher = APP.parent/'SkyRace.exe'
+    subprocess.run([launcher, '--probe'], check=True, timeout=30)
     print('Ready:', launcher.relative_to(REPO))
     if args.play:
         subprocess.run([launcher], check=True)

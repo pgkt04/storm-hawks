@@ -410,11 +410,7 @@ class Hud {
         label(quit ? L"RACE ABANDONED" : L"RACE RESULTS", x + 20, y + 94, 530, 32, ivory, middle);
         label(area(f), x + 20, y + 130, 530, 18, aqua, middle);
         line(x + 35, y + 161, x + 535, y + 161, 0x8055e3d1);
-        // The recovered offline script pays out on forfeit too. Preserve the
-        // actual credited amount, but don't present a forfeit as a victory.
-        const auto separator=f.result.find("  |  ");
-        label(wide(quit && separator!=std::string::npos ? f.result.substr(separator+5) : f.result),
-              x + 20, y + 199, 530, 29, gold, middle);
+        label(wide(f.result), x + 20, y + 199, 530, 29, gold, middle);
         label(L"TIME", x + 46, y + 260, 175, 14, aqua);
         label(quit ? L"--:--" : clockText(f.elapsed), x + 44, y + 297, 179, 26, ivory);
         label(L"CRYSTALS", x + 243, y + 260, 120, 14, aqua);
@@ -457,7 +453,7 @@ class Hud {
         row(5, L"Q", L"Transform bike  /  plane", L"ESC", L"Pause  /  back");
         row(6, L"E", L"Dismount", L"F1", L"Toggle controls");
         row(7, L"SHIFT", L"Free ride boost", L"F3", L"Toggle statistics");
-        row(8, L"I / K", L"Pitch up  /  down", L"ALT + F4", L"Quit game");
+        row(8, L"I / K", L"Pitch up  /  down", L"F12", L"Save screenshot");
     }
     void diagnostics() {
         const auto data = std::format(L"{}  |  {}  |  XYZ  {:.1f}  {:.1f}  {:.1f} m  |  "

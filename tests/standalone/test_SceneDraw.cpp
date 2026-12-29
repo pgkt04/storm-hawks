@@ -66,6 +66,17 @@ void control() {
     scene.meshes.push_back(square(0xff0040ff));scene.instances.push_back({2,at(0,0,3)});
     r.resize(0,0);r.resize(384,512);r.setScene(scene);r.draw(f,bmp);rgb=center(bmp,384,512);
     require(rgb[2]>rgb[0]+60 && rgb[2]>rgb[1]+40,"resized depth buffer did not occlude the actor with the blue surface");
+
+    Scene vendor;vendor.meshes.push_back(square(0xff00ff00));vendor.instances.push_back({0,at(0,1,0)});
+    r.setModel("vendor",vendor);
+    f.player={0,-1,4};
+    f.actors.push_back({"vendor",{0,-1,2}});
+    r.draw(f,bmp);rgb=center(bmp,384,512);
+    require(rgb[2]>rgb[1]+40,"vendor between camera and pilot obscured the chase view");
+    // Walk past the vendor and turn to look back: it must still render in front of the wall.
+    f.player.z=0.5f;f.focus.z=f.player.z;
+    r.draw(f,bmp);rgb=center(bmp,384,512);
+    require(rgb[1]>rgb[2]+40 && rgb[1]>rgb[0]+40,"vendor beyond the pilot disappeared");
 }
 }
 int main() {

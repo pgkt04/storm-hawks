@@ -725,6 +725,18 @@ FrameCB Renderer::State::camera(const Frame& f) const {
     cb.sun=four(sun,1.f/static_cast<float>(shadowSize));return cb;
 }
 
+// The spawn vendor shares the player's position. As the player walks away,
+// keep the vendor out of the chase view until the camera has passed it.
+static bool blocksPilot(const Frame& f, const Actor& actor) {
+    const auto ray=minus(f.camera,f.focus);
+    const auto offset=minus(actor.position,f.focus);
+    const float length2=ray.x*ray.x+ray.z*ray.z;
+    const float along=length2>0 ? std::clamp((offset.x*ray.x+offset.z*ray.z)/length2,0.f,1.f) : 0.f;
+    const auto gap=minus(offset,scale(ray,along));
+    const float radius=1.15f*actor.scale;
+    return gap.y<=0 && gap.y>=-3.07f*actor.scale && gap.x*gap.x+gap.z*gap.z<radius*radius;
+}
+
 void Renderer::State::gather(const Frame& f,const FrameCB& cb) {
     visible.reset();casters.reset();translucent.reset();sorted.clear();
     const Frustum eye(cb.vp),sun(cb.light);
@@ -737,10 +749,7 @@ void Renderer::State::gather(const Frame& f,const FrameCB& cb) {
     for(const auto& m:world) for(const auto& p:m.placements) queue(m,p.pose,p.box);
     for(const Actor& a:f.actors) {
         if(a.model.empty() || a.scale==0)continue;
-        // One original vendor spawns exactly on the hub player. Cull just
-        // the intersecting NPC model, never move or despawn either entity.
-        if(a.model.starts_with("vendor") && std::hypot(a.position.x-f.player.x,
-           a.position.y-f.player.y,a.position.z-f.player.z)<1.15f)continue;
+        if(a.model.starts_with("vendor") && blocksPilot(f,a))continue;
         auto found=models.find(a.model);
         if(found==models.end()) throw std::runtime_error("actor model not staged: "+a.model);
         const Transform parent=transformOf(a);

@@ -51,6 +51,10 @@ class _Session(object):
         self.gates = []
         self.pending_abandon = False
         self.summary = None
+        self.paid = False
+
+    def finished(self):
+        return self.race.targetWaypoint < 0 and self.race.laps == self.race.lapsToFinish
 
 
 _session = None
@@ -258,6 +262,28 @@ def on_enter(entity):
     return True
 
 
+def controls_locked():
+    # doneRace invalidates the target two seconds BEFORE showResultsScreen
+    # dismounts the racer. No new transform may span that vehicle change.
+    return _session is not None and (_session.pending_abandon or _session.race.targetWaypoint < 0)
+
+
+def reward_policy(add_gold):
+    """Keep the script's calculation, but accept a race credit only once, after the final gate."""
+    def credit(player, amount):
+        session = _session
+        if session is not None:
+            if player is not session.player or session.summary is None:
+                raise ValueError('race credit outside settlement')
+            # The original offline scoring code proposes placement gold even
+            # after doneRace(False). Never write that proposal to the pilot.
+            if not session.finished() or session.paid:
+                return player.gold
+            session.paid = True
+        return add_gold(player, amount)
+    return credit
+
+
 def abandon():
     """One forfeit request, including during the loading/countdown transition."""
     session = _session
@@ -266,11 +292,11 @@ def abandon():
     race = session.race
     if getattr(race, 'targetWaypoint', -1) < 0:
         return False
-    if race.startTimeValid:
+    # The first countdown tick binds the GUI layer. Cancelling earlier would
+    # leave a queued race start or suppress the script's GAVE UP notification.
+    if race.startTimeValid and race.msgCount >= 0:
         race.abandon()
     else:
-        # showRace schedules startCountdown. Do not leave a queued start that
-        # could reactivate a suspended race after its results were displayed.
         session.pending_abandon = True
     return True
 
@@ -283,6 +309,8 @@ def dialog(kind, **kw):
     if session is None or session.summary is not None:
         raise RuntimeError('unexpected race summary')
     session.summary = _Summary(**kw)
+    if not session.finished():
+        session.summary.text = 'No gold awarded'
     return session.summary
 
 
@@ -311,10 +339,11 @@ def tick(dt):
                     and race.race_space == player.spaceID):
                 _bind(previous, player)
     session = _session
-    if session is not None and session.pending_abandon and session.race.startTimeValid:
+    if session is not None and session.pending_abandon and session.race.startTimeValid and session.race.msgCount >= 0:
         session.pending_abandon = False
-        abandon()
-    _pump_pots(_pots, player, BigWorld.player)
+        session.race.abandon()
+    if not controls_locked():
+        _pump_pots(_pots, player, BigWorld.player)
 
 
 def info():
