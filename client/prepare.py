@@ -24,8 +24,6 @@ APP = BASE/'client/app'
 BUILD = BASE/'build-client'
 VERIFIED = REPO/'runs/sho-python252-913311e/verified'
 REPORT = '0dee6cb72e9406ea437974afa02ba1e4c1df40d6931295e53b9262d0387cc412'
-DLLS = {'msvcr71.dll': '8094af5ee310714caebccaeee7769ffb08048503ba478b879edfef5f1a24fefe',
-        'python25.dll': '4058f7961fbc90d5dfc81c0f9b9e9248f73d619a828383f1cd63897530cfd526'}
 SPACES = ('saharr_test_2', 'cave_track')
 # Only the local input set. ConnectionManager's offline constructor maps
 # the viewer space. The host provides no connect, updater or transport API.
@@ -252,19 +250,11 @@ def scripts():
     print(f'{len(GAME)} verified offline modules, {len(modules)-len(GAME)} adapters, {len(data)} source bytes')
 
 
-def runtime():
-    home = REPO/'runtime/win32'
-    for lib, pin in DLLS.items():
-        output(APP/lib, pinned(home/lib, pin))
-
-
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('stage', choices=('runtime', 'scripts', 'actors', 'sounds', 'artwork', 'all', *SPACES))
+    cli.add_argument('stage', choices=('scripts', 'actors', 'sounds', 'artwork', 'all', *SPACES))
     stage = cli.parse_args().stage
-    if stage in ('all', 'runtime'):
-        runtime()
     if stage in ('all', 'scripts'):
         scripts()
-    if stage not in ('runtime', 'scripts'):
+    if stage != 'scripts':
         resources(stage)

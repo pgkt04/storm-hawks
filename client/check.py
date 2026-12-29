@@ -14,7 +14,8 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 sys.path[:0] = [str(HERE), str(REPO), str(REPO/'tools')]
 from build import build, default_cmake  # noqa: E402
-from prepare import APP, BASE, DLLS, GAME, pinned, require  # noqa: E402
+from package import leftovers  # noqa: E402
+from prepare import APP, BASE, GAME, require  # noqa: E402
 from client.bridge import profile  # noqa: E402
 import skyrace  # noqa: E402
 
@@ -75,7 +76,8 @@ def run(mode, captures, folder=PROFILE):
         text = (PROFILE/'probe.txt').read_text()
         require(text.startswith('2.5.2 ') and 'source_modules=0 native_callback=6.5' in text and
                 'AppContainer=1 capabilities=0 child_processes=disabled job=1' in text and
-                'runtime=read-only private_save=writable' in text, 'Python ABI or confinement probe failed')
+                'runtime=read-only private_save=writable' in text and 'interpreter=static module_path=empty' in text,
+                'Python ABI or confinement probe failed')
         return text
     session = (CHECKS/f'client-{mode}.log').read_text()
     require(session.endswith('Session complete\n') and 'Private AppContainer;' in session, f'{mode}: client not complete')
@@ -170,11 +172,11 @@ def main():
     CHECKS.mkdir(exist_ok=True, parents=True)
     receipt = CHECKS/'play.json'
     receipt.unlink(missing_ok=True)  # a failed run must not leave a passing receipt
+    extra = leftovers(APP.parent)
+    require(not extra, f'not part of this build, remove by hand from {APP.parent}: {", ".join(extra)}')
     private = digest(PRIVATE)
     checks = dict(python_tests=component_tests(), captures={})
-    build(args.cmake, args.refresh)
-    for dll, expected in DLLS.items():
-        pinned(APP/dll, expected)
+    checks['imports'] = build(args.cmake, args.refresh)
     frames = checks['captures']
     checks['probe'] = run('probe', frames)
     run('menu', frames)
@@ -215,7 +217,7 @@ def main():
     require(loaded == set(GAME), f'unobserved script imports: {set(GAME)-loaded}')
     checks.update(game_modules=sorted(loaded), user_save_untouched=True, network_observation='not_measured',
                   inventory_preserved=True, forfeits=['loading', 'countdown', 'flight'],
-                  binaries={p.name: digest(p) for p in [LAUNCHER, *APP.glob('*.exe'), *APP.glob('*.dll')]})
+                  binaries={p.name: digest(p) for p in [LAUNCHER, *APP.glob('*.exe')]})
     receipt.write_text(json.dumps(checks, sort_keys=True, indent=2)+'\n', encoding='ascii')
     print('Passed isolated client scenarios:', len(frames), 'frames. Receipt:', receipt)
 

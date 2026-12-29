@@ -1,6 +1,5 @@
 // This launcher never imports CPython, interprets a script, or opens an installation DLL.
 #include "isolation.hpp"
-#include "runtime_file.hpp"
 #include <userenv.h>
 #include <aclapi.h>
 #include <netfw.h>
@@ -93,8 +92,6 @@ int launch(const std::wstring& option) {
     Container box(test);
     grant(app, box.sid, false);
     grant(saves, box.sid, true);
-    const RuntimeFile py(app/L"python25.dll", "4058f7961fbc90d5dfc81c0f9b9e9248f73d619a828383f1cd63897530cfd526");
-    const RuntimeFile crt(app/L"msvcr71.dll", "8094af5ee310714caebccaeee7769ffb08048503ba478b879edfef5f1a24fefe");
     Handle job(CreateJobObjectW(nullptr, nullptr));
     check(job.h != nullptr, "create job");
     JOBOBJECT_EXTENDED_LIMIT_INFORMATION limit{};

@@ -11,7 +11,6 @@ namespace {
 struct Source { const char* name; size_t offset; };
 #include "scripts.inc"
 constexpr size_t maxSave = 262144;
-constexpr int fileInput = 257;   // CPython 2.5 Include/compile.h
 const Source* lookup(std::string_view key) {
     for (const auto& source : scripts) if (key==source.name) return &source;
     return nullptr;
@@ -56,8 +55,6 @@ struct Game::Impl {
     std::unique_ptr<Level> level;
     std::ofstream log{"python.log",std::ios::trunc};
     Python py;
-    Object* (*compile)(const char*, const char*, int) = py.symbol<decltype(compile)>("Py_CompileString");
-    Object* (*execute)(const char*, Object*) = py.symbol<decltype(execute)>("PyImport_ExecCodeModule");
     Object* update = nullptr;
     Object* action = nullptr;
     Object* query = nullptr;
@@ -87,9 +84,9 @@ struct Game::Impl {
         if (!py.parse(args,"s",&key)) return nullptr;
         const Source* src = lookup(key);
         if (!src || !std::strcmp(key,"bootstrap")) throw std::runtime_error("Not an approved runtime module");
-        auto code = compile(sources+src->offset,key,fileInput);
+        auto code = py.compile(sources+src->offset,key);
         if (!code) return nullptr;
-        auto module = execute(key,code);
+        auto module = py.execute(key,code);
         py.dec(code);
         if (module) log << "[module] " << key << std::endl;
         return module;

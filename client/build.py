@@ -8,16 +8,18 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from prepare import APP, BUILD, REPO, resources, runtime, scripts  # noqa: E402
+from package import leftovers, verify, verify_sources  # noqa: E402
+from prepare import APP, BUILD, REPO, require, resources, scripts  # noqa: E402
 
 
 def build(cmake, refresh):
     cmake = Path(cmake).resolve(strict=True)
     directory = BUILD
+    require(APP.resolve() == APP.absolute(), 'redirected client directory')
     for path in (APP/'SkyClient.exe', APP/'SkyGuard.exe', APP.parent/'SkyRace.exe'):
         if path.is_symlink():
             raise ValueError('refusing linked executable')
-    runtime()
+    verify_sources(HERE/'third_party/cpython')
     scripts()
     data = APP/'data'
     assets = HERE/'assets'
@@ -28,7 +30,10 @@ def build(cmake, refresh):
 
     maps = [space+'.'+suffix for space in ('saharr_test_2', 'cave_track')
             for suffix in ('catalog', 'scene', 'light', 'scenery')]
-    if refresh or stale(maps, ('world.py', 'mesh.py', 'terrain.py', 'sections.py', 'scenery.py', 'lighting.py')):
+    # Placed human and Wallop scenery uses baked tints even though the pilot
+    # uses live dyes. Its DDS cache belongs to the scene, not actors.anim.
+    if refresh or not (data/'textures/generated/actors').is_dir() or stale(
+            maps, ('world.py', 'mesh.py', 'actors.py', 'terrain.py', 'sections.py', 'scenery.py', 'lighting.py')):
         resources('all')
     elif stale(('actors.txt', 'actors.anim'), ('actors.py', 'mesh.py', 'animation.py', 'sections.py')):
         resources('actors')
@@ -38,8 +43,12 @@ def build(cmake, refresh):
         resources('sounds')
     subprocess.run([cmake, '-S', HERE, '-B', directory, '-G', 'Visual Studio 17 2022', '-A', 'Win32'], check=True)
     subprocess.run([cmake, '--build', directory, '--config', 'Release', '--parallel', '6'], check=True)
+    imports = verify(APP.parent)
+    for name in leftovers(APP.parent):
+        print('Not part of this build, remove by hand:', APP.parent/name)
     subprocess.run([cmake.with_name('ctest.exe'), '--test-dir', directory, '-C', 'Release',
                     '--output-on-failure', '--no-tests=error'], check=True)
+    return imports
 
 
 def default_cmake():
