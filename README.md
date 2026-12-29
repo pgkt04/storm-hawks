@@ -2,18 +2,23 @@
 
 | Playable now | Roadmap |
 | --- | --- |
-| explore Saharr on foot, ride a transforming bike, and fly | shared towns |
-| two solo race tracks (Saharr and Cave) | multiplayer races |
-| crystals and boosts | online leaderboards |
-| offline pilot saves and gold | live chat and trading |
+| Local pilot creation, gear collection, and shops | Online profiles |
+| Explore on foot, by bike, and in flight | Shared world |
+| Saharr and Cave time trials (crystals, ghosts) | Live multiplayer races |
+| Local preset chat and trades between saved pilots | Live chat and trading |
+| Local map editing and playtesting | Sharing custom courses online |
+
+[Full feature list and controls](FEATURES.md)
 
 # How to run
 
-Windows, Python 3.12, and Visual Studio 2022 with Desktop development with C++ and CMake:
+Windows with Python 3.12 and Visual Studio 2022 (Desktop development with C++ and CMake):
 
 ```powershell
 python -I -B client/build.py --play
 ```
+
+After building, run `out/client/SkyRace.exe`. Keep `app/` beside it. You only need a Python installation to build.
 
 # Progress / demo
 
