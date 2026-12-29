@@ -1,0 +1,74 @@
+{
+  "capstone": "6.0.0a1",
+  "capstone_core": [
+    6,
+    0,
+    1536
+  ],
+  "decoded_instruction_bytes": 32618,
+  "decoded_instruction_starts": 7774,
+  "distinct_non_null": 1301,
+  "distinct_target_classes_for_calls_and_exiting_branches": {
+    "absent": 5,
+    "entry": 252
+  },
+  "edge_destination_coverage": {
+    "absent": 37,
+    "entry": 1391
+  },
+  "explicit_edges": {
+    "call": 1391,
+    "conditional": 29,
+    "jump": 8
+  },
+  "fence_types": {
+    "table_root": 1166,
+    "w0_range": 2
+  },
+  "flow_notes": {
+    "branch_exits_window": 5,
+    "indirect_call": 74,
+    "return": 1163
+  },
+  "function_entries": 31886,
+  "inclusive_body_ranges": 35585,
+  "missing_holes": 80,
+  "revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+  "seed_tiers": {
+    "1": 1153,
+    "2": 15,
+    "3": 5
+  },
+  "sha256": {
+    "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "runs/sho-wave0-913311e/output/client-functions.tsv": "fd7169dc8e9902630a3d7d3ed33da440c6f628df919a948af23188f9ee600247",
+    "runs/sho-wave0-913311e/output/startup-roots.tsv": "ef6cca9a29c0e4361fc21a7ddfb5283f772872ec36d864b40a2101ef94c14889"
+  },
+  "slot_counts": {
+    "absent": 1168,
+    "entry": 133,
+    "null": 653
+  },
+  "startup_anchor": {
+    "call_va": "0x00694da1",
+    "iat_va": "0x008a4538",
+    "import": "MSVCR80.dll!_initterm",
+    "push_begin_va": "0x00694d9c",
+    "push_end_va": "0x00694d97",
+    "thunk_va": "0x0069572e"
+  },
+  "table_bounds_half_open": [
+    "0x008a4a48",
+    "0x008a68d0"
+  ],
+  "table_file_bounds_half_open": [
+    "0x004a4a48",
+    "0x004a68d0"
+  ],
+  "text": [
+    "0x00401000",
+    "0x008a37f7"
+  ],
+  "va_base": "0x00400000",
+  "walk_byte_cap": 4096
+}

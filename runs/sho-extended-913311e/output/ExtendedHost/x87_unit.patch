@@ -1,0 +1,139 @@
+--- a/tools/lift/whole/x87_unit.hpp
++++ b/tools/lift/whole/x87_unit.hpp
+@@ -1,6 +1,7 @@
+ #pragma once
+ 
+ #include "fp64_codec.hpp"
++#include "fp_arith.hpp"
+ #include "fp_stack.hpp"
+ #include "fp_status.hpp"
+ #include "guest_memory.hpp"
+@@ -60,6 +61,42 @@
+ 
+     class Host {
+     public:
++        // Indices name pre-instruction ST registers. Reverse subtraction
++        // computes src - dst, without changing the destination or pop order.
++        [[nodiscard]] Status binary(Insn insn, u16 fip, u16 calc, pcode::FpOp op,
++                                    unsigned dst, unsigned src, bool reverse, bool pop) noexcept {
++            const Site where = insn.at(Site::whole_instruction);
++            // No grant for a popped destination aliasing ST0: the stale
++            // contents of the emptied lane would be ambiguous.
++            if (!binary_form(fip, calc, op, reverse) || dst >= 8 || src >= 8 ||
++                (dst && src) || (pop && (!dst || src)))
++                return refuse(where, pcode::FpStack::unsupported_shape);
++            Ledger next = unit_.fp_;
++            u8 t;
++            if (auto s = begin(insn, next, false, t); s != Status::ok) return s;
++            const u8 d = static_cast<u8>((t + dst) & 7u), r = static_cast<u8>((t + src) & 7u);
++            if (!(unit_.occupied_ & bit(dst ? d : r)))
++                return refuse(where, pcode::FpStack::stack_underflow);
++            if (next.rounding() != Ledger::Rounding::nearest_even)
++                return refuse(insn.at(calc), Ledger::unsupported);
++            return calculate(insn, fip, calc, next, op, d, unit_.physical_[r], reverse, pop);
++        }
++        [[nodiscard]] Status binary_mem(Insn insn, u16 fip, u16 calc, u16 cvt, u16 mem,
++                                        u32 ea, unsigned bytes, pcode::FpOp op, bool reverse) noexcept {
++            if (!binary_form(fip, calc, op, reverse) || cvt == Site::whole_instruction ||
++                mem == Site::whole_instruction || (bytes != 4 && bytes != 8))
++                return refuse(insn.at(Site::whole_instruction), pcode::FpStack::unsupported_shape);
++            Ledger next = unit_.fp_;
++            u8 t;
++            if (auto s = begin(insn, next, false, t); s != Status::ok) return s;
++            if (next.rounding() != Ledger::Rounding::nearest_even)
++                return refuse(insn.at(calc), Ledger::unsupported);
++            pcode::F80 source{};
++            const auto read = bytes == 4 ? read_real<pcode::F32>(insn, cvt, mem, ea, source)
++                                         : read_real<pcode::F64>(insn, cvt, mem, ea, source);
++            if (read != Status::ok) return read;
++            return calculate(insn, fip, calc, next, op, t, source, reverse, false);
++        }
+         [[nodiscard]] Status fxch(Insn insn, u16 fip, unsigned i) noexcept {
+             return reg_op(insn, fip, i, RegOp::exchange);
+         }
+@@ -125,6 +162,34 @@
+         [[nodiscard]] u8 top() const noexcept { return (unit_.fp_.status() >> 11) & 7u; }
+         [[nodiscard]] static u8 bit(u8 slot) noexcept { return static_cast<u8>(1u << slot); }
+ 
++        [[nodiscard]] static bool binary_form(u16 fip, u16 calc, pcode::FpOp op, bool reverse) noexcept {
++            return fip != Site::whole_instruction && calc != Site::whole_instruction &&
++                   (op == pcode::FpOp::subtract ||
++                    (!reverse && (op == pcode::FpOp::add || op == pcode::FpOp::multiply)));
++        }
++        [[nodiscard]] Status calculate(Insn insn, u16 fip, u16 calc, Ledger& next, pcode::FpOp op,
++                                       u8 dst, const pcode::F80& src, bool reverse, bool pop) noexcept {
++            auto& lane = unit_.physical_[dst];
++            pcode::F80 result{};
++            bool inexact, incremented;
++            // begin() requires a validated CW. The backend checks both
++            // operands and rounds once at that CW's PC, not always PC=64.
++            const auto numeric = pcode::fp_calculate_rne(op, next.precision_bits(),
++                reverse ? src : lane, reverse ? lane : src, result, inexact, incremented);
++            if (numeric != Status::ok) return refuse(insn.at(calc), numeric);
++            const auto admit = inexact ? next.admit_inexact(incremented) : next.admit_exact_result();
++            if (admit != Status::ok) return refuse(insn.at(calc), admit);
++            const u8 t = top();
++            const auto committed = pop ? next.commit_with_top(t, (t + 1u) & 7u) : next.commit();
++            if (committed != Status::ok) return refuse(insn.at(Site::whole_instruction), committed);
++
++            // A pop clears only the old top tag; its payload stays in place.
++            const auto tags = pop ? static_cast<u8>(unit_.occupied_ & ~bit(t)) : unit_.occupied_;
++            lane = result;
++            publish(next, insn.at(fip), tags);
++            return Status::ok;
++        }
++
+         enum class RegOp { exchange, load, store, store_pop, negate, absolute };
+ 
+         // Do not assume what an x87 implementation does with pseudo/unnormal
+@@ -203,17 +268,22 @@
+         }
+ 
+         template<class Encoding>
+-        [[nodiscard]] Status push(Insn insn, u16 fip, u16 cvt, Ledger& next,
+-                                  u8 slot, Encoding source) noexcept {
+-            pcode::F80 value{};
++        [[nodiscard]] Status widen(Insn insn, u16 cvt, Encoding source, pcode::F80& value) noexcept {
+             pcode::FpCodecFacts facts{};
+             if (auto s = pcode::fp_widen_observed(source, value, facts); s != Status::ok)
+                 return refuse(insn.at(cvt), s);
+             // Both wideners are exact. Like FpStatus::qualify_widen, admit
+             // signed zero and finite normal input, not a denormal response.
+             if (facts.input_subnormal) return refuse(insn.at(cvt), Ledger::unsupported);
+-            return push_exact(insn, fip, cvt, next, slot, value);
++            return Status::ok;
+         }
++        template<class Encoding>
++        [[nodiscard]] Status read_real(Insn insn, u16 cvt, u16 mem, u32 ea, pcode::F80& value) noexcept {
++            Encoding source{};
++            if (auto s = ram_.load(insn.at(mem), ea, source.bits); s != Status::ok)
++                return refuse(insn.at(mem), s);
++            return widen(insn, cvt, source, value);
++        }
+         [[nodiscard]] Status push_exact(Insn insn, u16 fip, u16 cvt, Ledger& next,
+                                         u8 slot, const pcode::F80& value) noexcept {
+             if (auto s = next.admit_exact_result(); s != Status::ok) return refuse(insn.at(cvt), s);
+@@ -227,17 +297,18 @@
+             Ledger next = unit_.fp_;
+             u8 slot;
+             if (auto s = begin(insn, next, true, slot); s != Status::ok) return s;
+-            return push(insn, fip, cvt, next, slot, source);
++            pcode::F80 value{};
++            if (auto s = widen(insn, cvt, source, value); s != Status::ok) return s;
++            return push_exact(insn, fip, cvt, next, slot, value);
+         }
+         template<class Encoding>
+         [[nodiscard]] Status load(Insn insn, u16 fip, u16 cvt, u16 mem, u32 ea) noexcept {
+             Ledger next = unit_.fp_;
+             u8 slot;
+             if (auto s = begin(insn, next, true, slot); s != Status::ok) return s;
+-            Encoding source{};
+-            if (auto s = ram_.load(insn.at(mem), ea, source.bits); s != Status::ok)
+-                return refuse(insn.at(mem), s);
+-            return push(insn, fip, cvt, next, slot, source);
++            pcode::F80 value{};
++            if (auto s = read_real<Encoding>(insn, cvt, mem, ea, value); s != Status::ok) return s;
++            return push_exact(insn, fip, cvt, next, slot, value);
+         }
+         template<pcode::GuestMemoryWord Word>
+         [[nodiscard]] Status load_integer(Insn insn, u16 fip, u16 cvt, u16 mem, u32 ea) noexcept {

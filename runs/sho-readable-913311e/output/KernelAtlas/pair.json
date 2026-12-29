@@ -1,0 +1,123 @@
+{
+  "arity_contacts": {
+    "active": {
+      "0": 257216,
+      "1": 588557,
+      "2": 163349,
+      "3": 134304,
+      "4": 109655,
+      "5": 14656,
+      "6": 38
+    },
+    "helpers": {
+      "0": 254,
+      "1": 544,
+      "2": 141,
+      "3": 123,
+      "4": 195,
+      "5": 9
+    },
+    "methods": {
+      "0": 418,
+      "1": 1082,
+      "2": 569,
+      "3": 299,
+      "4": 427,
+      "5": 4,
+      "6": 1
+    },
+    "mixed": {
+      "0": 192,
+      "1": 189,
+      "2": 95,
+      "3": 139,
+      "4": 101,
+      "5": 2
+    }
+  },
+  "kernel_index_bytes": 582802,
+  "kernel_index_sha256": "b6a9a9aecc8cb3916248b45f6dda9c0d0fa13aea7e046aef151ff812c99305d4",
+  "local_only": 0,
+  "overlaps": {
+    "detached_only": {
+      "op_CMP_386dd8f67efb8b68": [
+        "helpers"
+      ],
+      "op_CMP_9e66ce2055b7dacf": [
+        "mixed"
+      ],
+      "op_CMP_e7d53df79a6e163c": [
+        "methods"
+      ],
+      "op_FLD_27bacd248cf7a459": [
+        "methods"
+      ],
+      "op_LEA_54f4f82b42d65ec9": [
+        "methods"
+      ],
+      "op_LEA_b92d0b68c72d66bf": [
+        "methods"
+      ],
+      "op_LEA_bcc445fc3b2c886b": [
+        "helpers"
+      ],
+      "op_MOVSS_c858de4e36d3bee9": [
+        "methods"
+      ],
+      "op_TEST_d17b2a8dc538d099": [
+        "methods"
+      ]
+    },
+    "different_body_bytes_for_same_spelling": 0,
+    "distinct_spellings": 7867,
+    "domain_sets": {
+      "active": 7424,
+      "active+helpers": 111,
+      "active+helpers+mixed": 31,
+      "active+methods": 100,
+      "active+methods+helpers": 39,
+      "active+methods+helpers+mixed": 66,
+      "active+methods+mixed": 29,
+      "active+mixed": 58,
+      "helpers": 2,
+      "methods": 6,
+      "mixed": 1
+    },
+    "shared_spellings": 434
+  },
+  "peer": "BodyTargets",
+  "peer_examples": {
+    "active": 14,
+    "helpers": 5,
+    "methods": 5,
+    "mixed": 4
+  },
+  "peer_only": 0,
+  "shared_cases": {
+    "active+mixed": {
+      "all_owners_empty": 134,
+      "cases": 134,
+      "identical_contact": 134,
+      "identical_statement_bytes": 134,
+      "kinds": {
+        "branch/branch": 11,
+        "native/native": 106,
+        "ret/ret": 11,
+        "stop/stop": 6
+      }
+    },
+    "methods+mixed": {
+      "all_owners_empty": 135,
+      "cases": 135,
+      "identical_contact": 135,
+      "identical_statement_bytes": 135,
+      "kinds": {
+        "branch/branch": 21,
+        "native/native": 101,
+        "ret/ret": 5,
+        "stop/stop": 8
+      }
+    }
+  },
+  "status": "OK"
+}

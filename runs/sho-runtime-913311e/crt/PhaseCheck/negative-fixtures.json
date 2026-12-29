@@ -1,0 +1,33 @@
+{
+  "description":"Entirely synthetic site rows of declared widths and invented owner/record identifiers. No guest data or code.",
+  "owners":[["100","100-102;110-110"],["120","120-120"],["121","121-121"],["130","130-131"],["140","140-142"],["150","150-151"],["160","160-160",1],["170","170-171"],["180","180-180"],["190","190-191"],["1a0","1a0-1a0"],["1b0","1b0-1b1"],["1d0","1d0-1d0;1e0-1e0"],["200","200-208"],["210","210-211"],["220","220-222"]],
+  "sites":[["100","100","JE","branch","110",""],["101","100","CALL","stop","","opaque"],["102","100","RET","ret","",""],["110","100","CALL","stop","","opaque"],["120","120","CALL","call","140",""],["121","121","RET","ret","",""],["130","130","CALL","call","142",""],["131","130","RET","ret","",""],["140","140","MOV","native","",""],["141","140","MOV","native","",""],["142","140","RET","ret","",""],["150","150","CALL","call","160",""],["151","150","RET","ret","",""],["160","160","RET","ret","",""],["170","170","CALL","call","180",""],["171","170","RET","ret","",""],["180","180","RET","ret","",""],["190","190","JE","branch","1a0",""],["191","190","RET","ret","",""],["1a0","1a0","RET","ret","",""],["1b0","1b0","CALL","call","1b0",""],["1b1","1b0","RET","ret","",""],["1d0","1d0","JMP","branch","1e0",""],["1e0","1d0","RET","ret","",""],
+           ["200","200","CALL","service","160","",5],["205","200","MOV","data","",""],["206","200","CMPSB.REPE","branch","206","",2],["208","200","RET","ret","",""],["210","210","CALL","initializer","160",""],["211","210","RET","ret","",""],["220","220","CMPSB.REPE","branch","222","",2],["222","220","RET","ret","",""]],
+  "witnesses":[["startup","cb","callback","100","101","-"],["startup","ind","indirect","100","110","-"],["startup","bad_resume","call","120","120","140"],["startup","mid_entry","call","130","130","142"],["startup","thunk","call","150","150","160"],["startup","policy","call","170","170","180"],["startup","gap","load","1d0","1d1","-"],["startup","typed_thunk","call","200","200","160"],["startup","typed_initializer","callback","210","210","160"],["menu","enqueued","script-callback","alpha.pyc@20","7","enqueue"],["menu","wrong_module","script-site","alpha.pyc@21","7","factory"],["world","wrong_target","script-indirect","alpha.pyc@30","6","lookup"]],
+  "routes":[["entities/client/alpha.pyc","20","7:enqueue"],["entities/client/beta.pyc","21","7:factory"],["entities/client/alpha.pyc","30","6:different"]],
+  "policy":{"170":"unsupported:synthetic.boundary"},
+  "walks":[["dispatch","100",32,4],["foreign_resume","120",32,4],["interior","130",32,4],["thunk","150",32,4],["policy","170",32,4],["cross_conditional","190",32,4],["recursive_cut","1b0",32,1],["detached_same_owner","1d0",32,4],["state_cut","1d0",1,4],["typed_service_data_repeat","200",32,4],["typed_callback_no_resume","210",32,4],["wrong_repeat_target","220",32,4]],
+  "expected":{
+    "startup_statuses":{"cb":"emitted-stop","ind":"emitted-stop","bad_resume":"unowned-resume","mid_entry":"not-lowered-to-owned-nonthunk-entry","thunk":"not-lowered-to-owned-nonthunk-entry","policy":"policy-boundary","gap":"missing-site","typed_thunk":"local-service-instead-of-thunk-edge","typed_initializer":"guarded-initializer-shape-only"},
+    "missed":{"menu":["wrong_module"],"startup":["bad_resume","mid_entry","thunk","policy","gap"],"world":["wrong_target"]},
+    "callback_unknown":{"startup":["cb","typed_initializer"],"menu":["enqueued"],"world":[]},
+    "indirect_unknown":{"startup":["ind"],"menu":[],"world":["wrong_target"]},
+    "runtime":{"startup":"NOT_OBSERVED","menu":"NOT_OBSERVED","world":"NOT_OBSERVED"},
+    "walks":{
+      "dispatch":[3,0,{},[["0x101","callback_activation_unknown","opaque"],["0x110","indirect_target_unknown","opaque"]]],
+      "foreign_resume":[1,0,{},[["0x120","missed_edge","absent-or-wrong-owner-call-resume"]]],
+      "interior":[1,0,{},[["0x130","missed_edge","absent-or-wrong-owner-call"]]],
+      "thunk":[1,0,{},[["0x150","missed_edge","thunk-not-function-body"]]],
+      "policy":[1,0,{},[["0x170","policy_boundary","unsupported:synthetic.boundary"]]],
+      "cross_conditional":[2,1,{},[["0x190","missed_edge","absent-or-wrong-owner-branch"]]],
+      "recursive_cut":[2,0,{"call_depth":1},[]],
+      "detached_same_owner":[2,1,{},[]],
+      "state_cut":[1,0,{"states":1},[]],
+      "typed_service_data_repeat":[4,1,{},[]],
+      "typed_callback_no_resume":[1,0,{},[["0x210","callback_activation_unknown","callback effects and return not proved"]]],
+      "wrong_repeat_target":[1,0,{},[["0x220","missed_edge","repeat-without-explicit-self-target"]]]
+    },
+    "range_only":{"selected_stops":null,"unmeasured":["cb","ind","bad_resume","mid_entry","thunk","policy","gap","typed_thunk","typed_initializer"]},
+    "malformed":{"overlap":"rejected","straddling_site":"rejected","lying_owner":"rejected","unsorted_sites":"rejected","ambiguous_script_edge":"rejected"}
+  }
+}

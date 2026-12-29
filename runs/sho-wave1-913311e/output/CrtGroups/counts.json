@@ -1,0 +1,85 @@
+{
+  "capstone": "6.0.0",
+  "cleanup_not_owned": [
+    "0x89d080",
+    "0x89d070",
+    "0x89d3c0",
+    "0x89dfb0",
+    "0x89dfe0",
+    "0x89e020",
+    "0x89e410",
+    "0x89e400",
+    "0x89e500",
+    "0x89e510",
+    "0x8a1b70",
+    "0x8a1b60",
+    "0x8a1e50",
+    "0x8a1e40"
+  ],
+  "cleanup_overlaps_table": 0,
+  "cleanup_roots": 728,
+  "cleanup_w0": {
+    "absent": 14,
+    "entry": 714
+  },
+  "client_sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "control_sites": {
+    "call_direct": 1391,
+    "call_iat": 71,
+    "call_unresolved": 3,
+    "jmp_direct": 5
+  },
+  "descriptors": {
+    "distinct_nonmeta_names": 701,
+    "distinct_nonmeta_pairs": 942,
+    "maps": 146,
+    "max_depth": 3,
+    "meta_only": 22,
+    "parent_links": 145,
+    "rows": {
+      "list0": 660,
+      "list10": 282,
+      "meta": 292
+    }
+  },
+  "distinct_cleanup_candidates": 728,
+  "distinct_direct_callees": 252,
+  "distinct_iat_slots": 6,
+  "families": 51,
+  "instructions": 7774,
+  "label_reference_roots": 437,
+  "multi_family_shapes": 5,
+  "opaque_roots": 164,
+  "python_modules": {
+    "BigWorld": 160,
+    "GUI": 29,
+    "Math": 12,
+    "Pixie": 27,
+    "ResMgr": 6,
+    "_BWp": 4
+  },
+  "python_targets": {
+    "method": 130,
+    "provider": 9,
+    "type": 93
+  },
+  "scalar_pair_bits": {
+    "0x43800000/0x40c90fdb/0x3b800000": 71,
+    "0x477fff00/0x44088800/0x37800080": 71
+  },
+  "selected_label_roots": 428,
+  "shapes": 53,
+  "singleton_shapes": 23,
+  "slots": 1301,
+  "terminal": {
+    "jmp": 5,
+    "ret": 1163
+  },
+  "unresolved_register_calls": [
+    "0x892793",
+    "0x8958c3",
+    "0x89cb40"
+  ],
+  "w0_undecoded": 15,
+  "w0_unowned": 1168
+}

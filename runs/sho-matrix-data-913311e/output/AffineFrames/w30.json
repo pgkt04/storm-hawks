@@ -1,0 +1,5400 @@
+{
+  "affine": {
+    "0x46a9f3": {
+      "absolute": [],
+      "consumer": [
+        "0x46aa21",
+        "53",
+        "PUSH",
+        "push EBX following retained rotation"
+      ],
+      "delta": 0,
+      "holds": [],
+      "ingress": [],
+      "jump": [],
+      "out": "EBX from [EBP+16]",
+      "owner": "0x46a9b0",
+      "proof": {
+        "fld_inputs": {
+          "0x46a9e5": "[0x8ab57c]"
+        },
+        "owner_ret_pop": {
+          "0x46ab5b": 20
+        },
+        "service_pop": 16
+      },
+      "raw": "9cf4fb781a959ee21cae83650b1d5cd6b071dfd5e0fe07e6c80830a874aca6b1",
+      "reservation": [
+        "0x46a9de",
+        "SUB ESP,12"
+      ],
+      "resume": "0x46a9f8",
+      "scalar_inputs": [
+        "0x46a9e5"
+      ],
+      "selectors": "040404040404080808",
+      "start": "0x46a9ca",
+      "suffix": {
+        "cuts": [
+          [
+            "0x46aa01",
+            "service",
+            ""
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x46a9fa",
+            "overwrite"
+          ]
+        ],
+        "hazards": [],
+        "joins": [],
+        "visited": 5
+      },
+      "target": "0x696cfa",
+      "typed": "ab981b221c4f7f0e28249c369ca3be5e1cc0bdf0545117c8fe2476de7cf0d139",
+      "words": [
+        [
+          "0x46a9f2",
+          "PUSH",
+          "53"
+        ],
+        [
+          "0x46a9ef",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x46a9eb",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x46a9e1",
+          "FST",
+          "d9542408"
+        ]
+      ]
+    },
+    "0x47faec": {
+      "absolute": [],
+      "consumer": [
+        "0x47fb2c",
+        "8d542410",
+        "LEA",
+        "local address following retained rotation"
+      ],
+      "delta": 32,
+      "holds": [],
+      "ingress": [],
+      "jump": [],
+      "out": "ESP+0x20 from 0x47fada",
+      "owner": "0x47f9f0",
+      "proof": {
+        "fld_inputs": {
+          "0x47fad0": "[EAX+0x14]",
+          "0x47fade": "[EAX+0x10]",
+          "0x47fae5": "[EAX+0xc]"
+        },
+        "later_pending_words": 0,
+        "local": [
+          "0x1c",
+          "0xb0"
+        ],
+        "out": [
+          "0x20",
+          "0x60"
+        ],
+        "owner_ret_pop": {
+          "0x47fabc": 0
+        },
+        "saved": [
+          "0x47f9fc",
+          "0x47f9fd",
+          "0x47fa08"
+        ],
+        "service_pop": 16,
+        "sub": "0x47f9f6"
+      },
+      "raw": "94eda777aef3d1a7694460aff801d3544df67a782c61bbbfa311a633d0950253",
+      "reservation": [
+        "0x47fad3",
+        "SUB ESP,12"
+      ],
+      "resume": "0x47faf1",
+      "scalar_inputs": [
+        "0x47fade",
+        "0x47fae5"
+      ],
+      "selectors": "040404040404080804",
+      "start": "0x47fad0",
+      "suffix": {
+        "cuts": [
+          [
+            "0x47fb14",
+            "service",
+            ""
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x47faf1",
+            "overwrite"
+          ]
+        ],
+        "hazards": [],
+        "joins": [],
+        "visited": 15
+      },
+      "target": "0x696cfa",
+      "typed": "c5ce91428999cbe067542a855c72a7cefe20f534082702bf28b62e3658df0b44",
+      "words": [
+        [
+          "0x47faeb",
+          "PUSH",
+          "52"
+        ],
+        [
+          "0x47fae8",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x47fae1",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x47fad6",
+          "FSTP",
+          "d95c2408"
+        ]
+      ]
+    },
+    "0x49f996": {
+      "absolute": [],
+      "consumer": [
+        "0x49f99f",
+        "8d4c2414",
+        "LEA",
+        "local address"
+      ],
+      "delta": 32,
+      "holds": [],
+      "ingress": [],
+      "jump": [],
+      "out": "ESP+0x20 from 0x49f97e",
+      "owner": "0x49f8e0",
+      "proof": {
+        "earlier_memset_lea": "0x49f933",
+        "fld_inputs": {
+          "0x49f97a": "[ESP+0x18]",
+          "0x49f986": "[ESP+0x14]",
+          "0x49f98e": "[ESP+0x10]"
+        },
+        "later_pending_words": 1,
+        "local": [
+          "0x14",
+          "0x60"
+        ],
+        "out": [
+          "0x20",
+          "0x60"
+        ],
+        "owner_ret_pop": {
+          "0x49fa0a": 8,
+          "0x49fa18": 8
+        },
+        "saved": [
+          "0x49f8e9"
+        ],
+        "service_pop": 16,
+        "sub": "0x49f8e6"
+      },
+      "raw": "c4dc2887e6022323ca020657371d36b9a7ba4733dae485d5478296332de541c2",
+      "reservation": [
+        "0x49f975",
+        "reuse cdecl 0x49f92b,0x49f93d,0x49f942"
+      ],
+      "resume": "0x49f99b",
+      "scalar_inputs": [
+        "0x49f97a",
+        "0x49f986",
+        "0x49f98e"
+      ],
+      "selectors": "080404080408040404040408040404040404080804",
+      "start": "0x49f92b",
+      "suffix": {
+        "cuts": [
+          [
+            "0x49f9a7",
+            "stop",
+            "call-thunk"
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x49f99b",
+            "overwrite"
+          ]
+        ],
+        "hazards": [],
+        "joins": [],
+        "visited": 7
+      },
+      "target": "0x696cfa",
+      "typed": "0221eda53947421e6d9a2abda8f952c550ae70c6b8b9611ce4297ece27fe8b03",
+      "words": [
+        [
+          "0x49f995",
+          "PUSH",
+          "52"
+        ],
+        [
+          "0x49f992",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x49f98a",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x49f982",
+          "FSTP",
+          "d95c2408"
+        ]
+      ]
+    },
+    "0x49facb": {
+      "absolute": [],
+      "consumer": [
+        "0x49fad4",
+        "8d4c2414",
+        "LEA",
+        "local address"
+      ],
+      "delta": 32,
+      "holds": [],
+      "ingress": [],
+      "jump": [],
+      "out": "ESP+0x20 from 0x49fab3",
+      "owner": "0x49fa20",
+      "proof": {
+        "earlier_memset_lea": "0x49fa73",
+        "fld_inputs": {
+          "0x49faaf": "[ESP+0x18]",
+          "0x49fabb": "[ESP+0x14]",
+          "0x49fac3": "[ESP+0x10]"
+        },
+        "later_pending_words": 1,
+        "local": [
+          "0x14",
+          "0x60"
+        ],
+        "out": [
+          "0x20",
+          "0x60"
+        ],
+        "owner_ret_pop": {
+          "0x49fb3f": 8,
+          "0x49fb4d": 8
+        },
+        "saved": [
+          "0x49fa29"
+        ],
+        "service_pop": 16,
+        "sub": "0x49fa26"
+      },
+      "raw": "61710e772567657f40af54cbe004fe97493506ea5968cb625641f97aa7e8f475",
+      "reservation": [
+        "0x49faaa",
+        "reuse cdecl 0x49fa6b,0x49fa7d,0x49fa85"
+      ],
+      "resume": "0x49fad0",
+      "scalar_inputs": [
+        "0x49faaf",
+        "0x49fabb",
+        "0x49fac3"
+      ],
+      "selectors": "0804040804080404040408040404040404080804",
+      "start": "0x49fa6b",
+      "suffix": {
+        "cuts": [
+          [
+            "0x49fadc",
+            "stop",
+            "call-thunk"
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x49fad0",
+            "overwrite"
+          ]
+        ],
+        "hazards": [],
+        "joins": [],
+        "visited": 7
+      },
+      "target": "0x696cfa",
+      "typed": "f083a0f0fb643c8b8369ef02642651438f4110e23e85031e592d279bcb478f8f",
+      "words": [
+        [
+          "0x49faca",
+          "PUSH",
+          "52"
+        ],
+        [
+          "0x49fac7",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x49fabf",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x49fab7",
+          "FSTP",
+          "d95c2408"
+        ]
+      ]
+    },
+    "0x49fc10": {
+      "absolute": [
+        [
+          "0x54571a",
+          "0x49fbfe"
+        ]
+      ],
+      "consumer": [
+        "0x49fc20",
+        "8d542414",
+        "LEA",
+        "local address after direct call"
+      ],
+      "delta": 32,
+      "holds": [
+        "overlapping absolute word"
+      ],
+      "ingress": [],
+      "jump": [],
+      "out": "ESP+0x20 from 0x49fbfb",
+      "owner": "0x49fb50",
+      "proof": {
+        "earlier_memset_lea": "0x49fbe9",
+        "fld_inputs": {
+          "0x49fbf8": "[EAX+0x8]",
+          "0x49fc03": "[EAX+0x4]",
+          "0x49fc0a": "[EAX+0x0]"
+        },
+        "later_pending_words": 1,
+        "local": [
+          "0x1c",
+          "0xa0"
+        ],
+        "out": [
+          "0x20",
+          "0x60"
+        ],
+        "owner_ret_pop": {
+          "0x49fc5a": 12
+        },
+        "saved": [
+          "0x49fb5c",
+          "0x49fb5d",
+          "0x49fb68"
+        ],
+        "service_pop": 16,
+        "sub": "0x49fb56"
+      },
+      "raw": "9f26269084cf9ae8e6da40b182fb3f538cd09352b0bd3fd16967b6bd345f39e1",
+      "reservation": [
+        "0x49fbf0",
+        "reuse cdecl 0x49fbe7,0x49fbed,0x49fbef"
+      ],
+      "resume": "0x49fc15",
+      "scalar_inputs": [
+        "0x49fbf8",
+        "0x49fc03",
+        "0x49fc0a"
+      ],
+      "selectors": "0808080804040404040404080808",
+      "start": "0x49fbe7",
+      "suffix": {
+        "cuts": [
+          [
+            "0x49fc28",
+            "stop",
+            "call-thunk"
+          ],
+          [
+            "0x5a6eef",
+            "service",
+            ""
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x5a74f7",
+            "overwrite"
+          ]
+        ],
+        "hazards": [],
+        "joins": [
+          [
+            "0x49fc15",
+            "0x5a74f0",
+            "0x49fc1a"
+          ],
+          [
+            "0x5a7530",
+            "0x5a6dd0",
+            "0x5a7535"
+          ]
+        ],
+        "visited": 85
+      },
+      "target": "0x696cfa",
+      "typed": "677d6d46c94ce75f93116757afc2541342e04fd000459f223f6f30b24456b140",
+      "words": [
+        [
+          "0x49fc0f",
+          "PUSH",
+          "51"
+        ],
+        [
+          "0x49fc0c",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x49fc06",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x49fbff",
+          "FSTP",
+          "d95c2408"
+        ]
+      ]
+    },
+    "0x4a28c5": {
+      "absolute": [],
+      "consumer": [
+        "0x4a28f3",
+        "8d4c2470",
+        "LEA",
+        "local address following retained rotation"
+      ],
+      "delta": 128,
+      "holds": [],
+      "ingress": [],
+      "jump": [],
+      "out": "ESP+0x80 from 0x4a28b0",
+      "owner": "0x4a2400",
+      "proof": {
+        "earlier_memset_lea": "0x4a288d",
+        "fld_inputs": {
+          "0x4a28ad": "[ESI+0x8]",
+          "0x4a28b8": "[ESI+0x4]",
+          "0x4a28bf": "[ESI+0x0]"
+        },
+        "later_pending_words": 0,
+        "local": [
+          "0x1c",
+          "0x100"
+        ],
+        "out": [
+          "0x80",
+          "0xc0"
+        ],
+        "owner_ret_pop": {
+          "0x4a2a5f": 20
+        },
+        "saved": [
+          "0x4a240f",
+          "0x4a2416",
+          "0x4a2417"
+        ],
+        "service_pop": 16,
+        "sub": "0x4a2406"
+      },
+      "raw": "cda04b13fa422dfe9af7ba0d726d83ec3f447bec556e8c8e126cd970559ed5d0",
+      "reservation": [
+        "0x4a28a8",
+        "reuse cdecl 0x4a2888,0x4a2894,0x4a2896"
+      ],
+      "resume": "0x4a28ca",
+      "scalar_inputs": [
+        "0x4a28ad",
+        "0x4a28b8",
+        "0x4a28bf"
+      ],
+      "selectors": "080404080804040408040404040404080808",
+      "start": "0x4a2888",
+      "suffix": {
+        "cuts": [
+          [
+            "0x4a28d6",
+            "service",
+            ""
+          ]
+        ],
+        "first_eax": [],
+        "hazards": [],
+        "joins": [],
+        "visited": 5
+      },
+      "target": "0x696cfa",
+      "typed": "bd4b508fee7d86147899ccc478f99d1c9c359b8cc52d10a2d515bdedda648e0f",
+      "words": [
+        [
+          "0x4a28c4",
+          "PUSH",
+          "51"
+        ],
+        [
+          "0x4a28c1",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x4a28bb",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x4a28b4",
+          "FSTP",
+          "d95c2408"
+        ]
+      ]
+    },
+    "0x4af60d": {
+      "absolute": [],
+      "consumer": [
+        "0x4af61a",
+        "f30f118424b8000000",
+        "MOVSS",
+        "field write +0x14"
+      ],
+      "delta": 180,
+      "holds": [],
+      "ingress": [],
+      "jump": [],
+      "out": "ESP+0xb4 from 0x4af605",
+      "owner": "0x4af2d0",
+      "proof": {
+        "earlier_memset_lea": "0x4af5db",
+        "fld_inputs": {},
+        "later_pending_words": 0,
+        "local": [
+          "0x20",
+          "0x1d8"
+        ],
+        "out": [
+          "0xb4",
+          "0xf4"
+        ],
+        "owner_ret_pop": {
+          "0x4afe62": 4
+        },
+        "saved": [
+          "0x4af2ea",
+          "0x4af2eb",
+          "0x4af2ec",
+          "0x4af2f4"
+        ],
+        "service_pop": 16,
+        "sub": "0x4af2e4"
+      },
+      "raw": "93c81c241f59c97d7105be563eff943c8864211d1b63671d9b98e6e7a7becb74",
+      "reservation": [
+        "0x4af5e5",
+        "reuse cdecl 0x4af5d9,0x4af5e2,0x4af5e4"
+      ],
+      "resume": "0x4af612",
+      "scalar_inputs": [
+        "0x4af5ea",
+        "0x4af5f4"
+      ],
+      "selectors": "08080808040404040808",
+      "start": "0x4af5d9",
+      "suffix": {
+        "cuts": [
+          [
+            "0x4af64f",
+            "stop",
+            "call-thunk"
+          ],
+          [
+            "0x5a6eef",
+            "service",
+            ""
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x5a74f7",
+            "overwrite"
+          ]
+        ],
+        "hazards": [],
+        "joins": [
+          [
+            "0x4af623",
+            "0x5a74f0",
+            "0x4af628"
+          ],
+          [
+            "0x5a7530",
+            "0x5a6dd0",
+            "0x5a7535"
+          ]
+        ],
+        "visited": 91
+      },
+      "target": "0x696cfa",
+      "typed": "47ac3aa8aa068b8d263c32b8db17fb10174a09e8fc70e229e2d0643f2f6a644d",
+      "words": [
+        [
+          "0x4af60c",
+          "PUSH",
+          "51"
+        ],
+        [
+          "0x4af602",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x4af5fc",
+          "MOVSS",
+          "f30f11442404"
+        ],
+        [
+          "0x4af5f0",
+          "FST",
+          "d9542408"
+        ]
+      ]
+    },
+    "0x4c7fdb": {
+      "absolute": [],
+      "consumer": [
+        "0x4c7fe0",
+        "c20c00",
+        "RET",
+        "RET 12 forwards EAX, not a second release of service arguments"
+      ],
+      "delta": 0,
+      "holds": [],
+      "ingress": [],
+      "jump": [],
+      "out": "incoming ECX",
+      "owner": "0x4c7fc0",
+      "proof": {
+        "fld_inputs": {
+          "0x4c7fc0": "[ESP+0xc]",
+          "0x4c7fcb": "[ESP+0x14]",
+          "0x4c7fd3": "[ESP+0x10]"
+        },
+        "owner_ret_pop": {
+          "0x4c7fe0": 12
+        },
+        "service_pop": 16
+      },
+      "raw": "264cc410d24e3fd7c6b7b985085463599b3279e2aba26906929b6bdc6fa5fae2",
+      "reservation": [
+        "0x4c7fc4",
+        "SUB ESP,12"
+      ],
+      "resume": "0x4c7fe0",
+      "scalar_inputs": [
+        "0x4c7fcb",
+        "0x4c7fd3"
+      ],
+      "selectors": "040404040404080808",
+      "start": "0x4c7fc0",
+      "suffix": {
+        "cuts": [
+          [
+            "0x663173",
+            "ret",
+            "c20400"
+          ]
+        ],
+        "first_eax": [],
+        "hazards": [],
+        "joins": [
+          [
+            "0x4c7fe0",
+            "0x66316a",
+            "0x66316f"
+          ]
+        ],
+        "visited": 4
+      },
+      "target": "0x696d18",
+      "typed": "5a9d3369550505c9e6ece288d095dc2d3f0941373b50543174cf35c69fb0c51e",
+      "words": [
+        [
+          "0x4c7fda",
+          "PUSH",
+          "51"
+        ],
+        [
+          "0x4c7fd7",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x4c7fcf",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x4c7fc7",
+          "FSTP",
+          "d95c2408"
+        ]
+      ]
+    },
+    "0x4d05cb": {
+      "absolute": [],
+      "consumer": [
+        "0x4d05d0",
+        "8d9424c4010000",
+        "LEA",
+        "local address"
+      ],
+      "delta": 468,
+      "holds": [],
+      "ingress": [],
+      "jump": [],
+      "out": "ESP+0x1d4 from 0x4d05bc",
+      "owner": "0x4cf760",
+      "proof": {
+        "earlier_memset_lea": "0x4d05a3",
+        "fld_inputs": {
+          "0x4d05b2": "[0x8a8b24]"
+        },
+        "later_pending_words": 0,
+        "local": [
+          "0x20",
+          "0x218"
+        ],
+        "out": [
+          "0x1d4",
+          "0x214"
+        ],
+        "owner_ret_pop": {
+          "0x4d0b61": 8
+        },
+        "saved": [
+          "0x4cf77a",
+          "0x4cf77b",
+          "0x4cf77c",
+          "0x4cf784"
+        ],
+        "service_pop": 16,
+        "sub": "0x4cf774"
+      },
+      "raw": "e008dbc6b8ea1be3599f266ebdcc655b634e08e6e66331395b7063507fc3f684",
+      "reservation": [
+        "0x4d05ad",
+        "reuse cdecl 0x4d05a1,0x4d05aa,0x4d05ac"
+      ],
+      "resume": "0x4d05d0",
+      "scalar_inputs": [
+        "0x4d05b2"
+      ],
+      "selectors": "080808080404040808",
+      "start": "0x4d05a1",
+      "suffix": {
+        "cuts": [
+          [
+            "0x4d05e3",
+            "stop",
+            "call-thunk"
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x4d05d8",
+            "overwrite"
+          ]
+        ],
+        "hazards": [],
+        "joins": [],
+        "visited": 7
+      },
+      "target": "0x696d18",
+      "typed": "39451c0f2ec2decc85ec508dd598c8aaf6c87a2ef0e4e67b49760f87765116b1",
+      "words": [
+        [
+          "0x4d05ca",
+          "PUSH",
+          "51"
+        ],
+        [
+          "0x4d05c7",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x4d05c3",
+          "FST",
+          "d9542404"
+        ],
+        [
+          "0x4d05b8",
+          "FST",
+          "d9542408"
+        ]
+      ]
+    },
+    "0x4f0ec1": {
+      "absolute": [],
+      "consumer": [
+        "0x4f0ec6",
+        "8b833c010000",
+        "MOV",
+        "EAX overwritten; no stable local address"
+      ],
+      "delta": 0,
+      "holds": [
+        "volatile read before kill"
+      ],
+      "ingress": [],
+      "jump": [],
+      "out": "indexed ECX",
+      "owner": "0x4f0e30",
+      "proof": {
+        "fld_inputs": {
+          "0x4f0e92": "[ESP+0x24]",
+          "0x4f0eae": "[ESP+0x2c]",
+          "0x4f0eb6": "[ESP+0x28]"
+        },
+        "owner_ret_pop": {
+          "0x4f1108": 24
+        },
+        "service_pop": 16
+      },
+      "raw": "9c055b78c1dd40944d2adbc3730ccc06b5549b3181626278cc3ce3cce070175b",
+      "reservation": [
+        "0x4f0ea1",
+        "SUB ESP,12"
+      ],
+      "resume": "0x4f0ec6",
+      "scalar_inputs": [
+        "0x4f0eae",
+        "0x4f0eb6"
+      ],
+      "selectors": "0804040404040404040404080804",
+      "start": "0x4f0e8d",
+      "suffix": {
+        "cuts": [
+          [
+            "0x4f0f09",
+            "service",
+            ""
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x4f0ec6",
+            "overwrite"
+          ]
+        ],
+        "hazards": [
+          {
+            "bytes": [
+              "0x1200",
+              "0x1201",
+              "0x1202",
+              "0x1203",
+              "0x1204",
+              "0x1205",
+              "0x1206",
+              "0x1207",
+              "0x1208",
+              "0x1209",
+              "0x120a",
+              "0x120b",
+              "0x120c",
+              "0x120d",
+              "0x120e",
+              "0x120f"
+            ],
+            "matched": false,
+            "path": [
+              "0x4f0ec6",
+              "0x4f0ecc"
+            ]
+          }
+        ],
+        "joins": [],
+        "visited": 18
+      },
+      "target": "0x696cfa",
+      "typed": "43675c9298dc8101f98546b92206cf95a7e74d85c96a204aca5972221ebc821b",
+      "words": [
+        [
+          "0x4f0ec0",
+          "PUSH",
+          "51"
+        ],
+        [
+          "0x4f0ebd",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x4f0eb2",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x4f0ea4",
+          "FSTP",
+          "d95c2408"
+        ]
+      ]
+    },
+    "0x4f0fdd": {
+      "absolute": [],
+      "consumer": [
+        "0x4f0fe2",
+        "e809650b00",
+        "CALL",
+        "next call, no EAX use or proven later object identity"
+      ],
+      "delta": 0,
+      "holds": [],
+      "ingress": [],
+      "jump": [],
+      "out": "EAX+0x120",
+      "owner": "0x4f0e30",
+      "proof": {
+        "fld_inputs": {},
+        "owner_ret_pop": {
+          "0x4f1108": 24
+        },
+        "service_pop": 16
+      },
+      "raw": "a55ab76817465fb8ed3e3b3f023591dd38abd242387b46ffa0c0c3d1de48bb23",
+      "reservation": [
+        "0x4f0fc7",
+        "SUB ESP,12"
+      ],
+      "resume": "0x4f0fe2",
+      "scalar_inputs": [],
+      "selectors": "0804040404080808",
+      "start": "0x4f0faa",
+      "suffix": {
+        "cuts": [
+          [
+            "0x4f1036",
+            "stop",
+            "call-thunk"
+          ],
+          [
+            "0x5a6eef",
+            "service",
+            ""
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x5a74f7",
+            "overwrite"
+          ]
+        ],
+        "hazards": [],
+        "joins": [
+          [
+            "0x4f0fe2",
+            "0x5a74f0",
+            "0x4f0fe7"
+          ],
+          [
+            "0x5a7530",
+            "0x5a6dd0",
+            "0x5a7535"
+          ]
+        ],
+        "visited": 94
+      },
+      "target": "0x696cfa",
+      "typed": "b2bf35e5ef4a2ab0c79b07f1d03d4ed3a7d2801657d50c9a7fe7098cff414a3a",
+      "words": [
+        [
+          "0x4f0fdc",
+          "PUSH",
+          "50"
+        ],
+        [
+          "0x4f0fd9",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x4f0fd0",
+          "FST",
+          "d9542404"
+        ],
+        [
+          "0x4f0fca",
+          "MOVSS",
+          "f30f11442408"
+        ]
+      ]
+    },
+    "0x5023f7": {
+      "absolute": [],
+      "consumer": [
+        "0x50245c",
+        "894730",
+        "MOV",
+        "field write [EDI+0x30]"
+      ],
+      "delta": 0,
+      "holds": [],
+      "ingress": [],
+      "jump": [],
+      "out": "ESI+0xb0",
+      "owner": "0x501ad0",
+      "proof": {
+        "fld_inputs": {
+          "0x5023c5": "[ESP+0x2c]",
+          "0x5023d7": "[ESP+0x20]",
+          "0x5023e9": "[ESP+0x24]"
+        },
+        "owner_ret_pop": {
+          "0x502684": 8
+        },
+        "service_pop": 16
+      },
+      "raw": "d977d2824d20a6a475bdabbe5d4162002d9383cf0916027d944d4e9a856168e4",
+      "reservation": [
+        "0x5023b8",
+        "SUB ESP,12"
+      ],
+      "resume": "0x5023fc",
+      "scalar_inputs": [
+        "0x5023bb",
+        "0x5023c5",
+        "0x5023cd",
+        "0x5023d7",
+        "0x5023df",
+        "0x5023e9"
+      ],
+      "selectors": "040404040404040404040404040404080804",
+      "start": "0x502380",
+      "suffix": {
+        "cuts": [
+          [
+            "0x5025fd",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x50262a",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x502659",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x50270b",
+            "ret",
+            "c3"
+          ],
+          [
+            "0x5f5c79",
+            "stop",
+            "import:KERNEL32.dll!WaitForSingleObject"
+          ],
+          [
+            "0x694b98",
+            "owner break",
+            "0x695465"
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x50243e",
+            "overwrite"
+          ]
+        ],
+        "hazards": [],
+        "joins": [
+          [
+            "0x50248c",
+            "0x5f58b0",
+            "0x502491"
+          ],
+          [
+            "0x502493",
+            "0x5f6310",
+            "0x502498"
+          ],
+          [
+            "0x5025e8",
+            "0x401ae0",
+            "0x5025ed"
+          ],
+          [
+            "0x502615",
+            "0x401ae0",
+            "0x50261a"
+          ],
+          [
+            "0x502648",
+            "0x401ae0",
+            "0x50264d"
+          ],
+          [
+            "0x502679",
+            "0x694b8e",
+            "0x50267e"
+          ],
+          [
+            "0x502684",
+            "0x5026f5",
+            "0x5026fa"
+          ],
+          [
+            "0x5f634f",
+            "0x5f5c40",
+            "0x5f6354"
+          ]
+        ],
+        "visited": 188
+      },
+      "target": "0x696d18",
+      "typed": "89c6fce8d46326324f209649c1a305c7b0d5fde79f938b949f56152f60bd2313",
+      "words": [
+        [
+          "0x5023f6",
+          "PUSH",
+          "57"
+        ],
+        [
+          "0x5023ed",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x5023db",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x5023c9",
+          "FSTP",
+          "d95c2408"
+        ]
+      ]
+    },
+    "0x502cb1": {
+      "absolute": [],
+      "consumer": [
+        "0x502cbe",
+        "8d442410",
+        "LEA",
+        "local address"
+      ],
+      "delta": 32,
+      "holds": [],
+      "ingress": [],
+      "jump": [],
+      "out": "ESP+0x20 from 0x502ca0",
+      "owner": "0x502c60",
+      "proof": {
+        "earlier_memset_lea": "0x502c8d",
+        "fld_inputs": {
+          "0x502c99": "[EDI+0x8]",
+          "0x502ca4": "[EDI+0x4]",
+          "0x502cab": "[EDI+0x0]"
+        },
+        "later_pending_words": 0,
+        "local": [
+          "0x18",
+          "0x60"
+        ],
+        "out": [
+          "0x20",
+          "0x60"
+        ],
+        "owner_ret_pop": {
+          "0x502cca": 4
+        },
+        "saved": [
+          "0x502c69",
+          "0x502c70"
+        ],
+        "service_pop": 16,
+        "sub": "0x502c66"
+      },
+      "raw": "a7621bf129b56254af02f2e10598e0c3b3863ee9707ec8cc0c20c6289b15f125",
+      "reservation": [
+        "0x502c94",
+        "reuse cdecl 0x502c8b,0x502c91,0x502c93"
+      ],
+      "resume": "0x502cb6",
+      "scalar_inputs": [
+        "0x502c99",
+        "0x502ca4",
+        "0x502cab"
+      ],
+      "selectors": "08080808040404040404080804",
+      "start": "0x502c8b",
+      "suffix": {
+        "cuts": [
+          [
+            "0x502cc3",
+            "stop",
+            "not-near-direct-call"
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x502cbe",
+            "overwrite"
+          ]
+        ],
+        "hazards": [],
+        "joins": [],
+        "visited": 6
+      },
+      "target": "0x696cfa",
+      "typed": "37b645497ffdca4db236bee37ed811d6d93081c95300f887f1e2d7f01009b4b2",
+      "words": [
+        [
+          "0x502cb0",
+          "PUSH",
+          "51"
+        ],
+        [
+          "0x502cad",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x502ca7",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x502c9c",
+          "FSTP",
+          "d95c2408"
+        ]
+      ]
+    },
+    "0x50cc7a": {
+      "absolute": [],
+      "consumer": [
+        "0x50cc99",
+        "8d9424d8000000",
+        "LEA",
+        "local address after direct call"
+      ],
+      "delta": 228,
+      "holds": [],
+      "ingress": [],
+      "jump": [],
+      "out": "ESP+0xe4 from 0x50cc6b",
+      "owner": "0x50cae0",
+      "proof": {
+        "earlier_memset_lea": "0x50cc3c",
+        "fld_inputs": {
+          "0x50cc61": "[0x8ab970]"
+        },
+        "later_pending_words": 1,
+        "local": [
+          "0x20",
+          "0x168"
+        ],
+        "out": [
+          "0xe4",
+          "0x124"
+        ],
+        "owner_ret_pop": {
+          "0x50d1e6": 0
+        },
+        "saved": [
+          "0x50cafa",
+          "0x50cafb",
+          "0x50cafc",
+          "0x50cb04"
+        ],
+        "service_pop": 16,
+        "sub": "0x50caf4"
+      },
+      "raw": "8300e44949f8bf1cfe31139f255ad34afcaf339fc79a9875e01f0a809c882df0",
+      "reservation": [
+        "0x50cc5c",
+        "reuse cdecl 0x50cc15,0x50cc43,0x50cc44"
+      ],
+      "resume": "0x50cc7f",
+      "scalar_inputs": [
+        "0x50cc61"
+      ],
+      "selectors": "080404040404080804040408040404080808",
+      "start": "0x50cc15",
+      "suffix": {
+        "cuts": [
+          [
+            "0x50cca4",
+            "stop",
+            "call-thunk"
+          ],
+          [
+            "0x5a6eef",
+            "service",
+            ""
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x5a74f7",
+            "overwrite"
+          ]
+        ],
+        "hazards": [],
+        "joins": [
+          [
+            "0x50cc7f",
+            "0x5a74f0",
+            "0x50cc84"
+          ],
+          [
+            "0x5a7530",
+            "0x5a6dd0",
+            "0x5a7535"
+          ]
+        ],
+        "visited": 89
+      },
+      "target": "0x696d18",
+      "typed": "203f9a3820bfb0e173aad3dd0f8fe096f39eb93f96d1be04bc76f3ddb5479be3",
+      "words": [
+        [
+          "0x50cc79",
+          "PUSH",
+          "51"
+        ],
+        [
+          "0x50cc76",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x50cc72",
+          "FST",
+          "d9542404"
+        ],
+        [
+          "0x50cc67",
+          "FST",
+          "d9542408"
+        ]
+      ]
+    },
+    "0x5181a9": {
+      "absolute": [],
+      "consumer": [
+        "0x5181e6",
+        "89442470",
+        "MOV",
+        "field write +0x30"
+      ],
+      "delta": 80,
+      "holds": [],
+      "ingress": [],
+      "jump": [],
+      "out": "ESP+0x50 from 0x51819b",
+      "owner": "0x5180f0",
+      "proof": {
+        "fld_inputs": {
+          "0x518188": "[0x8b9084]"
+        },
+        "later_pending_words": 0,
+        "local": [
+          "0x1c",
+          "0x90"
+        ],
+        "out": [
+          "0x50",
+          "0x90"
+        ],
+        "owner_ret_pop": {
+          "0x518472": 8
+        },
+        "saved": [
+          "0x5180fc",
+          "0x518102",
+          "0x518103"
+        ],
+        "service_pop": 16,
+        "sub": "0x5180f6"
+      },
+      "raw": "741cad2c59ceb6bb8c571be26e0ecf99d5bdc75eabb95c66be92feb396c1f082",
+      "reservation": [
+        "0x518194",
+        "SUB ESP,12"
+      ],
+      "resume": "0x5181ae",
+      "scalar_inputs": [
+        "0x51819f"
+      ],
+      "selectors": "040404080804",
+      "start": "0x518188",
+      "suffix": {
+        "cuts": [
+          [
+            "0x40dcec",
+            "stop",
+            "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+          ],
+          [
+            "0x411ff8",
+            "stop",
+            "import:MSVCR80.dll!_aligned_malloc"
+          ],
+          [
+            "0x4c53f3",
+            "ret",
+            "c20800"
+          ],
+          [
+            "0x4d323c",
+            "stop",
+            "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+          ],
+          [
+            "0x4d624c",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d6278",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d62a4",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d62d0",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d62f7",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d6323",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d634a",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d6372",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d639a",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d63c2",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d63e9",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d6413",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d6665",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x518174",
+            "service",
+            ""
+          ],
+          [
+            "0x5a6eef",
+            "service",
+            ""
+          ],
+          [
+            "0x5de871",
+            "stop",
+            "call-thunk"
+          ],
+          [
+            "0x5de89a",
+            "stop",
+            "import:MSVCR80.dll!??0exception@std@@QAE@ABQBD@Z"
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x5181c0",
+            "overwrite"
+          ]
+        ],
+        "hazards": [],
+        "joins": [
+          [
+            "0x40e08a",
+            "0x40dfb0",
+            "0x40e08f"
+          ],
+          [
+            "0x4119a2",
+            "0x5410e0",
+            "0x4119a7"
+          ],
+          [
+            "0x411f8c",
+            "0x40dcc0",
+            "0x411f91"
+          ],
+          [
+            "0x4120cb",
+            "0x4ea120",
+            "0x4120d0"
+          ],
+          [
+            "0x4120ec",
+            "0x411980",
+            "0x4120f1"
+          ],
+          [
+            "0x412105",
+            "0x540f70",
+            "0x41210a"
+          ],
+          [
+            "0x41212c",
+            "0x4ea120",
+            "0x412131"
+          ],
+          [
+            "0x412141",
+            "0x40e060",
+            "0x412146"
+          ],
+          [
+            "0x412152",
+            "0x540f70",
+            "0x412157"
+          ],
+          [
+            "0x412f33",
+            "0x5410e0",
+            "0x412f38"
+          ],
+          [
+            "0x412f54",
+            "0x411f00",
+            "0x412f59"
+          ],
+          [
+            "0x42a324",
+            "0x412ef0",
+            "0x42a329"
+          ],
+          [
+            "0x4c53e4",
+            "0x5180f0",
+            "0x4c53e9"
+          ],
+          [
+            "0x4d4380",
+            "0x4d3210",
+            "0x4d4385"
+          ],
+          [
+            "0x4d43df",
+            "0x5de860",
+            "0x4d43e4"
+          ],
+          [
+            "0x4d44bb",
+            "0x59eb70",
+            "0x4d44c0"
+          ],
+          [
+            "0x4d44db",
+            "0x697e60",
+            "0x4d44e0"
+          ],
+          [
+            "0x4d44f1",
+            "0x581360",
+            "0x4d44f6"
+          ],
+          [
+            "0x4d451e",
+            "0x59eb70",
+            "0x4d4523"
+          ],
+          [
+            "0x4d452c",
+            "0x4d3b60",
+            "0x4d4531"
+          ],
+          [
+            "0x4d453c",
+            "0x581360",
+            "0x4d4541"
+          ],
+          [
+            "0x4d51c3",
+            "0x697a30",
+            "0x4d51c8"
+          ],
+          [
+            "0x4d51e4",
+            "0x4d4300",
+            "0x4d51e9"
+          ],
+          [
+            "0x4d5a44",
+            "0x4d5180",
+            "0x4d5a49"
+          ],
+          [
+            "0x4d6207",
+            "0x5a74f0",
+            "0x4d620c"
+          ],
+          [
+            "0x4d621c",
+            "0x5a74f0",
+            "0x4d6221"
+          ],
+          [
+            "0x4d6227",
+            "0x5a74f0",
+            "0x4d622c"
+          ],
+          [
+            "0x4d624e",
+            "0x5a74f0",
+            "0x4d6253"
+          ],
+          [
+            "0x4d627a",
+            "0x5a74f0",
+            "0x4d627f"
+          ],
+          [
+            "0x4d62a6",
+            "0x5a74f0",
+            "0x4d62ab"
+          ],
+          [
+            "0x4d62d2",
+            "0x5a74f0",
+            "0x4d62d7"
+          ],
+          [
+            "0x4d62f9",
+            "0x5a74f0",
+            "0x4d62fe"
+          ],
+          [
+            "0x4d6325",
+            "0x5a74f0",
+            "0x4d632a"
+          ],
+          [
+            "0x4d634c",
+            "0x5a74f0",
+            "0x4d6351"
+          ],
+          [
+            "0x4d6374",
+            "0x5a74f0",
+            "0x4d6379"
+          ],
+          [
+            "0x4d639c",
+            "0x5a74f0",
+            "0x4d63a1"
+          ],
+          [
+            "0x4d63c4",
+            "0x5a74f0",
+            "0x4d63c9"
+          ],
+          [
+            "0x4d63eb",
+            "0x5a74f0",
+            "0x4d63f0"
+          ],
+          [
+            "0x4d65ca",
+            "0x4d5a20",
+            "0x4d65cf"
+          ],
+          [
+            "0x4d65ec",
+            "0x4d5a20",
+            "0x4d65f1"
+          ],
+          [
+            "0x4d660e",
+            "0x4d5a20",
+            "0x4d6613"
+          ],
+          [
+            "0x4d6638",
+            "0x4d5a20",
+            "0x4d663d"
+          ],
+          [
+            "0x4d663d",
+            "0x5a74f0",
+            "0x4d6642"
+          ],
+          [
+            "0x4ea13e",
+            "0x5f8fb0",
+            "0x4ea143"
+          ],
+          [
+            "0x51812b",
+            "0x5a74f0",
+            "0x518130"
+          ],
+          [
+            "0x51814e",
+            "0x5a74f0",
+            "0x518153"
+          ],
+          [
+            "0x518166",
+            "0x42a300",
+            "0x51816b"
+          ],
+          [
+            "0x5181f8",
+            "0x5a74f0",
+            "0x5181fd"
+          ],
+          [
+            "0x51827a",
+            "0x4d61e0",
+            "0x51827f"
+          ],
+          [
+            "0x518439",
+            "0x5a74f0",
+            "0x51843e"
+          ],
+          [
+            "0x518472",
+            "0x4c53e4",
+            "0x4c53e9"
+          ],
+          [
+            "0x59eb8e",
+            "0x5f9240",
+            "0x59eb93"
+          ],
+          [
+            "0x5a7530",
+            "0x5a6dd0",
+            "0x5a7535"
+          ],
+          [
+            "0x697e82",
+            "0x697a30",
+            "0x697e87"
+          ]
+        ],
+        "visited": 4404
+      },
+      "target": "0x696d18",
+      "typed": "4a17018857f9907caea61dfdf744109ebc05338f39890508e3ec9d718c56abd1",
+      "words": [
+        [
+          "0x5181a8",
+          "PUSH",
+          "52"
+        ],
+        [
+          "0x5181a5",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x5181a1",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x518197",
+          "FST",
+          "d9542408"
+        ]
+      ]
+    },
+    "0x5182a2": {
+      "absolute": [],
+      "consumer": [
+        "0x5182df",
+        "894c2470",
+        "MOV",
+        "field write +0x30"
+      ],
+      "delta": 80,
+      "holds": [
+        "volatile read before kill"
+      ],
+      "ingress": [],
+      "jump": [
+        "0x51818e",
+        "0x518287"
+      ],
+      "out": "ESP+0x50 from 0x51828e",
+      "owner": "0x5180f0",
+      "proof": {
+        "fld_inputs": {
+          "0x518188": "[0x8b9084]",
+          "0x518298": "[0x8b9080]"
+        },
+        "later_pending_words": 0,
+        "local": [
+          "0x1c",
+          "0x90"
+        ],
+        "out": [
+          "0x50",
+          "0x90"
+        ],
+        "owner_ret_pop": {
+          "0x518472": 8
+        },
+        "saved": [
+          "0x5180fc",
+          "0x518102",
+          "0x518103"
+        ],
+        "service_pop": 16,
+        "sub": "0x5180f6"
+      },
+      "raw": "b50138e936b1ebc3df549eae88f3fb51cf862460e2dc57214ae86019a5974c7d",
+      "reservation": [
+        "0x518287",
+        "SUB ESP,12"
+      ],
+      "resume": "0x5182a7",
+      "scalar_inputs": [
+        "0x518292",
+        "0x518298"
+      ],
+      "selectors": "040404080804",
+      "start": "0x518188",
+      "suffix": {
+        "cuts": [
+          [
+            "0x40dcec",
+            "stop",
+            "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+          ],
+          [
+            "0x411ff8",
+            "stop",
+            "import:MSVCR80.dll!_aligned_malloc"
+          ],
+          [
+            "0x4b1dfc",
+            "stop",
+            "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+          ],
+          [
+            "0x4c53f3",
+            "ret",
+            "c20800"
+          ],
+          [
+            "0x4d323c",
+            "stop",
+            "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+          ],
+          [
+            "0x4d345b",
+            "stop",
+            "indirect-or-local-branch"
+          ],
+          [
+            "0x4d366a",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d3ccf",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d617a",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d61af",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d61ba",
+            "stop",
+            "call-thunk"
+          ],
+          [
+            "0x4d624c",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d6278",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d62a4",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d62d0",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d62f7",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d6323",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d634a",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d6372",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d639a",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d63c2",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d63e9",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d6413",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x4d6665",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x518174",
+            "service",
+            ""
+          ],
+          [
+            "0x5a6eef",
+            "service",
+            ""
+          ],
+          [
+            "0x5de815",
+            "stop",
+            "call-thunk"
+          ],
+          [
+            "0x5de83e",
+            "stop",
+            "import:MSVCR80.dll!??0exception@std@@QAE@ABQBD@Z"
+          ],
+          [
+            "0x5de871",
+            "stop",
+            "call-thunk"
+          ],
+          [
+            "0x5de89a",
+            "stop",
+            "import:MSVCR80.dll!??0exception@std@@QAE@ABQBD@Z"
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x5182d3",
+            "overwrite"
+          ]
+        ],
+        "hazards": [
+          {
+            "bytes": [
+              "0x1280",
+              "0x1281",
+              "0x1282",
+              "0x1283",
+              "0x1284",
+              "0x1285",
+              "0x1286",
+              "0x1287",
+              "0x1288",
+              "0x1289",
+              "0x128a",
+              "0x128b",
+              "0x128c",
+              "0x128d",
+              "0x128e",
+              "0x128f"
+            ],
+            "matched": false,
+            "path": [
+              "0x5182a7",
+              "0x5182ad",
+              "0x5182b3",
+              "0x5182b9",
+              "0x5182bd",
+              "0x5182c3",
+              "0x5182c9",
+              "0x5182cd",
+              "0x5182d3",
+              "0x5182d7",
+              "0x5182df",
+              "0x5182e3",
+              "0x5182e7",
+              "0x5182eb",
+              "0x5182f1",
+              "0x5a74f0",
+              "0x5a74f2",
+              "0x5a74f7",
+              "0x5a74fd",
+              "0x5a74fe",
+              "0x5a7503",
+              "0x5a7505",
+              "0x5a7506",
+              "0x5a750a",
+              "0x5a7510",
+              "0x5a7515",
+              "0x5a751b",
+              "0x5a7542",
+              "0x5a7547",
+              "0x5a754b",
+              "0x5a7552",
+              "0x5a7553",
+              "0x5a7556",
+              "0x5182f6",
+              "0x5182fc",
+              "0x518304",
+              "0x518309",
+              "0x51830c",
+              "0x51830f",
+              "0x518313",
+              "0x518316",
+              "0x51831b",
+              "0x51831d",
+              "0x518320",
+              "0x518322",
+              "0x518325",
+              "0x518328",
+              "0x51832a",
+              "0x51832e",
+              "0x518332",
+              "0x518335",
+              "0x51833b",
+              "0x51833e",
+              "0x518341",
+              "0x518345",
+              "0x518349",
+              "0x51834f",
+              "0x518353",
+              "0x518357",
+              "0x51835d",
+              "0x518360",
+              "0x518364",
+              "0x518368",
+              "0x51836c",
+              "0x51836d",
+              "0x518373",
+              "0x4d61e0",
+              "0x4d61e2",
+              "0x4d61e7",
+              "0x4d61ed",
+              "0x4d61ee",
+              "0x4d61f1",
+              "0x4d61f2",
+              "0x4d61f3",
+              "0x4d61f4",
+              "0x4d61f5",
+              "0x4d61fa",
+              "0x4d61fc",
+              "0x4d61fd",
+              "0x4d6201",
+              "0x4d6207",
+              "0x5a74f0",
+              "0x5a74f2",
+              "0x5a74f7",
+              "0x5a74fd",
+              "0x5a74fe",
+              "0x5a7503",
+              "0x5a7505",
+              "0x5a7506",
+              "0x5a750a",
+              "0x5a7510",
+              "0x5a7515",
+              "0x5a751b",
+              "0x5a7542",
+              "0x5a7547",
+              "0x5a754b",
+              "0x5a7552",
+              "0x5a7553",
+              "0x5a7556",
+              "0x4d620c",
+              "0x4d6212",
+              "0x4d6214",
+              "0x4d6216",
+              "0x4d66b1",
+              "0x4d66b5",
+              "0x4d66bc",
+              "0x4d66bd",
+              "0x4d66be",
+              "0x4d66bf",
+              "0x4d66c0",
+              "0x4d66c1",
+              "0x4d66c4",
+              "0x518378",
+              "0x51837b",
+              "0x518383",
+              "0x518385",
+              "0x518388",
+              "0x51838b",
+              "0x51838d",
+              "0x518390",
+              "0x518394",
+              "0x518398",
+              "0x51839e",
+              "0x5183a1",
+              "0x5183a4",
+              "0x5183a8",
+              "0x5183ac",
+              "0x5183b2",
+              "0x5183b6",
+              "0x5183ba",
+              "0x5183c0",
+              "0x5183c3",
+              "0x5183c7",
+              "0x5183cb",
+              "0x5183d1",
+              "0x5a74f0",
+              "0x5a74f2",
+              "0x5a74f7",
+              "0x5a74fd",
+              "0x5a74fe",
+              "0x5a7503",
+              "0x5a7505",
+              "0x5a7506",
+              "0x5a750a",
+              "0x5a7510",
+              "0x5a7515",
+              "0x5a751b",
+              "0x5a7542",
+              "0x5a7547",
+              "0x5a754b",
+              "0x5a7552",
+              "0x5a7553",
+              "0x5a7556",
+              "0x5183d6",
+              "0x5183de",
+              "0x5183e6",
+              "0x5183ec",
+              "0x5a74f0",
+              "0x5a74f2",
+              "0x5a74f7",
+              "0x5a74fd",
+              "0x5a74fe",
+              "0x5a7503",
+              "0x5a7505",
+              "0x5a7506",
+              "0x5a750a",
+              "0x5a7510",
+              "0x5a7515",
+              "0x5a751b",
+              "0x5a7542",
+              "0x5a7547",
+              "0x5a754b",
+              "0x5a7552",
+              "0x5a7553",
+              "0x5a7556",
+              "0x5183f1",
+              "0x5183f9",
+              "0x518401",
+              "0x518405",
+              "0x518406",
+              "0x51840c",
+              "0x518412",
+              "0x518416",
+              "0x518417",
+              "0x51841b",
+              "0x518421",
+              "0x518424",
+              "0x518425",
+              "0x51842b",
+              "0x518431",
+              "0x4d60f0",
+              "0x4d60f2",
+              "0x4d60f7",
+              "0x4d60fd",
+              "0x4d60fe",
+              "0x4d6101",
+              "0x4d6102",
+              "0x4d6103",
+              "0x4d6108",
+              "0x4d610a",
+              "0x4d610b",
+              "0x4d610f",
+              "0x4d6115",
+              "0x4d6117",
+              "0x4d611b",
+              "0x4d611f",
+              "0x4d6123",
+              "0x4d6127",
+              "0x4d612f",
+              "0x4d6133",
+              "0x4d6134",
+              "0x4d6138",
+              "0x4d3610",
+              "0x4d3611",
+              "0x5a74f0",
+              "0x5a74f2",
+              "0x5a74f7",
+              "0x5a74fd",
+              "0x5a74fe",
+              "0x5a7503",
+              "0x5a7505",
+              "0x5a7506",
+              "0x5a750a",
+              "0x5a7510",
+              "0x5a7515",
+              "0x5a751b",
+              "0x5a7542",
+              "0x5a7547",
+              "0x5a754b",
+              "0x5a7552",
+              "0x5a7553",
+              "0x5a7556",
+              "0x4d3616",
+              "0x4d3618",
+              "0x4d361e",
+              "0x4d38ac",
+              "0x4d38ad",
+              "0x4d613d",
+              "0x4d6141",
+              "0x4d6145",
+              "0x4d6149",
+              "0x4d614a",
+              "0x4d614b",
+              "0x4d614c",
+              "0x4d614d",
+              "0x4d5b90",
+              "0x4d5b93",
+              "0x4d5b9b",
+              "0x4d5ba1",
+              "0x4d5ba7"
+            ]
+          }
+        ],
+        "joins": [
+          [
+            "0x40e08a",
+            "0x40dfb0",
+            "0x40e08f"
+          ],
+          [
+            "0x4119a2",
+            "0x5410e0",
+            "0x4119a7"
+          ],
+          [
+            "0x411f8c",
+            "0x40dcc0",
+            "0x411f91"
+          ],
+          [
+            "0x4120cb",
+            "0x4ea120",
+            "0x4120d0"
+          ],
+          [
+            "0x4120ec",
+            "0x411980",
+            "0x4120f1"
+          ],
+          [
+            "0x412105",
+            "0x540f70",
+            "0x41210a"
+          ],
+          [
+            "0x41212c",
+            "0x4ea120",
+            "0x412131"
+          ],
+          [
+            "0x412141",
+            "0x40e060",
+            "0x412146"
+          ],
+          [
+            "0x412152",
+            "0x540f70",
+            "0x412157"
+          ],
+          [
+            "0x412f33",
+            "0x5410e0",
+            "0x412f38"
+          ],
+          [
+            "0x412f54",
+            "0x411f00",
+            "0x412f59"
+          ],
+          [
+            "0x42a324",
+            "0x412ef0",
+            "0x42a329"
+          ],
+          [
+            "0x4b23c2",
+            "0x4b1dd0",
+            "0x4b23c7"
+          ],
+          [
+            "0x4b242a",
+            "0x522140",
+            "0x4b242f"
+          ],
+          [
+            "0x4b2436",
+            "0x5de800",
+            "0x4b243b"
+          ],
+          [
+            "0x4b2532",
+            "0x4ea150",
+            "0x4b2537"
+          ],
+          [
+            "0x4b2560",
+            "0x4ec3b0",
+            "0x4b2565"
+          ],
+          [
+            "0x4b2576",
+            "0x4e7640",
+            "0x4b257b"
+          ],
+          [
+            "0x4b25a5",
+            "0x4ea150",
+            "0x4b25aa"
+          ],
+          [
+            "0x4b25b6",
+            "0x4d3ba0",
+            "0x4b25bb"
+          ],
+          [
+            "0x4b25c3",
+            "0x4e7640",
+            "0x4b25c8"
+          ],
+          [
+            "0x4b28eb",
+            "0x4b2320",
+            "0x4b28f0"
+          ],
+          [
+            "0x4b29df",
+            "0x4e8980",
+            "0x4b29e4"
+          ],
+          [
+            "0x4b2a03",
+            "0x4b28a0",
+            "0x4b2a08"
+          ],
+          [
+            "0x4c53e4",
+            "0x5180f0",
+            "0x4c53e9"
+          ],
+          [
+            "0x4d3611",
+            "0x5a74f0",
+            "0x4d3616"
+          ],
+          [
+            "0x4d3627",
+            "0x5a74f0",
+            "0x4d362c"
+          ],
+          [
+            "0x4d3655",
+            "0x5a74f0",
+            "0x4d365a"
+          ],
+          [
+            "0x4d3bc2",
+            "0x4d3500",
+            "0x4d3bc7"
+          ],
+          [
+            "0x4d3ca8",
+            "0x4d3450",
+            "0x4d3cad"
+          ],
+          [
+            "0x4d3cb9",
+            "0x5a74f0",
+            "0x4d3cbe"
+          ],
+          [
+            "0x4d4380",
+            "0x4d3210",
+            "0x4d4385"
+          ],
+          [
+            "0x4d43df",
+            "0x5de860",
+            "0x4d43e4"
+          ],
+          [
+            "0x4d44bb",
+            "0x59eb70",
+            "0x4d44c0"
+          ],
+          [
+            "0x4d44db",
+            "0x697e60",
+            "0x4d44e0"
+          ],
+          [
+            "0x4d44f1",
+            "0x581360",
+            "0x4d44f6"
+          ],
+          [
+            "0x4d451e",
+            "0x59eb70",
+            "0x4d4523"
+          ],
+          [
+            "0x4d452c",
+            "0x4d3b60",
+            "0x4d4531"
+          ],
+          [
+            "0x4d453c",
+            "0x581360",
+            "0x4d4541"
+          ],
+          [
+            "0x4d51c3",
+            "0x697a30",
+            "0x4d51c8"
+          ],
+          [
+            "0x4d51e4",
+            "0x4d4300",
+            "0x4d51e9"
+          ],
+          [
+            "0x4d59b3",
+            "0x4b2980",
+            "0x4d59b8"
+          ],
+          [
+            "0x4d5a44",
+            "0x4d5180",
+            "0x4d5a49"
+          ],
+          [
+            "0x4d5d33",
+            "0x4d5980",
+            "0x4d5d38"
+          ],
+          [
+            "0x4d5d68",
+            "0x4d5980",
+            "0x4d5d6d"
+          ],
+          [
+            "0x4d5d99",
+            "0x4d5980",
+            "0x4d5d9e"
+          ],
+          [
+            "0x4d5dca",
+            "0x4d5980",
+            "0x4d5dcf"
+          ],
+          [
+            "0x4d6138",
+            "0x4d3610",
+            "0x4d613d"
+          ],
+          [
+            "0x4d614d",
+            "0x4d5b90",
+            "0x4d6152"
+          ],
+          [
+            "0x4d6155",
+            "0x5a74f0",
+            "0x4d615a"
+          ],
+          [
+            "0x4d6180",
+            "0x4d3ca0",
+            "0x4d6185"
+          ],
+          [
+            "0x4d6185",
+            "0x5a74f0",
+            "0x4d618a"
+          ],
+          [
+            "0x4d6207",
+            "0x5a74f0",
+            "0x4d620c"
+          ],
+          [
+            "0x4d621c",
+            "0x5a74f0",
+            "0x4d6221"
+          ],
+          [
+            "0x4d6227",
+            "0x5a74f0",
+            "0x4d622c"
+          ],
+          [
+            "0x4d624e",
+            "0x5a74f0",
+            "0x4d6253"
+          ],
+          [
+            "0x4d627a",
+            "0x5a74f0",
+            "0x4d627f"
+          ],
+          [
+            "0x4d62a6",
+            "0x5a74f0",
+            "0x4d62ab"
+          ],
+          [
+            "0x4d62d2",
+            "0x5a74f0",
+            "0x4d62d7"
+          ],
+          [
+            "0x4d62f9",
+            "0x5a74f0",
+            "0x4d62fe"
+          ],
+          [
+            "0x4d6325",
+            "0x5a74f0",
+            "0x4d632a"
+          ],
+          [
+            "0x4d634c",
+            "0x5a74f0",
+            "0x4d6351"
+          ],
+          [
+            "0x4d6374",
+            "0x5a74f0",
+            "0x4d6379"
+          ],
+          [
+            "0x4d639c",
+            "0x5a74f0",
+            "0x4d63a1"
+          ],
+          [
+            "0x4d63c4",
+            "0x5a74f0",
+            "0x4d63c9"
+          ],
+          [
+            "0x4d63eb",
+            "0x5a74f0",
+            "0x4d63f0"
+          ],
+          [
+            "0x4d65ca",
+            "0x4d5a20",
+            "0x4d65cf"
+          ],
+          [
+            "0x4d65ec",
+            "0x4d5a20",
+            "0x4d65f1"
+          ],
+          [
+            "0x4d660e",
+            "0x4d5a20",
+            "0x4d6613"
+          ],
+          [
+            "0x4d6638",
+            "0x4d5a20",
+            "0x4d663d"
+          ],
+          [
+            "0x4d663d",
+            "0x5a74f0",
+            "0x4d6642"
+          ],
+          [
+            "0x4ea13e",
+            "0x5f8fb0",
+            "0x4ea143"
+          ],
+          [
+            "0x4ea16e",
+            "0x5223b0",
+            "0x4ea173"
+          ],
+          [
+            "0x4ec3d2",
+            "0x4e8980",
+            "0x4ec3d7"
+          ],
+          [
+            "0x51812b",
+            "0x5a74f0",
+            "0x518130"
+          ],
+          [
+            "0x51814e",
+            "0x5a74f0",
+            "0x518153"
+          ],
+          [
+            "0x518166",
+            "0x42a300",
+            "0x51816b"
+          ],
+          [
+            "0x5182f1",
+            "0x5a74f0",
+            "0x5182f6"
+          ],
+          [
+            "0x518373",
+            "0x4d61e0",
+            "0x518378"
+          ],
+          [
+            "0x5183d1",
+            "0x5a74f0",
+            "0x5183d6"
+          ],
+          [
+            "0x5183ec",
+            "0x5a74f0",
+            "0x5183f1"
+          ],
+          [
+            "0x518431",
+            "0x4d60f0",
+            "0x518436"
+          ],
+          [
+            "0x518439",
+            "0x5a74f0",
+            "0x51843e"
+          ],
+          [
+            "0x518472",
+            "0x4c53e4",
+            "0x4c53e9"
+          ],
+          [
+            "0x59eb8e",
+            "0x5f9240",
+            "0x59eb93"
+          ],
+          [
+            "0x5a7530",
+            "0x5a6dd0",
+            "0x5a7535"
+          ],
+          [
+            "0x697e82",
+            "0x697a30",
+            "0x697e87"
+          ]
+        ],
+        "visited": 7897
+      },
+      "target": "0x696d18",
+      "typed": "6796909f52429e3b32764909c11fc8a2112416ae5d119abcc759861333f69e00",
+      "words": [
+        [
+          "0x5182a1",
+          "PUSH",
+          "50"
+        ],
+        [
+          "0x51829e",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x518294",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x51828a",
+          "FSTP",
+          "d95c2408"
+        ]
+      ]
+    },
+    "0x51a208": {
+      "absolute": [],
+      "consumer": [
+        "0x51a20d",
+        "f30f1045a0",
+        "MOVSS",
+        "field read +0x30 EBP-relative"
+      ],
+      "delta": 0,
+      "holds": [
+        "EBP-0x90, no proven ESP relation across 0x51a166 indirect call"
+      ],
+      "ingress": [],
+      "jump": [],
+      "out": "EBP-0x90, no proven ESP relation across 0x51a166 indirect call",
+      "owner": "0x519fd0",
+      "proof": {
+        "fld_inputs": {
+          "0x51a1f3": "[EBP+-0x20]"
+        },
+        "owner_ret_pop": {
+          "0x51a2fd": 8
+        },
+        "service_pop": 16
+      },
+      "raw": "840fb6657f6a53a413aa541d7683cb403f6683aad3ec75a39833a3a237a40af9",
+      "reservation": [
+        "0x51a1ee",
+        "reuse cdecl 0x51a1c5,0x51a1e2,0x51a1e8"
+      ],
+      "resume": "0x51a20d",
+      "scalar_inputs": [
+        "0x51a1f3"
+      ],
+      "selectors": "08040808040804040404080804",
+      "start": "0x51a1c5",
+      "suffix": {
+        "cuts": [
+          [
+            "0x51a24d",
+            "stop",
+            "not-near-direct-call"
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x51a217",
+            "overwrite"
+          ]
+        ],
+        "hazards": [],
+        "joins": [],
+        "visited": 16
+      },
+      "target": "0x696d18",
+      "typed": "a6cdeca1ae49c60f383aaa9a7c373e08b073eefabadf9aa8c8a3486d72bb0c39",
+      "words": [
+        [
+          "0x51a207",
+          "PUSH",
+          "51"
+        ],
+        [
+          "0x51a204",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x51a200",
+          "FST",
+          "d9542404"
+        ],
+        [
+          "0x51a1f6",
+          "FST",
+          "d9542408"
+        ]
+      ]
+    },
+    "0x5226c1": {
+      "absolute": [],
+      "consumer": [
+        "0x5226ca",
+        "8d4c2434",
+        "LEA",
+        "local address"
+      ],
+      "delta": 64,
+      "holds": [],
+      "ingress": [],
+      "jump": [],
+      "out": "ESP+0x40 from 0x5226a7",
+      "owner": "0x5225c0",
+      "proof": {
+        "fld_inputs": {},
+        "later_pending_words": 1,
+        "local": [
+          "0x1c",
+          "0xc0"
+        ],
+        "out": [
+          "0x40",
+          "0x80"
+        ],
+        "owner_ret_pop": {
+          "0x5228a7": 28,
+          "0x5228bb": 28,
+          "0x5228c6": 28
+        },
+        "saved": [
+          "0x5225cc",
+          "0x5225cd",
+          "0x5225d5"
+        ],
+        "service_pop": 16,
+        "sub": "0x5225c6"
+      },
+      "raw": "3f81d366c894c957955dd7927d63e9bce338633ba6558b1cfe02ff5a29f14e98",
+      "reservation": [
+        "0x5226a4",
+        "SUB ESP,12"
+      ],
+      "resume": "0x5226c6",
+      "scalar_inputs": [
+        "0x5226ab"
+      ],
+      "selectors": "080404040404080804",
+      "start": "0x52269a",
+      "suffix": {
+        "cuts": [
+          [
+            "0x5226d2",
+            "stop",
+            "call-thunk"
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x5226c6",
+            "overwrite"
+          ]
+        ],
+        "hazards": [],
+        "joins": [],
+        "visited": 7
+      },
+      "target": "0x696d18",
+      "typed": "a84657a2f53db06cf8a1f0d00a270decf5aea5beb6e8e319de841548530b1188",
+      "words": [
+        [
+          "0x5226c0",
+          "PUSH",
+          "52"
+        ],
+        [
+          "0x5226bd",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x5226b9",
+          "FST",
+          "d9542404"
+        ],
+        [
+          "0x5226b5",
+          "FST",
+          "d9542408"
+        ]
+      ]
+    },
+    "0x5226ee": {
+      "absolute": [],
+      "consumer": [
+        "0x5226f7",
+        "8d4c2474",
+        "LEA",
+        "local address"
+      ],
+      "delta": 128,
+      "holds": [],
+      "ingress": [],
+      "jump": [],
+      "out": "ESP+0x80 from 0x5226e2",
+      "owner": "0x5225c0",
+      "proof": {
+        "fld_inputs": {
+          "0x5226d7": "[ESP+0x1c]"
+        },
+        "later_pending_words": 1,
+        "local": [
+          "0x1c",
+          "0xc0"
+        ],
+        "out": [
+          "0x80",
+          "0xc0"
+        ],
+        "owner_ret_pop": {
+          "0x5228a7": 28,
+          "0x5228bb": 28,
+          "0x5228c6": 28
+        },
+        "saved": [
+          "0x5225cc",
+          "0x5225cd",
+          "0x5225d5"
+        ],
+        "service_pop": 16,
+        "sub": "0x5225c6"
+      },
+      "raw": "9dc7ca3b2bf7951f6f17a1c52b6f5530ecb348b29e5f6356687576ad2f8eb064",
+      "reservation": [
+        "0x5226db",
+        "SUB ESP,12"
+      ],
+      "resume": "0x5226f3",
+      "scalar_inputs": [],
+      "selectors": "04040404080804",
+      "start": "0x5226d7",
+      "suffix": {
+        "cuts": [
+          [
+            "0x5226ff",
+            "stop",
+            "call-thunk"
+          ]
+        ],
+        "first_eax": [],
+        "hazards": [],
+        "joins": [],
+        "visited": 7
+      },
+      "target": "0x696d18",
+      "typed": "848359e01e7dd6cb7ca37799b43a590277aef822acab6d8b3e4fa5ec056a136a",
+      "words": [
+        [
+          "0x5226ed",
+          "PUSH",
+          "50"
+        ],
+        [
+          "0x5226ea",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x5226e6",
+          "FST",
+          "d9542404"
+        ],
+        [
+          "0x5226de",
+          "FST",
+          "d9542408"
+        ]
+      ]
+    },
+    "0x52861d": {
+      "absolute": [],
+      "consumer": [
+        "0x528627",
+        "8d542474",
+        "LEA",
+        "local address"
+      ],
+      "delta": 128,
+      "holds": [],
+      "ingress": [],
+      "jump": [],
+      "out": "ESP+0x80 from 0x5285fd",
+      "owner": "0x528540",
+      "proof": {
+        "earlier_memset_lea": "0x5285a1",
+        "fld_inputs": {
+          "0x5285f5": "[ESP+0x38]",
+          "0x528605": "[ESP+0x34]",
+          "0x528611": "[ESP+0x30]"
+        },
+        "later_pending_words": 1,
+        "local": [
+          "0x1c",
+          "0xc0"
+        ],
+        "out": [
+          "0x80",
+          "0xc0"
+        ],
+        "owner_ret_pop": {
+          "0x528650": 4
+        },
+        "saved": [
+          "0x52854c",
+          "0x528553",
+          "0x528554"
+        ],
+        "service_pop": 16,
+        "sub": "0x528546"
+      },
+      "raw": "3b44ed8d2904f18dacf150ffc77dd9e0cb1f7410a569dd9086248e59b49252ea",
+      "reservation": [
+        "0x5285f0",
+        "reuse cdecl 0x528598,0x52859c,0x5285a7"
+      ],
+      "resume": "0x528622",
+      "scalar_inputs": [
+        "0x5285f5",
+        "0x5285f9",
+        "0x528605",
+        "0x528609",
+        "0x528611",
+        "0x528615"
+      ],
+      "selectors": "040808040804040404040404040404080404040404040404040808",
+      "start": "0x528594",
+      "suffix": {
+        "cuts": [
+          [
+            "0x52862f",
+            "stop",
+            "call-thunk"
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x52862c",
+            "overwrite"
+          ]
+        ],
+        "hazards": [],
+        "joins": [],
+        "visited": 7
+      },
+      "target": "0x696d18",
+      "typed": "0026ff3120d1ba8e2207ce2e411a953038b446f5843c6f06cf305a5f8b2c5f66",
+      "words": [
+        [
+          "0x52861c",
+          "PUSH",
+          "50"
+        ],
+        [
+          "0x528619",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x52860d",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x528601",
+          "FSTP",
+          "d95c2408"
+        ]
+      ]
+    },
+    "0x528771": {
+      "absolute": [],
+      "consumer": [
+        "0x528784",
+        "8d542410",
+        "LEA",
+        "conditional local address"
+      ],
+      "delta": 32,
+      "holds": [],
+      "ingress": [],
+      "jump": [],
+      "out": "ESP+0x20 from 0x52875d",
+      "owner": "0x528710",
+      "proof": {
+        "earlier_memset_lea": "0x528741",
+        "fld_inputs": {
+          "0x528755": "[ESP+0x18]",
+          "0x528761": "[ESP+0x14]",
+          "0x528769": "[ESP+0x10]"
+        },
+        "later_pending_words": 0,
+        "local": [
+          "0x14",
+          "0x60"
+        ],
+        "out": [
+          "0x20",
+          "0x60"
+        ],
+        "owner_ret_pop": {
+          "0x52878f": 0
+        },
+        "saved": [
+          "0x528719"
+        ],
+        "service_pop": 16,
+        "sub": "0x528716"
+      },
+      "raw": "fead0bbdb9b9675f40992aed08e1d8fd6f2baf78d5c5f66105d5139e92b13b22",
+      "reservation": [
+        "0x528750",
+        "reuse cdecl 0x52873b,0x528745,0x528747"
+      ],
+      "resume": "0x528776",
+      "scalar_inputs": [
+        "0x528755",
+        "0x528761",
+        "0x528769"
+      ],
+      "selectors": "08040808040408040404040404080804",
+      "start": "0x52873b",
+      "suffix": {
+        "cuts": [
+          [
+            "0x528789",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x52878f",
+            "ret",
+            "c3"
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x52877f",
+            "overwrite"
+          ]
+        ],
+        "hazards": [],
+        "joins": [],
+        "visited": 12
+      },
+      "target": "0x696cfa",
+      "typed": "c73bd3ae619bcc408619d652402bee7e9f85271b80388224b147618d17e0b666",
+      "words": [
+        [
+          "0x528770",
+          "PUSH",
+          "52"
+        ],
+        [
+          "0x52876d",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x528765",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x528759",
+          "FSTP",
+          "d95c2408"
+        ]
+      ]
+    },
+    "0x528f2b": {
+      "absolute": [],
+      "consumer": [
+        "0x528fc3",
+        "8d8c2490000000",
+        "LEA",
+        "local address after second retained affine"
+      ],
+      "delta": 160,
+      "holds": [],
+      "ingress": [],
+      "jump": [],
+      "out": "ESP+0xa0 from 0x528f1c",
+      "owner": "0x528e50",
+      "proof": {
+        "earlier_memset_lea": "0x528eeb",
+        "fld_inputs": {
+          "0x528f14": "[ESP+0x20]"
+        },
+        "later_pending_words": 0,
+        "local": [
+          "0x1c",
+          "0xe0"
+        ],
+        "out": [
+          "0xa0",
+          "0xe0"
+        ],
+        "owner_ret_pop": {
+          "0x5290a0": 8
+        },
+        "saved": [
+          "0x528e5c",
+          "0x528e5d",
+          "0x528e65"
+        ],
+        "service_pop": 16,
+        "sub": "0x528e56"
+      },
+      "raw": "3d7470507f8f71b071dd71c7c23d1a0f2a58cfa2faa153e6f8fc2e752b614948",
+      "reservation": [
+        "0x528efb",
+        "reuse cdecl 0x528ee9,0x528ef2,0x528ef4"
+      ],
+      "resume": "0x528f30",
+      "scalar_inputs": [
+        "0x528f08",
+        "0x528f14"
+      ],
+      "selectors": "0808080408040404040404080808",
+      "start": "0x528ee9",
+      "suffix": {
+        "cuts": [
+          [
+            "0x528f39",
+            "service",
+            ""
+          ]
+        ],
+        "first_eax": [],
+        "hazards": [],
+        "joins": [],
+        "visited": 5
+      },
+      "target": "0x696d18",
+      "typed": "31c74335ce33e895bb8baeaa302f414f624773283c9c86987caa42772daeb53b",
+      "words": [
+        [
+          "0x528f2a",
+          "PUSH",
+          "51"
+        ],
+        [
+          "0x528f27",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x528f23",
+          "FST",
+          "d9542404"
+        ],
+        [
+          "0x528f18",
+          "FST",
+          "d9542408"
+        ]
+      ]
+    },
+    "0x528fbe": {
+      "absolute": [],
+      "consumer": [
+        "0x528fcb",
+        "8d542454",
+        "LEA",
+        "local address"
+      ],
+      "delta": 96,
+      "holds": [],
+      "ingress": [],
+      "jump": [],
+      "out": "ESP+0x60 from 0x528fb6",
+      "owner": "0x528e50",
+      "proof": {
+        "earlier_memset_lea": "0x528f32",
+        "fld_inputs": {
+          "0x528f92": "[ESP+0x38]",
+          "0x528fa4": "[ESP+0x34]",
+          "0x528fb2": "[ESP+0x30]"
+        },
+        "later_pending_words": 1,
+        "local": [
+          "0x1c",
+          "0xe0"
+        ],
+        "out": [
+          "0x60",
+          "0xa0"
+        ],
+        "owner_ret_pop": {
+          "0x5290a0": 8
+        },
+        "saved": [
+          "0x528e5c",
+          "0x528e5d",
+          "0x528e65"
+        ],
+        "service_pop": 16,
+        "sub": "0x528e56"
+      },
+      "raw": "775cfd7f762909a233b7db92dbc26d1abf1dcb9f48c7e807b609dd7508857187",
+      "reservation": [
+        "0x528f39",
+        "reuse cdecl 0x528f30,0x528f36,0x528f38"
+      ],
+      "resume": "0x528fc3",
+      "scalar_inputs": [
+        "0x528f4c",
+        "0x528f5e",
+        "0x528f64",
+        "0x528f6a",
+        "0x528f6e",
+        "0x528f72",
+        "0x528f81",
+        "0x528f88",
+        "0x528f92",
+        "0x528f9a",
+        "0x528fa4",
+        "0x528fb2"
+      ],
+      "selectors": "080808080404040404040404040404040404040808",
+      "start": "0x528f30",
+      "suffix": {
+        "cuts": [
+          [
+            "0x528fd3",
+            "stop",
+            "call-thunk"
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x528fd0",
+            "overwrite"
+          ]
+        ],
+        "hazards": [],
+        "joins": [],
+        "visited": 7
+      },
+      "target": "0x696cfa",
+      "typed": "9310213a0c0576ac66633ada45e4bfa1be1a217818152360bc75fceebc4bd3f0",
+      "words": [
+        [
+          "0x528fbd",
+          "PUSH",
+          "50"
+        ],
+        [
+          "0x528fba",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x528fa8",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x528f96",
+          "FSTP",
+          "d95c2408"
+        ]
+      ]
+    },
+    "0x5686e7": {
+      "absolute": [
+        [
+          "0x27b5",
+          "0x5686e8"
+        ]
+      ],
+      "consumer": [
+        "0x56871a",
+        "8d9424a0000000",
+        "LEA",
+        "local address following retained rotation"
+      ],
+      "delta": 176,
+      "holds": [
+        "overlapping absolute word"
+      ],
+      "ingress": [],
+      "jump": [],
+      "out": "ESP+0xb0 from 0x5686bf",
+      "owner": "0x568630",
+      "proof": {
+        "earlier_memset_lea": "0x5686b0",
+        "fld_inputs": {
+          "0x5686c6": "[ESP+0x94]",
+          "0x5686d1": "[ESP+0x90]",
+          "0x5686dc": "[ESP+0x8c]"
+        },
+        "later_pending_words": 0,
+        "local": [
+          "0x1c",
+          "0x130"
+        ],
+        "out": [
+          "0xb0",
+          "0xf0"
+        ],
+        "owner_ret_pop": {
+          "0x568671": 0,
+          "0x5688c3": 0
+        },
+        "saved": [
+          "0x56863c",
+          "0x56863d",
+          "0x568645"
+        ],
+        "service_pop": 16,
+        "sub": "0x568636"
+      },
+      "raw": "94d481013195b714452f4172bab977deee80b0eecc4755d485caa5a42dd6abaa",
+      "reservation": [
+        "0x5686ba",
+        "reuse cdecl 0x5686ae,0x5686b7,0x5686b9"
+      ],
+      "resume": "0x5686ec",
+      "scalar_inputs": [
+        "0x5686c6",
+        "0x5686d1",
+        "0x5686dc"
+      ],
+      "selectors": "08080808040404040404080808",
+      "start": "0x5686ae",
+      "suffix": {
+        "cuts": [
+          [
+            "0x5686f8",
+            "service",
+            ""
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x5686ee",
+            "overwrite"
+          ]
+        ],
+        "hazards": [],
+        "joins": [],
+        "visited": 5
+      },
+      "target": "0x696cfa",
+      "typed": "f8fe380475a82ca158eb26fdd4efa7e5fe0533e1e3f09fba1a7200e2457e2e8a",
+      "words": [
+        [
+          "0x5686e6",
+          "PUSH",
+          "52"
+        ],
+        [
+          "0x5686e3",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x5686d8",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x5686cd",
+          "FSTP",
+          "d95c2408"
+        ]
+      ]
+    },
+    "0x5b42e6": {
+      "absolute": [],
+      "consumer": [
+        "0x5b42f7",
+        "8d442450",
+        "LEA",
+        "local address following retained multiply"
+      ],
+      "delta": 96,
+      "holds": [],
+      "ingress": [],
+      "jump": [],
+      "out": "ESP+0x60 from 0x5b42da",
+      "owner": "0x5b4270",
+      "proof": {
+        "earlier_memset_lea": "0x5b42c4",
+        "fld_inputs": {
+          "0x5b42d0": "[0xa115c0]"
+        },
+        "later_pending_words": 0,
+        "local": [
+          "0x14",
+          "0xa0"
+        ],
+        "out": [
+          "0x60",
+          "0xa0"
+        ],
+        "owner_ret_pop": {
+          "0x5b4307": 8
+        },
+        "saved": [
+          "0x5b427c"
+        ],
+        "service_pop": 16,
+        "sub": "0x5b4276"
+      },
+      "raw": "8d543be8b44e92ef1c21553e2fcc19749665c5508b877b887cc39749043f8738",
+      "reservation": [
+        "0x5b42cb",
+        "reuse cdecl 0x5b42c2,0x5b42c8,0x5b42ca"
+      ],
+      "resume": "0x5b42eb",
+      "scalar_inputs": [
+        "0x5b42d0"
+      ],
+      "selectors": "080808080404040808",
+      "start": "0x5b42c2",
+      "suffix": {
+        "cuts": [
+          [
+            "0x5b42f2",
+            "stop",
+            "call-thunk"
+          ]
+        ],
+        "first_eax": [],
+        "hazards": [],
+        "joins": [],
+        "visited": 5
+      },
+      "target": "0x696d18",
+      "typed": "55de7927b5ae4858578f0bfd009b6be138651c51f183ef43e5c242d9dcb7705e",
+      "words": [
+        [
+          "0x5b42e5",
+          "PUSH",
+          "51"
+        ],
+        [
+          "0x5b42e2",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x5b42de",
+          "FST",
+          "d9542404"
+        ],
+        [
+          "0x5b42d6",
+          "FST",
+          "d9542408"
+        ]
+      ]
+    },
+    "0x6bda07": {
+      "absolute": [],
+      "consumer": [
+        "0x6bda3f",
+        "89542474",
+        "MOV",
+        "field write +0x30"
+      ],
+      "delta": 84,
+      "holds": [
+        "volatile read before kill"
+      ],
+      "ingress": [],
+      "jump": [],
+      "out": "ESP+0x54 from 0x6bd9ef",
+      "owner": "0x6bd870",
+      "proof": {
+        "earlier_memset_lea": "0x6bd9d9",
+        "fld_inputs": {
+          "0x6bd9e5": "[0x8ab96c]",
+          "0x6bd9f3": "[0x8b3574]",
+          "0x6bd9fd": "[0x8cf2f0]"
+        },
+        "later_pending_words": 0,
+        "local": [
+          "0x20",
+          "0x98"
+        ],
+        "out": [
+          "0x54",
+          "0x94"
+        ],
+        "owner_ret_pop": {
+          "0x6bdb69": 4
+        },
+        "saved": [
+          "0x6bd887",
+          "0x6bd888",
+          "0x6bd889",
+          "0x6bd891"
+        ],
+        "service_pop": 16,
+        "sub": "0x6bd884"
+      },
+      "raw": "f19100f144767946a8b0fb3d6b62d7033acd4787be9ed85d43a7d3cc34001e2e",
+      "reservation": [
+        "0x6bd9e0",
+        "reuse cdecl 0x6bd9d7,0x6bd9dd,0x6bd9df"
+      ],
+      "resume": "0x6bda0c",
+      "scalar_inputs": [
+        "0x6bd9e5",
+        "0x6bd9f3",
+        "0x6bd9fd"
+      ],
+      "selectors": "080808080404040808",
+      "start": "0x6bd9d7",
+      "suffix": {
+        "cuts": [
+          [
+            "0x6bda77",
+            "service",
+            ""
+          ],
+          [
+            "0x6bdd03",
+            "ret",
+            "c3"
+          ],
+          [
+            "0x6bdd15",
+            "ret",
+            "c3"
+          ],
+          [
+            "0x6bde3c",
+            "ret",
+            "c3"
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x6bda29",
+            "overwrite"
+          ]
+        ],
+        "hazards": [
+          {
+            "bytes": [
+              "0x1200",
+              "0x1201",
+              "0x1202",
+              "0x1203",
+              "0x1204",
+              "0x1205",
+              "0x1206",
+              "0x1207",
+              "0x1208",
+              "0x1209",
+              "0x120a",
+              "0x120b",
+              "0x120c",
+              "0x120d",
+              "0x120e",
+              "0x120f"
+            ],
+            "matched": false,
+            "path": [
+              "0x6bda0c",
+              "0x6bda0e"
+            ]
+          }
+        ],
+        "joins": [
+          [
+            "0x6bdb69",
+            "0x6bdce8",
+            "0x6bdced"
+          ],
+          [
+            "0x6bdb69",
+            "0x6bde28",
+            "0x6bde2d"
+          ]
+        ],
+        "visited": 54
+      },
+      "target": "0x696d18",
+      "typed": "77cc6f58dacc9e342c107ba8efdce59b27856ec54bd5005f40ef3fb273d5c560",
+      "words": [
+        [
+          "0x6bda06",
+          "PUSH",
+          "51"
+        ],
+        [
+          "0x6bda03",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x6bd9f9",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x6bd9eb",
+          "FSTP",
+          "d95c2408"
+        ]
+      ]
+    },
+    "0x6c2511": {
+      "absolute": [],
+      "consumer": null,
+      "delta": 0,
+      "holds": [
+        "unowned"
+      ],
+      "ingress": [],
+      "jump": [],
+      "out": "unowned",
+      "owner": "0x0",
+      "proof": {
+        "fld_inputs": {
+          "0x6c24ed": "[ESP+0x24]",
+          "0x6c2501": "[ESP+0x20]",
+          "0x6c2509": "[ESP+0x1c]"
+        },
+        "owner_ret_pop": {},
+        "service_pop": 16
+      },
+      "raw": "179a5cc40bce31610b0c7dd94088f076354b0a27f19f27e1c3278aac21283f27",
+      "reservation": [
+        "0x6c24e4",
+        "SUB ESP,12"
+      ],
+      "resume": "0x6c2516",
+      "scalar_inputs": [
+        "0x6c24ed",
+        "0x6c2501",
+        "0x6c2509"
+      ],
+      "selectors": "0404040404040404080804",
+      "start": "0x6c24e4",
+      "target": "0x696cfa",
+      "typed": "95499add9b1abd49fccb73476bc53e2f6ffa45466c37ad0d5eb58d401971715a",
+      "words": [
+        [
+          "0x6c2510",
+          "PUSH",
+          "50"
+        ],
+        [
+          "0x6c250d",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x6c2505",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x6c24f7",
+          "FSTP",
+          "d95c2408"
+        ]
+      ]
+    },
+    "0x6c25de": {
+      "absolute": [],
+      "consumer": null,
+      "delta": 0,
+      "holds": [
+        "unowned"
+      ],
+      "ingress": [],
+      "jump": [],
+      "out": "unowned",
+      "owner": "0x0",
+      "proof": {
+        "fld_inputs": {
+          "0x6c25c8": "[ESP+0x14]",
+          "0x6c25d6": "[ESP+0x18]"
+        },
+        "owner_ret_pop": {},
+        "service_pop": 16
+      },
+      "raw": "f1cc71ac2b24bfa861140ea438030df62e351151aece9a16c3afa0a0dc268f61",
+      "reservation": [
+        "0x6c25c1",
+        "SUB ESP,12"
+      ],
+      "resume": "0x6c25e3",
+      "scalar_inputs": [
+        "0x6c25c8",
+        "0x6c25d6"
+      ],
+      "selectors": "0404040404080808",
+      "start": "0x6c25bf",
+      "target": "0x696cfa",
+      "typed": "288c1bead10e01d7234693b3c8689a47e487b6d303e756024858c24033c405e6",
+      "words": [
+        [
+          "0x6c25dd",
+          "PUSH",
+          "56"
+        ],
+        [
+          "0x6c25da",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x6c25d2",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x6c25c4",
+          "FSTP",
+          "d95c2408"
+        ]
+      ]
+    },
+    "0x6c3f7f": {
+      "absolute": [],
+      "consumer": [
+        "0x6c3f89",
+        "c20400",
+        "RET",
+        "RET 4 EAX forwarded"
+      ],
+      "delta": 0,
+      "holds": [],
+      "ingress": [],
+      "jump": [],
+      "out": "EDX from [EBP+8]",
+      "owner": "0x6c3ed0",
+      "proof": {
+        "fld_inputs": {
+          "0x6c3f6f": "[ESP+0x24]",
+          "0x6c3f77": "[ESP+0x20]"
+        },
+        "owner_ret_pop": {
+          "0x6c3f89": 4,
+          "0x6c3fae": 4,
+          "0x6c3fc6": 4
+        },
+        "service_pop": 16
+      },
+      "raw": "6edc0a6b529d459fde295ac8c0ed90d9fd82b1ebf769549d6d2369e5b05b7635",
+      "reservation": [
+        "0x6c3f5e",
+        "SUB ESP,12"
+      ],
+      "resume": "0x6c3f84",
+      "scalar_inputs": [
+        "0x6c3f65",
+        "0x6c3f6f",
+        "0x6c3f77"
+      ],
+      "selectors": "0404040404040404040404080808",
+      "start": "0x6c3f33",
+      "suffix": {
+        "cuts": [
+          [
+            "0x6c3f89",
+            "ret",
+            "c20400"
+          ]
+        ],
+        "first_eax": [],
+        "hazards": [],
+        "joins": [],
+        "visited": 5
+      },
+      "target": "0x696cfa",
+      "typed": "885d5ac064f3ac9c605a405247525cbba64251fabbbd36f9e7a793363af1cf39",
+      "words": [
+        [
+          "0x6c3f7e",
+          "PUSH",
+          "52"
+        ],
+        [
+          "0x6c3f7b",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x6c3f73",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x6c3f61",
+          "FSTP",
+          "d95c2408"
+        ]
+      ]
+    },
+    "0x6c3fa4": {
+      "absolute": [],
+      "consumer": [
+        "0x6c3fae",
+        "c20400",
+        "RET",
+        "RET 4 EAX forwarded"
+      ],
+      "delta": 0,
+      "holds": [],
+      "ingress": [],
+      "jump": [
+        "0x6c3f35",
+        "0x6c3f8c"
+      ],
+      "out": "EAX from [EBP+8]",
+      "owner": "0x6c3ed0",
+      "proof": {
+        "fld_inputs": {
+          "0x6c3f96": "[0x8cf5fc]"
+        },
+        "owner_ret_pop": {
+          "0x6c3f89": 4,
+          "0x6c3fae": 4,
+          "0x6c3fc6": 4
+        },
+        "service_pop": 16
+      },
+      "raw": "01f97e6589d5dd5ed4222d5331b678288a1bdf2afbe826034bf25433a4415d44",
+      "reservation": [
+        "0x6c3f8f",
+        "SUB ESP,12"
+      ],
+      "resume": "0x6c3fa9",
+      "scalar_inputs": [
+        "0x6c3f96"
+      ],
+      "selectors": "04040404080808",
+      "start": "0x6c3f33",
+      "suffix": {
+        "cuts": [
+          [
+            "0x6c3fae",
+            "ret",
+            "c20400"
+          ]
+        ],
+        "first_eax": [],
+        "hazards": [],
+        "joins": [],
+        "visited": 5
+      },
+      "target": "0x696cfa",
+      "typed": "a87a19cdd9a1281b2999ee0ce15f66b2499e701d8e0d1ef7b0912ca0d9be2abc",
+      "words": [
+        [
+          "0x6c3fa3",
+          "PUSH",
+          "50"
+        ],
+        [
+          "0x6c3fa0",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x6c3f9c",
+          "FST",
+          "d9542404"
+        ],
+        [
+          "0x6c3f92",
+          "FSTP",
+          "d95c2408"
+        ]
+      ]
+    },
+    "0x7ce938": {
+      "absolute": [],
+      "consumer": [
+        "0x7ce947",
+        "6830f7a600",
+        "PUSH",
+        "global address"
+      ],
+      "delta": 0,
+      "holds": [
+        "fixed global"
+      ],
+      "ingress": [],
+      "jump": [],
+      "out": "fixed global",
+      "owner": "0x7ce800",
+      "proof": {
+        "fld_inputs": {
+          "0x7ce916": "[ESI+0x74]",
+          "0x7ce924": "[ESI+0x70]",
+          "0x7ce92b": "[ESI+0x6c]"
+        },
+        "owner_ret_pop": {
+          "0x7ce915": 0,
+          "0x7ce95f": 0,
+          "0x7ce96e": 0
+        },
+        "service_pop": 16
+      },
+      "raw": "86e6e83b5fbce1b43b4015a3cc2a732379138127921a7f8a4e05e95416c98f98",
+      "reservation": [
+        "0x7ce919",
+        "SUB ESP,12"
+      ],
+      "resume": "0x7ce93d",
+      "scalar_inputs": [
+        "0x7ce924",
+        "0x7ce92b"
+      ],
+      "selectors": "04040404040404080804",
+      "start": "0x7ce916",
+      "suffix": {
+        "cuts": [
+          [
+            "0x7ce944",
+            "stop",
+            "not-near-direct-call"
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x7ce940",
+            "overwrite"
+          ]
+        ],
+        "hazards": [],
+        "joins": [],
+        "visited": 4
+      },
+      "target": "0x696cfa",
+      "typed": "4e8460d8a05903d7515ef51da16980ae9534831eecdb0efc2b91e2b35f976889",
+      "words": [
+        [
+          "0x7ce931",
+          "PUSH",
+          "6830f7a600"
+        ],
+        [
+          "0x7ce92e",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x7ce927",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x7ce920",
+          "FSTP",
+          "d95c2408"
+        ]
+      ]
+    },
+    "0x7ce960": {
+      "absolute": [],
+      "consumer": [
+        "0x7ce965",
+        "b830f7a600",
+        "MOV",
+        "global EAX literal"
+      ],
+      "delta": 0,
+      "holds": [
+        "fixed global",
+        "volatile read before kill"
+      ],
+      "ingress": [],
+      "jump": [
+        "0x7ce936",
+        "0x7ce960"
+      ],
+      "out": "fixed global",
+      "owner": "0x7ce800",
+      "proof": {
+        "fld_inputs": {
+          "0x7ce916": "[ESI+0x74]",
+          "0x7ce924": "[ESI+0x70]",
+          "0x7ce92b": "[ESI+0x6c]"
+        },
+        "owner_ret_pop": {
+          "0x7ce915": 0,
+          "0x7ce95f": 0,
+          "0x7ce96e": 0
+        },
+        "service_pop": 16
+      },
+      "raw": "37a41a2767974aff9b3112d350312d3997e43cf15cac2efe6cb3601a93d0332b",
+      "reservation": [
+        "0x7ce919",
+        "SUB ESP,12"
+      ],
+      "resume": "0x7ce965",
+      "scalar_inputs": [
+        "0x7ce924",
+        "0x7ce92b"
+      ],
+      "selectors": "040404040404040808",
+      "start": "0x7ce916",
+      "suffix": {
+        "cuts": [
+          [
+            "0x5a6eef",
+            "service",
+            ""
+          ],
+          [
+            "0x7ce9c5",
+            "stop",
+            "call-thunk"
+          ],
+          [
+            "0x7cece1",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x7ced1f",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x7ced48",
+            "service",
+            ""
+          ],
+          [
+            "0x7cee09",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x7cee24",
+            "stop",
+            "call-thunk"
+          ],
+          [
+            "0x7cee34",
+            "ret",
+            "c3"
+          ],
+          [
+            "0x7cefbf",
+            "stop",
+            "call-thunk"
+          ],
+          [
+            "0x7cffb4",
+            "stop",
+            "call-thunk"
+          ],
+          [
+            "0x809e59",
+            "ret",
+            "c20800"
+          ],
+          [
+            "0x809e7a",
+            "ret",
+            "c20800"
+          ],
+          [
+            "0x80b483",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x80b603",
+            "stop",
+            "call-thunk"
+          ],
+          [
+            "0x80b662",
+            "ret",
+            "c20800"
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x7ce965",
+            "overwrite"
+          ]
+        ],
+        "hazards": [
+          {
+            "bytes": [
+              "0x1090",
+              "0x1091",
+              "0x1092",
+              "0x1093"
+            ],
+            "matched": true,
+            "path": [
+              "0x7ce965",
+              "0x7ce96a",
+              "0x7ce96b",
+              "0x7ce96e",
+              "0x809ce3",
+              "0x809ce6",
+              "0x809ce9",
+              "0x809ced",
+              "0x809cf0",
+              "0x809cf4",
+              "0x809cf8",
+              "0x809d0f",
+              "0x809d13",
+              "0x809d16",
+              "0x809d19",
+              "0x809d1c",
+              "0x809d1f",
+              "0x809d21",
+              "0x809d23",
+              "0x809d29",
+              "0x809d31",
+              "0x809d33",
+              "0x809d36",
+              "0x809d3c",
+              "0x809d42",
+              "0x809d46",
+              "0x809d49",
+              "0x809d4b",
+              "0x809d4f",
+              "0x809d53",
+              "0x809d56",
+              "0x809d5a",
+              "0x809d5e",
+              "0x809d61",
+              "0x809d65",
+              "0x809d67",
+              "0x809d69",
+              "0x809d6b",
+              "0x809d6d",
+              "0x809d6f",
+              "0x809d71",
+              "0x809d73",
+              "0x809d75",
+              "0x809d79",
+              "0x809d7b"
+            ]
+          }
+        ],
+        "joins": [
+          [
+            "0x5a7530",
+            "0x5a6dd0",
+            "0x5a7535"
+          ],
+          [
+            "0x7ce96e",
+            "0x7ce9a9",
+            "0x7ce9ae"
+          ],
+          [
+            "0x7ce96e",
+            "0x7cec9e",
+            "0x7ceca3"
+          ],
+          [
+            "0x7ce96e",
+            "0x7cef9b",
+            "0x7cefa0"
+          ],
+          [
+            "0x7ce96e",
+            "0x7cff90",
+            "0x7cff95"
+          ],
+          [
+            "0x7ce96e",
+            "0x809cde",
+            "0x809ce3"
+          ],
+          [
+            "0x7ce96e",
+            "0x80b448",
+            "0x80b44d"
+          ],
+          [
+            "0x7cecb8",
+            "0x7ceab0",
+            "0x7cecbd"
+          ],
+          [
+            "0x7cecf5",
+            "0x7ceab0",
+            "0x7cecfa"
+          ],
+          [
+            "0x7cede3",
+            "0x7ceab0",
+            "0x7cede8"
+          ],
+          [
+            "0x7cee0f",
+            "0x5a74f0",
+            "0x7cee14"
+          ],
+          [
+            "0x809e2f",
+            "0x7daf60",
+            "0x809e34"
+          ]
+        ],
+        "visited": 442
+      },
+      "target": "0x696cfa",
+      "typed": "433cb7b08419ddefe329963dab81fad6a638391bf08d598cca26a5d5844d559e",
+      "words": [
+        [
+          "0x7ce931",
+          "PUSH",
+          "6830f7a600"
+        ],
+        [
+          "0x7ce92e",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x7ce927",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x7ce920",
+          "FSTP",
+          "d95c2408"
+        ]
+      ]
+    },
+    "0x7cedc3": {
+      "absolute": [],
+      "consumer": [
+        "0x7cedcd",
+        "8d442424",
+        "LEA",
+        "local address"
+      ],
+      "delta": 48,
+      "holds": [],
+      "ingress": [],
+      "jump": [],
+      "out": "ESP+0x30 from 0x7ced55",
+      "owner": "0x7cec90",
+      "proof": {
+        "earlier_memset_lea": "0x7ced41",
+        "fld_inputs": {
+          "0x7ced4d": "[0xa6f750]",
+          "0x7ced59": "[0xa6f754]",
+          "0x7ced63": "[0xa6f758]",
+          "0x7ced71": "ST0 copy",
+          "0x7ced7b": "[0xa6f740]",
+          "0x7ced83": "[0xa6f744]",
+          "0x7ced8d": "[0xa6f748]",
+          "0x7ced9f": "[0xa6f730]",
+          "0x7ceda7": "[0xa6f734]",
+          "0x7cedb1": "[0xa6f738]"
+        },
+        "later_pending_words": 1,
+        "local": [
+          "0x1c",
+          "0x70"
+        ],
+        "out": [
+          "0x30",
+          "0x70"
+        ],
+        "owner_ret_pop": {
+          "0x7cee34": 0
+        },
+        "saved": [
+          "0x7cec99",
+          "0x7cec9a",
+          "0x7cec9b"
+        ],
+        "service_pop": 16,
+        "sub": "0x7cec96"
+      },
+      "raw": "4a131cc5d0404213737f47ea274f3e80d59444aba55c39fe8659ed58c43eb3c5",
+      "reservation": [
+        "0x7ced48",
+        "reuse cdecl 0x7ced3f,0x7ced45,0x7ced47"
+      ],
+      "resume": "0x7cedc8",
+      "scalar_inputs": [
+        "0x7ced4d",
+        "0x7ced53",
+        "0x7ced59",
+        "0x7ced5f",
+        "0x7ced63",
+        "0x7ced69",
+        "0x7ced6d",
+        "0x7ced6f",
+        "0x7ced71",
+        "0x7ced7b",
+        "0x7ced81",
+        "0x7ced83",
+        "0x7ced89",
+        "0x7ced8d",
+        "0x7ced93",
+        "0x7ced97",
+        "0x7ced9f",
+        "0x7ceda5",
+        "0x7ceda7",
+        "0x7cedad",
+        "0x7cedb1",
+        "0x7cedb7",
+        "0x7cedbb"
+      ],
+      "selectors": "08080808040404080808",
+      "start": "0x7ced3f",
+      "suffix": {
+        "cuts": [
+          [
+            "0x7cedd7",
+            "stop",
+            "call-thunk"
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x7cedcd",
+            "overwrite"
+          ]
+        ],
+        "hazards": [],
+        "joins": [],
+        "visited": 5
+      },
+      "target": "0x696d18",
+      "typed": "0498f0f8bd73af4ed472aed1fea036a971d12477749dc36e81288cab270e4198",
+      "words": [
+        [
+          "0x7cedc2",
+          "PUSH",
+          "52"
+        ],
+        [
+          "0x7cedbf",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x7ced9b",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x7ced77",
+          "FSTP",
+          "d95c2408"
+        ]
+      ]
+    },
+    "0x7dd065": {
+      "absolute": [],
+      "consumer": [
+        "0x7dd11e",
+        "8d542448",
+        "LEA",
+        "conditional local address"
+      ],
+      "delta": 80,
+      "holds": [
+        "volatile read before kill"
+      ],
+      "ingress": [],
+      "jump": [],
+      "out": "ESP+0x50 from 0x7dd04e",
+      "owner": "0x7dcf20",
+      "proof": {
+        "fld_inputs": {
+          "0x7dd043": "[ESP+0x78]",
+          "0x7dd052": "[ESP+0x80]",
+          "0x7dd05d": "[ESP+0x7c]"
+        },
+        "later_pending_words": 2,
+        "local": [
+          "0x1c",
+          "0x90"
+        ],
+        "out": [
+          "0x50",
+          "0x90"
+        ],
+        "owner_ret_pop": {
+          "0x7dd433": 8,
+          "0x7dd445": 8
+        },
+        "saved": [
+          "0x7dcf29",
+          "0x7dcf36",
+          "0x7dcf3f"
+        ],
+        "service_pop": 16,
+        "sub": "0x7dcf26"
+      },
+      "raw": "2d8c317bf842740c8a51fc2b1bdac31bc923f26a3d8aae3c0b2e1450dca3138c",
+      "reservation": [
+        "0x7dd047",
+        "SUB ESP,12"
+      ],
+      "resume": "0x7dd06a",
+      "scalar_inputs": [
+        "0x7dd052",
+        "0x7dd05d"
+      ],
+      "selectors": "040404040404080804",
+      "start": "0x7dd043",
+      "suffix": {
+        "cuts": [
+          [
+            "0x50793c",
+            "stop",
+            "indirect-or-local-branch"
+          ],
+          [
+            "0x7d3bbc",
+            "stop",
+            "indirect-or-local-branch"
+          ],
+          [
+            "0x7dc64f",
+            "service",
+            ""
+          ],
+          [
+            "0x7dc798",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x7dc7a5",
+            "stop",
+            "call-thunk"
+          ],
+          [
+            "0x7dd08e",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x7dd0a5",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x7dd0c0",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x7dd0d7",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x7dd1c2",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x7dd1d9",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x7dd2bc",
+            "stop",
+            "call-thunk"
+          ],
+          [
+            "0x7dd361",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x7dd378",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x7dd393",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x7dd3aa",
+            "stop",
+            "not-near-direct-call"
+          ],
+          [
+            "0x7dd433",
+            "ret",
+            "c20800"
+          ],
+          [
+            "0x7dd445",
+            "ret",
+            "c20800"
+          ]
+        ],
+        "first_eax": [
+          [
+            "0x7dd06a",
+            "overwrite"
+          ]
+        ],
+        "hazards": [
+          {
+            "bytes": [
+              "0x1200",
+              "0x1201",
+              "0x1202",
+              "0x1203",
+              "0x1204",
+              "0x1205",
+              "0x1206",
+              "0x1207",
+              "0x1208",
+              "0x1209",
+              "0x120a",
+              "0x120b",
+              "0x120c",
+              "0x120d",
+              "0x120e",
+              "0x120f"
+            ],
+            "matched": false,
+            "path": [
+              "0x7dd06a",
+              "0x7dd06d",
+              "0x7dd06f",
+              "0x7dd075",
+              "0x7dd078",
+              "0x7dd07b",
+              "0x7dd07e",
+              "0x7dd081",
+              "0x7dd083",
+              "0x7dd087",
+              "0x7dd094",
+              "0x7dd096",
+              "0x7dd099",
+              "0x7dd09c",
+              "0x7dd09e",
+              "0x7dd0a9",
+              "0x7dd0ab",
+              "0x7dd0ad",
+              "0x7dd0af",
+              "0x7dd0e3",
+              "0x7dd0e5",
+              "0x7dd0e7"
+            ]
+          },
+          {
+            "bytes": [
+              "0x12c0",
+              "0x12c1",
+              "0x12c2",
+              "0x12c3",
+              "0x12c4",
+              "0x12c5",
+              "0x12c6",
+              "0x12c7",
+              "0x12c8",
+              "0x12c9",
+              "0x12ca",
+              "0x12cb",
+              "0x12cc",
+              "0x12cd",
+              "0x12ce",
+              "0x12cf"
+            ],
+            "matched": false,
+            "path": [
+              "0x7dd06a",
+              "0x7dd06d",
+              "0x7dd06f",
+              "0x7dd13c",
+              "0x7dd13f",
+              "0x7dd141",
+              "0x7dd152",
+              "0x7dd156",
+              "0x7dd158",
+              "0x7dd15a",
+              "0x7dd15c",
+              "0x7dd160",
+              "0x7dd162",
+              "0x7dd164",
+              "0x7dd168",
+              "0x7dd16a",
+              "0x7dd16c",
+              "0x7dd16e",
+              "0x7dd172",
+              "0x7dd252",
+              "0x7dd256",
+              "0x7dd262",
+              "0x7dd267"
+            ]
+          },
+          {
+            "bytes": [
+              "0x1090",
+              "0x1091",
+              "0x1092",
+              "0x1093"
+            ],
+            "matched": false,
+            "path": [
+              "0x7dd06a",
+              "0x7dd06d",
+              "0x7dd06f",
+              "0x7dd075",
+              "0x7dd078",
+              "0x7dd07b",
+              "0x7dd07e",
+              "0x7dd081",
+              "0x7dd083",
+              "0x7dd087",
+              "0x7dd094",
+              "0x7dd096",
+              "0x7dd099",
+              "0x7dd09c",
+              "0x7dd09e",
+              "0x7dd0a9",
+              "0x7dd0ab",
+              "0x7dd0ad",
+              "0x7dd0af",
+              "0x7dd0e3",
+              "0x7dd0e5",
+              "0x7dd0e7",
+              "0x7dd0ea",
+              "0x7dd0f0",
+              "0x7dd0f6",
+              "0x7dd0fc",
+              "0x7dd100",
+              "0x7dd103",
+              "0x7dd107",
+              "0x7dd109",
+              "0x7dd10d",
+              "0x7dd113",
+              "0x7dd115",
+              "0x7dd118",
+              "0x7dd11c",
+              "0x7dd11d",
+              "0x7dd11e",
+              "0x7dd122",
+              "0x7dd123",
+              "0x7dd124",
+              "0x7dd126",
+              "0x7dc610",
+              "0x7dc612",
+              "0x7dc617",
+              "0x7dc61d",
+              "0x7dc61e",
+              "0x7dc624",
+              "0x7dc625",
+              "0x7dc626",
+              "0x7dc627",
+              "0x7dc628",
+              "0x7dc62d",
+              "0x7dc62f",
+              "0x7dc630",
+              "0x7dc637",
+              "0x7dc63d",
+              "0x7dc63f",
+              "0x7dc641",
+              "0x7dc645",
+              "0x7dc64b",
+              "0x7dc6c8",
+              "0x7dc6cf",
+              "0x7dc6d1",
+              "0x7dc6d6",
+              "0x7dc6db",
+              "0x7dc6df",
+              "0x7dc6e5",
+              "0x7dc6e9",
+              "0x7dc6ef",
+              "0x7dc6f6",
+              "0x7dc6f9",
+              "0x7dc6fd",
+              "0x7dc700",
+              "0x7dc703",
+              "0x7dc706",
+              "0x7dc709",
+              "0x7dc710",
+              "0x7dc712",
+              "0x7dc717",
+              "0x7dc71d",
+              "0x7dc724",
+              "0x7dc72b",
+              "0x7dc732",
+              "0x7dc739",
+              "0x7dc740",
+              "0x7dc742",
+              "0x7dc744",
+              "0x7dc746",
+              "0x7dc748"
+            ]
+          },
+          {
+            "bytes": [
+              "0x1090",
+              "0x1091",
+              "0x1092",
+              "0x1093"
+            ],
+            "matched": false,
+            "path": [
+              "0x7dd06a",
+              "0x7dd06d",
+              "0x7dd06f",
+              "0x7dd13c",
+              "0x7dd13f",
+              "0x7dd141",
+              "0x7dd152",
+              "0x7dd156",
+              "0x7dd158",
+              "0x7dd15a",
+              "0x7dd15c",
+              "0x7dd160",
+              "0x7dd162",
+              "0x7dd164",
+              "0x7dd168",
+              "0x7dd16a",
+              "0x7dd16c",
+              "0x7dd16e",
+              "0x7dd172",
+              "0x7dd252",
+              "0x7dd256",
+              "0x7dd262",
+              "0x7dd267",
+              "0x7dd26a",
+              "0x7dd26d",
+              "0x7dd352",
+              "0x7dd355",
+              "0x7dd358",
+              "0x7dd35a",
+              "0x7dd367",
+              "0x7dd369",
+              "0x7dd36c",
+              "0x7dd36f",
+              "0x7dd371",
+              "0x7dd37c",
+              "0x7dd37e",
+              "0x7dd380",
+              "0x7dd382",
+              "0x7dd3b2",
+              "0x7dd3b4",
+              "0x7dd3ba",
+              "0x7dd3bf",
+              "0x7dd3c6",
+              "0x7dd3d9",
+              "0x7dd3e1",
+              "0x7dd3e4",
+              "0x7dd3e8",
+              "0x7dd3ec",
+              "0x7dd3f0",
+              "0x7dd3f1",
+              "0x7dd3f4",
+              "0x7dd3fa",
+              "0x7dd400",
+              "0x7dd401",
+              "0x7dd404",
+              "0x7dd40a",
+              "0x7dd40e",
+              "0x7dd414",
+              "0x7dd41a",
+              "0x7dd41b",
+              "0x7dd41f",
+              "0x7dd420",
+              "0x7dd422",
+              "0x7dd428",
+              "0x7dc610",
+              "0x7dc612",
+              "0x7dc617",
+              "0x7dc61d",
+              "0x7dc61e",
+              "0x7dc624",
+              "0x7dc625",
+              "0x7dc626",
+              "0x7dc627",
+              "0x7dc628",
+              "0x7dc62d",
+              "0x7dc62f",
+              "0x7dc630",
+              "0x7dc637",
+              "0x7dc63d",
+              "0x7dc63f",
+              "0x7dc641",
+              "0x7dc645",
+              "0x7dc64b",
+              "0x7dc6c8",
+              "0x7dc6cf",
+              "0x7dc6d1",
+              "0x7dc6d6",
+              "0x7dc6db",
+              "0x7dc6df",
+              "0x7dc6e5",
+              "0x7dc6e9",
+              "0x7dc6ef",
+              "0x7dc6f6",
+              "0x7dc6f9",
+              "0x7dc6fd",
+              "0x7dc700",
+              "0x7dc703",
+              "0x7dc706",
+              "0x7dc709",
+              "0x7dc710",
+              "0x7dc712",
+              "0x7dc717",
+              "0x7dc71d",
+              "0x7dc724",
+              "0x7dc72b",
+              "0x7dc732",
+              "0x7dc739",
+              "0x7dc740",
+              "0x7dc742",
+              "0x7dc744",
+              "0x7dc746",
+              "0x7dc748"
+            ]
+          },
+          {
+            "bytes": [
+              "0x1090",
+              "0x1091",
+              "0x1092",
+              "0x1093"
+            ],
+            "matched": false,
+            "path": [
+              "0x7dd06a",
+              "0x7dd06d",
+              "0x7dd06f",
+              "0x7dd13c",
+              "0x7dd13f",
+              "0x7dd141",
+              "0x7dd152",
+              "0x7dd156",
+              "0x7dd158",
+              "0x7dd15a",
+              "0x7dd15c",
+              "0x7dd160",
+              "0x7dd162",
+              "0x7dd164",
+              "0x7dd168",
+              "0x7dd16a",
+              "0x7dd16c",
+              "0x7dd16e",
+              "0x7dd172",
+              "0x7dd178",
+              "0x7dd17e",
+              "0x7dd184",
+              "0x7dd189",
+              "0x7dd18c",
+              "0x7dd192",
+              "0x7dd195",
+              "0x7dd198",
+              "0x7dd19a",
+              "0x7dd19e",
+              "0x7dd1a2",
+              "0x7dd1aa",
+              "0x7dd1b2",
+              "0x7dd1b7",
+              "0x7dd1bb",
+              "0x7dd1c8",
+              "0x7dd1ca",
+              "0x7dd1cd",
+              "0x7dd1d0",
+              "0x7dd1d2",
+              "0x7dd1dd",
+              "0x7dd1df",
+              "0x7dd1e1",
+              "0x7dd1e3",
+              "0x7dd1f9",
+              "0x7dd1fb",
+              "0x7dd1fd",
+              "0x7dd205",
+              "0x7dd208",
+              "0x7dd20c",
+              "0x7dd210",
+              "0x7dd214",
+              "0x7dd215",
+              "0x7dd218",
+              "0x7dd21e",
+              "0x7dd224",
+              "0x7dd22a",
+              "0x7dd22e",
+              "0x7dd22f",
+              "0x7dd233",
+              "0x7dd239",
+              "0x7dd23f",
+              "0x7dd240",
+              "0x7dd244",
+              "0x7dd245",
+              "0x7dd247",
+              "0x7dd24d",
+              "0x7dc610",
+              "0x7dc612",
+              "0x7dc617",
+              "0x7dc61d",
+              "0x7dc61e",
+              "0x7dc624",
+              "0x7dc625",
+              "0x7dc626",
+              "0x7dc627",
+              "0x7dc628",
+              "0x7dc62d",
+              "0x7dc62f",
+              "0x7dc630",
+              "0x7dc637",
+              "0x7dc63d",
+              "0x7dc63f",
+              "0x7dc641",
+              "0x7dc645",
+              "0x7dc64b",
+              "0x7dc6c8",
+              "0x7dc6cf",
+              "0x7dc6d1",
+              "0x7dc6d6",
+              "0x7dc6db",
+              "0x7dc6df",
+              "0x7dc6e5",
+              "0x7dc6e9",
+              "0x7dc6ef",
+              "0x7dc6f6",
+              "0x7dc6f9",
+              "0x7dc6fd",
+              "0x7dc700",
+              "0x7dc703",
+              "0x7dc706",
+              "0x7dc709",
+              "0x7dc710",
+              "0x7dc712",
+              "0x7dc717",
+              "0x7dc71d",
+              "0x7dc724",
+              "0x7dc72b",
+              "0x7dc732",
+              "0x7dc739",
+              "0x7dc740",
+              "0x7dc742",
+              "0x7dc744",
+              "0x7dc746",
+              "0x7dc748"
+            ]
+          }
+        ],
+        "joins": [
+          [
+            "0x7dd126",
+            "0x7dc610",
+            "0x7dd12b"
+          ],
+          [
+            "0x7dd1e8",
+            "0x507930",
+            "0x7dd1ed"
+          ],
+          [
+            "0x7dd1f2",
+            "0x7d3bb0",
+            "0x7dd1f7"
+          ],
+          [
+            "0x7dd24d",
+            "0x7dc610",
+            "0x7dd252"
+          ],
+          [
+            "0x7dd428",
+            "0x7dc610",
+            "0x7dd42d"
+          ]
+        ],
+        "visited": 558
+      },
+      "target": "0x696cfa",
+      "typed": "43a40b0b4dbb90c926d1443df963f76ec00414507e32422ed9111b84b06ac8a8",
+      "words": [
+        [
+          "0x7dd064",
+          "PUSH",
+          "50"
+        ],
+        [
+          "0x7dd061",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x7dd059",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x7dd04a",
+          "FSTP",
+          "d95c2408"
+        ]
+      ]
+    },
+    "0x81da54": {
+      "absolute": [],
+      "consumer": [
+        "0x81da59",
+        "8d542420",
+        "LEA",
+        "local address"
+      ],
+      "delta": 48,
+      "holds": [
+        "live-in x87 operand behind multi-source join and _CIpow stops"
+      ],
+      "ingress": [],
+      "jump": [],
+      "out": "ESP+0x30 from 0x81da30",
+      "owner": "0x81d740",
+      "proof": {
+        "fld_inputs": {
+          "0x81da25": "[0xa747e8]",
+          "0x81da34": "[0xa747ec]",
+          "0x81da3c": "[0xa747f0]"
+        },
+        "later_pending_words": 0,
+        "local": [
+          "0x10",
+          "0x70"
+        ],
+        "out": [
+          "0x30",
+          "0x70"
+        ],
+        "owner_ret_pop": {
+          "0x81da75": 0
+        },
+        "saved": [],
+        "service_pop": 16,
+        "sub": "0x81d746"
+      },
+      "raw": "dfe7cffa9011b1204be0ab3cd9f647919538c8d3351dcee3400569b3c9e5b601",
+      "reservation": [
+        "0x81da2b",
+        "SUB ESP,12"
+      ],
+      "resume": "0x81da59",
+      "scalar_inputs": [
+        "0x81da2e",
+        "0x81da34",
+        "0x81da3a",
+        "0x81da3c"
+      ],
+      "selectors": "0404040808",
+      "start": "0x81da25",
+      "suffix": {
+        "cuts": [
+          [
+            "0x81da68",
+            "stop",
+            "call-thunk"
+          ]
+        ],
+        "first_eax": [],
+        "hazards": [],
+        "joins": [],
+        "visited": 5
+      },
+      "target": "0x696cfa",
+      "typed": "a9095a52b8fc33f100486b11a68c22a2b2ca39ce5fa9bab35059e425cdadf709",
+      "words": [
+        [
+          "0x81da53",
+          "PUSH",
+          "51"
+        ],
+        [
+          "0x81da50",
+          "FSTP",
+          "d91c24"
+        ],
+        [
+          "0x81da4c",
+          "FSTP",
+          "d95c2404"
+        ],
+        [
+          "0x81da46",
+          "FSTP",
+          "d95c2408"
+        ]
+      ]
+    }
+  },
+  "after_veto_upper_bound": "77979a6cfa862ec8c6a88ece727e24ae5cec34678508c8e29980dd7871096230",
+  "approved_sha": "77979a6cfa862ec8c6a88ece727e24ae5cec34678508c8e29980dd7871096230",
+  "baseline": "e8fc25188f24009182966044559e013e6611b6488508717e328ba3f81357a380",
+  "catalog": "f43e72cf768a66da4c36a00513373fcd0e6b9cefa2c7d7741b2c93b696597d11",
+  "deltas": "25f036f1986750914cecee64722c31d5d7e6de2d193d8b6cb2fe77bda08b89b9",
+  "eligible": [
+    "0x46a9f3",
+    "0x47faec",
+    "0x49f996",
+    "0x49facb",
+    "0x4a28c5",
+    "0x4af60d",
+    "0x4c7fdb",
+    "0x4d05cb",
+    "0x4f0fdd",
+    "0x5023f7",
+    "0x502cb1",
+    "0x50cc7a",
+    "0x5181a9",
+    "0x5226c1",
+    "0x5226ee",
+    "0x52861d",
+    "0x528771",
+    "0x528f2b",
+    "0x528fbe",
+    "0x5b42e6",
+    "0x6c3f7f",
+    "0x6c3fa4",
+    "0x7cedc3"
+  ],
+  "extra": {
+    "0x6600de": {
+      "bytes": "176",
+      "end_exclusive": "0x660120",
+      "sha256": "465b9863f273316ed03d63868fd4c13e1d6c393618065e0ba616a30fe53f2bbd",
+      "start": "0x660070"
+    },
+    "0x6601be": {
+      "bytes": "182",
+      "end_exclusive": "0x660200",
+      "sha256": "7cf0d1a9c21b5982492900d045f74948edb964fe552b55a799a3d44e87fa85c1",
+      "start": "0x66014a"
+    }
+  },
+  "imports": {
+    "0x696cfa": [
+      "0xa06d94",
+      "0xa07808",
+      "0xa0b3c0",
+      "0x8a49c0"
+    ],
+    "0x696d0c": [
+      "0xa06d94",
+      "0xa077fc",
+      "0xa0b404",
+      "0x8a49b4"
+    ],
+    "0x696d18": [
+      "0xa06d94",
+      "0xa077f4",
+      "0xa0b42e",
+      "0x8a49ac"
+    ]
+  },
+  "projection": [
+    "029e82311a382efb3ef2d8874db4260d1568df946f3ae1767849a03f5c2aadf6",
+    "4fe9d6a556a68b032ca07f203862d8d208c8c77291b84f828797b4096ed542c7"
+  ],
+  "proposed": "569e73fd037c5645aa71f69a23c0282c2749fb8f31f3518ce5ac506067b5c34e",
+  "selected": [
+    "0x49facb",
+    "0x502cb1",
+    "0x528771",
+    "0x528f2b",
+    "0x528fbe",
+    "0x5b42e6",
+    "0x5e89e8",
+    "0x60dd8b"
+  ]
+}

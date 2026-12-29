@@ -1,0 +1,72 @@
+scope	va	mnemonic	bytes_hex	normalized_raw_sha256	fp_surface	structural	fip_op	convert_op	memory_op	runtime_implemented	reason
+extra	004217b3	FSTP	d95c8608	fa0ead8cf74c412fbcafb25edf23f528f050d4456100bce54d65fe7841faf91d	-	fstp_m32	3	4	5	no	-
+extra	004232f8	FLD	dd8010050000	2d316483d7684532c07267e5be6ee5a816fb3f4a3a6c52c52267492ee746c24a	-	fld_m64	1	12	11	no	-
+extra	004256ef	FSTP	d91d103aa500	3dcac2a4a1b888fa2671c6818107bd04db2c5c4a3fd80f43bc236cd740c7e10c	-	fstp_m32	0	1	1	no	-
+surface	00426998	FLD	d905a8948a00	77261e4cb140c92a2a7d79f90766443531e721f4201b937f01f0979d5f77d217	conditional	fld_m32	0	10	10	no	-
+surface	004269aa	FSTP	d95c2448	fcfa1856a317f842fedd56cc29b4e59d1f179999b75625978d5e9de3e3a65bc5	conditional	fstp_m32	1	2	3	no	-
+surface	00426d10	FLD	d905a8948a00	2cbda84b72a5f48a4826ac2f0450f37c5418ce878eb1c3f3764ad990765adcd4	conditional	fld_m32	0	10	10	no	-
+surface	00426d1b	FSTP	d91c24	7872517d53a86a8936324a647fe1fec0b5445c85736f95e1ccc95199ac17a259	conditional	fstp_m32	0	1	2	no	-
+surface	00426d30	FSTP	d95c2444	f8281d41f4a5ad3ac497e7a41f41302197299a23232ae8d675c03fd575e5e948	conditional	fstp_m32	1	2	3	no	-
+surface	00426f7a	FLD	d90598948a00	b3f153c32b8f74141ca9a678a2bf6f64555de161bbd94220dc1be9a73cf3bb0a	conditional	fld_m32	0	10	10	no	-
+surface	00426f84	FSTP	d95c2428	8d57be8f34016894693257da1d01cd156b6adbafec46050cd38df1796c102d59	conditional	fstp_m32	1	2	3	no	-
+surface	00426f8c	FLD	d90594948a00	e09120be380db826cfab0c794ec36df0ce1ddd018eea28a7af16395487bd9f37	conditional	fld_m32	0	10	10	no	-
+surface	00426f95	FSTP	d95c242c	9816b8778629f7bfd9b63fd463a12c532a197cefb3086c0d700fa79c8b66f14f	conditional	fstp_m32	1	2	3	no	-
+surface	00426f9d	FLD	d90590948a00	ec81e4621aaf29afe9594f7b90c10c9e9abc9e74f6199f20bdef1d04f3bfd058	conditional	fld_m32	0	10	10	no	-
+surface	00426faa	FSTP	d95c2430	183d895fe682839188f34f6119be7af4225b44fabfa8cf29b86df28f7b1cdd66	conditional	fstp_m32	1	2	3	no	-
+surface	00426fc7	FLD	d9442444	e2313e01eea014d43c92f0f647c1d4b4264b4cf0df363fe88b8d5a39751bd0e1	conditional	fld_m32	1	12	11	no	-
+surface	00426fcb	FSTP	d99884000000	d5eb704fdc0f0e59a8ba77da980600b7f1a3292ace60f331324bb4e18f1b1001	conditional	fstp_m32	1	2	3	no	-
+surface	0042ade7	FLDZ	d9ee	6c4e65ff81d1090e112ff859692f3cb07e99ab64f03cadd51fc690faae0b0a3c	conditional	fldz	0	1	-	no	-
+surface	0042ade9	FCOMP	d89ef0040000	d2094e1557608b20b09a57c25ec9ab43049b599c233943e963229a3fca67f189	rejected	rejected	-	-	-	no	not an unprefixed literal or real-memory encoding
+surface	0042adef	FNSTSW	dfe0	753efddf0c2d4f96dd0a0a26da5d41b757e0131652c0c5036cad727fb59503e0	rejected	rejected	-	-	-	no	not an unprefixed literal or real-memory encoding
+surface	0042ae42	FLD	d986f0040000	50d1bbe367b0d0913aa5d83ebaf7b5892b5afc1f34bc7f86dadb769794cc8fc1	conditional	fld_m32	1	12	11	no	-
+surface	0042ae4d	FSTP	d91c24	6e391d7a37b991517cb5216d96dd3834c687ff6605c6e19fcc681a6c70316f04	conditional	fstp_m32	0	1	2	no	-
+surface	0042aeed	FLD	d986f0040000	f73066d088630a774b843eb19738a4126f3107839b8a74bd2f3f751d7cbc451a	conditional	fld_m32	1	12	11	no	-
+surface	0042aef8	FSTP	d91c24	a347c5bb47d656109e3ccc5cc9bacac5406efe64bf456c57fa636e8574f7e3b0	conditional	fstp_m32	0	1	2	no	-
+surface	0042b33d	FLDZ	d9ee	2b7b48f049777559abdc71324f467955e46c22291f5e98306b2b00e5e7b4ffd1	conditional	fldz	0	1	-	no	-
+surface	0042b341	FSTP	d99ef0040000	f266388701458ec550b8b738d91ff0f27350fca5cd3a7017da89424b943f319f	conditional	fstp_m32	1	2	3	no	-
+surface	0042b34d	FLDZ	d9ee	a76a09cbc75101caa0f657f12bf1fdd63c306cd7361fd50e7449c0af328b79f7	conditional	fldz	0	1	-	no	-
+surface	0042b351	FSTP	dd9e10050000	6bcd0ffc7d58df89844599be89118ca95a9349986c1d9a9bf766443fac2b026c	rejected	fstp_m64	1	2	3	no	-
+surface	0042b35d	FLD	d905b8a58a00	853617a72c8a88cc3d3676e5bc62e8c3989fa152cf19e4337aa82a5a77eb7e23	conditional	fld_m32	0	10	10	no	-
+surface	0042b369	FSTP	d99e18050000	69a059271974063a1f3cdd2ca25542528ae9a1722fc4ff9f3612d2a8a5151596	conditional	fstp_m32	1	2	3	no	-
+surface	0042c3a2	FLD1	d9e8	3c3fd01d9fb9e5155455146dc00552930ef60502430f880fae66343d9d8ef153	conditional	fld1	0	1	-	no	-
+surface	0042c3ab	FSTP	d91c24	0630cf699c662dbc5f00bd46df0ba059bb787e794ae074a8668ac148ae61f0c4	conditional	fstp_m32	0	1	2	no	-
+surface	0042c776	FLD1	d9e8	3a56ff4f6b7bbf0ace13ddd523d41239e1961a724e0e307f770dac08791fe0e0	conditional	fld1	0	1	-	no	-
+surface	0042c77f	FSTP	d91c24	add07d468966a7946109fa6bcbee0e17ec74cdff9f640bf8bd5a113e5c802aa5	conditional	fstp_m32	0	1	2	no	-
+surface	0042c9e6	FLD	d905c0898a00	e5eb89e80c3db3a80f29746dc6e89d9e8cc6de96e54e5c856a3c2b10c7c91687	conditional	fld_m32	0	10	10	no	-
+surface	0042c9f3	FSTP	d91c24	6aabc6d18a4bca7e23d10d2b66243702dde89e297f271f0c1cdb3357ccc70b3a	conditional	fstp_m32	0	1	2	no	-
+surface	0042fa8c	FLD	d9050caf8a00	f1fbb3f859636bfb0be811a0554ebec90264504be0d551f3f5704a6cfe7708e4	conditional	fld_m32	0	10	10	no	-
+surface	0042fa96	FST	d9542440	455b063b215e1cc2ddffd144bd923c57c021d84bd48145430a5f747b1b757cb9	conditional	rejected	-	-	-	no	not FLD/FSTP memory
+surface	0042fa9b	FST	d9542448	10b3ee8fad12bb325bcb10fe60cc1230ed73b76a15a381bdec57e653d09e231a	conditional	rejected	-	-	-	no	not FLD/FSTP memory
+surface	0042faa3	FSTP	d95c244c	51de40f308ff05088ea422b4599afe2e1f94b876ac7e8534e9f75214980e751e	conditional	fstp_m32	1	2	3	no	-
+surface	0042fbb3	FLD	d90500868a00	f50f392169093e7f4d93e58ece547f8be3efe71c80c771a4a462636c5bc443a0	conditional	fld_m32	0	10	10	no	-
+surface	0042fbc0	FSTP	d91c24	7e9f16392f44c16bf9b0e5ff9cc34f78efd5b65c7c9dd34cd4e077bfada52e58	conditional	fstp_m32	0	1	2	no	-
+surface	0042fc14	FLD	d90518a48a00	e95b90727d037f5625fdf795e6ce84784d324bda52a8ba988b3cd0436d3222f1	conditional	fld_m32	0	10	10	no	-
+surface	0042fc20	FSTP	d91c24	301ddf4dff29bedeb8b014a45db71dcb5922ca25df37f0253152093a6c32a8ac	conditional	fstp_m32	0	1	2	no	-
+surface	0042fc69	FLD	d905c0898a00	7071b9ba0202d62add3b87b089d701c9d4a8dc96ab66c907a1a172dfe71fee7b	conditional	fld_m32	0	10	10	no	-
+surface	0042fc76	FSTP	d91c24	668ef884eeaee18c37950c78b5c263bf505f02b7bfd547ef2036bb72f9f07994	conditional	fstp_m32	0	1	2	no	-
+surface	006210f4	FILD	df6c2420	907a192c7cd9e221aa66c4e149589593e08662fd4939fca9ee1684e73d21c6af	rejected	rejected	-	-	-	no	not an unprefixed literal or real-memory encoding
+surface	00621102	FILD	df6c2438	9ee9dadbf4d2bba75f5a25d7ab97171b028cadcf629ee280047111d09c30cd6a	rejected	rejected	-	-	-	no	not an unprefixed literal or real-memory encoding
+surface	0062110c	FCHS	d9e0	cfd7bc6dd74f1461501975e7b1fd442019372346beaa39ce6d56477b2b68c81b	rejected	rejected	-	-	-	no	not FLD/FSTP memory
+surface	0062110e	FADDP	dec1	fa88c4beed5ffe513f515abe9289f09c3d852a1c41f2ce1dea14ad7e66acef4c	conditional	rejected	-	-	-	no	not an unprefixed literal or real-memory encoding
+surface	00621110	FDIV	dc7608	c78282ceb5955331dc11b09af2a8a7a0a215211843751a2f05aa19dd187a2bbb	rejected	rejected	-	-	-	no	not an unprefixed literal or real-memory encoding
+surface	00621113	FSTP	dd1c24	4afaf58c8d3ac27bc73e05161d3d9e2627bd5aca8db2d2cc2126fbb9871607bb	rejected	fstp_m64	0	1	2	no	-
+surface	0062114a	FILD	df6c2428	33d221f125d52654302ecb6b2d3ca1a5b495c23f66a9d91d62e98f05ec4cf082	rejected	rejected	-	-	-	no	not an unprefixed literal or real-memory encoding
+surface	0062115a	FILD	df6c2430	a7df14ab0e90ae3f1167487742b5b8d67665ffb60c60d8d5b05282b6212d36ba	rejected	rejected	-	-	-	no	not an unprefixed literal or real-memory encoding
+surface	00621164	FCHS	d9e0	2db11e62eba98e01385611e998544585e83c280e4b01a58f3ecec9d3d7964d43	rejected	rejected	-	-	-	no	not FLD/FSTP memory
+surface	00621166	FADDP	dec1	3453c49cf36707298724491e862e74dbd00ae05980b51e7479b464ed0b0d4e7c	conditional	rejected	-	-	-	no	not an unprefixed literal or real-memory encoding
+surface	00621168	FDIV	dc7608	b686251c1dfe20e5de78f317759297b4630a5f0060f00ca3c4904e466ff7e4e7	rejected	rejected	-	-	-	no	not an unprefixed literal or real-memory encoding
+surface	0062116b	FSTP	dd1c24	0e5f8260b002587b9e92d6cab845a09964d9759e1cb19217980145bb43cd6503	rejected	fstp_m64	0	1	2	no	-
+surface	0062126a	FLD	d905bc648c00	829265877f9370f3837a0dc408c6dd6b1cd1359c2434d16c48585c41e95c5648	conditional	fld_m32	0	10	10	no	-
+surface	00621272	FLD	d90550208b00	e2aa962de4b788094e3a57edc89aacf447ece082daa4ece71ab03311d6b5e1f5	conditional	fld_m32	0	10	10	no	-
+surface	006212a2	FILD	df6c2410	0135077d99c011ec42306677203c12b9ecab32546fd41a300de918cf53906c0a	rejected	rejected	-	-	-	no	not an unprefixed literal or real-memory encoding
+surface	006212b8	FILD	df6c2418	68f62ee79779726ff4373a02a8dd53e32a8d26e16235e2cbe0bcef1b4664dd0e	rejected	rejected	-	-	-	no	not an unprefixed literal or real-memory encoding
+surface	006212c8	FCHS	d9e0	a24449b720b299dca5bec0174de9b53e6369fac67eed58cd272d22667b2c6c19	rejected	rejected	-	-	-	no	not FLD/FSTP memory
+surface	006212ca	FADDP	dec1	f6d3012787a4df4646c75b1113ee23079e0cf0a727cddd19e631ccb1b7f0a04f	conditional	rejected	-	-	-	no	not an unprefixed literal or real-memory encoding
+surface	006212cc	FDIV	dc7608	12a4c22cc40babfcef1154918486f5e295772b9d1be02dd605f52b8fcfa3fcab	rejected	rejected	-	-	-	no	not an unprefixed literal or real-memory encoding
+surface	006212cf	FMUL	d8c9	8b734433f1b9a773e85676cc60e8c92a01d304e1181042e5e310810a42e6b0ed	rejected	rejected	-	-	-	no	not an unprefixed literal or real-memory encoding
+surface	006212d1	FLD	d981f0fcffff	04bfea8e16d427934274fcecb73fd27fd978891814e178b4b9778ed1561774d8	conditional	fld_m32	1	12	11	no	-
+surface	006212d7	FMUL	d8cb	cc6f8fe35306b1ecc5a68ce4cec4319443650610b5a8893a4d911dd02f61a26e	rejected	rejected	-	-	-	no	not an unprefixed literal or real-memory encoding
+surface	006212d9	FADDP	dec1	8ec89c5360bc29bb01ab4ba9f73293dc02cf9620c35ef104282985e21392da8d	conditional	rejected	-	-	-	no	not an unprefixed literal or real-memory encoding
+surface	006212db	FSTP	d999f0fcffff	305f4b4c82c5e57e41b3b32f5d1da77e2a09c9e6bbd8b7ddd3d0031f4b254d54	conditional	fstp_m32	1	2	3	no	-
+surface	006212fe	FSTP	ddd9	248607259ca29171b65cc003512b962d48a4adc3e8d59d914292ee3bc7da3e22	rejected	rejected	-	-	-	no	not FLD/FSTP memory
+surface	00621300	FSTP	ddd8	af0bc3e4d82e5c36881194a62a6b4b2c2edf1f7830d1a0b479a069cfcf914c7a	rejected	rejected	-	-	-	no	not FLD/FSTP memory

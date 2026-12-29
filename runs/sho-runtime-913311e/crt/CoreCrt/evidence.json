@@ -1,0 +1,159 @@
+{
+  "pins": {
+    "image": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "owner_table": "d60d2f5078df36870fa1a2d9294481a1f49fd261d4bc41744ba7a2001b9c81b3",
+    "listing": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "index": "f4b1e4c2841d2c0109da733a18b7af217058ae1225cc90df31ba1d2d2139d4db"
+  },
+  "owner": "0x694ec8",
+  "owner_inclusive": "00694ec8-00694fa9",
+  "c_initializer_slot": "0x8a68d8",
+  "iat": [
+    "0x8a4000",
+    "0x8a4a48"
+  ],
+  "uses": [
+    {
+      "symbol": "__set_app_type",
+      "provider": "MSVCR80.dll",
+      "slot": "0x8a451c",
+      "pc": "0x694f2f",
+      "bytes": "ff151c458a00",
+      "iat_file_word": "0x60b038",
+      "form": "CALL",
+      "resume_or_next": "0x694f35",
+      "absolute_operands_in_file": 1
+    },
+    {
+      "symbol": "__p__fmode",
+      "provider": "MSVCR80.dll",
+      "slot": "0x8a4520",
+      "pc": "0x694f49",
+      "bytes": "ff1520458a00",
+      "iat_file_word": "0x60b02a",
+      "form": "CALL",
+      "resume_or_next": "0x694f4f",
+      "absolute_operands_in_file": 1
+    },
+    {
+      "symbol": "__p__commode",
+      "provider": "MSVCR80.dll",
+      "slot": "0x8a4524",
+      "pc": "0x694f57",
+      "bytes": "ff1524458a00",
+      "iat_file_word": "0x60b01a",
+      "form": "CALL",
+      "resume_or_next": "0x694f5d",
+      "absolute_operands_in_file": 1
+    },
+    {
+      "symbol": "_adjust_fdiv",
+      "provider": "MSVCR80.dll",
+      "slot": "0x8a4528",
+      "pc": "0x694f65",
+      "bytes": "a128458a00",
+      "iat_file_word": "0x60b00a",
+      "form": "MOV",
+      "resume_or_next": "0x694f6a",
+      "absolute_operands_in_file": 1
+    }
+  ],
+  "witnesses": [
+    {
+      "pc": "0x694f28",
+      "bytes": "6a02",
+      "evidence": "push dword GUI app type 2"
+    },
+    {
+      "pc": "0x694f2a",
+      "bytes": "a3e0b0a600",
+      "evidence": "no intervening stack change"
+    },
+    {
+      "pc": "0x694f35",
+      "bytes": "6aff",
+      "evidence": "next call pushes its own dword"
+    },
+    {
+      "pc": "0x694f3d",
+      "bytes": "59",
+      "evidence": "caller pops intervening argument"
+    },
+    {
+      "pc": "0x694f3e",
+      "bytes": "59",
+      "evidence": "caller pops app_type argument"
+    },
+    {
+      "pc": "0x694f4f",
+      "bytes": "8b0d30b4a600",
+      "evidence": "load actual guest mode source into ECX"
+    },
+    {
+      "pc": "0x694f55",
+      "bytes": "8908",
+      "evidence": "write 4 bytes of ECX through returned EAX"
+    },
+    {
+      "pc": "0x694f5d",
+      "bytes": "8b0d2cb4a600",
+      "evidence": "load actual guest mode source into ECX"
+    },
+    {
+      "pc": "0x694f63",
+      "bytes": "8908",
+      "evidence": "write 4 bytes of ECX through returned EAX"
+    },
+    {
+      "pc": "0x694f6a",
+      "bytes": "8b00",
+      "evidence": "EAX reads 4 bytes through the imported data address"
+    },
+    {
+      "pc": "0x694f6c",
+      "bytes": "a30c4ba700",
+      "evidence": "copy read dword to image cache; not a source for the external initial word"
+    }
+  ],
+  "zero_fill": [
+    {
+      "va": "0xa6b430",
+      "only_literal_operand": "0x694f51",
+      "role": "source"
+    },
+    {
+      "va": "0xa6b42c",
+      "only_literal_operand": "0x694f5f",
+      "role": "source"
+    },
+    {
+      "va": "0xa74b0c",
+      "only_literal_operand": "0x694f6d",
+      "role": "destination"
+    }
+  ],
+  "control_rejections": [
+    {
+      "pc": "0x694f89",
+      "owner": "0x694ec8",
+      "bytes": "ff152c458a00",
+      "slot": "0x8a452c",
+      "refused": "__setusermatherr"
+    },
+    {
+      "pc": "0x694fa0",
+      "owner": "0x694ec8",
+      "bytes": "ff1530458a00",
+      "slot": "0x8a4530",
+      "refused": "_configthreadlocale"
+    },
+    {
+      "pc": "0x694de2",
+      "owner": "0x694ce9",
+      "bytes": "a13c458a00",
+      "slot": "0x8a453c",
+      "refused": "_acmdln"
+    }
+  ],
+  "initial_adjust_fdiv": null
+}

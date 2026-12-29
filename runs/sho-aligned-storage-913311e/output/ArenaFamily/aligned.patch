@@ -1,0 +1,55 @@
+--- a/tools/lift/guest_memory.hpp
++++ b/tools/lift/guest_memory.hpp
+@@ -195,5 +195,5 @@
+ private:
+     friend class GuestHeap; // only whole live origins can release/resize pages
+-    enum class HeapFamily : u8 { c, cpp_scalar, cpp_array };
++    enum class HeapFamily : u8 { c, cpp_scalar, cpp_array, aligned_c };
+     struct HeapBlock { u32 origin, bytes; HeapFamily family; }; // zero bytes: retired origin
+     static constexpr u32 heap_base = 0x20000000;
+--- a/tools/lift/guest_heap.hpp
++++ b/tools/lift/guest_heap.hpp
+@@ -24,6 +24,7 @@
+     static constexpr Status cpp_scalar_origin = static_cast<Status>(0x185);
+     static constexpr Status cpp_array_origin  = static_cast<Status>(0x186);
+     static constexpr Status c_origin          = static_cast<Status>(0x187);
++    static constexpr Status aligned_c_origin  = static_cast<Status>(0x188);
+ 
+ private:
+     static constexpr u32 limit = base + arena_bytes;
+@@ -63,6 +64,7 @@
+         if (!found->bytes) return refuse(ram, site, retired_origin, origin, {}, origin);
+         if (found->family != expected) {
+             const auto s = found->family == Ram::HeapFamily::c ? c_origin :
++                           found->family == Ram::HeapFamily::aligned_c ? aligned_c_origin :
+                            found->family == Ram::HeapFamily::cpp_scalar ? cpp_scalar_origin : cpp_array_origin;
+             return refuse(ram, site, s, origin, {}, origin);
+         }
+@@ -158,6 +160,17 @@
+         return allocate_as(ram, site, bytes, out, Ram::HeapFamily::c);
+     }
+ 
++    // Page-aligned origins already satisfy this one storage contract. Do not
++    // pad the accessible extent, shift the origin or create a CRT header.
++    [[nodiscard]] static Status allocate_aligned(Ram& ram, Site site, Size bytes,
++                                                 u32 alignment, u32& out) {
++        static_assert(page % 16 == 0);
++        if (alignment != 16)
++            return refuse(ram, site, Ram::bad_alignment, ram.heap_frontier_, bytes,
++                          ram.heap_frontier_);
++        return allocate_as(ram, site, bytes, out, Ram::HeapFamily::aligned_c);
++    }
++
+     // Storage only. Neither method is an operator-new service, grants a call,
+     // starts an object lifetime, or supplies a throwing/new-handler contract.
+     // A checked producer must select the family, never guest-supplied metadata.
+@@ -171,6 +184,9 @@
+     [[nodiscard]] static Status release(Ram& ram, Site site, u32 ptr) noexcept {
+         return release_as(ram, site, ptr, Ram::HeapFamily::c);
+     }
++    [[nodiscard]] static Status release_aligned(Ram& ram, Site site, u32 ptr) noexcept {
++        return release_as(ram, site, ptr, Ram::HeapFamily::aligned_c);
++    }
+ 
+     // Storage only: null is a no-op; otherwise require the live reservation
+     // origin. No destructor calls, array cookie adjustment or family fallback.

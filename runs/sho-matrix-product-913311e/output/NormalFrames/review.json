@@ -1,0 +1,66 @@
+{
+  "peer_sha": "3663d0f80d14f906f2554ca57c0ad47676e531946bd43b9fdc79120625b9f983",
+  "scope_sha": "aa4150741bfd178ad8d32ed409d0b9a502f17d5ca0c59a44ba80b744b9b40e94",
+  "stats": {
+    "typed_identities": 83,
+    "local_frames": 15,
+    "packet_instruction_incidence": 140,
+    "first_contacts": 20,
+    "common_hazard": 4,
+    "interior_aliased": 2,
+    "owner_word_incidence": 62
+  },
+  "residual": {
+    "borrowed": {
+      "0x5e86c0": {
+        "out": "0x18",
+        "left_from_edi": "0xc",
+        "matrix_push": "0x5e86b0"
+      },
+      "0x5e86f9": {
+        "out": "0x18",
+        "left_from_edi": "0x20",
+        "matrix_push": "0x5e86e6"
+      },
+      "0x5e8726": {
+        "out": "0x18",
+        "left_from_edi": "0x2c",
+        "matrix_push": "0x5e871c"
+      }
+    },
+    "nominal_parent_F": "0x60",
+    "nominal_callee_entry": "0x10",
+    "conditional": "Only under the declared intervening stdcall profiles; actual intervening calls remain stopped.",
+    "relations": {
+      "0x5f3e84": {
+        "output": "0x48",
+        "input": "0x14",
+        "separation": "0x34",
+        "suffix": {
+          "states": 3,
+          "eax": [],
+          "ends": [
+            "stop 0x5f3e8b eax=1"
+          ],
+          "hazards": [],
+          "calls": []
+        }
+      },
+      "0x60ddaa": {
+        "output": "0x14",
+        "input": "0x8",
+        "separation": "0xc",
+        "suffix": {
+          "states": 3,
+          "eax": [],
+          "ends": [
+            "stop 0x60ddb1 eax=1"
+          ],
+          "hazards": [],
+          "calls": []
+        }
+      }
+    }
+  },
+  "intersection": []
+}

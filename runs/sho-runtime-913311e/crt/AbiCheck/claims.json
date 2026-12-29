@@ -1,0 +1,21 @@
+{
+ "schema": 1,
+ "scope": "Data only. No claim grants a call, supplies a value or shows that startup ran.",
+ "evidence": "facts.json, from the pinned PE and W6 P-Code",
+ "claims": [
+  {"id": "app.arg", "status": "proven", "claim": "__set_app_type takes one dword, value 2, at [ESP] before the CALL", "at": ["0x694f28", "0x694f2f"]},
+  {"id": "app.cleanup", "status": "proven", "claim": "Callee pops 0. The caller keeps the dword on the stack through _encode_pointer and discards it with the second POP ECX", "at": ["0x694f3d", "0x694f3e"]},
+  {"id": "app.result", "status": "proven", "claim": "EAX, ECX and EDX left by __set_app_type are never read", "at": ["0x694f35", "0x694f44"]},
+  {"id": "app.effect", "status": "inference", "claim": "The call records the CRT application type. The client never reads it back; its CRT reader was not examined"},
+  {"id": "fmode.accessor", "status": "proven", "claim": "No arguments, callee pops 0, EAX is a guest address used once as a 4-byte store target and not saved", "at": ["0x694f49", "0x694f55"]},
+  {"id": "fmode.value", "status": "proven", "claim": "The stored dword comes from 0xa6b430, which is zero-fill with no listed or literal writer", "at": ["0x694f4f"]},
+  {"id": "commode.accessor", "status": "proven", "claim": "Same contract as fmode.accessor", "at": ["0x694f57", "0x694f63"]},
+  {"id": "commode.value", "status": "proven", "claim": "The stored dword comes from 0xa6b42c, which is zero-fill with no listed or literal writer", "at": ["0x694f5d"]},
+  {"id": "modes.effect", "status": "inference", "claim": "The mode stores must reach the cells the CRT stream functions consult: opens without b or t use _fmode", "at": ["0x68bdec", "0x7a2745", "0x7a279a"]},
+  {"id": "fdiv.data", "status": "proven", "claim": "_adjust_fdiv is data: the slot supplies an address and one dword is read through it. Read rights suffice for the client", "at": ["0x694f65", "0x694f6a"]},
+  {"id": "fdiv.copy", "status": "proven", "claim": "The dword is copied to 0xa74b0c, which has no listed or literal reader", "at": ["0x694f6c"]},
+  {"id": "fdiv.value", "status": "unknown", "claim": "The client does not establish the initial value"},
+  {"id": "storage.owner", "status": "inference", "claim": "All cells belong to MSVCR80, so guest storage must be outside the client image and separate per cell"},
+  {"id": "computed.references", "status": "unknown", "claim": "References through computed addresses are not excluded for any cell or slot"}
+ ]
+}

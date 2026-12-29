@@ -1,0 +1,325 @@
+{
+ "inputs": {
+  "sites_sha256": "3375bac60374303ab4e0233cf62c4cd7ffc8e76a4c986cc0448fe5e5ad688ff4",
+  "listing_sha256": "714d653dbfe33983bb020ea2dad51eff19ab6b8a7bd4cc4f80f5515d8aca99ef"
+ },
+ "notation": "Registers and mem() are values at helper entry; arithmetic is modulo 2^32.",
+ "helpers": [
+  {
+   "owner": "0x6952a0",
+   "selected_by": "exchanges-esp",
+   "instructions": 19,
+   "pcode_sha256": "baa5dd5a54eeb04d25b09a2f18fc1269b504e25b274aa777ab5eb5fe37194088",
+   "status": "unresolved",
+   "reason": "instruction:INT_ZEXT",
+   "callers": [
+    "0x45778b",
+    "0x45cb63",
+    "0x49018a",
+    "0x732765",
+    "0x737885",
+    "0x7b2f15",
+    "0x7cbf7a",
+    "0x82ac01",
+    "0x82ac17"
+   ]
+  },
+  {
+   "owner": "0x69557c",
+   "selected_by": "late-link-write",
+   "instructions": 21,
+   "pcode_sha256": "12912d08b813478a44ae9dff48937ffcce4774597896fba1c663f7f42024d012",
+   "signature": "seh4-frame-open",
+   "parameters": {
+    "handler": "0x6955d5",
+    "key": "0xa14188"
+   },
+   "effects": {
+    "return_slot": "-mem(ESP+8)+ESP-28",
+    "return_word": "mem(ESP)",
+    "registers": {
+     "EAX": "ESP-8",
+     "ESP": "-mem(ESP+8)+ESP-24",
+     "EBP": "ESP+8"
+    },
+    "memory": {
+     "ESP-4": "0x6955d5",
+     "ESP-8": "mem(FS)",
+     "ESP+8": "EBP",
+     "-mem(ESP+8)+ESP-12": "EBX",
+     "-mem(ESP+8)+ESP-16": "ESI",
+     "-mem(ESP+8)+ESP-20": "EDI",
+     "-mem(ESP+8)+ESP-24": "xor(mem(0xa14188),ESP+8)",
+     "ESP-16": "-mem(ESP+8)+ESP-24",
+     "-mem(ESP+8)+ESP-28": "mem(ESP)",
+     "ESP+4": "0xfffffffe",
+     "ESP": "xor(mem(ESP+4),mem(0xa14188))",
+     "FS": "ESP-8"
+    },
+    "flags_clobbered": true
+   },
+   "minimum_frame_size": 8,
+   "region_obligations": [
+    [
+     "-mem(ESP+8)+ESP-12",
+     "0xa14188"
+    ],
+    [
+     "-mem(ESP+8)+ESP-12",
+     "FS"
+    ],
+    [
+     "-mem(ESP+8)+ESP-16",
+     "0xa14188"
+    ],
+    [
+     "-mem(ESP+8)+ESP-16",
+     "FS"
+    ],
+    [
+     "-mem(ESP+8)+ESP-20",
+     "0xa14188"
+    ],
+    [
+     "-mem(ESP+8)+ESP-20",
+     "FS"
+    ],
+    [
+     "-mem(ESP+8)+ESP-24",
+     "FS"
+    ],
+    [
+     "-mem(ESP+8)+ESP-28",
+     "FS"
+    ],
+    [
+     "-mem(ESP+8)+ESP-28",
+     "FS"
+    ],
+    [
+     "0xa14188",
+     "ESP+8"
+    ],
+    [
+     "0xa14188",
+     "ESP-4"
+    ],
+    [
+     "0xa14188",
+     "ESP-8"
+    ],
+    [
+     "ESP",
+     "FS"
+    ],
+    [
+     "ESP+4",
+     "FS"
+    ],
+    [
+     "ESP+8",
+     "FS"
+    ],
+    [
+     "ESP-16",
+     "FS"
+    ],
+    [
+     "ESP-4",
+     "FS"
+    ],
+    [
+     "ESP-8",
+     "FS"
+    ]
+   ],
+   "status": "supported",
+   "callers": [
+    "0x694bf4",
+    "0x694cf0",
+    "0x6950f2",
+    "0x695150",
+    "0x695237",
+    "0x6952d9",
+    "0x6956c9",
+    "0x695801"
+   ]
+  },
+  {
+   "owner": "0x6955c1",
+   "selected_by": "late-link-write",
+   "instructions": 11,
+   "pcode_sha256": "83e2711de0dffb3497df7fda143b26787f31f5a6dd77046e5f46f1628ea38a56",
+   "signature": "seh4-frame-close",
+   "parameters": {},
+   "effects": {
+    "return_slot": "EBP",
+    "return_word": "mem(ESP)",
+    "registers": {
+     "ECX": "mem(ESP)",
+     "EBX": "mem(ESP+16)",
+     "ESP": "EBP+4",
+     "EBP": "mem(EBP)",
+     "ESI": "mem(ESP+12)",
+     "EDI": "mem(ESP+8)"
+    },
+    "memory": {
+     "FS": "mem(EBP-16)",
+     "EBP": "mem(ESP)"
+    },
+    "flags_clobbered": false
+   },
+   "region_obligations": [
+    [
+     "EBP",
+     "FS"
+    ],
+    [
+     "ESP",
+     "FS"
+    ],
+    [
+     "ESP+12",
+     "FS"
+    ],
+    [
+     "ESP+16",
+     "FS"
+    ],
+    [
+     "ESP+4",
+     "FS"
+    ],
+    [
+     "ESP+8",
+     "FS"
+    ]
+   ],
+   "status": "supported",
+   "callers": [
+    "0x694c7d",
+    "0x694ec2",
+    "0x695141",
+    "0x69518c",
+    "0x695275",
+    "0x69531b",
+    "0x695728",
+    "0x695844"
+   ]
+  }
+ ],
+ "pairs": [
+  {
+   "owner": "0x694bed",
+   "frame_size": "0x14",
+   "scope_table": "0x9ef058",
+   "open_site": "0x694bf4",
+   "open_relocation": -48,
+   "close_site": "0x694c7d",
+   "close_slot": "caller_entry_esp-4",
+   "caller_return": "0x694c82",
+   "caller_return_slot": "caller_entry_esp",
+   "direct_saved_slot_writes": [],
+   "stops_between": 8,
+   "first_stop_between": "0x694c05"
+  },
+  {
+   "owner": "0x694ce9",
+   "frame_size": "0x58",
+   "scope_table": "0x9ef078",
+   "open_site": "0x694cf0",
+   "open_relocation": -116,
+   "close_site": "0x694ec2",
+   "close_slot": "caller_entry_esp-4",
+   "caller_return": "0x694ec7",
+   "caller_return_slot": "caller_entry_esp",
+   "direct_saved_slot_writes": [],
+   "stops_between": 12,
+   "first_stop_between": "0x694d01"
+  },
+  {
+   "owner": "0x6950eb",
+   "frame_size": "0x14",
+   "scope_table": "0x9ef0a0",
+   "open_site": "0x6950f2",
+   "open_relocation": -48,
+   "close_site": "0x695141",
+   "close_slot": "caller_entry_esp-4",
+   "caller_return": "0x695146",
+   "caller_return_slot": "caller_entry_esp",
+   "direct_saved_slot_writes": [],
+   "stops_between": 1,
+   "first_stop_between": "0x695109"
+  },
+  {
+   "owner": "0x695149",
+   "frame_size": "0xc",
+   "scope_table": "0x9ef0c0",
+   "open_site": "0x695150",
+   "open_relocation": -40,
+   "close_site": "0x69518c",
+   "close_slot": "caller_entry_esp-4",
+   "caller_return": "0x695191",
+   "caller_return_slot": "caller_entry_esp",
+   "direct_saved_slot_writes": [],
+   "stops_between": 1,
+   "first_stop_between": "0x695174"
+  },
+  {
+   "owner": "0x695230",
+   "frame_size": "0x10",
+   "scope_table": "0x9ef0e0",
+   "open_site": "0x695237",
+   "open_relocation": -44,
+   "close_site": "0x695275",
+   "close_slot": "caller_entry_esp-4",
+   "caller_return": "0x69527a",
+   "caller_return_slot": "caller_entry_esp",
+   "direct_saved_slot_writes": [],
+   "stops_between": 1,
+   "first_stop_between": "0x695254"
+  },
+  {
+   "owner": "0x6952d2",
+   "frame_size": "0x10",
+   "scope_table": "0x9ef100",
+   "open_site": "0x6952d9",
+   "open_relocation": -44,
+   "close_site": "0x69531b",
+   "close_slot": "caller_entry_esp-4",
+   "caller_return": "0x695320",
+   "caller_return_slot": "caller_entry_esp",
+   "direct_saved_slot_writes": [],
+   "stops_between": 1,
+   "first_stop_between": "0x6952f7"
+  },
+  {
+   "owner": "0x6956c2",
+   "frame_size": "0x8",
+   "scope_table": "0x9ef120",
+   "open_site": "0x6956c9",
+   "open_relocation": -36,
+   "close_site": "0x695728",
+   "close_slot": "caller_entry_esp-4",
+   "caller_return": "0x69572d",
+   "caller_return_slot": "caller_entry_esp",
+   "direct_saved_slot_writes": [],
+   "stops_between": 0,
+   "first_stop_between": null
+  },
+  {
+   "owner": "0x6957fa",
+   "frame_size": "0xc",
+   "scope_table": "0x9ef140",
+   "open_site": "0x695801",
+   "open_relocation": -40,
+   "close_site": "0x695844",
+   "close_slot": "caller_entry_esp-4",
+   "caller_return": "0x695849",
+   "caller_return_slot": "caller_entry_esp",
+   "direct_saved_slot_writes": [],
+   "stops_between": 1,
+   "first_stop_between": "0x69580a"
+  }
+ ]
+}

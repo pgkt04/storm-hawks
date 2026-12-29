@@ -1,0 +1,19 @@
+--- a/tools/lift/integer/call_policy.hpp
++++ b/tools/lift/integer/call_policy.hpp
+@@ -105,6 +105,16 @@
+     constexpr std::size_t depth() const noexcept { return depth_; }
+ 
++    // Observation only: check the current ordinary frame, never a guest-supplied
++    // return word. Active helper and held frames cannot stand in for this caller.
++    [[nodiscard]] constexpr bool direct_frame(Word site, Word target, Word resume, Word slot) const noexcept {
++        if (!depth_ || paired_[depth_] || held_depth_ == depth_) return false;
++        const auto& top = frames_[depth_ - 1];
++        const auto& edge = *top.edge;
++        return edge.action == FrameAction::ordinary && edge.site == site && edge.target == target &&
++               edge.resume == resume && top.resume == resume && top.slot == slot;
++    }
++
+     [[nodiscard]] constexpr ReturnHold hold_return() noexcept {
+         if (!depth_ || held_depth_ || paired_[depth_] || frames_[depth_ - 1].edge->action != FrameAction::ordinary)
+             return {};
+         // Budget strictly decreases on every successful call and return. Reusing a

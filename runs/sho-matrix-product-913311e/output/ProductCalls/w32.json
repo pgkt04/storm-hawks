@@ -1,0 +1,4949 @@
+{
+  "baseline": [
+    "0ebbd74db5b9326d58977b69ea75f5b1e0f713a5b8e874b1f10477d54951fb9e",
+    "4043bf3f03948a8d96c15e45e658a9b506e950857ff73c87f7182c445ee25bf1"
+  ],
+  "chains": {
+    "0x50cd7f": {
+      "services": [
+        "0x50cd7f",
+        "0x50cd94"
+      ],
+      "stop": "0x50cda1"
+    },
+    "0x50cd94": {
+      "services": [
+        "0x50cd94"
+      ],
+      "stop": "0x50cda1"
+    },
+    "0x5693a1": {
+      "services": [
+        "0x5693a1"
+      ],
+      "stop": "0x569462"
+    }
+  },
+  "contacts": {
+    "0x8a495c": [
+      "0xa06d94",
+      "0xa077a4",
+      "0xa0b276",
+      "d3dx9_36.dll!D3DXMatrixMultiply"
+    ],
+    "0x8a49d8": [
+      "0xa06d94",
+      "0xa07820",
+      "0xa0b324",
+      "d3dx9_36.dll!D3DXVec3TransformNormal"
+    ]
+  },
+  "export": {
+    "functions.tsv": "42998fd3f741f6bf46bfbaa357699abaa569f3b851b399992d660914f93b9226",
+    "indexed/sho.text.jsonl.gz": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "indexed/sho.text.jsonl.gz.tsv": "5dd31e51dc43e13489598e831ee34329de9d257ef026e813966211cc1b34f665",
+    "indexed/sho.text.jsonl.gz.widths": "dad95aeb16bec34ec919b5b23b73a62ea5be541dd79b3cf023ffd3239ba4ac6f"
+  },
+  "ignored": {
+    "local-rep": 18,
+    "nonstart": 918,
+    "return": 50,
+    "x87-fip": 9
+  },
+  "image": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "matrix_frames": {
+    "0x434c23": {
+      "address_start": 4410384,
+      "delta": [
+        400,
+        176,
+        400
+      ],
+      "first": 4410384,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x434c3a",
+            "service"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x434c30",
+            "LEA"
+          ]
+        ],
+        "result_uses": [],
+        "states": 7
+      },
+      "post": {
+        "boundary": "0x434c3a",
+        "first": {
+          "eax": [
+            "0x434c30",
+            "LEA",
+            "def"
+          ]
+        },
+        "refs": []
+      },
+      "pushes": {
+        "0x434c17": [
+          "0x190",
+          "0x434c10"
+        ],
+        "0x434c1f": [
+          "0xb0",
+          "0x434c18"
+        ],
+        "0x434c22": [
+          "0x190",
+          "0x434c10",
+          "0x434c20"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 452,
+        "first": 164,
+        "hold": null,
+        "reserved": 616,
+        "saved": [
+          "0x434b5a",
+          "0x434b5b",
+          "0x434b5c",
+          "0x434b64"
+        ],
+        "sub": "0x434b54"
+      },
+      "stores": []
+    },
+    "0x434c69": {
+      "address_start": 4410454,
+      "delta": [
+        400,
+        176,
+        400
+      ],
+      "first": 4410454,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x434cb3",
+            "service"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x434c75",
+            "MOV"
+          ]
+        ],
+        "result_uses": [],
+        "states": 17
+      },
+      "post": {
+        "boundary": "0x434cb3",
+        "first": {
+          "eax": [
+            "0x434c75",
+            "MOV",
+            "def"
+          ],
+          "ecx": [
+            "0x434c7c",
+            "MOV",
+            "def"
+          ],
+          "edx": [
+            "0x434c6e",
+            "MOV",
+            "def"
+          ]
+        },
+        "refs": [
+          [
+            "0x434c6e",
+            "MOV",
+            "load",
+            "0x20"
+          ],
+          [
+            "0x434c75",
+            "MOV",
+            "load",
+            "0x24"
+          ],
+          [
+            "0x434c7c",
+            "MOV",
+            "load",
+            "0x28"
+          ]
+        ]
+      },
+      "pushes": {
+        "0x434c5d": [
+          "0x190",
+          "0x434c56"
+        ],
+        "0x434c65": [
+          "0xb0",
+          "0x434c5e"
+        ],
+        "0x434c68": [
+          "0x190",
+          "0x434c56",
+          "0x434c66"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 452,
+        "first": 164,
+        "hold": null,
+        "reserved": 616,
+        "saved": [
+          "0x434b5a",
+          "0x434b5b",
+          "0x434b5c",
+          "0x434b64"
+        ],
+        "sub": "0x434b54"
+      },
+      "stores": []
+    },
+    "0x435052": {
+      "address_start": 4411455,
+      "delta": [
+        336,
+        176,
+        336
+      ],
+      "first": 4411455,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x435069",
+            "service"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [],
+        "result_uses": [],
+        "states": 7
+      },
+      "post": {
+        "boundary": "0x435069",
+        "first": {
+          "ecx": [
+            "0x43505f",
+            "LEA",
+            "def"
+          ]
+        },
+        "refs": []
+      },
+      "pushes": {
+        "0x435046": [
+          "0x150",
+          "0x43503f"
+        ],
+        "0x43504e": [
+          "0xb0",
+          "0x435047"
+        ],
+        "0x435051": [
+          "0x150",
+          "0x43503f",
+          "0x43504f"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 388,
+        "first": 164,
+        "hold": null,
+        "reserved": 616,
+        "saved": [
+          "0x434b5a",
+          "0x434b5b",
+          "0x434b5c",
+          "0x434b64"
+        ],
+        "sub": "0x434b54"
+      },
+      "stores": []
+    },
+    "0x435098": {
+      "address_start": 4411525,
+      "delta": [
+        336,
+        176,
+        336
+      ],
+      "first": 4411525,
+      "flow": {
+        "calls": [
+          "0x432a84",
+          "0x435111"
+        ],
+        "ends": [
+          [
+            "0x4326e8",
+            "stop"
+          ],
+          [
+            "0x432704",
+            "stop"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x4350a3",
+            "MOV"
+          ]
+        ],
+        "result_uses": [],
+        "states": 199
+      },
+      "post": {
+        "boundary": "0x435111",
+        "first": {
+          "eax": [
+            "0x4350a3",
+            "MOV",
+            "def"
+          ],
+          "ecx": [
+            "0x4350aa",
+            "MOV",
+            "def"
+          ],
+          "edx": [
+            "0x4350b4",
+            "MOV",
+            "def"
+          ]
+        },
+        "refs": [
+          [
+            "0x4350df",
+            "LEA",
+            "address",
+            "0x0"
+          ]
+        ]
+      },
+      "pushes": {
+        "0x43508c": [
+          "0x150",
+          "0x435085"
+        ],
+        "0x435094": [
+          "0xb0",
+          "0x43508d"
+        ],
+        "0x435097": [
+          "0x150",
+          "0x435085",
+          "0x435095"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 388,
+        "first": 164,
+        "hold": null,
+        "reserved": 616,
+        "saved": [
+          "0x434b5a",
+          "0x434b5b",
+          "0x434b5c",
+          "0x434b64"
+        ],
+        "sub": "0x434b54"
+      },
+      "stores": []
+    },
+    "0x47fb39": {
+      "address_start": 4717356,
+      "delta": [
+        28,
+        108,
+        28
+      ],
+      "first": 4717356,
+      "flow": {
+        "calls": [],
+        "ends": [],
+        "hold": "stale 0x47fb6c PUSH bytes 0x4,0x5,0x6,0x7",
+        "parents": [],
+        "result_defs": [
+          [
+            "0x47fb3e",
+            "MOV"
+          ]
+        ],
+        "result_uses": [],
+        "states": 16
+      },
+      "post": {
+        "boundary": "0x47fb43",
+        "first": {
+          "eax": [
+            "0x47fb3e",
+            "MOV",
+            "def"
+          ]
+        },
+        "refs": []
+      },
+      "pushes": {
+        "0x47fb30": [
+          "0x1c",
+          "0x47fb2c"
+        ],
+        "0x47fb35": [
+          "0x6c",
+          "0x47fb31"
+        ],
+        "0x47fb38": [
+          "0x1c",
+          "0x47fb2c",
+          "0x47fb36"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 160,
+        "first": 16,
+        "hold": null,
+        "reserved": 148,
+        "saved": [
+          "0x47f9fc",
+          "0x47f9fd",
+          "0x47fa08"
+        ],
+        "sub": "0x47f9f6"
+      },
+      "stores": []
+    },
+    "0x482bc6": {
+      "address_start": 4729779,
+      "delta": [
+        208,
+        144,
+        208
+      ],
+      "first": 4729779,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x482c0d",
+            "stop"
+          ],
+          [
+            "0x482c3b",
+            "stop"
+          ],
+          [
+            "0x482df2",
+            "no published caller"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x482bdc",
+            "MOV"
+          ]
+        ],
+        "result_uses": [],
+        "states": 36
+      },
+      "post": {
+        "boundary": "0x482bfe",
+        "first": {
+          "eax": [
+            "0x482bdc",
+            "MOV",
+            "def"
+          ],
+          "ecx": [
+            "0x482bcd",
+            "MOV",
+            "def"
+          ],
+          "edx": [
+            "0x482bd8",
+            "MOV",
+            "def"
+          ]
+        },
+        "refs": [
+          [
+            "0x482bd1",
+            "FSTP",
+            "store",
+            "0x3c"
+          ],
+          [
+            "0x482be4",
+            "MOV",
+            "store",
+            "0x30"
+          ],
+          [
+            "0x482beb",
+            "MOV",
+            "store",
+            "0x34"
+          ],
+          [
+            "0x482bf2",
+            "MOV",
+            "store",
+            "0x38"
+          ]
+        ]
+      },
+      "pushes": {
+        "0x482bba": [
+          "0xd0",
+          "0x482bb3"
+        ],
+        "0x482bc2": [
+          "0x90",
+          "0x482bbb"
+        ],
+        "0x482bc5": [
+          "0xd0",
+          "0x482bb3",
+          "0x482bc3"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 260,
+        "first": 132,
+        "hold": null,
+        "reserved": 504,
+        "saved": [
+          "0x4820ca",
+          "0x4820cb",
+          "0x4820cc",
+          "0x4820d4"
+        ],
+        "sub": "0x4820c4"
+      },
+      "stores": []
+    },
+    "0x4a2903": {
+      "address_start": 4860147,
+      "delta": [
+        124,
+        188,
+        124
+      ],
+      "first": 4860147,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x4a2914",
+            "service"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [],
+        "result_uses": [],
+        "states": 5
+      },
+      "post": {
+        "boundary": "0x4a2914",
+        "first": {
+          "ecx": [
+            "0x4a290a",
+            "LEA",
+            "def"
+          ]
+        },
+        "refs": []
+      },
+      "pushes": {
+        "0x4a28f7": [
+          "0x7c",
+          "0x4a28f3"
+        ],
+        "0x4a28ff": [
+          "0xbc",
+          "0x4a28f8"
+        ],
+        "0x4a2902": [
+          "0x7c",
+          "0x4a28f3",
+          "0x4a2900"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 240,
+        "first": 112,
+        "hold": null,
+        "reserved": 228,
+        "saved": [
+          "0x4a240f",
+          "0x4a2416",
+          "0x4a2417"
+        ],
+        "sub": "0x4a2406"
+      },
+      "stores": []
+    },
+    "0x4a2941": {
+      "address_start": 4860209,
+      "delta": [
+        124,
+        188,
+        124
+      ],
+      "first": 4860209,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x4a2952",
+            "service"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x4a2948",
+            "LEA"
+          ]
+        ],
+        "result_uses": [],
+        "states": 5
+      },
+      "post": {
+        "boundary": "0x4a2952",
+        "first": {
+          "eax": [
+            "0x4a2948",
+            "LEA",
+            "def"
+          ]
+        },
+        "refs": []
+      },
+      "pushes": {
+        "0x4a2935": [
+          "0x7c",
+          "0x4a2931"
+        ],
+        "0x4a293d": [
+          "0xbc",
+          "0x4a2936"
+        ],
+        "0x4a2940": [
+          "0x7c",
+          "0x4a2931",
+          "0x4a293e"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 240,
+        "first": 112,
+        "hold": null,
+        "reserved": 228,
+        "saved": [
+          "0x4a240f",
+          "0x4a2416",
+          "0x4a2417"
+        ],
+        "sub": "0x4a2406"
+      },
+      "stores": []
+    },
+    "0x4a297f": {
+      "address_start": 4860271,
+      "delta": [
+        124,
+        188,
+        124
+      ],
+      "first": 4860271,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x4a2a57",
+            "stop"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x4a2991",
+            "MOV"
+          ]
+        ],
+        "result_uses": [],
+        "states": 78
+      },
+      "post": {
+        "boundary": "0x4a29a5",
+        "first": {
+          "eax": [
+            "0x4a2991",
+            "MOV",
+            "def"
+          ],
+          "ecx": [
+            "0x4a2998",
+            "MOV",
+            "def"
+          ],
+          "edx": [
+            "0x4a2984",
+            "MOV",
+            "def"
+          ]
+        },
+        "refs": [
+          [
+            "0x4a2984",
+            "MOV",
+            "load",
+            "0x20"
+          ],
+          [
+            "0x4a2991",
+            "MOV",
+            "load",
+            "0x24"
+          ],
+          [
+            "0x4a2998",
+            "MOV",
+            "load",
+            "0x28"
+          ]
+        ]
+      },
+      "pushes": {
+        "0x4a2973": [
+          "0x7c",
+          "0x4a296f"
+        ],
+        "0x4a297b": [
+          "0xbc",
+          "0x4a2974"
+        ],
+        "0x4a297e": [
+          "0x7c",
+          "0x4a296f",
+          "0x4a297c"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 240,
+        "first": 112,
+        "hold": null,
+        "reserved": 228,
+        "saved": [
+          "0x4a240f",
+          "0x4a2416",
+          "0x4a2417"
+        ],
+        "sub": "0x4a2406"
+      },
+      "stores": []
+    },
+    "0x4afa0f": {
+      "address_start": 4913646,
+      "delta": [
+        240,
+        336,
+        240
+      ],
+      "first": 4913640,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x4afa20",
+            "service"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x4afa16",
+            "LEA"
+          ]
+        ],
+        "result_uses": [],
+        "states": 5
+      },
+      "post": {
+        "boundary": "0x4afa20",
+        "first": {
+          "eax": [
+            "0x4afa16",
+            "LEA",
+            "def"
+          ]
+        },
+        "refs": []
+      },
+      "pushes": {
+        "0x4afa03": [
+          "0xf0",
+          "0x4af9ee"
+        ],
+        "0x4afa0b": [
+          "0x150",
+          "0x4afa04"
+        ],
+        "0x4afa0e": [
+          "0xf0",
+          "0x4af9ee",
+          "0x4afa0c"
+        ]
+      },
+      "rep": [
+        "0x4afa01"
+      ],
+      "reserve": {
+        "end": 388,
+        "first": 228,
+        "hold": null,
+        "reserved": 440,
+        "saved": [
+          "0x4af2ea",
+          "0x4af2eb",
+          "0x4af2ec",
+          "0x4af2f4"
+        ],
+        "sub": "0x4af2e4"
+      },
+      "stores": []
+    },
+    "0x4d059c": {
+      "address_start": 5047689,
+      "delta": [
+        208,
+        208,
+        336
+      ],
+      "first": 5047689,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x4d05ad",
+            "service"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x4d05a3",
+            "LEA"
+          ]
+        ],
+        "result_uses": [],
+        "states": 5
+      },
+      "post": {
+        "boundary": "0x4d05ad",
+        "first": {
+          "eax": [
+            "0x4d05a3",
+            "LEA",
+            "def"
+          ]
+        },
+        "refs": []
+      },
+      "pushes": {
+        "0x4d0590": [
+          "0x150",
+          "0x4d0589"
+        ],
+        "0x4d0598": [
+          "0xd0",
+          "0x4d0591"
+        ],
+        "0x4d059b": [
+          "0xd0",
+          "0x4d0591",
+          "0x4d0599"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 388,
+        "first": 196,
+        "hold": null,
+        "reserved": 504,
+        "saved": [
+          "0x4cf77a",
+          "0x4cf77b",
+          "0x4cf77c",
+          "0x4cf784"
+        ],
+        "sub": "0x4cf774"
+      },
+      "stores": []
+    },
+    "0x4d05e3": {
+      "address_start": 5047760,
+      "delta": [
+        208,
+        208,
+        464
+      ],
+      "first": 5047760,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x4d064e",
+            "stop"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x4d0600",
+            "MOV"
+          ]
+        ],
+        "result_uses": [],
+        "states": 20
+      },
+      "post": {
+        "boundary": "0x4d064e",
+        "first": {
+          "eax": [
+            "0x4d0600",
+            "MOV",
+            "def"
+          ],
+          "ecx": [
+            "0x4d05f6",
+            "MOV",
+            "def"
+          ],
+          "edx": [
+            "0x4d0611",
+            "MOV",
+            "def"
+          ]
+        },
+        "refs": [
+          [
+            "0x4d0604",
+            "MOV",
+            "store",
+            "0x38"
+          ],
+          [
+            "0x4d061d",
+            "MOV",
+            "store",
+            "0x34"
+          ],
+          [
+            "0x4d0628",
+            "LEA",
+            "address",
+            "0x0"
+          ],
+          [
+            "0x4d0630",
+            "MOV",
+            "store",
+            "0x30"
+          ],
+          [
+            "0x4d0637",
+            "MOVSS",
+            "store",
+            "0x3c"
+          ]
+        ]
+      },
+      "pushes": {
+        "0x4d05d7": [
+          "0x1d0",
+          "0x4d05d0"
+        ],
+        "0x4d05df": [
+          "0xd0",
+          "0x4d05d8"
+        ],
+        "0x4d05e2": [
+          "0xd0",
+          "0x4d05d8",
+          "0x4d05e0"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 516,
+        "first": 196,
+        "hold": null,
+        "reserved": 504,
+        "saved": [
+          "0x4cf77a",
+          "0x4cf77b",
+          "0x4cf77c",
+          "0x4cf784"
+        ],
+        "sub": "0x4cf774"
+      },
+      "stores": []
+    },
+    "0x50cd7f": {
+      "address_start": 5295469,
+      "delta": [
+        96,
+        96,
+        160
+      ],
+      "first": 5295453,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x50cd94",
+            "stop"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x50cd84",
+            "LEA"
+          ]
+        ],
+        "result_uses": [],
+        "states": 7
+      },
+      "post": {
+        "boundary": "0x50cd94",
+        "first": {
+          "eax": [
+            "0x50cd84",
+            "LEA",
+            "def"
+          ],
+          "ecx": [
+            "0x50cd8c",
+            "LEA",
+            "def"
+          ],
+          "edx": [
+            "0x50cd91",
+            "MOV",
+            "def"
+          ]
+        },
+        "refs": [
+          [
+            "0x50cd8c",
+            "LEA",
+            "address",
+            "0x0"
+          ]
+        ]
+      },
+      "pushes": {
+        "0x50cd76": [
+          "0xa0",
+          "0x50cd6d"
+        ],
+        "0x50cd7b": [
+          "0x60",
+          "0x50cd77"
+        ],
+        "0x50cd7e": [
+          "0x60",
+          "0x50cd77",
+          "0x50cd7c"
+        ]
+      },
+      "rep": [
+        "0x50cd74"
+      ],
+      "reserve": {
+        "end": 212,
+        "first": 84,
+        "hold": null,
+        "reserved": 328,
+        "saved": [
+          "0x50cafa",
+          "0x50cafb",
+          "0x50cafc",
+          "0x50cb04"
+        ],
+        "sub": "0x50caf4"
+      },
+      "stores": []
+    },
+    "0x50cd94": {
+      "address_start": 5295492,
+      "delta": [
+        96,
+        96,
+        288
+      ],
+      "first": 5295492,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x50cda1",
+            "stop"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x50cd99",
+            "LEA"
+          ]
+        ],
+        "result_uses": [],
+        "states": 5
+      },
+      "post": {
+        "boundary": "0x50cda1",
+        "first": {
+          "eax": [
+            "0x50cd99",
+            "LEA",
+            "def"
+          ],
+          "ecx": [
+            "0x50cd9e",
+            "MOV",
+            "def"
+          ]
+        },
+        "refs": [
+          [
+            "0x50cd99",
+            "LEA",
+            "address",
+            "0x0"
+          ]
+        ]
+      },
+      "pushes": {
+        "0x50cd8b": [
+          "0x120",
+          "0x50cd84"
+        ],
+        "0x50cd90": [
+          "0x60",
+          "0x50cd8c"
+        ],
+        "0x50cd93": [
+          "0x60",
+          "0x50cd8c",
+          "0x50cd91"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 340,
+        "first": 84,
+        "hold": null,
+        "reserved": 328,
+        "saved": [
+          "0x50cafa",
+          "0x50cafb",
+          "0x50cafc",
+          "0x50cb04"
+        ],
+        "sub": "0x50caf4"
+      },
+      "stores": []
+    },
+    "0x5111c0": {
+      "address_start": 5312944,
+      "delta": [
+        92,
+        92,
+        220
+      ],
+      "first": 5312944,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x5111d1",
+            "service"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [],
+        "result_uses": [],
+        "states": 5
+      },
+      "post": {
+        "boundary": "0x5111d1",
+        "first": {
+          "edx": [
+            "0x5111c7",
+            "LEA",
+            "def"
+          ]
+        },
+        "refs": []
+      },
+      "pushes": {
+        "0x5111b7": [
+          "0xdc",
+          "0x5111b0"
+        ],
+        "0x5111bc": [
+          "0x5c",
+          "0x5111b8"
+        ],
+        "0x5111bf": [
+          "0x5c",
+          "0x5111b8",
+          "0x5111bd"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 272,
+        "first": 80,
+        "hold": null,
+        "reserved": 452,
+        "saved": [
+          "0x51108c",
+          "0x51108d",
+          "0x51108e"
+        ],
+        "sub": "0x511086"
+      },
+      "stores": []
+    },
+    "0x5111ff": {
+      "address_start": 5313007,
+      "delta": [
+        92,
+        92,
+        220
+      ],
+      "first": 5313007,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x51129d",
+            "stop"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x511279",
+            "MOV"
+          ]
+        ],
+        "result_uses": [],
+        "states": 32
+      },
+      "post": {
+        "boundary": "0x51126a",
+        "first": {
+          "ecx": [
+            "0x511234",
+            "MOV",
+            "def"
+          ],
+          "edx": [
+            "0x511255",
+            "MOV",
+            "def"
+          ]
+        },
+        "refs": [
+          [
+            "0x51120a",
+            "MOVSS",
+            "load",
+            "0x20"
+          ],
+          [
+            "0x511238",
+            "MOVSS",
+            "load",
+            "0x24"
+          ],
+          [
+            "0x511242",
+            "MOV",
+            "store",
+            "0x30"
+          ],
+          [
+            "0x51124f",
+            "MOVSS",
+            "load",
+            "0x28"
+          ]
+        ]
+      },
+      "pushes": {
+        "0x5111f6": [
+          "0xdc",
+          "0x5111ef"
+        ],
+        "0x5111fb": [
+          "0x5c",
+          "0x5111f7"
+        ],
+        "0x5111fe": [
+          "0x5c",
+          "0x5111f7",
+          "0x5111fc"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 272,
+        "first": 80,
+        "hold": null,
+        "reserved": 452,
+        "saved": [
+          "0x51108c",
+          "0x51108d",
+          "0x51108e"
+        ],
+        "sub": "0x511086"
+      },
+      "stores": []
+    },
+    "0x51129d": {
+      "address_start": 5313132,
+      "delta": [
+        412,
+        92,
+        412
+      ],
+      "first": 5313132,
+      "flow": {
+        "calls": [
+          "0x5112a2",
+          "0x5112aa",
+          "0x518af0"
+        ],
+        "ends": [],
+        "hold": "stale 0x51898d XORPS bytes 0x1200,0x1201,0x1202,0x1203,0x1204,0x1205,0x1206,0x1207,0x1208,0x1209,0x120a,0x120b,0x120c,0x120d,0x120e,0x120f",
+        "parents": [],
+        "result_defs": [
+          [
+            "0x518ab7",
+            "MOV"
+          ]
+        ],
+        "result_uses": [],
+        "states": 56
+      },
+      "post": {
+        "boundary": "0x5112a2",
+        "first": {},
+        "refs": []
+      },
+      "pushes": {
+        "0x511284": [
+          "0x19c",
+          "0x51126c"
+        ],
+        "0x511290": [
+          "0x5c",
+          "0x511285"
+        ],
+        "0x511293": [
+          "0x19c",
+          "0x51126c",
+          "0x511291"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 464,
+        "first": 80,
+        "hold": null,
+        "reserved": 452,
+        "saved": [
+          "0x51108c",
+          "0x51108d",
+          "0x51108e"
+        ],
+        "sub": "0x511086"
+      },
+      "stores": [
+        "0x511294",
+        "0x511289"
+      ]
+    },
+    "0x511421": {
+      "address_start": 5313550,
+      "delta": [
+        156,
+        156,
+        220
+      ],
+      "first": 5313550,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x511432",
+            "service"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [],
+        "result_uses": [],
+        "states": 5
+      },
+      "post": {
+        "boundary": "0x511432",
+        "first": {
+          "edx": [
+            "0x511428",
+            "LEA",
+            "def"
+          ]
+        },
+        "refs": []
+      },
+      "pushes": {
+        "0x511415": [
+          "0xdc",
+          "0x51140e"
+        ],
+        "0x51141d": [
+          "0x9c",
+          "0x511416"
+        ],
+        "0x511420": [
+          "0x9c",
+          "0x511416",
+          "0x51141e"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 272,
+        "first": 144,
+        "hold": null,
+        "reserved": 452,
+        "saved": [
+          "0x51108c",
+          "0x51108d",
+          "0x51108e"
+        ],
+        "sub": "0x511086"
+      },
+      "stores": []
+    },
+    "0x511463": {
+      "address_start": 5313616,
+      "delta": [
+        156,
+        156,
+        220
+      ],
+      "first": 5313616,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x511501",
+            "stop"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x5114da",
+            "MOV"
+          ]
+        ],
+        "result_uses": [],
+        "states": 29
+      },
+      "post": {
+        "boundary": "0x5114cb",
+        "first": {
+          "ecx": [
+            "0x511481",
+            "MOV",
+            "def"
+          ],
+          "edx": [
+            "0x5114a8",
+            "MOV",
+            "def"
+          ]
+        },
+        "refs": [
+          [
+            "0x51146e",
+            "MOVSS",
+            "load",
+            "0x20"
+          ],
+          [
+            "0x511485",
+            "MOVSS",
+            "load",
+            "0x24"
+          ],
+          [
+            "0x511492",
+            "MOV",
+            "store",
+            "0x30"
+          ],
+          [
+            "0x51149f",
+            "MOVSS",
+            "load",
+            "0x28"
+          ]
+        ]
+      },
+      "pushes": {
+        "0x511457": [
+          "0xdc",
+          "0x511450"
+        ],
+        "0x51145f": [
+          "0x9c",
+          "0x511458"
+        ],
+        "0x511462": [
+          "0x9c",
+          "0x511458",
+          "0x511460"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 272,
+        "first": 144,
+        "hold": null,
+        "reserved": 452,
+        "saved": [
+          "0x51108c",
+          "0x51108d",
+          "0x51108e"
+        ],
+        "sub": "0x511086"
+      },
+      "stores": []
+    },
+    "0x511501": {
+      "address_start": 5313741,
+      "delta": [
+        348,
+        156,
+        348
+      ],
+      "first": 5313741,
+      "flow": {
+        "calls": [
+          "0x510ece",
+          "0x511518",
+          "0x5a7530"
+        ],
+        "ends": [
+          [
+            "0x510ee4",
+            "stop"
+          ],
+          [
+            "0x5a6eef",
+            "service"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x51150e",
+            "LEA"
+          ]
+        ],
+        "result_uses": [],
+        "states": 100
+      },
+      "post": {
+        "boundary": "0x511518",
+        "first": {
+          "eax": [
+            "0x51150e",
+            "LEA",
+            "def"
+          ],
+          "ecx": [
+            "0x511506",
+            "MOV",
+            "def"
+          ],
+          "edx": [
+            "0x511509",
+            "MOV",
+            "def"
+          ]
+        },
+        "refs": [
+          [
+            "0x51150e",
+            "LEA",
+            "address",
+            "0x0"
+          ]
+        ]
+      },
+      "pushes": {
+        "0x5114e5": [
+          "0x15c",
+          "0x5114cd"
+        ],
+        "0x5114f4": [
+          "0x9c",
+          "0x5114e6"
+        ],
+        "0x5114f7": [
+          "0x15c",
+          "0x5114cd",
+          "0x5114f5"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 400,
+        "first": 144,
+        "hold": null,
+        "reserved": 452,
+        "saved": [
+          "0x51108c",
+          "0x51108d",
+          "0x51108e"
+        ],
+        "sub": "0x511086"
+      },
+      "stores": [
+        "0x5114f8",
+        "0x5114ed"
+      ]
+    },
+    "0x51927a": {
+      "address_start": 5345901,
+      "delta": [
+        48,
+        48,
+        112
+      ],
+      "first": 5345901,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x519288",
+            "service"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [],
+        "result_uses": [],
+        "states": 5
+      },
+      "post": {
+        "boundary": "0x519288",
+        "first": {
+          "ecx": [
+            "0x519281",
+            "LEA",
+            "def"
+          ]
+        },
+        "refs": []
+      },
+      "pushes": {
+        "0x519271": [
+          "0x70",
+          "0x51926d"
+        ],
+        "0x519276": [
+          "0x30",
+          "0x519272"
+        ],
+        "0x519279": [
+          "0x30",
+          "0x519272",
+          "0x519277"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 164,
+        "first": 36,
+        "hold": null,
+        "reserved": 264,
+        "saved": [
+          "0x5190ba",
+          "0x5190bb",
+          "0x5190bc",
+          "0x5190c4"
+        ],
+        "sub": "0x5190b4"
+      },
+      "stores": []
+    },
+    "0x5192b0": {
+      "address_start": 5345955,
+      "delta": [
+        48,
+        48,
+        112
+      ],
+      "first": 5345955,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x5192bf",
+            "stop"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x5192b5",
+            "LEA"
+          ]
+        ],
+        "result_uses": [],
+        "states": 6
+      },
+      "post": {
+        "boundary": "0x5192bf",
+        "first": {
+          "eax": [
+            "0x5192b5",
+            "LEA",
+            "def"
+          ],
+          "ecx": [
+            "0x5192bc",
+            "MOV",
+            "def"
+          ]
+        },
+        "refs": [
+          [
+            "0x5192b5",
+            "LEA",
+            "address",
+            "0x0"
+          ]
+        ]
+      },
+      "pushes": {
+        "0x5192a7": [
+          "0x70",
+          "0x5192a3"
+        ],
+        "0x5192ac": [
+          "0x30",
+          "0x5192a8"
+        ],
+        "0x5192af": [
+          "0x30",
+          "0x5192a8",
+          "0x5192ad"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 164,
+        "first": 36,
+        "hold": null,
+        "reserved": 264,
+        "saved": [
+          "0x5190ba",
+          "0x5190bb",
+          "0x5190bc",
+          "0x5190c4"
+        ],
+        "sub": "0x5190b4"
+      },
+      "stores": []
+    },
+    "0x51fab7": {
+      "address_start": 5372578,
+      "delta": [
+        156,
+        92,
+        220
+      ],
+      "first": 5372578,
+      "flow": {
+        "calls": [
+          "0x51fac4",
+          "0x51fad7"
+        ],
+        "ends": [
+          [
+            "0x4d8b38",
+            "stop"
+          ]
+        ],
+        "hold": "stale 0x51f7f8 XOR bytes 0x8,0x9,0xa,0xb",
+        "parents": [],
+        "result_defs": [
+          [
+            "0x51fabf",
+            "LEA"
+          ]
+        ],
+        "result_uses": [],
+        "states": 54
+      },
+      "post": {
+        "boundary": "0x51fac4",
+        "first": {
+          "eax": [
+            "0x51fabf",
+            "LEA",
+            "def"
+          ],
+          "ecx": [
+            "0x51fabc",
+            "MOV",
+            "def"
+          ]
+        },
+        "refs": []
+      },
+      "pushes": {
+        "0x51faa9": [
+          "0xdc",
+          "0x51faa2"
+        ],
+        "0x51faae": [
+          "0x5c",
+          "0x51faaa"
+        ],
+        "0x51fab6": [
+          "0x9c",
+          "0x51faaf"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 272,
+        "first": 80,
+        "hold": null,
+        "reserved": 260,
+        "saved": [
+          "0x51f84c",
+          "0x51f84d",
+          "0x51f84e"
+        ],
+        "sub": "0x51f846"
+      },
+      "stores": []
+    },
+    "0x52862f": {
+      "address_start": 5408290,
+      "delta": [
+        60,
+        124,
+        60
+      ],
+      "first": 5408290,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x528646",
+            "stop"
+          ],
+          [
+            "0x528650",
+            "no published caller"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x528641",
+            "LEA"
+          ],
+          [
+            "0x528649",
+            "MOV"
+          ]
+        ],
+        "result_uses": [],
+        "states": 15
+      },
+      "post": {
+        "boundary": "0x528637",
+        "first": {},
+        "refs": []
+      },
+      "pushes": {
+        "0x528626": [
+          "0x3c",
+          "0x528622"
+        ],
+        "0x52862b": [
+          "0x7c",
+          "0x528627"
+        ],
+        "0x52862e": [
+          "0x3c",
+          "0x528622",
+          "0x52862c"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 176,
+        "first": 48,
+        "hold": null,
+        "reserved": 164,
+        "saved": [
+          "0x52854c",
+          "0x528553",
+          "0x528554"
+        ],
+        "sub": "0x528546"
+      },
+      "stores": []
+    },
+    "0x5286e8": {
+      "address_start": 5408475,
+      "delta": [
+        28,
+        92,
+        28
+      ],
+      "first": 5408475,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x5286ff",
+            "stop"
+          ],
+          [
+            "0x528709",
+            "no published caller"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x5286fa",
+            "LEA"
+          ],
+          [
+            "0x528702",
+            "MOV"
+          ]
+        ],
+        "result_uses": [],
+        "states": 15
+      },
+      "post": {
+        "boundary": "0x5286f0",
+        "first": {},
+        "refs": []
+      },
+      "pushes": {
+        "0x5286df": [
+          "0x1c",
+          "0x5286db"
+        ],
+        "0x5286e4": [
+          "0x5c",
+          "0x5286e0"
+        ],
+        "0x5286e7": [
+          "0x1c",
+          "0x5286db",
+          "0x5286e5"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 144,
+        "first": 16,
+        "hold": null,
+        "reserved": 132,
+        "saved": [
+          "0x52866c",
+          "0x528673",
+          "0x528674"
+        ],
+        "sub": "0x528666"
+      },
+      "stores": []
+    },
+    "0x52887e": {
+      "address_start": 5408878,
+      "delta": [
+        60,
+        60,
+        140
+      ],
+      "first": 5408878,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x5288f2",
+            "stop"
+          ],
+          [
+            "0x5288fa",
+            "no published caller"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x5288bb",
+            "MOV"
+          ]
+        ],
+        "result_uses": [],
+        "states": 31
+      },
+      "post": {
+        "boundary": "0x5288e3",
+        "first": {
+          "eax": [
+            "0x5288bb",
+            "MOV",
+            "def"
+          ],
+          "ecx": [
+            "0x5288c5",
+            "MOV",
+            "def"
+          ],
+          "edx": [
+            "0x5288a5",
+            "MOV",
+            "def"
+          ]
+        },
+        "refs": [
+          [
+            "0x528887",
+            "MOVSS",
+            "load",
+            "0x30"
+          ],
+          [
+            "0x528899",
+            "MOVSS",
+            "load",
+            "0x34"
+          ],
+          [
+            "0x5288af",
+            "MOVSS",
+            "load",
+            "0x38"
+          ],
+          [
+            "0x5288d1",
+            "MOV",
+            "store",
+            "0x30"
+          ],
+          [
+            "0x5288d5",
+            "MOV",
+            "store",
+            "0x34"
+          ],
+          [
+            "0x5288d9",
+            "MOV",
+            "store",
+            "0x38"
+          ],
+          [
+            "0x5288dd",
+            "MOVSS",
+            "store",
+            "0x3c"
+          ]
+        ]
+      },
+      "pushes": {
+        "0x528875": [
+          "0x8c",
+          "0x52886e"
+        ],
+        "0x52887a": [
+          "0x3c",
+          "0x528876"
+        ],
+        "0x52887d": [
+          "0x3c",
+          "0x528876",
+          "0x52887b"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 192,
+        "first": 48,
+        "hold": null,
+        "reserved": 180,
+        "saved": [
+          "0x52879c",
+          "0x5287a3",
+          "0x5287a4"
+        ],
+        "sub": "0x528796"
+      },
+      "stores": []
+    },
+    "0x528b52": {
+      "address_start": 5409602,
+      "delta": [
+        92,
+        156,
+        92
+      ],
+      "first": 5409602,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x528b6a",
+            "stop"
+          ],
+          [
+            "0x528b72",
+            "no published caller"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x528b60",
+            "MOV"
+          ]
+        ],
+        "result_uses": [],
+        "states": 14
+      },
+      "post": {
+        "boundary": "0x528b5b",
+        "first": {},
+        "refs": []
+      },
+      "pushes": {
+        "0x528b46": [
+          "0x5c",
+          "0x528b42"
+        ],
+        "0x528b4e": [
+          "0x9c",
+          "0x528b47"
+        ],
+        "0x528b51": [
+          "0x5c",
+          "0x528b42",
+          "0x528b4f"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 208,
+        "first": 80,
+        "hold": "verify reservation",
+        "reserved": 196,
+        "saved": [
+          "0x528920"
+        ],
+        "sub": "0x528906"
+      },
+      "stores": []
+    },
+    "0x528fd3": {
+      "address_start": 5410755,
+      "delta": [
+        92,
+        92,
+        156
+      ],
+      "first": 5410755,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x529098",
+            "stop"
+          ],
+          [
+            "0x5290a0",
+            "no published caller"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x52902d",
+            "LEA"
+          ],
+          [
+            "0x529093",
+            "LEA"
+          ]
+        ],
+        "result_uses": [],
+        "states": 44
+      },
+      "post": {
+        "boundary": "0x528fdc",
+        "first": {},
+        "refs": []
+      },
+      "pushes": {
+        "0x528fca": [
+          "0x9c",
+          "0x528fc3"
+        ],
+        "0x528fcf": [
+          "0x5c",
+          "0x528fcb"
+        ],
+        "0x528fd2": [
+          "0x5c",
+          "0x528fcb",
+          "0x528fd0"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 208,
+        "first": 80,
+        "hold": null,
+        "reserved": 196,
+        "saved": [
+          "0x528e5c",
+          "0x528e5d",
+          "0x528e65"
+        ],
+        "sub": "0x528e56"
+      },
+      "stores": []
+    },
+    "0x530fee": {
+      "address_start": 5443550,
+      "delta": [
+        48,
+        48,
+        176
+      ],
+      "first": 5443550,
+      "flow": {
+        "calls": [
+          "0x530ff3",
+          "0x5a7530"
+        ],
+        "ends": [
+          [
+            "0x531013",
+            "stop"
+          ],
+          [
+            "0x5a6eef",
+            "service"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x5a74f7",
+            "MOV"
+          ]
+        ],
+        "result_uses": [],
+        "states": 88
+      },
+      "post": {
+        "boundary": "0x530ff3",
+        "first": {},
+        "refs": []
+      },
+      "pushes": {
+        "0x530fe5": [
+          "0xb0",
+          "0x530fde"
+        ],
+        "0x530fea": [
+          "0x30",
+          "0x530fe6"
+        ],
+        "0x530fed": [
+          "0x30",
+          "0x530fe6",
+          "0x530feb"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 228,
+        "first": 36,
+        "hold": null,
+        "reserved": 216,
+        "saved": [
+          "0x530efa",
+          "0x530efb",
+          "0x530efc",
+          "0x530f04"
+        ],
+        "sub": "0x530ef4"
+      },
+      "stores": []
+    },
+    "0x537cc9": {
+      "address_start": 5471406,
+      "delta": [
+        92,
+        220,
+        92
+      ],
+      "first": 5471403,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x537cd8",
+            "stop"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x537cce",
+            "LEA"
+          ]
+        ],
+        "result_uses": [],
+        "states": 6
+      },
+      "post": {
+        "boundary": "0x537cd8",
+        "first": {
+          "eax": [
+            "0x537cce",
+            "LEA",
+            "def"
+          ],
+          "ecx": [
+            "0x537cd5",
+            "MOV",
+            "def"
+          ]
+        },
+        "refs": [
+          [
+            "0x537cce",
+            "LEA",
+            "address",
+            "0x0"
+          ]
+        ]
+      },
+      "pushes": {
+        "0x537cbd": [
+          "0x5c",
+          "0x537cae"
+        ],
+        "0x537cc5": [
+          "0xdc",
+          "0x537cbe"
+        ],
+        "0x537cc8": [
+          "0x5c",
+          "0x537cae",
+          "0x537cc6"
+        ]
+      },
+      "rep": [
+        "0x537cbb"
+      ],
+      "reserve": {
+        "end": 272,
+        "first": 80,
+        "hold": null,
+        "reserved": 260,
+        "saved": [
+          "0x537af1",
+          "0x537af2",
+          "0x537b29"
+        ],
+        "sub": "0x537ae6"
+      },
+      "stores": []
+    },
+    "0x537e22": {
+      "address_start": 5471759,
+      "delta": [
+        220,
+        220,
+        156
+      ],
+      "first": 5471759,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x537cc9",
+            "stop"
+          ],
+          [
+            "0x537e45",
+            "no published caller"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x537e27",
+            "MOV"
+          ]
+        ],
+        "result_uses": [],
+        "states": 25
+      },
+      "post": {
+        "boundary": "0x537e39",
+        "first": {
+          "eax": [
+            "0x537e27",
+            "MOV",
+            "def"
+          ],
+          "edx": [
+            "0x537e2b",
+            "MOV",
+            "def"
+          ]
+        },
+        "refs": []
+      },
+      "pushes": {
+        "0x537e16": [
+          "0x9c",
+          "0x537e0f"
+        ],
+        "0x537e1e": [
+          "0xdc",
+          "0x537e17"
+        ],
+        "0x537e21": [
+          "0xdc",
+          "0x537e17",
+          "0x537e1f"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 272,
+        "first": 144,
+        "hold": null,
+        "reserved": 260,
+        "saved": [
+          "0x537af1",
+          "0x537af2",
+          "0x537b29"
+        ],
+        "sub": "0x537ae6"
+      },
+      "stores": []
+    },
+    "0x55627d": {
+      "address_start": 5595757,
+      "delta": [
+        124,
+        188,
+        124
+      ],
+      "first": 5595757,
+      "flow": {
+        "calls": [],
+        "ends": [],
+        "hold": "stale 0x556287 XORPS bytes 0x1280,0x1281,0x1282,0x1283,0x1284,0x1285,0x1286,0x1287,0x1288,0x1289,0x128a,0x128b,0x128c,0x128d,0x128e,0x128f",
+        "parents": [],
+        "result_defs": [],
+        "result_uses": [],
+        "states": 2
+      },
+      "post": {
+        "boundary": "0x556291",
+        "first": {
+          "eax": [
+            "0x55628d",
+            "LAHF",
+            "def"
+          ]
+        },
+        "refs": []
+      },
+      "pushes": {
+        "0x556271": [
+          "0x7c",
+          "0x55626d"
+        ],
+        "0x556279": [
+          "0xbc",
+          "0x556272"
+        ],
+        "0x55627c": [
+          "0x7c",
+          "0x55626d",
+          "0x55627a"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 240,
+        "first": 112,
+        "hold": null,
+        "reserved": 500,
+        "saved": [
+          "0x555ccf",
+          "0x555cd6",
+          "0x555cd7"
+        ],
+        "sub": "0x555cc9"
+      },
+      "stores": []
+    },
+    "0x56872d": {
+      "address_start": 5670682,
+      "delta": [
+        172,
+        236,
+        172
+      ],
+      "first": 5670682,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x56873c",
+            "stop"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x568737",
+            "LEA"
+          ]
+        ],
+        "result_uses": [],
+        "states": 5
+      },
+      "post": {
+        "boundary": "0x56873c",
+        "first": {
+          "eax": [
+            "0x568737",
+            "LEA",
+            "def"
+          ],
+          "edx": [
+            "0x568732",
+            "LEA",
+            "def"
+          ]
+        },
+        "refs": []
+      },
+      "pushes": {
+        "0x568721": [
+          "0xac",
+          "0x56871a"
+        ],
+        "0x568729": [
+          "0xec",
+          "0x568722"
+        ],
+        "0x56872c": [
+          "0xac",
+          "0x56871a",
+          "0x56872a"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 288,
+        "first": 160,
+        "hold": null,
+        "reserved": 276,
+        "saved": [
+          "0x56863c",
+          "0x56863d",
+          "0x568645"
+        ],
+        "sub": "0x568636"
+      },
+      "stores": []
+    },
+    "0x568895": {
+      "address_start": 5671040,
+      "delta": [
+        172,
+        236,
+        92
+      ],
+      "first": 5671040,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x5688b7",
+            "stop"
+          ]
+        ],
+        "hold": "stale 0x56d4fe XORPS bytes 0x1280,0x1281,0x1282,0x1283,0x1284,0x1285,0x1286,0x1287,0x1288,0x1289,0x128a,0x128b,0x128c,0x128d,0x128e,0x128f",
+        "parents": [
+          "0x56a66d",
+          "0x56d4f6"
+        ],
+        "result_defs": [
+          [
+            "0x5688aa",
+            "MOV"
+          ],
+          [
+            "0x5688b9",
+            "MOV"
+          ],
+          [
+            "0x56a675",
+            "MOV"
+          ]
+        ],
+        "result_uses": [],
+        "states": 21
+      },
+      "post": {
+        "boundary": "0x5688a5",
+        "first": {},
+        "refs": []
+      },
+      "pushes": {
+        "0x568884": [
+          "0x5c",
+          "0x568880"
+        ],
+        "0x56888c": [
+          "0xec",
+          "0x568885"
+        ],
+        "0x568894": [
+          "0xac",
+          "0x56888d"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 288,
+        "first": 80,
+        "hold": null,
+        "reserved": 276,
+        "saved": [
+          "0x56863c",
+          "0x56863d",
+          "0x568645"
+        ],
+        "sub": "0x568636"
+      },
+      "stores": []
+    },
+    "0x5693a1": {
+      "address_start": 5673873,
+      "delta": [
+        80,
+        80,
+        144
+      ],
+      "first": 5673873,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x569462",
+            "stop"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x5693a6",
+            "LEA"
+          ]
+        ],
+        "result_uses": [],
+        "states": 8
+      },
+      "post": {
+        "boundary": "0x5693aa",
+        "first": {
+          "eax": [
+            "0x5693a6",
+            "LEA",
+            "def"
+          ]
+        },
+        "refs": [
+          [
+            "0x5693a6",
+            "LEA",
+            "address",
+            "0x0"
+          ]
+        ]
+      },
+      "pushes": {
+        "0x569398": [
+          "0x90",
+          "0x569391"
+        ],
+        "0x56939d": [
+          "0x50",
+          "0x569399"
+        ],
+        "0x5693a0": [
+          "0x50",
+          "0x569399",
+          "0x56939e"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 196,
+        "first": 68,
+        "hold": null,
+        "reserved": 440,
+        "saved": [
+          "0x568eba",
+          "0x568ebb",
+          "0x568ebc",
+          "0x568ec4"
+        ],
+        "sub": "0x568eb4"
+      },
+      "stores": []
+    },
+    "0x56944a": {
+      "address_start": 5674042,
+      "delta": [
+        144,
+        144,
+        80
+      ],
+      "first": 5674042,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x569462",
+            "stop"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x56944f",
+            "LEA"
+          ]
+        ],
+        "result_uses": [],
+        "states": 7
+      },
+      "post": {
+        "boundary": "0x569462",
+        "first": {
+          "eax": [
+            "0x56944f",
+            "LEA",
+            "def"
+          ],
+          "ecx": [
+            "0x56945f",
+            "MOV",
+            "def"
+          ],
+          "edx": [
+            "0x569456",
+            "LEA",
+            "def"
+          ]
+        },
+        "refs": [
+          [
+            "0x56944f",
+            "LEA",
+            "address",
+            "0x0"
+          ]
+        ]
+      },
+      "pushes": {
+        "0x56943e": [
+          "0x50",
+          "0x56943a"
+        ],
+        "0x569446": [
+          "0x90",
+          "0x56943f"
+        ],
+        "0x569449": [
+          "0x90",
+          "0x56943f",
+          "0x569447"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 196,
+        "first": 68,
+        "hold": null,
+        "reserved": 440,
+        "saved": [
+          "0x568eba",
+          "0x568ebb",
+          "0x568ebc",
+          "0x568ec4"
+        ],
+        "sub": "0x568eb4"
+      },
+      "stores": []
+    },
+    "0x569462": {
+      "address_start": 5674063,
+      "delta": [
+        288,
+        144,
+        288
+      ],
+      "first": 5674063,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x5694eb",
+            "stop"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x569486",
+            "MOV"
+          ]
+        ],
+        "result_uses": [],
+        "states": 27
+      },
+      "post": {
+        "boundary": "0x5694eb",
+        "first": {
+          "eax": [
+            "0x569486",
+            "MOV",
+            "def"
+          ],
+          "ecx": [
+            "0x5694ab",
+            "MOV",
+            "def"
+          ],
+          "edx": [
+            "0x56946b",
+            "MOV",
+            "def"
+          ]
+        },
+        "refs": [
+          [
+            "0x56946b",
+            "MOV",
+            "load",
+            "0x20"
+          ],
+          [
+            "0x569472",
+            "MOVSS",
+            "load",
+            "0x30"
+          ],
+          [
+            "0x569486",
+            "MOV",
+            "load",
+            "0x24"
+          ],
+          [
+            "0x56948d",
+            "MOVSS",
+            "load",
+            "0x34"
+          ],
+          [
+            "0x56949c",
+            "MOVSS",
+            "load",
+            "0x38"
+          ],
+          [
+            "0x5694ab",
+            "MOV",
+            "load",
+            "0x28"
+          ]
+        ]
+      },
+      "pushes": {
+        "0x56945d": [
+          "0x120",
+          "0x569456"
+        ],
+        "0x56945e": [
+          "0x90",
+          "0x56944f"
+        ],
+        "0x569461": [
+          "0x120",
+          "0x569456",
+          "0x56945f"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 340,
+        "first": 132,
+        "hold": null,
+        "reserved": 440,
+        "saved": [
+          "0x568eba",
+          "0x568ebb",
+          "0x568ebc",
+          "0x568ec4"
+        ],
+        "sub": "0x568eb4"
+      },
+      "stores": []
+    },
+    "0x569cc4": {
+      "address_start": 5676215,
+      "delta": [
+        32,
+        96,
+        32
+      ],
+      "first": 5676215,
+      "flow": {
+        "calls": [
+          "0x56a71b",
+          "0x56a75f",
+          "0x56a7fb",
+          "0x56a83f"
+        ],
+        "ends": [
+          [
+            "0x569d10",
+            "stop"
+          ],
+          [
+            "0x657ff5",
+            "service"
+          ],
+          [
+            "0x658115",
+            "stop"
+          ]
+        ],
+        "hold": null,
+        "parents": [
+          "0x56a715",
+          "0x56a759",
+          "0x56a7f5",
+          "0x56a839"
+        ],
+        "result_defs": [
+          [
+            "0x569ce6",
+            "OR"
+          ]
+        ],
+        "result_uses": [
+          [
+            "0x569ce6",
+            "OR",
+            "native"
+          ]
+        ],
+        "states": 94
+      },
+      "post": {
+        "boundary": "0x569d06",
+        "first": {
+          "eax": [
+            "0x569ce6",
+            "OR",
+            "read"
+          ]
+        },
+        "refs": [
+          [
+            "0x569cc9",
+            "FLD",
+            "load",
+            "0x20"
+          ],
+          [
+            "0x569ccd",
+            "FLD",
+            "load",
+            "0x28"
+          ],
+          [
+            "0x569cd6",
+            "MOVSS",
+            "load",
+            "0x30"
+          ],
+          [
+            "0x569ce0",
+            "MOVSS",
+            "load",
+            "0x34"
+          ],
+          [
+            "0x569cee",
+            "MOVSS",
+            "load",
+            "0x38"
+          ]
+        ]
+      },
+      "pushes": {
+        "0x569cbb": [
+          "0x20",
+          "0x569cb7"
+        ],
+        "0x569cc0": [
+          "0x60",
+          "0x569cbc"
+        ],
+        "0x569cc3": [
+          "0x20",
+          "0x569cb7",
+          "0x569cc1"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 148,
+        "first": 20,
+        "hold": null,
+        "reserved": 136,
+        "saved": [
+          "0x569c4a",
+          "0x569c4b",
+          "0x569c4c",
+          "0x569c54"
+        ],
+        "sub": "0x569c44"
+      },
+      "stores": []
+    },
+    "0x569ddf": {
+      "address_start": 5676498,
+      "delta": [
+        48,
+        112,
+        48
+      ],
+      "first": 5676498,
+      "flow": {
+        "calls": [
+          "0x569e1b"
+        ],
+        "ends": [
+          [
+            "0x658115",
+            "stop"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x6580f7",
+            "MOV"
+          ]
+        ],
+        "result_uses": [],
+        "states": 27
+      },
+      "post": {
+        "boundary": "0x569e1b",
+        "first": {
+          "ecx": [
+            "0x569e00",
+            "LEA",
+            "def"
+          ]
+        },
+        "refs": [
+          [
+            "0x569de4",
+            "FLD",
+            "load",
+            "0x20"
+          ],
+          [
+            "0x569de8",
+            "FLD",
+            "load",
+            "0x28"
+          ],
+          [
+            "0x569dec",
+            "MOVSS",
+            "load",
+            "0x30"
+          ],
+          [
+            "0x569dfa",
+            "MOVSS",
+            "load",
+            "0x34"
+          ],
+          [
+            "0x569e0a",
+            "MOVSS",
+            "load",
+            "0x38"
+          ]
+        ]
+      },
+      "pushes": {
+        "0x569dd6": [
+          "0x30",
+          "0x569dd2"
+        ],
+        "0x569ddb": [
+          "0x70",
+          "0x569dd7"
+        ],
+        "0x569dde": [
+          "0x30",
+          "0x569dd2",
+          "0x569ddc"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 164,
+        "first": 36,
+        "hold": null,
+        "reserved": 156,
+        "saved": [
+          "0x569d4a",
+          "0x569d4b",
+          "0x569d53"
+        ],
+        "sub": "0x569d44"
+      },
+      "stores": []
+    },
+    "0x57f3e3": {
+      "address_start": 5764054,
+      "delta": [
+        64,
+        128,
+        64
+      ],
+      "first": 5764054,
+      "flow": {
+        "calls": [
+          "0x57f3a2",
+          "0x57f3a9",
+          "0x57f413",
+          "0x57f464"
+        ],
+        "ends": [
+          [
+            "0x57f3d4",
+            "stop"
+          ],
+          [
+            "0x57f403",
+            "stop"
+          ],
+          [
+            "0x57f48e",
+            "stop"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x57f3e8",
+            "OR"
+          ]
+        ],
+        "result_uses": [
+          [
+            "0x57f3e8",
+            "OR",
+            "native"
+          ]
+        ],
+        "states": 123
+      },
+      "post": {
+        "boundary": "0x57f3f4",
+        "first": {
+          "eax": [
+            "0x57f3e8",
+            "OR",
+            "read"
+          ]
+        },
+        "refs": []
+      },
+      "pushes": {
+        "0x57f3da": [
+          "0x40",
+          "0x57f3d6"
+        ],
+        "0x57f3df": [
+          "0x80",
+          "0x57f3db"
+        ],
+        "0x57f3e2": [
+          "0x40",
+          "0x57f3d6",
+          "0x57f3e0"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 180,
+        "first": 52,
+        "hold": null,
+        "reserved": 168,
+        "saved": [
+          "0x57f30a",
+          "0x57f30b",
+          "0x57f30c",
+          "0x57f314"
+        ],
+        "sub": "0x57f304"
+      },
+      "stores": []
+    },
+    "0x5ac72c": {
+      "address_start": 5949215,
+      "delta": [
+        32,
+        96,
+        32
+      ],
+      "first": 5949215,
+      "flow": {
+        "calls": [],
+        "ends": [],
+        "hold": "stale 0x5ac738 PUSH bytes 0x4,0x5,0x6,0x7",
+        "parents": [],
+        "result_defs": [
+          [
+            "0x5ac733",
+            "LEA"
+          ]
+        ],
+        "result_uses": [],
+        "states": 4
+      },
+      "post": {
+        "boundary": "0x5ac743",
+        "first": {
+          "eax": [
+            "0x5ac733",
+            "LEA",
+            "def"
+          ],
+          "ecx": [
+            "0x5ac738",
+            "PUSH",
+            "read"
+          ]
+        },
+        "refs": [
+          [
+            "0x5ac733",
+            "LEA",
+            "address",
+            "0x0"
+          ]
+        ]
+      },
+      "pushes": {
+        "0x5ac723": [
+          "0x20",
+          "0x5ac71f"
+        ],
+        "0x5ac728": [
+          "0x60",
+          "0x5ac724"
+        ],
+        "0x5ac72b": [
+          "0x20",
+          "0x5ac71f",
+          "0x5ac729"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 148,
+        "first": 20,
+        "hold": null,
+        "reserved": 296,
+        "saved": [
+          "0x5ac698",
+          "0x5ac699",
+          "0x5ac69a",
+          "0x5ac6a2"
+        ],
+        "sub": "0x5ac684"
+      },
+      "stores": []
+    },
+    "0x5ac8ac": {
+      "address_start": 5949599,
+      "delta": [
+        32,
+        32,
+        96
+      ],
+      "first": 5949599,
+      "flow": {
+        "calls": [],
+        "ends": [],
+        "hold": "stale 0x5ac8b8 PUSH bytes 0x4,0x5,0x6,0x7",
+        "parents": [],
+        "result_defs": [
+          [
+            "0x5ac8b3",
+            "LEA"
+          ]
+        ],
+        "result_uses": [],
+        "states": 4
+      },
+      "post": {
+        "boundary": "0x5ac8c3",
+        "first": {
+          "eax": [
+            "0x5ac8b3",
+            "LEA",
+            "def"
+          ],
+          "ecx": [
+            "0x5ac8b8",
+            "PUSH",
+            "read"
+          ]
+        },
+        "refs": [
+          [
+            "0x5ac8b3",
+            "LEA",
+            "address",
+            "0x0"
+          ]
+        ]
+      },
+      "pushes": {
+        "0x5ac8a3": [
+          "0x60",
+          "0x5ac89f"
+        ],
+        "0x5ac8a8": [
+          "0x20",
+          "0x5ac8a4"
+        ],
+        "0x5ac8ab": [
+          "0x20",
+          "0x5ac8a4",
+          "0x5ac8a9"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 148,
+        "first": 20,
+        "hold": null,
+        "reserved": 296,
+        "saved": [
+          "0x5ac818",
+          "0x5ac819",
+          "0x5ac81a",
+          "0x5ac822"
+        ],
+        "sub": "0x5ac804"
+      },
+      "stores": []
+    },
+    "0x607174": {
+      "address_start": 6320473,
+      "delta": [
+        28,
+        92,
+        28
+      ],
+      "first": 6320473,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x607157",
+            "stop"
+          ],
+          [
+            "0x6071da",
+            "no published caller"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x60718d",
+            "MOV"
+          ],
+          [
+            "0x6071c7",
+            "MOV"
+          ]
+        ],
+        "result_uses": [],
+        "states": 46
+      },
+      "post": {
+        "boundary": "0x607189",
+        "first": {
+          "ecx": [
+            "0x60717d",
+            "MOV",
+            "def"
+          ]
+        },
+        "refs": [
+          [
+            "0x607182",
+            "LEA",
+            "address",
+            "0x0"
+          ]
+        ]
+      },
+      "pushes": {
+        "0x60716b": [
+          "0x1c",
+          "0x607159"
+        ],
+        "0x607170": [
+          "0x5c",
+          "0x60716c"
+        ],
+        "0x607173": [
+          "0x1c",
+          "0x607159",
+          "0x607171"
+        ]
+      },
+      "rep": [
+        "0x607169"
+      ],
+      "reserve": {
+        "end": 144,
+        "first": 16,
+        "hold": null,
+        "reserved": 132,
+        "saved": [
+          "0x60711c",
+          "0x60711d",
+          "0x60711e"
+        ],
+        "sub": "0x607116"
+      },
+      "stores": []
+    },
+    "0x607244": {
+      "address_start": 6320693,
+      "delta": [
+        28,
+        28,
+        92
+      ],
+      "first": 6320681,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x607227",
+            "stop"
+          ],
+          [
+            "0x6072aa",
+            "no published caller"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x60725d",
+            "MOV"
+          ],
+          [
+            "0x607297",
+            "MOV"
+          ]
+        ],
+        "result_uses": [],
+        "states": 46
+      },
+      "post": {
+        "boundary": "0x607259",
+        "first": {
+          "ecx": [
+            "0x60724d",
+            "MOV",
+            "def"
+          ]
+        },
+        "refs": [
+          [
+            "0x607252",
+            "LEA",
+            "address",
+            "0x0"
+          ]
+        ]
+      },
+      "pushes": {
+        "0x60723b": [
+          "0x5c",
+          "0x607235"
+        ],
+        "0x607240": [
+          "0x1c",
+          "0x60723c"
+        ],
+        "0x607243": [
+          "0x1c",
+          "0x60723c",
+          "0x607241"
+        ]
+      },
+      "rep": [
+        "0x607239"
+      ],
+      "reserve": {
+        "end": 144,
+        "first": 16,
+        "hold": null,
+        "reserved": 132,
+        "saved": [
+          "0x6071ec",
+          "0x6071ed",
+          "0x6071ee"
+        ],
+        "sub": "0x6071e6"
+      },
+      "stores": []
+    },
+    "0x6c4120": {
+      "address_start": 7094531,
+      "delta": [
+        76,
+        140,
+        76
+      ],
+      "first": 7094531,
+      "flow": {
+        "calls": [],
+        "ends": [
+          [
+            "0x6c413a",
+            "no published caller"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x6c4134",
+            "XOR"
+          ]
+        ],
+        "result_uses": [
+          [
+            "0x6c4134",
+            "XOR",
+            "native"
+          ]
+        ],
+        "states": 11
+      },
+      "post": {
+        "boundary": "0x6c4130",
+        "first": {
+          "ecx": [
+            "0x6c4125",
+            "MOV",
+            "def"
+          ]
+        },
+        "refs": [
+          [
+            "0x6c412a",
+            "LEA",
+            "address",
+            "0x0"
+          ]
+        ]
+      },
+      "pushes": {
+        "0x6c4114": [
+          "0x4c",
+          "0x6c4103"
+        ],
+        "0x6c411c": [
+          "0x8c",
+          "0x6c4115"
+        ],
+        "0x6c411f": [
+          "0x4c",
+          "0x6c4103",
+          "0x6c411d"
+        ]
+      },
+      "rep": [
+        "0x6c4112"
+      ],
+      "reserve": {
+        "end": 192,
+        "first": 64,
+        "hold": null,
+        "reserved": 244,
+        "saved": [
+          "0x6c3fdc",
+          "0x6c3fdd",
+          "0x6c3fde"
+        ],
+        "sub": "0x6c3fd6"
+      },
+      "stores": []
+    },
+    "0x7f3239": {
+      "address_start": 8335913,
+      "delta": [
+        64,
+        176,
+        64
+      ],
+      "first": 8335913,
+      "flow": {
+        "calls": [
+          "0x5a7530",
+          "0x5e0587",
+          "0x5e058e",
+          "0x5e085d",
+          "0x5e0894",
+          "0x5e08bc",
+          "0x625d49",
+          "0x625da9",
+          "0x625e41",
+          "0x625e5b",
+          "0x625e73",
+          "0x625e89",
+          "0x625e94",
+          "0x625ea6",
+          "0x625f27",
+          "0x6264d8",
+          "0x6264df",
+          "0x7f3255",
+          "0x7f32d1",
+          "0x7f3303",
+          "0x7f3315",
+          "0x7f3327"
+        ],
+        "ends": [
+          [
+            "0x50aac3",
+            "stop"
+          ],
+          [
+            "0x5a6eef",
+            "service"
+          ],
+          [
+            "0x5df298",
+            "service"
+          ],
+          [
+            "0x5e05b3",
+            "stop"
+          ],
+          [
+            "0x5e0834",
+            "stop"
+          ],
+          [
+            "0x6259ac",
+            "stop"
+          ],
+          [
+            "0x62646f",
+            "service"
+          ],
+          [
+            "0x6264f2",
+            "stop"
+          ],
+          [
+            "0x7b2495",
+            "service"
+          ],
+          [
+            "0x7b24be",
+            "stop"
+          ],
+          [
+            "0x7b2822",
+            "service"
+          ],
+          [
+            "0x7f1f4e",
+            "stop"
+          ],
+          [
+            "0x7f1f6a",
+            "stop"
+          ],
+          [
+            "0x7f3144",
+            "stop"
+          ],
+          [
+            "0x7f3250",
+            "stop"
+          ],
+          [
+            "0x7f328b",
+            "stop"
+          ],
+          [
+            "0x7f334a",
+            "no published caller"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x5a74f7",
+            "MOV"
+          ],
+          [
+            "0x7f3248",
+            "LEA"
+          ]
+        ],
+        "result_uses": [],
+        "states": 941
+      },
+      "post": {
+        "boundary": "0x7f3242",
+        "first": {},
+        "refs": []
+      },
+      "pushes": {
+        "0x7f322d": [
+          "0x40",
+          "0x7f3229"
+        ],
+        "0x7f3235": [
+          "0xb0",
+          "0x7f322e"
+        ],
+        "0x7f3238": [
+          "0x40",
+          "0x7f3229",
+          "0x7f3236"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 228,
+        "first": 52,
+        "hold": null,
+        "reserved": 216,
+        "saved": [
+          "0x7f307a",
+          "0x7f307b",
+          "0x7f307c",
+          "0x7f3084"
+        ],
+        "sub": "0x7f3074"
+      },
+      "stores": []
+    },
+    "0x7f583d": {
+      "address_start": 8345645,
+      "delta": [
+        108,
+        172,
+        108
+      ],
+      "first": 8345645,
+      "flow": {
+        "calls": [
+          "0x7f5869"
+        ],
+        "ends": [
+          [
+            "0x7f4d5d",
+            "service"
+          ],
+          [
+            "0x7f5858",
+            "stop"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x7f584c",
+            "MOV"
+          ],
+          [
+            "0x7f5863",
+            "LEA"
+          ]
+        ],
+        "result_uses": [],
+        "states": 34
+      },
+      "post": {
+        "boundary": "0x7f584a",
+        "first": {
+          "edx": [
+            "0x7f5842",
+            "MOV",
+            "def"
+          ]
+        },
+        "refs": []
+      },
+      "pushes": {
+        "0x7f5831": [
+          "0x6c",
+          "0x7f582d"
+        ],
+        "0x7f5839": [
+          "0xac",
+          "0x7f5832"
+        ],
+        "0x7f583c": [
+          "0x6c",
+          "0x7f582d",
+          "0x7f583a"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 224,
+        "first": 96,
+        "hold": null,
+        "reserved": 212,
+        "saved": [
+          "0x7f55ec",
+          "0x7f55ed",
+          "0x7f55ee"
+        ],
+        "sub": "0x7f55e6"
+      },
+      "stores": []
+    },
+    "0x7f5c81": {
+      "address_start": 8346737,
+      "delta": [
+        108,
+        172,
+        108
+      ],
+      "first": 8346737,
+      "flow": {
+        "calls": [
+          "0x7f5cb1"
+        ],
+        "ends": [
+          [
+            "0x7f4d5d",
+            "service"
+          ],
+          [
+            "0x7f5c9c",
+            "stop"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x7f5c90",
+            "MOV"
+          ],
+          [
+            "0x7f5ca5",
+            "LEA"
+          ]
+        ],
+        "result_uses": [],
+        "states": 35
+      },
+      "post": {
+        "boundary": "0x7f5c8e",
+        "first": {
+          "edx": [
+            "0x7f5c86",
+            "MOV",
+            "def"
+          ]
+        },
+        "refs": []
+      },
+      "pushes": {
+        "0x7f5c75": [
+          "0x6c",
+          "0x7f5c71"
+        ],
+        "0x7f5c7d": [
+          "0xac",
+          "0x7f5c76"
+        ],
+        "0x7f5c80": [
+          "0x6c",
+          "0x7f5c71",
+          "0x7f5c7e"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 224,
+        "first": 96,
+        "hold": null,
+        "reserved": 212,
+        "saved": [
+          "0x7f5a0c",
+          "0x7f5a0d",
+          "0x7f5a0e"
+        ],
+        "sub": "0x7f5a06"
+      },
+      "stores": []
+    },
+    "0x7f6131": {
+      "address_start": 8347937,
+      "delta": [
+        108,
+        172,
+        108
+      ],
+      "first": 8347937,
+      "flow": {
+        "calls": [
+          "0x7f6161"
+        ],
+        "ends": [
+          [
+            "0x7f4d5d",
+            "service"
+          ],
+          [
+            "0x7f614c",
+            "stop"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x7f4d4f",
+            "LEA"
+          ],
+          [
+            "0x7f6149",
+            "MOV"
+          ]
+        ],
+        "result_uses": [],
+        "states": 35
+      },
+      "post": {
+        "boundary": "0x7f613e",
+        "first": {},
+        "refs": []
+      },
+      "pushes": {
+        "0x7f6125": [
+          "0x6c",
+          "0x7f6121"
+        ],
+        "0x7f612d": [
+          "0xac",
+          "0x7f6126"
+        ],
+        "0x7f6130": [
+          "0x6c",
+          "0x7f6121",
+          "0x7f612e"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 224,
+        "first": 96,
+        "hold": null,
+        "reserved": 212,
+        "saved": [
+          "0x7f5e9c",
+          "0x7f5e9d",
+          "0x7f5e9e"
+        ],
+        "sub": "0x7f5e96"
+      },
+      "stores": []
+    },
+    "0x805cce": {
+      "address_start": 8412347,
+      "delta": [
+        192,
+        256,
+        192
+      ],
+      "first": 8412347,
+      "flow": {
+        "calls": [
+          "0x805cda"
+        ],
+        "ends": [
+          [
+            "0x43b2ee",
+            "stop"
+          ]
+        ],
+        "hold": null,
+        "parents": [],
+        "result_defs": [
+          [
+            "0x43b2d3",
+            "MOV"
+          ]
+        ],
+        "result_uses": [],
+        "states": 14
+      },
+      "post": {
+        "boundary": "0x805cda",
+        "first": {
+          "ecx": [
+            "0x805cd3",
+            "LEA",
+            "def"
+          ]
+        },
+        "refs": [
+          [
+            "0x805cd3",
+            "LEA",
+            "address",
+            "0x0"
+          ]
+        ]
+      },
+      "pushes": {
+        "0x805cc2": [
+          "0xc0",
+          "0x805cbb"
+        ],
+        "0x805cca": [
+          "0x100",
+          "0x805cc3"
+        ],
+        "0x805ccd": [
+          "0xc0",
+          "0x805cbb",
+          "0x805ccb"
+        ]
+      },
+      "rep": [],
+      "reserve": {
+        "end": 308,
+        "first": 180,
+        "hold": null,
+        "reserved": 296,
+        "saved": [
+          "0x8058ca",
+          "0x8058cb",
+          "0x8058cc",
+          "0x8058d4"
+        ],
+        "sub": "0x8058c4"
+      },
+      "stores": []
+    }
+  },
+  "matrix_holds": {
+    "0x41f6c5": [
+      "setup barrier ADD"
+    ],
+    "0x4231f9": [
+      "non-ESP definition 0x4231eb"
+    ],
+    "0x42b87e": [
+      "setup barrier ADD"
+    ],
+    "0x432424": [
+      "setup barrier CALL"
+    ],
+    "0x432464": [
+      "setup barrier CALL"
+    ],
+    "0x4324a4": [
+      "setup barrier CALL"
+    ],
+    "0x434c23": [
+      "foreign owner entry file offset:0x2e4396->0x4355e8",
+      "no output reference on straight continuation",
+      "unclosed suffix or prior service"
+    ],
+    "0x434c69": [
+      "foreign owner entry file offset:0x2e4396->0x4355e8",
+      "unclosed suffix or prior service"
+    ],
+    "0x435052": [
+      "file offset:0x5877d3->0x435053",
+      "foreign owner entry file offset:0x2e4396->0x4355e8",
+      "no output reference on straight continuation",
+      "unclosed suffix or prior service"
+    ],
+    "0x435098": [
+      "foreign owner entry file offset:0x2e4396->0x4355e8"
+    ],
+    "0x4415b6": [
+      "non-ESP definition 0x4415a9"
+    ],
+    "0x46a444": [
+      "setup barrier CALL"
+    ],
+    "0x46aa23": [
+      "setup barrier CALL"
+    ],
+    "0x46ab50": [
+      "setup barrier CALL"
+    ],
+    "0x47fb39": [
+      "foreign owner entry file offset:0x4b0e84->0x47f9f0",
+      "no published caller",
+      "stale 0x47fb6c PUSH bytes 0x4,0x5,0x6,0x7",
+      "no output reference on straight continuation",
+      "unclosed suffix or prior service"
+    ],
+    "0x482bc6": [
+      "foreign owner entry file offset:0x107e5f->0x482444",
+      "no published caller",
+      "unclosed suffix or prior service"
+    ],
+    "0x4833d7": [
+      "non-ESP definition 0x4833cd"
+    ],
+    "0x485e6a": [
+      "non-ESP definition 0x485e60"
+    ],
+    "0x49f9a7": [
+      "non-ESP definition 0x49f99b"
+    ],
+    "0x49fadc": [
+      "non-ESP definition 0x49fad0"
+    ],
+    "0x49fbe2": [
+      "setup barrier ADD"
+    ],
+    "0x49fc28": [
+      "setup barrier ADD"
+    ],
+    "0x4a01f0": [
+      "setup barrier ADD"
+    ],
+    "0x4a0345": [
+      "non-ESP definition 0x4a0339"
+    ],
+    "0x4a2903": [
+      "foreign owner entry file offset:0x208->0x4a27f7",
+      "no output reference on straight continuation",
+      "unclosed suffix or prior service"
+    ],
+    "0x4a2941": [
+      "foreign owner entry file offset:0x208->0x4a27f7",
+      "no output reference on straight continuation",
+      "unclosed suffix or prior service"
+    ],
+    "0x4a297f": [
+      "foreign owner entry file offset:0x208->0x4a27f7"
+    ],
+    "0x4ad63e": [
+      "setup barrier CALL"
+    ],
+    "0x4ad6a9": [
+      "setup barrier CALL"
+    ],
+    "0x4af64f": [
+      "REP with outstanding arguments"
+    ],
+    "0x4af67d": [
+      "setup barrier ADD"
+    ],
+    "0x4afa0f": [
+      "foreign owner entry file offset:0x2dc4c9->0x4af2e8",
+      "no published caller",
+      "no output reference on straight continuation",
+      "unclosed suffix or prior service"
+    ],
+    "0x4cfa09": [
+      "non-ESP definition 0x4cfa01"
+    ],
+    "0x4cfa4c": [
+      "setup barrier ADD"
+    ],
+    "0x4d01bd": [
+      "setup barrier ADD"
+    ],
+    "0x4d059c": [
+      "foreign owner entry file offset:0x1d29bd->0x4d0304",
+      "no output reference on straight continuation",
+      "unclosed suffix or prior service"
+    ],
+    "0x4d05e3": [
+      "foreign owner entry file offset:0x1d29bd->0x4d0304"
+    ],
+    "0x4e1307": [
+      "setup barrier ADD"
+    ],
+    "0x4e661b": [
+      "setup barrier ADD"
+    ],
+    "0x4e6679": [
+      "setup barrier ADD"
+    ],
+    "0x4eadd8": [
+      "setup barrier ADD"
+    ],
+    "0x4eaf6c": [
+      "setup barrier ADD"
+    ],
+    "0x4ecf13": [
+      "ownerless"
+    ],
+    "0x4ed14c": [
+      "non-ESP definition 0x4ed147"
+    ],
+    "0x4ed16e": [
+      "non-ESP definition 0x4ed166"
+    ],
+    "0x4ed1b6": [
+      "setup barrier CALL"
+    ],
+    "0x4ed23d": [
+      "ownerless"
+    ],
+    "0x4f0f6a": [
+      "non-ESP definition 0x4f0f64"
+    ],
+    "0x4f10c1": [
+      "non-ESP definition 0x4f10b4"
+    ],
+    "0x501a74": [
+      "setup barrier ADD"
+    ],
+    "0x50cca4": [
+      "setup barrier ADD"
+    ],
+    "0x50ff59": [
+      "setup barrier ADD"
+    ],
+    "0x510c74": [
+      "setup barrier CALL"
+    ],
+    "0x510f81": [
+      "setup barrier ADD"
+    ],
+    "0x5110fa": [
+      "setup barrier ADD"
+    ],
+    "0x5111c0": [
+      "no output reference on straight continuation",
+      "unclosed suffix or prior service"
+    ],
+    "0x51129d": [
+      "stale 0x51898d XORPS bytes 0x1200,0x1201,0x1202,0x1203,0x1204,0x1205,0x1206,0x1207,0x1208,0x1209,0x120a,0x120b,0x120c,0x120d,0x120e,0x120f",
+      "no output reference on straight continuation",
+      "unclosed suffix or prior service"
+    ],
+    "0x511421": [
+      "no output reference on straight continuation",
+      "unclosed suffix or prior service"
+    ],
+    "0x511501": [
+      "unclosed suffix or prior service"
+    ],
+    "0x51927a": [
+      "foreign owner entry file offset:0x20eeeb->0x5190e8",
+      "no published caller",
+      "no output reference on straight continuation",
+      "unclosed suffix or prior service"
+    ],
+    "0x5192b0": [
+      "foreign owner entry file offset:0x20eeeb->0x5190e8",
+      "no published caller"
+    ],
+    "0x5192ea": [
+      "setup barrier ADD"
+    ],
+    "0x5193e4": [
+      "setup barrier ADD"
+    ],
+    "0x5195a5": [
+      "setup barrier ADD"
+    ],
+    "0x51a603": [
+      "setup barrier ADD"
+    ],
+    "0x51a630": [
+      "REP with outstanding arguments"
+    ],
+    "0x51f268": [
+      "setup barrier CALL"
+    ],
+    "0x51fab7": [
+      "stale 0x51f7f8 XOR bytes 0x8,0x9,0xa,0xb",
+      "no output reference on straight continuation"
+    ],
+    "0x5226d2": [
+      "non-ESP definition 0x5226c6"
+    ],
+    "0x5226ff": [
+      "non-ESP definition 0x5226f3"
+    ],
+    "0x52862f": [
+      "foreign owner entry file offset:0x12eb7a->0x528540",
+      "no published caller",
+      "no output reference on straight continuation",
+      "unclosed suffix or prior service"
+    ],
+    "0x5286e8": [
+      "foreign owner entry file offset:0x12ec66->0x528660",
+      "no published caller",
+      "no output reference on straight continuation",
+      "unclosed suffix or prior service"
+    ],
+    "0x52887e": [
+      "foreign owner entry relative:0x5294e6->0x528790",
+      "no published caller",
+      "unclosed suffix or prior service"
+    ],
+    "0x528b52": [
+      "CBRANCH:0x528b00->0x528b57",
+      "foreign owner entry file offset:0x656fb4->0x528aa2",
+      "ledger:0x528b00->0x528b57",
+      "no published caller",
+      "relative:0x528b00->0x528b57",
+      "verify reservation",
+      "no output reference on straight continuation",
+      "unclosed suffix or prior service"
+    ],
+    "0x528fd3": [
+      "foreign owner entry relative:0x5298b0->0x528e50",
+      "no published caller",
+      "no output reference on straight continuation",
+      "unclosed suffix or prior service"
+    ],
+    "0x52bb82": [
+      "setup barrier ADD"
+    ],
+    "0x52bba7": [
+      "non-ESP definition 0x52bba1"
+    ],
+    "0x52bc99": [
+      "non-ESP definition 0x52bc95"
+    ],
+    "0x530648": [
+      "setup barrier ADD"
+    ],
+    "0x530f5a": [
+      "setup barrier ADD"
+    ],
+    "0x530fee": [
+      "no output reference on straight continuation",
+      "unclosed suffix or prior service"
+    ],
+    "0x531013": [
+      "setup barrier ADD"
+    ],
+    "0x531692": [
+      "setup barrier ADD"
+    ],
+    "0x535240": [
+      "setup barrier ADD"
+    ],
+    "0x53526d": [
+      "REP with outstanding arguments"
+    ],
+    "0x5354cd": [
+      "setup barrier ADD"
+    ],
+    "0x5354fb": [
+      "REP with outstanding arguments"
+    ],
+    "0x5357a2": [
+      "non-ESP definition 0x535799"
+    ],
+    "0x5357e3": [
+      "setup barrier ADD"
+    ],
+    "0x535a25": [
+      "non-ESP definition 0x535a1c"
+    ],
+    "0x536942": [
+      "non-ESP definition 0x536934"
+    ],
+    "0x536a6d": [
+      "setup barrier ADD"
+    ],
+    "0x536d51": [
+      "setup barrier CALL"
+    ],
+    "0x536d7f": [
+      "setup barrier CALL"
+    ],
+    "0x536d98": [
+      "setup barrier CALL"
+    ],
+    "0x536f25": [
+      "setup barrier CALL"
+    ],
+    "0x5370b8": [
+      "setup barrier CALL"
+    ],
+    "0x53712f": [
+      "setup barrier CALL"
+    ],
+    "0x537c75": [
+      "setup barrier CALL"
+    ],
+    "0x537cc9": [
+      "foreign owner entry file offset:0x2e4c1f->0x537ce8",
+      "no published caller"
+    ],
+    "0x537e0a": [
+      "setup barrier ADD"
+    ],
+    "0x537e22": [
+      "foreign owner entry file offset:0x2e4c1f->0x537ce8",
+      "no published caller",
+      "no output reference on straight continuation",
+      "unclosed suffix or prior service"
+    ],
+    "0x544d65": [
+      "setup barrier ADD"
+    ],
+    "0x549234": [
+      "setup barrier ADD"
+    ],
+    "0x549262": [
+      "REP with outstanding arguments"
+    ],
+    "0x54955b": [
+      "setup barrier ADD"
+    ],
+    "0x54b534": [
+      "setup barrier CALL"
+    ],
+    "0x55627d": [
+      "CBRANCH:0x556235->0x556282",
+      "foreign owner entry file offset:0x2c545e->0x555de8",
+      "ledger:0x556235->0x556282",
+      "no published caller",
+      "relative:0x556235->0x556282",
+      "stale 0x556287 XORPS bytes 0x1280,0x1281,0x1282,0x1283,0x1284,0x1285,0x1286,0x1287,0x1288,0x1289,0x128a,0x128b,0x128c,0x128d,0x128e,0x128f",
+      "no output reference on straight continuation",
+      "unclosed suffix or prior service"
+    ],
+    "0x5651b0": [
+      "non-ESP definition 0x5651a9"
+    ],
+    "0x565254": [
+      "setup barrier ADD"
+    ],
+    "0x565894": [
+      "setup barrier ADD"
+    ],
+    "0x5658be": [
+      "REP with outstanding arguments"
+    ],
+    "0x56872d": [
+      "foreign owner entry file offset:0x27b5->0x5686e8",
+      "no output reference on straight continuation"
+    ],
+    "0x568895": [
+      "foreign owner entry file offset:0x27b5->0x5686e8",
+      "stale 0x56d4fe XORPS bytes 0x1280,0x1281,0x1282,0x1283,0x1284,0x1285,0x1286,0x1287,0x1288,0x1289,0x128a,0x128b,0x128c,0x128d,0x128e,0x128f",
+      "no output reference on straight continuation"
+    ],
+    "0x569462": [
+      "BRANCH:0x5693aa->0x569456",
+      "CBRANCH:0x5693b3->0x569467",
+      "ledger:0x5693aa->0x569456",
+      "ledger:0x5693b3->0x569467",
+      "relative:0x5693aa->0x569456",
+      "relative:0x5693b3->0x569467"
+    ],
+    "0x569cc4": [
+      "unclosed suffix or prior service"
+    ],
+    "0x569ddf": [
+      "foreign owner entry file offset:0x16b9e7->0x569d30",
+      "no published caller"
+    ],
+    "0x571e82": [
+      "setup barrier ADD"
+    ],
+    "0x57902d": [
+      "non-ESP definition 0x579026"
+    ],
+    "0x5790a7": [
+      "non-ESP definition 0x5790a0"
+    ],
+    "0x579aa9": [
+      "non-ESP definition 0x579aa2"
+    ],
+    "0x579f61": [
+      "non-ESP definition 0x579f5a"
+    ],
+    "0x57ca9e": [
+      "REP with outstanding arguments"
+    ],
+    "0x57d048": [
+      "non-ESP definition 0x57d043"
+    ],
+    "0x57f3e3": [
+      "CBRANCH:0x57f3bf->0x57f3e8",
+      "foreign owner entry file offset:0x4be80c->0x57f2f0",
+      "ledger:0x57f3bf->0x57f3e8",
+      "no published caller",
+      "relative:0x57f3bf->0x57f3e8",
+      "no output reference on straight continuation"
+    ],
+    "0x58684f": [
+      "non-ESP definition 0x586848"
+    ],
+    "0x586df6": [
+      "non-ESP definition 0x586de9"
+    ],
+    "0x586ed1": [
+      "REP with outstanding arguments"
+    ],
+    "0x58a414": [
+      "setup barrier ADD"
+    ],
+    "0x58a564": [
+      "setup barrier ADD"
+    ],
+    "0x594508": [
+      "non-ESP definition 0x5944fe"
+    ],
+    "0x5987ad": [
+      "setup barrier ADD"
+    ],
+    "0x59de81": [
+      "non-ESP definition 0x59de7a"
+    ],
+    "0x59dfaa": [
+      "REP with outstanding arguments"
+    ],
+    "0x5a3bc9": [
+      "non-ESP definition 0x5a3bc2"
+    ],
+    "0x5ac72c": [
+      "foreign owner entry file offset:0x4c2e5c->0x5ac670",
+      "no published caller",
+      "stale 0x5ac738 PUSH bytes 0x4,0x5,0x6,0x7",
+      "unclosed suffix or prior service"
+    ],
+    "0x5ac8ac": [
+      "foreign owner entry file offset:0x4c2e60->0x5ac7f0",
+      "no published caller",
+      "stale 0x5ac8b8 PUSH bytes 0x4,0x5,0x6,0x7",
+      "unclosed suffix or prior service"
+    ],
+    "0x5b4290": [
+      "non-ESP definition 0x5b428b"
+    ],
+    "0x5b42f2": [
+      "setup barrier CALL"
+    ],
+    "0x5b42fe": [
+      "setup barrier CALL"
+    ],
+    "0x5b4b32": [
+      "setup barrier ADD"
+    ],
+    "0x5c270f": [
+      "setup barrier ADD"
+    ],
+    "0x5c7374": [
+      "setup barrier ADD"
+    ],
+    "0x5c7414": [
+      "setup barrier ADD"
+    ],
+    "0x5c8805": [
+      "setup barrier ADD"
+    ],
+    "0x5c88b5": [
+      "setup barrier ADD"
+    ],
+    "0x5c897f": [
+      "setup barrier ADD"
+    ],
+    "0x5e05b3": [
+      "setup barrier ADD"
+    ],
+    "0x5e0dbc": [
+      "nonlocal or nonregister argument"
+    ],
+    "0x5e5e6e": [
+      "non-ESP definition 0x5e5e5f"
+    ],
+    "0x5f112c": [
+      "setup barrier CALL"
+    ],
+    "0x6036c4": [
+      "non-ESP definition 0x6036c0"
+    ],
+    "0x607174": [
+      "foreign owner entry file offset:0x4c5cc4->0x607110",
+      "no published caller",
+      "unclosed suffix or prior service"
+    ],
+    "0x607244": [
+      "foreign owner entry file offset:0x4c5cc8->0x6071e0",
+      "no published caller",
+      "unclosed suffix or prior service"
+    ],
+    "0x607de5": [
+      "setup barrier ADD"
+    ],
+    "0x61c624": [
+      "setup barrier ADD"
+    ],
+    "0x662cdc": [
+      "setup barrier CALL"
+    ],
+    "0x66682d": [
+      "non-ESP definition 0x666828"
+    ],
+    "0x666a6d": [
+      "non-ESP definition 0x666a67"
+    ],
+    "0x69c6f2": [
+      "setup barrier ADD"
+    ],
+    "0x69e4b8": [
+      "setup barrier ADD"
+    ],
+    "0x69e4e5": [
+      "REP with outstanding arguments"
+    ],
+    "0x69e6c6": [
+      "setup barrier ADD"
+    ],
+    "0x69e6f1": [
+      "REP with outstanding arguments"
+    ],
+    "0x69fc4a": [
+      "REP with outstanding arguments"
+    ],
+    "0x6a1b5c": [
+      "non-ESP definition 0x6a1b54"
+    ],
+    "0x6ae2aa": [
+      "non-ESP definition 0x6ae2a2"
+    ],
+    "0x6ae3c6": [
+      "setup barrier ADD"
+    ],
+    "0x6ae3da": [
+      "non-ESP definition 0x6ae3d0"
+    ],
+    "0x6ae425": [
+      "non-ESP definition 0x6ae41f"
+    ],
+    "0x6bd2df": [
+      "non-ESP definition 0x6bd2d7"
+    ],
+    "0x6beb30": [
+      "non-ESP definition 0x6beb28"
+    ],
+    "0x6bebd4": [
+      "setup barrier ADD"
+    ],
+    "0x6beecf": [
+      "non-ESP definition 0x6beec7"
+    ],
+    "0x6bef50": [
+      "setup barrier ADD"
+    ],
+    "0x6c0594": [
+      "non-ESP definition 0x6c058c"
+    ],
+    "0x6c3876": [
+      "setup barrier ADD"
+    ],
+    "0x6c388a": [
+      "non-ESP definition 0x6c3880"
+    ],
+    "0x6c38d5": [
+      "non-ESP definition 0x6c38cf"
+    ],
+    "0x6c3974": [
+      "non-ESP definition 0x6c396c"
+    ],
+    "0x6c399b": [
+      "non-ESP definition 0x6c3995"
+    ],
+    "0x6c4120": [
+      "foreign owner entry file offset:0x4cf604->0x6c3fd0",
+      "no published caller",
+      "unclosed suffix or prior service"
+    ],
+    "0x6d4352": [
+      "non-ESP definition 0x6d434a"
+    ],
+    "0x7ce951": [
+      "nonlocal or nonregister argument"
+    ],
+    "0x7cedd7": [
+      "nonlocal or nonregister argument"
+    ],
+    "0x7cee24": [
+      "nonlocal or nonregister argument"
+    ],
+    "0x7d2c81": [
+      "setup barrier ADD"
+    ],
+    "0x7d2cd0": [
+      "setup barrier ADD"
+    ],
+    "0x7e8e54": [
+      "non-ESP definition 0x7e8e45"
+    ],
+    "0x7f3239": [
+      "CBRANCH:0x7f3190->0x7f323e",
+      "foreign owner entry file offset:0x58eed4->0x7f3060",
+      "ledger:0x7f3190->0x7f323e",
+      "no published caller",
+      "relative:0x7f3190->0x7f323e",
+      "no output reference on straight continuation",
+      "unclosed suffix or prior service"
+    ],
+    "0x7f3250": [
+      "non-ESP definition 0x7f3244"
+    ],
+    "0x7f583d": [
+      "CBRANCH:0x7f5794->0x7f5842",
+      "ledger:0x7f5794->0x7f5842",
+      "relative:0x7f5794->0x7f5842",
+      "no output reference on straight continuation",
+      "unclosed suffix or prior service"
+    ],
+    "0x7f5858": [
+      "non-ESP definition 0x7f584c"
+    ],
+    "0x7f5c81": [
+      "CBRANCH:0x7f5bd8->0x7f5c86",
+      "ledger:0x7f5bd8->0x7f5c86",
+      "relative:0x7f5bd8->0x7f5c86",
+      "no output reference on straight continuation",
+      "unclosed suffix or prior service"
+    ],
+    "0x7f5c9c": [
+      "non-ESP definition 0x7f5c90"
+    ],
+    "0x7f6131": [
+      "CBRANCH:0x7f6088->0x7f6136",
+      "ledger:0x7f6088->0x7f6136",
+      "relative:0x7f6088->0x7f6136",
+      "no output reference on straight continuation",
+      "unclosed suffix or prior service"
+    ],
+    "0x7f614c": [
+      "non-ESP definition 0x7f6140"
+    ],
+    "0x7fa77c": [
+      "ownerless"
+    ],
+    "0x7fa796": [
+      "ownerless"
+    ],
+    "0x805cce": [
+      "foreign owner entry file offset:0x3fa82d->0x805c0f",
+      "no published caller"
+    ],
+    "0x81da68": [
+      "nonlocal or nonregister argument"
+    ],
+    "0x81f599": [
+      "setup barrier ADD"
+    ],
+    "0x8255ca": [
+      "setup barrier CALL"
+    ],
+    "0x8270d5": [
+      "non-ESP definition 0x8270d0"
+    ]
+  },
+  "matrix_local": [
+    "0x50cd7f",
+    "0x50cd94",
+    "0x5111ff",
+    "0x511463",
+    "0x5693a1",
+    "0x56944a"
+  ],
+  "normal_local": "7dbf0a706f94f9e7306189de74c80b1a4162ef36141961ba58491e3f31cf6814",
+  "normal_role": "all held: owner address materialized",
+  "post": false,
+  "producer": "1a99def24f882150d069307cb25291a07de01676574dbb542a1a4a64f3356067",
+  "projection": {
+    "functions.tsv": "6ced49ea9eb29d58f0b5d65e11825499b998432c4256eaa75934100460613a8c",
+    "services.tsv": "87d6378e2f5f4be076714636f93285bf4c48fc9332eac4464c7ce7cd6001bd68",
+    "sites.tsv": "f80a209a85b14b0550f7958606e97bae2058212edad4b15188c0a470d7103833"
+  },
+  "proposal": "cbbb4c95609b5adf8d18a7b32778599f2c133afc9cbc0775682a323e0560acb8",
+  "scope_exclusions": {
+    "0x5111ff": "prior service/frame/registration",
+    "0x511463": "prior service/frame/registration",
+    "0x56944a": "alternate arrival at 0x569456"
+  },
+  "selection": [
+    "0x50cd7f",
+    "0x50cd94",
+    "0x5693a1"
+  ],
+  "unlisted": [
+    [
+      "0x65bbee",
+      "0x696cd6"
+    ],
+    [
+      "0x81f6f7",
+      "0x696cac"
+    ]
+  ],
+  "windows": "a1b48ad6acc51ee850ea03232ce0ee2da3e709962d57b23a0337d6f8b6aaca0e"
+}

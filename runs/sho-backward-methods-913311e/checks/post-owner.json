@@ -1,0 +1,2842 @@
+{
+  "added_calls": 18,
+  "approved": "f5a6ae7950cdb01c6dddd107125af74c2fdffaeabaf6727af30a4a1158a5d589",
+  "authority": false,
+  "baseline_catalog": "6e0b47dde902b155f39f14c3f5841e185eccb7601e9f9b8733a68137aee45f64",
+  "baseline_index": "808177c37fa3fc4c562de60679ae9c38e6076582e05b9a27d458bd00b13b40c5",
+  "baseline_sites": "8e4cfc03c6d25f34b5fcc7530146054675343012217a47235569ab65b0ec5f26",
+  "catalog_outputs": 106,
+  "changed_outputs": {
+    "bands/00410000.cpp": "de62da9b319efeebde637de0ce8fcf34c20b0019f12e38ead7ba9237cc1e4137",
+    "bands/00650000.cpp": "2cf778cbc8cf0a7acac601a61c86071f7b600ed581e8af92c2261adc5b363011",
+    "bands/00810000.cpp": "9663b9d0e6b80ef5e9ccce47911259cc350eadafe6ed1df6006964d64fa68279",
+    "functions.tsv": "75d1acc4fedb2187cc789162f61757c06a8b4625cb681f3f812e48bdbfc03c71",
+    "link_symbols.txt": "eb088d5077e8fa5aff45575fb22a1e238bb89e43d5819d95b94d41f17efffa4d",
+    "program.cpp": "1cd49f61edafa1b748b845a1dea9769cc72cbffc3f239a36a8fc7a6f291cd0dc",
+    "program.json": "1b20c581ab62dfec57a08b2fbee99dc5ebc70f095741209f8522d8a4a9038247",
+    "sites.tsv": "b32c859c59916e5f642e55587b90a016b1d2eb92be93938f87d20bb60d53394d"
+  },
+  "changed_sites": 144,
+  "compiler_inputs": 108,
+  "graph": {
+    "candidate_ledger": {
+      "0x41fe40": {
+        "before_after_tsv": [
+          [
+            "0x41fd70\t1\t3\t\tPUSH\tnative\t\t",
+            "0x41fd70\t1\t3\t0x41fe40\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x41fd71\t1\t3\t\tPUSH\tnative\t\t",
+            "0x41fd71\t1\t3\t0x41fe40\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x41fd72\t2\t1\t\tMOV\tnative\t\t",
+            "0x41fd72\t2\t1\t0x41fe40\tMOV\tnative\t\t"
+          ],
+          [
+            "0x41fd74\t1\t3\t\tPUSH\tnative\t\t",
+            "0x41fd74\t1\t3\t0x41fe40\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x41fd75\t5\t3\t\tCALL\tstop\t0x6dfe20\tcall-unowned-resume",
+            "0x41fd75\t5\t3\t0x41fe40\tCALL\tcall\t0x6dfe20\t"
+          ],
+          [
+            "0x41fd7a\t3\t9\t\tADD\tnative\t\t",
+            "0x41fd7a\t3\t9\t0x41fe40\tADD\tnative\t\t"
+          ],
+          [
+            "0x41fd7d\t3\t10\t\tCMP\tnative\t\t",
+            "0x41fd7d\t3\t10\t0x41fe40\tCMP\tnative\t\t"
+          ],
+          [
+            "0x41fd80\t2\t2\t\tJNZ\tbranch\t0x41fdfa\t",
+            "0x41fd80\t2\t2\t0x41fe40\tJNZ\tbranch\t0x41fdfa\t"
+          ],
+          [
+            "0x41fd82\t4\t2\t\tLEA\tnative\t\t",
+            "0x41fd82\t4\t2\t0x41fe40\tLEA\tnative\t\t"
+          ],
+          [
+            "0x41fd86\t1\t3\t\tPUSH\tnative\t\t",
+            "0x41fd86\t1\t3\t0x41fe40\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x41fd87\t5\t3\t\tPUSH\tnative\t\t",
+            "0x41fd87\t5\t3\t0x41fe40\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x41fd8c\t1\t3\t\tPUSH\tnative\t\t",
+            "0x41fd8c\t1\t3\t0x41fe40\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x41fd8d\t5\t3\t\tCALL\tstop\t0x6e7c80\tcall-unowned-resume",
+            "0x41fd8d\t5\t3\t0x41fe40\tCALL\tcall\t0x6e7c80\t"
+          ],
+          [
+            "0x41fd92\t3\t9\t\tADD\tnative\t\t",
+            "0x41fd92\t3\t9\t0x41fe40\tADD\tnative\t\t"
+          ],
+          [
+            "0x41fd95\t5\t12\t\tCMP\tnative\t\t",
+            "0x41fd95\t5\t12\t0x41fe40\tCMP\tnative\t\t"
+          ],
+          [
+            "0x41fd9a\t3\t2\t\tSETNZ\tnative\t\t",
+            "0x41fd9a\t3\t2\t0x41fe40\tSETNZ\tnative\t\t"
+          ],
+          [
+            "0x41fd9d\t6\t1\t\tMOV\tnative\t\t",
+            "0x41fd9d\t6\t1\t0x41fe40\tMOV\tnative\t\t"
+          ],
+          [
+            "0x41fda3\t2\t9\t\tXOR\tnative\t\t",
+            "0x41fda3\t2\t9\t0x41fe40\tXOR\tnative\t\t"
+          ],
+          [
+            "0x41fda5\t2\t1\t\tJMP\tbranch\t0x41fdb0\t",
+            "0x41fda5\t2\t1\t0x41fe40\tJMP\tbranch\t0x41fdb0\t"
+          ],
+          [
+            "0x41fdb0\t6\t3\t\tMOV\tnative\t\t",
+            "0x41fdb0\t6\t3\t0x41fe40\tMOV\tnative\t\t"
+          ],
+          [
+            "0x41fdb6\t1\t3\t\tPUSH\tnative\t\t",
+            "0x41fdb6\t1\t3\t0x41fe40\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x41fdb7\t5\t3\t\tCALL\tstop\t0x6233b0\tcall-unowned-resume",
+            "0x41fdb7\t5\t3\t0x41fe40\tCALL\tcall\t0x6233b0\t"
+          ],
+          [
+            "0x41fdbc\t2\t1\t\tMOV\tnative\t\t",
+            "0x41fdbc\t2\t1\t0x41fe40\tMOV\tnative\t\t"
+          ],
+          [
+            "0x41fdbe\t5\t3\t\tCALL\tstop\t0x6238e0\tcall-unowned-resume",
+            "0x41fdbe\t5\t3\t0x41fe40\tCALL\tcall\t0x6238e0\t"
+          ],
+          [
+            "0x41fdc3\t2\t9\t\tTEST\tnative\t\t",
+            "0x41fdc3\t2\t9\t0x41fe40\tTEST\tnative\t\t"
+          ],
+          [
+            "0x41fdc5\t2\t1\t\tJZ\tbranch\t0x41fdd0\t",
+            "0x41fdc5\t2\t1\t0x41fe40\tJZ\tbranch\t0x41fdd0\t"
+          ],
+          [
+            "0x41fdc7\t6\t1\t\tMOV\tnative\t\t",
+            "0x41fdc7\t6\t1\t0x41fe40\tMOV\tnative\t\t"
+          ],
+          [
+            "0x41fdcd\t3\t3\t\tMOV\tnative\t\t",
+            "0x41fdcd\t3\t3\t0x41fe40\tMOV\tnative\t\t"
+          ],
+          [
+            "0x41fdd0\t3\t9\t\tADD\tnative\t\t",
+            "0x41fdd0\t3\t9\t0x41fe40\tADD\tnative\t\t"
+          ],
+          [
+            "0x41fdd3\t3\t10\t\tCMP\tnative\t\t",
+            "0x41fdd3\t3\t10\t0x41fe40\tCMP\tnative\t\t"
+          ],
+          [
+            "0x41fdd6\t2\t1\t\tJC\tbranch\t0x41fdb0\t",
+            "0x41fdd6\t2\t1\t0x41fe40\tJC\tbranch\t0x41fdb0\t"
+          ],
+          [
+            "0x41fdd8\t7\t10\t\tCMP\tnative\t\t",
+            "0x41fdd8\t7\t10\t0x41fe40\tCMP\tnative\t\t"
+          ],
+          [
+            "0x41fddf\t2\t2\t\tJNZ\tbranch\t0x41fdeb\t",
+            "0x41fddf\t2\t2\t0x41fe40\tJNZ\tbranch\t0x41fdeb\t"
+          ],
+          [
+            "0x41fde1\t2\t3\t\tPUSH\tnative\t\t",
+            "0x41fde1\t2\t3\t0x41fe40\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x41fde3\t5\t3\t\tCALL\tstop\t0x401730\tcall-unowned-resume",
+            "0x41fde3\t5\t3\t0x41fe40\tCALL\tcall\t0x401730\t"
+          ],
+          [
+            "0x41fde8\t3\t9\t\tADD\tnative\t\t",
+            "0x41fde8\t3\t9\t0x41fe40\tADD\tnative\t\t"
+          ],
+          [
+            "0x41fdeb\t7\t9\t\tADD\tnative\t\t",
+            "0x41fdeb\t7\t9\t0x41fe40\tADD\tnative\t\t"
+          ],
+          [
+            "0x41fdf2\t5\t1\t\tMOV\tnative\t\t",
+            "0x41fdf2\t5\t1\t0x41fe40\tMOV\tnative\t\t"
+          ],
+          [
+            "0x41fdf7\t1\t4\t\tPOP\tnative\t\t",
+            "0x41fdf7\t1\t4\t0x41fe40\tPOP\tnative\t\t"
+          ],
+          [
+            "0x41fdf8\t1\t4\t\tPOP\tnative\t\t",
+            "0x41fdf8\t1\t4\t0x41fe40\tPOP\tnative\t\t"
+          ],
+          [
+            "0x41fdf9\t1\t3\t\tRET\tret\t\t",
+            "0x41fdf9\t1\t3\t0x41fe40\tRET\tret\t\t"
+          ],
+          [
+            "0x41fdfa\t1\t3\t\tPUSH\tnative\t\t",
+            "0x41fdfa\t1\t3\t0x41fe40\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x41fdfb\t5\t3\t\tCALL\tstop\t0x6dfe20\tcall-unowned-resume",
+            "0x41fdfb\t5\t3\t0x41fe40\tCALL\tcall\t0x6dfe20\t"
+          ],
+          [
+            "0x41fe00\t3\t9\t\tADD\tnative\t\t",
+            "0x41fe00\t3\t9\t0x41fe40\tADD\tnative\t\t"
+          ],
+          [
+            "0x41fe03\t2\t9\t\tTEST\tnative\t\t",
+            "0x41fe03\t2\t9\t0x41fe40\tTEST\tnative\t\t"
+          ],
+          [
+            "0x41fe05\t2\t2\t\tJNZ\tbranch\t0x41fe1a\t",
+            "0x41fe05\t2\t2\t0x41fe40\tJNZ\tbranch\t0x41fe1a\t"
+          ],
+          [
+            "0x41fe07\t7\t1\t\tMOVZX\tnative\t\t",
+            "0x41fe07\t7\t1\t0x41fe40\tMOVZX\tnative\t\t"
+          ],
+          [
+            "0x41fe0e\t1\t3\t\tPUSH\tnative\t\t",
+            "0x41fe0e\t1\t3\t0x41fe40\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x41fe0f\t5\t3\t\tCALL\tstop\t0x6e5360\tcall-unowned-resume",
+            "0x41fe0f\t5\t3\t0x41fe40\tCALL\tcall\t0x6e5360\t"
+          ],
+          [
+            "0x41fe14\t3\t9\t\tADD\tnative\t\t",
+            "0x41fe14\t3\t9\t0x41fe40\tADD\tnative\t\t"
+          ],
+          [
+            "0x41fe17\t1\t4\t\tPOP\tnative\t\t",
+            "0x41fe17\t1\t4\t0x41fe40\tPOP\tnative\t\t"
+          ],
+          [
+            "0x41fe18\t1\t4\t\tPOP\tnative\t\t",
+            "0x41fe18\t1\t4\t0x41fe40\tPOP\tnative\t\t"
+          ],
+          [
+            "0x41fe19\t1\t3\t\tRET\tret\t\t",
+            "0x41fe19\t1\t3\t0x41fe40\tRET\tret\t\t"
+          ],
+          [
+            "0x41fe1a\t5\t1\t\tMOV\tnative\t\t",
+            "0x41fe1a\t5\t1\t0x41fe40\tMOV\tnative\t\t"
+          ],
+          [
+            "0x41fe1f\t5\t3\t\tPUSH\tnative\t\t",
+            "0x41fe1f\t5\t3\t0x41fe40\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x41fe24\t1\t3\t\tPUSH\tnative\t\t",
+            "0x41fe24\t1\t3\t0x41fe40\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x41fe25\t5\t3\t\tCALL\tstop\t0x6e0f80\tcall-unowned-resume",
+            "0x41fe25\t5\t3\t0x41fe40\tCALL\tcall\t0x6e0f80\t"
+          ],
+          [
+            "0x41fe2a\t3\t9\t\tADD\tnative\t\t",
+            "0x41fe2a\t3\t9\t0x41fe40\tADD\tnative\t\t"
+          ],
+          [
+            "0x41fe2d\t2\t9\t\tXOR\tnative\t\t",
+            "0x41fe2d\t2\t9\t0x41fe40\tXOR\tnative\t\t"
+          ],
+          [
+            "0x41fe2f\t1\t4\t\tPOP\tnative\t\t",
+            "0x41fe2f\t1\t4\t0x41fe40\tPOP\tnative\t\t"
+          ],
+          [
+            "0x41fe30\t1\t4\t\tPOP\tnative\t\t",
+            "0x41fe30\t1\t4\t0x41fe40\tPOP\tnative\t\t"
+          ],
+          [
+            "0x41fe31\t1\t3\t\tRET\tret\t\t",
+            "0x41fe31\t1\t3\t0x41fe40\tRET\tret\t\t"
+          ],
+          [
+            "0x41fe40\t4\t3\t\tMOV\tnative\t\t",
+            "0x41fe40\t4\t3\t0x41fe40\tMOV\tnative\t\t"
+          ],
+          [
+            "0x41fe44\t5\t1\t\tJMP\tbranch\t0x41fd70\t",
+            "0x41fe44\t5\t1\t0x41fe40\tJMP\tbranch\t0x41fd70\t"
+          ]
+        ],
+        "ranges": "0041fd70-0041fda6;0041fdb0-0041fe31;0041fe40-0041fe48",
+        "registration": "0x88f3c0"
+      },
+      "0x43d430": {
+        "before_after_tsv": [
+          [
+            "0x43d3b0\t1\t3\t\tPUSH\tnative\t\t",
+            "0x43d3b0\t1\t3\t\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x43d3b1\t2\t1\t\tMOV\tnative\t\t",
+            "0x43d3b1\t2\t1\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x43d3b3\t1\t3\t\tPUSH\tnative\t\t",
+            "0x43d3b3\t1\t3\t\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x43d3b4\t5\t3\t\tCALL\tstop\t0x6dfe20\tcall-unowned-resume",
+            "0x43d3b4\t5\t3\t\tCALL\tstop\t0x6dfe20\tcall-unowned-resume"
+          ],
+          [
+            "0x43d3b9\t3\t9\t\tADD\tnative\t\t",
+            "0x43d3b9\t3\t9\t\tADD\tnative\t\t"
+          ],
+          [
+            "0x43d3bc\t2\t9\t\tTEST\tnative\t\t",
+            "0x43d3bc\t2\t9\t\tTEST\tnative\t\t"
+          ],
+          [
+            "0x43d3be\t2\t2\t\tJNZ\tbranch\t0x43d3d1\t",
+            "0x43d3be\t2\t2\t\tJNZ\tbranch\t0x43d3d1\t"
+          ],
+          [
+            "0x43d3c0\t5\t3\t\tCALL\tstop\t0x43d330\tcall-unowned-resume",
+            "0x43d3c0\t5\t3\t\tCALL\tstop\t0x43d330\tcall-unowned-resume"
+          ],
+          [
+            "0x43d3c5\t3\t3\t\tMOV\tnative\t\t",
+            "0x43d3c5\t3\t3\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x43d3c8\t2\t9\t\tTEST\tnative\t\t",
+            "0x43d3c8\t2\t9\t\tTEST\tnative\t\t"
+          ],
+          [
+            "0x43d3ca\t2\t1\t\tJZ\tbranch\t0x43d422\t",
+            "0x43d3ca\t2\t1\t\tJZ\tbranch\t0x43d422\t"
+          ],
+          [
+            "0x43d3cc\t3\t16\t\tADD\tnative\t\t",
+            "0x43d3cc\t3\t16\t\tADD\tnative\t\t"
+          ],
+          [
+            "0x43d3cf\t1\t4\t\tPOP\tnative\t\t",
+            "0x43d3cf\t1\t4\t\tPOP\tnative\t\t"
+          ],
+          [
+            "0x43d3d0\t1\t3\t\tRET\tret\t\t",
+            "0x43d3d0\t1\t3\t\tRET\tret\t\t"
+          ],
+          [
+            "0x43d3d1\t2\t3\t\tPUSH\tnative\t\t",
+            "0x43d3d1\t2\t3\t\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x43d3d3\t1\t3\t\tPUSH\tnative\t\t",
+            "0x43d3d3\t1\t3\t\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x43d3d4\t5\t3\t\tCALL\tstop\t0x6dfe60\tcall-unowned-resume",
+            "0x43d3d4\t5\t3\t\tCALL\tstop\t0x6dfe60\tcall-unowned-resume"
+          ],
+          [
+            "0x43d3d9\t2\t1\t\tMOV\tnative\t\t",
+            "0x43d3d9\t2\t1\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x43d3db\t3\t9\t\tADD\tnative\t\t",
+            "0x43d3db\t3\t9\t\tADD\tnative\t\t"
+          ],
+          [
+            "0x43d3de\t2\t9\t\tTEST\tnative\t\t",
+            "0x43d3de\t2\t9\t\tTEST\tnative\t\t"
+          ],
+          [
+            "0x43d3e0\t2\t1\t\tJZ\tbranch\t0x43d3fe\t",
+            "0x43d3e0\t2\t1\t\tJZ\tbranch\t0x43d3fe\t"
+          ],
+          [
+            "0x43d3e2\t3\t3\t\tMOV\tnative\t\t",
+            "0x43d3e2\t3\t3\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x43d3e5\t5\t9\t\tCMP\tnative\t\t",
+            "0x43d3e5\t5\t9\t\tCMP\tnative\t\t"
+          ],
+          [
+            "0x43d3ea\t2\t1\t\tJZ\tbranch\t0x43d415\t",
+            "0x43d3ea\t2\t1\t\tJZ\tbranch\t0x43d415\t"
+          ],
+          [
+            "0x43d3ec\t5\t3\t\tPUSH\tnative\t\t",
+            "0x43d3ec\t5\t3\t\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x43d3f1\t1\t3\t\tPUSH\tnative\t\t",
+            "0x43d3f1\t1\t3\t\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x43d3f2\t5\t3\t\tCALL\tstop\t0x6d5670\tcall-unowned-resume",
+            "0x43d3f2\t5\t3\t\tCALL\tstop\t0x6d5670\tcall-unowned-resume"
+          ],
+          [
+            "0x43d3f7\t3\t9\t\tADD\tnative\t\t",
+            "0x43d3f7\t3\t9\t\tADD\tnative\t\t"
+          ],
+          [
+            "0x43d3fa\t2\t9\t\tTEST\tnative\t\t",
+            "0x43d3fa\t2\t9\t\tTEST\tnative\t\t"
+          ],
+          [
+            "0x43d3fc\t2\t2\t\tJNZ\tbranch\t0x43d415\t",
+            "0x43d3fc\t2\t2\t\tJNZ\tbranch\t0x43d415\t"
+          ],
+          [
+            "0x43d3fe\t5\t1\t\tMOV\tnative\t\t",
+            "0x43d3fe\t5\t1\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x43d403\t5\t3\t\tPUSH\tnative\t\t",
+            "0x43d403\t5\t3\t\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x43d408\t1\t3\t\tPUSH\tnative\t\t",
+            "0x43d408\t1\t3\t\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x43d409\t5\t3\t\tCALL\tstop\t0x6e0f80\tcall-unowned-resume",
+            "0x43d409\t5\t3\t\tCALL\tstop\t0x6e0f80\tcall-unowned-resume"
+          ],
+          [
+            "0x43d40e\t3\t9\t\tADD\tnative\t\t",
+            "0x43d40e\t3\t9\t\tADD\tnative\t\t"
+          ],
+          [
+            "0x43d411\t2\t9\t\tXOR\tnative\t\t",
+            "0x43d411\t2\t9\t\tXOR\tnative\t\t"
+          ],
+          [
+            "0x43d413\t1\t4\t\tPOP\tnative\t\t",
+            "0x43d413\t1\t4\t\tPOP\tnative\t\t"
+          ],
+          [
+            "0x43d414\t1\t3\t\tRET\tret\t\t",
+            "0x43d414\t1\t3\t\tRET\tret\t\t"
+          ],
+          [
+            "0x43d415\t1\t3\t\tPUSH\tnative\t\t",
+            "0x43d415\t1\t3\t\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x43d416\t5\t3\t\tCALL\tstop\t0x43d330\tcall-unowned-resume",
+            "0x43d416\t5\t3\t\tCALL\tstop\t0x43d330\tcall-unowned-resume"
+          ],
+          [
+            "0x43d41b\t2\t1\t\tMOV\tnative\t\t",
+            "0x43d41b\t2\t1\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x43d41d\t5\t3\t\tCALL\tstop\t0x43d0d0\tcall-unowned-resume",
+            "0x43d41d\t5\t3\t\tCALL\tstop\t0x43d0d0\tcall-unowned-resume"
+          ],
+          [
+            "0x43d422\t7\t9\t\tADD\tnative\t\t",
+            "0x43d422\t7\t9\t\tADD\tnative\t\t"
+          ],
+          [
+            "0x43d429\t5\t1\t\tMOV\tnative\t\t",
+            "0x43d429\t5\t1\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x43d42e\t1\t4\t\tPOP\tnative\t\t",
+            "0x43d42e\t1\t4\t\tPOP\tnative\t\t"
+          ],
+          [
+            "0x43d42f\t1\t3\t\tRET\tret\t\t",
+            "0x43d42f\t1\t3\t\tRET\tret\t\t"
+          ],
+          [
+            "0x43d430\t4\t3\t\tMOV\tnative\t\t",
+            "0x43d430\t4\t3\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x43d434\t5\t1\t\tJMP\tbranch\t0x43d3b0\t",
+            "0x43d434\t5\t1\t\tJMP\tbranch\t0x43d3b0\t"
+          ]
+        ],
+        "ranges": "0043d3b0-0043d438",
+        "registration": "0x88f750"
+      },
+      "0x44ff10": {
+        "before_after_tsv": [
+          [
+            "0x44fe20\t1\t3\t\tPUSH\tnative\t\t",
+            "0x44fe20\t1\t3\t\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x44fe21\t3\t1\t\tLEA\tnative\t\t",
+            "0x44fe21\t3\t1\t\tLEA\tnative\t\t"
+          ],
+          [
+            "0x44fe24\t1\t3\t\tPUSH\tnative\t\t",
+            "0x44fe24\t1\t3\t\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x44fe25\t5\t3\t\tPUSH\tnative\t\t",
+            "0x44fe25\t5\t3\t\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x44fe2a\t1\t3\t\tPUSH\tnative\t\t",
+            "0x44fe2a\t1\t3\t\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x44fe2b\t5\t3\t\tCALL\tstop\t0x6e7c80\tcall-unowned-resume",
+            "0x44fe2b\t5\t3\t\tCALL\tstop\t0x6e7c80\tcall-unowned-resume"
+          ],
+          [
+            "0x44fe30\t3\t9\t\tADD\tnative\t\t",
+            "0x44fe30\t3\t9\t\tADD\tnative\t\t"
+          ],
+          [
+            "0x44fe33\t2\t9\t\tTEST\tnative\t\t",
+            "0x44fe33\t2\t9\t\tTEST\tnative\t\t"
+          ],
+          [
+            "0x44fe35\t2\t2\t\tJNZ\tbranch\t0x44fe4f\t",
+            "0x44fe35\t2\t2\t\tJNZ\tbranch\t0x44fe4f\t"
+          ],
+          [
+            "0x44fe37\t6\t1\t\tMOV\tnative\t\t",
+            "0x44fe37\t6\t1\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x44fe3d\t5\t3\t\tPUSH\tnative\t\t",
+            "0x44fe3d\t5\t3\t\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x44fe42\t1\t3\t\tPUSH\tnative\t\t",
+            "0x44fe42\t1\t3\t\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x44fe43\t5\t3\t\tCALL\tstop\t0x6e0f80\tcall-unowned-resume",
+            "0x44fe43\t5\t3\t\tCALL\tstop\t0x6e0f80\tcall-unowned-resume"
+          ],
+          [
+            "0x44fe48\t3\t9\t\tADD\tnative\t\t",
+            "0x44fe48\t3\t9\t\tADD\tnative\t\t"
+          ],
+          [
+            "0x44fe4b\t2\t9\t\tXOR\tnative\t\t",
+            "0x44fe4b\t2\t9\t\tXOR\tnative\t\t"
+          ],
+          [
+            "0x44fe4d\t1\t4\t\tPOP\tnative\t\t",
+            "0x44fe4d\t1\t4\t\tPOP\tnative\t\t"
+          ],
+          [
+            "0x44fe4e\t1\t3\t\tRET\tret\t\t",
+            "0x44fe4e\t1\t3\t\tRET\tret\t\t"
+          ],
+          [
+            "0x44fe4f\t5\t1\t\tMOV\tnative\t\t",
+            "0x44fe4f\t5\t1\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x44fe54\t1\t3\t\tPUSH\tnative\t\t",
+            "0x44fe54\t1\t3\t\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x44fe55\t6\t1\t\tMOV\tnative\t\t",
+            "0x44fe55\t6\t1\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x44fe5b\t2\t10\t\tCMP\tnative\t\t",
+            "0x44fe5b\t2\t10\t\tCMP\tnative\t\t"
+          ],
+          [
+            "0x44fe5d\t6\t1\t\tJZ\tbranch\t0x44ff01\t",
+            "0x44fe5d\t6\t1\t\tJZ\tbranch\t0x44ff01\t"
+          ],
+          [
+            "0x44fe63\t4\t3\t\tMOV\tnative\t\t",
+            "0x44fe63\t4\t3\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x44fe67\t3\t12\t\tCMP\tnative\t\t",
+            "0x44fe67\t3\t12\t\tCMP\tnative\t\t"
+          ],
+          [
+            "0x44fe6a\t2\t1\t\tJZ\tbranch\t0x44fe82\t",
+            "0x44fe6a\t2\t1\t\tJZ\tbranch\t0x44fe82\t"
+          ],
+          [
+            "0x44fe6c\t3\t9\t\tADD\tnative\t\t",
+            "0x44fe6c\t3\t9\t\tADD\tnative\t\t"
+          ],
+          [
+            "0x44fe6f\t2\t10\t\tCMP\tnative\t\t",
+            "0x44fe6f\t2\t10\t\tCMP\tnative\t\t"
+          ],
+          [
+            "0x44fe71\t2\t2\t\tJNZ\tbranch\t0x44fe67\t",
+            "0x44fe71\t2\t2\t\tJNZ\tbranch\t0x44fe67\t"
+          ],
+          [
+            "0x44fe73\t7\t9\t\tADD\tnative\t\t",
+            "0x44fe73\t7\t9\t\tADD\tnative\t\t"
+          ],
+          [
+            "0x44fe7a\t5\t1\t\tMOV\tnative\t\t",
+            "0x44fe7a\t5\t1\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x44fe7f\t1\t4\t\tPOP\tnative\t\t",
+            "0x44fe7f\t1\t4\t\tPOP\tnative\t\t"
+          ],
+          [
+            "0x44fe80\t1\t4\t\tPOP\tnative\t\t",
+            "0x44fe80\t1\t4\t\tPOP\tnative\t\t"
+          ],
+          [
+            "0x44fe81\t1\t3\t\tRET\tret\t\t",
+            "0x44fe81\t1\t3\t\tRET\tret\t\t"
+          ],
+          [
+            "0x44fe82\t3\t3\t\tMOV\tnative\t\t",
+            "0x44fe82\t3\t3\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x44fe85\t3\t16\t\tADD\tnative\t\t",
+            "0x44fe85\t3\t16\t\tADD\tnative\t\t"
+          ],
+          [
+            "0x44fe88\t3\t3\t\tMOV\tnative\t\t",
+            "0x44fe88\t3\t3\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x44fe8b\t3\t11\t\tCMP\tnative\t\t",
+            "0x44fe8b\t3\t11\t\tCMP\tnative\t\t"
+          ],
+          [
+            "0x44fe8e\t2\t2\t\tJNZ\tbranch\t0x44fe9c\t",
+            "0x44fe8e\t2\t2\t\tJNZ\tbranch\t0x44fe9c\t"
+          ],
+          [
+            "0x44fe90\t3\t3\t\tMOV\tnative\t\t",
+            "0x44fe90\t3\t3\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x44fe93\t3\t3\t\tMOV\tnative\t\t",
+            "0x44fe93\t3\t3\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x44fe96\t1\t3\t\tPUSH\tnative\t\t",
+            "0x44fe96\t1\t3\t\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x44fe97\t2\t4\t\tCALL\tstop\t\tnot-near-direct-call",
+            "0x44fe97\t2\t4\t\tCALL\tstop\t\tnot-near-direct-call"
+          ],
+          [
+            "0x44fe99\t3\t9\t\tADD\tnative\t\t",
+            "0x44fe99\t3\t9\t\tADD\tnative\t\t"
+          ],
+          [
+            "0x44fe9c\t3\t3\t\tMOV\tnative\t\t",
+            "0x44fe9c\t3\t3\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x44fe9f\t3\t16\t\tADD\tnative\t\t",
+            "0x44fe9f\t3\t16\t\tADD\tnative\t\t"
+          ],
+          [
+            "0x44fea2\t3\t3\t\tMOV\tnative\t\t",
+            "0x44fea2\t3\t3\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x44fea5\t3\t11\t\tCMP\tnative\t\t",
+            "0x44fea5\t3\t11\t\tCMP\tnative\t\t"
+          ],
+          [
+            "0x44fea8\t2\t2\t\tJNZ\tbranch\t0x44feb6\t",
+            "0x44fea8\t2\t2\t\tJNZ\tbranch\t0x44feb6\t"
+          ],
+          [
+            "0x44feaa\t3\t3\t\tMOV\tnative\t\t",
+            "0x44feaa\t3\t3\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x44fead\t3\t3\t\tMOV\tnative\t\t",
+            "0x44fead\t3\t3\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x44feb0\t1\t3\t\tPUSH\tnative\t\t",
+            "0x44feb0\t1\t3\t\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x44feb1\t2\t4\t\tCALL\tstop\t\tnot-near-direct-call",
+            "0x44feb1\t2\t4\t\tCALL\tstop\t\tnot-near-direct-call"
+          ],
+          [
+            "0x44feb3\t3\t9\t\tADD\tnative\t\t",
+            "0x44feb3\t3\t9\t\tADD\tnative\t\t"
+          ],
+          [
+            "0x44feb6\t3\t2\t\tLEA\tnative\t\t",
+            "0x44feb6\t3\t2\t\tLEA\tnative\t\t"
+          ],
+          [
+            "0x44feb9\t1\t3\t\tPUSH\tnative\t\t",
+            "0x44feb9\t1\t3\t\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x44feba\t5\t1\t\tMOV\tnative\t\t",
+            "0x44feba\t5\t1\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x44febf\t5\t3\t\tCALL\tstop\t0x44f2b0\tcall-unowned-resume",
+            "0x44febf\t5\t3\t\tCALL\tstop\t0x44f2b0\tcall-unowned-resume"
+          ],
+          [
+            "0x44fec4\t5\t1\t\tMOV\tnative\t\t",
+            "0x44fec4\t5\t1\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x44fec9\t3\t9\t\tADD\tnative\t\t",
+            "0x44fec9\t3\t9\t\tADD\tnative\t\t"
+          ],
+          [
+            "0x44fecc\t1\t3\t\tPUSH\tnative\t\t",
+            "0x44fecc\t1\t3\t\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x44fecd\t1\t3\t\tPUSH\tnative\t\t",
+            "0x44fecd\t1\t3\t\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x44fece\t5\t3\t\tCALL\tstop\t0x44c7a0\tcall-unowned-resume",
+            "0x44fece\t5\t3\t\tCALL\tstop\t0x44c7a0\tcall-unowned-resume"
+          ],
+          [
+            "0x44fed3\t5\t1\t\tMOV\tnative\t\t",
+            "0x44fed3\t5\t1\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x44fed8\t3\t9\t\tADD\tnative\t\t",
+            "0x44fed8\t3\t9\t\tADD\tnative\t\t"
+          ],
+          [
+            "0x44fedb\t2\t9\t\tTEST\tnative\t\t",
+            "0x44fedb\t2\t9\t\tTEST\tnative\t\t"
+          ],
+          [
+            "0x44fedd\t2\t1\t\tJZ\tbranch\t0x44ff01\t",
+            "0x44fedd\t2\t1\t\tJZ\tbranch\t0x44ff01\t"
+          ],
+          [
+            "0x44fedf\t6\t1\t\tMOV\tnative\t\t",
+            "0x44fedf\t6\t1\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x44fee5\t2\t9\t\tSUB\tnative\t\t",
+            "0x44fee5\t2\t9\t\tSUB\tnative\t\t"
+          ],
+          [
+            "0x44fee7\t5\t1\t\tMOV\tnative\t\t",
+            "0x44fee7\t5\t1\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x44feec\t2\t8\t\tIMUL\tnative\t\t",
+            "0x44feec\t2\t8\t\tIMUL\tnative\t\t"
+          ],
+          [
+            "0x44feee\t3\t40\t\tSAR\tnative\t\t",
+            "0x44feee\t3\t40\t\tSAR\tnative\t\t"
+          ],
+          [
+            "0x44fef1\t2\t1\t\tMOV\tnative\t\t",
+            "0x44fef1\t2\t1\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x44fef3\t3\t41\t\tSHR\tnative\t\t",
+            "0x44fef3\t3\t41\t\tSHR\tnative\t\t"
+          ],
+          [
+            "0x44fef6\t2\t9\t\tADD\tnative\t\t",
+            "0x44fef6\t2\t9\t\tADD\tnative\t\t"
+          ],
+          [
+            "0x44fef8\t2\t1\t\tJZ\tbranch\t0x44ff01\t",
+            "0x44fef8\t2\t1\t\tJZ\tbranch\t0x44ff01\t"
+          ],
+          [
+            "0x44fefa\t7\t9\t\tSUB\tnative\t\t",
+            "0x44fefa\t7\t9\t\tSUB\tnative\t\t"
+          ],
+          [
+            "0x44ff01\t7\t9\t\tADD\tnative\t\t",
+            "0x44ff01\t7\t9\t\tADD\tnative\t\t"
+          ],
+          [
+            "0x44ff08\t5\t1\t\tMOV\tnative\t\t",
+            "0x44ff08\t5\t1\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x44ff0d\t1\t4\t\tPOP\tnative\t\t",
+            "0x44ff0d\t1\t4\t\tPOP\tnative\t\t"
+          ],
+          [
+            "0x44ff0e\t1\t4\t\tPOP\tnative\t\t",
+            "0x44ff0e\t1\t4\t\tPOP\tnative\t\t"
+          ],
+          [
+            "0x44ff0f\t1\t3\t\tRET\tret\t\t",
+            "0x44ff0f\t1\t3\t\tRET\tret\t\t"
+          ],
+          [
+            "0x44ff10\t4\t3\t\tMOV\tnative\t\t",
+            "0x44ff10\t4\t3\t\tMOV\tnative\t\t"
+          ],
+          [
+            "0x44ff14\t5\t1\t\tJMP\tbranch\t0x44fe20\t",
+            "0x44ff14\t5\t1\t\tJMP\tbranch\t0x44fe20\t"
+          ]
+        ],
+        "ranges": "0044fe20-0044ff18",
+        "registration": "0x890070"
+      },
+      "0x652000": {
+        "before_after_tsv": [
+          [
+            "0x651fb0\t1\t3\t\tPUSH\tnative\t\t",
+            "0x651fb0\t1\t3\t0x652000\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x651fb1\t3\t1\t\tLEA\tnative\t\t",
+            "0x651fb1\t3\t1\t0x652000\tLEA\tnative\t\t"
+          ],
+          [
+            "0x651fb4\t1\t3\t\tPUSH\tnative\t\t",
+            "0x651fb4\t1\t3\t0x652000\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x651fb5\t5\t3\t\tPUSH\tnative\t\t",
+            "0x651fb5\t5\t3\t0x652000\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x651fba\t1\t3\t\tPUSH\tnative\t\t",
+            "0x651fba\t1\t3\t0x652000\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x651fbb\t5\t3\t\tCALL\tstop\t0x6e7c80\tcall-unowned-resume",
+            "0x651fbb\t5\t3\t0x652000\tCALL\tcall\t0x6e7c80\t"
+          ],
+          [
+            "0x651fc0\t3\t9\t\tADD\tnative\t\t",
+            "0x651fc0\t3\t9\t0x652000\tADD\tnative\t\t"
+          ],
+          [
+            "0x651fc3\t2\t9\t\tTEST\tnative\t\t",
+            "0x651fc3\t2\t9\t0x652000\tTEST\tnative\t\t"
+          ],
+          [
+            "0x651fc5\t2\t2\t\tJNZ\tbranch\t0x651fdf\t",
+            "0x651fc5\t2\t2\t0x652000\tJNZ\tbranch\t0x651fdf\t"
+          ],
+          [
+            "0x651fc7\t6\t1\t\tMOV\tnative\t\t",
+            "0x651fc7\t6\t1\t0x652000\tMOV\tnative\t\t"
+          ],
+          [
+            "0x651fcd\t5\t3\t\tPUSH\tnative\t\t",
+            "0x651fcd\t5\t3\t0x652000\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x651fd2\t1\t3\t\tPUSH\tnative\t\t",
+            "0x651fd2\t1\t3\t0x652000\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x651fd3\t5\t3\t\tCALL\tstop\t0x6e0f80\tcall-unowned-resume",
+            "0x651fd3\t5\t3\t0x652000\tCALL\tcall\t0x6e0f80\t"
+          ],
+          [
+            "0x651fd8\t3\t9\t\tADD\tnative\t\t",
+            "0x651fd8\t3\t9\t0x652000\tADD\tnative\t\t"
+          ],
+          [
+            "0x651fdb\t2\t9\t\tXOR\tnative\t\t",
+            "0x651fdb\t2\t9\t0x652000\tXOR\tnative\t\t"
+          ],
+          [
+            "0x651fdd\t1\t4\t\tPOP\tnative\t\t",
+            "0x651fdd\t1\t4\t0x652000\tPOP\tnative\t\t"
+          ],
+          [
+            "0x651fde\t1\t3\t\tRET\tret\t\t",
+            "0x651fde\t1\t3\t0x652000\tRET\tret\t\t"
+          ],
+          [
+            "0x651fdf\t3\t2\t\tMOV\tnative\t\t",
+            "0x651fdf\t3\t2\t0x652000\tMOV\tnative\t\t"
+          ],
+          [
+            "0x651fe2\t7\t3\t\tMOVZX\tnative\t\t",
+            "0x651fe2\t7\t3\t0x652000\tMOVZX\tnative\t\t"
+          ],
+          [
+            "0x651fe9\t1\t3\t\tPUSH\tnative\t\t",
+            "0x651fe9\t1\t3\t0x652000\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x651fea\t5\t3\t\tCALL\tstop\t0x7050a0\tcall-unowned-resume",
+            "0x651fea\t5\t3\t0x652000\tCALL\tcall\t0x7050a0\t"
+          ],
+          [
+            "0x651fef\t3\t9\t\tADD\tnative\t\t",
+            "0x651fef\t3\t9\t0x652000\tADD\tnative\t\t"
+          ],
+          [
+            "0x651ff2\t1\t4\t\tPOP\tnative\t\t",
+            "0x651ff2\t1\t4\t0x652000\tPOP\tnative\t\t"
+          ],
+          [
+            "0x651ff3\t1\t3\t\tRET\tret\t\t",
+            "0x651ff3\t1\t3\t0x652000\tRET\tret\t\t"
+          ],
+          [
+            "0x652000\t4\t3\t\tMOV\tnative\t\t",
+            "0x652000\t4\t3\t0x652000\tMOV\tnative\t\t"
+          ],
+          [
+            "0x652004\t5\t1\t\tJMP\tbranch\t0x651fb0\t",
+            "0x652004\t5\t1\t0x652000\tJMP\tbranch\t0x651fb0\t"
+          ]
+        ],
+        "ranges": "00651fb0-00651ff3;00652000-00652008",
+        "registration": "0x898030"
+      },
+      "0x6521a0": {
+        "before_after_tsv": [
+          [
+            "0x652150\t1\t3\t\tPUSH\tnative\t\t",
+            "0x652150\t1\t3\t0x6521a0\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x652151\t3\t1\t\tLEA\tnative\t\t",
+            "0x652151\t3\t1\t0x6521a0\tLEA\tnative\t\t"
+          ],
+          [
+            "0x652154\t1\t3\t\tPUSH\tnative\t\t",
+            "0x652154\t1\t3\t0x6521a0\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x652155\t5\t3\t\tPUSH\tnative\t\t",
+            "0x652155\t5\t3\t0x6521a0\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x65215a\t1\t3\t\tPUSH\tnative\t\t",
+            "0x65215a\t1\t3\t0x6521a0\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x65215b\t5\t3\t\tCALL\tstop\t0x6e7c80\tcall-unowned-resume",
+            "0x65215b\t5\t3\t0x6521a0\tCALL\tcall\t0x6e7c80\t"
+          ],
+          [
+            "0x652160\t3\t9\t\tADD\tnative\t\t",
+            "0x652160\t3\t9\t0x6521a0\tADD\tnative\t\t"
+          ],
+          [
+            "0x652163\t2\t9\t\tTEST\tnative\t\t",
+            "0x652163\t2\t9\t0x6521a0\tTEST\tnative\t\t"
+          ],
+          [
+            "0x652165\t2\t2\t\tJNZ\tbranch\t0x65217f\t",
+            "0x652165\t2\t2\t0x6521a0\tJNZ\tbranch\t0x65217f\t"
+          ],
+          [
+            "0x652167\t6\t1\t\tMOV\tnative\t\t",
+            "0x652167\t6\t1\t0x6521a0\tMOV\tnative\t\t"
+          ],
+          [
+            "0x65216d\t5\t3\t\tPUSH\tnative\t\t",
+            "0x65216d\t5\t3\t0x6521a0\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x652172\t1\t3\t\tPUSH\tnative\t\t",
+            "0x652172\t1\t3\t0x6521a0\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x652173\t5\t3\t\tCALL\tstop\t0x6e0f80\tcall-unowned-resume",
+            "0x652173\t5\t3\t0x6521a0\tCALL\tcall\t0x6e0f80\t"
+          ],
+          [
+            "0x652178\t3\t9\t\tADD\tnative\t\t",
+            "0x652178\t3\t9\t0x6521a0\tADD\tnative\t\t"
+          ],
+          [
+            "0x65217b\t2\t9\t\tXOR\tnative\t\t",
+            "0x65217b\t2\t9\t0x6521a0\tXOR\tnative\t\t"
+          ],
+          [
+            "0x65217d\t1\t4\t\tPOP\tnative\t\t",
+            "0x65217d\t1\t4\t0x6521a0\tPOP\tnative\t\t"
+          ],
+          [
+            "0x65217e\t1\t3\t\tRET\tret\t\t",
+            "0x65217e\t1\t3\t0x6521a0\tRET\tret\t\t"
+          ],
+          [
+            "0x65217f\t3\t2\t\tMOV\tnative\t\t",
+            "0x65217f\t3\t2\t0x6521a0\tMOV\tnative\t\t"
+          ],
+          [
+            "0x652182\t7\t4\t\tMOV\tnative\t\t",
+            "0x652182\t7\t4\t0x6521a0\tMOV\tnative\t\t"
+          ],
+          [
+            "0x652189\t1\t3\t\tPUSH\tnative\t\t",
+            "0x652189\t1\t3\t0x6521a0\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x65218a\t5\t3\t\tCALL\tstop\t0x7050a0\tcall-unowned-resume",
+            "0x65218a\t5\t3\t0x6521a0\tCALL\tcall\t0x7050a0\t"
+          ],
+          [
+            "0x65218f\t3\t9\t\tADD\tnative\t\t",
+            "0x65218f\t3\t9\t0x6521a0\tADD\tnative\t\t"
+          ],
+          [
+            "0x652192\t1\t4\t\tPOP\tnative\t\t",
+            "0x652192\t1\t4\t0x6521a0\tPOP\tnative\t\t"
+          ],
+          [
+            "0x652193\t1\t3\t\tRET\tret\t\t",
+            "0x652193\t1\t3\t0x6521a0\tRET\tret\t\t"
+          ],
+          [
+            "0x6521a0\t4\t3\t\tMOV\tnative\t\t",
+            "0x6521a0\t4\t3\t0x6521a0\tMOV\tnative\t\t"
+          ],
+          [
+            "0x6521a4\t5\t1\t\tJMP\tbranch\t0x652150\t",
+            "0x6521a4\t5\t1\t0x6521a0\tJMP\tbranch\t0x652150\t"
+          ]
+        ],
+        "ranges": "00652150-00652193;006521a0-006521a8",
+        "registration": "0x8980c0"
+      },
+      "0x815110": {
+        "before_after_tsv": [
+          [
+            "0x8150c0\t1\t3\t\tPUSH\tnative\t\t",
+            "0x8150c0\t1\t3\t0x815110\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x8150c1\t3\t1\t\tLEA\tnative\t\t",
+            "0x8150c1\t3\t1\t0x815110\tLEA\tnative\t\t"
+          ],
+          [
+            "0x8150c4\t1\t3\t\tPUSH\tnative\t\t",
+            "0x8150c4\t1\t3\t0x815110\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x8150c5\t5\t3\t\tPUSH\tnative\t\t",
+            "0x8150c5\t5\t3\t0x815110\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x8150ca\t1\t3\t\tPUSH\tnative\t\t",
+            "0x8150ca\t1\t3\t0x815110\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x8150cb\t5\t3\t\tCALL\tstop\t0x6e7c80\tcall-unowned-resume",
+            "0x8150cb\t5\t3\t0x815110\tCALL\tcall\t0x6e7c80\t"
+          ],
+          [
+            "0x8150d0\t3\t9\t\tADD\tnative\t\t",
+            "0x8150d0\t3\t9\t0x815110\tADD\tnative\t\t"
+          ],
+          [
+            "0x8150d3\t2\t9\t\tTEST\tnative\t\t",
+            "0x8150d3\t2\t9\t0x815110\tTEST\tnative\t\t"
+          ],
+          [
+            "0x8150d5\t2\t2\t\tJNZ\tbranch\t0x8150d9\t",
+            "0x8150d5\t2\t2\t0x815110\tJNZ\tbranch\t0x8150d9\t"
+          ],
+          [
+            "0x8150d7\t1\t4\t\tPOP\tnative\t\t",
+            "0x8150d7\t1\t4\t0x815110\tPOP\tnative\t\t"
+          ],
+          [
+            "0x8150d8\t1\t3\t\tRET\tret\t\t",
+            "0x8150d8\t1\t3\t0x815110\tRET\tret\t\t"
+          ],
+          [
+            "0x8150d9\t3\t12\t\tFLD\tnative\t\t",
+            "0x8150d9\t3\t12\t0x815110\tFLD\tnative\t\t"
+          ],
+          [
+            "0x8150dc\t1\t3\t\tPUSH\tnative\t\t",
+            "0x8150dc\t1\t3\t0x815110\tPUSH\tnative\t\t"
+          ],
+          [
+            "0x8150dd\t3\t10\t\tFSTP\tnative\t\t",
+            "0x8150dd\t3\t10\t0x815110\tFSTP\tnative\t\t"
+          ],
+          [
+            "0x8150e0\t5\t3\t\tCALL\tstop\t0x8113a0\tcall-unowned-resume",
+            "0x8150e0\t5\t3\t0x815110\tCALL\tcall\t0x8113a0\t"
+          ],
+          [
+            "0x8150e5\t2\t1\t\tMOV\tnative\t\t",
+            "0x8150e5\t2\t1\t0x815110\tMOV\tnative\t\t"
+          ],
+          [
+            "0x8150e7\t5\t3\t\tCALL\tstop\t0x811640\tcall-unowned-resume",
+            "0x8150e7\t5\t3\t0x815110\tCALL\tcall\t0x811640\t"
+          ],
+          [
+            "0x8150ec\t2\t9\t\tTEST\tnative\t\t",
+            "0x8150ec\t2\t9\t0x815110\tTEST\tnative\t\t"
+          ],
+          [
+            "0x8150ee\t2\t1\t\tJZ\tbranch\t0x8150fe\t",
+            "0x8150ee\t2\t1\t0x815110\tJZ\tbranch\t0x8150fe\t"
+          ],
+          [
+            "0x8150f0\t7\t9\t\tADD\tnative\t\t",
+            "0x8150f0\t7\t9\t0x815110\tADD\tnative\t\t"
+          ],
+          [
+            "0x8150f7\t5\t1\t\tMOV\tnative\t\t",
+            "0x8150f7\t5\t1\t0x815110\tMOV\tnative\t\t"
+          ],
+          [
+            "0x8150fc\t1\t4\t\tPOP\tnative\t\t",
+            "0x8150fc\t1\t4\t0x815110\tPOP\tnative\t\t"
+          ],
+          [
+            "0x8150fd\t1\t3\t\tRET\tret\t\t",
+            "0x8150fd\t1\t3\t0x815110\tRET\tret\t\t"
+          ],
+          [
+            "0x8150fe\t5\t3\t\tCALL\tstop\t0x811750\tcall-unowned-resume",
+            "0x8150fe\t5\t3\t0x815110\tCALL\tcall\t0x811750\t"
+          ],
+          [
+            "0x815103\t1\t4\t\tPOP\tnative\t\t",
+            "0x815103\t1\t4\t0x815110\tPOP\tnative\t\t"
+          ],
+          [
+            "0x815104\t1\t3\t\tRET\tret\t\t",
+            "0x815104\t1\t3\t0x815110\tRET\tret\t\t"
+          ],
+          [
+            "0x815110\t4\t3\t\tMOV\tnative\t\t",
+            "0x815110\t4\t3\t0x815110\tMOV\tnative\t\t"
+          ],
+          [
+            "0x815114\t5\t1\t\tJMP\tbranch\t0x8150c0\t",
+            "0x815114\t5\t1\t0x815110\tJMP\tbranch\t0x8150c0\t"
+          ]
+        ],
+        "ranges": "008150c0-00815104;00815110-00815118",
+        "registration": "0x89c810"
+      }
+    },
+    "cut_linear_boundaries": 291,
+    "cut_unaligned_branches": 0,
+    "held_indirect_calls": [
+      "0x44fe97",
+      "0x44feb1"
+    ],
+    "initializer_callback_may_return": {
+      "0x694ec8": false,
+      "0x6958aa": true
+    },
+    "new_entries": {
+      "0x41fe40": {
+        "calls": [
+          {
+            "callee": "0x6dfe20",
+            "callee_may_return": true,
+            "matched_resume": true,
+            "matched_source": true,
+            "resume": "0x41fd7a",
+            "site": "0x41fd75"
+          },
+          {
+            "callee": "0x6e7c80",
+            "callee_may_return": false,
+            "matched_resume": false,
+            "matched_source": true,
+            "resume": "0x41fd92",
+            "site": "0x41fd8d"
+          },
+          {
+            "callee": "0x6233b0",
+            "callee_may_return": true,
+            "matched_resume": false,
+            "matched_source": false,
+            "resume": "0x41fdbc",
+            "site": "0x41fdb7"
+          },
+          {
+            "callee": "0x6238e0",
+            "callee_may_return": true,
+            "matched_resume": false,
+            "matched_source": false,
+            "resume": "0x41fdc3",
+            "site": "0x41fdbe"
+          },
+          {
+            "callee": "0x401730",
+            "callee_may_return": true,
+            "matched_resume": false,
+            "matched_source": false,
+            "resume": "0x41fde8",
+            "site": "0x41fde3"
+          },
+          {
+            "callee": "0x6dfe20",
+            "callee_may_return": true,
+            "matched_resume": true,
+            "matched_source": true,
+            "resume": "0x41fe00",
+            "site": "0x41fdfb"
+          },
+          {
+            "callee": "0x6e5360",
+            "callee_may_return": true,
+            "matched_resume": true,
+            "matched_source": true,
+            "resume": "0x41fe14",
+            "site": "0x41fe0f"
+          },
+          {
+            "callee": "0x6e0f80",
+            "callee_may_return": true,
+            "matched_resume": true,
+            "matched_source": true,
+            "resume": "0x41fe2a",
+            "site": "0x41fe25"
+          }
+        ],
+        "liberal": {
+          "n": 9931,
+          "sha256": "262909bf3641844a8ec9c67412f6e0ba6e0f6c735014b4535d197c9cb8660723"
+        },
+        "matched": {
+          "n": 6645,
+          "sha256": "ac1583801c07d4291a2c5b0938095b485927e3f7a9774f048f1eda2f6565baac"
+        },
+        "matched_roles": {
+          "service": 4,
+          "stop": 120
+        },
+        "matched_sites": 36,
+        "owner_wide_diagnostic_not_permission": {
+          "owner_count": 968,
+          "witnesses": {
+            "data": {
+              "owner": "0x4017c0",
+              "path": [
+                [
+                  "0x41fd8d",
+                  "0x6e7c80"
+                ],
+                [
+                  "0x6e7c98",
+                  "0x6e7660"
+                ],
+                [
+                  "0x6e7863",
+                  "0x6e6e70"
+                ],
+                [
+                  "0x6e6eec",
+                  "0x6e5c60"
+                ],
+                [
+                  "0x6e678f",
+                  "0x71fb20"
+                ],
+                [
+                  "0x71fbec",
+                  "0x74ed80"
+                ],
+                [
+                  "0x74ed89",
+                  "0x74eb10"
+                ],
+                [
+                  "0x74eb40",
+                  "0x74e980"
+                ],
+                [
+                  "0x74ea51",
+                  "0x6f9090"
+                ],
+                [
+                  "0x6f90a9",
+                  "0x6f8ec0"
+                ],
+                [
+                  "0x6f8f39",
+                  "0x6f8ad0"
+                ],
+                [
+                  "0x6f8ba0",
+                  "0x6f8440"
+                ],
+                [
+                  "0x6f854b",
+                  "0x6f82c0"
+                ],
+                [
+                  "0x6f831b",
+                  "0x74f9e0"
+                ],
+                [
+                  "0x74fa23",
+                  "0x723540"
+                ],
+                [
+                  "0x72357e",
+                  "0x657290"
+                ],
+                [
+                  "0x6572af",
+                  "0x4048c0"
+                ],
+                [
+                  "0x404910",
+                  "0x4046d0"
+                ],
+                [
+                  "0x40488e",
+                  "0x4023a0"
+                ],
+                [
+                  "0x40258c",
+                  "0x4017c0"
+                ]
+              ],
+              "reason": "",
+              "site": "0x4017c1"
+            },
+            "possible_fs_installer": {
+              "owner": "0x6233b0",
+              "path": [
+                [
+                  "0x41fdb7",
+                  "0x6233b0"
+                ]
+              ],
+              "reason": "preceded by PUSH-shaped literal",
+              "site": "0x6233b7"
+            },
+            "registration": {
+              "owner": "0x6233b0",
+              "path": [
+                [
+                  "0x41fdb7",
+                  "0x6233b0"
+                ]
+              ],
+              "reason": "atexit",
+              "site": "0x6233fa"
+            },
+            "service": {
+              "owner": "0x6ecac0",
+              "path": [
+                [
+                  "0x41fe25",
+                  "0x6e0f80"
+                ],
+                [
+                  "0x6e0f86",
+                  "0x6ecac0"
+                ]
+              ],
+              "reason": "",
+              "site": "0x6ecb75"
+            },
+            "stop": {
+              "owner": "0x6e0f80",
+              "path": [
+                [
+                  "0x41fe25",
+                  "0x6e0f80"
+                ]
+              ],
+              "reason": "not-near-direct-call",
+              "site": "0x6e0fab"
+            },
+            "switch": {
+              "owner": "0x72a940",
+              "path": [
+                [
+                  "0x41fd8d",
+                  "0x6e7c80"
+                ],
+                [
+                  "0x6e7c98",
+                  "0x6e7660"
+                ],
+                [
+                  "0x6e7863",
+                  "0x6e6e70"
+                ],
+                [
+                  "0x6e6eec",
+                  "0x6e5c60"
+                ],
+                [
+                  "0x6e678f",
+                  "0x71fb20"
+                ],
+                [
+                  "0x71fbec",
+                  "0x74ed80"
+                ],
+                [
+                  "0x74ed89",
+                  "0x74eb10"
+                ],
+                [
+                  "0x74eb40",
+                  "0x74e980"
+                ],
+                [
+                  "0x74ea51",
+                  "0x6f9090"
+                ],
+                [
+                  "0x6f90a9",
+                  "0x6f8ec0"
+                ],
+                [
+                  "0x6f8f39",
+                  "0x6f8ad0"
+                ],
+                [
+                  "0x6f8ba0",
+                  "0x6f8440"
+                ],
+                [
+                  "0x6f854b",
+                  "0x6f82c0"
+                ],
+                [
+                  "0x6f8303",
+                  "0x6f68f0"
+                ],
+                [
+                  "0x6f6a0d",
+                  "0x6f67c0"
+                ],
+                [
+                  "0x6f67f7",
+                  "0x72e790"
+                ],
+                [
+                  "0x72e87e",
+                  "0x72e660"
+                ],
+                [
+                  "0x72e6fa",
+                  "0x72d920"
+                ],
+                [
+                  "0x72db8c",
+                  "0x72a940"
+                ]
+              ],
+              "reason": "",
+              "site": "0x72aad2"
+            },
+            "unresolved": {
+              "owner": "0x6e0f80",
+              "path": [
+                [
+                  "0x41fe25",
+                  "0x6e0f80"
+                ]
+              ],
+              "reason": "not-near-direct-call",
+              "site": "0x6e0fab"
+            }
+          }
+        },
+        "ranges": "0041fd70-0041fda6;0041fdb0-0041fe31;0041fe40-0041fe48",
+        "returns_from_entry": true,
+        "sites": 64
+      },
+      "0x652000": {
+        "calls": [
+          {
+            "callee": "0x6e7c80",
+            "callee_may_return": false,
+            "matched_resume": false,
+            "matched_source": true,
+            "resume": "0x651fc0",
+            "site": "0x651fbb"
+          },
+          {
+            "callee": "0x6e0f80",
+            "callee_may_return": true,
+            "matched_resume": false,
+            "matched_source": false,
+            "resume": "0x651fd8",
+            "site": "0x651fd3"
+          },
+          {
+            "callee": "0x7050a0",
+            "callee_may_return": true,
+            "matched_resume": false,
+            "matched_source": false,
+            "resume": "0x651fef",
+            "site": "0x651fea"
+          }
+        ],
+        "liberal": {
+          "n": 9163,
+          "sha256": "9d03646922c1cbb76aeec8bd04359ecfa79b30f25d4f75b6a83fecb59ffd1276"
+        },
+        "matched": {
+          "n": 58,
+          "sha256": "eac8760e0c32e8746468515993966be7b27f976546a108aa0639422d648a892d"
+        },
+        "matched_roles": {
+          "stop": 2
+        },
+        "matched_sites": 8,
+        "owner_wide_diagnostic_not_permission": {
+          "owner_count": 947,
+          "witnesses": {
+            "data": {
+              "owner": "0x4017c0",
+              "path": [
+                [
+                  "0x651fbb",
+                  "0x6e7c80"
+                ],
+                [
+                  "0x6e7c98",
+                  "0x6e7660"
+                ],
+                [
+                  "0x6e7863",
+                  "0x6e6e70"
+                ],
+                [
+                  "0x6e6eec",
+                  "0x6e5c60"
+                ],
+                [
+                  "0x6e678f",
+                  "0x71fb20"
+                ],
+                [
+                  "0x71fbec",
+                  "0x74ed80"
+                ],
+                [
+                  "0x74ed89",
+                  "0x74eb10"
+                ],
+                [
+                  "0x74eb40",
+                  "0x74e980"
+                ],
+                [
+                  "0x74ea51",
+                  "0x6f9090"
+                ],
+                [
+                  "0x6f90a9",
+                  "0x6f8ec0"
+                ],
+                [
+                  "0x6f8f39",
+                  "0x6f8ad0"
+                ],
+                [
+                  "0x6f8ba0",
+                  "0x6f8440"
+                ],
+                [
+                  "0x6f854b",
+                  "0x6f82c0"
+                ],
+                [
+                  "0x6f831b",
+                  "0x74f9e0"
+                ],
+                [
+                  "0x74fa23",
+                  "0x723540"
+                ],
+                [
+                  "0x72357e",
+                  "0x657290"
+                ],
+                [
+                  "0x6572af",
+                  "0x4048c0"
+                ],
+                [
+                  "0x404910",
+                  "0x4046d0"
+                ],
+                [
+                  "0x40488e",
+                  "0x4023a0"
+                ],
+                [
+                  "0x40258c",
+                  "0x4017c0"
+                ]
+              ],
+              "reason": "",
+              "site": "0x4017c1"
+            },
+            "possible_fs_installer": {
+              "owner": "0x6e8800",
+              "path": [
+                [
+                  "0x651fbb",
+                  "0x6e7c80"
+                ],
+                [
+                  "0x6e7c98",
+                  "0x6e7660"
+                ],
+                [
+                  "0x6e7863",
+                  "0x6e6e70"
+                ],
+                [
+                  "0x6e6eec",
+                  "0x6e5c60"
+                ],
+                [
+                  "0x6e5ca3",
+                  "0x6e5960"
+                ],
+                [
+                  "0x6e598a",
+                  "0x6e1970"
+                ],
+                [
+                  "0x6e19a2",
+                  "0x716b20"
+                ],
+                [
+                  "0x716b38",
+                  "0x716a00"
+                ],
+                [
+                  "0x716a8a",
+                  "0x731d30"
+                ],
+                [
+                  "0x731d9d",
+                  "0x731b10"
+                ],
+                [
+                  "0x731ba9",
+                  "0x6dddb0"
+                ],
+                [
+                  "0x6dddb9",
+                  "0x6e8800"
+                ]
+              ],
+              "reason": "preceded by PUSH-shaped literal",
+              "site": "0x6e880f"
+            },
+            "registration": {
+              "owner": "0x4048c0",
+              "path": [
+                [
+                  "0x651fbb",
+                  "0x6e7c80"
+                ],
+                [
+                  "0x6e7c98",
+                  "0x6e7660"
+                ],
+                [
+                  "0x6e7863",
+                  "0x6e6e70"
+                ],
+                [
+                  "0x6e6eec",
+                  "0x6e5c60"
+                ],
+                [
+                  "0x6e678f",
+                  "0x71fb20"
+                ],
+                [
+                  "0x71fbec",
+                  "0x74ed80"
+                ],
+                [
+                  "0x74ed89",
+                  "0x74eb10"
+                ],
+                [
+                  "0x74eb40",
+                  "0x74e980"
+                ],
+                [
+                  "0x74ea51",
+                  "0x6f9090"
+                ],
+                [
+                  "0x6f90a9",
+                  "0x6f8ec0"
+                ],
+                [
+                  "0x6f8f39",
+                  "0x6f8ad0"
+                ],
+                [
+                  "0x6f8ba0",
+                  "0x6f8440"
+                ],
+                [
+                  "0x6f854b",
+                  "0x6f82c0"
+                ],
+                [
+                  "0x6f831b",
+                  "0x74f9e0"
+                ],
+                [
+                  "0x74fa23",
+                  "0x723540"
+                ],
+                [
+                  "0x72357e",
+                  "0x657290"
+                ],
+                [
+                  "0x6572af",
+                  "0x4048c0"
+                ]
+              ],
+              "reason": "atexit",
+              "site": "0x40495d"
+            },
+            "service": {
+              "owner": "0x6ecac0",
+              "path": [
+                [
+                  "0x651fd3",
+                  "0x6e0f80"
+                ],
+                [
+                  "0x6e0f86",
+                  "0x6ecac0"
+                ]
+              ],
+              "reason": "",
+              "site": "0x6ecb75"
+            },
+            "stop": {
+              "owner": "0x6e0f80",
+              "path": [
+                [
+                  "0x651fd3",
+                  "0x6e0f80"
+                ]
+              ],
+              "reason": "not-near-direct-call",
+              "site": "0x6e0fab"
+            },
+            "switch": {
+              "owner": "0x72a940",
+              "path": [
+                [
+                  "0x651fbb",
+                  "0x6e7c80"
+                ],
+                [
+                  "0x6e7c98",
+                  "0x6e7660"
+                ],
+                [
+                  "0x6e7863",
+                  "0x6e6e70"
+                ],
+                [
+                  "0x6e6eec",
+                  "0x6e5c60"
+                ],
+                [
+                  "0x6e678f",
+                  "0x71fb20"
+                ],
+                [
+                  "0x71fbec",
+                  "0x74ed80"
+                ],
+                [
+                  "0x74ed89",
+                  "0x74eb10"
+                ],
+                [
+                  "0x74eb40",
+                  "0x74e980"
+                ],
+                [
+                  "0x74ea51",
+                  "0x6f9090"
+                ],
+                [
+                  "0x6f90a9",
+                  "0x6f8ec0"
+                ],
+                [
+                  "0x6f8f39",
+                  "0x6f8ad0"
+                ],
+                [
+                  "0x6f8ba0",
+                  "0x6f8440"
+                ],
+                [
+                  "0x6f854b",
+                  "0x6f82c0"
+                ],
+                [
+                  "0x6f8303",
+                  "0x6f68f0"
+                ],
+                [
+                  "0x6f6a0d",
+                  "0x6f67c0"
+                ],
+                [
+                  "0x6f67f7",
+                  "0x72e790"
+                ],
+                [
+                  "0x72e87e",
+                  "0x72e660"
+                ],
+                [
+                  "0x72e6fa",
+                  "0x72d920"
+                ],
+                [
+                  "0x72db8c",
+                  "0x72a940"
+                ]
+              ],
+              "reason": "",
+              "site": "0x72aad2"
+            },
+            "unresolved": {
+              "owner": "0x6e0f80",
+              "path": [
+                [
+                  "0x651fd3",
+                  "0x6e0f80"
+                ]
+              ],
+              "reason": "not-near-direct-call",
+              "site": "0x6e0fab"
+            }
+          }
+        },
+        "ranges": "00651fb0-00651ff3;00652000-00652008",
+        "returns_from_entry": false,
+        "sites": 26
+      },
+      "0x6521a0": {
+        "calls": [
+          {
+            "callee": "0x6e7c80",
+            "callee_may_return": false,
+            "matched_resume": false,
+            "matched_source": true,
+            "resume": "0x652160",
+            "site": "0x65215b"
+          },
+          {
+            "callee": "0x6e0f80",
+            "callee_may_return": true,
+            "matched_resume": false,
+            "matched_source": false,
+            "resume": "0x652178",
+            "site": "0x652173"
+          },
+          {
+            "callee": "0x7050a0",
+            "callee_may_return": true,
+            "matched_resume": false,
+            "matched_source": false,
+            "resume": "0x65218f",
+            "site": "0x65218a"
+          }
+        ],
+        "liberal": {
+          "n": 9163,
+          "sha256": "7a1710c4181b128eba67c9a465dad08e3dedaebcb6c9ddfbf60bdb2098f1c950"
+        },
+        "matched": {
+          "n": 58,
+          "sha256": "31dca1ba8e7060102f89dcaf15bfdba4bdaac6722e8f3555d1fea72c787b2c29"
+        },
+        "matched_roles": {
+          "stop": 2
+        },
+        "matched_sites": 8,
+        "owner_wide_diagnostic_not_permission": {
+          "owner_count": 947,
+          "witnesses": {
+            "data": {
+              "owner": "0x4017c0",
+              "path": [
+                [
+                  "0x65215b",
+                  "0x6e7c80"
+                ],
+                [
+                  "0x6e7c98",
+                  "0x6e7660"
+                ],
+                [
+                  "0x6e7863",
+                  "0x6e6e70"
+                ],
+                [
+                  "0x6e6eec",
+                  "0x6e5c60"
+                ],
+                [
+                  "0x6e678f",
+                  "0x71fb20"
+                ],
+                [
+                  "0x71fbec",
+                  "0x74ed80"
+                ],
+                [
+                  "0x74ed89",
+                  "0x74eb10"
+                ],
+                [
+                  "0x74eb40",
+                  "0x74e980"
+                ],
+                [
+                  "0x74ea51",
+                  "0x6f9090"
+                ],
+                [
+                  "0x6f90a9",
+                  "0x6f8ec0"
+                ],
+                [
+                  "0x6f8f39",
+                  "0x6f8ad0"
+                ],
+                [
+                  "0x6f8ba0",
+                  "0x6f8440"
+                ],
+                [
+                  "0x6f854b",
+                  "0x6f82c0"
+                ],
+                [
+                  "0x6f831b",
+                  "0x74f9e0"
+                ],
+                [
+                  "0x74fa23",
+                  "0x723540"
+                ],
+                [
+                  "0x72357e",
+                  "0x657290"
+                ],
+                [
+                  "0x6572af",
+                  "0x4048c0"
+                ],
+                [
+                  "0x404910",
+                  "0x4046d0"
+                ],
+                [
+                  "0x40488e",
+                  "0x4023a0"
+                ],
+                [
+                  "0x40258c",
+                  "0x4017c0"
+                ]
+              ],
+              "reason": "",
+              "site": "0x4017c1"
+            },
+            "possible_fs_installer": {
+              "owner": "0x6e8800",
+              "path": [
+                [
+                  "0x65215b",
+                  "0x6e7c80"
+                ],
+                [
+                  "0x6e7c98",
+                  "0x6e7660"
+                ],
+                [
+                  "0x6e7863",
+                  "0x6e6e70"
+                ],
+                [
+                  "0x6e6eec",
+                  "0x6e5c60"
+                ],
+                [
+                  "0x6e5ca3",
+                  "0x6e5960"
+                ],
+                [
+                  "0x6e598a",
+                  "0x6e1970"
+                ],
+                [
+                  "0x6e19a2",
+                  "0x716b20"
+                ],
+                [
+                  "0x716b38",
+                  "0x716a00"
+                ],
+                [
+                  "0x716a8a",
+                  "0x731d30"
+                ],
+                [
+                  "0x731d9d",
+                  "0x731b10"
+                ],
+                [
+                  "0x731ba9",
+                  "0x6dddb0"
+                ],
+                [
+                  "0x6dddb9",
+                  "0x6e8800"
+                ]
+              ],
+              "reason": "preceded by PUSH-shaped literal",
+              "site": "0x6e880f"
+            },
+            "registration": {
+              "owner": "0x4048c0",
+              "path": [
+                [
+                  "0x65215b",
+                  "0x6e7c80"
+                ],
+                [
+                  "0x6e7c98",
+                  "0x6e7660"
+                ],
+                [
+                  "0x6e7863",
+                  "0x6e6e70"
+                ],
+                [
+                  "0x6e6eec",
+                  "0x6e5c60"
+                ],
+                [
+                  "0x6e678f",
+                  "0x71fb20"
+                ],
+                [
+                  "0x71fbec",
+                  "0x74ed80"
+                ],
+                [
+                  "0x74ed89",
+                  "0x74eb10"
+                ],
+                [
+                  "0x74eb40",
+                  "0x74e980"
+                ],
+                [
+                  "0x74ea51",
+                  "0x6f9090"
+                ],
+                [
+                  "0x6f90a9",
+                  "0x6f8ec0"
+                ],
+                [
+                  "0x6f8f39",
+                  "0x6f8ad0"
+                ],
+                [
+                  "0x6f8ba0",
+                  "0x6f8440"
+                ],
+                [
+                  "0x6f854b",
+                  "0x6f82c0"
+                ],
+                [
+                  "0x6f831b",
+                  "0x74f9e0"
+                ],
+                [
+                  "0x74fa23",
+                  "0x723540"
+                ],
+                [
+                  "0x72357e",
+                  "0x657290"
+                ],
+                [
+                  "0x6572af",
+                  "0x4048c0"
+                ]
+              ],
+              "reason": "atexit",
+              "site": "0x40495d"
+            },
+            "service": {
+              "owner": "0x6ecac0",
+              "path": [
+                [
+                  "0x652173",
+                  "0x6e0f80"
+                ],
+                [
+                  "0x6e0f86",
+                  "0x6ecac0"
+                ]
+              ],
+              "reason": "",
+              "site": "0x6ecb75"
+            },
+            "stop": {
+              "owner": "0x6e0f80",
+              "path": [
+                [
+                  "0x652173",
+                  "0x6e0f80"
+                ]
+              ],
+              "reason": "not-near-direct-call",
+              "site": "0x6e0fab"
+            },
+            "switch": {
+              "owner": "0x72a940",
+              "path": [
+                [
+                  "0x65215b",
+                  "0x6e7c80"
+                ],
+                [
+                  "0x6e7c98",
+                  "0x6e7660"
+                ],
+                [
+                  "0x6e7863",
+                  "0x6e6e70"
+                ],
+                [
+                  "0x6e6eec",
+                  "0x6e5c60"
+                ],
+                [
+                  "0x6e678f",
+                  "0x71fb20"
+                ],
+                [
+                  "0x71fbec",
+                  "0x74ed80"
+                ],
+                [
+                  "0x74ed89",
+                  "0x74eb10"
+                ],
+                [
+                  "0x74eb40",
+                  "0x74e980"
+                ],
+                [
+                  "0x74ea51",
+                  "0x6f9090"
+                ],
+                [
+                  "0x6f90a9",
+                  "0x6f8ec0"
+                ],
+                [
+                  "0x6f8f39",
+                  "0x6f8ad0"
+                ],
+                [
+                  "0x6f8ba0",
+                  "0x6f8440"
+                ],
+                [
+                  "0x6f854b",
+                  "0x6f82c0"
+                ],
+                [
+                  "0x6f8303",
+                  "0x6f68f0"
+                ],
+                [
+                  "0x6f6a0d",
+                  "0x6f67c0"
+                ],
+                [
+                  "0x6f67f7",
+                  "0x72e790"
+                ],
+                [
+                  "0x72e87e",
+                  "0x72e660"
+                ],
+                [
+                  "0x72e6fa",
+                  "0x72d920"
+                ],
+                [
+                  "0x72db8c",
+                  "0x72a940"
+                ]
+              ],
+              "reason": "",
+              "site": "0x72aad2"
+            },
+            "unresolved": {
+              "owner": "0x6e0f80",
+              "path": [
+                [
+                  "0x652173",
+                  "0x6e0f80"
+                ]
+              ],
+              "reason": "not-near-direct-call",
+              "site": "0x6e0fab"
+            }
+          }
+        },
+        "ranges": "00652150-00652193;006521a0-006521a8",
+        "returns_from_entry": false,
+        "sites": 26
+      },
+      "0x815110": {
+        "calls": [
+          {
+            "callee": "0x6e7c80",
+            "callee_may_return": false,
+            "matched_resume": false,
+            "matched_source": true,
+            "resume": "0x8150d0",
+            "site": "0x8150cb"
+          },
+          {
+            "callee": "0x8113a0",
+            "callee_may_return": true,
+            "matched_resume": false,
+            "matched_source": false,
+            "resume": "0x8150e5",
+            "site": "0x8150e0"
+          },
+          {
+            "callee": "0x811640",
+            "callee_may_return": true,
+            "matched_resume": false,
+            "matched_source": false,
+            "resume": "0x8150ec",
+            "site": "0x8150e7"
+          },
+          {
+            "callee": "0x811750",
+            "callee_may_return": true,
+            "matched_resume": false,
+            "matched_source": false,
+            "resume": "0x815103",
+            "site": "0x8150fe"
+          }
+        ],
+        "liberal": {
+          "n": 9828,
+          "sha256": "bb56245713624c6a76331f10c8e1461c01339ceac1cd7441d83a4eb113be82f5"
+        },
+        "matched": {
+          "n": 58,
+          "sha256": "e79803136cf4d18accb6d66f202096fda8cb79eeb494fd19f7ec1802d2a1715e"
+        },
+        "matched_roles": {
+          "stop": 2
+        },
+        "matched_sites": 8,
+        "owner_wide_diagnostic_not_permission": {
+          "owner_count": 991,
+          "witnesses": {
+            "data": {
+              "owner": "0x4017c0",
+              "path": [
+                [
+                  "0x8150cb",
+                  "0x6e7c80"
+                ],
+                [
+                  "0x6e7c98",
+                  "0x6e7660"
+                ],
+                [
+                  "0x6e7863",
+                  "0x6e6e70"
+                ],
+                [
+                  "0x6e6eec",
+                  "0x6e5c60"
+                ],
+                [
+                  "0x6e678f",
+                  "0x71fb20"
+                ],
+                [
+                  "0x71fbec",
+                  "0x74ed80"
+                ],
+                [
+                  "0x74ed89",
+                  "0x74eb10"
+                ],
+                [
+                  "0x74eb40",
+                  "0x74e980"
+                ],
+                [
+                  "0x74ea51",
+                  "0x6f9090"
+                ],
+                [
+                  "0x6f90a9",
+                  "0x6f8ec0"
+                ],
+                [
+                  "0x6f8f39",
+                  "0x6f8ad0"
+                ],
+                [
+                  "0x6f8ba0",
+                  "0x6f8440"
+                ],
+                [
+                  "0x6f854b",
+                  "0x6f82c0"
+                ],
+                [
+                  "0x6f831b",
+                  "0x74f9e0"
+                ],
+                [
+                  "0x74fa23",
+                  "0x723540"
+                ],
+                [
+                  "0x72357e",
+                  "0x657290"
+                ],
+                [
+                  "0x6572af",
+                  "0x4048c0"
+                ],
+                [
+                  "0x404910",
+                  "0x4046d0"
+                ],
+                [
+                  "0x40488e",
+                  "0x4023a0"
+                ],
+                [
+                  "0x40258c",
+                  "0x4017c0"
+                ]
+              ],
+              "reason": "",
+              "site": "0x4017c1"
+            },
+            "possible_fs_installer": {
+              "owner": "0x6e8800",
+              "path": [
+                [
+                  "0x8150fe",
+                  "0x811750"
+                ],
+                [
+                  "0x811778",
+                  "0x6e8d90"
+                ],
+                [
+                  "0x6e8f18",
+                  "0x6e8060"
+                ],
+                [
+                  "0x6e81af",
+                  "0x731b10"
+                ],
+                [
+                  "0x731ba9",
+                  "0x6dddb0"
+                ],
+                [
+                  "0x6dddb9",
+                  "0x6e8800"
+                ]
+              ],
+              "reason": "preceded by PUSH-shaped literal",
+              "site": "0x6e880f"
+            },
+            "registration": {
+              "owner": "0x4048c0",
+              "path": [
+                [
+                  "0x8150cb",
+                  "0x6e7c80"
+                ],
+                [
+                  "0x6e7c98",
+                  "0x6e7660"
+                ],
+                [
+                  "0x6e7863",
+                  "0x6e6e70"
+                ],
+                [
+                  "0x6e6eec",
+                  "0x6e5c60"
+                ],
+                [
+                  "0x6e678f",
+                  "0x71fb20"
+                ],
+                [
+                  "0x71fbec",
+                  "0x74ed80"
+                ],
+                [
+                  "0x74ed89",
+                  "0x74eb10"
+                ],
+                [
+                  "0x74eb40",
+                  "0x74e980"
+                ],
+                [
+                  "0x74ea51",
+                  "0x6f9090"
+                ],
+                [
+                  "0x6f90a9",
+                  "0x6f8ec0"
+                ],
+                [
+                  "0x6f8f39",
+                  "0x6f8ad0"
+                ],
+                [
+                  "0x6f8ba0",
+                  "0x6f8440"
+                ],
+                [
+                  "0x6f854b",
+                  "0x6f82c0"
+                ],
+                [
+                  "0x6f831b",
+                  "0x74f9e0"
+                ],
+                [
+                  "0x74fa23",
+                  "0x723540"
+                ],
+                [
+                  "0x72357e",
+                  "0x657290"
+                ],
+                [
+                  "0x6572af",
+                  "0x4048c0"
+                ]
+              ],
+              "reason": "atexit",
+              "site": "0x40495d"
+            },
+            "service": {
+              "owner": "0x6f1aa0",
+              "path": [
+                [
+                  "0x8150e7",
+                  "0x811640"
+                ],
+                [
+                  "0x811657",
+                  "0x6e15d0"
+                ],
+                [
+                  "0x6e15db",
+                  "0x6f1aa0"
+                ]
+              ],
+              "reason": "",
+              "site": "0x6f1e80"
+            },
+            "stop": {
+              "owner": "0x811640",
+              "path": [
+                [
+                  "0x8150e7",
+                  "0x811640"
+                ]
+              ],
+              "reason": "not-near-direct-call",
+              "site": "0x811677"
+            },
+            "switch": {
+              "owner": "0x72a940",
+              "path": [
+                [
+                  "0x8150cb",
+                  "0x6e7c80"
+                ],
+                [
+                  "0x6e7c98",
+                  "0x6e7660"
+                ],
+                [
+                  "0x6e7863",
+                  "0x6e6e70"
+                ],
+                [
+                  "0x6e6eec",
+                  "0x6e5c60"
+                ],
+                [
+                  "0x6e678f",
+                  "0x71fb20"
+                ],
+                [
+                  "0x71fbec",
+                  "0x74ed80"
+                ],
+                [
+                  "0x74ed89",
+                  "0x74eb10"
+                ],
+                [
+                  "0x74eb40",
+                  "0x74e980"
+                ],
+                [
+                  "0x74ea51",
+                  "0x6f9090"
+                ],
+                [
+                  "0x6f90a9",
+                  "0x6f8ec0"
+                ],
+                [
+                  "0x6f8f39",
+                  "0x6f8ad0"
+                ],
+                [
+                  "0x6f8ba0",
+                  "0x6f8440"
+                ],
+                [
+                  "0x6f854b",
+                  "0x6f82c0"
+                ],
+                [
+                  "0x6f8303",
+                  "0x6f68f0"
+                ],
+                [
+                  "0x6f6a0d",
+                  "0x6f67c0"
+                ],
+                [
+                  "0x6f67f7",
+                  "0x72e790"
+                ],
+                [
+                  "0x72e87e",
+                  "0x72e660"
+                ],
+                [
+                  "0x72e6fa",
+                  "0x72d920"
+                ],
+                [
+                  "0x72db8c",
+                  "0x72a940"
+                ]
+              ],
+              "reason": "",
+              "site": "0x72aad2"
+            },
+            "unresolved": {
+              "owner": "0x811640",
+              "path": [
+                [
+                  "0x8150e7",
+                  "0x811640"
+                ]
+              ],
+              "reason": "not-near-direct-call",
+              "site": "0x811677"
+            }
+          }
+        },
+        "ranges": "008150c0-00815104;00815110-00815118",
+        "returns_from_entry": false,
+        "sites": 28
+      }
+    },
+    "new_may_return_labels": [
+      "0x41fd70",
+      "0x41fd71",
+      "0x41fd72",
+      "0x41fd74",
+      "0x41fd75",
+      "0x41fd7a",
+      "0x41fd7d",
+      "0x41fd80",
+      "0x41fd92",
+      "0x41fd95",
+      "0x41fd9a",
+      "0x41fd9d",
+      "0x41fda3",
+      "0x41fda5",
+      "0x41fdb0",
+      "0x41fdb6",
+      "0x41fdb7",
+      "0x41fdbc",
+      "0x41fdbe",
+      "0x41fdc3",
+      "0x41fdc5",
+      "0x41fdc7",
+      "0x41fdcd",
+      "0x41fdd0",
+      "0x41fdd3",
+      "0x41fdd6",
+      "0x41fdd8",
+      "0x41fddf",
+      "0x41fde1",
+      "0x41fde3",
+      "0x41fde8",
+      "0x41fdeb",
+      "0x41fdf2",
+      "0x41fdf7",
+      "0x41fdf8",
+      "0x41fdf9",
+      "0x41fdfa",
+      "0x41fdfb",
+      "0x41fe00",
+      "0x41fe03",
+      "0x41fe05",
+      "0x41fe07",
+      "0x41fe0e",
+      "0x41fe0f",
+      "0x41fe14",
+      "0x41fe17",
+      "0x41fe18",
+      "0x41fe19",
+      "0x41fe1a",
+      "0x41fe1f",
+      "0x41fe24",
+      "0x41fe25",
+      "0x41fe2a",
+      "0x41fe2d",
+      "0x41fe2f",
+      "0x41fe30",
+      "0x41fe31",
+      "0x41fe40",
+      "0x41fe44",
+      "0x651fc0",
+      "0x651fc3",
+      "0x651fc5",
+      "0x651fc7",
+      "0x651fcd",
+      "0x651fd2",
+      "0x651fd3",
+      "0x651fd8",
+      "0x651fdb",
+      "0x651fdd",
+      "0x651fde",
+      "0x651fdf",
+      "0x651fe2",
+      "0x651fe9",
+      "0x651fea",
+      "0x651fef",
+      "0x651ff2",
+      "0x651ff3",
+      "0x652160",
+      "0x652163",
+      "0x652165",
+      "0x652167",
+      "0x65216d",
+      "0x652172",
+      "0x652173",
+      "0x652178",
+      "0x65217b",
+      "0x65217d",
+      "0x65217e",
+      "0x65217f",
+      "0x652182",
+      "0x652189",
+      "0x65218a",
+      "0x65218f",
+      "0x652192",
+      "0x652193",
+      "0x8150d0",
+      "0x8150d3",
+      "0x8150d5",
+      "0x8150d7",
+      "0x8150d8",
+      "0x8150d9",
+      "0x8150dc",
+      "0x8150dd",
+      "0x8150e0",
+      "0x8150e5",
+      "0x8150e7",
+      "0x8150ec",
+      "0x8150ee",
+      "0x8150f0",
+      "0x8150f7",
+      "0x8150fc",
+      "0x8150fd",
+      "0x8150fe",
+      "0x815103",
+      "0x815104"
+    ],
+    "post_returns": 796358,
+    "previous_returns": 796243,
+    "seed_closures_unchanged": {
+      "constructors": {
+        "liberal": {
+          "n": 60539,
+          "sha256": "3b0492e4981b2556a791d17b21d032691f474e78174c5321971e66af6c237286"
+        },
+        "return_gated": {
+          "n": 55128,
+          "sha256": "dc0db5cbfa2cc640d024fde1e2df7296d2e36922451a4fbbbde0bca624af4e59"
+        }
+      },
+      "review": {
+        "liberal": {
+          "n": 6705,
+          "sha256": "e71b54d49fb4f9534384b8d486398bd433ff4cf002bb37a81ceaf77e25da0d54"
+        },
+        "return_gated": {
+          "n": 5455,
+          "sha256": "869c9e88278115fc04fa0a14de8f7402a86e742aaeba8f86472f0812fffe2343"
+        }
+      },
+      "six_registrations": {
+        "liberal": {
+          "n": 1258,
+          "sha256": "97bf182dc65e9be24e7c7132b921b0519bd28eff0d9c5d1c379585bd4863a9a8"
+        },
+        "return_gated": {
+          "n": 1231,
+          "sha256": "3627f586f24367cc233606c6b9642ef0f4acf99bcfdf36641abcfa08a89475a1"
+        }
+      }
+    },
+    "signed_switches": 2
+  },
+  "held": {
+    "0x43d430": {
+      "name": "player",
+      "unresolved_words": {
+        "0x687338": "0x43d3e8",
+        "0x994348": "0x43d3c9",
+        "0x99434c": "0x43d3f9",
+        "0x994350": "0x43d429"
+      }
+    },
+    "0x44ff10": {
+      "name": "cancelCallback",
+      "unresolved_words": {
+        "0x9956a8": "0x44fe40",
+        "0x9956ac": "0x44fe6b"
+      }
+    }
+  },
+  "mode": "verified static post",
+  "not_selected": [],
+  "post_catalog": "096d298668de0944f70db195a4cac88372b27d1c7bae4914fd059645b38e3b66",
+  "program": {
+    "block_renames": {
+      "orphan_0041fd70": "part_0041fd70",
+      "orphan_0041fdb0": "part_0041fdb0",
+      "orphan_0041fe40": "fn_0041fe40",
+      "orphan_00651fb0": "part_00651fb0",
+      "orphan_00652000": "fn_00652000",
+      "orphan_00652150": "part_00652150",
+      "orphan_006521a0": "fn_006521a0",
+      "orphan_008150c0": "part_008150c0",
+      "orphan_00815110": "fn_00815110"
+    },
+    "blocks": 45790,
+    "edges": 61403,
+    "frames_sha256": "06442254cc29a8a858646f073f1c537c3414f835e4e163956d0b43dcf2c32e37",
+    "functions": 34247,
+    "kinds": {
+      "bind": 3,
+      "branch": 130985,
+      "call": 61402,
+      "data": 5,
+      "initializer": 1,
+      "invoke": 5,
+      "native": 1137408,
+      "ret": 31645,
+      "service": 1969,
+      "stop": 59272,
+      "switch": 2
+    },
+    "orphan_sites": 94910
+  },
+  "projected_functions": "75d1acc4fedb2187cc789162f61757c06a8b4625cb681f3f812e48bdbfc03c71",
+  "projected_owners": "fba59732862d3031a26971d836b84007f9c4244b866570c7be7ac5946fcd8954",
+  "projected_sites": "b32c859c59916e5f642e55587b90a016b1d2eb92be93938f87d20bb60d53394d",
+  "unchanged_outputs": 98
+}

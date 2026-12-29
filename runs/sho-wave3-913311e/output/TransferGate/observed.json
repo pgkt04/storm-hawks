@@ -1,0 +1,962 @@
+{
+  "examples": {
+    "CALL.absolute": {
+      "bytes": "ff15bc468a00",
+      "fact": {
+        "cleanup": null,
+        "direct_target": null,
+        "esp_delta": -4,
+        "form": "CALL.absolute",
+        "next_va": 4198601,
+        "pushed_return": 4198601,
+        "site_va": 4198595
+      },
+      "row": [
+        4198595,
+        6,
+        "CALL",
+        [
+          [
+            "COPY",
+            [
+              "unique",
+              388864,
+              4
+            ],
+            [
+              [
+                "ram",
+                9062076,
+                4
+              ]
+            ]
+          ],
+          [
+            "INT_SUB",
+            [
+              "register",
+              16,
+              4
+            ],
+            [
+              [
+                "register",
+                16,
+                4
+              ],
+              [
+                "const",
+                4,
+                4
+              ]
+            ]
+          ],
+          [
+            "STORE",
+            null,
+            [
+              [
+                "space",
+                "ram",
+                0
+              ],
+              [
+                "register",
+                16,
+                4
+              ],
+              [
+                "const",
+                4198601,
+                4
+              ]
+            ]
+          ],
+          [
+            "CALLIND",
+            null,
+            [
+              [
+                "unique",
+                388864,
+                4
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    "CALL.base": {
+      "bytes": "ff55dc",
+      "fact": {
+        "cleanup": null,
+        "direct_target": null,
+        "esp_delta": -4,
+        "form": "CALL.base",
+        "next_va": 4831495,
+        "pushed_return": 4831495,
+        "site_va": 4831492
+      },
+      "row": [
+        4831492,
+        3,
+        "CALL",
+        [
+          [
+            "INT_ADD",
+            [
+              "unique",
+              26112,
+              4
+            ],
+            [
+              [
+                "register",
+                20,
+                4
+              ],
+              [
+                "const",
+                4294967260,
+                4
+              ]
+            ]
+          ],
+          [
+            "LOAD",
+            [
+              "unique",
+              94720,
+              4
+            ],
+            [
+              [
+                "space",
+                "ram",
+                0
+              ],
+              [
+                "unique",
+                26112,
+                4
+              ]
+            ]
+          ],
+          [
+            "COPY",
+            [
+              "unique",
+              388864,
+              4
+            ],
+            [
+              [
+                "unique",
+                94720,
+                4
+              ]
+            ]
+          ],
+          [
+            "INT_SUB",
+            [
+              "register",
+              16,
+              4
+            ],
+            [
+              [
+                "register",
+                16,
+                4
+              ],
+              [
+                "const",
+                4,
+                4
+              ]
+            ]
+          ],
+          [
+            "STORE",
+            null,
+            [
+              [
+                "space",
+                "ram",
+                0
+              ],
+              [
+                "register",
+                16,
+                4
+              ],
+              [
+                "const",
+                4831495,
+                4
+              ]
+            ]
+          ],
+          [
+            "CALLIND",
+            null,
+            [
+              [
+                "unique",
+                388864,
+                4
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    "CALL.register": {
+      "bytes": "ffd6",
+      "fact": {
+        "cleanup": null,
+        "direct_target": null,
+        "esp_delta": -4,
+        "form": "CALL.register",
+        "next_va": 4198427,
+        "pushed_return": 4198427,
+        "site_va": 4198425
+      },
+      "row": [
+        4198425,
+        2,
+        "CALL",
+        [
+          [
+            "COPY",
+            [
+              "unique",
+              388864,
+              4
+            ],
+            [
+              [
+                "register",
+                24,
+                4
+              ]
+            ]
+          ],
+          [
+            "INT_SUB",
+            [
+              "register",
+              16,
+              4
+            ],
+            [
+              [
+                "register",
+                16,
+                4
+              ],
+              [
+                "const",
+                4,
+                4
+              ]
+            ]
+          ],
+          [
+            "STORE",
+            null,
+            [
+              [
+                "space",
+                "ram",
+                0
+              ],
+              [
+                "register",
+                16,
+                4
+              ],
+              [
+                "const",
+                4198427,
+                4
+              ]
+            ]
+          ],
+          [
+            "CALLIND",
+            null,
+            [
+              [
+                "unique",
+                388864,
+                4
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    "CALL.rel32": {
+      "bytes": "e872392900",
+      "fact": {
+        "cleanup": null,
+        "direct_target": 6900617,
+        "esp_delta": -4,
+        "form": "CALL.rel32",
+        "next_va": 4198935,
+        "pushed_return": 4198935,
+        "site_va": 4198930
+      },
+      "row": [
+        4198930,
+        5,
+        "CALL",
+        [
+          [
+            "INT_SUB",
+            [
+              "register",
+              16,
+              4
+            ],
+            [
+              [
+                "register",
+                16,
+                4
+              ],
+              [
+                "const",
+                4,
+                4
+              ]
+            ]
+          ],
+          [
+            "STORE",
+            null,
+            [
+              [
+                "space",
+                "ram",
+                0
+              ],
+              [
+                "register",
+                16,
+                4
+              ],
+              [
+                "const",
+                4198935,
+                4
+              ]
+            ]
+          ],
+          [
+            "CALL",
+            null,
+            [
+              [
+                "ram",
+                6900617,
+                4
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    "CALL.stack": {
+      "bytes": "ff54241c",
+      "fact": {
+        "cleanup": null,
+        "direct_target": null,
+        "esp_delta": -4,
+        "form": "CALL.stack",
+        "next_va": 4838958,
+        "pushed_return": 4838958,
+        "site_va": 4838954
+      },
+      "row": [
+        4838954,
+        4,
+        "CALL",
+        [
+          [
+            "INT_ADD",
+            [
+              "unique",
+              30208,
+              4
+            ],
+            [
+              [
+                "const",
+                28,
+                4
+              ],
+              [
+                "register",
+                16,
+                4
+              ]
+            ]
+          ],
+          [
+            "LOAD",
+            [
+              "unique",
+              94720,
+              4
+            ],
+            [
+              [
+                "space",
+                "ram",
+                0
+              ],
+              [
+                "unique",
+                30208,
+                4
+              ]
+            ]
+          ],
+          [
+            "COPY",
+            [
+              "unique",
+              388864,
+              4
+            ],
+            [
+              [
+                "unique",
+                94720,
+                4
+              ]
+            ]
+          ],
+          [
+            "INT_SUB",
+            [
+              "register",
+              16,
+              4
+            ],
+            [
+              [
+                "register",
+                16,
+                4
+              ],
+              [
+                "const",
+                4,
+                4
+              ]
+            ]
+          ],
+          [
+            "STORE",
+            null,
+            [
+              [
+                "space",
+                "ram",
+                0
+              ],
+              [
+                "register",
+                16,
+                4
+              ],
+              [
+                "const",
+                4838958,
+                4
+              ]
+            ]
+          ],
+          [
+            "CALLIND",
+            null,
+            [
+              [
+                "unique",
+                388864,
+                4
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    "JMP.absolute": {
+      "bytes": "ff2570438a00",
+      "fact": {
+        "cleanup": null,
+        "direct_target": null,
+        "esp_delta": 0,
+        "form": "JMP.absolute",
+        "next_va": 4201454,
+        "pushed_return": null,
+        "site_va": 4201448
+      },
+      "row": [
+        4201448,
+        6,
+        "JMP",
+        [
+          [
+            "BRANCHIND",
+            null,
+            [
+              [
+                "ram",
+                9061232,
+                4
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    "JMP.indexed": {
+      "bytes": "ff248598144000",
+      "fact": {
+        "cleanup": null,
+        "direct_target": null,
+        "esp_delta": 0,
+        "form": "JMP.indexed",
+        "next_va": 4199145,
+        "pushed_return": null,
+        "site_va": 4199138
+      },
+      "row": [
+        4199138,
+        7,
+        "JMP",
+        [
+          [
+            "INT_MULT",
+            [
+              "unique",
+              27904,
+              4
+            ],
+            [
+              [
+                "register",
+                0,
+                4
+              ],
+              [
+                "const",
+                4,
+                4
+              ]
+            ]
+          ],
+          [
+            "INT_ADD",
+            [
+              "unique",
+              28416,
+              4
+            ],
+            [
+              [
+                "const",
+                4199576,
+                4
+              ],
+              [
+                "unique",
+                27904,
+                4
+              ]
+            ]
+          ],
+          [
+            "LOAD",
+            [
+              "unique",
+              94720,
+              4
+            ],
+            [
+              [
+                "space",
+                "ram",
+                0
+              ],
+              [
+                "unique",
+                28416,
+                4
+              ]
+            ]
+          ],
+          [
+            "BRANCHIND",
+            null,
+            [
+              [
+                "unique",
+                94720,
+                4
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    "JMP.register": {
+      "bytes": "ffe0",
+      "fact": {
+        "cleanup": null,
+        "direct_target": null,
+        "esp_delta": 0,
+        "form": "JMP.register",
+        "next_va": 4821122,
+        "pushed_return": null,
+        "site_va": 4821120
+      },
+      "row": [
+        4821120,
+        2,
+        "JMP",
+        [
+          [
+            "BRANCHIND",
+            null,
+            [
+              [
+                "register",
+                0,
+                4
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    "JMP.rel32": {
+      "bytes": "e97f530000",
+      "fact": {
+        "cleanup": null,
+        "direct_target": 4221600,
+        "esp_delta": 0,
+        "form": "JMP.rel32",
+        "next_va": 4200225,
+        "pushed_return": null,
+        "site_va": 4200220
+      },
+      "row": [
+        4200220,
+        5,
+        "JMP",
+        [
+          [
+            "BRANCH",
+            null,
+            [
+              [
+                "ram",
+                4221600,
+                4
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    "JMP.rel8": {
+      "bytes": "eb03",
+      "fact": {
+        "cleanup": null,
+        "direct_target": 4198448,
+        "esp_delta": 0,
+        "form": "JMP.rel8",
+        "next_va": 4198445,
+        "pushed_return": null,
+        "site_va": 4198443
+      },
+      "row": [
+        4198443,
+        2,
+        "JMP",
+        [
+          [
+            "BRANCH",
+            null,
+            [
+              [
+                "ram",
+                4198448,
+                4
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    "RET": {
+      "bytes": "c3",
+      "fact": {
+        "cleanup": 0,
+        "direct_target": null,
+        "esp_delta": 4,
+        "form": "RET",
+        "next_va": 4198497,
+        "pushed_return": null,
+        "site_va": 4198496
+      },
+      "row": [
+        4198496,
+        1,
+        "RET",
+        [
+          [
+            "LOAD",
+            [
+              "register",
+              644,
+              4
+            ],
+            [
+              [
+                "space",
+                "ram",
+                0
+              ],
+              [
+                "register",
+                16,
+                4
+              ]
+            ]
+          ],
+          [
+            "INT_ADD",
+            [
+              "register",
+              16,
+              4
+            ],
+            [
+              [
+                "register",
+                16,
+                4
+              ],
+              [
+                "const",
+                4,
+                4
+              ]
+            ]
+          ],
+          [
+            "RETURN",
+            null,
+            [
+              [
+                "register",
+                644,
+                4
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    "RET.f3": {
+      "bytes": "f3c3",
+      "fact": {
+        "cleanup": 0,
+        "direct_target": null,
+        "esp_delta": 4,
+        "form": "RET.f3",
+        "next_va": 6900632,
+        "pushed_return": null,
+        "site_va": 6900630
+      },
+      "row": [
+        6900630,
+        2,
+        "RET",
+        [
+          [
+            "LOAD",
+            [
+              "register",
+              644,
+              4
+            ],
+            [
+              [
+                "space",
+                "ram",
+                0
+              ],
+              [
+                "register",
+                16,
+                4
+              ]
+            ]
+          ],
+          [
+            "INT_ADD",
+            [
+              "register",
+              16,
+              4
+            ],
+            [
+              [
+                "register",
+                16,
+                4
+              ],
+              [
+                "const",
+                4,
+                4
+              ]
+            ]
+          ],
+          [
+            "RETURN",
+            null,
+            [
+              [
+                "register",
+                644,
+                4
+              ]
+            ]
+          ]
+        ]
+      ]
+    },
+    "RET.imm16": {
+      "bytes": "c21000",
+      "fact": {
+        "cleanup": 16,
+        "direct_target": null,
+        "esp_delta": 20,
+        "form": "RET.imm16",
+        "next_va": 4199181,
+        "pushed_return": null,
+        "site_va": 4199178
+      },
+      "row": [
+        4199178,
+        3,
+        "RET",
+        [
+          [
+            "LOAD",
+            [
+              "register",
+              644,
+              4
+            ],
+            [
+              [
+                "space",
+                "ram",
+                0
+              ],
+              [
+                "register",
+                16,
+                4
+              ]
+            ]
+          ],
+          [
+            "INT_ADD",
+            [
+              "register",
+              16,
+              4
+            ],
+            [
+              [
+                "register",
+                16,
+                4
+              ],
+              [
+                "const",
+                4,
+                4
+              ]
+            ]
+          ],
+          [
+            "INT_ADD",
+            [
+              "register",
+              16,
+              4
+            ],
+            [
+              [
+                "register",
+                16,
+                4
+              ],
+              [
+                "const",
+                16,
+                4
+              ]
+            ]
+          ],
+          [
+            "RETURN",
+            null,
+            [
+              [
+                "register",
+                644,
+                4
+              ]
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  "forms": {
+    "CALL.absolute": 1098,
+    "CALL.base": 5,
+    "CALL.register": 555,
+    "CALL.rel32": 4230,
+    "CALL.stack": 8,
+    "JMP.absolute": 921,
+    "JMP.indexed": 4,
+    "JMP.register": 1,
+    "JMP.rel32": 2589,
+    "JMP.rel8": 803,
+    "RET": 639,
+    "RET.f3": 1,
+    "RET.imm16": 753
+  },
+  "problems": [],
+  "rows": {
+    "0x400000": 19073,
+    "0x490000": 20261,
+    "0x690000": 18301,
+    "0x850000": 13886
+  },
+  "verified": 11607
+}

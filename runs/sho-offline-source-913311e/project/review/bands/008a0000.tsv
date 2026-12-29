@@ -1,0 +1,2562 @@
+va	size	ops	owner	mnemonic	kind	target	reason	line
+0x8a0000	5	1	0x8a0000	MOV	native			58
+0x8a0005	2	9	0x8a0000	TEST	native			61
+0x8a0007	2	1	0x8a0000	JZ	branch	0x8a0013		64
+0x8a0009	1	3	0x8a0000	PUSH	native			67
+0x8a000a	6	4	0x8a0000	CALL	stop		import:MSVCR80.dll!_aligned_free	70
+0x8a0010	3	9	0x8a0000	ADD	native			73
+0x8a0013	10	1	0x8a0000	MOV	native			76
+0x8a001d	10	1	0x8a0000	MOV	native			79
+0x8a0027	10	1	0x8a0000	MOV	native			82
+0x8a0031	1	3	0x8a0000	RET	ret			85
+0x8a0040	5	1	0x8a0040	MOV	native			94
+0x8a0045	2	9	0x8a0040	TEST	native			97
+0x8a0047	2	1	0x8a0040	JZ	branch	0x8a0052		100
+0x8a0049	1	3	0x8a0040	PUSH	native			103
+0x8a004a	5	3	0x8a0040	CALL	stop	0x694fc6	call-thunk	106
+0x8a004f	3	9	0x8a0040	ADD	native			109
+0x8a0052	10	1	0x8a0040	MOV	native			112
+0x8a005c	10	1	0x8a0040	MOV	native			115
+0x8a0066	10	1	0x8a0040	MOV	native			118
+0x8a0070	1	3	0x8a0040	RET	ret			121
+0x8a0080	5	1	0x8a0080	MOV	native			130
+0x8a0085	1	3	0x8a0080	PUSH	native			133
+0x8a0086	6	4	0x8a0080	CALL	stop		import:KERNEL32.dll!CloseHandle	136
+0x8a008c	1	3	0x8a0080	RET	ret			139
+0x8a0090	10	1	0x8a0090	MOV	native			148
+0x8a009a	1	3	0x8a0090	RET	ret			151
+0x8a00a0	5	1	0x8a00a0	MOV	native			160
+0x8a00a5	1	3	0x8a00a0	PUSH	native			163
+0x8a00a6	2	9	0x8a00a0	XOR	native			166
+0x8a00a8	2	10	0x8a00a0	CMP	native			169
+0x8a00aa	2	1	0x8a00a0	JZ	branch	0x8a00b5		172
+0x8a00ac	1	3	0x8a00a0	PUSH	native			175
+0x8a00ad	5	3	0x8a00a0	CALL	stop	0x694fc6	call-thunk	178
+0x8a00b2	3	9	0x8a00a0	ADD	native			181
+0x8a00b5	5	1	0x8a00a0	MOV	native			184
+0x8a00ba	6	1	0x8a00a0	MOV	native			187
+0x8a00c0	6	1	0x8a00a0	MOV	native			190
+0x8a00c6	6	1	0x8a00a0	MOV	native			193
+0x8a00cc	5	3	0x8a00a0	CALL	call	0x59c340		196
+0x8a00d1	5	1	0x8a00a0	MOV	native			199
+0x8a00d6	1	3	0x8a00a0	PUSH	native			202
+0x8a00d7	5	3	0x8a00a0	CALL	stop	0x694fc6	call-thunk	205
+0x8a00dc	3	9	0x8a00a0	ADD	native			208
+0x8a00df	6	1	0x8a00a0	MOV	native			211
+0x8a00e5	1	4	0x8a00a0	POP	native			214
+0x8a00e6	1	3	0x8a00a0	RET	ret			217
+0x8a00f0	5	1	0x8a00f0	MOV	native			226
+0x8a00f5	1	3	0x8a00f0	PUSH	native			229
+0x8a00f6	6	4	0x8a00f0	CALL	stop		import:KERNEL32.dll!CloseHandle	232
+0x8a00fc	1	3	0x8a00f0	RET	ret			235
+0x8a0100	5	1	0x8a0100	MOV	native			244
+0x8a0105	1	3	0x8a0100	PUSH	native			247
+0x8a0106	6	4	0x8a0100	CALL	stop		import:KERNEL32.dll!CloseHandle	250
+0x8a010c	1	3	0x8a0100	RET	ret			253
+0x8a0110	1	3	0x8a0110	PUSH	native			262
+0x8a0111	5	1	0x8a0110	MOV	native			265
+0x8a0116	2	2	0x8a0110	MOV	native			268
+0x8a0118	1	3	0x8a0110	PUSH	native			271
+0x8a0119	1	3	0x8a0110	PUSH	native			274
+0x8a011a	4	2	0x8a0110	LEA	native			277
+0x8a011e	1	3	0x8a0110	PUSH	native			280
+0x8a011f	5	1	0x8a0110	MOV	native			283
+0x8a0124	5	3	0x8a0110	CALL	call	0x59f030		286
+0x8a0129	6	1	0x8a0110	MOV	native			289
+0x8a012f	1	3	0x8a0110	PUSH	native			292
+0x8a0130	5	3	0x8a0110	CALL	stop	0x694fc6	call-thunk	295
+0x8a0135	2	9	0x8a0110	XOR	native			298
+0x8a0137	5	1	0x8a0110	MOV	native			301
+0x8a013c	5	1	0x8a0110	MOV	native			304
+0x8a0141	3	9	0x8a0110	ADD	native			307
+0x8a0144	1	3	0x8a0110	RET	ret			310
+0x8a0150	5	1		MOV	native			318
+0x8a0155	5	1		JMP	stop	0x5a6ae0	out-of-body-branch	321
+0x8a0160	5	1		MOV	native			329
+0x8a0165	1	3		PUSH	native			332
+0x8a0166	2	9		XOR	native			335
+0x8a0168	2	10		CMP	native			338
+0x8a016a	2	1		JZ	branch	0x8a0175		341
+0x8a016c	1	3		PUSH	native			344
+0x8a016d	5	3		CALL	stop	0x694fc6	call-thunk	347
+0x8a0172	3	9		ADD	native			350
+0x8a0175	5	1		MOV	native			353
+0x8a017a	6	1		MOV	native			356
+0x8a0180	6	1		MOV	native			359
+0x8a0186	6	1		MOV	native			362
+0x8a018c	5	3		CALL	stop	0x7dd450	call-unowned-resume	365
+0x8a0191	5	1		MOV	native			368
+0x8a0196	1	3		PUSH	native			371
+0x8a0197	5	3		CALL	stop	0x694fc6	call-thunk	374
+0x8a019c	3	9		ADD	native			377
+0x8a019f	6	1		MOV	native			380
+0x8a01a5	1	4		POP	native			383
+0x8a01a6	1	3		RET	ret			386
+0x8a01b0	5	1	0x8a01b0	MOV	native			395
+0x8a01b5	1	3	0x8a01b0	PUSH	native			398
+0x8a01b6	6	4	0x8a01b0	CALL	stop		import:KERNEL32.dll!CloseHandle	401
+0x8a01bc	1	3	0x8a01b0	RET	ret			404
+0x8a0240	1	3	0x8a0240	PUSH	native			413
+0x8a0241	5	1	0x8a0240	MOV	native			416
+0x8a0246	2	2	0x8a0240	MOV	native			419
+0x8a0248	1	3	0x8a0240	PUSH	native			422
+0x8a0249	1	3	0x8a0240	PUSH	native			425
+0x8a024a	4	2	0x8a0240	LEA	native			428
+0x8a024e	1	3	0x8a0240	PUSH	native			431
+0x8a024f	5	1	0x8a0240	MOV	native			434
+0x8a0254	5	3	0x8a0240	CALL	call	0x5b2900		437
+0x8a0259	6	1	0x8a0240	MOV	native			440
+0x8a025f	1	3	0x8a0240	PUSH	native			443
+0x8a0260	5	3	0x8a0240	CALL	stop	0x694fc6	call-thunk	446
+0x8a0265	2	9	0x8a0240	XOR	native			449
+0x8a0267	5	1	0x8a0240	MOV	native			452
+0x8a026c	5	1	0x8a0240	MOV	native			455
+0x8a0271	3	9	0x8a0240	ADD	native			458
+0x8a0274	1	3	0x8a0240	RET	ret			461
+0x8a0280	5	1	0x8a0280	MOV	native			470
+0x8a0285	5	1	0x8a0280	JMP	branch	0x7b28e0		473
+0x8a0290	5	1	0x8a0290	MOV	native			482
+0x8a0295	5	1	0x8a0290	JMP	branch	0x7b28e0		485
+0x8a02a0	5	1	0x8a02a0	MOV	native			494
+0x8a02a5	5	1	0x8a02a0	JMP	branch	0x7b2840		497
+0x8a02b0	5	1	0x8a02b0	MOV	native			506
+0x8a02b5	5	1	0x8a02b0	JMP	branch	0x5cab80		509
+0x8a02c0	10	1		MOV	native			517
+0x8a02ca	5	1		MOV	native			520
+0x8a02cf	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	523
+0x8a02e0	10	1		MOV	native			531
+0x8a02ea	5	1		MOV	native			534
+0x8a02ef	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	537
+0x8a0300	10	1		MOV	native			545
+0x8a030a	5	1		MOV	native			548
+0x8a030f	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	551
+0x8a0320	10	1		MOV	native			559
+0x8a032a	5	1		MOV	native			562
+0x8a032f	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	565
+0x8a0340	10	1		MOV	native			573
+0x8a034a	5	1		MOV	native			576
+0x8a034f	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	579
+0x8a0360	10	1		MOV	native			587
+0x8a036a	5	1		MOV	native			590
+0x8a036f	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	593
+0x8a0380	10	1		MOV	native			601
+0x8a038a	5	1		MOV	native			604
+0x8a038f	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	607
+0x8a03a0	10	1		MOV	native			615
+0x8a03aa	5	1		MOV	native			618
+0x8a03af	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	621
+0x8a03c0	10	1		MOV	native			629
+0x8a03ca	5	1		MOV	native			632
+0x8a03cf	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	635
+0x8a03e0	10	1		MOV	native			643
+0x8a03ea	5	1		MOV	native			646
+0x8a03ef	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	649
+0x8a0400	10	1		MOV	native			657
+0x8a040a	5	1		MOV	native			660
+0x8a040f	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	663
+0x8a0420	10	1		MOV	native			671
+0x8a042a	5	1		MOV	native			674
+0x8a042f	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	677
+0x8a0440	10	1		MOV	native			685
+0x8a044a	5	1		MOV	native			688
+0x8a044f	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	691
+0x8a0460	10	1		MOV	native			699
+0x8a046a	5	1		MOV	native			702
+0x8a046f	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	705
+0x8a0480	10	1		MOV	native			713
+0x8a048a	5	1		MOV	native			716
+0x8a048f	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	719
+0x8a04a0	10	1		MOV	native			727
+0x8a04aa	5	1		MOV	native			730
+0x8a04af	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	733
+0x8a04c0	10	1		MOV	native			741
+0x8a04ca	5	1		MOV	native			744
+0x8a04cf	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	747
+0x8a04e0	10	1		MOV	native			755
+0x8a04ea	5	1		MOV	native			758
+0x8a04ef	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	761
+0x8a0500	10	1		MOV	native			769
+0x8a050a	5	1		MOV	native			772
+0x8a050f	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	775
+0x8a0520	10	1		MOV	native			783
+0x8a052a	5	1		MOV	native			786
+0x8a052f	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	789
+0x8a0540	10	1		MOV	native			797
+0x8a054a	5	1		MOV	native			800
+0x8a054f	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	803
+0x8a0560	10	1		MOV	native			811
+0x8a056a	5	1		MOV	native			814
+0x8a056f	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	817
+0x8a0580	10	1		MOV	native			825
+0x8a058a	5	1		MOV	native			828
+0x8a058f	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	831
+0x8a05a0	10	1		MOV	native			839
+0x8a05aa	5	1		MOV	native			842
+0x8a05af	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	845
+0x8a05c0	10	1		MOV	native			853
+0x8a05ca	5	1		MOV	native			856
+0x8a05cf	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	859
+0x8a05e0	10	1		MOV	native			867
+0x8a05ea	5	1		MOV	native			870
+0x8a05ef	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	873
+0x8a0600	10	1		MOV	native			881
+0x8a060a	5	1		MOV	native			884
+0x8a060f	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	887
+0x8a0620	10	1		MOV	native			895
+0x8a062a	5	1		MOV	native			898
+0x8a062f	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	901
+0x8a0640	10	1		MOV	native			909
+0x8a064a	5	1		MOV	native			912
+0x8a064f	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	915
+0x8a0660	10	1		MOV	native			923
+0x8a066a	5	1		MOV	native			926
+0x8a066f	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	929
+0x8a0680	10	1		MOV	native			937
+0x8a068a	5	1		MOV	native			940
+0x8a068f	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	943
+0x8a06a0	10	1		MOV	native			951
+0x8a06aa	5	1		MOV	native			954
+0x8a06af	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	957
+0x8a06c0	10	1		MOV	native			965
+0x8a06ca	5	1		MOV	native			968
+0x8a06cf	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	971
+0x8a06e0	10	1		MOV	native			979
+0x8a06ea	5	1		MOV	native			982
+0x8a06ef	5	1		JMP	stop	0x5b6ef0	out-of-body-branch	985
+0x8a0700	5	1	0x8a0700	MOV	native			994
+0x8a0705	5	1	0x8a0700	JMP	branch	0x7b28e0		997
+0x8a0710	1	3	0x8a0710	PUSH	native			1006
+0x8a0711	5	1	0x8a0710	MOV	native			1009
+0x8a0716	2	2	0x8a0710	MOV	native			1012
+0x8a0718	1	3	0x8a0710	PUSH	native			1015
+0x8a0719	1	3	0x8a0710	PUSH	native			1018
+0x8a071a	4	2	0x8a0710	LEA	native			1021
+0x8a071e	1	3	0x8a0710	PUSH	native			1024
+0x8a071f	5	1	0x8a0710	MOV	native			1027
+0x8a0724	5	3	0x8a0710	CALL	call	0x5bd480		1030
+0x8a0729	6	1	0x8a0710	MOV	native			1033
+0x8a072f	1	3	0x8a0710	PUSH	native			1036
+0x8a0730	5	3	0x8a0710	CALL	stop	0x694fc6	call-thunk	1039
+0x8a0735	2	9	0x8a0710	XOR	native			1042
+0x8a0737	5	1	0x8a0710	MOV	native			1045
+0x8a073c	5	1	0x8a0710	MOV	native			1048
+0x8a0741	3	9	0x8a0710	ADD	native			1051
+0x8a0744	1	3	0x8a0710	RET	ret			1054
+0x8a0750	5	1		MOV	native			1062
+0x8a0755	5	1		JMP	stop	0x5bf020	out-of-body-branch	1065
+0x8a0760	1	3		PUSH	native			1073
+0x8a0761	5	1		MOV	native			1076
+0x8a0766	2	9		TEST	native			1079
+0x8a0768	2	1		JZ	branch	0x8a078e		1082
+0x8a076a	3	2		MOV	native			1085
+0x8a076d	6	1		MOV	native			1088
+0x8a0773	1	3		PUSH	native			1091
+0x8a0774	5	3		PUSH	native			1094
+0x8a0779	1	3		PUSH	native			1097
+0x8a077a	1	3		PUSH	native			1100
+0x8a077b	5	3		CALL	stop	0x409c80	call-unowned-resume	1103
+0x8a0780	5	1		MOV	native			1106
+0x8a0785	1	3		PUSH	native			1109
+0x8a0786	5	3		CALL	stop	0x694fc6	call-thunk	1112
+0x8a078b	3	9		ADD	native			1115
+0x8a078e	10	1		MOV	native			1118
+0x8a0798	10	1		MOV	native			1121
+0x8a07a2	10	1		MOV	native			1124
+0x8a07ac	1	4		POP	native			1127
+0x8a07ad	1	3		RET	ret			1130
+0x8a07b0	5	1		MOV	native			1138
+0x8a07b5	5	1		JMP	stop	0x5c53b0	out-of-body-branch	1141
+0x8a07c0	1	3		PUSH	native			1149
+0x8a07c1	5	1		MOV	native			1152
+0x8a07c6	2	9		TEST	native			1155
+0x8a07c8	2	1		JZ	branch	0x8a07ee		1158
+0x8a07ca	3	2		MOV	native			1161
+0x8a07cd	6	1		MOV	native			1164
+0x8a07d3	1	3		PUSH	native			1167
+0x8a07d4	5	3		PUSH	native			1170
+0x8a07d9	1	3		PUSH	native			1173
+0x8a07da	1	3		PUSH	native			1176
+0x8a07db	5	3		CALL	stop	0x409c80	call-unowned-resume	1179
+0x8a07e0	5	1		MOV	native			1182
+0x8a07e5	1	3		PUSH	native			1185
+0x8a07e6	5	3		CALL	stop	0x694fc6	call-thunk	1188
+0x8a07eb	3	9		ADD	native			1191
+0x8a07ee	10	1		MOV	native			1194
+0x8a07f8	10	1		MOV	native			1197
+0x8a0802	10	1		MOV	native			1200
+0x8a080c	1	4		POP	native			1203
+0x8a080d	1	3		RET	ret			1206
+0x8a0810	1	3		PUSH	native			1214
+0x8a0811	5	1		MOV	native			1217
+0x8a0816	2	9		TEST	native			1220
+0x8a0818	2	1		JZ	branch	0x8a083e		1223
+0x8a081a	3	2		MOV	native			1226
+0x8a081d	6	1		MOV	native			1229
+0x8a0823	1	3		PUSH	native			1232
+0x8a0824	5	3		PUSH	native			1235
+0x8a0829	1	3		PUSH	native			1238
+0x8a082a	1	3		PUSH	native			1241
+0x8a082b	5	3		CALL	stop	0x409c80	call-unowned-resume	1244
+0x8a0830	5	1		MOV	native			1247
+0x8a0835	1	3		PUSH	native			1250
+0x8a0836	5	3		CALL	stop	0x694fc6	call-thunk	1253
+0x8a083b	3	9		ADD	native			1256
+0x8a083e	10	1		MOV	native			1259
+0x8a0848	10	1		MOV	native			1262
+0x8a0852	10	1		MOV	native			1265
+0x8a085c	1	4		POP	native			1268
+0x8a085d	1	3		RET	ret			1271
+0x8a0860	1	3		PUSH	native			1279
+0x8a0861	5	1		MOV	native			1282
+0x8a0866	2	9		TEST	native			1285
+0x8a0868	2	1		JZ	branch	0x8a088e		1288
+0x8a086a	3	2		MOV	native			1291
+0x8a086d	6	1		MOV	native			1294
+0x8a0873	1	3		PUSH	native			1297
+0x8a0874	5	3		PUSH	native			1300
+0x8a0879	1	3		PUSH	native			1303
+0x8a087a	1	3		PUSH	native			1306
+0x8a087b	5	3		CALL	stop	0x409c80	call-unowned-resume	1309
+0x8a0880	5	1		MOV	native			1312
+0x8a0885	1	3		PUSH	native			1315
+0x8a0886	5	3		CALL	stop	0x694fc6	call-thunk	1318
+0x8a088b	3	9		ADD	native			1321
+0x8a088e	10	1		MOV	native			1324
+0x8a0898	10	1		MOV	native			1327
+0x8a08a2	10	1		MOV	native			1330
+0x8a08ac	1	4		POP	native			1333
+0x8a08ad	1	3		RET	ret			1336
+0x8a08b0	1	3		PUSH	native			1344
+0x8a08b1	5	1		MOV	native			1347
+0x8a08b6	2	9		TEST	native			1350
+0x8a08b8	2	1		JZ	branch	0x8a08de		1353
+0x8a08ba	3	2		MOV	native			1356
+0x8a08bd	6	1		MOV	native			1359
+0x8a08c3	1	3		PUSH	native			1362
+0x8a08c4	5	3		PUSH	native			1365
+0x8a08c9	1	3		PUSH	native			1368
+0x8a08ca	1	3		PUSH	native			1371
+0x8a08cb	5	3		CALL	stop	0x409c80	call-unowned-resume	1374
+0x8a08d0	5	1		MOV	native			1377
+0x8a08d5	1	3		PUSH	native			1380
+0x8a08d6	5	3		CALL	stop	0x694fc6	call-thunk	1383
+0x8a08db	3	9		ADD	native			1386
+0x8a08de	10	1		MOV	native			1389
+0x8a08e8	10	1		MOV	native			1392
+0x8a08f2	10	1		MOV	native			1395
+0x8a08fc	1	4		POP	native			1398
+0x8a08fd	1	3		RET	ret			1401
+0x8a0900	1	3		PUSH	native			1409
+0x8a0901	5	1		MOV	native			1412
+0x8a0906	2	9		TEST	native			1415
+0x8a0908	2	1		JZ	branch	0x8a092e		1418
+0x8a090a	3	2		MOV	native			1421
+0x8a090d	6	1		MOV	native			1424
+0x8a0913	1	3		PUSH	native			1427
+0x8a0914	5	3		PUSH	native			1430
+0x8a0919	1	3		PUSH	native			1433
+0x8a091a	1	3		PUSH	native			1436
+0x8a091b	5	3		CALL	stop	0x409c80	call-unowned-resume	1439
+0x8a0920	5	1		MOV	native			1442
+0x8a0925	1	3		PUSH	native			1445
+0x8a0926	5	3		CALL	stop	0x694fc6	call-thunk	1448
+0x8a092b	3	9		ADD	native			1451
+0x8a092e	10	1		MOV	native			1454
+0x8a0938	10	1		MOV	native			1457
+0x8a0942	10	1		MOV	native			1460
+0x8a094c	1	4		POP	native			1463
+0x8a094d	1	3		RET	ret			1466
+0x8a0950	1	3		PUSH	native			1474
+0x8a0951	5	1		MOV	native			1477
+0x8a0956	2	9		TEST	native			1480
+0x8a0958	2	1		JZ	branch	0x8a097e		1483
+0x8a095a	3	2		MOV	native			1486
+0x8a095d	6	1		MOV	native			1489
+0x8a0963	1	3		PUSH	native			1492
+0x8a0964	5	3		PUSH	native			1495
+0x8a0969	1	3		PUSH	native			1498
+0x8a096a	1	3		PUSH	native			1501
+0x8a096b	5	3		CALL	stop	0x409c80	call-unowned-resume	1504
+0x8a0970	5	1		MOV	native			1507
+0x8a0975	1	3		PUSH	native			1510
+0x8a0976	5	3		CALL	stop	0x694fc6	call-thunk	1513
+0x8a097b	3	9		ADD	native			1516
+0x8a097e	10	1		MOV	native			1519
+0x8a0988	10	1		MOV	native			1522
+0x8a0992	10	1		MOV	native			1525
+0x8a099c	1	4		POP	native			1528
+0x8a099d	1	3		RET	ret			1531
+0x8a09a0	5	1	0x8a09a0	MOV	native			1540
+0x8a09a5	1	3	0x8a09a0	PUSH	native			1543
+0x8a09a6	6	4	0x8a09a0	CALL	stop		import:KERNEL32.dll!CloseHandle	1546
+0x8a09ac	1	3	0x8a09a0	RET	ret			1549
+0x8a09b0	5	1	0x8a09b0	MOV	native			1558
+0x8a09b5	5	1	0x8a09b0	JMP	branch	0x5cab80		1561
+0x8a09c0	5	1	0x8a09c0	MOV	native			1570
+0x8a09c5	2	9	0x8a09c0	TEST	native			1573
+0x8a09c7	2	1	0x8a09c0	JZ	branch	0x8a09d2		1576
+0x8a09c9	1	3	0x8a09c0	PUSH	native			1579
+0x8a09ca	5	3	0x8a09c0	CALL	stop	0x694fc6	call-thunk	1582
+0x8a09cf	3	9	0x8a09c0	ADD	native			1585
+0x8a09d2	10	1	0x8a09c0	MOV	native			1588
+0x8a09dc	10	1	0x8a09c0	MOV	native			1591
+0x8a09e6	10	1	0x8a09c0	MOV	native			1594
+0x8a09f0	1	3	0x8a09c0	RET	ret			1597
+0x8a0a00	5	1	0x8a0a00	MOV	native			1606
+0x8a0a05	2	9	0x8a0a00	TEST	native			1609
+0x8a0a07	2	1	0x8a0a00	JZ	branch	0x8a0a12		1612
+0x8a0a09	1	3	0x8a0a00	PUSH	native			1615
+0x8a0a0a	5	3	0x8a0a00	CALL	stop	0x694fc6	call-thunk	1618
+0x8a0a0f	3	9	0x8a0a00	ADD	native			1621
+0x8a0a12	10	1	0x8a0a00	MOV	native			1624
+0x8a0a1c	10	1	0x8a0a00	MOV	native			1627
+0x8a0a26	10	1	0x8a0a00	MOV	native			1630
+0x8a0a30	1	3	0x8a0a00	RET	ret			1633
+0x8a0a40	5	1		MOV	native			1641
+0x8a0a45	2	9		TEST	native			1644
+0x8a0a47	2	1		JZ	branch	0x8a0a52		1647
+0x8a0a49	1	3		PUSH	native			1650
+0x8a0a4a	5	3		CALL	stop	0x694fc6	call-thunk	1653
+0x8a0a4f	3	9		ADD	native			1656
+0x8a0a52	10	1		MOV	native			1659
+0x8a0a5c	10	1		MOV	native			1662
+0x8a0a66	10	1		MOV	native			1665
+0x8a0a70	1	3		RET	ret			1668
+0x8a0a80	5	1	0x8a0a80	MOV	native			1677
+0x8a0a85	2	9	0x8a0a80	TEST	native			1680
+0x8a0a87	2	1	0x8a0a80	JZ	branch	0x8a0a92		1683
+0x8a0a89	1	3	0x8a0a80	PUSH	native			1686
+0x8a0a8a	5	3	0x8a0a80	CALL	stop	0x694fc6	call-thunk	1689
+0x8a0a8f	3	9	0x8a0a80	ADD	native			1692
+0x8a0a92	10	1	0x8a0a80	MOV	native			1695
+0x8a0a9c	10	1	0x8a0a80	MOV	native			1698
+0x8a0aa6	10	1	0x8a0a80	MOV	native			1701
+0x8a0ab0	1	3	0x8a0a80	RET	ret			1704
+0x8a0ac0	5	1		MOV	native			1712
+0x8a0ac5	2	9		TEST	native			1715
+0x8a0ac7	2	1		JZ	branch	0x8a0ad2		1718
+0x8a0ac9	1	3		PUSH	native			1721
+0x8a0aca	5	3		CALL	stop	0x694fc6	call-thunk	1724
+0x8a0acf	3	9		ADD	native			1727
+0x8a0ad2	10	1		MOV	native			1730
+0x8a0adc	10	1		MOV	native			1733
+0x8a0ae6	10	1		MOV	native			1736
+0x8a0af0	1	3		RET	ret			1739
+0x8a0b00	1	3	0x8a0b00	PUSH	native			1748
+0x8a0b01	5	1	0x8a0b00	MOV	native			1751
+0x8a0b06	2	2	0x8a0b00	MOV	native			1754
+0x8a0b08	1	3	0x8a0b00	PUSH	native			1757
+0x8a0b09	1	3	0x8a0b00	PUSH	native			1760
+0x8a0b0a	4	2	0x8a0b00	LEA	native			1763
+0x8a0b0e	1	3	0x8a0b00	PUSH	native			1766
+0x8a0b0f	5	1	0x8a0b00	MOV	native			1769
+0x8a0b14	5	3	0x8a0b00	CALL	call	0x5d0b70		1772
+0x8a0b19	6	1	0x8a0b00	MOV	native			1775
+0x8a0b1f	1	3	0x8a0b00	PUSH	native			1778
+0x8a0b20	5	3	0x8a0b00	CALL	stop	0x694fc6	call-thunk	1781
+0x8a0b25	2	9	0x8a0b00	XOR	native			1784
+0x8a0b27	5	1	0x8a0b00	MOV	native			1787
+0x8a0b2c	5	1	0x8a0b00	MOV	native			1790
+0x8a0b31	3	9	0x8a0b00	ADD	native			1793
+0x8a0b34	1	3	0x8a0b00	RET	ret			1796
+0x8a0b40	1	3	0x8a0b40	PUSH	native			1805
+0x8a0b41	5	1	0x8a0b40	MOV	native			1808
+0x8a0b46	2	9	0x8a0b40	TEST	native			1811
+0x8a0b48	2	1	0x8a0b40	JZ	branch	0x8a0b6e		1814
+0x8a0b4a	3	2	0x8a0b40	MOV	native			1817
+0x8a0b4d	6	1	0x8a0b40	MOV	native			1820
+0x8a0b53	1	3	0x8a0b40	PUSH	native			1823
+0x8a0b54	5	3	0x8a0b40	PUSH	native			1826
+0x8a0b59	1	3	0x8a0b40	PUSH	native			1829
+0x8a0b5a	1	3	0x8a0b40	PUSH	native			1832
+0x8a0b5b	5	3	0x8a0b40	CALL	call	0x5d1c80		1835
+0x8a0b60	5	1	0x8a0b40	MOV	native			1838
+0x8a0b65	1	3	0x8a0b40	PUSH	native			1841
+0x8a0b66	5	3	0x8a0b40	CALL	stop	0x694fc6	call-thunk	1844
+0x8a0b6b	3	9	0x8a0b40	ADD	native			1847
+0x8a0b6e	10	1	0x8a0b40	MOV	native			1850
+0x8a0b78	10	1	0x8a0b40	MOV	native			1853
+0x8a0b82	10	1	0x8a0b40	MOV	native			1856
+0x8a0b8c	1	4	0x8a0b40	POP	native			1859
+0x8a0b8d	1	3	0x8a0b40	RET	ret			1862
+0x8a0b90	5	1	0x8a0b90	MOV	native			1871
+0x8a0b95	5	1	0x8a0b90	JMP	branch	0x7b28e0		1874
+0x8a0ba0	5	1	0x8a0ba0	MOV	native			1883
+0x8a0ba5	5	1	0x8a0ba0	JMP	branch	0x7b28e0		1886
+0x8a0bb0	5	1		MOV	native			1894
+0x8a0bb5	1	3		PUSH	native			1897
+0x8a0bb6	2	9		XOR	native			1900
+0x8a0bb8	2	10		CMP	native			1903
+0x8a0bba	2	1		JZ	branch	0x8a0bc5		1906
+0x8a0bbc	1	3		PUSH	native			1909
+0x8a0bbd	5	3		CALL	stop	0x694fc6	call-thunk	1912
+0x8a0bc2	3	9		ADD	native			1915
+0x8a0bc5	5	1		MOV	native			1918
+0x8a0bca	6	1		MOV	native			1921
+0x8a0bd0	6	1		MOV	native			1924
+0x8a0bd6	6	1		MOV	native			1927
+0x8a0bdc	5	3		CALL	stop	0x7dd450	call-unowned-resume	1930
+0x8a0be1	5	1		MOV	native			1933
+0x8a0be6	1	3		PUSH	native			1936
+0x8a0be7	5	3		CALL	stop	0x694fc6	call-thunk	1939
+0x8a0bec	3	9		ADD	native			1942
+0x8a0bef	6	1		MOV	native			1945
+0x8a0bf5	1	4		POP	native			1948
+0x8a0bf6	1	3		RET	ret			1951
+0x8a0c00	5	1	0x8a0c00	MOV	native			1960
+0x8a0c05	6	1	0x8a0c00	JMP	stop		indirect-or-local-branch	1963
+0x8a0c10	1	3	0x8a0c10	PUSH	native			1972
+0x8a0c11	5	1	0x8a0c10	MOV	native			1975
+0x8a0c16	2	9	0x8a0c10	TEST	native			1978
+0x8a0c18	2	1	0x8a0c10	JZ	branch	0x8a0c3e		1981
+0x8a0c1a	3	2	0x8a0c10	MOV	native			1984
+0x8a0c1d	6	1	0x8a0c10	MOV	native			1987
+0x8a0c23	1	3	0x8a0c10	PUSH	native			1990
+0x8a0c24	5	3	0x8a0c10	PUSH	native			1993
+0x8a0c29	1	3	0x8a0c10	PUSH	native			1996
+0x8a0c2a	1	3	0x8a0c10	PUSH	native			1999
+0x8a0c2b	5	3	0x8a0c10	CALL	call	0x5cbee0		2002
+0x8a0c30	5	1	0x8a0c10	MOV	native			2005
+0x8a0c35	1	3	0x8a0c10	PUSH	native			2008
+0x8a0c36	5	3	0x8a0c10	CALL	stop	0x694fc6	call-thunk	2011
+0x8a0c3b	3	9	0x8a0c10	ADD	native			2014
+0x8a0c3e	10	1	0x8a0c10	MOV	native			2017
+0x8a0c48	10	1	0x8a0c10	MOV	native			2020
+0x8a0c52	10	1	0x8a0c10	MOV	native			2023
+0x8a0c5c	1	4	0x8a0c10	POP	native			2026
+0x8a0c5d	1	3	0x8a0c10	RET	ret			2029
+0x8a0c60	1	3	0x8a0c60	PUSH	native			2038
+0x8a0c61	5	1	0x8a0c60	MOV	native			2041
+0x8a0c66	2	9	0x8a0c60	TEST	native			2044
+0x8a0c68	2	1	0x8a0c60	JZ	branch	0x8a0c8e		2047
+0x8a0c6a	3	2	0x8a0c60	MOV	native			2050
+0x8a0c6d	6	1	0x8a0c60	MOV	native			2053
+0x8a0c73	1	3	0x8a0c60	PUSH	native			2056
+0x8a0c74	5	3	0x8a0c60	PUSH	native			2059
+0x8a0c79	1	3	0x8a0c60	PUSH	native			2062
+0x8a0c7a	1	3	0x8a0c60	PUSH	native			2065
+0x8a0c7b	5	3	0x8a0c60	CALL	call	0x409c80		2068
+0x8a0c80	5	1	0x8a0c60	MOV	native			2071
+0x8a0c85	1	3	0x8a0c60	PUSH	native			2074
+0x8a0c86	5	3	0x8a0c60	CALL	stop	0x694fc6	call-thunk	2077
+0x8a0c8b	3	9	0x8a0c60	ADD	native			2080
+0x8a0c8e	10	1	0x8a0c60	MOV	native			2083
+0x8a0c98	10	1	0x8a0c60	MOV	native			2086
+0x8a0ca2	10	1	0x8a0c60	MOV	native			2089
+0x8a0cac	1	4	0x8a0c60	POP	native			2092
+0x8a0cad	1	3	0x8a0c60	RET	ret			2095
+0x8a0cb0	1	3	0x8a0cb0	PUSH	native			2104
+0x8a0cb1	5	1	0x8a0cb0	MOV	native			2107
+0x8a0cb6	2	2	0x8a0cb0	MOV	native			2110
+0x8a0cb8	1	3	0x8a0cb0	PUSH	native			2113
+0x8a0cb9	1	3	0x8a0cb0	PUSH	native			2116
+0x8a0cba	4	2	0x8a0cb0	LEA	native			2119
+0x8a0cbe	1	3	0x8a0cb0	PUSH	native			2122
+0x8a0cbf	5	1	0x8a0cb0	MOV	native			2125
+0x8a0cc4	5	3	0x8a0cb0	CALL	call	0x41de60		2128
+0x8a0cc9	6	1	0x8a0cb0	MOV	native			2131
+0x8a0ccf	1	3	0x8a0cb0	PUSH	native			2134
+0x8a0cd0	5	3	0x8a0cb0	CALL	stop	0x694fc6	call-thunk	2137
+0x8a0cd5	2	9	0x8a0cb0	XOR	native			2140
+0x8a0cd7	5	1	0x8a0cb0	MOV	native			2143
+0x8a0cdc	5	1	0x8a0cb0	MOV	native			2146
+0x8a0ce1	3	9	0x8a0cb0	ADD	native			2149
+0x8a0ce4	1	3	0x8a0cb0	RET	ret			2152
+0x8a0cf0	5	1		MOV	native			2160
+0x8a0cf5	6	1		JMP	stop		indirect-or-local-branch	2163
+0x8a0d00	5	1		MOV	native			2171
+0x8a0d05	6	1		JMP	stop		indirect-or-local-branch	2174
+0x8a0d10	5	1		MOV	native			2182
+0x8a0d15	6	1		JMP	stop		indirect-or-local-branch	2185
+0x8a0d20	5	1	0x8a0d20	MOV	native			2194
+0x8a0d25	1	3	0x8a0d20	PUSH	native			2197
+0x8a0d26	6	4	0x8a0d20	CALL	stop		import:KERNEL32.dll!CloseHandle	2200
+0x8a0d2c	1	3	0x8a0d20	RET	ret			2203
+0x8a0d30	5	1		MOV	native			2211
+0x8a0d35	6	1		JMP	stop		indirect-or-local-branch	2214
+0x8a0d40	5	1		MOV	native			2222
+0x8a0d45	6	1		JMP	stop		indirect-or-local-branch	2225
+0x8a0d50	5	1		MOV	native			2233
+0x8a0d55	6	1		JMP	stop		indirect-or-local-branch	2236
+0x8a0d60	5	1		MOV	native			2244
+0x8a0d65	6	1		JMP	stop		indirect-or-local-branch	2247
+0x8a0d70	5	1	0x8a0d70	MOV	native			2256
+0x8a0d75	2	9	0x8a0d70	TEST	native			2259
+0x8a0d77	2	1	0x8a0d70	JZ	branch	0x8a0d8f		2262
+0x8a0d79	4	17	0x8a0d70	ADD	native			2265
+0x8a0d7d	2	1	0x8a0d70	MOV	native			2268
+0x8a0d7f	3	9	0x8a0d70	ADD	native			2271
+0x8a0d82	3	11	0x8a0d70	CMP	native			2274
+0x8a0d85	2	2	0x8a0d70	JNZ	branch	0x8a0d8f		2277
+0x8a0d87	2	2	0x8a0d70	MOV	native			2280
+0x8a0d89	2	2	0x8a0d70	MOV	native			2283
+0x8a0d8b	2	3	0x8a0d70	PUSH	native			2286
+0x8a0d8d	2	4	0x8a0d70	CALL	stop		not-near-direct-call	2289
+0x8a0d8f	10	1	0x8a0d70	MOV	native			2292
+0x8a0d99	1	3	0x8a0d70	RET	ret			2295
+0x8a0da0	5	1		MOV	native			2303
+0x8a0da5	5	1		JMP	stop	0x5df3a0	out-of-body-branch	2306
+0x8a0db0	5	1		MOV	native			2314
+0x8a0db5	5	1		JMP	stop	0x5df3a0	out-of-body-branch	2317
+0x8a0dc0	5	1		MOV	native			2325
+0x8a0dc5	5	1		JMP	stop	0x5df3a0	out-of-body-branch	2328
+0x8a0dd0	5	1	0x8a0dd0	MOV	native			2337
+0x8a0dd5	2	9	0x8a0dd0	TEST	native			2340
+0x8a0dd7	2	1	0x8a0dd0	JZ	branch	0x8a0de2		2343
+0x8a0dd9	1	3	0x8a0dd0	PUSH	native			2346
+0x8a0dda	5	3	0x8a0dd0	CALL	stop	0x694fc6	call-thunk	2349
+0x8a0ddf	3	9	0x8a0dd0	ADD	native			2352
+0x8a0de2	10	1	0x8a0dd0	MOV	native			2355
+0x8a0dec	10	1	0x8a0dd0	MOV	native			2358
+0x8a0df6	10	1	0x8a0dd0	MOV	native			2361
+0x8a0e00	1	3	0x8a0dd0	RET	ret			2364
+0x8a0e10	5	1	0x8a0e10	MOV	native			2373
+0x8a0e15	1	3	0x8a0e10	PUSH	native			2376
+0x8a0e16	2	9	0x8a0e10	XOR	native			2379
+0x8a0e18	2	10	0x8a0e10	CMP	native			2382
+0x8a0e1a	2	1	0x8a0e10	JZ	branch	0x8a0e25		2385
+0x8a0e1c	1	3	0x8a0e10	PUSH	native			2388
+0x8a0e1d	5	3	0x8a0e10	CALL	stop	0x694fc6	call-thunk	2391
+0x8a0e22	3	9	0x8a0e10	ADD	native			2394
+0x8a0e25	5	1	0x8a0e10	MOV	native			2397
+0x8a0e2a	6	1	0x8a0e10	MOV	native			2400
+0x8a0e30	6	1	0x8a0e10	MOV	native			2403
+0x8a0e36	6	1	0x8a0e10	MOV	native			2406
+0x8a0e3c	5	3	0x8a0e10	CALL	call	0x5e19a0		2409
+0x8a0e41	5	1	0x8a0e10	MOV	native			2412
+0x8a0e46	1	3	0x8a0e10	PUSH	native			2415
+0x8a0e47	5	3	0x8a0e10	CALL	stop	0x694fc6	call-thunk	2418
+0x8a0e4c	3	9	0x8a0e10	ADD	native			2421
+0x8a0e4f	6	1	0x8a0e10	MOV	native			2424
+0x8a0e55	1	4	0x8a0e10	POP	native			2427
+0x8a0e56	1	3	0x8a0e10	RET	ret			2430
+0x8a0e60	5	1	0x8a0e60	MOV	native			2439
+0x8a0e65	1	3	0x8a0e60	PUSH	native			2442
+0x8a0e66	6	4	0x8a0e60	CALL	stop		import:KERNEL32.dll!CloseHandle	2445
+0x8a0e6c	1	3	0x8a0e60	RET	ret			2448
+0x8a0e70	5	1		MOV	native			2456
+0x8a0e75	2	9		TEST	native			2459
+0x8a0e77	2	1		JZ	branch	0x8a0e8f		2462
+0x8a0e79	4	17		ADD	native			2465
+0x8a0e7d	2	1		MOV	native			2468
+0x8a0e7f	3	9		ADD	native			2471
+0x8a0e82	3	11		CMP	native			2474
+0x8a0e85	2	2		JNZ	branch	0x8a0e8f		2477
+0x8a0e87	2	2		MOV	native			2480
+0x8a0e89	2	2		MOV	native			2483
+0x8a0e8b	2	3		PUSH	native			2486
+0x8a0e8d	2	4		CALL	stop		not-near-direct-call	2489
+0x8a0e8f	10	1		MOV	native			2492
+0x8a0e99	1	3		RET	ret			2495
+0x8a0ea0	5	1		MOV	native			2503
+0x8a0ea5	2	9		TEST	native			2506
+0x8a0ea7	2	1		JZ	branch	0x8a0ebf		2509
+0x8a0ea9	4	17		ADD	native			2512
+0x8a0ead	2	1		MOV	native			2515
+0x8a0eaf	3	9		ADD	native			2518
+0x8a0eb2	3	11		CMP	native			2521
+0x8a0eb5	2	2		JNZ	branch	0x8a0ebf		2524
+0x8a0eb7	2	2		MOV	native			2527
+0x8a0eb9	2	2		MOV	native			2530
+0x8a0ebb	2	3		PUSH	native			2533
+0x8a0ebd	2	4		CALL	stop		not-near-direct-call	2536
+0x8a0ebf	10	1		MOV	native			2539
+0x8a0ec9	1	3		RET	ret			2542
+0x8a0ed0	5	1	0x8a0ed0	MOV	native			2551
+0x8a0ed5	1	3	0x8a0ed0	PUSH	native			2554
+0x8a0ed6	2	9	0x8a0ed0	XOR	native			2557
+0x8a0ed8	2	10	0x8a0ed0	CMP	native			2560
+0x8a0eda	2	1	0x8a0ed0	JZ	branch	0x8a0ee5		2563
+0x8a0edc	1	3	0x8a0ed0	PUSH	native			2566
+0x8a0edd	5	3	0x8a0ed0	CALL	stop	0x694fc6	call-thunk	2569
+0x8a0ee2	3	9	0x8a0ed0	ADD	native			2572
+0x8a0ee5	5	1	0x8a0ed0	MOV	native			2575
+0x8a0eea	6	1	0x8a0ed0	MOV	native			2578
+0x8a0ef0	6	1	0x8a0ed0	MOV	native			2581
+0x8a0ef6	6	1	0x8a0ed0	MOV	native			2584
+0x8a0efc	5	3	0x8a0ed0	CALL	call	0x7dd450		2587
+0x8a0f01	5	1	0x8a0ed0	MOV	native			2590
+0x8a0f06	1	3	0x8a0ed0	PUSH	native			2593
+0x8a0f07	5	3	0x8a0ed0	CALL	stop	0x694fc6	call-thunk	2596
+0x8a0f0c	3	9	0x8a0ed0	ADD	native			2599
+0x8a0f0f	6	1	0x8a0ed0	MOV	native			2602
+0x8a0f15	1	4	0x8a0ed0	POP	native			2605
+0x8a0f16	1	3	0x8a0ed0	RET	ret			2608
+0x8a0f20	5	1	0x8a0f20	MOV	native			2617
+0x8a0f25	5	1	0x8a0f20	JMP	branch	0x7b28e0		2620
+0x8a0f30	5	1	0x8a0f30	MOV	native			2629
+0x8a0f35	6	1	0x8a0f30	JMP	stop		indirect-or-local-branch	2632
+0x8a0f40	5	1	0x8a0f40	MOV	native			2641
+0x8a0f45	5	1	0x8a0f40	JMP	branch	0x7b28e0		2644
+0x8a0f50	5	1		MOV	native			2652
+0x8a0f55	5	1		JMP	stop	0x5f6f90	out-of-body-branch	2655
+0x8a0f60	5	1		MOV	native			2663
+0x8a0f65	5	1		JMP	stop	0x5f6f90	out-of-body-branch	2666
+0x8a0f70	5	1		MOV	native			2674
+0x8a0f75	5	1		JMP	stop	0x5f6f90	out-of-body-branch	2677
+0x8a0f80	5	1		MOV	native			2685
+0x8a0f85	5	1		JMP	stop	0x5f6f90	out-of-body-branch	2688
+0x8a0f90	1	3	0x8a0f90	PUSH	native			2697
+0x8a0f91	5	1	0x8a0f90	MOV	native			2700
+0x8a0f96	2	2	0x8a0f90	MOV	native			2703
+0x8a0f98	1	3	0x8a0f90	PUSH	native			2706
+0x8a0f99	1	3	0x8a0f90	PUSH	native			2709
+0x8a0f9a	4	2	0x8a0f90	LEA	native			2712
+0x8a0f9e	1	3	0x8a0f90	PUSH	native			2715
+0x8a0f9f	5	1	0x8a0f90	MOV	native			2718
+0x8a0fa4	5	3	0x8a0f90	CALL	call	0x5f7e30		2721
+0x8a0fa9	6	1	0x8a0f90	MOV	native			2724
+0x8a0faf	1	3	0x8a0f90	PUSH	native			2727
+0x8a0fb0	5	3	0x8a0f90	CALL	stop	0x694fc6	call-thunk	2730
+0x8a0fb5	2	9	0x8a0f90	XOR	native			2733
+0x8a0fb7	5	1	0x8a0f90	MOV	native			2736
+0x8a0fbc	5	1	0x8a0f90	MOV	native			2739
+0x8a0fc1	3	9	0x8a0f90	ADD	native			2742
+0x8a0fc4	1	3	0x8a0f90	RET	ret			2745
+0x8a0fd0	5	1		MOV	native			2753
+0x8a0fd5	6	1		JMP	stop		indirect-or-local-branch	2756
+0x8a0fe0	5	1		MOV	native			2764
+0x8a0fe5	6	1		JMP	stop		indirect-or-local-branch	2767
+0x8a0ff0	5	1		MOV	native			2775
+0x8a0ff5	6	1		JMP	stop		indirect-or-local-branch	2778
+0x8a1000	5	1		MOV	native			2786
+0x8a1005	6	1		JMP	stop		indirect-or-local-branch	2789
+0x8a1010	5	1		MOV	native			2797
+0x8a1015	6	1		JMP	stop		indirect-or-local-branch	2800
+0x8a1020	5	1		MOV	native			2808
+0x8a1025	6	1		JMP	stop		indirect-or-local-branch	2811
+0x8a1030	5	1		MOV	native			2819
+0x8a1035	6	1		JMP	stop		indirect-or-local-branch	2822
+0x8a1040	5	1		MOV	native			2830
+0x8a1045	6	1		JMP	stop		indirect-or-local-branch	2833
+0x8a1050	5	1		MOV	native			2841
+0x8a1055	6	1		JMP	stop		indirect-or-local-branch	2844
+0x8a1060	5	1		MOV	native			2852
+0x8a1065	6	1		JMP	stop		indirect-or-local-branch	2855
+0x8a1070	5	1		MOV	native			2863
+0x8a1075	6	1		JMP	stop		indirect-or-local-branch	2866
+0x8a1080	5	1		MOV	native			2874
+0x8a1085	6	1		JMP	stop		indirect-or-local-branch	2877
+0x8a1090	5	1		MOV	native			2885
+0x8a1095	6	1		JMP	stop		indirect-or-local-branch	2888
+0x8a10a0	5	1		MOV	native			2896
+0x8a10a5	6	1		JMP	stop		indirect-or-local-branch	2899
+0x8a10b0	5	1		MOV	native			2907
+0x8a10b5	6	1		JMP	stop		indirect-or-local-branch	2910
+0x8a10c0	5	1		MOV	native			2918
+0x8a10c5	6	1		JMP	stop		indirect-or-local-branch	2921
+0x8a10d0	5	1		MOV	native			2929
+0x8a10d5	6	1		JMP	stop		indirect-or-local-branch	2932
+0x8a10e0	5	1		MOV	native			2940
+0x8a10e5	2	9		TEST	native			2943
+0x8a10e7	2	1		JZ	branch	0x8a10f2		2946
+0x8a10e9	1	3		PUSH	native			2949
+0x8a10ea	5	3		CALL	stop	0x694fc6	call-thunk	2952
+0x8a10ef	3	9		ADD	native			2955
+0x8a10f2	10	1		MOV	native			2958
+0x8a10fc	10	1		MOV	native			2961
+0x8a1106	10	1		MOV	native			2964
+0x8a1110	1	3		RET	ret			2967
+0x8a1120	5	1		MOV	native			2975
+0x8a1125	2	9		TEST	native			2978
+0x8a1127	2	1		JZ	branch	0x8a1132		2981
+0x8a1129	1	3		PUSH	native			2984
+0x8a112a	5	3		CALL	stop	0x694fc6	call-thunk	2987
+0x8a112f	3	9		ADD	native			2990
+0x8a1132	10	1		MOV	native			2993
+0x8a113c	10	1		MOV	native			2996
+0x8a1146	10	1		MOV	native			2999
+0x8a1150	1	3		RET	ret			3002
+0x8a1160	5	1		MOV	native			3010
+0x8a1165	2	9		TEST	native			3013
+0x8a1167	2	1		JZ	branch	0x8a1172		3016
+0x8a1169	1	3		PUSH	native			3019
+0x8a116a	5	3		CALL	stop	0x694fc6	call-thunk	3022
+0x8a116f	3	9		ADD	native			3025
+0x8a1172	10	1		MOV	native			3028
+0x8a117c	10	1		MOV	native			3031
+0x8a1186	10	1		MOV	native			3034
+0x8a1190	1	3		RET	ret			3037
+0x8a11a0	5	1		MOV	native			3045
+0x8a11a5	2	9		TEST	native			3048
+0x8a11a7	2	1		JZ	branch	0x8a11b2		3051
+0x8a11a9	1	3		PUSH	native			3054
+0x8a11aa	5	3		CALL	stop	0x694fc6	call-thunk	3057
+0x8a11af	3	9		ADD	native			3060
+0x8a11b2	10	1		MOV	native			3063
+0x8a11bc	10	1		MOV	native			3066
+0x8a11c6	10	1		MOV	native			3069
+0x8a11d0	1	3		RET	ret			3072
+0x8a11e0	5	1		MOV	native			3080
+0x8a11e5	2	9		TEST	native			3083
+0x8a11e7	2	1		JZ	branch	0x8a11f2		3086
+0x8a11e9	1	3		PUSH	native			3089
+0x8a11ea	5	3		CALL	stop	0x694fc6	call-thunk	3092
+0x8a11ef	3	9		ADD	native			3095
+0x8a11f2	10	1		MOV	native			3098
+0x8a11fc	10	1		MOV	native			3101
+0x8a1206	10	1		MOV	native			3104
+0x8a1210	1	3		RET	ret			3107
+0x8a1220	5	1		MOV	native			3115
+0x8a1225	2	9		TEST	native			3118
+0x8a1227	2	1		JZ	branch	0x8a1232		3121
+0x8a1229	1	3		PUSH	native			3124
+0x8a122a	5	3		CALL	stop	0x694fc6	call-thunk	3127
+0x8a122f	3	9		ADD	native			3130
+0x8a1232	10	1		MOV	native			3133
+0x8a123c	10	1		MOV	native			3136
+0x8a1246	10	1		MOV	native			3139
+0x8a1250	1	3		RET	ret			3142
+0x8a1260	5	1		MOV	native			3150
+0x8a1265	2	9		TEST	native			3153
+0x8a1267	2	1		JZ	branch	0x8a1272		3156
+0x8a1269	1	3		PUSH	native			3159
+0x8a126a	5	3		CALL	stop	0x694fc6	call-thunk	3162
+0x8a126f	3	9		ADD	native			3165
+0x8a1272	10	1		MOV	native			3168
+0x8a127c	10	1		MOV	native			3171
+0x8a1286	10	1		MOV	native			3174
+0x8a1290	1	3		RET	ret			3177
+0x8a12a0	5	1		MOV	native			3185
+0x8a12a5	2	9		TEST	native			3188
+0x8a12a7	2	1		JZ	branch	0x8a12b2		3191
+0x8a12a9	1	3		PUSH	native			3194
+0x8a12aa	5	3		CALL	stop	0x694fc6	call-thunk	3197
+0x8a12af	3	9		ADD	native			3200
+0x8a12b2	10	1		MOV	native			3203
+0x8a12bc	10	1		MOV	native			3206
+0x8a12c6	10	1		MOV	native			3209
+0x8a12d0	1	3		RET	ret			3212
+0x8a12e0	5	1	0x8a12e0	MOV	native			3221
+0x8a12e5	1	3	0x8a12e0	PUSH	native			3224
+0x8a12e6	2	9	0x8a12e0	XOR	native			3227
+0x8a12e8	2	10	0x8a12e0	CMP	native			3230
+0x8a12ea	2	1	0x8a12e0	JZ	branch	0x8a12f5		3233
+0x8a12ec	1	3	0x8a12e0	PUSH	native			3236
+0x8a12ed	5	3	0x8a12e0	CALL	stop	0x694fc6	call-thunk	3239
+0x8a12f2	3	9	0x8a12e0	ADD	native			3242
+0x8a12f5	5	1	0x8a12e0	MOV	native			3245
+0x8a12fa	6	1	0x8a12e0	MOV	native			3248
+0x8a1300	6	1	0x8a12e0	MOV	native			3251
+0x8a1306	6	1	0x8a12e0	MOV	native			3254
+0x8a130c	5	3	0x8a12e0	CALL	call	0x7dd450		3257
+0x8a1311	5	1	0x8a12e0	MOV	native			3260
+0x8a1316	1	3	0x8a12e0	PUSH	native			3263
+0x8a1317	5	3	0x8a12e0	CALL	stop	0x694fc6	call-thunk	3266
+0x8a131c	3	9	0x8a12e0	ADD	native			3269
+0x8a131f	6	1	0x8a12e0	MOV	native			3272
+0x8a1325	1	4	0x8a12e0	POP	native			3275
+0x8a1326	1	3	0x8a12e0	RET	ret			3278
+0x8a1330	5	1	0x8a1330	MOV	native			3287
+0x8a1335	1	3	0x8a1330	PUSH	native			3290
+0x8a1336	6	4	0x8a1330	CALL	stop		import:KERNEL32.dll!CloseHandle	3293
+0x8a133c	1	3	0x8a1330	RET	ret			3296
+0x8a1340	5	1	0x8a1340	MOV	native			3305
+0x8a1345	1	3	0x8a1340	PUSH	native			3308
+0x8a1346	6	4	0x8a1340	CALL	stop		import:KERNEL32.dll!CloseHandle	3311
+0x8a134c	1	3	0x8a1340	RET	ret			3314
+0x8a1350	5	1	0x8a1350	MOV	native			3323
+0x8a1355	1	3	0x8a1350	PUSH	native			3326
+0x8a1356	6	4	0x8a1350	CALL	stop		import:KERNEL32.dll!CloseHandle	3329
+0x8a135c	1	3	0x8a1350	RET	ret			3332
+0x8a1360	5	1		MOV	native			3340
+0x8a1365	5	1		JMP	stop	0x60b170	out-of-body-branch	3343
+0x8a1370	5	1	0x8a1370	MOV	native			3352
+0x8a1375	5	1	0x8a1370	JMP	branch	0x7b28e0		3355
+0x8a1380	5	1		MOV	native			3363
+0x8a1385	6	1		JMP	stop		indirect-or-local-branch	3366
+0x8a1390	5	1		MOV	native			3374
+0x8a1395	5	1		JMP	stop	0x60d9f0	out-of-body-branch	3377
+0x8a13a0	1	3	0x8a13a0	PUSH	native			3386
+0x8a13a1	5	1	0x8a13a0	MOV	native			3389
+0x8a13a6	2	2	0x8a13a0	MOV	native			3392
+0x8a13a8	1	3	0x8a13a0	PUSH	native			3395
+0x8a13a9	1	3	0x8a13a0	PUSH	native			3398
+0x8a13aa	4	2	0x8a13a0	LEA	native			3401
+0x8a13ae	1	3	0x8a13a0	PUSH	native			3404
+0x8a13af	5	1	0x8a13a0	MOV	native			3407
+0x8a13b4	5	3	0x8a13a0	CALL	call	0x60e770		3410
+0x8a13b9	6	1	0x8a13a0	MOV	native			3413
+0x8a13bf	1	3	0x8a13a0	PUSH	native			3416
+0x8a13c0	5	3	0x8a13a0	CALL	stop	0x694fc6	call-thunk	3419
+0x8a13c5	2	9	0x8a13a0	XOR	native			3422
+0x8a13c7	5	1	0x8a13a0	MOV	native			3425
+0x8a13cc	5	1	0x8a13a0	MOV	native			3428
+0x8a13d1	3	9	0x8a13a0	ADD	native			3431
+0x8a13d4	1	3	0x8a13a0	RET	ret			3434
+0x8a13e0	5	1	0x8a13e0	MOV	native			3443
+0x8a13e5	2	9	0x8a13e0	TEST	native			3446
+0x8a13e7	2	1	0x8a13e0	JZ	branch	0x8a13f2		3449
+0x8a13e9	1	3	0x8a13e0	PUSH	native			3452
+0x8a13ea	5	3	0x8a13e0	CALL	stop	0x694fc6	call-thunk	3455
+0x8a13ef	3	9	0x8a13e0	ADD	native			3458
+0x8a13f2	10	1	0x8a13e0	MOV	native			3461
+0x8a13fc	10	1	0x8a13e0	MOV	native			3464
+0x8a1406	10	1	0x8a13e0	MOV	native			3467
+0x8a1410	1	3	0x8a13e0	RET	ret			3470
+0x8a1420	5	1		MOV	native			3478
+0x8a1425	2	9		TEST	native			3481
+0x8a1427	2	1		JZ	branch	0x8a143a		3484
+0x8a1429	4	17		ADD	native			3487
+0x8a142d	3	2		LEA	native			3490
+0x8a1430	2	2		JNZ	branch	0x8a143a		3493
+0x8a1432	2	2		MOV	native			3496
+0x8a1434	2	2		MOV	native			3499
+0x8a1436	2	3		PUSH	native			3502
+0x8a1438	2	4		CALL	stop		not-near-direct-call	3505
+0x8a143a	10	1		MOV	native			3508
+0x8a1444	1	3		RET	ret			3511
+0x8a1450	5	1		MOV	native			3519
+0x8a1455	2	9		TEST	native			3522
+0x8a1457	2	1		JZ	branch	0x8a1462		3525
+0x8a1459	1	3		PUSH	native			3528
+0x8a145a	5	3		CALL	stop	0x694fc6	call-thunk	3531
+0x8a145f	3	9		ADD	native			3534
+0x8a1462	10	1		MOV	native			3537
+0x8a146c	10	1		MOV	native			3540
+0x8a1476	10	1		MOV	native			3543
+0x8a1480	1	3		RET	ret			3546
+0x8a1490	5	1		MOV	native			3554
+0x8a1495	2	9		TEST	native			3557
+0x8a1497	2	1		JZ	branch	0x8a14a2		3560
+0x8a1499	1	3		PUSH	native			3563
+0x8a149a	5	3		CALL	stop	0x694fc6	call-thunk	3566
+0x8a149f	3	9		ADD	native			3569
+0x8a14a2	10	1		MOV	native			3572
+0x8a14ac	10	1		MOV	native			3575
+0x8a14b6	10	1		MOV	native			3578
+0x8a14c0	1	3		RET	ret			3581
+0x8a14d0	5	1		MOV	native			3589
+0x8a14d5	2	9		TEST	native			3592
+0x8a14d7	2	1		JZ	branch	0x8a14e2		3595
+0x8a14d9	1	3		PUSH	native			3598
+0x8a14da	5	3		CALL	stop	0x694fc6	call-thunk	3601
+0x8a14df	3	9		ADD	native			3604
+0x8a14e2	10	1		MOV	native			3607
+0x8a14ec	10	1		MOV	native			3610
+0x8a14f6	10	1		MOV	native			3613
+0x8a1500	1	3		RET	ret			3616
+0x8a1510	5	1		MOV	native			3624
+0x8a1515	2	9		TEST	native			3627
+0x8a1517	2	1		JZ	branch	0x8a1522		3630
+0x8a1519	1	3		PUSH	native			3633
+0x8a151a	5	3		CALL	stop	0x694fc6	call-thunk	3636
+0x8a151f	3	9		ADD	native			3639
+0x8a1522	10	1		MOV	native			3642
+0x8a152c	10	1		MOV	native			3645
+0x8a1536	10	1		MOV	native			3648
+0x8a1540	1	3		RET	ret			3651
+0x8a1550	1	3	0x8a1550	PUSH	native			3660
+0x8a1551	5	1	0x8a1550	MOV	native			3663
+0x8a1556	2	9	0x8a1550	TEST	native			3666
+0x8a1558	2	1	0x8a1550	JZ	branch	0x8a157e		3669
+0x8a155a	3	2	0x8a1550	MOV	native			3672
+0x8a155d	6	1	0x8a1550	MOV	native			3675
+0x8a1563	1	3	0x8a1550	PUSH	native			3678
+0x8a1564	5	3	0x8a1550	PUSH	native			3681
+0x8a1569	1	3	0x8a1550	PUSH	native			3684
+0x8a156a	1	3	0x8a1550	PUSH	native			3687
+0x8a156b	5	3	0x8a1550	CALL	call	0x6150f0		3690
+0x8a1570	5	1	0x8a1550	MOV	native			3693
+0x8a1575	1	3	0x8a1550	PUSH	native			3696
+0x8a1576	5	3	0x8a1550	CALL	stop	0x694fc6	call-thunk	3699
+0x8a157b	3	9	0x8a1550	ADD	native			3702
+0x8a157e	10	1	0x8a1550	MOV	native			3705
+0x8a1588	10	1	0x8a1550	MOV	native			3708
+0x8a1592	10	1	0x8a1550	MOV	native			3711
+0x8a159c	1	4	0x8a1550	POP	native			3714
+0x8a159d	1	3	0x8a1550	RET	ret			3717
+0x8a15a0	1	3	0x8a15a0	PUSH	native			3726
+0x8a15a1	5	1	0x8a15a0	MOV	native			3729
+0x8a15a6	2	2	0x8a15a0	MOV	native			3732
+0x8a15a8	1	3	0x8a15a0	PUSH	native			3735
+0x8a15a9	1	3	0x8a15a0	PUSH	native			3738
+0x8a15aa	4	2	0x8a15a0	LEA	native			3741
+0x8a15ae	1	3	0x8a15a0	PUSH	native			3744
+0x8a15af	5	1	0x8a15a0	MOV	native			3747
+0x8a15b4	5	3	0x8a15a0	CALL	call	0x61b320		3750
+0x8a15b9	6	1	0x8a15a0	MOV	native			3753
+0x8a15bf	1	3	0x8a15a0	PUSH	native			3756
+0x8a15c0	5	3	0x8a15a0	CALL	stop	0x694fc6	call-thunk	3759
+0x8a15c5	2	9	0x8a15a0	XOR	native			3762
+0x8a15c7	5	1	0x8a15a0	MOV	native			3765
+0x8a15cc	5	1	0x8a15a0	MOV	native			3768
+0x8a15d1	3	9	0x8a15a0	ADD	native			3771
+0x8a15d4	1	3	0x8a15a0	RET	ret			3774
+0x8a15e0	5	1	0x8a15e0	MOV	native			3783
+0x8a15e5	6	1	0x8a15e0	JMP	stop		indirect-or-local-branch	3786
+0x8a15f0	10	1	0x8a15f0	MOV	native			3795
+0x8a15fa	1	3	0x8a15f0	RET	ret			3798
+0x8a1600	5	1	0x8a1600	MOV	native			3807
+0x8a1605	6	1	0x8a1600	JMP	stop		indirect-or-local-branch	3810
+0x8a1610	5	1	0x8a1610	MOV	native			3819
+0x8a1615	6	1	0x8a1610	JMP	stop		indirect-or-local-branch	3822
+0x8a1620	5	1	0x8a1620	MOV	native			3831
+0x8a1625	1	3	0x8a1620	PUSH	native			3834
+0x8a1626	6	4	0x8a1620	CALL	stop		import:KERNEL32.dll!CloseHandle	3837
+0x8a162c	1	3	0x8a1620	RET	ret			3840
+0x8a1630	5	1		MOV	native			3848
+0x8a1635	6	1		JMP	stop		indirect-or-local-branch	3851
+0x8a1640	5	1	0x8a1640	MOV	native			3860
+0x8a1645	2	9	0x8a1640	TEST	native			3863
+0x8a1647	2	1	0x8a1640	JZ	branch	0x8a1652		3866
+0x8a1649	1	3	0x8a1640	PUSH	native			3869
+0x8a164a	5	3	0x8a1640	CALL	stop	0x694fc6	call-thunk	3872
+0x8a164f	3	9	0x8a1640	ADD	native			3875
+0x8a1652	10	1	0x8a1640	MOV	native			3878
+0x8a165c	10	1	0x8a1640	MOV	native			3881
+0x8a1666	10	1	0x8a1640	MOV	native			3884
+0x8a1670	1	3	0x8a1640	RET	ret			3887
+0x8a1680	5	1		MOV	native			3895
+0x8a1685	5	1		JMP	stop	0x622f40	out-of-body-branch	3898
+0x8a1690	5	1	0x8a1690	MOV	native			3907
+0x8a1695	2	9	0x8a1690	TEST	native			3910
+0x8a1697	2	1	0x8a1690	JZ	branch	0x8a16af		3913
+0x8a1699	4	17	0x8a1690	ADD	native			3916
+0x8a169d	2	1	0x8a1690	MOV	native			3919
+0x8a169f	3	9	0x8a1690	ADD	native			3922
+0x8a16a2	3	11	0x8a1690	CMP	native			3925
+0x8a16a5	2	2	0x8a1690	JNZ	branch	0x8a16af		3928
+0x8a16a7	2	2	0x8a1690	MOV	native			3931
+0x8a16a9	2	2	0x8a1690	MOV	native			3934
+0x8a16ab	2	3	0x8a1690	PUSH	native			3937
+0x8a16ad	2	4	0x8a1690	CALL	stop		not-near-direct-call	3940
+0x8a16af	10	1	0x8a1690	MOV	native			3943
+0x8a16b9	1	3	0x8a1690	RET	ret			3946
+0x8a16c0	5	1		MOV	native			3954
+0x8a16c5	6	1		JMP	stop		indirect-or-local-branch	3957
+0x8a16d0	5	3	0x8a16d0	PUSH	native			3966
+0x8a16d5	5	3	0x8a16d0	PUSH	native			3969
+0x8a16da	2	3	0x8a16d0	PUSH	native			3972
+0x8a16dc	5	3	0x8a16d0	PUSH	native			3975
+0x8a16e1	5	3	0x8a16d0	CALL	call	0x695149		3978
+0x8a16e6	1	3	0x8a16d0	RET	ret			3981
+0x8a16f0	5	1		MOV	native			3989
+0x8a16f5	5	1		JMP	stop	0x699860	out-of-body-branch	3992
+0x8a1700	1	3	0x8a1700	PUSH	native			4001
+0x8a1701	5	1	0x8a1700	MOV	native			4004
+0x8a1706	2	2	0x8a1700	MOV	native			4007
+0x8a1708	1	3	0x8a1700	PUSH	native			4010
+0x8a1709	1	3	0x8a1700	PUSH	native			4013
+0x8a170a	4	2	0x8a1700	LEA	native			4016
+0x8a170e	1	3	0x8a1700	PUSH	native			4019
+0x8a170f	5	1	0x8a1700	MOV	native			4022
+0x8a1714	5	3	0x8a1700	CALL	call	0x62da40		4025
+0x8a1719	6	1	0x8a1700	MOV	native			4028
+0x8a171f	1	3	0x8a1700	PUSH	native			4031
+0x8a1720	5	3	0x8a1700	CALL	stop	0x694fc6	call-thunk	4034
+0x8a1725	2	9	0x8a1700	XOR	native			4037
+0x8a1727	5	1	0x8a1700	MOV	native			4040
+0x8a172c	5	1	0x8a1700	MOV	native			4043
+0x8a1731	3	9	0x8a1700	ADD	native			4046
+0x8a1734	1	3	0x8a1700	RET	ret			4049
+0x8a1740	5	1	0x8a1740	MOV	native			4058
+0x8a1745	5	1	0x8a1740	JMP	branch	0x656560		4061
+0x8a1750	5	1	0x8a1750	MOV	native			4070
+0x8a1755	5	1	0x8a1750	JMP	branch	0x657370		4073
+0x8a1760	5	1	0x8a1760	MOV	native			4082
+0x8a1765	5	1	0x8a1760	JMP	branch	0x657370		4085
+0x8a1770	5	1	0x8a1770	MOV	native			4094
+0x8a1775	5	1	0x8a1770	JMP	branch	0x657370		4097
+0x8a1780	5	1	0x8a1780	MOV	native			4106
+0x8a1785	5	1	0x8a1780	JMP	branch	0x633930		4109
+0x8a1790	5	1	0x8a1790	MOV	native			4118
+0x8a1795	5	1	0x8a1790	JMP	branch	0x633930		4121
+0x8a17a0	5	1	0x8a17a0	MOV	native			4130
+0x8a17a5	5	1	0x8a17a0	JMP	branch	0x633a90		4133
+0x8a17b0	5	1	0x8a17b0	MOV	native			4142
+0x8a17b5	5	1	0x8a17b0	JMP	branch	0x633c00		4145
+0x8a17c0	5	1	0x8a17c0	MOV	native			4154
+0x8a17c5	5	1	0x8a17c0	JMP	branch	0x633db0		4157
+0x8a17d0	5	1	0x8a17d0	MOV	native			4166
+0x8a17d5	5	1	0x8a17d0	JMP	branch	0x633330		4169
+0x8a17e0	5	1	0x8a17e0	MOV	native			4178
+0x8a17e5	5	1	0x8a17e0	JMP	branch	0x633420		4181
+0x8a17f0	5	1	0x8a17f0	MOV	native			4190
+0x8a17f5	5	1	0x8a17f0	JMP	branch	0x633ea0		4193
+0x8a1800	5	1	0x8a1800	MOV	native			4202
+0x8a1805	5	1	0x8a1800	JMP	branch	0x633f80		4205
+0x8a1810	5	1	0x8a1810	MOV	native			4214
+0x8a1815	5	1	0x8a1810	JMP	branch	0x634060		4217
+0x8a1820	5	1	0x8a1820	MOV	native			4226
+0x8a1825	5	1	0x8a1820	JMP	branch	0x634140		4229
+0x8a1830	5	1	0x8a1830	MOV	native			4238
+0x8a1835	5	1	0x8a1830	JMP	branch	0x634220		4241
+0x8a1840	5	1	0x8a1840	MOV	native			4250
+0x8a1845	5	1	0x8a1840	JMP	branch	0x634300		4253
+0x8a1850	5	1	0x8a1850	MOV	native			4262
+0x8a1855	5	1	0x8a1850	JMP	branch	0x6343e0		4265
+0x8a1860	5	1	0x8a1860	MOV	native			4274
+0x8a1865	5	1	0x8a1860	JMP	branch	0x6344c0		4277
+0x8a1870	5	1	0x8a1870	MOV	native			4286
+0x8a1875	5	1	0x8a1870	JMP	branch	0x6345a0		4289
+0x8a1880	5	1	0x8a1880	MOV	native			4298
+0x8a1885	5	1	0x8a1880	JMP	branch	0x634680		4301
+0x8a1890	5	1	0x8a1890	MOV	native			4310
+0x8a1895	5	1	0x8a1890	JMP	branch	0x634760		4313
+0x8a18a0	5	1	0x8a18a0	MOV	native			4322
+0x8a18a5	5	1	0x8a18a0	JMP	branch	0x634840		4325
+0x8a18b0	5	1	0x8a18b0	MOV	native			4334
+0x8a18b5	5	1	0x8a18b0	JMP	branch	0x6349c0		4337
+0x8a18c0	5	1	0x8a18c0	MOV	native			4346
+0x8a18c5	5	1	0x8a18c0	JMP	branch	0x634b50		4349
+0x8a18d0	5	1	0x8a18d0	MOV	native			4358
+0x8a18d5	5	1	0x8a18d0	JMP	branch	0x634d60		4361
+0x8a18e0	5	1	0x8a18e0	MOV	native			4370
+0x8a18e5	5	1	0x8a18e0	JMP	branch	0x637040		4373
+0x8a18f0	5	1	0x8a18f0	MOV	native			4382
+0x8a18f5	5	1	0x8a18f0	JMP	branch	0x6463a0		4385
+0x8a1900	5	1	0x8a1900	MOV	native			4394
+0x8a1905	5	1	0x8a1900	JMP	branch	0x646710		4397
+0x8a1910	5	1	0x8a1910	MOV	native			4406
+0x8a1915	5	1	0x8a1910	JMP	branch	0x646c10		4409
+0x8a1920	5	1	0x8a1920	MOV	native			4418
+0x8a1925	5	1	0x8a1920	JMP	branch	0x64e290		4421
+0x8a1930	5	1	0x8a1930	MOV	native			4430
+0x8a1935	5	1	0x8a1930	JMP	branch	0x657370		4433
+0x8a1940	5	1	0x8a1940	MOV	native			4442
+0x8a1945	5	1	0x8a1940	JMP	branch	0x650140		4445
+0x8a1950	5	1	0x8a1950	MOV	native			4454
+0x8a1955	5	1	0x8a1950	JMP	branch	0x6501d0		4457
+0x8a1960	5	1		MOV	native			4465
+0x8a1965	6	1		JMP	stop		indirect-or-local-branch	4468
+0x8a1970	5	1		MOV	native			4476
+0x8a1975	6	1		JMP	stop		indirect-or-local-branch	4479
+0x8a1980	5	1	0x8a1980	MOV	native			4488
+0x8a1985	5	1	0x8a1980	JMP	branch	0x6510d0		4491
+0x8a1990	5	1	0x8a1990	MOV	native			4500
+0x8a1995	5	1	0x8a1990	JMP	branch	0x651b20		4503
+0x8a19a0	5	1	0x8a19a0	MOV	native			4512
+0x8a19a5	5	1	0x8a19a0	JMP	branch	0x657370		4515
+0x8a19b0	5	1	0x8a19b0	MOV	native			4524
+0x8a19b5	5	1	0x8a19b0	JMP	branch	0x657370		4527
+0x8a19c0	5	1	0x8a19c0	MOV	native			4536
+0x8a19c5	5	1	0x8a19c0	JMP	branch	0x657370		4539
+0x8a19d0	5	1	0x8a19d0	MOV	native			4548
+0x8a19d5	5	1	0x8a19d0	JMP	branch	0x657370		4551
+0x8a19e0	5	1	0x8a19e0	MOV	native			4560
+0x8a19e5	5	1	0x8a19e0	JMP	branch	0x657370		4563
+0x8a19f0	5	1	0x8a19f0	MOV	native			4572
+0x8a19f5	2	9	0x8a19f0	TEST	native			4575
+0x8a19f7	2	1	0x8a19f0	JZ	branch	0x8a1a02		4578
+0x8a19f9	1	3	0x8a19f0	PUSH	native			4581
+0x8a19fa	5	3	0x8a19f0	CALL	stop	0x694fc6	call-thunk	4584
+0x8a19ff	3	9	0x8a19f0	ADD	native			4587
+0x8a1a02	10	1	0x8a19f0	MOV	native			4590
+0x8a1a0c	10	1	0x8a19f0	MOV	native			4593
+0x8a1a16	10	1	0x8a19f0	MOV	native			4596
+0x8a1a20	1	3	0x8a19f0	RET	ret			4599
+0x8a1a30	5	1	0x8a1a30	MOV	native			4608
+0x8a1a35	1	3	0x8a1a30	PUSH	native			4611
+0x8a1a36	2	9	0x8a1a30	XOR	native			4614
+0x8a1a38	2	10	0x8a1a30	CMP	native			4617
+0x8a1a3a	2	1	0x8a1a30	JZ	branch	0x8a1a45		4620
+0x8a1a3c	1	3	0x8a1a30	PUSH	native			4623
+0x8a1a3d	5	3	0x8a1a30	CALL	stop	0x694fc6	call-thunk	4626
+0x8a1a42	3	9	0x8a1a30	ADD	native			4629
+0x8a1a45	5	1	0x8a1a30	MOV	native			4632
+0x8a1a4a	6	1	0x8a1a30	MOV	native			4635
+0x8a1a50	6	1	0x8a1a30	MOV	native			4638
+0x8a1a56	6	1	0x8a1a30	MOV	native			4641
+0x8a1a5c	5	3	0x8a1a30	CALL	call	0x7dd450		4644
+0x8a1a61	5	1	0x8a1a30	MOV	native			4647
+0x8a1a66	1	3	0x8a1a30	PUSH	native			4650
+0x8a1a67	5	3	0x8a1a30	CALL	stop	0x694fc6	call-thunk	4653
+0x8a1a6c	3	9	0x8a1a30	ADD	native			4656
+0x8a1a6f	6	1	0x8a1a30	MOV	native			4659
+0x8a1a75	1	4	0x8a1a30	POP	native			4662
+0x8a1a76	1	3	0x8a1a30	RET	ret			4665
+0x8a1a80	5	1	0x8a1a80	MOV	native			4674
+0x8a1a85	6	1	0x8a1a80	JMP	stop		indirect-or-local-branch	4677
+0x8a1a90	5	1	0x8a1a90	MOV	native			4686
+0x8a1a95	5	1	0x8a1a90	JMP	branch	0x657370		4689
+0x8a1aa0	5	1	0x8a1aa0	MOV	native			4698
+0x8a1aa5	5	1	0x8a1aa0	JMP	branch	0x657370		4701
+0x8a1ab0	5	1	0x8a1ab0	MOV	native			4710
+0x8a1ab5	5	1	0x8a1ab0	JMP	branch	0x657370		4713
+0x8a1ac0	5	1	0x8a1ac0	MOV	native			4722
+0x8a1ac5	5	1	0x8a1ac0	JMP	branch	0x657370		4725
+0x8a1ad0	5	1	0x8a1ad0	MOV	native			4734
+0x8a1ad5	5	1	0x8a1ad0	JMP	branch	0x657370		4737
+0x8a1ae0	5	1	0x8a1ae0	MOV	native			4746
+0x8a1ae5	5	1	0x8a1ae0	JMP	branch	0x657370		4749
+0x8a1af0	5	1	0x8a1af0	MOV	native			4758
+0x8a1af5	5	1	0x8a1af0	JMP	branch	0x657370		4761
+0x8a1b00	5	1	0x8a1b00	MOV	native			4770
+0x8a1b05	5	1	0x8a1b00	JMP	branch	0x657370		4773
+0x8a1b10	5	1	0x8a1b10	MOV	native			4782
+0x8a1b15	5	1	0x8a1b10	JMP	branch	0x657370		4785
+0x8a1b20	5	1	0x8a1b20	MOV	native			4794
+0x8a1b25	5	1	0x8a1b20	JMP	branch	0x657370		4797
+0x8a1b30	5	1	0x8a1b30	MOV	native			4806
+0x8a1b35	5	1	0x8a1b30	JMP	branch	0x657370		4809
+0x8a1b40	5	1	0x8a1b40	MOV	native			4818
+0x8a1b45	5	1	0x8a1b40	JMP	branch	0x657370		4821
+0x8a1b50	5	1	0x8a1b50	MOV	native			4830
+0x8a1b55	5	1	0x8a1b50	JMP	branch	0x657370		4833
+0x8a1b60	5	1	0x8a1b60	MOV	native			4842
+0x8a1b65	5	1	0x8a1b60	JMP	branch	0x65d1c0		4845
+0x8a1b70	5	1	0x8a1b70	MOV	native			4854
+0x8a1b75	5	1	0x8a1b70	JMP	branch	0x65d160		4857
+0x8a1b80	5	3	0x8a1b80	PUSH	native			4866
+0x8a1b85	2	3	0x8a1b80	PUSH	native			4869
+0x8a1b87	2	3	0x8a1b80	PUSH	native			4872
+0x8a1b89	5	3	0x8a1b80	PUSH	native			4875
+0x8a1b8e	5	3	0x8a1b80	CALL	call	0x695149		4878
+0x8a1b93	1	3	0x8a1b80	RET	ret			4881
+0x8a1ba0	1	3	0x8a1ba0	PUSH	native			4890
+0x8a1ba1	5	1	0x8a1ba0	MOV	native			4893
+0x8a1ba6	2	2	0x8a1ba0	MOV	native			4896
+0x8a1ba8	1	3	0x8a1ba0	PUSH	native			4899
+0x8a1ba9	1	3	0x8a1ba0	PUSH	native			4902
+0x8a1baa	4	2	0x8a1ba0	LEA	native			4905
+0x8a1bae	1	3	0x8a1ba0	PUSH	native			4908
+0x8a1baf	5	1	0x8a1ba0	MOV	native			4911
+0x8a1bb4	5	3	0x8a1ba0	CALL	call	0x6693f0		4914
+0x8a1bb9	6	1	0x8a1ba0	MOV	native			4917
+0x8a1bbf	1	3	0x8a1ba0	PUSH	native			4920
+0x8a1bc0	5	3	0x8a1ba0	CALL	stop	0x694fc6	call-thunk	4923
+0x8a1bc5	2	9	0x8a1ba0	XOR	native			4926
+0x8a1bc7	5	1	0x8a1ba0	MOV	native			4929
+0x8a1bcc	5	1	0x8a1ba0	MOV	native			4932
+0x8a1bd1	3	9	0x8a1ba0	ADD	native			4935
+0x8a1bd4	1	3	0x8a1ba0	RET	ret			4938
+0x8a1be0	1	3	0x8a1be0	PUSH	native			4947
+0x8a1be1	5	1	0x8a1be0	MOV	native			4950
+0x8a1be6	2	2	0x8a1be0	MOV	native			4953
+0x8a1be8	1	3	0x8a1be0	PUSH	native			4956
+0x8a1be9	1	3	0x8a1be0	PUSH	native			4959
+0x8a1bea	4	2	0x8a1be0	LEA	native			4962
+0x8a1bee	1	3	0x8a1be0	PUSH	native			4965
+0x8a1bef	5	1	0x8a1be0	MOV	native			4968
+0x8a1bf4	5	3	0x8a1be0	CALL	call	0x6694b0		4971
+0x8a1bf9	6	1	0x8a1be0	MOV	native			4974
+0x8a1bff	1	3	0x8a1be0	PUSH	native			4977
+0x8a1c00	5	3	0x8a1be0	CALL	stop	0x694fc6	call-thunk	4980
+0x8a1c05	2	9	0x8a1be0	XOR	native			4983
+0x8a1c07	5	1	0x8a1be0	MOV	native			4986
+0x8a1c0c	5	1	0x8a1be0	MOV	native			4989
+0x8a1c11	3	9	0x8a1be0	ADD	native			4992
+0x8a1c14	1	3	0x8a1be0	RET	ret			4995
+0x8a1c20	1	3	0x8a1c20	PUSH	native			5004
+0x8a1c21	5	1	0x8a1c20	MOV	native			5007
+0x8a1c26	2	2	0x8a1c20	MOV	native			5010
+0x8a1c28	1	3	0x8a1c20	PUSH	native			5013
+0x8a1c29	1	3	0x8a1c20	PUSH	native			5016
+0x8a1c2a	4	2	0x8a1c20	LEA	native			5019
+0x8a1c2e	1	3	0x8a1c20	PUSH	native			5022
+0x8a1c2f	5	1	0x8a1c20	MOV	native			5025
+0x8a1c34	5	3	0x8a1c20	CALL	call	0x669570		5028
+0x8a1c39	6	1	0x8a1c20	MOV	native			5031
+0x8a1c3f	1	3	0x8a1c20	PUSH	native			5034
+0x8a1c40	5	3	0x8a1c20	CALL	stop	0x694fc6	call-thunk	5037
+0x8a1c45	2	9	0x8a1c20	XOR	native			5040
+0x8a1c47	5	1	0x8a1c20	MOV	native			5043
+0x8a1c4c	5	1	0x8a1c20	MOV	native			5046
+0x8a1c51	3	9	0x8a1c20	ADD	native			5049
+0x8a1c54	1	3	0x8a1c20	RET	ret			5052
+0x8a1c60	1	3		PUSH	native			5060
+0x8a1c61	5	1		MOV	native			5063
+0x8a1c66	5	3		CALL	stop	0x666e30	call-unowned-resume	5066
+0x8a1c6b	5	1		MOV	native			5069
+0x8a1c70	2	9		XOR	native			5072
+0x8a1c72	2	10		CMP	native			5075
+0x8a1c74	2	1		JZ	branch	0x8a1c7f		5078
+0x8a1c76	1	3		PUSH	native			5081
+0x8a1c77	5	3		CALL	stop	0x694fc6	call-thunk	5084
+0x8a1c7c	3	9		ADD	native			5087
+0x8a1c7f	5	1		MOV	native			5090
+0x8a1c84	2	10		CMP	native			5093
+0x8a1c86	6	1		MOV	native			5096
+0x8a1c8c	6	1		MOV	native			5099
+0x8a1c92	6	1		MOV	native			5102
+0x8a1c98	2	1		JZ	branch	0x8a1ca3		5105
+0x8a1c9a	1	3		PUSH	native			5108
+0x8a1c9b	5	3		CALL	stop	0x694fc6	call-thunk	5111
+0x8a1ca0	3	9		ADD	native			5114
+0x8a1ca3	6	1		MOV	native			5117
+0x8a1ca9	6	1		MOV	native			5120
+0x8a1caf	6	1		MOV	native			5123
+0x8a1cb5	1	4		POP	native			5126
+0x8a1cb6	1	3		RET	ret			5129
+0x8a1cc0	1	3		PUSH	native			5137
+0x8a1cc1	5	1		MOV	native			5140
+0x8a1cc6	5	3		CALL	stop	0x666e30	call-unowned-resume	5143
+0x8a1ccb	5	1		MOV	native			5146
+0x8a1cd0	2	9		XOR	native			5149
+0x8a1cd2	2	10		CMP	native			5152
+0x8a1cd4	2	1		JZ	branch	0x8a1cdf		5155
+0x8a1cd6	1	3		PUSH	native			5158
+0x8a1cd7	5	3		CALL	stop	0x694fc6	call-thunk	5161
+0x8a1cdc	3	9		ADD	native			5164
+0x8a1cdf	5	1		MOV	native			5167
+0x8a1ce4	2	10		CMP	native			5170
+0x8a1ce6	6	1		MOV	native			5173
+0x8a1cec	6	1		MOV	native			5176
+0x8a1cf2	6	1		MOV	native			5179
+0x8a1cf8	2	1		JZ	branch	0x8a1d03		5182
+0x8a1cfa	1	3		PUSH	native			5185
+0x8a1cfb	5	3		CALL	stop	0x694fc6	call-thunk	5188
+0x8a1d00	3	9		ADD	native			5191
+0x8a1d03	6	1		MOV	native			5194
+0x8a1d09	6	1		MOV	native			5197
+0x8a1d0f	6	1		MOV	native			5200
+0x8a1d15	1	4		POP	native			5203
+0x8a1d16	1	3		RET	ret			5206
+0x8a1d20	1	3		PUSH	native			5214
+0x8a1d21	5	1		MOV	native			5217
+0x8a1d26	5	3		CALL	stop	0x666e30	call-unowned-resume	5220
+0x8a1d2b	5	1		MOV	native			5223
+0x8a1d30	2	9		XOR	native			5226
+0x8a1d32	2	10		CMP	native			5229
+0x8a1d34	2	1		JZ	branch	0x8a1d3f		5232
+0x8a1d36	1	3		PUSH	native			5235
+0x8a1d37	5	3		CALL	stop	0x694fc6	call-thunk	5238
+0x8a1d3c	3	9		ADD	native			5241
+0x8a1d3f	5	1		MOV	native			5244
+0x8a1d44	2	10		CMP	native			5247
+0x8a1d46	6	1		MOV	native			5250
+0x8a1d4c	6	1		MOV	native			5253
+0x8a1d52	6	1		MOV	native			5256
+0x8a1d58	2	1		JZ	branch	0x8a1d63		5259
+0x8a1d5a	1	3		PUSH	native			5262
+0x8a1d5b	5	3		CALL	stop	0x694fc6	call-thunk	5265
+0x8a1d60	3	9		ADD	native			5268
+0x8a1d63	6	1		MOV	native			5271
+0x8a1d69	6	1		MOV	native			5274
+0x8a1d6f	6	1		MOV	native			5277
+0x8a1d75	1	4		POP	native			5280
+0x8a1d76	1	3		RET	ret			5283
+0x8a1d80	5	1	0x8a1d80	MOV	native			5292
+0x8a1d85	5	1	0x8a1d80	JMP	branch	0x675ae0		5295
+0x8a1d90	5	1	0x8a1d90	MOV	native			5304
+0x8a1d95	5	1	0x8a1d90	JMP	branch	0x675d60		5307
+0x8a1da0	5	1	0x8a1da0	MOV	native			5316
+0x8a1da5	5	1	0x8a1da0	JMP	branch	0x676660		5319
+0x8a1db0	5	1	0x8a1db0	MOV	native			5328
+0x8a1db5	5	1	0x8a1db0	JMP	branch	0x6768e0		5331
+0x8a1dc0	5	1	0x8a1dc0	MOV	native			5340
+0x8a1dc5	5	1	0x8a1dc0	JMP	branch	0x676b60		5343
+0x8a1dd0	5	1	0x8a1dd0	MOV	native			5352
+0x8a1dd5	5	1	0x8a1dd0	JMP	branch	0x676e70		5355
+0x8a1de0	5	1	0x8a1de0	MOV	native			5364
+0x8a1de5	5	1	0x8a1de0	JMP	branch	0x676f00		5367
+0x8a1df0	5	1	0x8a1df0	MOV	native			5376
+0x8a1df5	5	1	0x8a1df0	JMP	branch	0x676f90		5379
+0x8a1e00	5	1	0x8a1e00	MOV	native			5388
+0x8a1e05	5	1	0x8a1e00	JMP	branch	0x677310		5391
+0x8a1e10	5	1	0x8a1e10	MOV	native			5400
+0x8a1e15	5	1	0x8a1e10	JMP	branch	0x6773a0		5403
+0x8a1e20	5	1	0x8a1e20	MOV	native			5412
+0x8a1e25	5	1	0x8a1e20	JMP	branch	0x677540		5415
+0x8a1e30	5	1	0x8a1e30	MOV	native			5424
+0x8a1e35	5	1	0x8a1e30	JMP	branch	0x67ac50		5427
+0x8a1e40	5	1	0x8a1e40	MOV	native			5436
+0x8a1e45	5	1	0x8a1e40	JMP	branch	0x67adf0		5439
+0x8a1e50	5	1	0x8a1e50	MOV	native			5448
+0x8a1e55	5	1	0x8a1e50	JMP	branch	0x67ad60		5451
+0x8a1e60	5	1	0x8a1e60	MOV	native			5460
+0x8a1e65	5	1	0x8a1e60	JMP	branch	0x67af80		5463
+0x8a1e70	5	1	0x8a1e70	MOV	native			5472
+0x8a1e75	5	1	0x8a1e70	JMP	branch	0x67b010		5475
+0x8a1e80	5	1	0x8a1e80	MOV	native			5484
+0x8a1e85	5	1	0x8a1e80	JMP	branch	0x67b1c0		5487
+0x8a1e90	5	1	0x8a1e90	MOV	native			5496
+0x8a1e95	5	1	0x8a1e90	JMP	branch	0x67b250		5499
+0x8a1ea0	5	1	0x8a1ea0	MOV	native			5508
+0x8a1ea5	5	1	0x8a1ea0	JMP	branch	0x67b2e0		5511
+0x8a1eb0	5	1	0x8a1eb0	MOV	native			5520
+0x8a1eb5	5	1	0x8a1eb0	JMP	branch	0x657370		5523
+0x8a1ec0	5	1	0x8a1ec0	MOV	native			5532
+0x8a1ec5	5	1	0x8a1ec0	JMP	branch	0x686550		5535
+0x8a1ed0	5	1	0x8a1ed0	MOV	native			5544
+0x8a1ed5	5	1	0x8a1ed0	JMP	branch	0x657370		5547
+0x8a1ee0	5	1	0x8a1ee0	MOV	native			5556
+0x8a1ee5	5	1	0x8a1ee0	JMP	branch	0x657370		5559
+0x8a1ef0	5	1	0x8a1ef0	MOV	native			5568
+0x8a1ef5	5	1	0x8a1ef0	JMP	branch	0x657370		5571
+0x8a1f00	5	1	0x8a1f00	MOV	native			5580
+0x8a1f05	5	1	0x8a1f00	JMP	branch	0x657370		5583
+0x8a1f10	5	1	0x8a1f10	MOV	native			5592
+0x8a1f15	5	1	0x8a1f10	JMP	branch	0x657370		5595
+0x8a1f20	5	1	0x8a1f20	MOV	native			5604
+0x8a1f25	5	1	0x8a1f20	JMP	branch	0x657370		5607
+0x8a1f30	5	1	0x8a1f30	MOV	native			5616
+0x8a1f35	5	1	0x8a1f30	JMP	branch	0x657370		5619
+0x8a1f40	5	1	0x8a1f40	MOV	native			5628
+0x8a1f45	5	1	0x8a1f40	JMP	branch	0x657370		5631
+0x8a1f50	5	1	0x8a1f50	MOV	native			5640
+0x8a1f55	5	1	0x8a1f50	JMP	branch	0x688a80		5643
+0x8a1f60	5	1	0x8a1f60	MOV	native			5652
+0x8a1f65	5	1	0x8a1f60	JMP	branch	0x68a6f0		5655
+0x8a1f70	5	1	0x8a1f70	MOV	native			5664
+0x8a1f75	5	1	0x8a1f70	JMP	branch	0x68bbd0		5667
+0x8a1f80	5	1	0x8a1f80	MOV	native			5676
+0x8a1f85	5	1	0x8a1f80	JMP	branch	0x68ce70		5679
+0x8a1f90	5	1	0x8a1f90	MOV	native			5688
+0x8a1f95	5	1	0x8a1f90	JMP	branch	0x68e640		5691
+0x8a1fa0	5	1	0x8a1fa0	MOV	native			5700
+0x8a1fa5	5	1	0x8a1fa0	JMP	branch	0x657370		5703
+0x8a1fb0	5	1	0x8a1fb0	MOV	native			5712
+0x8a1fb5	5	1	0x8a1fb0	JMP	branch	0x657370		5715
+0x8a1fc0	5	1	0x8a1fc0	MOV	native			5724
+0x8a1fc5	5	1	0x8a1fc0	JMP	branch	0x657370		5727
+0x8a1fd0	5	1	0x8a1fd0	MOV	native			5736
+0x8a1fd5	5	1	0x8a1fd0	JMP	branch	0x657370		5739
+0x8a1fe0	5	1	0x8a1fe0	MOV	native			5748
+0x8a1fe5	5	1	0x8a1fe0	JMP	branch	0x657370		5751
+0x8a1ff0	5	1	0x8a1ff0	MOV	native			5760
+0x8a1ff5	5	1	0x8a1ff0	JMP	branch	0x68fbd0		5763
+0x8a2000	5	1	0x8a2000	MOV	native			5772
+0x8a2005	5	1	0x8a2000	JMP	branch	0x657370		5775
+0x8a2010	1	3	0x8a2010	PUSH	native			5784
+0x8a2011	5	1	0x8a2010	MOV	native			5787
+0x8a2016	2	2	0x8a2010	MOV	native			5790
+0x8a2018	1	3	0x8a2010	PUSH	native			5793
+0x8a2019	1	3	0x8a2010	PUSH	native			5796
+0x8a201a	4	2	0x8a2010	LEA	native			5799
+0x8a201e	1	3	0x8a2010	PUSH	native			5802
+0x8a201f	5	1	0x8a2010	MOV	native			5805
+0x8a2024	5	3	0x8a2010	CALL	call	0x6918b0		5808
+0x8a2029	6	1	0x8a2010	MOV	native			5811
+0x8a202f	1	3	0x8a2010	PUSH	native			5814
+0x8a2030	5	3	0x8a2010	CALL	stop	0x694fc6	call-thunk	5817
+0x8a2035	2	9	0x8a2010	XOR	native			5820
+0x8a2037	5	1	0x8a2010	MOV	native			5823
+0x8a203c	5	1	0x8a2010	MOV	native			5826
+0x8a2041	3	9	0x8a2010	ADD	native			5829
+0x8a2044	1	3	0x8a2010	RET	ret			5832
+0x8a2050	5	1	0x8a2050	MOV	native			5841
+0x8a2055	5	1	0x8a2050	JMP	branch	0x693490		5844
+0x8a2060	5	1	0x8a2060	MOV	native			5853
+0x8a2065	5	1	0x8a2060	JMP	branch	0x693600		5856
+0x8a2070	10	1	0x8a2070	MOV	native			5865
+0x8a207a	1	3	0x8a2070	RET	ret			5868
+0x8a2080	5	1		MOV	native			5876
+0x8a2085	2	9		TEST	native			5879
+0x8a2087	2	1		JZ	branch	0x8a2092		5882
+0x8a2089	1	3		PUSH	native			5885
+0x8a208a	5	3		CALL	stop	0x694fc6	call-thunk	5888
+0x8a208f	3	9		ADD	native			5891
+0x8a2092	10	1		MOV	native			5894
+0x8a209c	10	1		MOV	native			5897
+0x8a20a6	10	1		MOV	native			5900
+0x8a20b0	1	3		RET	ret			5903
+0x8a20c0	5	1	0x8a20c0	MOV	native			5912
+0x8a20c5	2	9	0x8a20c0	TEST	native			5915
+0x8a20c7	2	1	0x8a20c0	JZ	branch	0x8a20d2		5918
+0x8a20c9	1	3	0x8a20c0	PUSH	native			5921
+0x8a20ca	5	3	0x8a20c0	CALL	stop	0x694fc6	call-thunk	5924
+0x8a20cf	3	9	0x8a20c0	ADD	native			5927
+0x8a20d2	10	1	0x8a20c0	MOV	native			5930
+0x8a20dc	10	1	0x8a20c0	MOV	native			5933
+0x8a20e6	10	1	0x8a20c0	MOV	native			5936
+0x8a20f0	1	3	0x8a20c0	RET	ret			5939
+0x8a2100	5	1	0x8a2100	MOV	native			5948
+0x8a2105	5	1	0x8a2100	JMP	branch	0x657370		5951
+0x8a2110	5	1	0x8a2110	MOV	native			5960
+0x8a2115	5	1	0x8a2110	JMP	branch	0x657370		5963
+0x8a2120	5	1	0x8a2120	MOV	native			5972
+0x8a2125	5	1	0x8a2120	JMP	branch	0x657370		5975
+0x8a2130	5	1	0x8a2130	MOV	native			5984
+0x8a2135	5	1	0x8a2130	JMP	branch	0x657370		5987
+0x8a2140	5	1	0x8a2140	MOV	native			5996
+0x8a2145	5	1	0x8a2140	JMP	branch	0x657370		5999
+0x8a2150	5	1	0x8a2150	MOV	native			6008
+0x8a2155	5	1	0x8a2150	JMP	branch	0x657370		6011
+0x8a2160	5	1	0x8a2160	MOV	native			6020
+0x8a2165	5	1	0x8a2160	JMP	branch	0x657370		6023
+0x8a2170	5	1	0x8a2170	MOV	native			6032
+0x8a2175	5	1	0x8a2170	JMP	branch	0x657370		6035
+0x8a2180	5	1	0x8a2180	MOV	native			6044
+0x8a2185	5	1	0x8a2180	JMP	branch	0x657370		6047
+0x8a2190	5	1	0x8a2190	MOV	native			6056
+0x8a2195	5	1	0x8a2190	JMP	branch	0x657370		6059
+0x8a21a0	5	1	0x8a21a0	MOV	native			6068
+0x8a21a5	5	1	0x8a21a0	JMP	branch	0x657370		6071
+0x8a21b0	5	1	0x8a21b0	MOV	native			6080
+0x8a21b5	2	9	0x8a21b0	TEST	native			6083
+0x8a21b7	2	1	0x8a21b0	JZ	branch	0x8a21cf		6086
+0x8a21b9	4	17	0x8a21b0	ADD	native			6089
+0x8a21bd	2	1	0x8a21b0	MOV	native			6092
+0x8a21bf	3	9	0x8a21b0	ADD	native			6095
+0x8a21c2	3	11	0x8a21b0	CMP	native			6098
+0x8a21c5	2	2	0x8a21b0	JNZ	branch	0x8a21cf		6101
+0x8a21c7	2	2	0x8a21b0	MOV	native			6104
+0x8a21c9	2	2	0x8a21b0	MOV	native			6107
+0x8a21cb	2	3	0x8a21b0	PUSH	native			6110
+0x8a21cd	2	4	0x8a21b0	CALL	stop		not-near-direct-call	6113
+0x8a21cf	10	1	0x8a21b0	MOV	native			6116
+0x8a21d9	1	3	0x8a21b0	RET	ret			6119
+0x8a21e0	5	1	0x8a21e0	MOV	native			6128
+0x8a21e5	2	9	0x8a21e0	TEST	native			6131
+0x8a21e7	2	1	0x8a21e0	JZ	branch	0x8a21ff		6134
+0x8a21e9	4	17	0x8a21e0	ADD	native			6137
+0x8a21ed	2	1	0x8a21e0	MOV	native			6140
+0x8a21ef	3	9	0x8a21e0	ADD	native			6143
+0x8a21f2	3	11	0x8a21e0	CMP	native			6146
+0x8a21f5	2	2	0x8a21e0	JNZ	branch	0x8a21ff		6149
+0x8a21f7	2	2	0x8a21e0	MOV	native			6152
+0x8a21f9	2	2	0x8a21e0	MOV	native			6155
+0x8a21fb	2	3	0x8a21e0	PUSH	native			6158
+0x8a21fd	2	4	0x8a21e0	CALL	stop		not-near-direct-call	6161
+0x8a21ff	10	1	0x8a21e0	MOV	native			6164
+0x8a2209	1	3	0x8a21e0	RET	ret			6167
+0x8a2210	5	1		MOV	native			6175
+0x8a2215	5	1		JMP	stop	0x69cc60	out-of-body-branch	6178
+0x8a2220	5	1	0x8a2220	MOV	native			6187
+0x8a2225	5	1	0x8a2220	JMP	branch	0x657370		6190
+0x8a2230	5	1		MOV	native			6198
+0x8a2235	6	1		JMP	stop		indirect-or-local-branch	6201
+0x8a2240	5	1	0x8a2240	MOV	native			6210
+0x8a2245	5	1	0x8a2240	JMP	branch	0x6a16a0		6213
+0x8a2250	5	1		MOV	native			6221
+0x8a2255	5	1		JMP	stop	0x6a2090	out-of-body-branch	6224
+0x8a2260	5	1	0x8a2260	MOV	native			6233
+0x8a2265	5	1	0x8a2260	JMP	branch	0x7b28e0		6236
+0x8a2270	5	1	0x8a2270	MOV	native			6245
+0x8a2275	5	1	0x8a2270	JMP	branch	0x657370		6248
+0x8a2280	5	1	0x8a2280	MOV	native			6257
+0x8a2285	5	1	0x8a2280	JMP	branch	0x657370		6260
+0x8a2290	5	1	0x8a2290	MOV	native			6269
+0x8a2295	5	1	0x8a2290	JMP	branch	0x657370		6272
+0x8a22a0	5	1	0x8a22a0	MOV	native			6281
+0x8a22a5	2	9	0x8a22a0	TEST	native			6284
+0x8a22a7	2	1	0x8a22a0	JZ	branch	0x8a22bf		6287
+0x8a22a9	4	17	0x8a22a0	ADD	native			6290
+0x8a22ad	2	1	0x8a22a0	MOV	native			6293
+0x8a22af	3	9	0x8a22a0	ADD	native			6296
+0x8a22b2	3	11	0x8a22a0	CMP	native			6299
+0x8a22b5	2	2	0x8a22a0	JNZ	branch	0x8a22bf		6302
+0x8a22b7	2	2	0x8a22a0	MOV	native			6305
+0x8a22b9	2	2	0x8a22a0	MOV	native			6308
+0x8a22bb	2	3	0x8a22a0	PUSH	native			6311
+0x8a22bd	2	4	0x8a22a0	CALL	stop		not-near-direct-call	6314
+0x8a22bf	10	1	0x8a22a0	MOV	native			6317
+0x8a22c9	1	3	0x8a22a0	RET	ret			6320
+0x8a22d0	6	1	0x8a22d0	MOV	native			6329
+0x8a22d6	1	3	0x8a22d0	PUSH	native			6332
+0x8a22d7	2	9	0x8a22d0	XOR	native			6335
+0x8a22d9	2	10	0x8a22d0	CMP	native			6338
+0x8a22db	2	1	0x8a22d0	JZ	branch	0x8a2301		6341
+0x8a22dd	1	3	0x8a22d0	PUSH	native			6344
+0x8a22de	2	1	0x8a22d0	MOV	native			6347
+0x8a22e0	5	3	0x8a22d0	CALL	call	0x401ae0		6350
+0x8a22e5	3	10	0x8a22d0	CMP	native			6353
+0x8a22e8	2	2	0x8a22d0	JNZ	branch	0x8a22f8		6356
+0x8a22ea	2	10	0x8a22d0	CMP	native			6359
+0x8a22ec	2	1	0x8a22d0	JZ	branch	0x8a22f8		6362
+0x8a22ee	2	2	0x8a22d0	MOV	native			6365
+0x8a22f0	2	2	0x8a22d0	MOV	native			6368
+0x8a22f2	2	3	0x8a22d0	PUSH	native			6371
+0x8a22f4	2	1	0x8a22d0	MOV	native			6374
+0x8a22f6	2	4	0x8a22d0	CALL	stop		not-near-direct-call	6377
+0x8a22f8	1	4	0x8a22d0	POP	native			6380
+0x8a22f9	6	1	0x8a22d0	MOV	native			6383
+0x8a22ff	1	4	0x8a22d0	POP	native			6386
+0x8a2300	1	3	0x8a22d0	RET	ret			6389
+0x8a2301	6	1	0x8a22d0	MOV	native			6392
+0x8a2307	1	4	0x8a22d0	POP	native			6395
+0x8a2308	1	3	0x8a22d0	RET	ret			6398
+0x8a2310	5	1	0x8a2310	MOV	native			6407
+0x8a2315	2	9	0x8a2310	TEST	native			6410
+0x8a2317	2	1	0x8a2310	JZ	branch	0x8a2322		6413
+0x8a2319	1	3	0x8a2310	PUSH	native			6416
+0x8a231a	5	3	0x8a2310	CALL	stop	0x694fc6	call-thunk	6419
+0x8a231f	3	9	0x8a2310	ADD	native			6422
+0x8a2322	10	1	0x8a2310	MOV	native			6425
+0x8a232c	10	1	0x8a2310	MOV	native			6428
+0x8a2336	10	1	0x8a2310	MOV	native			6431
+0x8a2340	1	3	0x8a2310	RET	ret			6434
+0x8a2350	1	3		PUSH	native			6442
+0x8a2351	5	1		MOV	native			6445
+0x8a2356	5	3		CALL	stop	0x666e30	call-unowned-resume	6448
+0x8a235b	5	1		MOV	native			6451
+0x8a2360	2	9		XOR	native			6454
+0x8a2362	2	10		CMP	native			6457
+0x8a2364	2	1		JZ	branch	0x8a236f		6460
+0x8a2366	1	3		PUSH	native			6463
+0x8a2367	5	3		CALL	stop	0x694fc6	call-thunk	6466
+0x8a236c	3	9		ADD	native			6469
+0x8a236f	5	1		MOV	native			6472
+0x8a2374	2	10		CMP	native			6475
+0x8a2376	6	1		MOV	native			6478
+0x8a237c	6	1		MOV	native			6481
+0x8a2382	6	1		MOV	native			6484
+0x8a2388	2	1		JZ	branch	0x8a2393		6487
+0x8a238a	1	3		PUSH	native			6490
+0x8a238b	5	3		CALL	stop	0x694fc6	call-thunk	6493
+0x8a2390	3	9		ADD	native			6496
+0x8a2393	6	1		MOV	native			6499
+0x8a2399	6	1		MOV	native			6502
+0x8a239f	6	1		MOV	native			6505
+0x8a23a5	1	4		POP	native			6508
+0x8a23a6	1	3		RET	ret			6511
+0x8a23b0	1	3		PUSH	native			6519
+0x8a23b1	5	1		MOV	native			6522
+0x8a23b6	5	3		CALL	stop	0x666e30	call-unowned-resume	6525
+0x8a23bb	5	1		MOV	native			6528
+0x8a23c0	2	9		XOR	native			6531
+0x8a23c2	2	10		CMP	native			6534
+0x8a23c4	2	1		JZ	branch	0x8a23cf		6537
+0x8a23c6	1	3		PUSH	native			6540
+0x8a23c7	5	3		CALL	stop	0x694fc6	call-thunk	6543
+0x8a23cc	3	9		ADD	native			6546
+0x8a23cf	5	1		MOV	native			6549
+0x8a23d4	2	10		CMP	native			6552
+0x8a23d6	6	1		MOV	native			6555
+0x8a23dc	6	1		MOV	native			6558
+0x8a23e2	6	1		MOV	native			6561
+0x8a23e8	2	1		JZ	branch	0x8a23f3		6564
+0x8a23ea	1	3		PUSH	native			6567
+0x8a23eb	5	3		CALL	stop	0x694fc6	call-thunk	6570
+0x8a23f0	3	9		ADD	native			6573
+0x8a23f3	6	1		MOV	native			6576
+0x8a23f9	6	1		MOV	native			6579
+0x8a23ff	6	1		MOV	native			6582
+0x8a2405	1	4		POP	native			6585
+0x8a2406	1	3		RET	ret			6588
+0x8a2410	1	3		PUSH	native			6596
+0x8a2411	5	1		MOV	native			6599
+0x8a2416	5	3		CALL	stop	0x666e30	call-unowned-resume	6602
+0x8a241b	5	1		MOV	native			6605
+0x8a2420	2	9		XOR	native			6608
+0x8a2422	2	10		CMP	native			6611
+0x8a2424	2	1		JZ	branch	0x8a242f		6614
+0x8a2426	1	3		PUSH	native			6617
+0x8a2427	5	3		CALL	stop	0x694fc6	call-thunk	6620
+0x8a242c	3	9		ADD	native			6623
+0x8a242f	5	1		MOV	native			6626
+0x8a2434	2	10		CMP	native			6629
+0x8a2436	6	1		MOV	native			6632
+0x8a243c	6	1		MOV	native			6635
+0x8a2442	6	1		MOV	native			6638
+0x8a2448	2	1		JZ	branch	0x8a2453		6641
+0x8a244a	1	3		PUSH	native			6644
+0x8a244b	5	3		CALL	stop	0x694fc6	call-thunk	6647
+0x8a2450	3	9		ADD	native			6650
+0x8a2453	6	1		MOV	native			6653
+0x8a2459	6	1		MOV	native			6656
+0x8a245f	6	1		MOV	native			6659
+0x8a2465	1	4		POP	native			6662
+0x8a2466	1	3		RET	ret			6665
+0x8a2470	1	3		PUSH	native			6673
+0x8a2471	5	1		MOV	native			6676
+0x8a2476	5	3		CALL	stop	0x666e30	call-unowned-resume	6679
+0x8a247b	5	1		MOV	native			6682
+0x8a2480	2	9		XOR	native			6685
+0x8a2482	2	10		CMP	native			6688
+0x8a2484	2	1		JZ	branch	0x8a248f		6691
+0x8a2486	1	3		PUSH	native			6694
+0x8a2487	5	3		CALL	stop	0x694fc6	call-thunk	6697
+0x8a248c	3	9		ADD	native			6700
+0x8a248f	5	1		MOV	native			6703
+0x8a2494	2	10		CMP	native			6706
+0x8a2496	6	1		MOV	native			6709
+0x8a249c	6	1		MOV	native			6712
+0x8a24a2	6	1		MOV	native			6715
+0x8a24a8	2	1		JZ	branch	0x8a24b3		6718
+0x8a24aa	1	3		PUSH	native			6721
+0x8a24ab	5	3		CALL	stop	0x694fc6	call-thunk	6724
+0x8a24b0	3	9		ADD	native			6727
+0x8a24b3	6	1		MOV	native			6730
+0x8a24b9	6	1		MOV	native			6733
+0x8a24bf	6	1		MOV	native			6736
+0x8a24c5	1	4		POP	native			6739
+0x8a24c6	1	3		RET	ret			6742
+0x8a24d0	1	3	0x8a24d0	PUSH	native			6751
+0x8a24d1	5	1	0x8a24d0	MOV	native			6754
+0x8a24d6	2	2	0x8a24d0	MOV	native			6757
+0x8a24d8	1	3	0x8a24d0	PUSH	native			6760
+0x8a24d9	1	3	0x8a24d0	PUSH	native			6763
+0x8a24da	4	2	0x8a24d0	LEA	native			6766
+0x8a24de	1	3	0x8a24d0	PUSH	native			6769
+0x8a24df	5	1	0x8a24d0	MOV	native			6772
+0x8a24e4	5	3	0x8a24d0	CALL	call	0x6a86d0		6775
+0x8a24e9	6	1	0x8a24d0	MOV	native			6778
+0x8a24ef	1	3	0x8a24d0	PUSH	native			6781
+0x8a24f0	5	3	0x8a24d0	CALL	stop	0x694fc6	call-thunk	6784
+0x8a24f5	2	9	0x8a24d0	XOR	native			6787
+0x8a24f7	5	1	0x8a24d0	MOV	native			6790
+0x8a24fc	5	1	0x8a24d0	MOV	native			6793
+0x8a2501	3	9	0x8a24d0	ADD	native			6796
+0x8a2504	1	3	0x8a24d0	RET	ret			6799
+0x8a2510	1	3	0x8a2510	PUSH	native			6808
+0x8a2511	5	1	0x8a2510	MOV	native			6811
+0x8a2516	2	2	0x8a2510	MOV	native			6814
+0x8a2518	1	3	0x8a2510	PUSH	native			6817
+0x8a2519	1	3	0x8a2510	PUSH	native			6820
+0x8a251a	4	2	0x8a2510	LEA	native			6823
+0x8a251e	1	3	0x8a2510	PUSH	native			6826
+0x8a251f	5	1	0x8a2510	MOV	native			6829
+0x8a2524	5	3	0x8a2510	CALL	call	0x6a8790		6832
+0x8a2529	6	1	0x8a2510	MOV	native			6835
+0x8a252f	1	3	0x8a2510	PUSH	native			6838
+0x8a2530	5	3	0x8a2510	CALL	stop	0x694fc6	call-thunk	6841
+0x8a2535	2	9	0x8a2510	XOR	native			6844
+0x8a2537	5	1	0x8a2510	MOV	native			6847
+0x8a253c	5	1	0x8a2510	MOV	native			6850
+0x8a2541	3	9	0x8a2510	ADD	native			6853
+0x8a2544	1	3	0x8a2510	RET	ret			6856
+0x8a2550	1	3	0x8a2550	PUSH	native			6865
+0x8a2551	5	1	0x8a2550	MOV	native			6868
+0x8a2556	2	2	0x8a2550	MOV	native			6871
+0x8a2558	1	3	0x8a2550	PUSH	native			6874
+0x8a2559	1	3	0x8a2550	PUSH	native			6877
+0x8a255a	4	2	0x8a2550	LEA	native			6880
+0x8a255e	1	3	0x8a2550	PUSH	native			6883
+0x8a255f	5	1	0x8a2550	MOV	native			6886
+0x8a2564	5	3	0x8a2550	CALL	call	0x6a84f0		6889
+0x8a2569	6	1	0x8a2550	MOV	native			6892
+0x8a256f	1	3	0x8a2550	PUSH	native			6895
+0x8a2570	5	3	0x8a2550	CALL	stop	0x694fc6	call-thunk	6898
+0x8a2575	2	9	0x8a2550	XOR	native			6901
+0x8a2577	5	1	0x8a2550	MOV	native			6904
+0x8a257c	5	1	0x8a2550	MOV	native			6907
+0x8a2581	3	9	0x8a2550	ADD	native			6910
+0x8a2584	1	3	0x8a2550	RET	ret			6913
+0x8a2590	1	3	0x8a2590	PUSH	native			6922
+0x8a2591	5	1	0x8a2590	MOV	native			6925
+0x8a2596	2	2	0x8a2590	MOV	native			6928
+0x8a2598	1	3	0x8a2590	PUSH	native			6931
+0x8a2599	1	3	0x8a2590	PUSH	native			6934
+0x8a259a	4	2	0x8a2590	LEA	native			6937
+0x8a259e	1	3	0x8a2590	PUSH	native			6940
+0x8a259f	5	1	0x8a2590	MOV	native			6943
+0x8a25a4	5	3	0x8a2590	CALL	call	0x6a85b0		6946
+0x8a25a9	6	1	0x8a2590	MOV	native			6949
+0x8a25af	1	3	0x8a2590	PUSH	native			6952
+0x8a25b0	5	3	0x8a2590	CALL	stop	0x694fc6	call-thunk	6955
+0x8a25b5	2	9	0x8a2590	XOR	native			6958
+0x8a25b7	5	1	0x8a2590	MOV	native			6961
+0x8a25bc	5	1	0x8a2590	MOV	native			6964
+0x8a25c1	3	9	0x8a2590	ADD	native			6967
+0x8a25c4	1	3	0x8a2590	RET	ret			6970
+0x8a25d0	5	1	0x8a25d0	MOV	native			6979
+0x8a25d5	5	1	0x8a25d0	JMP	branch	0x6b0b90		6982
+0x8a25e0	5	1	0x8a25e0	MOV	native			6991
+0x8a25e5	5	1	0x8a25e0	JMP	branch	0x6b0c20		6994
+0x8a25f0	5	1		MOV	native			7002
+0x8a25f5	5	1		JMP	stop	0x6a2090	out-of-body-branch	7005
+0x8a2600	5	1	0x8a2600	MOV	native			7014
+0x8a2605	5	1	0x8a2600	JMP	branch	0x657370		7017
+0x8a2610	5	1		MOV	native			7025
+0x8a2615	2	9		TEST	native			7028
+0x8a2617	2	1		JZ	branch	0x8a262f		7031
+0x8a2619	4	17		ADD	native			7034
+0x8a261d	2	1		MOV	native			7037
+0x8a261f	3	9		ADD	native			7040
+0x8a2622	3	11		CMP	native			7043
+0x8a2625	2	2		JNZ	branch	0x8a262f		7046
+0x8a2627	2	2		MOV	native			7049
+0x8a2629	2	2		MOV	native			7052
+0x8a262b	2	3		PUSH	native			7055
+0x8a262d	2	4		CALL	stop		not-near-direct-call	7058
+0x8a262f	10	1		MOV	native			7061
+0x8a2639	1	3		RET	ret			7064
+0x8a2640	5	1	0x8a2640	MOV	native			7073
+0x8a2645	5	1	0x8a2640	JMP	branch	0x6b7ed0		7076
+0x8a2650	5	1		MOV	native			7084
+0x8a2655	5	1		JMP	stop	0x6a2090	out-of-body-branch	7087
+0x8a2660	5	1	0x8a2660	MOV	native			7096
+0x8a2665	5	1	0x8a2660	JMP	branch	0x7b28e0		7099
+0x8a2670	5	1		MOV	native			7107
+0x8a2675	6	1		JMP	stop		indirect-or-local-branch	7110
+0x8a2680	5	1	0x8a2680	MOV	native			7119
+0x8a2685	5	1	0x8a2680	JMP	branch	0x657370		7122
+0x8a2690	5	1	0x8a2690	MOV	native			7131
+0x8a2695	5	1	0x8a2690	JMP	branch	0x6ba5d0		7134
+0x8a26a0	5	1	0x8a26a0	MOV	native			7143
+0x8a26a5	5	1	0x8a26a0	JMP	branch	0x7b28e0		7146
+0x8a26b0	5	1	0x8a26b0	MOV	native			7155
+0x8a26b5	5	1	0x8a26b0	JMP	branch	0x657370		7158
+0x8a26c0	5	1	0x8a26c0	MOV	native			7167
+0x8a26c5	5	1	0x8a26c0	JMP	branch	0x6bb6f0		7170
+0x8a26d0	5	1	0x8a26d0	MOV	native			7179
+0x8a26d5	5	1	0x8a26d0	JMP	branch	0x6bb6f0		7182
+0x8a26e0	5	1	0x8a26e0	MOV	native			7191
+0x8a26e5	5	1	0x8a26e0	JMP	branch	0x6bce70		7194
+0x8a26f0	5	1		MOV	native			7202
+0x8a26f5	5	1		JMP	stop	0x6a2090	out-of-body-branch	7205
+0x8a2700	5	1	0x8a2700	MOV	native			7214
+0x8a2705	5	1	0x8a2700	JMP	branch	0x657370		7217
+0x8a2710	5	1	0x8a2710	MOV	native			7226
+0x8a2715	2	9	0x8a2710	TEST	native			7229
+0x8a2717	2	1	0x8a2710	JZ	branch	0x8a272f		7232
+0x8a2719	4	17	0x8a2710	ADD	native			7235
+0x8a271d	2	1	0x8a2710	MOV	native			7238
+0x8a271f	3	9	0x8a2710	ADD	native			7241
+0x8a2722	3	11	0x8a2710	CMP	native			7244
+0x8a2725	2	2	0x8a2710	JNZ	branch	0x8a272f		7247
+0x8a2727	2	2	0x8a2710	MOV	native			7250
+0x8a2729	2	2	0x8a2710	MOV	native			7253
+0x8a272b	2	3	0x8a2710	PUSH	native			7256
+0x8a272d	2	4	0x8a2710	CALL	stop		not-near-direct-call	7259
+0x8a272f	10	1	0x8a2710	MOV	native			7262
+0x8a2739	1	3	0x8a2710	RET	ret			7265
+0x8a2740	5	1	0x8a2740	MOV	native			7274
+0x8a2745	5	1	0x8a2740	JMP	branch	0x6be830		7277
+0x8a2750	5	1		MOV	native			7285
+0x8a2755	5	1		JMP	stop	0x6a2090	out-of-body-branch	7288
+0x8a2760	5	1	0x8a2760	MOV	native			7297
+0x8a2765	5	1	0x8a2760	JMP	branch	0x657370		7300
+0x8a2770	5	1	0x8a2770	MOV	native			7309
+0x8a2775	5	1	0x8a2770	JMP	branch	0x6c0240		7312
+0x8a2780	5	1		MOV	native			7320
+0x8a2785	5	1		JMP	stop	0x6a2090	out-of-body-branch	7323
+0x8a2790	5	1	0x8a2790	MOV	native			7332
+0x8a2795	5	1	0x8a2790	JMP	branch	0x657370		7335
+0x8a27a0	5	1	0x8a27a0	MOV	native			7344
+0x8a27a5	5	1	0x8a27a0	JMP	branch	0x6c1e20		7347
+0x8a27b0	5	1	0x8a27b0	MOV	native			7356
+0x8a27b5	5	1	0x8a27b0	JMP	branch	0x657370		7359
+0x8a27c0	5	1	0x8a27c0	MOV	native			7368
+0x8a27c5	5	1	0x8a27c0	JMP	branch	0x6c3520		7371
+0x8a27d0	5	1		MOV	native			7379
+0x8a27d5	5	1		JMP	stop	0x6a2090	out-of-body-branch	7382
+0x8a27e0	5	1	0x8a27e0	MOV	native			7391
+0x8a27e5	5	1	0x8a27e0	JMP	branch	0x657370		7394
+0x8a27f0	5	1	0x8a27f0	MOV	native			7403
+0x8a27f5	5	1	0x8a27f0	JMP	branch	0x657370		7406
+0x8a2800	5	1	0x8a2800	MOV	native			7415
+0x8a2805	5	1	0x8a2800	JMP	branch	0x6c65a0		7418
+0x8a2810	5	1	0x8a2810	MOV	native			7427
+0x8a2815	5	1	0x8a2810	JMP	branch	0x6c6860		7430
+0x8a2820	5	1		MOV	native			7438
+0x8a2825	5	1		JMP	stop	0x6c6e70	out-of-body-branch	7441
+0x8a2830	5	1	0x8a2830	MOV	native			7450
+0x8a2835	5	1	0x8a2830	JMP	branch	0x657370		7453
+0x8a2840	5	1	0x8a2840	MOV	native			7462
+0x8a2845	5	1	0x8a2840	JMP	branch	0x6c9010		7465
+0x8a2850	5	1		MOV	native			7473
+0x8a2855	5	1		JMP	stop	0x6c6e70	out-of-body-branch	7476
+0x8a2860	5	1	0x8a2860	MOV	native			7485
+0x8a2865	5	1	0x8a2860	JMP	branch	0x657370		7488
+0x8a2870	1	3	0x8a2870	PUSH	native			7497
+0x8a2871	5	1	0x8a2870	MOV	native			7500
+0x8a2876	2	2	0x8a2870	MOV	native			7503
+0x8a2878	1	3	0x8a2870	PUSH	native			7506
+0x8a2879	1	3	0x8a2870	PUSH	native			7509
+0x8a287a	4	2	0x8a2870	LEA	native			7512
+0x8a287e	1	3	0x8a2870	PUSH	native			7515
+0x8a287f	5	1	0x8a2870	MOV	native			7518
+0x8a2884	5	3	0x8a2870	CALL	call	0x6ca900		7521
+0x8a2889	6	1	0x8a2870	MOV	native			7524
+0x8a288f	1	3	0x8a2870	PUSH	native			7527
+0x8a2890	5	3	0x8a2870	CALL	stop	0x694fc6	call-thunk	7530
+0x8a2895	2	9	0x8a2870	XOR	native			7533
+0x8a2897	5	1	0x8a2870	MOV	native			7536
+0x8a289c	5	1	0x8a2870	MOV	native			7539
+0x8a28a1	3	9	0x8a2870	ADD	native			7542
+0x8a28a4	1	3	0x8a2870	RET	ret			7545
+0x8a28b0	1	3		PUSH	native			7553
+0x8a28b1	5	1		MOV	native			7556
+0x8a28b6	5	3		CALL	stop	0x666e30	call-unowned-resume	7559
+0x8a28bb	5	1		MOV	native			7562
+0x8a28c0	2	9		XOR	native			7565
+0x8a28c2	2	10		CMP	native			7568
+0x8a28c4	2	1		JZ	branch	0x8a28cf		7571
+0x8a28c6	1	3		PUSH	native			7574
+0x8a28c7	5	3		CALL	stop	0x694fc6	call-thunk	7577
+0x8a28cc	3	9		ADD	native			7580
+0x8a28cf	5	1		MOV	native			7583
+0x8a28d4	2	10		CMP	native			7586
+0x8a28d6	6	1		MOV	native			7589
+0x8a28dc	6	1		MOV	native			7592
+0x8a28e2	6	1		MOV	native			7595
+0x8a28e8	2	1		JZ	branch	0x8a28f3		7598
+0x8a28ea	1	3		PUSH	native			7601
+0x8a28eb	5	3		CALL	stop	0x694fc6	call-thunk	7604
+0x8a28f0	3	9		ADD	native			7607
+0x8a28f3	6	1		MOV	native			7610
+0x8a28f9	6	1		MOV	native			7613
+0x8a28ff	6	1		MOV	native			7616
+0x8a2905	1	4		POP	native			7619
+0x8a2906	1	3		RET	ret			7622
+0x8a2910	5	1	0x8a2910	MOV	native			7631
+0x8a2915	5	1	0x8a2910	JMP	branch	0x6cbb60		7634
+0x8a2920	5	1		MOV	native			7642
+0x8a2925	5	1		JMP	stop	0x6c6e70	out-of-body-branch	7645
+0x8a2930	5	1	0x8a2930	MOV	native			7654
+0x8a2935	5	1	0x8a2930	JMP	branch	0x657370		7657
+0x8a2940	1	3	0x8a2940	PUSH	native			7666
+0x8a2941	5	1	0x8a2940	MOV	native			7669
+0x8a2946	2	2	0x8a2940	MOV	native			7672
+0x8a2948	1	3	0x8a2940	PUSH	native			7675
+0x8a2949	1	3	0x8a2940	PUSH	native			7678
+0x8a294a	4	2	0x8a2940	LEA	native			7681
+0x8a294e	1	3	0x8a2940	PUSH	native			7684
+0x8a294f	5	1	0x8a2940	MOV	native			7687
+0x8a2954	5	3	0x8a2940	CALL	call	0x6cd860		7690
+0x8a2959	6	1	0x8a2940	MOV	native			7693
+0x8a295f	1	3	0x8a2940	PUSH	native			7696
+0x8a2960	5	3	0x8a2940	CALL	stop	0x694fc6	call-thunk	7699
+0x8a2965	2	9	0x8a2940	XOR	native			7702
+0x8a2967	5	1	0x8a2940	MOV	native			7705
+0x8a296c	5	1	0x8a2940	MOV	native			7708
+0x8a2971	3	9	0x8a2940	ADD	native			7711
+0x8a2974	1	3	0x8a2940	RET	ret			7714
+0x8a2980	1	3		PUSH	native			7722
+0x8a2981	5	1		MOV	native			7725
+0x8a2986	5	3		CALL	stop	0x666e30	call-unowned-resume	7728
+0x8a298b	5	1		MOV	native			7731
+0x8a2990	2	9		XOR	native			7734
+0x8a2992	2	10		CMP	native			7737
+0x8a2994	2	1		JZ	branch	0x8a299f		7740
+0x8a2996	1	3		PUSH	native			7743
+0x8a2997	5	3		CALL	stop	0x694fc6	call-thunk	7746
+0x8a299c	3	9		ADD	native			7749
+0x8a299f	5	1		MOV	native			7752
+0x8a29a4	2	10		CMP	native			7755
+0x8a29a6	6	1		MOV	native			7758
+0x8a29ac	6	1		MOV	native			7761
+0x8a29b2	6	1		MOV	native			7764
+0x8a29b8	2	1		JZ	branch	0x8a29c3		7767
+0x8a29ba	1	3		PUSH	native			7770
+0x8a29bb	5	3		CALL	stop	0x694fc6	call-thunk	7773
+0x8a29c0	3	9		ADD	native			7776
+0x8a29c3	6	1		MOV	native			7779
+0x8a29c9	6	1		MOV	native			7782
+0x8a29cf	6	1		MOV	native			7785
+0x8a29d5	1	4		POP	native			7788
+0x8a29d6	1	3		RET	ret			7791
+0x8a29e0	5	1	0x8a29e0	MOV	native			7800
+0x8a29e5	5	1	0x8a29e0	JMP	branch	0x6ce9e0		7803
+0x8a29f0	5	1		MOV	native			7811
+0x8a29f5	5	1		JMP	stop	0x6c6e70	out-of-body-branch	7814
+0x8a2a00	5	1	0x8a2a00	MOV	native			7823
+0x8a2a05	5	1	0x8a2a00	JMP	branch	0x657370		7826
+0x8a2a10	5	1	0x8a2a10	MOV	native			7835
+0x8a2a15	5	1	0x8a2a10	JMP	branch	0x6d1e30		7838
+0x8a2a20	5	1		MOV	native			7846
+0x8a2a25	5	1		JMP	stop	0x6a2090	out-of-body-branch	7849
+0x8a2a30	5	1	0x8a2a30	MOV	native			7858
+0x8a2a35	5	1	0x8a2a30	JMP	branch	0x657370		7861
+0x8a2a40	5	1	0x8a2a40	MOV	native			7870
+0x8a2a45	5	1	0x8a2a40	JMP	branch	0x6d4080		7873
+0x8a2a50	5	1		MOV	native			7881
+0x8a2a55	5	1		JMP	stop	0x6a2090	out-of-body-branch	7884
+0x8a2a60	5	1	0x8a2a60	MOV	native			7893
+0x8a2a65	5	1	0x8a2a60	JMP	branch	0x6d4f00		7896
+0x8a2a70	6	1		MOV	native			7904
+0x8a2a76	1	3		PUSH	native			7907
+0x8a2a77	2	9		XOR	native			7910
+0x8a2a79	2	10		CMP	native			7913
+0x8a2a7b	2	1		JZ	branch	0x8a2aa1		7916
+0x8a2a7d	1	3		PUSH	native			7919
+0x8a2a7e	2	1		MOV	native			7922
+0x8a2a80	5	3		CALL	stop	0x401ae0	call-unowned-resume	7925
+0x8a2a85	3	10		CMP	native			7928
+0x8a2a88	2	2		JNZ	branch	0x8a2a98		7931
+0x8a2a8a	2	10		CMP	native			7934
+0x8a2a8c	2	1		JZ	branch	0x8a2a98		7937
+0x8a2a8e	2	2		MOV	native			7940
+0x8a2a90	2	2		MOV	native			7943
+0x8a2a92	2	3		PUSH	native			7946
+0x8a2a94	2	1		MOV	native			7949
+0x8a2a96	2	4		CALL	stop		not-near-direct-call	7952
+0x8a2a98	1	4		POP	native			7955
+0x8a2a99	6	1		MOV	native			7958
+0x8a2a9f	1	4		POP	native			7961
+0x8a2aa0	1	3		RET	ret			7964
+0x8a2aa1	6	1		MOV	native			7967
+0x8a2aa7	1	4		POP	native			7970
+0x8a2aa8	1	3		RET	ret			7973
+0x8a2ab0	10	1		MOV	native			7981
+0x8a2aba	10	1		MOV	native			7984
+0x8a2ac4	5	1		MOV	native			7987
+0x8a2ac9	5	1		JMP	stop	0x7b3e00	out-of-body-branch	7990
+0x8a2ad0	5	1		MOV	native			7998
+0x8a2ad5	2	9		TEST	native			8001
+0x8a2ad7	2	1		JZ	branch	0x8a2aef		8004
+0x8a2ad9	4	17		ADD	native			8007
+0x8a2add	2	1		MOV	native			8010
+0x8a2adf	3	9		ADD	native			8013
+0x8a2ae2	3	11		CMP	native			8016
+0x8a2ae5	2	2		JNZ	branch	0x8a2aef		8019
+0x8a2ae7	2	2		MOV	native			8022
+0x8a2ae9	2	2		MOV	native			8025
+0x8a2aeb	2	3		PUSH	native			8028
+0x8a2aed	2	4		CALL	stop		not-near-direct-call	8031
+0x8a2aef	10	1		MOV	native			8034
+0x8a2af9	1	3		RET	ret			8037
+0x8a2b00	1	3	0x8a2b00	PUSH	native			8046
+0x8a2b01	5	1	0x8a2b00	MOV	native			8049
+0x8a2b06	2	2	0x8a2b00	MOV	native			8052
+0x8a2b08	1	3	0x8a2b00	PUSH	native			8055
+0x8a2b09	1	3	0x8a2b00	PUSH	native			8058
+0x8a2b0a	4	2	0x8a2b00	LEA	native			8061
+0x8a2b0e	1	3	0x8a2b00	PUSH	native			8064
+0x8a2b0f	5	1	0x8a2b00	MOV	native			8067
+0x8a2b14	5	3	0x8a2b00	CALL	call	0x7c0030		8070
+0x8a2b19	6	1	0x8a2b00	MOV	native			8073
+0x8a2b1f	1	3	0x8a2b00	PUSH	native			8076
+0x8a2b20	5	3	0x8a2b00	CALL	stop	0x694fc6	call-thunk	8079
+0x8a2b25	2	9	0x8a2b00	XOR	native			8082
+0x8a2b27	5	1	0x8a2b00	MOV	native			8085
+0x8a2b2c	5	1	0x8a2b00	MOV	native			8088
+0x8a2b31	3	9	0x8a2b00	ADD	native			8091
+0x8a2b34	1	3	0x8a2b00	RET	ret			8094
+0x8a2b40	5	1	0x8a2b40	MOV	native			8103
+0x8a2b45	2	9	0x8a2b40	TEST	native			8106
+0x8a2b47	2	1	0x8a2b40	JZ	branch	0x8a2b67		8109
+0x8a2b49	1	3	0x8a2b40	PUSH	native			8112
+0x8a2b4a	6	1	0x8a2b40	LEA	native			8115
+0x8a2b50	2	2	0x8a2b40	MOV	native			8118
+0x8a2b52	1	3	0x8a2b40	PUSH	native			8121
+0x8a2b53	5	3	0x8a2b40	CALL	stop	0x69501a	call-thunk	8124
+0x8a2b58	3	9	0x8a2b40	ADD	native			8127
+0x8a2b5b	2	9	0x8a2b40	TEST	native			8130
+0x8a2b5d	2	1	0x8a2b40	MOV	native			8133
+0x8a2b5f	5	1	0x8a2b40	MOV	native			8136
+0x8a2b64	2	2	0x8a2b40	JNZ	branch	0x8a2b50		8139
+0x8a2b66	1	4	0x8a2b40	POP	native			8142
+0x8a2b67	5	1	0x8a2b40	MOV	native			8145
+0x8a2b6c	1	3	0x8a2b40	PUSH	native			8148
+0x8a2b6d	6	4	0x8a2b40	CALL	stop		import:KERNEL32.dll!CloseHandle	8151
+0x8a2b73	1	3	0x8a2b40	RET	ret			8154
+0x8a2b80	5	1	0x8a2b80	MOV	native			8163
+0x8a2b85	2	9	0x8a2b80	TEST	native			8166
+0x8a2b87	2	1	0x8a2b80	JZ	branch	0x8a2ba7		8169
+0x8a2b89	1	3	0x8a2b80	PUSH	native			8172
+0x8a2b8a	6	1	0x8a2b80	LEA	native			8175
+0x8a2b90	2	2	0x8a2b80	MOV	native			8178
+0x8a2b92	1	3	0x8a2b80	PUSH	native			8181
+0x8a2b93	5	3	0x8a2b80	CALL	stop	0x69501a	call-thunk	8184
+0x8a2b98	3	9	0x8a2b80	ADD	native			8187
+0x8a2b9b	2	9	0x8a2b80	TEST	native			8190
+0x8a2b9d	2	1	0x8a2b80	MOV	native			8193
+0x8a2b9f	5	1	0x8a2b80	MOV	native			8196
+0x8a2ba4	2	2	0x8a2b80	JNZ	branch	0x8a2b90		8199
+0x8a2ba6	1	4	0x8a2b80	POP	native			8202
+0x8a2ba7	5	1	0x8a2b80	MOV	native			8205
+0x8a2bac	1	3	0x8a2b80	PUSH	native			8208
+0x8a2bad	6	4	0x8a2b80	CALL	stop		import:KERNEL32.dll!CloseHandle	8211
+0x8a2bb3	1	3	0x8a2b80	RET	ret			8214
+0x8a2bc0	5	1		MOV	native			8222
+0x8a2bc5	6	1		JMP	stop		indirect-or-local-branch	8225
+0x8a2bd0	5	1		MOV	native			8233
+0x8a2bd5	6	1		JMP	stop		indirect-or-local-branch	8236
+0x8a2be0	5	1		MOV	native			8244
+0x8a2be5	6	1		JMP	stop		indirect-or-local-branch	8247
+0x8a2bf0	5	1		MOV	native			8255
+0x8a2bf5	2	9		TEST	native			8258
+0x8a2bf7	2	1		JZ	branch	0x8a2c02		8261
+0x8a2bf9	1	3		PUSH	native			8264
+0x8a2bfa	5	3		CALL	stop	0x694fc6	call-thunk	8267
+0x8a2bff	3	9		ADD	native			8270
+0x8a2c02	10	1		MOV	native			8273
+0x8a2c0c	10	1		MOV	native			8276
+0x8a2c16	10	1		MOV	native			8279
+0x8a2c20	1	3		RET	ret			8282
+0x8a2c30	5	1		MOV	native			8290
+0x8a2c35	6	1		JMP	stop		indirect-or-local-branch	8293
+0x8a2c40	10	1	0x8a2c40	MOV	native			8302
+0x8a2c4a	1	3	0x8a2c40	RET	ret			8305
+0x8a2c50	5	1	0x8a2c50	MOV	native			8314
+0x8a2c55	5	1	0x8a2c50	JMP	branch	0x7b2840		8317
+0x8a2c60	5	1	0x8a2c60	MOV	native			8326
+0x8a2c65	5	1	0x8a2c60	JMP	branch	0x657370		8329
+0x8a2c70	5	1	0x8a2c70	MOV	native			8338
+0x8a2c75	5	1	0x8a2c70	JMP	branch	0x7d6060		8341
+0x8a2c80	5	1	0x8a2c80	MOV	native			8350
+0x8a2c85	5	1	0x8a2c80	JMP	branch	0x657370		8353
+0x8a2c90	5	1	0x8a2c90	MOV	native			8362
+0x8a2c95	5	1	0x8a2c90	JMP	branch	0x657370		8365
+0x8a2ca0	5	1	0x8a2ca0	MOV	native			8374
+0x8a2ca5	5	1	0x8a2ca0	JMP	branch	0x657370		8377
+0x8a2cb0	5	1	0x8a2cb0	MOV	native			8386
+0x8a2cb5	5	1	0x8a2cb0	JMP	branch	0x657370		8389
+0x8a2cc0	5	1	0x8a2cc0	MOV	native			8398
+0x8a2cc5	5	1	0x8a2cc0	JMP	branch	0x7d8f90		8401
+0x8a2cd0	5	1	0x8a2cd0	MOV	native			8410
+0x8a2cd5	5	1	0x8a2cd0	JMP	branch	0x657370		8413
+0x8a2ce0	5	1	0x8a2ce0	MOV	native			8422
+0x8a2ce5	5	1	0x8a2ce0	JMP	branch	0x7df2b0		8425
+0x8a2cf0	5	1	0x8a2cf0	MOV	native			8434
+0x8a2cf5	6	1	0x8a2cf0	JMP	stop		indirect-or-local-branch	8437
+0x8a2d00	5	1	0x8a2d00	MOV	native			8446
+0x8a2d05	6	1	0x8a2d00	JMP	stop		indirect-or-local-branch	8449
+0x8a2d10	5	1	0x8a2d10	MOV	native			8458
+0x8a2d15	6	1	0x8a2d10	JMP	stop		indirect-or-local-branch	8461
+0x8a2d20	5	1	0x8a2d20	MOV	native			8470
+0x8a2d25	6	1	0x8a2d20	JMP	stop		indirect-or-local-branch	8473
+0x8a2d30	5	1	0x8a2d30	MOV	native			8482
+0x8a2d35	6	1	0x8a2d30	JMP	stop		indirect-or-local-branch	8485
+0x8a2d40	5	1	0x8a2d40	MOV	native			8494
+0x8a2d45	5	1	0x8a2d40	JMP	branch	0x7e1740		8497
+0x8a2d50	5	1	0x8a2d50	MOV	native			8506
+0x8a2d55	6	1	0x8a2d50	JMP	stop		indirect-or-local-branch	8509
+0x8a2d60	5	1	0x8a2d60	MOV	native			8518
+0x8a2d65	6	1	0x8a2d60	JMP	stop		indirect-or-local-branch	8521
+0x8a2d70	5	1	0x8a2d70	MOV	native			8530
+0x8a2d75	6	1	0x8a2d70	JMP	stop		indirect-or-local-branch	8533
+0x8a2d80	5	1	0x8a2d80	MOV	native			8542
+0x8a2d85	6	1	0x8a2d80	JMP	stop		indirect-or-local-branch	8545
+0x8a2d90	5	1	0x8a2d90	MOV	native			8554
+0x8a2d95	6	1	0x8a2d90	JMP	stop		indirect-or-local-branch	8557
+0x8a2da0	5	1	0x8a2da0	MOV	native			8566
+0x8a2da5	6	1	0x8a2da0	JMP	stop		indirect-or-local-branch	8569
+0x8a2db0	5	1	0x8a2db0	MOV	native			8578
+0x8a2db5	6	1	0x8a2db0	JMP	stop		indirect-or-local-branch	8581
+0x8a2dc0	5	1	0x8a2dc0	MOV	native			8590
+0x8a2dc5	6	1	0x8a2dc0	JMP	stop		indirect-or-local-branch	8593
+0x8a2dd0	5	1	0x8a2dd0	MOV	native			8602
+0x8a2dd5	6	1	0x8a2dd0	JMP	stop		indirect-or-local-branch	8605
+0x8a2de0	5	1	0x8a2de0	MOV	native			8614
+0x8a2de5	6	1	0x8a2de0	JMP	stop		indirect-or-local-branch	8617
+0x8a2df0	5	1	0x8a2df0	MOV	native			8626
+0x8a2df5	6	1	0x8a2df0	JMP	stop		indirect-or-local-branch	8629
+0x8a2e00	5	1	0x8a2e00	MOV	native			8638
+0x8a2e05	6	1	0x8a2e00	JMP	stop		indirect-or-local-branch	8641
+0x8a2e10	5	1	0x8a2e10	MOV	native			8650
+0x8a2e15	6	1	0x8a2e10	JMP	stop		indirect-or-local-branch	8653
+0x8a2e20	5	1	0x8a2e20	MOV	native			8662
+0x8a2e25	6	1	0x8a2e20	JMP	stop		indirect-or-local-branch	8665
+0x8a2e30	5	1	0x8a2e30	MOV	native			8674
+0x8a2e35	6	1	0x8a2e30	JMP	stop		indirect-or-local-branch	8677
+0x8a2e40	5	1	0x8a2e40	MOV	native			8686
+0x8a2e45	5	1	0x8a2e40	JMP	branch	0x7e2140		8689
+0x8a2e50	5	1	0x8a2e50	MOV	native			8698
+0x8a2e55	5	1	0x8a2e50	JMP	branch	0x7e55e0		8701
+0x8a2e60	5	1	0x8a2e60	MOV	native			8710
+0x8a2e65	6	1	0x8a2e60	JMP	stop		indirect-or-local-branch	8713
+0x8a2e70	5	1	0x8a2e70	MOV	native			8722
+0x8a2e75	5	1	0x8a2e70	JMP	branch	0x657370		8725
+0x8a2e80	1	3	0x8a2e80	PUSH	native			8734
+0x8a2e81	5	1	0x8a2e80	MOV	native			8737
+0x8a2e86	2	2	0x8a2e80	MOV	native			8740
+0x8a2e88	1	3	0x8a2e80	PUSH	native			8743
+0x8a2e89	1	3	0x8a2e80	PUSH	native			8746
+0x8a2e8a	4	2	0x8a2e80	LEA	native			8749
+0x8a2e8e	1	3	0x8a2e80	PUSH	native			8752
+0x8a2e8f	5	1	0x8a2e80	MOV	native			8755
+0x8a2e94	5	3	0x8a2e80	CALL	call	0x7e74a0		8758
+0x8a2e99	6	1	0x8a2e80	MOV	native			8761
+0x8a2e9f	1	3	0x8a2e80	PUSH	native			8764
+0x8a2ea0	5	3	0x8a2e80	CALL	stop	0x694fc6	call-thunk	8767
+0x8a2ea5	2	9	0x8a2e80	XOR	native			8770
+0x8a2ea7	5	1	0x8a2e80	MOV	native			8773
+0x8a2eac	5	1	0x8a2e80	MOV	native			8776
+0x8a2eb1	3	9	0x8a2e80	ADD	native			8779
+0x8a2eb4	1	3	0x8a2e80	RET	ret			8782
+0x8a2ec0	1	3		PUSH	native			8790
+0x8a2ec1	5	1		MOV	native			8793
+0x8a2ec6	5	3		CALL	stop	0x666e30	call-unowned-resume	8796
+0x8a2ecb	5	1		MOV	native			8799
+0x8a2ed0	2	9		XOR	native			8802
+0x8a2ed2	2	10		CMP	native			8805
+0x8a2ed4	2	1		JZ	branch	0x8a2edf		8808
+0x8a2ed6	1	3		PUSH	native			8811
+0x8a2ed7	5	3		CALL	stop	0x694fc6	call-thunk	8814
+0x8a2edc	3	9		ADD	native			8817
+0x8a2edf	5	1		MOV	native			8820
+0x8a2ee4	2	10		CMP	native			8823
+0x8a2ee6	6	1		MOV	native			8826
+0x8a2eec	6	1		MOV	native			8829
+0x8a2ef2	6	1		MOV	native			8832
+0x8a2ef8	2	1		JZ	branch	0x8a2f03		8835
+0x8a2efa	1	3		PUSH	native			8838
+0x8a2efb	5	3		CALL	stop	0x694fc6	call-thunk	8841
+0x8a2f00	3	9		ADD	native			8844
+0x8a2f03	6	1		MOV	native			8847
+0x8a2f09	6	1		MOV	native			8850
+0x8a2f0f	6	1		MOV	native			8853
+0x8a2f15	1	4		POP	native			8856
+0x8a2f16	1	3		RET	ret			8859
+0x8a2f20	5	1	0x8a2f20	MOV	native			8868
+0x8a2f25	5	1	0x8a2f20	JMP	branch	0x7e9340		8871
+0x8a2f30	5	1	0x8a2f30	MOV	native			8880
+0x8a2f35	6	1	0x8a2f30	JMP	stop		indirect-or-local-branch	8883
+0x8a2f40	5	1	0x8a2f40	MOV	native			8892
+0x8a2f45	6	1	0x8a2f40	JMP	stop		indirect-or-local-branch	8895
+0x8a2f50	5	1	0x8a2f50	MOV	native			8904
+0x8a2f55	6	1	0x8a2f50	JMP	stop		indirect-or-local-branch	8907
+0x8a2f60	5	1	0x8a2f60	MOV	native			8916
+0x8a2f65	6	1	0x8a2f60	JMP	stop		indirect-or-local-branch	8919
+0x8a2f70	5	1	0x8a2f70	MOV	native			8928
+0x8a2f75	6	1	0x8a2f70	JMP	stop		indirect-or-local-branch	8931
+0x8a2f80	5	1	0x8a2f80	MOV	native			8940
+0x8a2f85	5	1	0x8a2f80	JMP	branch	0x657370		8943
+0x8a2f90	5	1	0x8a2f90	MOV	native			8952
+0x8a2f95	6	1	0x8a2f90	JMP	stop		indirect-or-local-branch	8955
+0x8a2fa0	5	1	0x8a2fa0	MOV	native			8964
+0x8a2fa5	5	1	0x8a2fa0	JMP	branch	0x7ed260		8967
+0x8a2fb0	5	1	0x8a2fb0	MOV	native			8976
+0x8a2fb5	6	1	0x8a2fb0	JMP	stop		indirect-or-local-branch	8979
+0x8a2fc0	5	1	0x8a2fc0	MOV	native			8988
+0x8a2fc5	5	1	0x8a2fc0	JMP	branch	0x657370		8991
+0x8a2fd0	5	1	0x8a2fd0	MOV	native			9000
+0x8a2fd5	5	1	0x8a2fd0	JMP	branch	0x7ef5a0		9003
+0x8a2fe0	5	1	0x8a2fe0	MOV	native			9012
+0x8a2fe5	6	1	0x8a2fe0	JMP	stop		indirect-or-local-branch	9015
+0x8a2ff0	5	1	0x8a2ff0	MOV	native			9024
+0x8a2ff5	5	1	0x8a2ff0	JMP	branch	0x657370		9027
+0x8a3000	5	1	0x8a3000	MOV	native			9036
+0x8a3005	5	1	0x8a3000	JMP	branch	0x7f17a0		9039
+0x8a3010	5	1	0x8a3010	MOV	native			9048
+0x8a3015	6	1	0x8a3010	JMP	stop		indirect-or-local-branch	9051
+0x8a3020	5	1	0x8a3020	MOV	native			9060
+0x8a3025	5	1	0x8a3020	JMP	branch	0x657370		9063
+0x8a3030	5	1	0x8a3030	MOV	native			9072
+0x8a3035	2	9	0x8a3030	TEST	native			9075
+0x8a3037	2	1	0x8a3030	JZ	branch	0x8a304f		9078
+0x8a3039	4	17	0x8a3030	ADD	native			9081
+0x8a303d	2	1	0x8a3030	MOV	native			9084
+0x8a303f	3	9	0x8a3030	ADD	native			9087
+0x8a3042	3	11	0x8a3030	CMP	native			9090
+0x8a3045	2	2	0x8a3030	JNZ	branch	0x8a304f		9093
+0x8a3047	2	2	0x8a3030	MOV	native			9096
+0x8a3049	2	2	0x8a3030	MOV	native			9099
+0x8a304b	2	3	0x8a3030	PUSH	native			9102
+0x8a304d	2	4	0x8a3030	CALL	stop		not-near-direct-call	9105
+0x8a304f	10	1	0x8a3030	MOV	native			9108
+0x8a3059	1	3	0x8a3030	RET	ret			9111
+0x8a3060	5	1	0x8a3060	MOV	native			9120
+0x8a3065	5	1	0x8a3060	JMP	branch	0x7f3350		9123
+0x8a3070	5	1	0x8a3070	MOV	native			9132
+0x8a3075	6	1	0x8a3070	JMP	stop		indirect-or-local-branch	9135
+0x8a3080	5	1	0x8a3080	MOV	native			9144
+0x8a3085	5	1	0x8a3080	JMP	branch	0x7b28e0		9147
+0x8a3090	5	1	0x8a3090	MOV	native			9156
+0x8a3095	5	1	0x8a3090	JMP	branch	0x7b28e0		9159
+0x8a30a0	5	1	0x8a30a0	MOV	native			9168
+0x8a30a5	5	1	0x8a30a0	JMP	branch	0x7b28e0		9171
+0x8a30b0	5	1	0x8a30b0	MOV	native			9180
+0x8a30b5	5	1	0x8a30b0	JMP	branch	0x657370		9183
+0x8a30c0	5	1	0x8a30c0	MOV	native			9192
+0x8a30c5	5	1	0x8a30c0	JMP	branch	0x5df3a0		9195
+0x8a30d0	5	1		MOV	native			9203
+0x8a30d5	2	9		TEST	native			9206
+0x8a30d7	2	1		JZ	branch	0x8a30ef		9209
+0x8a30d9	4	17		ADD	native			9212
+0x8a30dd	2	1		MOV	native			9215
+0x8a30df	3	9		ADD	native			9218
+0x8a30e2	3	11		CMP	native			9221
+0x8a30e5	2	2		JNZ	branch	0x8a30ef		9224
+0x8a30e7	2	2		MOV	native			9227
+0x8a30e9	2	2		MOV	native			9230
+0x8a30eb	2	3		PUSH	native			9233
+0x8a30ed	2	4		CALL	stop		not-near-direct-call	9236
+0x8a30ef	10	1		MOV	native			9239
+0x8a30f9	1	3		RET	ret			9242
+0x8a3100	1	3	0x8a3100	PUSH	native			9251
+0x8a3101	5	1	0x8a3100	MOV	native			9254
+0x8a3106	2	2	0x8a3100	MOV	native			9257
+0x8a3108	1	3	0x8a3100	PUSH	native			9260
+0x8a3109	1	3	0x8a3100	PUSH	native			9263
+0x8a310a	4	2	0x8a3100	LEA	native			9266
+0x8a310e	1	3	0x8a3100	PUSH	native			9269
+0x8a310f	5	1	0x8a3100	MOV	native			9272
+0x8a3114	5	3	0x8a3100	CALL	call	0x7f5450		9275
+0x8a3119	6	1	0x8a3100	MOV	native			9278
+0x8a311f	1	3	0x8a3100	PUSH	native			9281
+0x8a3120	5	3	0x8a3100	CALL	stop	0x694fc6	call-thunk	9284
+0x8a3125	2	9	0x8a3100	XOR	native			9287
+0x8a3127	5	1	0x8a3100	MOV	native			9290
+0x8a312c	5	1	0x8a3100	MOV	native			9293
+0x8a3131	3	9	0x8a3100	ADD	native			9296
+0x8a3134	1	3	0x8a3100	RET	ret			9299
+0x8a3140	1	3	0x8a3140	PUSH	native			9308
+0x8a3141	5	1	0x8a3140	MOV	native			9311
+0x8a3146	2	2	0x8a3140	MOV	native			9314
+0x8a3148	1	3	0x8a3140	PUSH	native			9317
+0x8a3149	1	3	0x8a3140	PUSH	native			9320
+0x8a314a	4	2	0x8a3140	LEA	native			9323
+0x8a314e	1	3	0x8a3140	PUSH	native			9326
+0x8a314f	5	1	0x8a3140	MOV	native			9329
+0x8a3154	5	3	0x8a3140	CALL	call	0x7f5510		9332
+0x8a3159	6	1	0x8a3140	MOV	native			9335
+0x8a315f	1	3	0x8a3140	PUSH	native			9338
+0x8a3160	5	3	0x8a3140	CALL	stop	0x694fc6	call-thunk	9341
+0x8a3165	2	9	0x8a3140	XOR	native			9344
+0x8a3167	5	1	0x8a3140	MOV	native			9347
+0x8a316c	5	1	0x8a3140	MOV	native			9350
+0x8a3171	3	9	0x8a3140	ADD	native			9353
+0x8a3174	1	3	0x8a3140	RET	ret			9356
+0x8a3180	1	3		PUSH	native			9364
+0x8a3181	5	1		MOV	native			9367
+0x8a3186	5	3		CALL	stop	0x666e30	call-unowned-resume	9370
+0x8a318b	5	1		MOV	native			9373
+0x8a3190	2	9		XOR	native			9376
+0x8a3192	2	10		CMP	native			9379
+0x8a3194	2	1		JZ	branch	0x8a319f		9382
+0x8a3196	1	3		PUSH	native			9385
+0x8a3197	5	3		CALL	stop	0x694fc6	call-thunk	9388
+0x8a319c	3	9		ADD	native			9391
+0x8a319f	5	1		MOV	native			9394
+0x8a31a4	2	10		CMP	native			9397
+0x8a31a6	6	1		MOV	native			9400
+0x8a31ac	6	1		MOV	native			9403
+0x8a31b2	6	1		MOV	native			9406
+0x8a31b8	2	1		JZ	branch	0x8a31c3		9409
+0x8a31ba	1	3		PUSH	native			9412
+0x8a31bb	5	3		CALL	stop	0x694fc6	call-thunk	9415
+0x8a31c0	3	9		ADD	native			9418
+0x8a31c3	6	1		MOV	native			9421
+0x8a31c9	6	1		MOV	native			9424
+0x8a31cf	6	1		MOV	native			9427
+0x8a31d5	1	4		POP	native			9430
+0x8a31d6	1	3		RET	ret			9433
+0x8a31e0	1	3		PUSH	native			9441
+0x8a31e1	5	1		MOV	native			9444
+0x8a31e6	5	3		CALL	stop	0x666e30	call-unowned-resume	9447
+0x8a31eb	5	1		MOV	native			9450
+0x8a31f0	2	9		XOR	native			9453
+0x8a31f2	2	10		CMP	native			9456
+0x8a31f4	2	1		JZ	branch	0x8a31ff		9459
+0x8a31f6	1	3		PUSH	native			9462
+0x8a31f7	5	3		CALL	stop	0x694fc6	call-thunk	9465
+0x8a31fc	3	9		ADD	native			9468
+0x8a31ff	5	1		MOV	native			9471
+0x8a3204	2	10		CMP	native			9474
+0x8a3206	6	1		MOV	native			9477
+0x8a320c	6	1		MOV	native			9480
+0x8a3212	6	1		MOV	native			9483
+0x8a3218	2	1		JZ	branch	0x8a3223		9486
+0x8a321a	1	3		PUSH	native			9489
+0x8a321b	5	3		CALL	stop	0x694fc6	call-thunk	9492
+0x8a3220	3	9		ADD	native			9495
+0x8a3223	6	1		MOV	native			9498
+0x8a3229	6	1		MOV	native			9501
+0x8a322f	6	1		MOV	native			9504
+0x8a3235	1	4		POP	native			9507
+0x8a3236	1	3		RET	ret			9510
+0x8a3240	5	1	0x8a3240	MOV	native			9519
+0x8a3245	5	1	0x8a3240	JMP	branch	0x7f7b40		9522
+0x8a3250	5	1	0x8a3250	MOV	native			9531
+0x8a3255	6	1	0x8a3250	JMP	stop		indirect-or-local-branch	9534
+0x8a3260	5	1	0x8a3260	MOV	native			9543
+0x8a3265	5	1	0x8a3260	JMP	branch	0x657370		9546
+0x8a3270	5	1	0x8a3270	MOV	native			9555
+0x8a3275	5	1	0x8a3270	JMP	branch	0x7fab50		9558
+0x8a3280	5	1	0x8a3280	MOV	native			9567
+0x8a3285	5	1	0x8a3280	JMP	branch	0x657370		9570
+0x8a3290	5	1	0x8a3290	MOV	native			9579
+0x8a3295	5	1	0x8a3290	JMP	branch	0x7fbe00		9582
+0x8a32a0	5	1		MOV	stop		import-value:MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ	9590
+0x8a32a5	1	3		PUSH	native			9593
+0x8a32a6	2	3		PUSH	native			9596
+0x8a32a8	2	3		PUSH	native			9599
+0x8a32aa	5	3		PUSH	native			9602
+0x8a32af	5	3		CALL	stop	0x695149	call-unowned-resume	9605
+0x8a32b4	1	3		RET	ret			9608
+0x8a32c0	5	1		MOV	stop		import-value:MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ	9616
+0x8a32c5	1	3		PUSH	native			9619
+0x8a32c6	2	3		PUSH	native			9622
+0x8a32c8	2	3		PUSH	native			9625
+0x8a32ca	5	3		PUSH	native			9628
+0x8a32cf	5	3		CALL	stop	0x695149	call-unowned-resume	9631
+0x8a32d4	1	3		RET	ret			9634
+0x8a32e0	5	1	0x8a32e0	MOV	native			9643
+0x8a32e5	5	1	0x8a32e0	JMP	branch	0x657370		9646
+0x8a32f0	5	1	0x8a32f0	MOV	native			9655
+0x8a32f5	5	1	0x8a32f0	JMP	branch	0x7fe1a0		9658
+0x8a3300	5	1	0x8a3300	MOV	native			9667
+0x8a3305	5	1	0x8a3300	JMP	branch	0x657370		9670
+0x8a3310	5	1	0x8a3310	MOV	native			9679
+0x8a3315	5	1	0x8a3310	JMP	branch	0x7ff380		9682
+0x8a3320	5	1	0x8a3320	MOV	native			9691
+0x8a3325	5	1	0x8a3320	JMP	branch	0x657370		9694
+0x8a3330	5	1	0x8a3330	MOV	native			9703
+0x8a3335	5	1	0x8a3330	JMP	branch	0x800780		9706
+0x8a3340	5	1	0x8a3340	MOV	native			9715
+0x8a3345	5	1	0x8a3340	JMP	branch	0x657370		9718
+0x8a3350	5	1	0x8a3350	MOV	native			9727
+0x8a3355	5	1	0x8a3350	JMP	branch	0x802520		9730
+0x8a3360	5	1	0x8a3360	MOV	native			9739
+0x8a3365	5	1	0x8a3360	JMP	branch	0x657370		9742
+0x8a3370	5	1	0x8a3370	MOV	native			9751
+0x8a3375	5	1	0x8a3370	JMP	branch	0x8037f0		9754
+0x8a3380	5	1	0x8a3380	MOV	native			9763
+0x8a3385	5	1	0x8a3380	JMP	branch	0x657370		9766
+0x8a3390	5	1	0x8a3390	MOV	native			9775
+0x8a3395	5	1	0x8a3390	JMP	branch	0x804a30		9778
+0x8a33a0	5	1	0x8a33a0	MOV	native			9787
+0x8a33a5	5	1	0x8a33a0	JMP	branch	0x657370		9790
+0x8a33b0	5	1	0x8a33b0	MOV	native			9799
+0x8a33b5	5	1	0x8a33b0	JMP	branch	0x8067f0		9802
+0x8a33c0	5	1	0x8a33c0	MOV	native			9811
+0x8a33c5	5	1	0x8a33c0	JMP	branch	0x657370		9814
+0x8a33d0	5	1	0x8a33d0	MOV	native			9823
+0x8a33d5	5	1	0x8a33d0	JMP	branch	0x807b20		9826
+0x8a33e0	5	1	0x8a33e0	MOV	native			9835
+0x8a33e5	5	1	0x8a33e0	JMP	branch	0x657370		9838
+0x8a33f0	5	1	0x8a33f0	MOV	native			9847
+0x8a33f5	5	1	0x8a33f0	JMP	branch	0x809040		9850
+0x8a3400	5	1	0x8a3400	MOV	native			9859
+0x8a3405	5	1	0x8a3400	JMP	branch	0x657370		9862
+0x8a3410	5	1	0x8a3410	MOV	native			9871
+0x8a3415	5	1	0x8a3410	JMP	branch	0x80a760		9874
+0x8a3420	5	1	0x8a3420	MOV	native			9883
+0x8a3425	5	1	0x8a3420	JMP	branch	0x657370		9886
+0x8a3430	5	1	0x8a3430	MOV	native			9895
+0x8a3435	5	1	0x8a3430	JMP	branch	0x80c100		9898
+0x8a3440	5	1	0x8a3440	MOV	native			9907
+0x8a3445	5	1	0x8a3440	JMP	branch	0x657370		9910
+0x8a3450	5	1	0x8a3450	MOV	native			9919
+0x8a3455	5	1	0x8a3450	JMP	branch	0x80daf0		9922
+0x8a3460	5	1	0x8a3460	MOV	native			9931
+0x8a3465	5	1	0x8a3460	JMP	branch	0x657370		9934
+0x8a3470	5	1	0x8a3470	MOV	native			9943
+0x8a3475	5	1	0x8a3470	JMP	branch	0x810080		9946
+0x8a3480	5	1	0x8a3480	MOV	native			9955
+0x8a3485	2	9	0x8a3480	TEST	native			9958
+0x8a3487	2	1	0x8a3480	JZ	branch	0x8a3492		9961
+0x8a3489	1	3	0x8a3480	PUSH	native			9964
+0x8a348a	5	3	0x8a3480	CALL	stop	0x694fc6	call-thunk	9967
+0x8a348f	3	9	0x8a3480	ADD	native			9970
+0x8a3492	10	1	0x8a3480	MOV	native			9973
+0x8a349c	10	1	0x8a3480	MOV	native			9976
+0x8a34a6	10	1	0x8a3480	MOV	native			9979
+0x8a34b0	1	3	0x8a3480	RET	ret			9982
+0x8a34c0	5	3	0x8a34c0	PUSH	native			9991
+0x8a34c5	2	3	0x8a34c0	PUSH	native			9994
+0x8a34c7	2	3	0x8a34c0	PUSH	native			9997
+0x8a34c9	5	3	0x8a34c0	PUSH	native			10000
+0x8a34ce	5	3	0x8a34c0	CALL	call	0x695149		10003
+0x8a34d3	1	3	0x8a34c0	RET	ret			10006
+0x8a34e0	5	1	0x8a34e0	MOV	native			10015
+0x8a34e5	5	1	0x8a34e0	JMP	branch	0x813a80		10018
+0x8a34f0	5	1	0x8a34f0	MOV	native			10027
+0x8a34f5	5	1	0x8a34f0	JMP	branch	0x657370		10030
+0x8a3500	5	1	0x8a3500	MOV	native			10039
+0x8a3505	5	1	0x8a3500	JMP	branch	0x657370		10042
+0x8a3510	5	1	0x8a3510	MOV	native			10051
+0x8a3515	5	1	0x8a3510	JMP	branch	0x657370		10054
+0x8a3520	5	1	0x8a3520	MOV	native			10063
+0x8a3525	5	1	0x8a3520	JMP	branch	0x657370		10066
+0x8a3530	5	1	0x8a3530	MOV	native			10075
+0x8a3535	5	1	0x8a3530	JMP	branch	0x657370		10078
+0x8a3540	5	1	0x8a3540	MOV	native			10087
+0x8a3545	5	1	0x8a3540	JMP	branch	0x657370		10090
+0x8a3550	5	1	0x8a3550	MOV	native			10099
+0x8a3555	5	1	0x8a3550	JMP	branch	0x657370		10102
+0x8a3560	5	1	0x8a3560	MOV	native			10111
+0x8a3565	5	1	0x8a3560	JMP	branch	0x657370		10114
+0x8a3570	5	1	0x8a3570	MOV	native			10123
+0x8a3575	5	1	0x8a3570	JMP	branch	0x657370		10126
+0x8a3580	5	1	0x8a3580	MOV	native			10135
+0x8a3585	5	1	0x8a3580	JMP	branch	0x816190		10138
+0x8a3590	5	1	0x8a3590	MOV	native			10147
+0x8a3595	5	1	0x8a3590	JMP	branch	0x8175b0		10150
+0x8a35a0	5	1	0x8a35a0	MOV	native			10159
+0x8a35a5	2	9	0x8a35a0	TEST	native			10162
+0x8a35a7	2	1	0x8a35a0	JZ	branch	0x8a35be		10165
+0x8a35a9	6	1	0x8a35a0	MOV	native			10168
+0x8a35af	2	9	0x8a35a0	SUB	native			10171
+0x8a35b1	1	3	0x8a35a0	PUSH	native			10174
+0x8a35b2	1	3	0x8a35a0	PUSH	native			10177
+0x8a35b3	5	1	0x8a35a0	MOV	native			10180
+0x8a35b8	6	4	0x8a35a0	CALL	stop		import:MSVCP80.dll!?deallocate@?$allocator@D@std@@QAEXPADI@Z	10183
+0x8a35be	10	1	0x8a35a0	MOV	native			10186
+0x8a35c8	10	1	0x8a35a0	MOV	native			10189
+0x8a35d2	10	1	0x8a35a0	MOV	native			10192
+0x8a35dc	1	3	0x8a35a0	RET	ret			10195
+0x8a35e0	5	1	0x8a35e0	MOV	native			10204
+0x8a35e5	5	1	0x8a35e0	JMP	branch	0x657370		10207
+0x8a35f0	5	1	0x8a35f0	MOV	native			10216
+0x8a35f5	2	9	0x8a35f0	TEST	native			10219
+0x8a35f7	2	1	0x8a35f0	JZ	branch	0x8a3602		10222
+0x8a35f9	1	3	0x8a35f0	PUSH	native			10225
+0x8a35fa	5	3	0x8a35f0	CALL	stop	0x694fc6	call-thunk	10228
+0x8a35ff	3	9	0x8a35f0	ADD	native			10231
+0x8a3602	5	3	0x8a35f0	PUSH	native			10234
+0x8a3607	10	1	0x8a35f0	MOV	native			10237
+0x8a3611	10	1	0x8a35f0	MOV	native			10240
+0x8a361b	10	1	0x8a35f0	MOV	native			10243
+0x8a3625	10	1	0x8a35f0	MOV	native			10246
+0x8a362f	5	3	0x8a35f0	CALL	call	0x81ddf0		10249
+0x8a3634	2	1	0x8a35f0	MOV	native			10252
+0x8a3636	5	3	0x8a35f0	CALL	call	0x81dbd0		10255
+0x8a363b	1	3	0x8a35f0	RET	ret			10258
+0x8a3640	5	1	0x8a3640	MOV	native			10267
+0x8a3645	5	1	0x8a3640	JMP	branch	0x81c890		10270
+0x8a3650	5	1		MOV	native			10278
+0x8a3655	1	3		PUSH	native			10281
+0x8a3656	2	9		XOR	native			10284
+0x8a3658	2	10		CMP	native			10287
+0x8a365a	2	1		JZ	branch	0x8a3665		10290
+0x8a365c	1	3		PUSH	native			10293
+0x8a365d	5	3		CALL	stop	0x694fc6	call-thunk	10296
+0x8a3662	3	9		ADD	native			10299
+0x8a3665	5	1		MOV	native			10302
+0x8a366a	2	10		CMP	native			10305
+0x8a366c	6	1		MOV	native			10308
+0x8a3672	6	1		MOV	native			10311
+0x8a3678	6	1		MOV	native			10314
+0x8a367e	2	1		JZ	branch	0x8a3689		10317
+0x8a3680	1	3		PUSH	native			10320
+0x8a3681	5	3		CALL	stop	0x694fc6	call-thunk	10323
+0x8a3686	3	9		ADD	native			10326
+0x8a3689	6	1		MOV	native			10329
+0x8a368f	6	1		MOV	native			10332
+0x8a3695	6	1		MOV	native			10335
+0x8a369b	1	4		POP	native			10338
+0x8a369c	1	3		RET	ret			10341
+0x8a36a0	5	1	0x8a36a0	MOV	native			10350
+0x8a36a5	5	1	0x8a36a0	JMP	branch	0x81eed0		10353
+0x8a36b0	5	1	0x8a36b0	MOV	native			10362
+0x8a36b5	5	1	0x8a36b0	JMP	branch	0x821220		10365
+0x8a36c0	5	1	0x8a36c0	MOV	native			10374
+0x8a36c5	5	1	0x8a36c0	JMP	branch	0x657370		10377
+0x8a36d0	5	1	0x8a36d0	MOV	native			10386
+0x8a36d5	5	1	0x8a36d0	JMP	branch	0x823800		10389
+0x8a36e0	5	1	0x8a36e0	MOV	native			10398
+0x8a36e5	5	1	0x8a36e0	JMP	branch	0x657370		10401
+0x8a36f0	5	1	0x8a36f0	MOV	native			10410
+0x8a36f5	5	1	0x8a36f0	JMP	branch	0x826320		10413
+0x8a3700	5	1	0x8a3700	MOV	native			10422
+0x8a3705	5	1	0x8a3700	JMP	branch	0x657370		10425
+0x8a3710	5	1	0x8a3710	MOV	native			10434
+0x8a3715	5	1	0x8a3710	JMP	branch	0x827d10		10437
+0x8a3720	5	1	0x8a3720	MOV	native			10446
+0x8a3725	2	9	0x8a3720	TEST	native			10449
+0x8a3727	2	1	0x8a3720	JZ	branch	0x8a3732		10452
+0x8a3729	1	3	0x8a3720	PUSH	native			10455
+0x8a372a	5	3	0x8a3720	CALL	stop	0x694fc6	call-thunk	10458
+0x8a372f	3	9	0x8a3720	ADD	native			10461
+0x8a3732	10	1	0x8a3720	MOV	native			10464
+0x8a373c	10	1	0x8a3720	MOV	native			10467
+0x8a3746	10	1	0x8a3720	MOV	native			10470
+0x8a3750	1	3	0x8a3720	RET	ret			10473
+0x8a3760	1	3	0x8a3760	PUSH	native			10482
+0x8a3761	5	1	0x8a3760	MOV	native			10485
+0x8a3766	2	9	0x8a3760	TEST	native			10488
+0x8a3768	2	1	0x8a3760	JZ	branch	0x8a378e		10491
+0x8a376a	3	2	0x8a3760	MOV	native			10494
+0x8a376d	6	1	0x8a3760	MOV	native			10497
+0x8a3773	1	3	0x8a3760	PUSH	native			10500
+0x8a3774	5	3	0x8a3760	PUSH	native			10503
+0x8a3779	1	3	0x8a3760	PUSH	native			10506
+0x8a377a	1	3	0x8a3760	PUSH	native			10509
+0x8a377b	5	3	0x8a3760	CALL	call	0x828550		10512
+0x8a3780	5	1	0x8a3760	MOV	native			10515
+0x8a3785	1	3	0x8a3760	PUSH	native			10518
+0x8a3786	5	3	0x8a3760	CALL	stop	0x694fc6	call-thunk	10521
+0x8a378b	3	9	0x8a3760	ADD	native			10524
+0x8a378e	10	1	0x8a3760	MOV	native			10527
+0x8a3798	10	1	0x8a3760	MOV	native			10530
+0x8a37a2	10	1	0x8a3760	MOV	native			10533
+0x8a37ac	1	4	0x8a3760	POP	native			10536
+0x8a37ad	1	3	0x8a3760	RET	ret			10539
+0x8a37b0	5	1	0x8a37b0	MOV	native			10548
+0x8a37b5	1	3	0x8a37b0	PUSH	native			10551
+0x8a37b6	2	9	0x8a37b0	XOR	native			10554
+0x8a37b8	2	10	0x8a37b0	CMP	native			10557
+0x8a37ba	2	1	0x8a37b0	JZ	branch	0x8a37c5		10560
+0x8a37bc	1	3	0x8a37b0	PUSH	native			10563
+0x8a37bd	5	3	0x8a37b0	CALL	stop	0x694fc6	call-thunk	10566
+0x8a37c2	3	9	0x8a37b0	ADD	native			10569
+0x8a37c5	5	1	0x8a37b0	MOV	native			10572
+0x8a37ca	6	1	0x8a37b0	MOV	native			10575
+0x8a37d0	6	1	0x8a37b0	MOV	native			10578
+0x8a37d6	6	1	0x8a37b0	MOV	native			10581
+0x8a37dc	5	3	0x8a37b0	CALL	call	0x7dd450		10584
+0x8a37e1	5	1	0x8a37b0	MOV	native			10587
+0x8a37e6	1	3	0x8a37b0	PUSH	native			10590
+0x8a37e7	5	3	0x8a37b0	CALL	stop	0x694fc6	call-thunk	10593
+0x8a37ec	3	9	0x8a37b0	ADD	native			10596
+0x8a37ef	6	1	0x8a37b0	MOV	native			10599
+0x8a37f5	1	4	0x8a37b0	POP	native			10602
+0x8a37f6	1	3	0x8a37b0	RET	ret			10605

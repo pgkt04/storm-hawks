@@ -1,0 +1,113 @@
+{
+  "bytes": 19637,
+  "controls_rejected": [
+    "shared bytes",
+    "noncanonical fragments",
+    "entry outside fragments",
+    "text bounds",
+    "target set",
+    "function intersection",
+    "original row cut or hole",
+    "original row order",
+    "selector accounting",
+    "entry is not an original row",
+    "packet mismatch 0x8",
+    "packet mismatch 0xa",
+    "packet mismatch 0xd",
+    "packet mismatch 0x8",
+    "excess packet",
+    "post file set",
+    "post catalog delta",
+    "post catalog delta"
+  ],
+  "corpus": {
+    "bands": 75,
+    "bytes": 4409493,
+    "rows": 1422697,
+    "selected_bands": 21,
+    "selectors": 920218
+  },
+  "entries": 653,
+  "exceptional": [
+    [
+      "0x44ff10",
+      "0044fe20-0044ff18",
+      83,
+      249,
+      452,
+      65,
+      9,
+      3,
+      6
+    ],
+    [
+      "0x529110",
+      "00529110-0052913c;00529140-005291a5",
+      56,
+      147,
+      336,
+      44,
+      8,
+      1,
+      3
+    ],
+    [
+      "0x6f5130",
+      "006f5130-006f5149;006f5150-006f5174",
+      30,
+      63,
+      126,
+      23,
+      5,
+      1,
+      1
+    ]
+  ],
+  "fragments": 655,
+  "fragments_sha256": "0a587800272d0986d3de31f7031c64f475116840a5371afa9cd8a66155d6fbaa",
+  "inspection_only": true,
+  "kinds": {
+    "branch": 251,
+    "native": 4723,
+    "ret": 697,
+    "stop": 845
+  },
+  "ops": 29490,
+  "orphans_bytes": 28551,
+  "orphans_sha256": "fa03e7453f87930a878b8040dac8b38eaa20a1d20b2d30f4c240621828eb04db",
+  "owner_maps": {
+    "W42": {
+      "functions": 34277,
+      "intersections": 0,
+      "ranges": 35932
+    },
+    "W6": {
+      "functions": 34054,
+      "intersections": 0,
+      "ranges": 35703
+    }
+  },
+  "post_sha256": null,
+  "regenerated_packets_sha256": "72e30269c57600b33b90ecb6d15264a8b9fad6165614a80f9869ec95fc06d5dd",
+  "rows": 6516,
+  "selectors": {
+    "4": 1096,
+    "8": 3314
+  },
+  "stops": {
+    "CALL:call-thunk": 11,
+    "CALL:call-unowned-resume": 718,
+    "CALL:not-near-direct-call": 20,
+    "JMP:out-of-body-branch": 96
+  },
+  "subset_sha256": {
+    "ir": "4618bb62e8df06e0e0cc5a637d817289ed91486a4883deba40c9482b02a6933f",
+    "pe": "e290b2dabeeac20974384a2ac72576c598a53554f503f6f530b543d5eecaab78",
+    "widths": "b38fcb484b03f79c74cbb4e719bf6654c08852ea899234fbb26ccca20ed8a21e"
+  },
+  "text": [
+    "0x401000",
+    "0x8a37f7",
+    "0x1000"
+  ]
+}

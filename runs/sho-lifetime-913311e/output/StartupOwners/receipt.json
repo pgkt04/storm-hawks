@@ -1,0 +1,554 @@
+{
+  "scope": "Static references and balanced structural prefixes only. No guest execution, eligibility or activation.",
+  "authorized": false,
+  "inputs": {
+    "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "runs/sho-methods-913311e/approved/export/functions.tsv": "c09f51c817ecc91df5a06f6199f1b19700f0ddcf1c6512be8c2cbde896ca868b",
+    "runs/sho-init-913311e/export/indexed/index.json": "f4b1e4c2841d2c0109da733a18b7af217058ae1225cc90df31ba1d2d2139d4db",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz.widths": "dad95aeb16bec34ec919b5b23b73a62ea5be541dd79b3cf023ffd3239ba4ac6f",
+    "runs/sho-machine-ops-913311e/generated/sites.tsv": "f0840ae302d126474ba7eb7bd94a0fe62f6f366d20f27198be79ff33eadf758a",
+    "runs/sho-machine-ops-913311e/checks/constructors.tsv": "d87480441c9e6997c6bd29e8609c23e45c63f240ef2e89e4afad97c47c22d704",
+    "runs/sho-machine-ops-913311e/checks/startup.json": "c4353d3b3d26cb825224e089fe09922aec5bbab0d784633b34c74dc7f1fac0dc",
+    "runs/sho-init-913311e/output/BindingLoss/registrations.tsv": "d58f9f7732384a64fb0bf167060bbe7d4a0c007de1fdc2b9932918b60416d18f"
+  },
+  "script_sha256": "5b43e3a1c21296dc0b07ce93da00f63acf647559f5c447926eb169c1b6ffeb99",
+  "annotation_inputs": {
+    "C:\\Users\\z\\AppData\\Local\\Temp\\sho-lifetime-913311e\\output\\NewWitness\\new_grants.tsv": "9a643f26f31b46962ee5ffa4df8fda96391d70816c138e74b2bba5e8315aadbe",
+    "C:\\Users\\z\\AppData\\Local\\Temp\\sho-lifetime-913311e\\output\\DeleteCalls\\delete_grants.tsv": "927598ed7085b00597968252b549a533c71593f70d19d339e7c4bbd341a6ac2c"
+  },
+  "owners": 34118,
+  "cpp_roots": 1301,
+  "phase_seeds": {
+    "crt": "0x694ce9",
+    "winmain": "0x4014b0",
+    "config": "0x42b310",
+    "app": "0x42f170",
+    "devices": "0x426650",
+    "scripts": "0x42f830",
+    "entities": "0x47eb70",
+    "personality": "0x42c040",
+    "main_loop": "0x42acf0",
+    "entry": "0x694faa",
+    "command": "0x401080",
+    "argv_consumer": "0x4046d0",
+    "get_group": "0x6233b0",
+    "add_task": "0x623e00",
+    "init_group": "0x623010",
+    "messages": "0x401000"
+  },
+  "root_tags": {
+    "exit": 855,
+    "method": 136,
+    "type": 93,
+    "task": 16,
+    "provider": 9
+  },
+  "E8": {
+    "delete:stop": 4105,
+    "new:stop": 1249,
+    "delete[]:stop": 141,
+    "delete:orphan": 126,
+    "new[]:stop": 107,
+    "delete[]:orphan": 11,
+    "new:orphan": 11,
+    "new:service": 3,
+    "new[]:orphan": 2,
+    "new[]:service": 1
+  },
+  "owned_stop_shapes": {
+    "delete:register:none": 4029,
+    "new:imm8:none": 864,
+    "new:imm8:other": 155,
+    "delete[]:register:none": 120,
+    "new[]:register:none": 89,
+    "new:imm32:none": 86,
+    "delete:register:other": 76,
+    "new:imm32:other": 48,
+    "new:register:none": 28,
+    "new:imm8:mov-[esp+disp8]-r32": 25,
+    "new:imm32:mov-[esp+disp8]-imm8": 23,
+    "delete[]:register:other": 18,
+    "new:imm8:mov-[esp+disp8]-imm8": 10,
+    "new:no-local-push:unknown": 8,
+    "new[]:imm32:other": 5,
+    "new[]:register:other": 5,
+    "new[]:imm32:none": 3,
+    "delete[]:register:mov-[esp+disp8]-r32": 2,
+    "new:imm32:mov-[esp+disp8]-r32": 2,
+    "new[]:imm8:other": 2,
+    "new[]:register:mov-[esp+disp8]-r32": 2,
+    "delete[]:imm8:none": 1,
+    "new[]:register:mov-[esp+disp8]-imm8": 1
+  },
+  "w16_phase_stop_set_differences": {
+    "crt": {
+      "only_here": "0x404760;0x4047ff;0x694d78;0x694e38;0x694e9b",
+      "only_w16": "0x694f37"
+    },
+    "winmain": {
+      "only_here": "",
+      "only_w16": ""
+    },
+    "config": {
+      "only_here": "",
+      "only_w16": ""
+    },
+    "app": {
+      "only_here": "",
+      "only_w16": ""
+    },
+    "devices": {
+      "only_here": "",
+      "only_w16": ""
+    },
+    "scripts": {
+      "only_here": "",
+      "only_w16": ""
+    },
+    "entities": {
+      "only_here": "",
+      "only_w16": ""
+    },
+    "personality": {
+      "only_here": "",
+      "only_w16": ""
+    },
+    "main_loop": {
+      "only_here": "",
+      "only_w16": ""
+    }
+  },
+  "w16_new_first": {
+    "0x6bd6d2": 126,
+    "0x6903b2": 20,
+    "0x663ed2": 16,
+    "0x4e8722": 7,
+    "0x7c92b2": 3,
+    "0x4c8822": 2,
+    "0x470592": 1,
+    "0x891d14": 1,
+    "0x6b8f22": 1,
+    "0x4f1cee": 1,
+    "0x893d7d": 1,
+    "0x519a0f": 1,
+    "0x8951a3": 1,
+    "0x895424": 1,
+    "0x6c7422": 1,
+    "0x896a6d": 1,
+    "0x5bd5d7": 1,
+    "0x896fa5": 1,
+    "0x5f90a2": 1,
+    "0x897a23": 1,
+    "0x672cce": 1,
+    "0x67306e": 1,
+    "0x6736ce": 1,
+    "0x898ce2": 1,
+    "0x898d22": 1,
+    "0x6abc3e": 1,
+    "0x6abd1e": 1,
+    "0x6aba7e": 1,
+    "0x6abb5e": 1,
+    "0x6cb9ae": 1,
+    "0x6ce82e": 1,
+    "0x7e8a3e": 1,
+    "0x89b292": 1,
+    "0x5df29f": 1,
+    "0x7f776e": 1,
+    "0x7f784e": 1,
+    "0x811a92": 1
+  },
+  "ctor_strict": {
+    "0x7b2495": 307,
+    "0x65a55d": 251,
+    "0x658f0d": 251,
+    "0x65a235": 251,
+    "0x6bd6d2": 126,
+    "0x5de871": 87,
+    "0x62646f": 22,
+    "0x6903b2": 20,
+    "0x663ed2": 16,
+    "0x4e8722": 8,
+    "0x619d4e": 8,
+    "0x6a4f32": 8,
+    "0x594a8e": 7,
+    "0x62eb98": 5,
+    "0x7b2b79": 4,
+    "0x7c92b2": 3,
+    "0x56f0fe": 3,
+    "0x5b62e3": 2,
+    "0x4c8822": 2,
+    "0x65a63d": 2,
+    "0x658fbd": 2,
+    "0x65a305": 2,
+    "0x470592": 1,
+    "0x891d14": 1,
+    "0x6b8f22": 1,
+    "0x4f1cee": 1,
+    "0x893d7d": 1,
+    "0x519a0f": 1,
+    "0x40ddfb": 1,
+    "0x8951a3": 1,
+    "0x895424": 1,
+    "0x6c7422": 1,
+    "0x896a6d": 1,
+    "0x5bd5d7": 1,
+    "0x896fa5": 1,
+    "0x5f90a2": 1,
+    "0x897a23": 1,
+    "0x5d9425": 1,
+    "0x672cce": 1,
+    "0x67306e": 1,
+    "0x6736ce": 1,
+    "0x898ce2": 1,
+    "0x898d22": 1,
+    "0x6abc3e": 1,
+    "0x6abd1e": 1,
+    "0x6aba7e": 1,
+    "0x6abb5e": 1,
+    "0x6cb9ae": 1,
+    "0x6ce82e": 1,
+    "0x7e8a3e": 1,
+    "0x89b292": 1,
+    "0x5df29f": 1,
+    "0x7f776e": 1,
+    "0x7f784e": 1,
+    "0x811a92": 1
+  },
+  "ctor_after_debt": {
+    "0x6c7422": 252,
+    "0x658aed": 251,
+    "0x7b2495": 182,
+    "0x68b59c": 146,
+    "0x68b5d2": 146,
+    "0x7c4e71": 84,
+    "0x6a4f32": 24,
+    "0x5d9425": 24,
+    "0x6262c2": 22,
+    "0x625dfd": 22,
+    "0x6260c6": 22,
+    "0x62216d": 13,
+    "0x663ed2": 8,
+    "0x59397d": 7,
+    "0x81dd2d": 6,
+    "0x7b2a3d": 4,
+    "0x458f07": 3,
+    "0x5b631a": 3,
+    "0x4c8822": 3,
+    "0x56f00d": 3,
+    "0x658d7d": 2,
+    "0x677701": 2,
+    "0x6777cf": 2,
+    "0x66a3cd": 2,
+    "0x66d71c": 2,
+    "0x6778d1": 2,
+    "0x67799f": 2,
+    "0x66a64d": 2,
+    "0x66d97c": 2,
+    "0x677aa1": 2,
+    "0x677b6f": 2,
+    "0x66a98d": 2,
+    "0x66dbdc": 2,
+    "0x6adbf1": 2,
+    "0x6adcef": 2,
+    "0x6a8e4d": 2,
+    "0x6aaa6c": 2,
+    "0x6addf1": 2,
+    "0x6adebf": 2,
+    "0x6a900d": 2,
+    "0x6aaccc": 2,
+    "0x6ad851": 2,
+    "0x6ad91f": 2,
+    "0x6a8acd": 2,
+    "0x6aa5ac": 2,
+    "0x6ada21": 2,
+    "0x6adaef": 2,
+    "0x6a8c8d": 2,
+    "0x6aa80c": 2,
+    "0x6cbc11": 2,
+    "0x6cbcdf": 2,
+    "0x6cacad": 2,
+    "0x6cb10c": 2,
+    "0x6cea91": 2,
+    "0x6ceb5f": 2,
+    "0x6cdb1d": 2,
+    "0x6cdf7c": 2,
+    "0x7e93f1": 2,
+    "0x7e94bf": 2,
+    "0x7e79ad": 2,
+    "0x7e818c": 2,
+    "0x7f7bf1": 2,
+    "0x7f7cbf": 2,
+    "0x7f659d": 2,
+    "0x7f6bbc": 2,
+    "0x7f7dc1": 2,
+    "0x7f7e8f": 2,
+    "0x7f675d": 2,
+    "0x7f6e1c": 2,
+    "0x811a92": 1,
+    "0x4e8722": 1,
+    "0x7c92b2": 1,
+    "0x4c9a3e": 1,
+    "0x4eeb2d": 1,
+    "0x51b5b2": 1,
+    "0x5b62e3": 1,
+    "0x5df312": 1
+  },
+  "syntactic_site_counts": {
+    "new": 243,
+    "delete": 207,
+    "new[]": 14
+  },
+  "strict_site_counts": {
+    "new": 53,
+    "delete": 2
+  },
+  "after_debt_site_counts": {
+    "delete": 38,
+    "new": 27,
+    "new[]": 12
+  },
+  "first_new_other_requirements": {
+    "import-value:MSVCR80.dll!_decode_pointer": 200,
+    "not-near-direct-call": 200,
+    "import:msvcp-string": 148,
+    "import-value:MSVCR80.dll!strchr": 1
+  },
+  "unmarked_strict_site_counts": {
+    "0x7b2495": 307,
+    "0x65a55d": 251,
+    "0x658f0d": 251,
+    "0x65a235": 251,
+    "0x5de871": 87,
+    "0x62646f": 22,
+    "0x619d4e": 8,
+    "0x6a4f32": 8,
+    "0x594a8e": 7,
+    "0x62eb98": 5,
+    "0x7b2b79": 4,
+    "0x56f0fe": 3,
+    "0x5b62e3": 2,
+    "0x65a63d": 2,
+    "0x658fbd": 2,
+    "0x65a305": 2,
+    "0x40ddfb": 1,
+    "0x895424": 1,
+    "0x897a23": 1,
+    "0x5d9425": 1,
+    "0x5df29f": 1
+  },
+  "marked_phases": {
+    "0x403b0a": [
+      "crt",
+      "winmain",
+      "config",
+      "devices",
+      "scripts",
+      "entities",
+      "personality",
+      "entry",
+      "command",
+      "argv_consumer"
+    ],
+    "0x470592": [
+      "devices",
+      "scripts"
+    ],
+    "0x4c8822": [
+      "crt",
+      "winmain",
+      "devices",
+      "scripts",
+      "personality",
+      "main_loop",
+      "entry"
+    ],
+    "0x4e8722": [
+      "devices",
+      "scripts",
+      "personality"
+    ],
+    "0x4f1cee": [],
+    "0x519a0f": [],
+    "0x53333a": [],
+    "0x5bd5d7": [],
+    "0x5f90a2": [],
+    "0x605e7b": [
+      "personality"
+    ],
+    "0x61788b": [],
+    "0x62236c": [
+      "crt",
+      "winmain",
+      "app",
+      "entry",
+      "add_task"
+    ],
+    "0x663ed2": [
+      "devices",
+      "scripts",
+      "personality"
+    ],
+    "0x672cce": [],
+    "0x67306e": [],
+    "0x6736ce": [],
+    "0x6903b2": [
+      "devices",
+      "scripts",
+      "personality"
+    ],
+    "0x6aba7e": [],
+    "0x6abb5e": [],
+    "0x6abc3e": [],
+    "0x6abd1e": [],
+    "0x6b8f22": [],
+    "0x6bd6d2": [],
+    "0x6c7422": [],
+    "0x6cb9ae": [],
+    "0x6ce82e": [],
+    "0x7c92b2": [
+      "scripts",
+      "entities"
+    ],
+    "0x7e8a3e": [],
+    "0x7f776e": [],
+    "0x7f784e": [],
+    "0x811a92": [
+      "devices"
+    ],
+    "0x891d14": [],
+    "0x893d7d": [],
+    "0x8951a3": [],
+    "0x896a6d": [],
+    "0x896fa5": [],
+    "0x898ce2": [],
+    "0x898d22": [],
+    "0x89b292": []
+  },
+  "all": {
+    "roots": 1301,
+    "ret_debt": {
+      "none": 862,
+      "0": 435,
+      "1": 4
+    },
+    "strict_storage": 616,
+    "after_storage_debt": 590,
+    "lexical_storage": 734,
+    "required_new": 208,
+    "first_new": 205,
+    "first_new_strict": 205,
+    "first_new_annotated": 202,
+    "strict_any_annotated": 203,
+    "ret_one_annotated": 3
+  },
+  "exit": {
+    "roots": 855,
+    "ret_debt": {
+      "none": 855
+    },
+    "strict_storage": 508,
+    "after_storage_debt": 487,
+    "lexical_storage": 624,
+    "required_new": 203,
+    "first_new": 200,
+    "first_new_strict": 200,
+    "first_new_annotated": 198,
+    "strict_any_annotated": 198,
+    "ret_one_annotated": 0
+  },
+  "other": {
+    "roots": 446,
+    "ret_debt": {
+      "0": 435,
+      "none": 7,
+      "1": 4
+    },
+    "strict_storage": 108,
+    "after_storage_debt": 103,
+    "lexical_storage": 110,
+    "required_new": 5,
+    "first_new": 5,
+    "first_new_strict": 5,
+    "first_new_annotated": 4,
+    "strict_any_annotated": 5,
+    "ret_one_annotated": 3
+  },
+  "task": {
+    "roots": 16,
+    "ret_debt": {
+      "none": 16
+    },
+    "strict_storage": 14,
+    "after_storage_debt": 14,
+    "lexical_storage": 16,
+    "required_new": 3,
+    "first_new": 1,
+    "first_new_strict": 1,
+    "first_new_annotated": 1,
+    "strict_any_annotated": 1,
+    "ret_one_annotated": 0
+  },
+  "new_first": {
+    "roots": 205,
+    "ret_debt": {
+      "none": 201,
+      "1": 4
+    },
+    "strict_storage": 205,
+    "after_storage_debt": 185,
+    "lexical_storage": 205,
+    "required_new": 205,
+    "first_new": 205,
+    "first_new_strict": 205,
+    "first_new_annotated": 202,
+    "strict_any_annotated": 202,
+    "ret_one_annotated": 3
+  },
+  "new_required": {
+    "roots": 208,
+    "ret_debt": {
+      "none": 204,
+      "1": 4
+    },
+    "strict_storage": 207,
+    "after_storage_debt": 187,
+    "lexical_storage": 208,
+    "required_new": 208,
+    "first_new": 205,
+    "first_new_strict": 205,
+    "first_new_annotated": 202,
+    "strict_any_annotated": 202,
+    "ret_one_annotated": 3
+  },
+  "products": {
+    "inventory.tsv": {
+      "rows": 5756,
+      "sha256": "67ffe99df91ea281ff1124b671c19cc6c073f13db119d494065347bea39c047d"
+    },
+    "roots.tsv": {
+      "rows": 1317,
+      "sha256": "0d33155505c4a348c2ea078c7ab32450e9523829451f8da6e98defd9743bfa92"
+    },
+    "nearest.tsv": {
+      "rows": 1721,
+      "sha256": "cd4560b9af623c8d5cd6ddb42e47f8587294c78a2576f1b5cf564db8128842b5"
+    },
+    "phase_refs.tsv": {
+      "rows": 1347,
+      "sha256": "4380b8d8011ad7d6c807014629e14318eca900e241d38a6c135e8c4c7e5af245"
+    },
+    "frontier.tsv": {
+      "rows": 2810,
+      "sha256": "add41aec565d705928b59b6d49f45cab4561e516585c392624215cd75a4e43ae"
+    },
+    "barriers.tsv": {
+      "rows": 3599,
+      "sha256": "9a5fc9a065b44d244e89d80ff3ae14b7a9d9247255e9c01e180e9119b1db1ac7"
+    },
+    "continuations.tsv": {
+      "rows": 204,
+      "sha256": "998aa7cbe0d1836dcea04f46ab75d09cd619a24262f4243663f9dfae359f9188"
+    }
+  }
+}

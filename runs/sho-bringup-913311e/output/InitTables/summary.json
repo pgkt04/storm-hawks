@@ -1,0 +1,95 @@
+{
+  "image": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "scope": "static table order and entry coverage only; effects and activation unknown",
+  "guest_iat": {
+    "begin": "0x8a4000",
+    "end_exclusive": "0x8a4a48",
+    "policy": "zeroed, read-only"
+  },
+  "abi": {
+    "machine": "x86-32 little-endian",
+    "helper_convention": "__cdecl",
+    "pre_call_slots": [
+      "ESP+0: begin",
+      "ESP+4: end_exclusive"
+    ],
+    "thunk_entry_slots": [
+      "ESP+0: return VA",
+      "ESP+4: begin",
+      "ESP+8: end_exclusive"
+    ],
+    "caller_cleanup_bytes": 8,
+    "callback_args": 0,
+    "entry_width_bytes": 4,
+    "expected_walk": "increasing slot VA, skip null words, upper bound excluded"
+  },
+  "order": "C then C++ on applicable fresh-state path only; both dispatch sites have a state guard",
+  "checkpoint": {
+    "site": "0x694da1",
+    "id": "crt.constructor_dispatch",
+    "if_presented": "unsupported"
+  },
+  "tables": [
+    {
+      "phase": "C",
+      "symbol": "MSVCR80.dll!_initterm_e",
+      "call": "0x694d78",
+      "thunk": "0x695734",
+      "iat_slot": "0x8a4534",
+      "w4_call_stop": "call-thunk",
+      "begin": "0x8a68d4",
+      "end_exclusive": "0x8a68e0",
+      "slots": 3,
+      "return_va": "0x694d7d",
+      "expected_callback_type": "int (__cdecl *)(void)",
+      "expected_result": "EAX: int; first nonzero stops C walk; caller branches to 0x694eb6 on nonzero",
+      "distinct_nonnull": 2,
+      "counts": {
+        "nonnull": 2,
+        "null": 1,
+        "w1_seeded_headers": 0,
+        "w3_instruction_starts": 0,
+        "w3_owner_unknown": 2,
+        "w4_site_unknown": 2
+      },
+      "first_site_kind": {
+        "unknown": 2
+      }
+    },
+    {
+      "phase": "C++",
+      "symbol": "MSVCR80.dll!_initterm",
+      "call": "0x694da1",
+      "thunk": "0x69572e",
+      "iat_slot": "0x8a4538",
+      "w4_call_stop": "offline:crt.constructor_dispatch",
+      "begin": "0x8a4a48",
+      "end_exclusive": "0x8a68d0",
+      "slots": 1954,
+      "return_va": "0x694da6",
+      "expected_callback_type": "void (__cdecl *)(void)",
+      "expected_result": "void; no EAX result consumed",
+      "distinct_nonnull": 1301,
+      "counts": {
+        "nonnull": 1301,
+        "null": 653,
+        "w1_seeded_headers": 1301,
+        "w3_entry": 133,
+        "w3_instruction_starts": 1286,
+        "w3_owner_unknown": 1168,
+        "w4_body_with_stops": 108,
+        "w4_body_zero_local_stops": 25,
+        "w4_site_entry": 133,
+        "w4_site_orphan": 1153,
+        "w4_site_unknown": 15
+      },
+      "first_site_kind": {
+        "branch": 1,
+        "native": 995,
+        "stop": 290,
+        "unknown": 15
+      }
+    }
+  ],
+  "order_status": "matched"
+}

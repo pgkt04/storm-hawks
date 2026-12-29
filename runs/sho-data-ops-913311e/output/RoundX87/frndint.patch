@@ -1,0 +1,120 @@
+--- a/tools/lift/fp_integer_store.hpp
++++ b/tools/lift/fp_integer_store.hpp
+@@ -5,7 +5,24 @@
+ #include <concepts>
+ 
+ namespace pcode {
++namespace fp_arith_detail {
+ 
++// w.hi = floor(|x|), w.lo = fractional half-bit and sticky tail.
++// C1 reports an increment of the magnitude, not the signed ordering.
++[[nodiscard]] constexpr Status integer_round_up(Wide w, bool negative, FpStatus::Rounding rc,
++                                               bool& up) noexcept {
++    switch (rc) {
++    case FpStatus::Rounding::nearest_even: up = w.lo > unit || (w.lo == unit && (w.hi & 1u)); break;
++    case FpStatus::Rounding::down:        up = w.lo && negative; break;
++    case FpStatus::Rounding::up:          up = w.lo && !negative; break;
++    case FpStatus::Rounding::toward_zero: up = false; break;
++    default: return unsupported;
++    }
++    return Status::ok;
++}
++
++}  // namespace fp_arith_detail
++
+ // FISTP rounds the full extended value directly to an integer, independent
+ // of PC. The sign is applied only after testing the rounded magnitude. An
+ // overflow return means out of signed range, not an x87 #O response.
+@@ -22,15 +39,7 @@
+     // tail, even for tiny normals. align_right requires a nonzero input.
+     const Wide w = x.sig ? align_right(x.sig, bias + 63 - x.exp) : Wide{};
+     bool up;
+-    switch (rc) {
+-    case FpStatus::Rounding::nearest_even:
+-        up = w.lo > unit || (w.lo == unit && (w.hi & 1u));
+-        break;
+-    case FpStatus::Rounding::down:        up = w.lo && x.negative; break;
+-    case FpStatus::Rounding::up:          up = w.lo && !x.negative; break;
+-    case FpStatus::Rounding::toward_zero: up = false; break;
+-    default: return unsupported;
+-    }
++    if (auto s = integer_round_up(w, x.negative, rc, up); s != Status::ok) return s;
+     // Only gap zero can set bit 63 of hi; in that case lo is zero.
+     const Word magnitude = w.hi + up;
+     constexpr Word sign = Word{1} << (8 * sizeof(UInt) - 1);
+--- a/tools/lift/whole/x87_unit.hpp
++++ b/tools/lift/whole/x87_unit.hpp
+@@ -3,6 +3,7 @@
+ #include "fp64_codec.hpp"
+ #include "fp_arith.hpp"
+ #include "fp_integer_store.hpp"
++#include "fp_round_integral.hpp"
+ #include "fp_sqrt.hpp"
+ #include "fp_stack.hpp"
+ #include "fp_status.hpp"
+@@ -151,26 +152,18 @@
+             return reg_op(insn, fip, 0, RegOp::absolute);
+         }
+         [[nodiscard]] Status fsqrt(Insn insn, u16 fip, u16 calc) noexcept {
+-            const Site where = insn.at(Site::whole_instruction);
+-            if (insn.length != 2 || fip != 0 || calc != 1)
+-                return refuse(where, pcode::FpStack::unsupported_shape);
+-            Ledger next = unit_.fp_;
+-            u8 t;
+-            if (auto s = begin(insn, next, false, t); s != Status::ok) return s;
+-            if (next.rounding() != Ledger::Rounding::nearest_even)
+-                return refuse(insn.at(calc), Ledger::unsupported);
+-            pcode::F80 result{};
+-            bool inexact, up;
+-            if (auto s = pcode::fp_sqrt_rne(next.precision_bits(), unit_.physical_[t], result, inexact, up);
+-                s != Status::ok) return refuse(insn.at(calc), s);
+-            const auto admit = inexact ? next.admit_inexact(up) : next.admit_exact_result();
+-            if (admit != Status::ok) return refuse(insn.at(calc), admit);
+-            if (auto s = next.commit(); s != Status::ok) return refuse(where, s);
+-
+-            unit_.physical_[t] = result;
+-            publish(next, insn.at(fip), unit_.occupied_);
+-            return Status::ok;
++            return unary_st0(insn, fip, calc, [](const Ledger& fp, const pcode::F80& x,
++                                                 pcode::F80& out, bool& inexact, bool& up) {
++                if (fp.rounding() != Ledger::Rounding::nearest_even) return Ledger::unsupported;
++                return pcode::fp_sqrt_rne(fp.precision_bits(), x, out, inexact, up);
++            });
+         }
++        [[nodiscard]] Status frndint(Insn insn, u16 fip, u16 calc) noexcept {
++            return unary_st0(insn, fip, calc, [](const Ledger& fp, const pcode::F80& x,
++                                                 pcode::F80& out, bool& inexact, bool& up) {
++                return pcode::fp_round_integral(x, fp.rounding(), out, inexact, up);
++            });
++        }
+         [[nodiscard]] Status fldz(Insn insn, u16 fip, u16 cvt) noexcept {
+             return literal(insn, fip, cvt, pcode::F32{0});
+         }
+@@ -255,6 +248,27 @@
+         [[nodiscard]] u8 top() const noexcept { return (unit_.fp_.status() >> 11) & 7u; }
+         [[nodiscard]] static u8 bit(u8 slot) noexcept { return static_cast<u8>(1u << slot); }
+ 
++        // Both admitted unary graphs have COPY FIP at 0 and an in-place
++        // calculation on ST(0) at 1. Neither changes TOP or any tag.
++        template<class Numeric>
++        [[nodiscard]] Status unary_st0(Insn insn, u16 fip, u16 calc, Numeric numeric) noexcept {
++            const Site where = insn.at(Site::whole_instruction);
++            if (insn.length != 2 || fip != 0 || calc != 1)
++                return refuse(where, pcode::FpStack::unsupported_shape);
++            Ledger next = unit_.fp_;
++            u8 t;
++            if (auto s = begin(insn, next, false, t); s != Status::ok) return s;
++            pcode::F80 result{};
++            bool inexact, up;
++            if (auto s = numeric(next, unit_.physical_[t], result, inexact, up); s != Status::ok)
++                return refuse(insn.at(calc), s);
++            const auto admit = inexact ? next.admit_inexact(up) : next.admit_exact_result();
++            if (admit != Status::ok) return refuse(insn.at(calc), admit);
++            if (auto s = next.commit(); s != Status::ok) return refuse(where, s);
++            unit_.physical_[t] = result;
++            publish(next, insn.at(fip), unit_.occupied_);
++            return Status::ok;
++        }
+         [[nodiscard]] static bool binary_form(u16 fip, u16 calc, pcode::FpOp op, bool reverse) noexcept {
+             return fip != Site::whole_instruction && calc != Site::whole_instruction &&
+                    (op == pcode::FpOp::subtract || op == pcode::FpOp::divide ||

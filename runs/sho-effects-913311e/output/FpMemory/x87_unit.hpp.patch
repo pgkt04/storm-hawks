@@ -1,0 +1,89 @@
+--- a/tools/lift/whole/x87_unit.hpp
++++ b/tools/lift/whole/x87_unit.hpp
+@@ -72,9 +72,24 @@
+             return load<pcode::F64>(insn, fip, cvt, mem, ea);
+         }
++        [[nodiscard]] Status fild_m16(Insn insn, u16 fip, u16 cvt, u16 mem, u32 ea) noexcept {
++            return load_integer<u16>(insn, fip, cvt, mem, ea);
++        }
++        [[nodiscard]] Status fild_m32(Insn insn, u16 fip, u16 cvt, u16 mem, u32 ea) noexcept {
++            return load_integer<u32>(insn, fip, cvt, mem, ea);
++        }
++        [[nodiscard]] Status fild_m64(Insn insn, u16 fip, u16 cvt, u16 mem, u32 ea) noexcept {
++            return load_integer<std::uint64_t>(insn, fip, cvt, mem, ea);
++        }
++        [[nodiscard]] Status fst_m32(Insn insn, u16 fip, u16 cvt, u16 mem, u32 ea) noexcept {
++            return store<pcode::F32, false>(insn, fip, cvt, mem, ea);
++        }
++        [[nodiscard]] Status fst_m64(Insn insn, u16 fip, u16 cvt, u16 mem, u32 ea) noexcept {
++            return store<pcode::F64, false>(insn, fip, cvt, mem, ea);
++        }
+         [[nodiscard]] Status fstp_m32(Insn insn, u16 fip, u16 cvt, u16 mem, u32 ea) noexcept {
+-            return store<pcode::F32>(insn, fip, cvt, mem, ea);
++            return store<pcode::F32, true>(insn, fip, cvt, mem, ea);
+         }
+         [[nodiscard]] Status fstp_m64(Insn insn, u16 fip, u16 cvt, u16 mem, u32 ea) noexcept {
+-            return store<pcode::F64>(insn, fip, cvt, mem, ea);
++            return store<pcode::F64, true>(insn, fip, cvt, mem, ea);
+         }
+ 
+@@ -120,4 +135,8 @@
+             // signed zero and finite normal input, not a denormal response.
+             if (facts.input_subnormal) return refuse(insn.at(cvt), Ledger::unsupported);
++            return push_exact(insn, fip, cvt, next, slot, value);
++        }
++        [[nodiscard]] Status push_exact(Insn insn, u16 fip, u16 cvt, Ledger& next,
++                                        u8 slot, const pcode::F80& value) noexcept {
+             if (auto s = next.admit_exact_result(); s != Status::ok) return refuse(insn.at(cvt), s);
+             if (auto s = next.commit_with_top(top(), slot); s != Status::ok)
+@@ -143,5 +162,29 @@
+             return push(insn, fip, cvt, next, slot, source);
+         }
+-        template<class Encoding>
++        template<pcode::GuestMemoryWord Word>
++        [[nodiscard]] Status load_integer(Insn insn, u16 fip, u16 cvt, u16 mem, u32 ea) noexcept {
++            Ledger next = unit_.fp_;
++            u8 slot;
++            if (auto s = begin(insn, next, true, slot); s != Status::ok) return s;
++            Word raw{};
++            if (auto s = ram_.load(insn.at(mem), ea, raw); s != Status::ok)
++                return refuse(insn.at(mem), s);
++
++            // FILD is exact regardless of PC/RC. Take the magnitude modulo the
++            // source width (including INT64_MIN), then normalize without loss.
++            pcode::F80 value{};
++            if (raw != 0) {
++                const bool negative = (raw >> (8 * sizeof(Word) - 1)) != 0;
++                const std::uint64_t mag = negative ? pcode::int_sub(Word{}, raw) : raw;
++                const int shift = std::countl_zero(mag);
++                const auto sig = mag << shift;
++                const int exp = 16383 + 63 - shift;
++                for (unsigned i = 0; i < 8; ++i) value.bytes[i] = static_cast<u8>(sig >> (8 * i));
++                value.bytes[8] = static_cast<u8>(exp);
++                value.bytes[9] = static_cast<u8>((exp >> 8) | (negative ? 0x80 : 0));
++            }
++            return push_exact(insn, fip, cvt, next, slot, value);
++        }
++        template<class Encoding, bool Pop>
+         [[nodiscard]] Status store(Insn insn, u16 fip, u16 cvt, u16 mem, u32 ea) noexcept {
+             Ledger next = unit_.fp_;
+@@ -160,6 +203,6 @@
+             if (auto s = facts.inexact ? next.admit_inexact(facts.magnitude_up) : next.admit_exact_result();
+                 s != Status::ok) return refuse(insn.at(cvt), s);
+-            if (auto s = next.commit_with_top(slot, (slot + 1u) & 7u); s != Status::ok)
+-                return refuse(insn.at(Site::whole_instruction), s);
++            const auto committed = Pop ? next.commit_with_top(slot, (slot + 1u) & 7u) : next.commit();
++            if (committed != Status::ok) return refuse(insn.at(Site::whole_instruction), committed);
+ 
+             // GuestMemory validates both pages for the full deduced word
+@@ -167,6 +210,8 @@
+             if (auto s = ram_.store(insn.at(mem), ea, value.bits); s != Status::ok)
+                 return refuse(insn.at(mem), s);
+-            publish(next, insn.at(fip), static_cast<u8>(unit_.occupied_ & ~bit(slot)));
+-            // Do not clear the old ST0: its now-empty bytes are logical ST7.
++            // FST retains every lane and tag. On FSTP the old ST0 bytes remain
++            // in the now-empty physical lane (logical ST7).
++            const auto tags = Pop ? static_cast<u8>(unit_.occupied_ & ~bit(slot)) : unit_.occupied_;
++            publish(next, insn.at(fip), tags);
+             return Status::ok;
+         }

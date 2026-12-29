@@ -1,0 +1,67 @@
+--- a/tools/lift/whole/generate.py
++++ b/tools/lift/whole/generate.py
+@@ -43,6 +43,7 @@
+ import import_flow
+ import ldiv_calls
+ import storage_calls
++import scale_call
+ import repe_cmpsb
+ import path_scope
+ import rep_string
+@@ -529,7 +530,7 @@
+     # translator input changes, never just because the host implementation did.
+     modules = [integer, image_data, abi, frame_rules, sse_lower, thread_view, return_frame, import_flow,
+                boot, x87_shapes, image_headers, repe_cmpsb, rep_string, boot.tls_shape, flag_pair, cpu_view, vfs_descriptor,
+-               module_flow, fp_register, *SLICE_MATCHERS, *IMAGE_MATCHERS, path_scope, ldiv_calls, storage_calls]
++               module_flow, fp_register, *SLICE_MATCHERS, *IMAGE_MATCHERS, path_scope, ldiv_calls, storage_calls, scale_call]
+     tools = [Path(__file__), DIVISION_EVIDENCE, storage_calls.LEDGER,
+              *(Path(m.__file__) for m in modules),
+              Path(integer.__file__).with_name('dup_load.py'), export.parent / 'proposed.tsv',
+@@ -601,6 +602,7 @@
+     stubs.update(precision)
+     stubs.update(abi.allocation_sites(ALLOCATION_EVIDENCE, image, layout, imports))
+     storage = storage_calls.load(image, layout, imports, denied, stubs)
++    scale_call.bind(export, image, layout, imports, denied, stubs)
+     command = abi.command_load(export.parent / 'output/DataImport/receipt.json', image, layout, imports)
+     services = abi.table(imports)
+     slots = import_flow.plan((STRING_GRANTS).read_bytes(), STRING_SLOTS_SHA,
+--- a/tools/lift/whole/service.cpp
++++ b/tools/lift/whole/service.cpp
+@@ -1,4 +1,5 @@
+ #include "allocation.hpp"
++#include "scale_storage.hpp"
+ #include "release_storage.hpp"
+ #include "atomic_abi.hpp"
+ #include "clock_boundary.hpp"
+@@ -92,7 +93,10 @@
+         break;
+     case Service::allocate_new:
+     case Service::allocate_array:
+-        reserve_storage(m, frame, service);
++        if (pc == scale_storage::call_site)
++            scale_storage::reserve(m, frame, step, service);
++        else
++            reserve_storage(m, frame, service);
+         break;
+     case Service::release_new:
+     case Service::release_array:
+--- a/tools/lift/CMakeLists.txt
++++ b/tools/lift/CMakeLists.txt
+@@ -36,7 +36,7 @@
+                  PathScope PathRules PathMirror FileOpen CarryOps FpMemory FpRegister
+                  AnonMutex StreamGuard StreamReview FileFrame LdivBody FlagInspect ConditionWords
+                  ExtendedHost ExtendedReview ControlGuard CompareX87 StatusWord FloatConvert IntegerRotate DoubleShift
+-                 HeapEnds LifetimeProof GprAudit VolatileGpr)
++                 HeapEnds LifetimeProof GprAudit VolatileGpr ScaleWitness)
+         if(case STREQUAL "GprSse")
+             set(group integer)
+         else()
+@@ -52,7 +52,7 @@
+     target_sources(test_CommandGuard PRIVATE whole/program.cpp whole/loader.cpp)
+     target_sources(test_FrameIntegration PRIVATE whole/program.cpp)
+     target_sources(test_PathMirror PRIVATE whole/service.cpp whole/loader.cpp whole/program.cpp)
+-    foreach(case PrecisionHostCall Allocation PathScope PathRules LdivBody)
++    foreach(case PrecisionHostCall Allocation PathScope PathRules LdivBody ScaleWitness)
+         target_sources(test_${case} PRIVATE whole/service.cpp)
+     endforeach()
+     target_include_directories(test_ByteControl PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/lift/whole/synthetic")

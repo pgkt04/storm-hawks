@@ -1,0 +1,110 @@
+--- a/tools/lift/whole/x87_unit.hpp
++++ b/tools/lift/whole/x87_unit.hpp
+@@ -96,6 +96,36 @@
+                                          : read_real<pcode::F64>(insn, cvt, mem, ea, source);
+             if (read != Status::ok) return read;
+             return calculate(insn, fip, calc, next, op, t, source, reverse, false);
++        }
++        // flags == nullptr selects the status-word forms. Otherwise return the
++        // three x86 result bits CF/PF/ZF; no caller-visible output on refusal.
++        [[nodiscard]] Status compare(Insn insn, u16 fip, u16 calc, unsigned src, unsigned pops,
++                                     bool quiet, u8* flags) noexcept {
++            const Site where = insn.at(Site::whole_instruction);
++            if (src >= 8 || pops > 2 || (pops == 2 && (src != 1 || flags)) ||
++                calc == Site::whole_instruction ||
++                (fip == Site::whole_instruction && !(quiet && !flags && !pops)))
++                return refuse(where, pcode::FpStack::unsupported_shape);
++            Ledger next = unit_.fp_;
++            u8 t;
++            if (auto s = begin(insn, next, false, t); s != Status::ok) return s;
++            const u8 r = static_cast<u8>((t + src) & 7u);
++            if (!(unit_.occupied_ & bit(r))) return refuse(where, pcode::FpStack::stack_underflow);
++            return finish_compare(insn, fip, calc, next, t, unit_.physical_[r], pops, quiet, flags);
++        }
++        [[nodiscard]] Status compare_mem(Insn insn, u16 fip, u16 calc, u16 cvt, u16 mem,
++                                         u32 ea, unsigned bytes, bool pop) noexcept {
++            if (fip == Site::whole_instruction || calc == Site::whole_instruction ||
++                cvt == Site::whole_instruction || mem == Site::whole_instruction || (bytes != 4 && bytes != 8))
++                return refuse(insn.at(Site::whole_instruction), pcode::FpStack::unsupported_shape);
++            Ledger next = unit_.fp_;
++            u8 t;
++            if (auto s = begin(insn, next, false, t); s != Status::ok) return s;
++            pcode::F80 src{};
++            const auto s = bytes == 4 ? read_real<pcode::F32, true>(insn, cvt, mem, ea, src)
++                                      : read_real<pcode::F64, true>(insn, cvt, mem, ea, src);
++            if (s != Status::ok) return s;
++            return finish_compare(insn, fip, calc, next, t, src, pop, false, nullptr);
+         }
+         [[nodiscard]] Status fxch(Insn insn, u16 fip, unsigned i) noexcept {
+             return reg_op(insn, fip, i, RegOp::exchange);
+@@ -213,6 +243,47 @@
+             return Status::ok;
+         }
+ 
++        // Exact comparison at source precision. Do not narrow using the CW's
++        // arithmetic PC/RC. Refuse exceptional inputs even if their traps are
++        // masked: in particular, do not let unordered hide a second bad operand.
++        using Comparison = Ledger::Comparison;
++        [[nodiscard]] static std::optional<Comparison> relation(const pcode::F80& left,
++                                                                 const pcode::F80& right, bool quiet) noexcept {
++            using namespace pcode::fp_arith_detail;
++            const auto a = unpack(left), b = unpack(right);
++            const auto accepted = [quiet](Value v) {
++                if (v.accepted()) return true;  // canonical normal or signed zero
++                if (v.exp != special || !(v.sig & unit)) return false;
++                return v.sig == unit || (quiet && (v.sig & (unit >> 1))); // infinity or quiet NaN
++            };
++            if (!accepted(a) || !accepted(b)) return std::nullopt;
++            if ((a.exp == special && a.sig != unit) || (b.exp == special && b.sig != unit))
++                return Comparison::unordered;
++            if (a.exp == b.exp && a.sig == b.sig && (a.negative == b.negative || !a.sig))
++                return Comparison::equal;
++            // Distinct ordered encodings: exponent then full 64-bit significand
++            // orders magnitude, including zero and infinity. Reverse for negatives.
++            const bool smaller = a.exp != b.exp ? a.exp < b.exp : a.sig < b.sig;
++            const bool less = a.negative != b.negative ? a.negative : smaller != a.negative;
++            return less ? Comparison::less : Comparison::greater;
++        }
++        [[nodiscard]] Status finish_compare(Insn insn, u16 fip, u16 calc, Ledger& next, u8 t,
++                                            const pcode::F80& src, unsigned pops, bool quiet, u8* flags) noexcept {
++            const auto result = relation(unit_.physical_[t], src, quiet);
++            if (!result) return refuse(insn.at(calc), Ledger::unsupported);
++            const auto s = flags ? next.admit_flags_comparison() : next.admit_comparison(*result);
++            if (s != Status::ok) return refuse(insn.at(calc), s);
++            const auto after = static_cast<u8>((t + pops) & 7u);
++            if (auto commit = next.commit_with_top(t, after); commit != Status::ok)
++                return refuse(insn.at(Site::whole_instruction), commit);
++            u8 tags = unit_.occupied_;
++            if (pops) tags &= static_cast<u8>(~bit(t));
++            if (pops == 2) tags &= static_cast<u8>(~bit((t + 1u) & 7u));
++            publish(next, insn.at(fip), tags);  // retain physical payloads, including both popped lanes
++            // Comparison uses FSW bit positions: C3/C2/C0 >> 8 map to ZF/PF/CF.
++            if (flags) *flags = static_cast<u8>(static_cast<u16>(*result) >> 8);
++            return Status::ok;
++        }
+         enum class RegOp { exchange, load, store, store_pop, negate, absolute };
+ 
+         // Do not assume what an x87 implementation does with pseudo/unnormal
+@@ -300,11 +371,21 @@
+             if (facts.input_subnormal) return refuse(insn.at(cvt), Ledger::unsupported);
+             return Status::ok;
+         }
+-        template<class Encoding>
++        template<class Encoding, bool AllowInfinity = false>
+         [[nodiscard]] Status read_real(Insn insn, u16 cvt, u16 mem, u32 ea, pcode::F80& value) noexcept {
+             Encoding source{};
+             if (auto s = ram_.load(insn.at(mem), ea, source.bits); s != Status::ok)
+                 return refuse(insn.at(mem), s);
++            if constexpr (AllowInfinity) { // compares only; do not loosen FLD/arithmetic
++                using namespace pcode::fp_arith_detail;
++                using Bits = decltype(source.bits);
++                constexpr Bits sign = Bits{1} << (8 * sizeof(Bits) - 1);
++                constexpr Bits infinity = static_cast<Bits>(sizeof(Bits) == 4 ? 0x7f800000u : 0x7ff0000000000000ull);
++                if ((source.bits & ~sign) == infinity) {
++                    pack({unit, special, (source.bits & sign) != 0}, value);
++                    return Status::ok;
++                }
++            }
+             return widen(insn, cvt, source, value);
+         }
+         [[nodiscard]] Status push_exact(Insn insn, u16 fip, u16 cvt, Ledger& next,

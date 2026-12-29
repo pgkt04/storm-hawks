@@ -1,0 +1,27 @@
+{
+ "instructions": 25,
+ "ops_round_tripped": 156,
+ "wrong_emissions_detected": 9,
+ "wrong_inputs_rejected": {
+  "unknown opcode": "0x6027a7 FMUL op 4 FLOAT_DIV: no emission rule",
+  "unreviewed form": "0x6027a7 FMULP: no reviewed form",
+  "dropped instruction": "region 0x6027a0: gap or overlap",
+  "region end moved": "region 0x6634d2: bounds mismatch",
+  "unmapped register": "0x6634d7 MOV op 0 COPY: unmapped register",
+  "narrow partial register": "0x6634d7 MOV op 0 COPY: unmapped register",
+  "unique read before write": "0x6027a0 MOV op 0 LOAD: unique read before definition",
+  "dropped stack copy": "0x6027a4 FLD: x87 stack copies do not match the form",
+  "reordered stack copies": "0x6027a4 FLD: x87 stack copies do not match the form",
+  "FSTP without pop": "0x6634e6 FSTP: x87 stack copies do not match the form",
+  "FST popping": "0x6634de FST: x87 stack copies do not match the form",
+  "operand read after pop": "0x6027b0 FADDP: x87 operand read after the stack moved",
+  "wrong return address": "0x6634d9 CALL: return address mismatch",
+  "indirect call": "0x6634d9 CALL: indirect call has no rule",
+  "segment space": "0x6027a0 MOV op 1 LOAD: unsupported memory space",
+  "oversized constant": "0x6634eb ADD op 8 INT_EQUAL: constant exceeds its width",
+  "second store": "0x6634d6 PUSH op 3 STORE: host effect after a store cannot be rolled back",
+  "repeated load": "0x6027a0 MOV op 2 LOAD: repeated load needs a reviewed rule",
+  "double x87 load width": "0x6027ba FLD op 11 FLOAT2FLOAT: unique read before definition"
+ },
+ "image_hashes_checked": true
+}

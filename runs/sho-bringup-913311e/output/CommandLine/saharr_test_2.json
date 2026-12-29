@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "image_sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "fixture": "runs/offline/saharr_test_2",
+  "status": "static_plan_only",
+  "launch_clearance": false,
+  "observed_execution": false,
+  "module": "C:\\Storm Hawks Sky Race\\dev\\game\\sho.exe",
+  "cwd": "C:\\runs\\offline\\saharr_test_2",
+  "command": "\"C:\\Storm Hawks Sky Race\\dev\\game\\sho.exe\"",
+  "winmain_tail": "",
+  "argv": [
+    "C:\\Storm Hawks Sky Race\\dev\\game\\sho.exe"
+  ],
+  "environment": [],
+  "module_xml": "C:\\Storm Hawks Sky Race\\dev\\game\\paths.xml",
+  "resource_roots": [
+    "C:\\Storm Hawks Sky Race\\dev\\res",
+    "C:\\Storm Hawks Sky Race\\dev\\big_res_packed"
+  ],
+  "profile_overlay": false,
+  "page": {
+    "base": 3145728,
+    "rights": "read_write",
+    "size": 4096,
+    "initial_hex": "100030003b003000000000000000000022433a5c53746f726d204861776b7320536b7920526163655c6465765c67616d655c73686f2e6578652200433a5c53746f726d204861776b7320536b7920526163655c6465765c67616d655c73686f2e65786500433a5c53746f726d204861776b7320536b7920526163655c6465765c67616d655c73686f2e65786500433a5c72756e735c6f66666c696e655c7361686172725f746573745f3200",
+    "rest": "zero",
+    "addresses": {
+      "acmdln_cell": 3145728,
+      "argv": 3145732,
+      "envp": 3145740,
+      "command_line_address": 3145744,
+      "argv0": 3145787,
+      "module_name": 3145828,
+      "cwd": 3145869,
+      "winmain_tail": 3145786
+    }
+  },
+  "requires_typed_data_read_not_iat_write": {
+    "site": 6901218,
+    "slot": 9061692,
+    "value": 3145728
+  },
+  "getmainargs_expected_outputs_only": {
+    "argc": [
+      10924244,
+      1
+    ],
+    "argv": [
+      10924252,
+      3145732
+    ],
+    "envp": [
+      10924248,
+      3145740
+    ]
+  }
+}

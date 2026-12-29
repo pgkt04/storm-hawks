@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "input_revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+  "sho_sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "scope": "Static inspection, synthetic fixtures, and compile-only generated C++ pilot. No permission to run the supplied client.",
+  "launch_clearance": false,
+  "runtime_observation": "NOT_RUN",
+  "agents": [
+    {
+      "name": "LoginPath",
+      "topic": "network",
+      "model": "Claude Opus 5.6",
+      "report": "output/LoginPath/result.md",
+      "sha256": "4a38d0f0260fc44cc596f3238f7c8b1a4597eb0281be9022b297703bb5e2b863"
+    },
+    {
+      "name": "DiscoveryNet",
+      "topic": "network",
+      "model": "GPT-6.2 Astra",
+      "report": "output/DiscoveryNet/result.md",
+      "sha256": "78f1d89b90d4379050cb0c33ef8fbfdc85591e57f422d9af97b16ceff53f3171"
+    },
+    {
+      "name": "WatcherNet",
+      "topic": "network",
+      "model": "GPT-6.3 Astra",
+      "report": "output/WatcherNet/result.md",
+      "sha256": "c342b07f36137d537534448a8c4362b6df71b5e9b888849c516afcf5714b6624"
+    },
+    {
+      "name": "ResourceUpdate",
+      "topic": "network",
+      "model": "Claude Opus 5.6",
+      "report": "output/ResourceUpdate/result.md",
+      "sha256": "c3d793513033c0a8c0db7912051f1ab257f9869b55875115abd88d2422bb6718"
+    },
+    {
+      "name": "ProcessBoundary",
+      "topic": "network",
+      "model": "GPT-6.2 Astra",
+      "report": "output/ProcessBoundary/result.md",
+      "sha256": "9e08097e51927a201e7fc2a845df2881006296c2e2baeb732a1fe9572db5d87e"
+    },
+    {
+      "name": "FmodSockets",
+      "topic": "dlls",
+      "model": "GPT-6.3 Astra",
+      "report": "output/FmodSockets/result.md",
+      "sha256": "4f030504c817697334a9911e41b70dda79dbc1c0648041cdd9a16cc3101cd831"
+    },
+    {
+      "name": "FmodImports",
+      "topic": "dlls",
+      "model": "Claude Opus 5.6",
+      "report": "output/FmodImports/result.md",
+      "sha256": "5effdd2ca318ca553247d63c93962741cbf433681809a7af4fb42acf311fd6d3"
+    },
+    {
+      "name": "UmbraImports",
+      "topic": "dlls",
+      "model": "GPT-6.2 Astra",
+      "report": "output/UmbraImports/result.md",
+      "sha256": "af78ae530910b1db993121bd248dce86351ddf1c1c8b0f0731abe42957db970c"
+    },
+    {
+      "name": "DllBoundary",
+      "topic": "dlls",
+      "model": "GPT-6.3 Astra",
+      "report": "output/DllBoundary/result.md",
+      "sha256": "c3eea19160178c9b80ac417c9686fd00042717c322b3c2c059cf1c225202f7db"
+    },
+    {
+      "name": "SourceSelect",
+      "topic": "scripts",
+      "model": "Claude Opus 5.6",
+      "report": "output/SourceSelect/result.md",
+      "sha256": "60c61b0832acf3df3d09b7a4b76c45b2a6e560a43e4b40011da7e2783c22637c"
+    },
+    {
+      "name": "ScriptCompare",
+      "topic": "scripts",
+      "model": "GPT-6.2 Astra",
+      "report": "output/ScriptCompare/result.md",
+      "sha256": "d87b2552fefc3e32235315a5a9fe493c497c431b9dae4d76ddf2b4595d782a84"
+    },
+    {
+      "name": "CharacterDelta",
+      "topic": "scripts",
+      "model": "GPT-6.3 Astra",
+      "report": "output/CharacterDelta/result.md",
+      "sha256": "38e956fc3bc7f10010b9eab7575b536c728a2a150d7e9bbf9dfd719908b45d80"
+    },
+    {
+      "name": "ScriptSafety",
+      "topic": "scripts",
+      "model": "Claude Opus 5.6",
+      "report": "output/ScriptSafety/result.md",
+      "sha256": "455a7b5c852fd2a6c672d63717d9a92988e5014923bdc6964239a095c937ab74"
+    },
+    {
+      "name": "CrtRoots",
+      "topic": "crt",
+      "model": "GPT-6.2 Astra",
+      "report": "output/CrtRoots/result.md",
+      "sha256": "ad01d11226ac8902a67538c2a10fab5fe95778cc7a80bb07fb29aa6146f441f9"
+    },
+    {
+      "name": "CrtGroups",
+      "topic": "crt",
+      "model": "GPT-6.3 Astra",
+      "report": "output/CrtGroups/result.md",
+      "sha256": "1c4aa8ed0b1e7374728043c9ab6197c4676f8645abe057bda72fe96b3434d4ed"
+    },
+    {
+      "name": "ColdStart",
+      "topic": "crt",
+      "model": "Claude Opus 5.6",
+      "report": "output/ColdStart/result.md",
+      "sha256": "d202507b1d8fefcd4a97037ec8221d77578255e6164229ce92c194c14ad1bce3"
+    },
+    {
+      "name": "X86Layout",
+      "topic": "translation",
+      "model": "GPT-6.2 Astra",
+      "report": "output/X86Layout/result.md",
+      "sha256": "684fd0410b290fd5b6dec47172db6586acccf5b16e7f318181d1924d2099a38f"
+    },
+    {
+      "name": "FpContract",
+      "topic": "translation",
+      "model": "GPT-6.3 Astra",
+      "report": "output/FpContract/result.md",
+      "sha256": "c04c2393f847d75851e2733e99ff202126a70ccb2272d569c76f5be04309d399"
+    },
+    {
+      "name": "LiftEmit",
+      "topic": "translation",
+      "model": "Claude Opus 5.6",
+      "report": "output/LiftEmit/result.md",
+      "sha256": "8460755df370cc2fcc43f1f541fe5a1e1ba9e3c12d523c5762448c240bcdfd09"
+    },
+    {
+      "name": "LiftCases",
+      "topic": "translation",
+      "model": "GPT-6.2 Astra",
+      "report": "output/LiftCases/result.md",
+      "sha256": "16e89a9ecda2094dfdd82fc3da8744422b1c8edf1f624419504f25bc9ad8c795"
+    },
+    {
+      "name": "IntegerPilot",
+      "topic": "translation",
+      "model": "GPT-6.3 Astra",
+      "report": "output/IntegerPilot/result.md",
+      "sha256": "efe5ae6a6fda7a6209ff1ba729e0cb188f3cd281d992bfb4ab38628e6d4a7d23"
+    },
+    {
+      "name": "BindingIndex",
+      "topic": "bindings",
+      "model": "Claude Opus 5.6",
+      "report": "output/BindingIndex/result.md",
+      "sha256": "e98173b8c7436bc404aaccf25f45432323c33982e69c9680948ad7e40fc33be5"
+    },
+    {
+      "name": "EngineTypes",
+      "topic": "bindings",
+      "model": "GPT-6.2 Astra",
+      "report": "output/EngineTypes/result.md",
+      "sha256": "3ef52db4b5be9d07cc2f1c180cc63feee447710eb140204322553e11c8d3e4f7"
+    },
+    {
+      "name": "ApiReach",
+      "topic": "bindings",
+      "model": "GPT-6.3 Astra",
+      "report": "output/ApiReach/result.md",
+      "sha256": "1f4ea9d07a6c358c67d738a967e608fa4b63764f7d4d69b2ccaa585a2591ab3a"
+    },
+    {
+      "name": "TraceGate",
+      "topic": "harness",
+      "model": "Claude Opus 5.6",
+      "report": "output/TraceGate/result.md",
+      "sha256": "90594a19c0e56c792598761d7766dc1d240d65033a1926c2499fab66804c4fc9"
+    },
+    {
+      "name": "ProfileGate",
+      "topic": "harness",
+      "model": "GPT-6.2 Astra",
+      "report": "output/ProfileGate/result.md",
+      "sha256": "6c702dfbb4783dac710607aa8854489c6cb859b86b6eb1f6b0934adf3664443f"
+    },
+    {
+      "name": "HarnessControl",
+      "topic": "harness",
+      "model": "GPT-6.3 Astra",
+      "report": "output/HarnessControl/result.md",
+      "sha256": "d0bfe6d7a065a9ce65a4973675692047997e67508316b1a6bfb249c805e4cf91"
+    },
+    {
+      "name": "ReviewCoverage",
+      "topic": "review",
+      "model": "Claude Opus 5.6",
+      "report": "output/ReviewCoverage/result.md",
+      "sha256": "154d12b80b19b9178fdbae1c3b2e15b47d1ed40ed6817a3ff83602713fdc0970"
+    },
+    {
+      "name": "ReviewEvidence",
+      "topic": "review",
+      "model": "GPT-6.2 Astra",
+      "report": "output/ReviewEvidence/result.md",
+      "sha256": "348b011ff1ea880afe41787eef86cb4f8003cfd525afe8cd9191b74f587dcc4d"
+    },
+    {
+      "name": "ReviewSpeed",
+      "topic": "review",
+      "model": "GPT-6.3 Astra",
+      "report": "output/ReviewSpeed/result.md",
+      "sha256": "e01d217783788c914674eb4b263f7921d9a72f184dc4c7a12cec0f25fee6e58a"
+    }
+  ],
+  "native": {
+    "backend": "Ghidra 12.2 x86:LE:32:default windows",
+    "project": "storm-hawks-913311e",
+    "core_function_count_after_restart": 17061,
+    "address_sets": {
+      "initializers": {
+        "entries": 1301,
+        "distinct_files": 1301,
+        "manifest": "97ca6734c56db85dbdae367e94be3cd085942d2e390ac78ffcd5eb162e34485c"
+      },
+      "callbacks": {
+        "entries": 139,
+        "distinct_files": 138,
+        "manifest": "e82a40b5c277aa2eec6b55b4a6dc082dea8941aa3a35bd9d379b7d0fa87f3a3d"
+      },
+      "constructors": {
+        "entries": 96,
+        "distinct_files": 96,
+        "manifest": "8c5f927b0165ca46a304469d23ff536685f4463b21a23122c441e5b6dd4992aa"
+      },
+      "type-teardown": {
+        "entries": 1318,
+        "distinct_files": 1317,
+        "manifest": "f54242ea31a6851c83b76c27837bb64a2172bb26c88644b17d1f8ee22a073a58"
+      }
+    },
+    "defined_by_explicit_seed": 2608,
+    "startup_entries_verified": 1301,
+    "previously_missing_startup": 1168,
+    "unique_indexed_addresses": 2854,
+    "distinct_complete_decompiler_texts": 2852,
+    "warnings_in_texts": 1322,
+    "lines": 50648,
+    "forwarded_addresses": 4,
+    "binding_names": 242,
+    "script_host_reference_sites": 426,
+    "mapped_script_sites": 425,
+    "note": "These are address-backed candidate mappings, not demonstrated runtime calls. Nine additional base-gateway extracts are not counted here."
+  },
+  "scripts": {
+    "archive": {
+      "consistent_candidates": 105,
+      "modules": 106,
+      "unverified": 1
+    },
+    "archive_root": "output/SourceSelect/export/",
+    "generated_candidate": "derived/script/CharacterModel.py.txt",
+    "compiler_equivalence": "NOT_TESTED",
+    "structural_check": "derived/script/comparison.json",
+    "negative_order_controls": 20,
+    "proof": "Heuristics only. ReviewEvidence reports an exact Button docstring mismatch."
+  },
+  "translation": {
+    "compile_report": "checks/compile.json",
+    "derived_generator": "derived/lift/lift_emit.py",
+    "pcode_audit": "checks/raw-ir-audit.json",
+    "generated_header": "derived/lift/generated/x87_pilot.hpp",
+    "object": "checks/x87_pilot.obj",
+    "host": "not linked",
+    "execution": "NOT_RUN"
+  },
+  "harness": {
+    "focused_unittests": 33,
+    "synthetic_log_cases": 31,
+    "live_game_test": "NOT_RUN",
+    "profile_check": "checks/pristine-profiles.json",
+    "script_literal_check": "checks/input-literals.json",
+    "cli": "tools/skyrace.py",
+    "pristine_preflight": "tools/profile_gate.py"
+  },
+  "checks": {
+    "compile.json": "4f76c57934f9d9fea0c135fc0ef5ce61f4f3918ee4c1be5ff8b3be74ffd9aa99",
+    "input-literals.json": "8834780b686e526217e39b5748a913186df96f8ddfe06a326880b93f702c4eb1",
+    "log-cases.json": "0ae71554e0088c1acd4d62ced05077dbb3b5918909c6b295e6963fe668627810",
+    "pristine-profiles.json": "2be6d76412f81450ee49d36f9610fa319f189cfc05c0a09d6b5c421eea4432c8",
+    "raw-ir-audit.json": "752bdb1e6502e518fc82f14b73d16e06ca606253e3c0c4ead5561db55e1edcff",
+    "refreshed.json": "b55c944fc520bbfdb29d37e5a7fc06d9fa0ed7314d1050c4f0b6aa5a5f4cc13d",
+    "x87_pilot.obj": "501cd663c475b982b418ee574bde70b72bd9cc821b319130e9a0c520a48091f7"
+  }
+}

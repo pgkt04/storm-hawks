@@ -1,0 +1,23 @@
+{
+  "canonical_held_sha256": "340e0fb26f3c93a01b5109cb0cd97c3be28556fb06106ae0703351bcba34d485",
+  "cases": [
+    {
+      "case": "canonical-held-cancel",
+      "exit": 1,
+      "reason": "ValueError: unexpected, duplicate, uncased or held proposal",
+      "stdout_bytes": 0
+    },
+    {
+      "case": "wrong-manifest-digest",
+      "exit": 1,
+      "reason": "ValueError: digest mismatch: C:\\Users\\z\\AppData\\Local\\Temp\\sho-player-method-913311e\\output\\WordOrigins\\empty.tsv",
+      "stdout_bytes": 0
+    },
+    {
+      "case": "unsealed-baseline-index",
+      "exit": 1,
+      "reason": "ValueError: unrecognized baseline identity",
+      "stdout_bytes": 0
+    }
+  ]
+}

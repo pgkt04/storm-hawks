@@ -1,0 +1,155 @@
+{
+  "approved": [
+    "0x626a39"
+  ],
+  "approved_sha": "055598f71787be3d9fe4c4b2e5b77a2ebbeb02a5494f32028f8925b9f65c6d91",
+  "chain": [
+    {
+      "catalog": "0edcb231753d6911aa38c65f05d5da77ad9d7df4e95a661486d955f06ce4f190",
+      "index": "66d81cd0a00f2823e88df9552811933fd468d2cafb93f09ceb14846007a11ab0",
+      "sites": "cbca3958a93c3f7e96fba2196b7460948bf6c2a884543ce404bb86ebc13538fc",
+      "stage": 34
+    },
+    {
+      "approved": "cbbb4c95609b5adf8d18a7b32778599f2c133afc9cbc0775682a323e0560acb8",
+      "catalog": "1d8b9ab9043f37119955c572fc0c9b3945f1a01fd31b491d112d6fb8a75bed95",
+      "index": "a960491c06f19f61379589d3527d313f2b2b314f41ae3f58a3390220d2c073e4",
+      "pcs": [
+        "0x50cd7f",
+        "0x50cd94",
+        "0x5693a1"
+      ],
+      "sites": "11194156b916eaf8f0354bb54b6360bdbf521338f05b40befb2bbc854782ec51",
+      "stage": 35
+    },
+    {
+      "approved": "72620b3e36768f735c41cbf772163c88fb5866272fe4e7a67da3a9ab5fa182f2",
+      "catalog": "6c9d356ea94d056bbcd25f284c296b4ab91b3187f8d93c7441cd86be40993fec",
+      "index": "56a1fa3836a4275a179de95297c1cb134abccd3dd10f1337778c2e5e0c9c9c70",
+      "pcs": [
+        "0x89725b",
+        "0x89728b",
+        "0x89a356",
+        "0x89a396"
+      ],
+      "sites": "b938f55a8e543c2971b1b073c5537a696abc7610b454974d62eb0742d5becdca",
+      "stage": 36
+    }
+  ],
+  "generator_sha": "5d7ef5fcbf3a0a2f211d1dc784b285d7296aa837c3c04b37ed89596931d63e54",
+  "linked": {
+    "block_defaults": 45790,
+    "case_cut": {
+      "affinity_stop": "0x14d5a86",
+      "arm_offsets_sha": "9cc741983ce5d2cd2178e1048f6f0fff8efc85a751bb7084bf190bf010cd705e",
+      "default": "0x14d6218",
+      "first": "0x14d5a56",
+      "keys": 233,
+      "push": "0x14d5a6e",
+      "table": "0x3796ff8"
+    },
+    "cut": {
+      "0x6269e1": "0x14d5663",
+      "0x626a39": "0x14d5a69",
+      "0x626a40": "0x14d5a99",
+      "0x626b33": "0x14d634b",
+      "0x626b74": "0x14d65c4"
+    },
+    "direct": {
+      "bind": 3,
+      "call": 61384,
+      "data": 1,
+      "init": 1,
+      "invoke": 5,
+      "local": 1969
+    },
+    "dispatch": {
+      "case": "0x1b708",
+      "finish": "0x1b8c3",
+      "finish_lambda": "0x1c030",
+      "handler": "0x1ec60",
+      "ordinal": 49,
+      "ordinary_finish": "0x1b8c3",
+      "signature": "0x1bb07",
+      "unknown_signature": "0x1be69"
+    },
+    "dynamic_guards": [
+      "C table or entry frame mismatch",
+      "initializer lost frame, table or saved register",
+      "initializer lost its call frame or owner",
+      "initializer requires a balanced plain RET",
+      "initializer requires an ordinary return frame",
+      "invalid C initializer request",
+      "opaque register crossed its defining owner",
+      "orphan or cross-owner jump",
+      "unlisted bytes",
+      "unmapped address"
+    ],
+    "explicit_stops": 59294,
+    "gateway_sha": "931bfc26c4b7d103a4680609588bea014fce41cc1de92633ec17f0657b04e0ce",
+    "host_contact_sha": "5c8fedeaafb4c56e8e29b3dd4e27c4e29d9ed3673269eb3f587a35826a7b286f",
+    "host_contacts": 110,
+    "host_sha": "10b385a2395faff68095b6bd6e786860fcfb87f1dd5407ed92167c759ef9bcb5",
+    "imports": {
+      "KERNEL32.dll": 39,
+      "api-ms-win-crt-convert-l1-1-0.dll": 2,
+      "api-ms-win-crt-environment-l1-1-0.dll": 2,
+      "api-ms-win-crt-filesystem-l1-1-0.dll": 2,
+      "api-ms-win-crt-heap-l1-1-0.dll": 7,
+      "api-ms-win-crt-locale-l1-1-0.dll": 2,
+      "api-ms-win-crt-math-l1-1-0.dll": 2,
+      "api-ms-win-crt-private-l1-1-0.dll": 4,
+      "api-ms-win-crt-runtime-l1-1-0.dll": 18,
+      "api-ms-win-crt-stdio-l1-1-0.dll": 8,
+      "api-ms-win-crt-string-l1-1-0.dll": 6,
+      "api-ms-win-crt-utility-l1-1-0.dll": 1
+    },
+    "linked_switches": {
+      "blocks": 45790,
+      "calls": {
+        "0x72a846": {
+          "block": "fn_0072a740",
+          "call_rva": "0x1eb58ac",
+          "owner": "0x72a740",
+          "reg": "0x0",
+          "specialization_rva": "0x1ef23b0",
+          "targets_rva": "0x3b5451c",
+          "targets_sha256": "9c791f3d3e7e988b5ea1e781b32445bd23373825f961e067cead8d7d990ccbdd",
+          "words": 5
+        },
+        "0x72aad2": {
+          "block": "fn_0072a940",
+          "call_rva": "0x1eb758e",
+          "owner": "0x72a940",
+          "reg": "0x0",
+          "specialization_rva": "0x1ef2520",
+          "targets_rva": "0x3b54530",
+          "targets_sha256": "d74a8d4aa1128259388fbe244b5d071b43593d8f5f49efbe363438e43d353c17",
+          "words": 5
+        }
+      },
+      "edges": 61385,
+      "edges_rva": "0x40a5290",
+      "edges_sha": "5887e86831f1d3100c0e0c1200a5d580ac66c2ae269a1b981a796d467bcf0a07",
+      "helper_normalized_sha256": "7e6d555a1b2bf216ceb3a9487dd7720f3ffaf20df924446c89760e03e5878ebe",
+      "specializations": 2
+    },
+    "map_sha": "e760c520d5e81c6ccb08e259c97db0891a96fcac714a96ef5e8c15886a1a164b",
+    "ninja_sha": "ab0669762325b1f2b7c0b8da46fa69ee91e0c54f330eca4e94dfd32d462aaba8"
+  },
+  "mode": "physical",
+  "ordinary_edges_sha": "5887e86831f1d3100c0e0c1200a5d580ac66c2ae269a1b981a796d467bcf0a07",
+  "post_catalog": "ccfcca3df89eb47d31988ef31caf30e96353e8c1520ed5917278ec50c1dd2899",
+  "producer_sha": "267a94e3236a2e708eb909ded496126582f5ae00a48d94b1ad5e133ffc771377",
+  "projected": {
+    "bands/00620000.cpp": "c28ef238eb16211f8160ffb939fabce84849ec34e8beb065e21c56dc9fd0a47a",
+    "functions.tsv": "db5ecc865683adbb8a18f0f22626b2c8c9c21d1ab766ce8ca7a404220da8cb92",
+    "program.json": "e0cde93a674adeacfc70c1f2ba2e3d8b03d4cfe8e1d4019bac4efacabae61c65",
+    "services.tsv": "f4dfeb6ffa535d71024da6c038ec755d3c882444d2ae3b65745a63efb72492b9",
+    "sites.tsv": "8da3aedcff244e4652aa0db7315cbc64e37cea3c9d36fff0afbaeed1202d9d7f"
+  },
+  "services_after": 1969,
+  "services_before": 1968,
+  "stops_after": 59294,
+  "switches_sha": "f1f6d020467566f24c6891fee0a1233b23cdc22ac243a2029c091ce1a9ba6390"
+}

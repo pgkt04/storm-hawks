@@ -1,0 +1,173 @@
+{
+  "compiler": "ffe6b1b37a86064cd09a48f2a82e5b552b313a392e6a6b7a8b9f2adcb9d7ecdc",
+  "controls": {
+    "arity": "actual arity",
+    "bad_end": "physical index",
+    "branch": "branch operands",
+    "comment_as_operand": "body layout",
+    "declaration_only": "unresolved signature",
+    "disk_changed_body": "wrong digest: <fixture>/body.cpp",
+    "disk_changed_literal": "wrong digest: <fixture>/literal.cpp",
+    "disk_resigned_wrong_end": "catalog kernel digest",
+    "disk_stale_catalog": "wrong digest: <fixture>/review/catalog.json",
+    "disk_stale_index": "wrong digest: <fixture>/review/kernels.tsv",
+    "domain_leak": "physical index",
+    "duplicate": "duplicate definition",
+    "formal_gap": "formal order",
+    "inline": "native call or pc",
+    "missing_decl": "no local declaration: example-band.cpp:3",
+    "swapped_actuals": "contact receipt",
+    "swapped_formal_uses": "body receipt",
+    "unknown": "unknown parameter",
+    "unused": "unreferenced parameter",
+    "width": "step width",
+    "wrong_decl": "declaration mismatch",
+    "wrong_pc": "native call or pc",
+    "wrong_shard": "wrong definition shard"
+  },
+  "domains": {
+    "active": {
+      "arity_histogram": {
+        "0": 1386,
+        "1": 3034,
+        "2": 1097,
+        "3": 907,
+        "4": 1152,
+        "5": 268,
+        "6": 14
+      },
+      "counts": {
+        "branch": 130086,
+        "cases": 1423105,
+        "contacts": 1267775,
+        "declarations": 69403,
+        "definitions": 7858,
+        "inline:bind": 3,
+        "inline:branch": 927,
+        "inline:call": 61463,
+        "inline:data": 5,
+        "inline:initializer": 1,
+        "inline:invoke": 5,
+        "inline:ret": 31696,
+        "inline:service": 1969,
+        "inline:stop": 59259,
+        "inline:switch": 2,
+        "native": 1137689,
+        "ownerless_contacts": 79620,
+        "sections": 75,
+        "word_actuals": 1830295,
+        "word_formals": 13981,
+        "word_references": 23118
+      },
+      "same_body_as": {}
+    },
+    "helpers": {
+      "arity_histogram": {
+        "0": 52,
+        "1": 103,
+        "2": 10,
+        "3": 43,
+        "4": 36,
+        "5": 5
+      },
+      "counts": {
+        "branch": 126,
+        "cases": 1440,
+        "contacts": 1266,
+        "declarations": 481,
+        "definitions": 249,
+        "inline:branch": 1,
+        "inline:ret": 50,
+        "inline:stop": 123,
+        "native": 1140,
+        "ownerless_contacts": 1266,
+        "sections": 9,
+        "word_actuals": 2020,
+        "word_formals": 421,
+        "word_references": 834
+      },
+      "same_body_as": {
+        "active": 247,
+        "methods": 105
+      }
+    },
+    "methods": {
+      "arity_histogram": {
+        "0": 66,
+        "1": 93,
+        "2": 15,
+        "3": 33,
+        "4": 29,
+        "5": 3,
+        "6": 1
+      },
+      "counts": {
+        "branch": 291,
+        "cases": 3318,
+        "contacts": 2800,
+        "declarations": 619,
+        "definitions": 240,
+        "inline:branch": 1,
+        "inline:ret": 187,
+        "inline:stop": 330,
+        "native": 2509,
+        "ownerless_contacts": 2800,
+        "sections": 17,
+        "word_actuals": 4851,
+        "word_formals": 359,
+        "word_references": 716
+      },
+      "same_body_as": {
+        "active": 234
+      }
+    },
+    "mixed": {
+      "arity_histogram": {
+        "0": 55,
+        "1": 55,
+        "2": 9,
+        "3": 37,
+        "4": 27,
+        "5": 2
+      },
+      "counts": {
+        "branch": 120,
+        "cases": 805,
+        "contacts": 718,
+        "declarations": 289,
+        "definitions": 185,
+        "inline:ret": 32,
+        "inline:stop": 55,
+        "native": 598,
+        "ownerless_contacts": 718,
+        "sections": 5,
+        "word_actuals": 1210,
+        "word_formals": 302,
+        "word_references": 629
+      },
+      "same_body_as": {
+        "active": 184,
+        "helpers": 97,
+        "methods": 95
+      }
+    }
+  },
+  "index": "219b71f683477d79fdd43855454ad93cfbcf51dccaffc56c9745d8e2c2664c1b",
+  "observed_gameplay": false,
+  "outputs": {
+    "contacts.tsv": {
+      "bytes": 2761603,
+      "rows": 8532,
+      "sha256": "9daf13c7269dd5feaab5122de6e2b5ecd48adbe023b10819dbefe493757f1271"
+    },
+    "kernels.tsv": {
+      "bytes": 582802,
+      "rows": 8532,
+      "sha256": "b6a9a9aecc8cb3916248b45f6dda9c0d0fa13aea7e046aef151ff812c99305d4"
+    }
+  },
+  "post": null,
+  "runtime_authority": false,
+  "scope": "static-kernel-contacts",
+  "unique_symbols": 7867
+}

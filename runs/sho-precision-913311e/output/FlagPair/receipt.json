@@ -1,0 +1,94 @@
+{
+ "inputs": {
+  "image": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "functions": "d60d2f5078df36870fa1a2d9294481a1f49fd261d4bc41744ba7a2001b9c81b3",
+  "sites": "8d2b4eac64d5c39018acab053120ce5ec38c52b862f3644f55f682311d986b98"
+ },
+ "bodies": [
+  {
+   "owner": "0x695465",
+   "status": "strict",
+   "reason": "output-storage",
+   "statements": {
+    "0x6954bb": "op_pushfd(m,0x6954bb,0x0u);"
+   }
+  },
+  {
+   "owner": "0x69584a",
+   "status": "proved",
+   "id_fixed": {
+    "visited": [
+     "0x69585d",
+     "0x695867",
+     "0x695868"
+    ],
+    "branches": {
+     "0x69586c": [
+      "1"
+     ],
+     "0x695895": [
+      "1"
+     ]
+    },
+    "residue": [
+     [
+      "dead-stack",
+      -40
+     ],
+     [
+      "register",
+      4
+     ]
+    ],
+    "calls": []
+   },
+   "id_writable": {
+    "visited": [
+     "0x69585d",
+     "0x695867",
+     "0x695868",
+     "0x69586f"
+    ],
+    "branches": {
+     "0x69586c": [
+      "0"
+     ],
+     "0x695895": [
+      "None"
+     ],
+     "0x69589e": [
+      "None"
+     ]
+    },
+    "residue": [
+     [
+      "dead-stack",
+      -40
+     ]
+    ],
+    "calls": [
+     [
+      "0x695897",
+      "0x6957fa"
+     ]
+    ]
+   },
+   "statements": {
+    "0x69585d": "op_pushfd(m,0x69585d,0x10u);",
+    "0x695867": "op_popfd(m,0x695867,0x10u);",
+    "0x695868": "op_pushfd(m,0x695868,0x10u);",
+    "0x69586f": "op_popfd(m,0x69586f,0x10u);"
+   }
+  }
+ ],
+ "residual_ecx": {
+  "0x6958af": [
+   [
+    "return",
+    "0x6958b6",
+    4
+   ]
+  ],
+  "0x694d7d": []
+ }
+}

@@ -1,0 +1,1241 @@
+{
+ "format": "sho-register-scan-1",
+ "status": "complete",
+ "instructions": 1393472,
+ "ops": 6076754,
+ "first_va": 4198400,
+ "end_va": 9058284,
+ "totals": {
+  "exact": {
+   "extents": 101,
+   "sites": 5850305
+  },
+  "part": {
+   "extents": 0,
+   "sites": 0
+  },
+  "spans": {
+   "extents": 0,
+   "sites": 0
+  },
+  "unmapped": {
+   "extents": 0,
+   "sites": 0
+  }
+ },
+ "extents": [
+  {
+   "offset": 0,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "AL"
+   ],
+   "cpp_type": "u8",
+   "reads": 11183,
+   "writes": 2740,
+   "first_va": 4198490
+  },
+  {
+   "offset": 0,
+   "size": 2,
+   "resolution": "exact",
+   "registers": [
+    "AX"
+   ],
+   "cpp_type": "u16",
+   "reads": 1387,
+   "writes": 607,
+   "first_va": 4199735
+  },
+  {
+   "offset": 0,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "EAX"
+   ],
+   "cpp_type": "u32",
+   "reads": 485742,
+   "writes": 173092,
+   "first_va": 4198420
+  },
+  {
+   "offset": 1,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "AH"
+   ],
+   "cpp_type": "u8",
+   "reads": 870,
+   "writes": 404,
+   "first_va": 4321144
+  },
+  {
+   "offset": 4,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "CL"
+   ],
+   "cpp_type": "u8",
+   "reads": 3657,
+   "writes": 1596,
+   "first_va": 4198784
+  },
+  {
+   "offset": 4,
+   "size": 2,
+   "resolution": "exact",
+   "registers": [
+    "CX"
+   ],
+   "cpp_type": "u16",
+   "reads": 644,
+   "writes": 173,
+   "first_va": 4198548
+  },
+  {
+   "offset": 4,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "ECX"
+   ],
+   "cpp_type": "u32",
+   "reads": 246772,
+   "writes": 163246,
+   "first_va": 4198455
+  },
+  {
+   "offset": 5,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "CH"
+   ],
+   "cpp_type": "u8",
+   "reads": 10,
+   "writes": 12,
+   "first_va": 4529788
+  },
+  {
+   "offset": 8,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "DL"
+   ],
+   "cpp_type": "u8",
+   "reads": 3399,
+   "writes": 1057,
+   "first_va": 4198562
+  },
+  {
+   "offset": 8,
+   "size": 2,
+   "resolution": "exact",
+   "registers": [
+    "DX"
+   ],
+   "cpp_type": "u16",
+   "reads": 538,
+   "writes": 124,
+   "first_va": 4319460
+  },
+  {
+   "offset": 8,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "EDX"
+   ],
+   "cpp_type": "u32",
+   "reads": 152625,
+   "writes": 70404,
+   "first_va": 4198462
+  },
+  {
+   "offset": 9,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "DH"
+   ],
+   "cpp_type": "u8",
+   "reads": 12,
+   "writes": 16,
+   "first_va": 5904655
+  },
+  {
+   "offset": 12,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "BL"
+   ],
+   "cpp_type": "u8",
+   "reads": 11508,
+   "writes": 1284,
+   "first_va": 4200831
+  },
+  {
+   "offset": 12,
+   "size": 2,
+   "resolution": "exact",
+   "registers": [
+    "BX"
+   ],
+   "cpp_type": "u16",
+   "reads": 214,
+   "writes": 36,
+   "first_va": 4401382
+  },
+  {
+   "offset": 12,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "EBX"
+   ],
+   "cpp_type": "u32",
+   "reads": 102746,
+   "writes": 29468,
+   "first_va": 4198403
+  },
+  {
+   "offset": 13,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "BH"
+   ],
+   "cpp_type": "u8",
+   "reads": 3,
+   "writes": 3,
+   "first_va": 7384285
+  },
+  {
+   "offset": 16,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "ESP"
+   ],
+   "cpp_type": "u32",
+   "reads": 1360211,
+   "writes": 492367,
+   "first_va": 4198400
+  },
+  {
+   "offset": 20,
+   "size": 2,
+   "resolution": "exact",
+   "registers": [
+    "BP"
+   ],
+   "cpp_type": "u16",
+   "reads": 158,
+   "writes": 17,
+   "first_va": 4482260
+  },
+  {
+   "offset": 20,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "EBP"
+   ],
+   "cpp_type": "u32",
+   "reads": 107196,
+   "writes": 22141,
+   "first_va": 4198568
+  },
+  {
+   "offset": 24,
+   "size": 2,
+   "resolution": "exact",
+   "registers": [
+    "SI"
+   ],
+   "cpp_type": "u16",
+   "reads": 247,
+   "writes": 37,
+   "first_va": 4515596
+  },
+  {
+   "offset": 24,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "ESI"
+   ],
+   "cpp_type": "u32",
+   "reads": 210735,
+   "writes": 53324,
+   "first_va": 4198404
+  },
+  {
+   "offset": 28,
+   "size": 2,
+   "resolution": "exact",
+   "registers": [
+    "DI"
+   ],
+   "cpp_type": "u16",
+   "reads": 264,
+   "writes": 34,
+   "first_va": 4247228
+  },
+  {
+   "offset": 28,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "EDI"
+   ],
+   "cpp_type": "u32",
+   "reads": 155722,
+   "writes": 45896,
+   "first_va": 4198411
+  },
+  {
+   "offset": 256,
+   "size": 2,
+   "resolution": "exact",
+   "registers": [
+    "ES"
+   ],
+   "cpp_type": "u16",
+   "reads": 1,
+   "writes": 2,
+   "first_va": 6778732
+  },
+  {
+   "offset": 258,
+   "size": 2,
+   "resolution": "exact",
+   "registers": [
+    "CS"
+   ],
+   "cpp_type": "u16",
+   "reads": 2,
+   "writes": 0,
+   "first_va": 6902936
+  },
+  {
+   "offset": 260,
+   "size": 2,
+   "resolution": "exact",
+   "registers": [
+    "SS"
+   ],
+   "cpp_type": "u16",
+   "reads": 1,
+   "writes": 0,
+   "first_va": 6902929
+  },
+  {
+   "offset": 262,
+   "size": 2,
+   "resolution": "exact",
+   "registers": [
+    "DS"
+   ],
+   "cpp_type": "u16",
+   "reads": 1,
+   "writes": 0,
+   "first_va": 6902943
+  },
+  {
+   "offset": 264,
+   "size": 2,
+   "resolution": "exact",
+   "registers": [
+    "FS"
+   ],
+   "cpp_type": "u16",
+   "reads": 1,
+   "writes": 0,
+   "first_va": 6902957
+  },
+  {
+   "offset": 266,
+   "size": 2,
+   "resolution": "exact",
+   "registers": [
+    "GS"
+   ],
+   "cpp_type": "u16",
+   "reads": 1,
+   "writes": 0,
+   "first_va": 6902964
+  },
+  {
+   "offset": 272,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "FS_OFFSET"
+   ],
+   "cpp_type": "u32",
+   "reads": 21438,
+   "writes": 0,
+   "first_va": 4199610
+  },
+  {
+   "offset": 512,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "CF"
+   ],
+   "cpp_type": "u8",
+   "reads": 33095,
+   "writes": 257908,
+   "first_va": 4198400
+  },
+  {
+   "offset": 514,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "PF"
+   ],
+   "cpp_type": "u8",
+   "reads": 18982,
+   "writes": 253724,
+   "first_va": 4198400
+  },
+  {
+   "offset": 516,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "AF"
+   ],
+   "cpp_type": "u8",
+   "reads": 392,
+   "writes": 2353,
+   "first_va": 4900364
+  },
+  {
+   "offset": 518,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "ZF"
+   ],
+   "cpp_type": "u8",
+   "reads": 96960,
+   "writes": 253725,
+   "first_va": 4198400
+  },
+  {
+   "offset": 519,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "SF"
+   ],
+   "cpp_type": "u8",
+   "reads": 20607,
+   "writes": 253724,
+   "first_va": 4198400
+  },
+  {
+   "offset": 520,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "TF"
+   ],
+   "cpp_type": "u8",
+   "reads": 3,
+   "writes": 2,
+   "first_va": 6902971
+  },
+  {
+   "offset": 521,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "IF"
+   ],
+   "cpp_type": "u8",
+   "reads": 3,
+   "writes": 2,
+   "first_va": 6902971
+  },
+  {
+   "offset": 522,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "DF"
+   ],
+   "cpp_type": "u8",
+   "reads": 1863,
+   "writes": 2,
+   "first_va": 4198642
+  },
+  {
+   "offset": 523,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "OF"
+   ],
+   "cpp_type": "u8",
+   "reads": 18492,
+   "writes": 257983,
+   "first_va": 4198400
+  },
+  {
+   "offset": 525,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "NT"
+   ],
+   "cpp_type": "u8",
+   "reads": 3,
+   "writes": 2,
+   "first_va": 6902971
+  },
+  {
+   "offset": 529,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "AC"
+   ],
+   "cpp_type": "u8",
+   "reads": 3,
+   "writes": 2,
+   "first_va": 6902971
+  },
+  {
+   "offset": 530,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "VIF"
+   ],
+   "cpp_type": "u8",
+   "reads": 3,
+   "writes": 2,
+   "first_va": 6902971
+  },
+  {
+   "offset": 531,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "VIP"
+   ],
+   "cpp_type": "u8",
+   "reads": 3,
+   "writes": 2,
+   "first_va": 6902971
+  },
+  {
+   "offset": 532,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "ID"
+   ],
+   "cpp_type": "u8",
+   "reads": 3,
+   "writes": 2,
+   "first_va": 6902971
+  },
+  {
+   "offset": 640,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "eflags"
+   ],
+   "cpp_type": "u32",
+   "reads": 30,
+   "writes": 8,
+   "first_va": 6902971
+  },
+  {
+   "offset": 644,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "EIP"
+   ],
+   "cpp_type": "u32",
+   "reads": 29223,
+   "writes": 29223,
+   "first_va": 4198496
+  },
+  {
+   "offset": 4240,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "C0"
+   ],
+   "cpp_type": "u8",
+   "reads": 462,
+   "writes": 462,
+   "first_va": 4322438
+  },
+  {
+   "offset": 4241,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "C1"
+   ],
+   "cpp_type": "u8",
+   "reads": 462,
+   "writes": 776,
+   "first_va": 4322438
+  },
+  {
+   "offset": 4242,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "C2"
+   ],
+   "cpp_type": "u8",
+   "reads": 1386,
+   "writes": 462,
+   "first_va": 4322438
+  },
+  {
+   "offset": 4243,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "C3"
+   ],
+   "cpp_type": "u8",
+   "reads": 462,
+   "writes": 462,
+   "first_va": 4322438
+  },
+  {
+   "offset": 4256,
+   "size": 2,
+   "resolution": "exact",
+   "registers": [
+    "FPUControlWord"
+   ],
+   "cpp_type": "u16",
+   "reads": 129,
+   "writes": 258,
+   "first_va": 4332236
+  },
+  {
+   "offset": 4258,
+   "size": 2,
+   "resolution": "exact",
+   "registers": [
+    "FPUStatusWord"
+   ],
+   "cpp_type": "u16",
+   "reads": 775,
+   "writes": 776,
+   "first_va": 4322438
+  },
+  {
+   "offset": 4268,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "FPUInstructionPointer"
+   ],
+   "cpp_type": "u32",
+   "reads": 0,
+   "writes": 20477,
+   "first_va": 4249552
+  },
+  {
+   "offset": 4352,
+   "size": 10,
+   "resolution": "exact",
+   "registers": [
+    "ST0"
+   ],
+   "cpp_type": "F80",
+   "reads": 23189,
+   "writes": 26345,
+   "first_va": 4249552
+  },
+  {
+   "offset": 4368,
+   "size": 10,
+   "resolution": "exact",
+   "registers": [
+    "ST1"
+   ],
+   "cpp_type": "F80",
+   "reads": 18818,
+   "writes": 17228,
+   "first_va": 4249552
+  },
+  {
+   "offset": 4384,
+   "size": 10,
+   "resolution": "exact",
+   "registers": [
+    "ST2"
+   ],
+   "cpp_type": "F80",
+   "reads": 16520,
+   "writes": 16166,
+   "first_va": 4249552
+  },
+  {
+   "offset": 4400,
+   "size": 10,
+   "resolution": "exact",
+   "registers": [
+    "ST3"
+   ],
+   "cpp_type": "F80",
+   "reads": 15931,
+   "writes": 15803,
+   "first_va": 4249552
+  },
+  {
+   "offset": 4416,
+   "size": 10,
+   "resolution": "exact",
+   "registers": [
+    "ST4"
+   ],
+   "cpp_type": "F80",
+   "reads": 15730,
+   "writes": 15650,
+   "first_va": 4249552
+  },
+  {
+   "offset": 4432,
+   "size": 10,
+   "resolution": "exact",
+   "registers": [
+    "ST5"
+   ],
+   "cpp_type": "F80",
+   "reads": 15617,
+   "writes": 15568,
+   "first_va": 4249552
+  },
+  {
+   "offset": 4448,
+   "size": 10,
+   "resolution": "exact",
+   "registers": [
+    "ST6"
+   ],
+   "cpp_type": "F80",
+   "reads": 15555,
+   "writes": 15529,
+   "first_va": 4249552
+  },
+  {
+   "offset": 4464,
+   "size": 10,
+   "resolution": "exact",
+   "registers": [
+    "ST7"
+   ],
+   "cpp_type": "F80",
+   "reads": 14132,
+   "writes": 7356,
+   "first_va": 4249552
+  },
+  {
+   "offset": 4608,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM0_Da"
+   ],
+   "cpp_type": "u32",
+   "reads": 15464,
+   "writes": 8005,
+   "first_va": 4267332
+  },
+  {
+   "offset": 4608,
+   "size": 8,
+   "resolution": "exact",
+   "registers": [
+    "XMM0_Qa"
+   ],
+   "cpp_type": "u64",
+   "reads": 0,
+   "writes": 1,
+   "first_va": 6903818
+  },
+  {
+   "offset": 4608,
+   "size": 16,
+   "resolution": "exact",
+   "registers": [
+    "XMM0"
+   ],
+   "cpp_type": null,
+   "reads": 4,
+   "writes": 2,
+   "first_va": 8366520
+  },
+  {
+   "offset": 4612,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM0_Db"
+   ],
+   "cpp_type": "u32",
+   "reads": 1581,
+   "writes": 5036,
+   "first_va": 4267332
+  },
+  {
+   "offset": 4616,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM0_Dc"
+   ],
+   "cpp_type": "u32",
+   "reads": 1581,
+   "writes": 5036,
+   "first_va": 4267332
+  },
+  {
+   "offset": 4616,
+   "size": 8,
+   "resolution": "exact",
+   "registers": [
+    "XMM0_Qb"
+   ],
+   "cpp_type": "u64",
+   "reads": 0,
+   "writes": 1,
+   "first_va": 6903818
+  },
+  {
+   "offset": 4620,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM0_Dd"
+   ],
+   "cpp_type": "u32",
+   "reads": 1581,
+   "writes": 5036,
+   "first_va": 4267332
+  },
+  {
+   "offset": 4672,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM1_Da"
+   ],
+   "cpp_type": "u32",
+   "reads": 7321,
+   "writes": 4243,
+   "first_va": 4900311
+  },
+  {
+   "offset": 4672,
+   "size": 8,
+   "resolution": "exact",
+   "registers": [
+    "XMM1_Qa"
+   ],
+   "cpp_type": "u64",
+   "reads": 1,
+   "writes": 0,
+   "first_va": 6903818
+  },
+  {
+   "offset": 4672,
+   "size": 16,
+   "resolution": "exact",
+   "registers": [
+    "XMM1"
+   ],
+   "cpp_type": null,
+   "reads": 4,
+   "writes": 0,
+   "first_va": 8366523
+  },
+  {
+   "offset": 4676,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM1_Db"
+   ],
+   "cpp_type": "u32",
+   "reads": 507,
+   "writes": 2237,
+   "first_va": 4901022
+  },
+  {
+   "offset": 4680,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM1_Dc"
+   ],
+   "cpp_type": "u32",
+   "reads": 507,
+   "writes": 2237,
+   "first_va": 4901022
+  },
+  {
+   "offset": 4680,
+   "size": 8,
+   "resolution": "exact",
+   "registers": [
+    "XMM1_Qb"
+   ],
+   "cpp_type": "u64",
+   "reads": 1,
+   "writes": 0,
+   "first_va": 6903818
+  },
+  {
+   "offset": 4684,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM1_Dd"
+   ],
+   "cpp_type": "u32",
+   "reads": 507,
+   "writes": 2237,
+   "first_va": 4901022
+  },
+  {
+   "offset": 4736,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM2_Da"
+   ],
+   "cpp_type": "u32",
+   "reads": 3842,
+   "writes": 2129,
+   "first_va": 4903228
+  },
+  {
+   "offset": 4736,
+   "size": 16,
+   "resolution": "exact",
+   "registers": [
+    "XMM2"
+   ],
+   "cpp_type": null,
+   "reads": 1,
+   "writes": 0,
+   "first_va": 8366527
+  },
+  {
+   "offset": 4740,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM2_Db"
+   ],
+   "cpp_type": "u32",
+   "reads": 362,
+   "writes": 1084,
+   "first_va": 4903228
+  },
+  {
+   "offset": 4744,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM2_Dc"
+   ],
+   "cpp_type": "u32",
+   "reads": 362,
+   "writes": 1084,
+   "first_va": 4903228
+  },
+  {
+   "offset": 4748,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM2_Dd"
+   ],
+   "cpp_type": "u32",
+   "reads": 362,
+   "writes": 1084,
+   "first_va": 4903228
+  },
+  {
+   "offset": 4800,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM3_Da"
+   ],
+   "cpp_type": "u32",
+   "reads": 2664,
+   "writes": 1402,
+   "first_va": 4903308
+  },
+  {
+   "offset": 4800,
+   "size": 16,
+   "resolution": "exact",
+   "registers": [
+    "XMM3"
+   ],
+   "cpp_type": null,
+   "reads": 1,
+   "writes": 0,
+   "first_va": 8366531
+  },
+  {
+   "offset": 4804,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM3_Db"
+   ],
+   "cpp_type": "u32",
+   "reads": 221,
+   "writes": 780,
+   "first_va": 4903308
+  },
+  {
+   "offset": 4808,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM3_Dc"
+   ],
+   "cpp_type": "u32",
+   "reads": 221,
+   "writes": 780,
+   "first_va": 4903308
+  },
+  {
+   "offset": 4812,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM3_Dd"
+   ],
+   "cpp_type": "u32",
+   "reads": 221,
+   "writes": 780,
+   "first_va": 4903308
+  },
+  {
+   "offset": 4864,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM4_Da"
+   ],
+   "cpp_type": "u32",
+   "reads": 1799,
+   "writes": 1069,
+   "first_va": 4903316
+  },
+  {
+   "offset": 4868,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM4_Db"
+   ],
+   "cpp_type": "u32",
+   "reads": 118,
+   "writes": 534,
+   "first_va": 4903316
+  },
+  {
+   "offset": 4872,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM4_Dc"
+   ],
+   "cpp_type": "u32",
+   "reads": 118,
+   "writes": 534,
+   "first_va": 4903316
+  },
+  {
+   "offset": 4876,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM4_Dd"
+   ],
+   "cpp_type": "u32",
+   "reads": 118,
+   "writes": 534,
+   "first_va": 4903316
+  },
+  {
+   "offset": 4928,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM5_Da"
+   ],
+   "cpp_type": "u32",
+   "reads": 1220,
+   "writes": 691,
+   "first_va": 4903344
+  },
+  {
+   "offset": 4932,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM5_Db"
+   ],
+   "cpp_type": "u32",
+   "reads": 108,
+   "writes": 384,
+   "first_va": 4903344
+  },
+  {
+   "offset": 4936,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM5_Dc"
+   ],
+   "cpp_type": "u32",
+   "reads": 108,
+   "writes": 384,
+   "first_va": 4903344
+  },
+  {
+   "offset": 4940,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM5_Dd"
+   ],
+   "cpp_type": "u32",
+   "reads": 108,
+   "writes": 384,
+   "first_va": 4903344
+  },
+  {
+   "offset": 4992,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM6_Da"
+   ],
+   "cpp_type": "u32",
+   "reads": 1084,
+   "writes": 626,
+   "first_va": 4903350
+  },
+  {
+   "offset": 4996,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM6_Db"
+   ],
+   "cpp_type": "u32",
+   "reads": 71,
+   "writes": 364,
+   "first_va": 4903350
+  },
+  {
+   "offset": 5000,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM6_Dc"
+   ],
+   "cpp_type": "u32",
+   "reads": 71,
+   "writes": 364,
+   "first_va": 4903350
+  },
+  {
+   "offset": 5004,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM6_Dd"
+   ],
+   "cpp_type": "u32",
+   "reads": 71,
+   "writes": 364,
+   "first_va": 4903350
+  },
+  {
+   "offset": 5056,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM7_Da"
+   ],
+   "cpp_type": "u32",
+   "reads": 824,
+   "writes": 494,
+   "first_va": 4939625
+  },
+  {
+   "offset": 5060,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM7_Db"
+   ],
+   "cpp_type": "u32",
+   "reads": 58,
+   "writes": 298,
+   "first_va": 4940864
+  },
+  {
+   "offset": 5064,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM7_Dc"
+   ],
+   "cpp_type": "u32",
+   "reads": 58,
+   "writes": 298,
+   "first_va": 4940864
+  },
+  {
+   "offset": 5068,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "XMM7_Dd"
+   ],
+   "cpp_type": "u32",
+   "reads": 58,
+   "writes": 298,
+   "first_va": 4940864
+  }
+ ],
+ "registers_without_exact_sites": []
+}

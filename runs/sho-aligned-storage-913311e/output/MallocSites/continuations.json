@@ -1,0 +1,3447 @@
+{
+  "0x6ff015": {
+    "boundaries": [
+      [
+        "0x6e1210",
+        "outside owner",
+        "0x3ffffffffffffffffffffffffffffffffc4ff",
+        "0x1"
+      ],
+      [
+        "0x6ff05a",
+        "RET",
+        "0x3ffffffffffffffffffffffffffffffffc400",
+        "0x0"
+      ],
+      [
+        "0x6ff05a",
+        "RET",
+        "0x3ffffffffffffffffffffffffffffffffc4f0",
+        "0x0"
+      ]
+    ],
+    "emitted_contacts": {},
+    "exact_EAX_copy_contacts": [
+      [
+        "0x6ff01e",
+        2,
+        "INT_AND",
+        0
+      ],
+      [
+        "0x6ff01e",
+        2,
+        "INT_AND",
+        1
+      ],
+      [
+        "0x6ff02d",
+        1,
+        "STORE",
+        1
+      ],
+      [
+        "0x6ff02f",
+        0,
+        "COPY",
+        0
+      ],
+      [
+        "0x6ff034",
+        0,
+        "INT_CARRY",
+        0
+      ],
+      [
+        "0x6ff034",
+        1,
+        "INT_SCARRY",
+        0
+      ],
+      [
+        "0x6ff034",
+        2,
+        "INT_ADD",
+        0
+      ]
+    ],
+    "local_returns": [
+      [
+        "0x6ff05a",
+        89202980794122492566142873090593446023906304,
+        0
+      ],
+      [
+        "0x6ff05a",
+        89202980794122492566142873090593446023906544,
+        0
+      ]
+    ],
+    "matched_return_users": {
+      "0x6ff069": {
+        "first": "0x6ff06e",
+        "outcome": "full-register contact",
+        "owner": "0x6ff060",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x6ff077",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ],
+                [
+                  "0x6ff097",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x6ff077",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ],
+                [
+                  "0x6ff097",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 12,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x6ff05a",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc400"
+          },
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x6ff077",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x6ff097",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x6ff077",
+                  89202980794122492566142873090593446023906544,
+                  0
+                ],
+                [
+                  "0x6ff097",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 12,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x6ff05a",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4f0"
+          }
+        ],
+        "return_to": "0x6ff06e",
+        "uses": [
+          [
+            2,
+            "INT_AND",
+            0
+          ],
+          [
+            2,
+            "INT_AND",
+            1
+          ]
+        ]
+      },
+      "0x6ffbe3": {
+        "first": "0x6ffbe8",
+        "outcome": "full-register contact",
+        "owner": "0x6ffb40",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x6ffbf7",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ],
+                [
+                  "0x6ffc1d",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x6ffbf7",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ],
+                [
+                  "0x6ffc1d",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 20,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x6ff05a",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc400"
+          },
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x6ffbf7",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x6ffc1d",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x6ffbf7",
+                  89202980794122492566142873090593446023906544,
+                  0
+                ],
+                [
+                  "0x6ffc1d",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 20,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x6ff05a",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4f0"
+          }
+        ],
+        "return_to": "0x6ffbe8",
+        "uses": [
+          [
+            2,
+            "INT_AND",
+            0
+          ],
+          [
+            2,
+            "INT_AND",
+            1
+          ]
+        ]
+      },
+      "0x6ffcc3": {
+        "first": "0x6ffcc8",
+        "outcome": "full-register contact",
+        "owner": "0x6ffc20",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x6ffcd7",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ],
+                [
+                  "0x6ffcfd",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x6ffcd7",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ],
+                [
+                  "0x6ffcfd",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 20,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x6ff05a",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc400"
+          },
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x6ffcd7",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x6ffcfd",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x6ffcd7",
+                  89202980794122492566142873090593446023906544,
+                  0
+                ],
+                [
+                  "0x6ffcfd",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 20,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x6ff05a",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4f0"
+          }
+        ],
+        "return_to": "0x6ffcc8",
+        "uses": [
+          [
+            2,
+            "INT_AND",
+            0
+          ],
+          [
+            2,
+            "INT_AND",
+            1
+          ]
+        ]
+      },
+      "0x6ffda3": {
+        "first": "0x6ffda8",
+        "outcome": "full-register contact",
+        "owner": "0x6ffd00",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x6ffdb7",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ],
+                [
+                  "0x6ffddd",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x6ffdb7",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ],
+                [
+                  "0x6ffddd",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 20,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x6ff05a",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc400"
+          },
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x6ffdb7",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x6ffddd",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x6ffdb7",
+                  89202980794122492566142873090593446023906544,
+                  0
+                ],
+                [
+                  "0x6ffddd",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 20,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x6ff05a",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4f0"
+          }
+        ],
+        "return_to": "0x6ffda8",
+        "uses": [
+          [
+            2,
+            "INT_AND",
+            0
+          ],
+          [
+            2,
+            "INT_AND",
+            1
+          ]
+        ]
+      },
+      "0x6ffeb2": {
+        "first": "0x6ffeb7",
+        "outcome": "full-register contact",
+        "owner": "0x6ffde0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x6ffea0",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ],
+                [
+                  "0x6ffee5",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x6ffea0",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ],
+                [
+                  "0x6ffee5",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 21,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x6ff05a",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc400"
+          },
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x6ffea0",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x6ffee5",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x6ffea0",
+                  89202980794122492566142873090593446023906544,
+                  0
+                ],
+                [
+                  "0x6ffee5",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 21,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x6ff05a",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4f0"
+          }
+        ],
+        "return_to": "0x6ffeb7",
+        "uses": [
+          [
+            2,
+            "INT_AND",
+            0
+          ],
+          [
+            2,
+            "INT_AND",
+            1
+          ]
+        ]
+      },
+      "0x6fffe6": {
+        "first": "0x6fffeb",
+        "outcome": "full-register contact",
+        "owner": "0x6ffef0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x6fffd4",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ],
+                [
+                  "0x700019",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x6fffd4",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ],
+                [
+                  "0x700019",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 21,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x6ff05a",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc400"
+          },
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x6fffd4",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x700019",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x6fffd4",
+                  89202980794122492566142873090593446023906544,
+                  0
+                ],
+                [
+                  "0x700019",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 21,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x6ff05a",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4f0"
+          }
+        ],
+        "return_to": "0x6fffeb",
+        "uses": [
+          [
+            2,
+            "INT_AND",
+            0
+          ],
+          [
+            2,
+            "INT_AND",
+            1
+          ]
+        ]
+      },
+      "0x70013f": {
+        "first": "0x700144",
+        "outcome": "full-register contact",
+        "owner": "0x700020",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x7000e4",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ],
+                [
+                  "0x700172",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x7000e4",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ],
+                [
+                  "0x700172",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 21,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x6ff05a",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc400"
+          },
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x7000e4",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x700172",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x7000e4",
+                  89202980794122492566142873090593446023906544,
+                  0
+                ],
+                [
+                  "0x700172",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 21,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x6ff05a",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4f0"
+          }
+        ],
+        "return_to": "0x700144",
+        "uses": [
+          [
+            2,
+            "INT_AND",
+            0
+          ],
+          [
+            2,
+            "INT_AND",
+            1
+          ]
+        ]
+      },
+      "0x700618": {
+        "first": "0x70061d",
+        "outcome": "full-register contact",
+        "owner": "0x700600",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x700629",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ],
+                [
+                  "0x70064b",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x700629",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ],
+                [
+                  "0x70064b",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 14,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x6ff05a",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc400"
+          },
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x700629",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x70064b",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x700629",
+                  89202980794122492566142873090593446023906544,
+                  0
+                ],
+                [
+                  "0x70064b",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 14,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x6ff05a",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4f0"
+          }
+        ],
+        "return_to": "0x70061d",
+        "uses": [
+          [
+            2,
+            "INT_AND",
+            0
+          ],
+          [
+            2,
+            "INT_AND",
+            1
+          ]
+        ]
+      },
+      "0x7006c8": {
+        "first": "0x7006cd",
+        "outcome": "full-register contact",
+        "owner": "0x7006b0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x7006d9",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ],
+                [
+                  "0x7006fb",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x7006d9",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ],
+                [
+                  "0x7006fb",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 14,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x6ff05a",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc400"
+          },
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x7006d9",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x7006fb",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x7006d9",
+                  89202980794122492566142873090593446023906544,
+                  0
+                ],
+                [
+                  "0x7006fb",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 14,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x6ff05a",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4f0"
+          }
+        ],
+        "return_to": "0x7006cd",
+        "uses": [
+          [
+            2,
+            "INT_AND",
+            0
+          ],
+          [
+            2,
+            "INT_AND",
+            1
+          ]
+        ]
+      },
+      "0x70081b": {
+        "first": "0x700820",
+        "outcome": "full-register contact",
+        "owner": "0x700720",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x70083a",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ],
+                [
+                  "0x70086b",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x70083a",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ],
+                [
+                  "0x70086b",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 26,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x6ff05a",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc400"
+          },
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x70083a",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x70086b",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x70083a",
+                  89202980794122492566142873090593446023906544,
+                  0
+                ],
+                [
+                  "0x70086b",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 26,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x6ff05a",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4f0"
+          }
+        ],
+        "return_to": "0x700820",
+        "uses": [
+          [
+            2,
+            "INT_AND",
+            0
+          ],
+          [
+            2,
+            "INT_AND",
+            1
+          ]
+        ]
+      }
+    },
+    "result_as_control": [],
+    "return_issues": [],
+    "states": 28,
+    "volatile_inputs": []
+  },
+  "0x705055": {
+    "boundaries": [
+      [
+        "0x6e1210",
+        "outside owner",
+        "0x3ffffffffffffffffffffffffffffffffc4ff",
+        "0x1"
+      ],
+      [
+        "0x70509a",
+        "RET",
+        "0x3ffffffffffffffffffffffffffffffffc400",
+        "0x0"
+      ],
+      [
+        "0x70509a",
+        "RET",
+        "0x3ffffffffffffffffffffffffffffffffc4f0",
+        "0x0"
+      ]
+    ],
+    "emitted_contacts": {},
+    "exact_EAX_copy_contacts": [
+      [
+        "0x70505e",
+        2,
+        "INT_AND",
+        0
+      ],
+      [
+        "0x70505e",
+        2,
+        "INT_AND",
+        1
+      ],
+      [
+        "0x70506d",
+        1,
+        "STORE",
+        1
+      ],
+      [
+        "0x70506f",
+        0,
+        "COPY",
+        0
+      ],
+      [
+        "0x705074",
+        0,
+        "INT_CARRY",
+        0
+      ],
+      [
+        "0x705074",
+        1,
+        "INT_SCARRY",
+        0
+      ],
+      [
+        "0x705074",
+        2,
+        "INT_ADD",
+        0
+      ]
+    ],
+    "local_returns": [
+      [
+        "0x70509a",
+        89202980794122492566142873090593446023906304,
+        0
+      ],
+      [
+        "0x70509a",
+        89202980794122492566142873090593446023906544,
+        0
+      ]
+    ],
+    "matched_return_users": {
+      "0x7050c4": {
+        "first": "0x7050c9",
+        "outcome": "full-register contact",
+        "owner": "0x7050a0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x7050d3",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ],
+                [
+                  "0x7050f0",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x7050d3",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ],
+                [
+                  "0x7050f0",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 13,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x70509a",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc400"
+          },
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x7050d3",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x7050f0",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x7050d3",
+                  89202980794122492566142873090593446023906544,
+                  0
+                ],
+                [
+                  "0x7050f0",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 13,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x70509a",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4f0"
+          }
+        ],
+        "return_to": "0x7050c9",
+        "uses": [
+          [
+            2,
+            "INT_AND",
+            0
+          ],
+          [
+            2,
+            "INT_AND",
+            1
+          ]
+        ]
+      }
+    },
+    "result_as_control": [],
+    "return_issues": [],
+    "states": 28,
+    "volatile_inputs": []
+  },
+  "0x71f8ee": {
+    "boundaries": [
+      [
+        "0x71f8fe",
+        "call:0x6e1210",
+        "0x3ffffffffffffffffffffffffffffffffc4ff",
+        "0x1"
+      ],
+      [
+        "0x71f95e",
+        "call:0x6da5c0",
+        "0x3ffffffffffffffffffffffffffffffffc4c0",
+        "0x0"
+      ],
+      [
+        "0x71f9b4",
+        "call:0x694b8e",
+        "0x3ffffffffffffffffffffffffffffffffc4f0",
+        "0x0"
+      ]
+    ],
+    "emitted_contacts": {},
+    "exact_EAX_copy_contacts": [
+      [
+        "0x71f8f7",
+        1,
+        "INT_LESS",
+        0
+      ],
+      [
+        "0x71f8f7",
+        2,
+        "INT_SBORROW",
+        0
+      ],
+      [
+        "0x71f8f7",
+        3,
+        "INT_SUB",
+        0
+      ],
+      [
+        "0x71f8f9",
+        1,
+        "COPY",
+        0
+      ],
+      [
+        "0x71f8f9",
+        2,
+        "STORE",
+        2
+      ],
+      [
+        "0x71f910",
+        1,
+        "STORE",
+        1
+      ]
+    ],
+    "local_returns": [],
+    "matched_return_users": {},
+    "result_as_control": [],
+    "return_issues": [],
+    "states": 30,
+    "volatile_inputs": []
+  },
+  "0x720257": {
+    "boundaries": [
+      [
+        "0x72029a",
+        "call:0x6e1210",
+        "0x3ffffffffffffffffffffffffffffffffc4ff",
+        "0x0"
+      ],
+      [
+        "0x7202cd",
+        "RET",
+        "0x3ffffffffffffffffffffffffffffffffc4f0",
+        "0x0"
+      ]
+    ],
+    "emitted_contacts": {},
+    "exact_EAX_copy_contacts": [
+      [
+        "0x720260",
+        1,
+        "COPY",
+        0
+      ],
+      [
+        "0x720260",
+        2,
+        "STORE",
+        2
+      ]
+    ],
+    "local_returns": [
+      [
+        "0x7202cd",
+        89202980794122492566142873090593446023906544,
+        0
+      ]
+    ],
+    "matched_return_users": {
+      "0x720310": {
+        "first": "0x720315",
+        "outcome": "full-register contact",
+        "owner": "0x720300",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x72031f",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x720331",
+                  "stop:not-near-direct-call",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x72031f",
+                  89202980794122492566142873090593446023906544,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 14,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x7202cd",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4f0"
+          }
+        ],
+        "return_to": "0x720315",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      }
+    },
+    "result_as_control": [],
+    "return_issues": [],
+    "states": 20,
+    "volatile_inputs": []
+  },
+  "0x720287": {
+    "boundaries": [
+      [
+        "0x72029a",
+        "call:0x6e1210",
+        "0x3ffffffffffffffffffffffffffffffffc4ff",
+        "0x0"
+      ],
+      [
+        "0x7202cd",
+        "RET",
+        "0x3ffffffffffffffffffffffffffffffffc4f0",
+        "0x0"
+      ]
+    ],
+    "emitted_contacts": {},
+    "exact_EAX_copy_contacts": [
+      [
+        "0x720290",
+        1,
+        "COPY",
+        0
+      ],
+      [
+        "0x720290",
+        2,
+        "STORE",
+        2
+      ]
+    ],
+    "local_returns": [
+      [
+        "0x7202cd",
+        89202980794122492566142873090593446023906544,
+        0
+      ]
+    ],
+    "matched_return_users": {
+      "0x720310": {
+        "first": "0x720315",
+        "outcome": "full-register contact",
+        "owner": "0x720300",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x72031f",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x720331",
+                  "stop:not-near-direct-call",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x72031f",
+                  89202980794122492566142873090593446023906544,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 14,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x7202cd",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4f0"
+          }
+        ],
+        "return_to": "0x720315",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      }
+    },
+    "result_as_control": [],
+    "return_issues": [],
+    "states": 17,
+    "volatile_inputs": []
+  },
+  "0x720846": {
+    "boundaries": [
+      [
+        "0x720890",
+        "call:0x6e1210",
+        "0x3ffffffffffffffffffffffffffffffffc4ff",
+        "0x0"
+      ],
+      [
+        "0x720c5c",
+        "stop:not-near-direct-call",
+        "0x3ffffffffffffffffffffffffffffffffc400",
+        "0x0"
+      ],
+      [
+        "0x720c6a",
+        "RET",
+        "0x3ffffffffffffffffffffffffffffffffc4f0",
+        "0x0"
+      ]
+    ],
+    "emitted_contacts": {},
+    "exact_EAX_copy_contacts": [
+      [
+        "0x72084f",
+        1,
+        "COPY",
+        0
+      ],
+      [
+        "0x72084f",
+        2,
+        "STORE",
+        2
+      ]
+    ],
+    "local_returns": [
+      [
+        "0x720c6a",
+        89202980794122492566142873090593446023906544,
+        0
+      ]
+    ],
+    "matched_return_users": {
+      "0x6ee493": {
+        "first": "0x6ee49e",
+        "outcome": "full-register contact",
+        "owner": "0x6ee2c0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x6ee4a9",
+                  "stop:not-near-direct-call",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ],
+                [
+                  "0x6ee4b7",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x6ee4b7",
+                  89202980794122492566142873090593446023906544,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 15,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x720c6a",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4f0"
+          }
+        ],
+        "return_to": "0x6ee498",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      }
+    },
+    "result_as_control": [],
+    "return_issues": [],
+    "states": 30,
+    "volatile_inputs": []
+  },
+  "0x72087d": {
+    "boundaries": [
+      [
+        "0x720890",
+        "call:0x6e1210",
+        "0x3ffffffffffffffffffffffffffffffffc4ff",
+        "0x0"
+      ],
+      [
+        "0x720c5c",
+        "stop:not-near-direct-call",
+        "0x3ffffffffffffffffffffffffffffffffc400",
+        "0x0"
+      ],
+      [
+        "0x720c6a",
+        "RET",
+        "0x3ffffffffffffffffffffffffffffffffc4f0",
+        "0x0"
+      ]
+    ],
+    "emitted_contacts": {},
+    "exact_EAX_copy_contacts": [
+      [
+        "0x720886",
+        1,
+        "COPY",
+        0
+      ],
+      [
+        "0x720886",
+        2,
+        "STORE",
+        2
+      ]
+    ],
+    "local_returns": [
+      [
+        "0x720c6a",
+        89202980794122492566142873090593446023906544,
+        0
+      ]
+    ],
+    "matched_return_users": {
+      "0x6ee493": {
+        "first": "0x6ee49e",
+        "outcome": "full-register contact",
+        "owner": "0x6ee2c0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x6ee4a9",
+                  "stop:not-near-direct-call",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ],
+                [
+                  "0x6ee4b7",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x6ee4b7",
+                  89202980794122492566142873090593446023906544,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 15,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x720c6a",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4f0"
+          }
+        ],
+        "return_to": "0x6ee498",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      }
+    },
+    "result_as_control": [],
+    "return_issues": [],
+    "states": 27,
+    "volatile_inputs": []
+  },
+  "0x753dc3": {
+    "boundaries": [
+      [
+        "0x753de8",
+        "call:0x753600",
+        "0x3ffffffffffffffffffffffffffffffffc400",
+        "0x0"
+      ],
+      [
+        "0x75408f",
+        "RET",
+        "0x3ffffffffffffffffffffffffffffffffc4ff",
+        "0x0"
+      ]
+    ],
+    "emitted_contacts": {
+      "0x75481d": {
+        "band": "bands/00750000.cpp",
+        "body_file": "operations/1.cpp",
+        "definition": "void op_LEA_15c966e1b6d13e5d(Client& m,u32 pc) {\n    Step s(m,pc,3);\n    s.put(4,4,s.reg(4,4));\n    s.retire();\n}",
+        "definition_sha": "e93a7e058e756cd216197bae51219acb4712c375bc034bc36664685a75ad6648",
+        "statement": "op_LEA_15c966e1b6d13e5d(m,0x75481d);"
+      }
+    },
+    "exact_EAX_copy_contacts": [
+      [
+        "0x753dcc",
+        2,
+        "INT_AND",
+        0
+      ],
+      [
+        "0x753dcc",
+        2,
+        "INT_AND",
+        1
+      ],
+      [
+        "0x753dce",
+        0,
+        "COPY",
+        0
+      ],
+      [
+        "0x753dce",
+        1,
+        "STORE",
+        2
+      ],
+      [
+        "0x753dd6",
+        0,
+        "INT_CARRY",
+        0
+      ],
+      [
+        "0x753dd6",
+        1,
+        "INT_SCARRY",
+        0
+      ],
+      [
+        "0x753dd6",
+        2,
+        "INT_ADD",
+        0
+      ],
+      [
+        "0x754088",
+        2,
+        "INT_OR",
+        0
+      ]
+    ],
+    "local_returns": [
+      [
+        "0x75408f",
+        89202980794122492566142873090593446023906559,
+        0
+      ]
+    ],
+    "matched_return_users": {
+      "0x754540": {
+        "first": "0x754545",
+        "outcome": "full-register contact",
+        "owner": "0x7544f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x754540",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ],
+                [
+                  "0x754540",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ],
+                [
+                  "0x75459e",
+                  "call:0x6e86f0",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ],
+                [
+                  "0x754600",
+                  "call:0x7544a0",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ],
+                [
+                  "0x75466f",
+                  "call:0x7544a0",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x754697",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ],
+                [
+                  "0x754697",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x7549e4",
+                  "call:0x694b8e",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ],
+                [
+                  "0x754a09",
+                  "call:0x694b8e",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x754a34",
+                  "call:0x694b8e",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ],
+                [
+                  "0x754a34",
+                  "call:0x694b8e",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x754a55",
+                  "call:0x694b8e",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ],
+                [
+                  "0x754a55",
+                  "call:0x694b8e",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 196,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x75408f",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          }
+        ],
+        "return_to": "0x754545",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      },
+      "0x754697": {
+        "first": "0x75469c",
+        "outcome": "full-register contact",
+        "owner": "0x7544f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x754697",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ],
+                [
+                  "0x7546d0",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc40f",
+                  "0x0"
+                ],
+                [
+                  "0x754788",
+                  "call:0x694b8e",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ],
+                [
+                  "0x754799",
+                  "stop:import:MSVCR80.dll!isalpha",
+                  "0x3ffffffffffffffffffffffffffffffffc40f",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 36,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x75408f",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          }
+        ],
+        "return_to": "0x75469c",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      },
+      "0x7546d0": {
+        "first": "0x7546d5",
+        "outcome": "full-register contact",
+        "owner": "0x7544f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x7546d0",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x7546ff",
+                  "stop:import:MSVCR80.dll!strstr",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ],
+                [
+                  "0x7546ff",
+                  "stop:import:MSVCR80.dll!strstr",
+                  "0x3ffffffffffffffffffffffffffffffffc40f",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 25,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x75408f",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          }
+        ],
+        "return_to": "0x7546d5",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      },
+      "0x754765": {
+        "first": "0x75476a",
+        "outcome": "full-register contact",
+        "owner": "0x7544f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x754765",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ],
+                [
+                  "0x754788",
+                  "call:0x694b8e",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x754799",
+                  "stop:import:MSVCR80.dll!isalpha",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 23,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x75408f",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          }
+        ],
+        "return_to": "0x75476a",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      },
+      "0x7547e2": {
+        "first": "0x7547e7",
+        "outcome": "full-register contact",
+        "owner": "0x7544f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x754825",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x754832",
+                  "stop:not-near-direct-call",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x754832",
+                  "stop:not-near-direct-call",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ],
+                [
+                  "0x754aca",
+                  "stop:import-value:MSVCR80.dll!isxdigit",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ],
+                [
+                  "0x754b20",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ],
+                [
+                  "0x754bcb",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 25,
+              "volatile_inputs": [
+                [
+                  "0x75481d",
+                  0,
+                  0,
+                  4,
+                  4,
+                  "0xf"
+                ]
+              ]
+            },
+            "from_ret": "0x75408f",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          }
+        ],
+        "return_to": "0x7547e7",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      },
+      "0x754825": {
+        "first": "0x75482a",
+        "outcome": "full-register contact",
+        "owner": "0x7544f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x754825",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ],
+                [
+                  "0x754832",
+                  "stop:not-near-direct-call",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 8,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x75408f",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          }
+        ],
+        "return_to": "0x75482a",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      },
+      "0x754840": {
+        "first": "0x754845",
+        "outcome": "full-register contact",
+        "owner": "0x7544f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x754848",
+                  "stop:not-near-direct-call",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 3,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x75408f",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          }
+        ],
+        "return_to": "0x754845",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      },
+      "0x7548c6": {
+        "first": "0x7548cb",
+        "outcome": "full-register contact",
+        "owner": "0x7544f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x7548d7",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ],
+                [
+                  "0x7548f9",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ],
+                [
+                  "0x7549a4",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ],
+                [
+                  "0x754e98",
+                  "stop:import-value:MSVCR80.dll!isalnum",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 24,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x75408f",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          }
+        ],
+        "return_to": "0x7548cb",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      },
+      "0x7548d7": {
+        "first": "0x7548dc",
+        "outcome": "full-register contact",
+        "owner": "0x7544f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x7548f9",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ],
+                [
+                  "0x7549a4",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ],
+                [
+                  "0x754e98",
+                  "stop:import-value:MSVCR80.dll!isalnum",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 19,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x75408f",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          }
+        ],
+        "return_to": "0x7548dc",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      },
+      "0x7548f9": {
+        "first": "0x754901",
+        "outcome": "boundary before evidenced use: branch",
+        "owner": "0x7544f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x754697",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ],
+                [
+                  "0x754c41",
+                  "call:0x694b8e",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x754c52",
+                  "call:0x754260",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 24,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x75408f",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          }
+        ],
+        "return_to": "0x7548fe",
+        "uses": null
+      },
+      "0x754978": {
+        "first": "0x75497d",
+        "outcome": "full-register contact",
+        "owner": "0x7544f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x7549a4",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ],
+                [
+                  "0x754e98",
+                  "stop:import-value:MSVCR80.dll!isalnum",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 14,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x75408f",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          }
+        ],
+        "return_to": "0x75497d",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      },
+      "0x7549a4": {
+        "first": "0x7549a9",
+        "outcome": "full-register contact",
+        "owner": "0x7544f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x7549a4",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc40f",
+                  "0x0"
+                ],
+                [
+                  "0x7549a4",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ],
+                [
+                  "0x754d74",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc40f",
+                  "0x0"
+                ],
+                [
+                  "0x754deb",
+                  "call:0x694b8e",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ],
+                [
+                  "0x754dfb",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ],
+                [
+                  "0x754e45",
+                  "call:0x6e86f0",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ],
+                [
+                  "0x754e67",
+                  "call:0x694b8e",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x754e8f",
+                  "call:0x694b8e",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 77,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x75408f",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          }
+        ],
+        "return_to": "0x7549a9",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ],
+          [
+            1,
+            "INT_LESS",
+            0
+          ],
+          [
+            2,
+            "INT_SBORROW",
+            0
+          ],
+          [
+            3,
+            "INT_SUB",
+            0
+          ]
+        ]
+      },
+      "0x754a5e": {
+        "first": "0x754a63",
+        "outcome": "boundary before evidenced use: stop",
+        "owner": "0x7544f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x754a63",
+                  "stop:import-value:MSVCR80.dll!isdigit",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 1,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x75408f",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          }
+        ],
+        "return_to": "0x754a63",
+        "uses": null
+      },
+      "0x754ad0": {
+        "first": "0x754ad5",
+        "outcome": "full-register contact",
+        "owner": "0x7544f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x754ad8",
+                  "stop:not-near-direct-call",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 3,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x75408f",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          }
+        ],
+        "return_to": "0x754ad5",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      },
+      "0x754af2": {
+        "first": "0x754af7",
+        "outcome": "full-register contact",
+        "owner": "0x7544f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x754afa",
+                  "stop:not-near-direct-call",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 3,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x75408f",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          }
+        ],
+        "return_to": "0x754af7",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      },
+      "0x754b20": {
+        "first": "0x754b25",
+        "outcome": "full-register contact",
+        "owner": "0x7544f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x754b28",
+                  "stop:not-near-direct-call",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 3,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x75408f",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          }
+        ],
+        "return_to": "0x754b25",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      },
+      "0x754b3f": {
+        "first": "0x754b44",
+        "outcome": "full-register contact",
+        "owner": "0x7544f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x754b50",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ],
+                [
+                  "0x754b58",
+                  "stop:not-near-direct-call",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 8,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x75408f",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          }
+        ],
+        "return_to": "0x754b44",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      },
+      "0x754b50": {
+        "first": "0x754b55",
+        "outcome": "full-register contact",
+        "owner": "0x7544f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x754b58",
+                  "stop:not-near-direct-call",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 3,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x75408f",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          }
+        ],
+        "return_to": "0x754b55",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      },
+      "0x754bb0": {
+        "first": "0x754bb5",
+        "outcome": "full-register contact",
+        "owner": "0x7544f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x754bb8",
+                  "stop:not-near-direct-call",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 3,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x75408f",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          }
+        ],
+        "return_to": "0x754bb5",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      },
+      "0x754bcb": {
+        "first": "0x754bd0",
+        "outcome": "full-register contact",
+        "owner": "0x7544f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x754be7",
+                  "call:0x6e86f0",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ],
+                [
+                  "0x754c1c",
+                  "call:0x694b8e",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 32,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x75408f",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          }
+        ],
+        "return_to": "0x754bd0",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      },
+      "0x754c61": {
+        "first": "0x754c6a",
+        "outcome": "full-register contact",
+        "owner": "0x7544f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x754c73",
+                  "call:0x754400",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 7,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x75408f",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          }
+        ],
+        "return_to": "0x754c66",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      },
+      "0x754d74": {
+        "first": "0x754d79",
+        "outcome": "full-register contact",
+        "owner": "0x7544f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x7549a4",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x7549a4",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ],
+                [
+                  "0x754da6",
+                  "call:0x6e86f0",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ],
+                [
+                  "0x754deb",
+                  "call:0x694b8e",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 48,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x75408f",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          }
+        ],
+        "return_to": "0x754d79",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      },
+      "0x754dfb": {
+        "first": "0x754e00",
+        "outcome": "full-register contact",
+        "owner": "0x7544f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x7549a4",
+                  "call:0x753c30",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ],
+                [
+                  "0x754e25",
+                  "call:0x694b8e",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 14,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x75408f",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          }
+        ],
+        "return_to": "0x754e00",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ],
+          [
+            1,
+            "INT_LESS",
+            0
+          ],
+          [
+            2,
+            "INT_SBORROW",
+            0
+          ],
+          [
+            3,
+            "INT_SUB",
+            0
+          ]
+        ]
+      },
+      "0x754eaf": {
+        "first": "0x754eb4",
+        "outcome": "full-register contact",
+        "owner": "0x7544f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x754ea1",
+                  "stop:not-near-direct-call",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 4,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x75408f",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          }
+        ],
+        "return_to": "0x754eb4",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      }
+    },
+    "result_as_control": [],
+    "return_issues": [
+      [
+        "0x75408f",
+        "0x7547e2",
+        "0x7544f0",
+        "0x7547e7",
+        "0x75481d",
+        "volatile read before definition: op 0, input 0, register byte 0x4, width 4, unknown mask 0xf"
+      ]
+    ],
+    "states": 19,
+    "volatile_inputs": []
+  },
+  "0x755151": {
+    "boundaries": [
+      [
+        "0x755161",
+        "call:0x7539d0",
+        "0x3ffffffffffffffffffffffffffffffffc4ff",
+        "0x1"
+      ],
+      [
+        "0x755199",
+        "RET",
+        "0x3ffffffffffffffffffffffffffffffffc400",
+        "0x0"
+      ]
+    ],
+    "emitted_contacts": {},
+    "exact_EAX_copy_contacts": [
+      [
+        "0x75515a",
+        2,
+        "INT_AND",
+        0
+      ],
+      [
+        "0x75515a",
+        2,
+        "INT_AND",
+        1
+      ],
+      [
+        "0x75515c",
+        0,
+        "COPY",
+        0
+      ],
+      [
+        "0x75515c",
+        1,
+        "STORE",
+        2
+      ],
+      [
+        "0x755175",
+        1,
+        "COPY",
+        0
+      ],
+      [
+        "0x755175",
+        2,
+        "STORE",
+        2
+      ],
+      [
+        "0x755178",
+        1,
+        "COPY",
+        0
+      ],
+      [
+        "0x755178",
+        2,
+        "STORE",
+        2
+      ],
+      [
+        "0x75517b",
+        0,
+        "INT_CARRY",
+        0
+      ],
+      [
+        "0x75517b",
+        1,
+        "INT_SCARRY",
+        0
+      ],
+      [
+        "0x75517b",
+        2,
+        "INT_ADD",
+        0
+      ]
+    ],
+    "local_returns": [
+      [
+        "0x755199",
+        89202980794122492566142873090593446023906304,
+        0
+      ]
+    ],
+    "matched_return_users": {
+      "0x740b80": {
+        "first": "0x740b88",
+        "outcome": "full-register contact",
+        "owner": "0x740b40",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x740b94",
+                  "RET",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ],
+                [
+                  "0x740bd9",
+                  "call:0x7406a0",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [
+                [
+                  "0x740b94",
+                  89202980794122492566142873090593446023906304,
+                  0
+                ]
+              ],
+              "result_as_control": [],
+              "states": 26,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x755199",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc400"
+          }
+        ],
+        "return_to": "0x740b85",
+        "uses": [
+          [
+            2,
+            "INT_AND",
+            0
+          ],
+          [
+            2,
+            "INT_AND",
+            1
+          ]
+        ]
+      }
+    },
+    "result_as_control": [],
+    "return_issues": [],
+    "states": 19,
+    "volatile_inputs": []
+  },
+  "0x769c5c": {
+    "boundaries": [
+      [
+        "0x769c6b",
+        "call:0x6e1210",
+        "0x3ffffffffffffffffffffffffffffffffc4ff",
+        "0x1"
+      ],
+      [
+        "0x769c9c",
+        "RET",
+        "0x3ffffffffffffffffffffffffffffffffc4ff",
+        "0x0"
+      ],
+      [
+        "0x769cb0",
+        "RET",
+        "0x3ffffffffffffffffffffffffffffffffc400",
+        "0x0"
+      ]
+    ],
+    "emitted_contacts": {},
+    "exact_EAX_copy_contacts": [
+      [
+        "0x769c65",
+        2,
+        "INT_AND",
+        0
+      ],
+      [
+        "0x769c65",
+        2,
+        "INT_AND",
+        1
+      ],
+      [
+        "0x769c67",
+        0,
+        "COPY",
+        0
+      ],
+      [
+        "0x769c67",
+        1,
+        "STORE",
+        2
+      ]
+    ],
+    "local_returns": [
+      [
+        "0x769c9c",
+        89202980794122492566142873090593446023906559,
+        0
+      ],
+      [
+        "0x769cb0",
+        89202980794122492566142873090593446023906304,
+        0
+      ]
+    ],
+    "matched_return_users": {
+      "0x76adc1": {
+        "first": "0x76adc9",
+        "outcome": "full-register contact",
+        "owner": "0x76ad60",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x76adcd",
+                  "call:0x6e0fc0",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ],
+                [
+                  "0x76adf2",
+                  "call:0x706be0",
+                  "0x3ffffffffffffffffffffffffffffffffc4ff",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 6,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x769c9c",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4ff"
+          },
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x76adcd",
+                  "call:0x6e0fc0",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ],
+                [
+                  "0x76adf2",
+                  "call:0x706be0",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 6,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x769cb0",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc400"
+          }
+        ],
+        "return_to": "0x76adc6",
+        "uses": [
+          [
+            2,
+            "INT_AND",
+            0
+          ],
+          [
+            2,
+            "INT_AND",
+            1
+          ]
+        ]
+      }
+    },
+    "result_as_control": [],
+    "return_issues": [],
+    "states": 27,
+    "volatile_inputs": []
+  },
+  "0x77d597": {
+    "boundaries": [
+      [
+        "0x77d573",
+        "call:0x77d3b0",
+        "0x3ffffffffffffffffffffffffffffffffc4ff",
+        "0x40"
+      ],
+      [
+        "0x77d587",
+        "call:0x6e0e00",
+        "0x3ffffffffffffffffffffffffffffffffc400",
+        "0x0"
+      ]
+    ],
+    "emitted_contacts": {},
+    "exact_EAX_copy_contacts": [
+      [
+        "0x77d56f",
+        0,
+        "COPY",
+        0
+      ],
+      [
+        "0x77d5a0",
+        2,
+        "INT_AND",
+        0
+      ],
+      [
+        "0x77d5a0",
+        2,
+        "INT_AND",
+        1
+      ]
+    ],
+    "local_returns": [],
+    "matched_return_users": {},
+    "result_as_control": [],
+    "return_issues": [],
+    "states": 15,
+    "volatile_inputs": []
+  },
+  "0x784bcd": {
+    "boundaries": [
+      [
+        "0x784bdd",
+        "call:0x6e1210",
+        "0x3ffffffffffffffffffffffffffffffffc4ff",
+        "0x1"
+      ],
+      [
+        "0x784bef",
+        "stop:import-value:MSVCR80.dll!getc",
+        "0x3ffffffffffffffffffffffffffffffffc4ff",
+        "0x1"
+      ]
+    ],
+    "emitted_contacts": {},
+    "exact_EAX_copy_contacts": [
+      [
+        "0x784bd6",
+        2,
+        "INT_AND",
+        0
+      ],
+      [
+        "0x784bd6",
+        2,
+        "INT_AND",
+        1
+      ],
+      [
+        "0x784bd8",
+        1,
+        "COPY",
+        0
+      ],
+      [
+        "0x784bd8",
+        2,
+        "STORE",
+        2
+      ]
+    ],
+    "local_returns": [],
+    "matched_return_users": {},
+    "result_as_control": [],
+    "return_issues": [],
+    "states": 8,
+    "volatile_inputs": []
+  },
+  "0x791011": {
+    "boundaries": [
+      [
+        "0x79102c",
+        "RET",
+        "0x3ffffffffffffffffffffffffffffffffc400",
+        "0x1"
+      ],
+      [
+        "0x791044",
+        "RET",
+        "0x3ffffffffffffffffffffffffffffffffc4f0",
+        "0x0"
+      ]
+    ],
+    "emitted_contacts": {},
+    "exact_EAX_copy_contacts": [
+      [
+        "0x79101a",
+        2,
+        "INT_AND",
+        0
+      ],
+      [
+        "0x79101a",
+        2,
+        "INT_AND",
+        1
+      ],
+      [
+        "0x791022",
+        1,
+        "STORE",
+        1
+      ],
+      [
+        "0x791040",
+        2,
+        "INT_XOR",
+        0
+      ],
+      [
+        "0x791040",
+        2,
+        "INT_XOR",
+        1
+      ]
+    ],
+    "local_returns": [
+      [
+        "0x79102c",
+        89202980794122492566142873090593446023906304,
+        1
+      ],
+      [
+        "0x791044",
+        89202980794122492566142873090593446023906544,
+        0
+      ]
+    ],
+    "matched_return_users": {
+      "0x7911a6": {
+        "first": "0x7911ab",
+        "outcome": "full-register contact",
+        "owner": "0x7910f0",
+        "paths": [
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x7911b4",
+                  "call:0x6e1210",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x81"
+                ],
+                [
+                  "0x7911cd",
+                  "call:0x6dfe60",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x80"
+                ],
+                [
+                  "0x7911e6",
+                  "call:0x6ec9b0",
+                  "0x3ffffffffffffffffffffffffffffffffc400",
+                  "0x80"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [
+                [
+                  "0x7911ab",
+                  0,
+                  "COPY",
+                  0
+                ],
+                [
+                  "0x7911b0",
+                  2,
+                  "INT_AND",
+                  0
+                ],
+                [
+                  "0x7911b0",
+                  2,
+                  "INT_AND",
+                  1
+                ],
+                [
+                  "0x7911e5",
+                  0,
+                  "COPY",
+                  0
+                ],
+                [
+                  "0x7911e5",
+                  2,
+                  "STORE",
+                  2
+                ]
+              ],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 14,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x79102c",
+            "result_exact_in_EAX": true,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc400"
+          },
+          {
+            "continuation": {
+              "boundaries": [
+                [
+                  "0x7911b4",
+                  "call:0x6e1210",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x7911cd",
+                  "call:0x6dfe60",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ],
+                [
+                  "0x7911e6",
+                  "call:0x6ec9b0",
+                  "0x3ffffffffffffffffffffffffffffffffc4f0",
+                  "0x0"
+                ]
+              ],
+              "exact_EAX_copy_contacts": [],
+              "local_returns": [],
+              "result_as_control": [],
+              "states": 14,
+              "volatile_inputs": []
+            },
+            "from_ret": "0x791044",
+            "result_exact_in_EAX": false,
+            "source_unknown_mask": "0x3ffffffffffffffffffffffffffffffffc4f0"
+          }
+        ],
+        "return_to": "0x7911ab",
+        "uses": [
+          [
+            0,
+            "COPY",
+            0
+          ]
+        ]
+      }
+    },
+    "result_as_control": [],
+    "return_issues": [],
+    "states": 19,
+    "volatile_inputs": []
+  }
+}

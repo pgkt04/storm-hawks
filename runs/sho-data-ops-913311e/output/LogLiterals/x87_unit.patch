@@ -1,0 +1,41 @@
+--- a/tools/lift/whole/x87_unit.hpp
++++ b/tools/lift/whole/x87_unit.hpp
+@@ -177,6 +177,15 @@
+         [[nodiscard]] Status fld1(Insn insn, u16 fip, u16 cvt) noexcept {
+             return literal(insn, fip, cvt, pcode::F32{0x3f800000u});
+         }
++        [[nodiscard]] Status fldln2(Insn insn, u16 fip, u16 cvt) noexcept {
++            return log_literal(insn, fip, cvt, {0xb17217f7d1cf79acull, 0x3ffe, false});
++        }
++        [[nodiscard]] Status fldl2e(Insn insn, u16 fip, u16 cvt) noexcept {
++            return log_literal(insn, fip, cvt, {0xb8aa3b295c17f0bcull, 0x3fff, false});
++        }
++        [[nodiscard]] Status fldlg2(Insn insn, u16 fip, u16 cvt) noexcept {
++            return log_literal(insn, fip, cvt, {0x9a209a84fbcff799ull, 0x3ffd, false});
++        }
+         [[nodiscard]] Status fld_m32(Insn insn, u16 fip, u16 cvt, u16 mem, u32 ea) noexcept {
+             return load<pcode::F32>(insn, fip, cvt, mem, ea);
+         }
+@@ -447,6 +456,22 @@
+             if (auto s = widen(insn, cvt, source, value); s != Status::ok) return s;
+             return push_exact(insn, fip, cvt, next, slot, value);
+         }
++        // Intel x87 load constants, not widenings of the IR's binary64 tokens.
++        // All three are positive with RN = RU; RD and RZ select the predecessor.
++        // Load at full extended precision regardless of PC, with no #P and C1=0.
++        [[nodiscard]] Status log_literal(Insn insn, u16 fip, u16 cvt,
++                                         pcode::fp_arith_detail::Value rn) noexcept {
++            if (insn.length != 2 || fip != 0 || cvt != 1)
++                return refuse(insn.at(Site::whole_instruction), pcode::FpStack::unsupported_shape);
++            Ledger next = unit_.fp_;
++            u8 slot;
++            if (auto s = begin(insn, next, true, slot); s != Status::ok) return s;
++            const auto rc = next.rounding();
++            if (rc == Ledger::Rounding::down || rc == Ledger::Rounding::toward_zero) --rn.sig;
++            pcode::F80 value;
++            pcode::fp_arith_detail::pack(rn, value);
++            return push_exact(insn, fip, cvt, next, slot, value);
++        }
+         template<class Encoding>
+         [[nodiscard]] Status load(Insn insn, u16 fip, u16 cvt, u16 mem, u32 ea) noexcept {
+             Ledger next = unit_.fp_;

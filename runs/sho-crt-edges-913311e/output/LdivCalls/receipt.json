@@ -1,0 +1,56 @@
+{
+ "inputs": {
+  "image": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "w12_sites": "62738a69afb48174ea38128af439b2f31772a0d85388d504dbdc72a9817f0ff0",
+  "w6_functions": "d60d2f5078df36870fa1a2d9294481a1f49fd261d4bc41744ba7a2001b9c81b3",
+  "w13_functions": "6ad64025814a80a6416749c2a557eb5bca113faadf3cdc3f86beab4ae132e759",
+  "listing": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a"
+ },
+ "tools": {
+  "ldiv_calls.py": "40e480a5d4b820aff709ff884e178d0ae700b56f0f1d80130827fdf52d990b7a",
+  "build_sites.py": "20b069b5269a1394b7be21311ceb2bfe007f84e8b6727d39007267006fc26f96",
+  "import_flow.py": "ff653d0371dabe1005bbcc3119d376e3cbf99939f4df5c822b98135e34b01344"
+ },
+ "import": "MSVCR80.dll!ldiv",
+ "slot": "0x8a45f0",
+ "slot_words_in_image": 167,
+ "listed": 167,
+ "status": {
+  "qualified|carried": 1,
+  "qualified|settled": 166
+ },
+ "w13": {
+  "identical": 167
+ },
+ "owners": 167,
+ "ignored_words_in_windows": {
+  "safeseh-rva": 12,
+  "not-an-operand": 7,
+  "instruction-straddle": 1
+ },
+ "late_entries": {
+  "0x68ccc0": "0x68cccc",
+  "0x800680": "0x800692"
+ },
+ "safeseh_table": [
+  "0x993040",
+  "0x999b98"
+ ],
+ "windows": {
+  "681df3010050ff15f0458a0069c0140b000069d2a741000083c4185f2bd05e8bc2790505ffffff7f": 1,
+  "681df3010051ff15f0458a0069d2a741000069c0140b000083c4082bd0790681c2ffffff7f": 166
+ },
+ "crt": {
+  "initializer_roots": 1301,
+  "qualified_sites_reached": 153,
+  "qualified_sites_required": 148,
+  "roots_reaching_any": 178,
+  "roots_requiring_any": 178,
+  "unqualified_reached": []
+ },
+ "sites_tsv": "a758ee3380bc8f25b7a3cfe99ddc8dd75daaf5df17ef274d06f2d65b89c769d5",
+ "approved": {
+  "w12": 167,
+  "w13_same": true
+ }
+}

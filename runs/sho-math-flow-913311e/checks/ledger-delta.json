@@ -1,0 +1,45 @@
+{
+  "prior": "3f725c0ea07e78d91d9de0040440913798b6ce2b4fe3305061aa0457c0b09806",
+  "candidate": "02fa8f00ef9ec66a00412e8d8d515cd0ca531c3b225c221628a7103e96031d1e",
+  "arithmetic": {
+    "DIV": 90,
+    "FSQRT": 168,
+    "FDIVRP": 42,
+    "FDIV": 146,
+    "FDIVP": 43,
+    "MUL": 107,
+    "FISTP": 130,
+    "FDIVR": 46,
+    "IDIV": 134,
+    "CMOVZ": 9,
+    "CMOVA": 10,
+    "CMOVG": 26,
+    "CMOVNZ": 6,
+    "CMOVL": 22,
+    "CMOVC": 4,
+    "CMOVGE": 1,
+    "CMOVLE": 1
+  },
+  "orphan_lowered": {
+    "FDIVRP": 1,
+    "FDIV": 6,
+    "FDIVR": 3,
+    "MUL": 2,
+    "FSQRT": 4,
+    "FDIVP": 1,
+    "IDIV": 2,
+    "CMOVG": 3,
+    "CMOVL": 1,
+    "CMOVGE": 1,
+    "DIV": 2,
+    "CMOVA": 2
+  },
+  "affected_arithmetic_owners": 499,
+  "additional_authorities": {
+    "0x7b2495": [
+      "call-thunk",
+      "service"
+    ]
+  },
+  "other_changed_rows": 0
+}

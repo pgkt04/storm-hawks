@@ -1,0 +1,153 @@
+{
+  "case_fields": 7,
+  "check": "ExpandedTargets: OK",
+  "data_only_roots": 97,
+  "detached_breaks": [
+    [
+      "methods",
+      "0x7517f0",
+      "0x75183d",
+      "0x751840"
+    ]
+  ],
+  "domain_definitions": 1651,
+  "groups": {
+    "data": {
+      "case_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "cases": 0,
+      "counts": {},
+      "kinds": {},
+      "roots": 97
+    },
+    "entry": {
+      "case_sha256": "f170af5420b8320f544c9019681643a9a6ea51224bf6c8b585c9535716ef6cde",
+      "cases": 35552,
+      "counts": {
+        "active": 35552
+      },
+      "kinds": {
+        "branch": 3409,
+        "call": 2759,
+        "native": 26622,
+        "ret": 1923,
+        "service": 22,
+        "stop": 817
+      },
+      "roots": 997
+    },
+    "gap": {
+      "case_sha256": "4a79a1a7d65d98e2f7098a567243455d854d0dbd772982e3a6fcb906c00b7fc8",
+      "cases": 3807,
+      "counts": {
+        "methods": 3318,
+        "mixed": 489
+      },
+      "kinds": {
+        "branch": 371,
+        "native": 2874,
+        "ret": 208,
+        "stop": 354
+      },
+      "roots": 96
+    },
+    "unnamed": {
+      "case_sha256": "2ebb9701cbfd9347ea830345bb6a1c7cbc25227d9c25c81330e5267ef900dfe4",
+      "cases": 1756,
+      "counts": {
+        "helpers": 1440,
+        "mixed": 316
+      },
+      "kinds": {
+        "branch": 168,
+        "native": 1373,
+        "ret": 61,
+        "stop": 154
+      },
+      "roots": 32
+    },
+    "unowned": {
+      "case_sha256": "7c427857fd8f9ef52efb8fab8c36b70b920d19517f7f6ccba0a042362d83364c",
+      "cases": 6516,
+      "counts": {
+        "active": 6516
+      },
+      "kinds": {
+        "branch": 251,
+        "native": 4723,
+        "ret": 697,
+        "stop": 845
+      },
+      "roots": 653
+    }
+  },
+  "named_sha256": "9279b5bb45ea86cba850f3a60239bac7ca209fd2bd671d30dc3504244cc2b9a8",
+  "nonempty_roots": 1778,
+  "peer_file_sha256": {
+    "evidence.json": "28316dab5e6742067c2546c93786edf4c9a0eb330cf79d169836ee644f6a66c5",
+    "fixtures.json": "a4611094b7deede03ff089c7a0e1d9ae946628eeb05cf81441c961b7ef70ce26",
+    "roots.json": "1e319afaef8409fde279a0cc9813f924ba5e043deab64874fe3becbd3ff29752"
+  },
+  "physical_vectors": 47631,
+  "query_stats": {
+    "name": {
+      "counts": {
+        "active": 66528,
+        "helpers": 0,
+        "methods": 3318,
+        "mixed": 489
+      },
+      "labels": 2735,
+      "references": 426,
+      "sets": {
+        "data": 1,
+        "data,entry": 96,
+        "entry": 1354,
+        "entry,unowned": 149,
+        "gap": 22,
+        "gap,unowned": 74,
+        "unowned": 303,
+        "unresolved": 1
+      },
+      "total": 2000
+    },
+    "scope": {
+      "counts": {
+        "active": 10620,
+        "helpers": 0,
+        "methods": 0,
+        "mixed": 0
+      },
+      "labels": 398,
+      "references": 426,
+      "sets": {
+        "data": 7,
+        "data,entry": 58,
+        "data,entry,unowned": 1,
+        "entry": 162,
+        "entry,unowned": 3,
+        "unowned": 2
+      },
+      "total": 233
+    },
+    "va": {
+      "counts": {
+        "active": 42068,
+        "helpers": 1440,
+        "methods": 3318,
+        "mixed": 805
+      },
+      "labels": 2735,
+      "references": 511,
+      "sets": {
+        "data": 97,
+        "entry": 997,
+        "gap": 96,
+        "unnamed": 32,
+        "unowned": 653
+      },
+      "total": 1875
+    }
+  },
+  "selectors": 4108,
+  "special_roots": 15
+}

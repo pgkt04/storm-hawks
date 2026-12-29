@@ -1,0 +1,316 @@
+{
+ "primary": {
+  "bands": [
+   "0x00400000",
+   "0x00460000",
+   "0x004c0000",
+   "0x00520000",
+   "0x00580000",
+   "0x005e0000",
+   "0x00640000",
+   "0x006a0000",
+   "0x00700000",
+   "0x00760000",
+   "0x007c0000",
+   "0x00820000",
+   "0x00880000"
+  ],
+  "band_pins_matched": 13,
+  "rows": 247849,
+  "totals": {
+   "direct_repeats": 524,
+   "drop": 8334,
+   "folded_instructions": 2249,
+   "instructions": 247849,
+   "keep_memory_write": 2050,
+   "loads": 72870,
+   "overfold_detected": 2050,
+   "refused_mnemonic": 197,
+   "repeat_instructions": 2344,
+   "repeat_loads": 10581,
+   "validated": 2249
+  },
+  "by_mnemonic": {
+   "ADC": {
+    "drop": 4,
+    "folded_instructions": 1,
+    "instructions": 8,
+    "keep_memory_write": 1,
+    "loads": 6,
+    "overfold_detected": 1,
+    "repeat_instructions": 1,
+    "repeat_loads": 5,
+    "validated": 1
+   },
+   "ADD": {
+    "direct_repeats": 402,
+    "drop": 7750,
+    "folded_instructions": 1982,
+    "instructions": 13472,
+    "keep_memory_write": 1893,
+    "loads": 11625,
+    "overfold_detected": 1893,
+    "repeat_instructions": 1982,
+    "repeat_loads": 9643,
+    "validated": 1982
+   },
+   "ADD.LOCK": {
+    "instructions": 1,
+    "loads": 6,
+    "refused_mnemonic": 5,
+    "repeat_instructions": 1,
+    "repeat_loads": 5
+   },
+   "AND": {
+    "drop": 204,
+    "folded_instructions": 102,
+    "instructions": 562,
+    "keep_memory_write": 102,
+    "loads": 438,
+    "overfold_detected": 102,
+    "repeat_instructions": 102,
+    "repeat_loads": 306,
+    "validated": 102
+   },
+   "CMP": {
+    "instructions": 9116,
+    "loads": 3879
+   },
+   "COMISS": {
+    "direct_repeats": 28,
+    "instructions": 310,
+    "loads": 243,
+    "refused_mnemonic": 162,
+    "repeat_instructions": 81,
+    "repeat_loads": 162
+   },
+   "DEC": {
+    "instructions": 15
+   },
+   "INC": {
+    "instructions": 16
+   },
+   "NEG": {
+    "instructions": 72
+   },
+   "NOT": {
+    "instructions": 32
+   },
+   "OR": {
+    "direct_repeats": 70,
+    "drop": 56,
+    "folded_instructions": 28,
+    "instructions": 544,
+    "keep_memory_write": 28,
+    "loads": 113,
+    "overfold_detected": 28,
+    "repeat_instructions": 28,
+    "repeat_loads": 84,
+    "validated": 28
+   },
+   "SBB": {
+    "drop": 14,
+    "folded_instructions": 7,
+    "instructions": 51,
+    "loads": 21,
+    "repeat_instructions": 7,
+    "repeat_loads": 14,
+    "validated": 7
+   },
+   "SHL": {
+    "instructions": 247,
+    "loads": 6,
+    "refused_mnemonic": 5,
+    "repeat_instructions": 1,
+    "repeat_loads": 5
+   },
+   "SUB": {
+    "direct_repeats": 16,
+    "drop": 302,
+    "folded_instructions": 127,
+    "instructions": 4443,
+    "keep_memory_write": 24,
+    "loads": 453,
+    "overfold_detected": 24,
+    "repeat_instructions": 127,
+    "repeat_loads": 326,
+    "validated": 127
+   },
+   "TEST": {
+    "instructions": 6417,
+    "loads": 147
+   },
+   "UCOMISS": {
+    "direct_repeats": 8,
+    "instructions": 27,
+    "loads": 33,
+    "refused_mnemonic": 22,
+    "repeat_instructions": 11,
+    "repeat_loads": 22
+   },
+   "XADD.LOCK": {
+    "instructions": 1,
+    "loads": 4,
+    "refused_mnemonic": 3,
+    "repeat_instructions": 1,
+    "repeat_loads": 3
+   },
+   "XOR": {
+    "drop": 4,
+    "folded_instructions": 2,
+    "instructions": 6268,
+    "keep_memory_write": 2,
+    "loads": 24,
+    "overfold_detected": 2,
+    "repeat_instructions": 2,
+    "repeat_loads": 6,
+    "validated": 2
+   }
+  }
+ },
+ "holdout": {
+  "bands": [
+   "0x00430000",
+   "0x00490000",
+   "0x004f0000",
+   "0x00550000",
+   "0x005b0000",
+   "0x00610000",
+   "0x00670000",
+   "0x006d0000",
+   "0x00730000",
+   "0x00790000",
+   "0x007f0000",
+   "0x00850000"
+  ],
+  "band_pins_matched": 12,
+  "rows": 223434,
+  "totals": {
+   "direct_repeats": 502,
+   "drop": 9122,
+   "folded_instructions": 2898,
+   "instructions": 223434,
+   "keep_memory_write": 2023,
+   "loads": 66943,
+   "overfold_detected": 2023,
+   "refused_mnemonic": 54,
+   "repeat_instructions": 2923,
+   "repeat_loads": 11199,
+   "validated": 2898
+  },
+  "by_mnemonic": {
+   "ADC": {
+    "direct_repeats": 2,
+    "drop": 852,
+    "folded_instructions": 337,
+    "instructions": 589,
+    "keep_memory_write": 89,
+    "loads": 1278,
+    "overfold_detected": 89,
+    "repeat_instructions": 337,
+    "repeat_loads": 941,
+    "validated": 337
+   },
+   "ADD": {
+    "direct_repeats": 302,
+    "drop": 7346,
+    "folded_instructions": 2116,
+    "instructions": 12463,
+    "keep_memory_write": 1557,
+    "loads": 11019,
+    "overfold_detected": 1557,
+    "repeat_instructions": 2116,
+    "repeat_loads": 8903,
+    "validated": 2116
+   },
+   "AND": {
+    "drop": 144,
+    "folded_instructions": 72,
+    "instructions": 1196,
+    "keep_memory_write": 72,
+    "loads": 770,
+    "overfold_detected": 72,
+    "repeat_instructions": 72,
+    "repeat_loads": 216,
+    "validated": 72
+   },
+   "CMP": {
+    "instructions": 7231,
+    "loads": 3350
+   },
+   "COMISS": {
+    "direct_repeats": 18,
+    "instructions": 124,
+    "loads": 69,
+    "refused_mnemonic": 46,
+    "repeat_instructions": 23,
+    "repeat_loads": 46
+   },
+   "DEC": {
+    "instructions": 1
+   },
+   "INC": {
+    "instructions": 2
+   },
+   "NEG": {
+    "instructions": 58
+   },
+   "NOT": {
+    "instructions": 34
+   },
+   "OR": {
+    "direct_repeats": 134,
+    "drop": 182,
+    "folded_instructions": 91,
+    "instructions": 1941,
+    "keep_memory_write": 91,
+    "loads": 407,
+    "overfold_detected": 91,
+    "repeat_instructions": 91,
+    "repeat_loads": 273,
+    "validated": 91
+   },
+   "SBB": {
+    "instructions": 47
+   },
+   "SHR": {
+    "instructions": 1047,
+    "loads": 10,
+    "refused_mnemonic": 8,
+    "repeat_instructions": 2,
+    "repeat_loads": 8
+   },
+   "SUB": {
+    "direct_repeats": 34,
+    "drop": 204,
+    "folded_instructions": 85,
+    "instructions": 3782,
+    "keep_memory_write": 17,
+    "loads": 306,
+    "overfold_detected": 17,
+    "repeat_instructions": 85,
+    "repeat_loads": 221,
+    "validated": 85
+   },
+   "TEST": {
+    "instructions": 5410,
+    "loads": 108
+   },
+   "UCOMISS": {
+    "direct_repeats": 12,
+    "instructions": 10
+   },
+   "XOR": {
+    "drop": 394,
+    "folded_instructions": 197,
+    "instructions": 7368,
+    "keep_memory_write": 197,
+    "loads": 1176,
+    "overfold_detected": 197,
+    "repeat_instructions": 197,
+    "repeat_loads": 591,
+    "validated": 197
+   }
+  }
+ }
+}

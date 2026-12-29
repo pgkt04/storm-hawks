@@ -1,0 +1,94 @@
+{
+  "record": {
+    "counts": {
+      "entry_kinds": {
+        "branch": 44,
+        "call": 41,
+        "native": 31866,
+        "ret": 3,
+        "stop": 219
+      },
+      "export": {
+        "bands": 75,
+        "decoded_bytes": 4369827,
+        "empty_ops": 711,
+        "instructions": 1407631,
+        "ops": 6148104
+      },
+      "functions": 32173,
+      "gaps": {
+        "bytes": 490068,
+        "intervals": 26829,
+        "sha256_checked": true
+      },
+      "kinds": {
+        "branch": 128357,
+        "call": 58434,
+        "native": 1072775,
+        "ret": 30468,
+        "stop": 117597
+      },
+      "ok": true,
+      "orphans": {
+        "decoded_bytes": 374587,
+        "instructions": 106904,
+        "ops": 395472,
+        "stops": 17942
+      },
+      "stopped_ops": 603808,
+      "stops": 117597
+    },
+    "entry_stop_candidates": [
+      {
+        "reason": "import:KERNEL32.dll!GetSystemTimeAsFileTime",
+        "steps": 16,
+        "va": "0x69579b"
+      },
+      {
+        "reason": "import:KERNEL32.dll!GetStartupInfoA",
+        "steps": 52,
+        "va": "0x694d01"
+      }
+    ],
+    "evidence_sha256": {
+      "build/skyrace-offline.map": "f290445db098ff25e538674da6dca5f347b9db0d5573edb1237d73ef8291b367",
+      "checks/audit.json": "74043131871d01e7e1f9a9b536c3536bccf8839bad16a34bf2bb4ec7a5b322e3",
+      "checks/link.json": "abb57cd86df008fd598cf524c57d2df39f6de669b26d355b9fb3014b8eaa889c",
+      "checks/startup.json": "f3154b81b31c30ea2731714f6ec2b4a7758b4b824a2227a50ea4813d045f5c7e",
+      "generated/generated.json": "df4a3b198345987cfbeb9f289e8b17c0affb272281b52d4ec0a10d0b5d135369",
+      "generated/program.json": "47338bcd44bc7a469665174231a5bba5b88aa3f1e86d3ff9402d335c32deb1e5"
+    },
+    "functions_with_stops": 20185,
+    "generated_files": 100,
+    "inputs": {
+      "client": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+      "compiler": {
+        "dup_load.py": "238b247df0b16a5910b40372b139eb783dbeced61ea42310e68b043ffd9168f5",
+        "emit.py": "a3a4479b6e4f3ba33a9db5a29f56225d318fa6928ecae47bbaa3aa22b066fd20",
+        "generate.py": "43a3c7fd15a585948c49cd906937a4798eee4d5924c5acf86eaefffab3431fd6",
+        "image_data.py": "bd1c8e11af2b56b7ff92a10786f7f084d419822ea5ae9eed49082786862c9a7e",
+        "pe_imports.py": "300757127d7df84f661ce319df4380f709c19ec723e86a4734f5515d19b5a393"
+      },
+      "functions": "d965f63dfb9c6eb93283b077f582240ae50d845d8a3a96c2cefdf9eab9b40d62",
+      "listing": "714d653dbfe33983bb020ea2dad51eff19ab6b8a7bd4cc4f80f5515d8aca99ef",
+      "policy": "9b0cd8fb2deb2e2ca2c9b75de64826c1306bded8fe12b07887fd9a8df99711dc"
+    },
+    "launch_clearance": false,
+    "link": {
+      "blocks": 45144,
+      "bytes": 75081728,
+      "entry": "0x694faa",
+      "entry_symbol_rva": "0x018f0020",
+      "functions": 32173,
+      "operation_bodies": 5762,
+      "sha256": "edebe4bf4f27ba6e04d3d328b5db8c75b84712a5cec0fa1d8bdf3bc5929206d3"
+    },
+    "runtime": "not_observed",
+    "schema": "whole-static-replay/1",
+    "scope": "Static receipt agreement; no execution, semantic, import-policy or isolation proof.",
+    "sites_sha256": "3375bac60374303ab4e0233cf62c4cd7ffc8e76a4c986cc0448fe5e5ad688ff4",
+    "status": "blocked_explicit_stops",
+    "trusted_launch_observations": 0
+  },
+  "replay_sha256": "48bb9516b5682e9b46e776cf53c5ee1d0ccf3c88c8bd0aa686ed3c45f3e32b42"
+}

@@ -1,0 +1,661 @@
+{
+  "affected_owners": 22,
+  "contacts": {
+    "numeric-only": 7,
+    "paired": 20,
+    "primary": 20,
+    "registration-method": 23,
+    "registration-protocol": 7,
+    "registration-slot": 1,
+    "single": 3
+  },
+  "controls": {
+    "allowed-singleton": 29,
+    "held-singleton": 96,
+    "ordered": 4
+  },
+  "eligible": 29,
+  "entries": {
+    "0x48b3c0": {
+      "labels": [
+        [
+          "PyEntities",
+          "has_key",
+          "method",
+          "0xa0e0c0"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x48b3c9",
+          "0x48b2c0",
+          0
+        ]
+      ]
+    },
+    "0x48b3f0": {
+      "labels": [
+        [
+          "PyEntities",
+          "get",
+          "method",
+          "0xa0e0d0"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x48b3f9",
+          "0x48b360",
+          0
+        ]
+      ]
+    },
+    "0x48b6a0": {
+      "labels": [
+        [
+          "PyEntities",
+          "mp_subscript",
+          "protocol",
+          "0xa0dff4"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x48b6a6",
+          "0x7051a0",
+          75
+        ],
+        [
+          "0x48b6b0",
+          "0x6e0fc0",
+          270
+        ],
+        [
+          "0x48b6be",
+          "0x48b250",
+          1
+        ],
+        [
+          "0x48b6d4",
+          "0x6e15d0",
+          598
+        ]
+      ]
+    },
+    "0x49e800": {
+      "labels": [
+        [
+          "Entity",
+          "addTrap",
+          "method",
+          "0xa0e9f0"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x49e809",
+          "0x49e380",
+          0
+        ]
+      ]
+    },
+    "0x661440": {
+      "labels": [
+        [
+          "Math.Vector4",
+          "sq_ass_item",
+          "protocol",
+          "0xa13360"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x661455",
+          "0x65dad0",
+          0
+        ],
+        [
+          "0x661467",
+          "0x65dad0",
+          0
+        ]
+      ]
+    },
+    "0x661690": {
+      "labels": [
+        [
+          "Math.Vector3",
+          "sq_ass_item",
+          "protocol",
+          "0xa13388"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x6616a5",
+          "0x65e570",
+          0
+        ],
+        [
+          "0x6616b7",
+          "0x65e570",
+          0
+        ]
+      ]
+    },
+    "0x661750": {
+      "labels": [
+        [
+          "Math.Vector4",
+          "set",
+          "method",
+          "0xa1314c"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x661760",
+          "0x65db50",
+          2
+        ],
+        [
+          "0x66176d",
+          "0x65db50",
+          2
+        ]
+      ]
+    },
+    "0x661780": {
+      "labels": [
+        [
+          "Math.Vector4",
+          "scale",
+          "method",
+          "0xa1315c"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x661790",
+          "0x65dcd0",
+          0
+        ],
+        [
+          "0x66179d",
+          "0x65dcd0",
+          0
+        ]
+      ]
+    },
+    "0x661840": {
+      "labels": [
+        [
+          "Math.Vector4",
+          "cross2D",
+          "method",
+          "0xa1319c"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x66184b",
+          "0x6e0f80",
+          1068
+        ]
+      ]
+    },
+    "0x661860": {
+      "labels": [
+        [
+          "Math.Vector4",
+          "distTo",
+          "method",
+          "0xa131ac"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x661870",
+          "0x65df30",
+          0
+        ],
+        [
+          "0x66187d",
+          "0x65df30",
+          0
+        ]
+      ]
+    },
+    "0x6618c0": {
+      "labels": [
+        [
+          "Math.Vector2",
+          "flatDistTo",
+          "method",
+          "0xa132ec"
+        ],
+        [
+          "Math.Vector4",
+          "flatDistTo",
+          "method",
+          "0xa131cc"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x6618cb",
+          "0x6e0f80",
+          1068
+        ]
+      ]
+    },
+    "0x6618e0": {
+      "labels": [
+        [
+          "Math.Vector2",
+          "flatDistSqrTo",
+          "method",
+          "0xa132fc"
+        ],
+        [
+          "Math.Vector4",
+          "flatDistSqrTo",
+          "method",
+          "0xa131dc"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x6618eb",
+          "0x6e0f80",
+          1068
+        ]
+      ]
+    },
+    "0x662590": {
+      "labels": [
+        [
+          "Math.Vector3",
+          "scale",
+          "method",
+          "0xa1320c"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x6625a0",
+          "0x65ebc0",
+          0
+        ],
+        [
+          "0x6625ad",
+          "0x65ebc0",
+          0
+        ]
+      ]
+    },
+    "0x6625f0": {
+      "labels": [
+        [
+          "Math.Vector3",
+          "tuple",
+          "method",
+          "0xa1322c"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x662600",
+          "0x65ed00",
+          0
+        ],
+        [
+          "0x66260d",
+          "0x65ed00",
+          0
+        ]
+      ]
+    },
+    "0x662650": {
+      "labels": [
+        [
+          "Math.Vector3",
+          "distTo",
+          "method",
+          "0xa1324c"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x662660",
+          "0x65ee10",
+          0
+        ],
+        [
+          "0x66266d",
+          "0x65ee10",
+          0
+        ]
+      ]
+    },
+    "0x662680": {
+      "labels": [
+        [
+          "Math.Vector3",
+          "distSqrTo",
+          "method",
+          "0xa1325c"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x662690",
+          "0x65eeb0",
+          0
+        ],
+        [
+          "0x66269d",
+          "0x65eeb0",
+          0
+        ]
+      ]
+    },
+    "0x6626b0": {
+      "labels": [
+        [
+          "Math.Vector3",
+          "flatDistTo",
+          "method",
+          "0xa1326c"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x6626c0",
+          "0x65f780",
+          0
+        ],
+        [
+          "0x6626cd",
+          "0x65f780",
+          0
+        ]
+      ]
+    },
+    "0x6626e0": {
+      "labels": [
+        [
+          "Math.Vector3",
+          "flatDistSqrTo",
+          "method",
+          "0xa1327c"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x6626f0",
+          "0x65f820",
+          0
+        ],
+        [
+          "0x6626fd",
+          "0x65f820",
+          0
+        ]
+      ]
+    },
+    "0x662740": {
+      "labels": [
+        [
+          "Math.Vector3",
+          "__setstate__",
+          "method",
+          "0xa1329c"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x662750",
+          "0x65ef50",
+          0
+        ],
+        [
+          "0x66275d",
+          "0x65ef50",
+          0
+        ]
+      ]
+    },
+    "0x662770": {
+      "labels": [
+        [
+          "Math.Vector2",
+          "set",
+          "method",
+          "0xa132ac"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x662780",
+          "0x660fd0",
+          2
+        ],
+        [
+          "0x66278d",
+          "0x660fd0",
+          2
+        ]
+      ]
+    },
+    "0x6627d0": {
+      "labels": [
+        [
+          "Math.Vector2",
+          "tuple",
+          "method",
+          "0xa132cc"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x6627e0",
+          "0x65f1a0",
+          0
+        ],
+        [
+          "0x6627ed",
+          "0x65f1a0",
+          0
+        ]
+      ]
+    },
+    "0x664210": {
+      "labels": [
+        [
+          "Math.Vector4",
+          "sq_slice",
+          "protocol",
+          "0xa1335c"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x664225",
+          "0x661960",
+          0
+        ],
+        [
+          "0x664237",
+          "0x661960",
+          0
+        ]
+      ]
+    },
+    "0x664480": {
+      "labels": [
+        [
+          "Math.Vector3",
+          "sq_slice",
+          "protocol",
+          "0xa13384"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x664495",
+          "0x661b80",
+          0
+        ],
+        [
+          "0x6644a7",
+          "0x661b80",
+          0
+        ]
+      ]
+    },
+    "0x664610": {
+      "labels": [
+        [
+          "Math.Vector2",
+          "sq_slice",
+          "protocol",
+          "0xa1344c"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x664625",
+          "0x662230",
+          0
+        ],
+        [
+          "0x664637",
+          "0x662230",
+          0
+        ]
+      ]
+    },
+    "0x664640": {
+      "labels": [
+        [
+          "Math.Vector2",
+          "sq_ass_item",
+          "protocol",
+          "0xa13450"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x664655",
+          "0x6623b0",
+          0
+        ],
+        [
+          "0x664667",
+          "0x6623b0",
+          0
+        ]
+      ]
+    },
+    "0x664a90": {
+      "labels": [
+        [
+          "Math.Vector2",
+          "distTo",
+          "method",
+          "0xa13484"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x664aa0",
+          "0x662910",
+          0
+        ],
+        [
+          "0x664aad",
+          "0x662910",
+          0
+        ]
+      ]
+    },
+    "0x664af0": {
+      "labels": [
+        [
+          "Math.Vector2",
+          "__setstate__",
+          "method",
+          "0xa134a4"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x664b00",
+          "0x662a30",
+          0
+        ],
+        [
+          "0x664b0d",
+          "0x662a30",
+          0
+        ]
+      ]
+    },
+    "0x7387f0": {
+      "labels": [
+        [
+          "frozenset",
+          "tp_hash",
+          "slot",
+          "0xa2b734"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x73881f",
+          "0x738310",
+          15
+        ],
+        [
+          "0x738856",
+          "0x738310",
+          15
+        ]
+      ]
+    },
+    "0x81ae50": {
+      "labels": [
+        [
+          "DirectionCursor",
+          "yawPitch",
+          "method",
+          "0xa53a00"
+        ]
+      ],
+      "outgoing_pc_target_oldEdgeCount": [
+        [
+          "0x81ae60",
+          "0x81abf0",
+          0
+        ],
+        [
+          "0x81ae6d",
+          "0x81abf0",
+          0
+        ]
+      ]
+    }
+  },
+  "old_targets": 30,
+  "ordinary_shapes": 54,
+  "packets": {
+    "bytes": 1118,
+    "ops": 1585,
+    "rows": 408,
+    "widths": 283
+  },
+  "wire_sha256": "70b600111846cff7e3b1849e49d911413c8178750607f093513853b24e471b38",
+  "zero_old_caller_fields": 41,
+  "zero_old_caller_targets": 22
+}

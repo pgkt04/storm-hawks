@@ -1,0 +1,243 @@
+{
+  "W22_ADD_0x62350c_listed_outputs": [
+    "CF",
+    "OF",
+    "EDI",
+    "SF",
+    "ZF",
+    "PF"
+  ],
+  "W23_ADD_0x62350c_emitted_outputs": [
+    "CF",
+    "AF",
+    "OF",
+    "EDI",
+    "SF",
+    "ZF",
+    "PF"
+  ],
+  "W23_switch_extent": [
+    "0x6234c0",
+    "0x6235e8"
+  ],
+  "all_typed_const_ram_hits": [
+    [
+      "0x62350f",
+      "const",
+      "0x623514",
+      4
+    ]
+  ],
+  "append": {
+    "distinct_existing_release": "0x62236c",
+    "independent_scaled_backing_producer": [
+      "0x622119",
+      "0x7b2495"
+    ],
+    "nodes_when_allocation_cut": 50,
+    "nodes_with_calls_assumed_returning": 106,
+    "only_conditional_forward_role": [
+      "0x6237e6",
+      "0x623572",
+      "0x62212f",
+      "0x7b2822"
+    ],
+    "other_parent_roles_unchanged": [
+      "0x62214e",
+      "0x6221b1",
+      "0x6221f9",
+      "0x622204"
+    ],
+    "owner_instructions": 106,
+    "stopped_backward": "0x50aac3",
+    "stopped_old_release": "0x62216d",
+    "structural_dominance": "0x62350f dominates 0x623572 from 0x6234c0; no branch outcome or runtime reach inferred"
+  },
+  "baseline_sites_sha256": "f15dfdabd0c6e8c06b2cc90a94d180307e18209c1ee6c128cf22c8016efdc9c1",
+  "covered_half_open": [
+    "0x623507",
+    "0x62351d"
+  ],
+  "decision": "single site locally qualified, pending independent corroboration; no grant or activation",
+  "excluded": "No computed-transfer completeness claim; unchanged lookup, policy, protected returns, callbacks, frames, base imports and register-definedness required.",
+  "first_full_consumption": "0x623519 TEST EBP,EBP",
+  "first_full_read": "0x623514 MOV EBP,EAX",
+  "history": {
+    "W18_holds": [
+      "0x62350c 83c701: unsupported or partial operand (ADD)",
+      "unproved-intervening-operation:83c701"
+    ],
+    "W23_only_app_review_alternatives": {
+      "0x50aac3": [
+        "emitted-stop",
+        [
+          "0x622209"
+        ]
+      ],
+      "0x62216d": [
+        "emitted-stop",
+        [
+          "0x6231f8"
+        ]
+      ],
+      "0x623e3e": [
+        "wrong-parent",
+        [
+          "0x42f1a8"
+        ]
+      ],
+      "0x7b2822": [
+        "wrong-parent",
+        [
+          "0x6221b6"
+        ]
+      ]
+    },
+    "W23_only_constructor_first_slots": {
+      "0x5df29f": [
+        1797
+      ],
+      "0x62350f": [],
+      "0x895424": [
+        1068
+      ],
+      "0x897a23": [
+        1251
+      ]
+    },
+    "dispatch_authorized": false
+  },
+  "immutable_inputs": {
+    "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "runs/sho-app-edges-913311e/output/VectorFrame/Result.md": "09c5d83592fba8f75cba74a4d919946ebc839cc1e1d04bed469e781c56a4a7e9",
+    "runs/sho-app-edges-913311e/output/VectorReview/Result.md": "4260a3bbe6bc88e0e7453bd13319867a9a345ab311068b0da54ac2d84be9bba8",
+    "runs/sho-data-ops-913311e/INDEX.json": "6e05b743e675df93f16c8e36b539f827c3132e6d3956368b00ce36e1588135c8",
+    "runs/sho-data-ops-913311e/checks/constructors.json": "e3640fc9e4940c526431d8a7844a18b1221f6019bd426b4e09328b851122aaf7",
+    "runs/sho-data-ops-913311e/checks/constructors.tsv": "feee34e698471ac98f2245678c38608aa89af24c9999eb68bf84d7cdc9896500",
+    "runs/sho-data-ops-913311e/checks/startup.json": "ea621e0f7be864224e45995c2e02ec576ded760b82a49748c0359208a52cf225",
+    "runs/sho-data-ops-913311e/generated/bands/00620000.cpp": "1f5b302a1447f722be6467d7b28748e5678679aaf4e2df63fc1445378e87fad4",
+    "runs/sho-data-ops-913311e/generated/operations/5.cpp": "b0be7f9b05d84db46cd5c1f3638497c8dc6c9b338731639cd644670ca1d1432a",
+    "runs/sho-data-ops-913311e/generated/operations/8.cpp": "cc380b56abf01ae98bd5651e62160c6e32d9d08b7a02b24c88d4f87bfe0c401c",
+    "runs/sho-data-ops-913311e/generated/operations/d.cpp": "740c96a830a9a326db0a3ca87271e0058671db4c140e08a964bf960aa2510b1a",
+    "runs/sho-data-ops-913311e/generated/program.cpp": "127323c3f45de152c090d31100f75ee096090e5f11790367d0247b9d226fa67c",
+    "runs/sho-data-ops-913311e/generated/services.tsv": "51e63c6f75f3d1b682541070ffeee385ed3f45eca55a18b723bc46e7d7d02f6e",
+    "runs/sho-data-ops-913311e/generated/sites.tsv": "233f6f1b60858d03e059a2cb0ecb6939cab5bbbbe6ed282c67855d3c40f8939d",
+    "runs/sho-data-ops-913311e/source/tools/lift/whole/vector_frame.hpp": "f38422e12051ada706951825917a969af02ee5c1af4bcc6f56cf099c911182e9",
+    "runs/sho-lifetime-913311e/approved.tsv": "94b761f5ec86df41a4bf26b8ca7be780141e554d0b74f607420091f54eceab25",
+    "runs/sho-lifetime-913311e/output/NewGuard/per_site.tsv": "66137a953719ce0a35768eabbf53a756b5f352c33ee07afb342f4ebcd5b03fe2",
+    "runs/sho-lifetime-913311e/output/NewWitness/witness.tsv": "c6bee8e965997148c54956f0a576eae8b8a46bfbbd325df1338dccf74b150a1b",
+    "runs/sho-script-owners-913311e/export/functions.tsv": "42998fd3f741f6bf46bfbaa357699abaa569f3b851b399992d660914f93b9226",
+    "runs/sho-script-owners-913311e/export/indexed/sho.text.jsonl.gz": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "runs/sho-script-owners-913311e/export/indexed/sho.text.jsonl.gz.registers.tsv": "f55ddf30dea0278e2e7f678ef31e6e69b61ff152bd1d186a15e299e3696ce489",
+    "runs/sho-script-owners-913311e/export/indexed/sho.text.jsonl.gz.tsv": "5dd31e51dc43e13489598e831ee34329de9d257ef026e813966211cc1b34f665",
+    "runs/sho-script-owners-913311e/export/indexed/sho.text.jsonl.gz.widths": "dad95aeb16bec34ec919b5b23b73a62ea5be541dd79b3cf023ffd3239ba4ac6f",
+    "tools/offline/checkpoints.tsv": "9b0cd8fb2deb2e2ca2c9b75de64826c1306bded8fe12b07887fd9a8df99711dc"
+  },
+  "joint_owner_sha256": "a5bb8a74afc0e233748ba186b922a32788709e1e6a48e031bc4ee654cca77e1e",
+  "literal_typed_transfers_scanned": 216063,
+  "proposal_sha256": "f91a4a0dda33bf7bcaf3fd725fda29850b33ef045d2fbfb79ca86b01fe8f7c74",
+  "proposed_line": "0x62350f\t0x6234c0\t0x623514\t0x694fd8\t0x8a4690\tallocate_new\t0x623507\t0x200\t0x623516",
+  "protected_resume": [
+    [
+      "0x62350f",
+      "0x623514"
+    ]
+  ],
+  "provider": {
+    "descriptor_rva": "0x606d44",
+    "hint_name_rva": "0x60ac82",
+    "ilt_entry_rva": "0x6074d8",
+    "import": "MSVCR80.dll!??2@YAPAXI@Z",
+    "slot": "0x8a4690"
+  },
+  "raw_only": {
+    "0x6234b2:785f->0x623513": "inside 0x6234af MOV then 0x6234b3 POP; not a listed branch"
+  },
+  "synthetic": {
+    "count": 31,
+    "invented_refusals": [
+      "gap before argument",
+      "changed high literal byte",
+      "short immediate instead of dword",
+      "stack argument width 16",
+      "selector width discarded",
+      "intervening writes ESP",
+      "intervening writes DI only",
+      "intervening RAM alias",
+      "intervening read of flag",
+      "indirect call encoding",
+      "E8 wrong target",
+      "different resume literal",
+      "copy is partial",
+      "reads invalid ECX",
+      "reads invalid EDX",
+      "residual cleanup",
+      "cleanup after test",
+      "test wrong alias",
+      "overwritten alias",
+      "branch wrong flag",
+      "owner begins mid-immediate",
+      "direct edge bypasses push",
+      "target inside displacement",
+      "foreign caller resume",
+      "missing own resume",
+      "unaligned raw VA word",
+      "embedded address literal outside branch",
+      "interior generated partition",
+      "extra interior switch case",
+      "no unaligned dispatch refusal",
+      "alternate branch invalidates dominance"
+    ]
+  },
+  "window": [
+    {
+      "bytes": "6800020000",
+      "mnemonic": "PUSH",
+      "ops": 3,
+      "pc": "0x623507",
+      "selector_bytes": "08"
+    },
+    {
+      "bytes": "83c701",
+      "mnemonic": "ADD",
+      "ops": 9,
+      "pc": "0x62350c",
+      "selector_bytes": ""
+    },
+    {
+      "bytes": "e8c41a0700",
+      "mnemonic": "CALL",
+      "ops": 3,
+      "pc": "0x62350f",
+      "selector_bytes": "08"
+    },
+    {
+      "bytes": "8be8",
+      "mnemonic": "MOV",
+      "ops": 1,
+      "pc": "0x623514",
+      "selector_bytes": ""
+    },
+    {
+      "bytes": "83c404",
+      "mnemonic": "ADD",
+      "ops": 9,
+      "pc": "0x623516",
+      "selector_bytes": ""
+    },
+    {
+      "bytes": "85ed",
+      "mnemonic": "TEST",
+      "ops": 9,
+      "pc": "0x623519",
+      "selector_bytes": ""
+    },
+    {
+      "bytes": "7412",
+      "mnemonic": "JZ",
+      "ops": 1,
+      "pc": "0x62351b",
+      "selector_bytes": ""
+    }
+  ]
+}

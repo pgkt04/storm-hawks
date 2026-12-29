@@ -1,0 +1,49 @@
+--- a/tools/lift/integer/call_policy.hpp
++++ b/tools/lift/integer/call_policy.hpp
+@@ -126,9 +126,14 @@
+     // Observation only: check the current ordinary frame, never a guest-supplied
+     // return word. Active helper and held frames cannot stand in for this caller.
+-    [[nodiscard]] constexpr bool direct_frame(Word site, Word target, Word resume, Word slot) const noexcept {
++    // caller_bytes starts just above the return word. Even within global stack
++    // bounds it must not enter the preceding return slot or a saved SEH area.
++    [[nodiscard]] constexpr bool direct_frame(Word site, Word target, Word resume, Word slot,
++                                              Word caller_bytes = 0) const noexcept {
+         if (!depth_ || paired_[depth_] || held_depth_ == depth_) return false;
+         const auto& top = frames_[depth_ - 1];
+         const auto& edge = *top.edge;
++        // An ordinary call admitted top.slot + slot_size <= ceiling(depth_ - 1).
+         return edge.action == FrameAction::ordinary && edge.site == site && edge.target == target &&
+-               edge.resume == resume && top.resume == resume && top.slot == slot;
++               edge.resume == resume && top.resume == resume && top.slot == slot &&
++               caller_bytes <= ceiling(depth_ - 1) - top.slot - slot_size;
+     }
+--- a/tools/lift/whole/path_rules.hpp
++++ b/tools/lift/whole/path_rules.hpp
+@@ -42,7 +42,9 @@
+     const auto parent = std::find_if(parents.begin(), parents.end(), [=](Parent it) {
+         return it.owner == owner && it.resume == resume;
+     });
+-    if (parent == parents.end() || !m.policy.direct_frame(parent->call, 0x403570, resume, entry) ||
++    if (parent == parents.end() ||
++        !m.policy.direct_frame(parent->call, 0x403570, resume, entry,
++                               parent->object + 0x1c - sizeof(u32)) ||
+         std::uint64_t(entry) + parent->object + 0x1c > m.stack.end)
+         f.reject("canonical path requires a reviewed parent and its hidden result object");
+     const Step regs(m, f.site.va, f.site.length); // observes guest registers; never retires
+--- a/tools/lift/whole/getenv_res_path.hpp
++++ b/tools/lift/whole/getenv_res_path.hpp
+@@ -18,8 +18,12 @@
+     constexpr u32 extent = 3 * 4 + 0xb4 + 5 * 4 + 4;
++    // The outer call passes one by-value string: SUB ESP,1c at 40484f,
++    // RET 1c at 4046c1. Do not admit a frame that cannot return safely.
++    constexpr u32 caller_bytes = 0x1c;
+     const u32 p = f.stack_pointer();
+     const auto depth = m.policy.depth();
+     if (!depth || !m.policy.fits_service(p, extent) || m.stack.end > command_page ||
+-        std::uint64_t(m.stack.begin) + 4 > p || std::uint64_t(p) + extent + 4 > m.stack.end ||
+-        m.callers[depth - 1] != 0x4046d0 || !m.policy.direct_frame(0x404880, 0x404190, 0x404885, p + extent) ||
++        std::uint64_t(m.stack.begin) + 4 > p || std::uint64_t(p) + extent + 4 + caller_bytes > m.stack.end ||
++        m.callers[depth - 1] != 0x4046d0 ||
++        !m.policy.direct_frame(0x404880, 0x404190, 0x404885, p + extent, caller_bytes) ||
+         f.get32(p + extent) != 0x404885)
+         f.reject("getenv requires the resource-path caller and its exact frame");

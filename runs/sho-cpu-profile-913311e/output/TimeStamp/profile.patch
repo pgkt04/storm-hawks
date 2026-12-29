@@ -1,0 +1,92 @@
+--- a/tools/lift/whole/flag_pair.hpp
++++ b/tools/lift/whole/flag_pair.hpp
+@@ -29,7 +29,12 @@
+ }  // namespace eflags
+ 
++// An explicit CPL3 virtual-counter capability. The ordinary user-mode
++// profile does not opt in, even when CPUID is available.
++enum class CounterProfile : pcode::u8 { absent, virtual_10mhz };
++
+ // Guest choices, never host observations. An absent profile stops both instructions.
+ struct FlagProfile {
+     bool id_writable;  // must agree with the guest CPUID profile
+     pcode::u32 iopl;   // 0..3; not represented in Registers
++    CounterProfile counter = CounterProfile::absent;
+ };
+--- a/tools/lift/whole/program.hpp
++++ b/tools/lift/whole/program.hpp
+@@ -62,3 +62,4 @@
+     period_model::State period{};
+     tick_source::History tick{};
++    std::uint64_t counter_high_water{};
+     vector_frame::ScaledReceipt scaled_move;
+--- a/tools/lift/whole/cpu_view.hpp
++++ b/tools/lift/whole/cpu_view.hpp
+@@ -3,8 +3,26 @@
+-#include "integer/machine.hpp"
++#include "flag_pair.hpp"
+ 
+ namespace whole {
++namespace cpu_view {
++
++// The same explicit CPU model controls CPUID.1:EDX.TSC and user-mode RDTSC.
++// Check the profile metadata here, not the current value of any guest flag.
++[[nodiscard]] inline pcode::u32 timestamp_feature(const std::optional<FlagProfile>& profile, pcode::u32 pc) {
++    using namespace pcode::integer;
++    if (!profile || !profile->id_writable || profile->iopl > 3) throw Fault{Stop::unsupported, pc};
++    switch (profile->counter) {
++    case CounterProfile::absent: return 0;
++    case CounterProfile::virtual_10mhz:
++        if (profile->iopl == 0) return 1u << 4;
++        break;
++    }
++    throw Fault{Stop::unsupported, pc};
++}
++
++} // namespace cpu_view
+ 
+ // Anonymous 32-bit guest, not a physical processor model. EFLAGS.ID is
+ // writable, not an enable bit. Neither accepted leaf has an ECX subleaf.
+-inline void guest_cpuid(pcode::integer::Machine& m, pcode::u32 pc, bool id_writable) {
++inline void guest_cpuid(pcode::integer::Machine& m, pcode::u32 pc,
++                        const std::optional<FlagProfile>& profile) {
+     using namespace pcode::integer;
+@@ -17,3 +35,3 @@
+     Step s(m, pc, 2);
+-    if (!id_writable) throw Fault{Stop::unsupported, pc};
++    const auto tsc = cpu_view::timestamp_feature(profile, pc);
+     // Require initialized guest system flags. Both ID=0 and ID=1 are valid.
+@@ -27,3 +45,3 @@
+     s.put(ebx, 4, 0);
+-    s.put(edx, 4, leaf == 1 ? fpu | sse | sse2 : 0u);
++    s.put(edx, 4, leaf == 1 ? fpu | sse | sse2 | tsc : 0u);
+     s.put(ecx, 4, 0);
+--- a/tests/lift/whole/test_CpuView.cpp
++++ b/tests/lift/whole/test_CpuView.cpp
+@@ -47,3 +47,3 @@
+     try {
+-        whole::guest_cpuid(m, pc, id_writable);
++        whole::guest_cpuid(m, pc, whole::FlagProfile{id_writable, 0});
+     } catch (const Fault& fault) {
+@@ -62,3 +62,3 @@
+             const auto before = m.regs;
+-            whole::guest_cpuid(m, pc, true);
++            whole::guest_cpuid(m, pc, whole::FlagProfile{true, 0});
+             CHECK(m.remaining == 1 && preserved(m, before));
+@@ -69,3 +69,3 @@
+             // Last budget unit succeeds, with the previous EAX as the new leaf.
+-            whole::guest_cpuid(m, pc + 2, true);
++            whole::guest_cpuid(m, pc + 2, whole::FlagProfile{true, 0});
+             CHECK(m.remaining == 0 && m.regs.gpr[0] == leaf && preserved(m, before));
+--- a/tests/lift/whole/test_GprAudit.cpp
++++ b/tests/lift/whole/test_GprAudit.cpp
+@@ -98,3 +98,3 @@
+     seed.retire();
+-    needs_definition(m, [&] { whole::guest_cpuid(m, pc, true); });
++    needs_definition(m, [&] { whole::guest_cpuid(m, pc, whole::FlagProfile{true, 0}); });
+     Step leaf(m, pc, 1);
+@@ -103,3 +103,3 @@
+     leaf.retire();
+-    whole::guest_cpuid(m, pc, true); // This leaf has no ECX input.
++    whole::guest_cpuid(m, pc, whole::FlagProfile{true, 0}); // This leaf has no ECX input.
+     const Step view(m, pc, 1);

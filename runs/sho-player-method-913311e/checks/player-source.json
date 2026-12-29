@@ -1,0 +1,31 @@
+{
+  "evidence": "static references only; no activation or runtime observation",
+  "snapshot": "runs/sho-player-method-913311e",
+  "index": "6280b351087533c3bf25f81feefdc81b4d2fd01d1a1fb07799f3fa65c729d4cb",
+  "labels": [
+    {
+      "source": "exports",
+      "line": "118",
+      "scope": "BigWorld",
+      "name": "player",
+      "role": "method",
+      "target": "0x43d430",
+      "witness": "0x88f750"
+    }
+  ],
+  "targets": {
+    "0x43d430": {
+      "status": "entry",
+      "owner": "0x43d430",
+      "band": "bands/00430000.cpp",
+      "line": 50260,
+      "kind": "native",
+      "statement": "op_MOV_f417114c8e63454e(m,0x43d430,0x8u);"
+    }
+  },
+  "references": 120,
+  "by_export_line": {
+    "118": 120
+  },
+  "unresolved": []
+}

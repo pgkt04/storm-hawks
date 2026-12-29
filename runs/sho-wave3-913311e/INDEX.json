@@ -1,0 +1,707 @@
+{
+  "wave": 3,
+  "input_sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "client_revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+  "scope": "static export and mechanical object compilation only, no launch, approvals or runtime equivalence",
+  "launch_clearance": false,
+  "game_executed": false,
+  "workers": [
+    {
+      "worker": "CutAudit",
+      "model": "Opus 5.6",
+      "report": "output/CutAudit/result.md",
+      "sha256": "5bab9d51a099900091aaf9c20837b3196743c74c9c700f75ebc501390461d7f4",
+      "checked_claims_by": [
+        "SeedRanges"
+      ]
+    },
+    {
+      "worker": "ExtentJoin",
+      "model": "GPT-6.2 Astra",
+      "report": "output/ExtentJoin/result.md",
+      "sha256": "0eb8c9ba03b6cdabf1b93bdb96b20d656ae63f7681ad4f3e1016b255b546b932",
+      "checked_claims_by": [
+        "CutAudit"
+      ]
+    },
+    {
+      "worker": "SeedRanges",
+      "model": "GPT-6.3 Astra",
+      "report": "output/SeedRanges/result.md",
+      "sha256": "a6deef5e2661b93c9716ea8564412354fa58e4e860779da45e897b82ec333cae",
+      "checked_claims_by": [
+        "ExtentJoin"
+      ]
+    },
+    {
+      "worker": "TailProof",
+      "model": "Opus 5.6",
+      "report": "output/TailProof/result.md",
+      "sha256": "74f644e081bc0e17f7498fdcaa0cf8faad4f9721661c20e956f43e154f4421d6",
+      "checked_claims_by": [
+        "ScopeAudit"
+      ]
+    },
+    {
+      "worker": "ScopeAudit",
+      "model": "GPT-6.2 Astra",
+      "report": "output/ScopeAudit/result.md",
+      "sha256": "0bc56ea54c43149557a2780e0756b9a7cc3e17c2930f673811b1544220e254bc",
+      "checked_claims_by": [
+        "TailProof"
+      ]
+    },
+    {
+      "worker": "WordOps",
+      "model": "GPT-6.3 Astra",
+      "report": "output/WordOps/result.md",
+      "sha256": "8a2475fcbc59ef90088c6f7a178818dac1958db8ffeb719da316ec5d93a0fd3b",
+      "checked_claims_by": [
+        "AliasGuard"
+      ]
+    },
+    {
+      "worker": "Predicates",
+      "model": "Opus 5.6",
+      "report": "output/Predicates/result.md",
+      "sha256": "930cc88752262862e37379c4face513a37d65740b9db2b9c776e2e9d8db6fd03",
+      "checked_claims_by": [
+        "WordOps"
+      ]
+    },
+    {
+      "worker": "ShiftOps",
+      "model": "GPT-6.2 Astra",
+      "report": "output/ShiftOps/result.md",
+      "sha256": "6c348005718d8727dabb3437eb221cc0949a28f43495e7a9c0d4d785c267e52b",
+      "checked_claims_by": [
+        "Predicates"
+      ]
+    },
+    {
+      "worker": "FlagTrack",
+      "model": "GPT-6.3 Astra",
+      "report": "output/FlagTrack/result.md",
+      "sha256": "8b0d498091db7c74adf10ab638d3fe1b7648798b10a35f5c8aa04daa3daac0b6",
+      "checked_claims_by": [
+        "ShiftOps"
+      ]
+    },
+    {
+      "worker": "OpProof",
+      "model": "Opus 5.6",
+      "report": "output/OpProof/result.md",
+      "sha256": "c06a64a813659dcb71962d8c3da31354759e989bb029b7e85817c56721ae8037",
+      "checked_claims_by": [
+        "FlagTrack"
+      ]
+    },
+    {
+      "worker": "AliasGuard",
+      "model": "GPT-6.2 Astra",
+      "report": "output/AliasGuard/result.md",
+      "sha256": "42aa9da58f19e94ecc0ae3f24a80c1157ffa52e34382f3fbf567228b34a48f17",
+      "checked_claims_by": [
+        "OpProof"
+      ]
+    },
+    {
+      "worker": "CfgEdges",
+      "model": "GPT-6.3 Astra",
+      "report": "output/CfgEdges/result.md",
+      "sha256": "54bbbbc788a7f9847d62321ed549915b919d9af8d2adc981a74fa5b046a29dc7",
+      "checked_claims_by": [
+        "FlowProof"
+      ]
+    },
+    {
+      "worker": "RegionReview",
+      "model": "Opus 5.6",
+      "report": "output/RegionReview/result.md",
+      "sha256": "153148c0d3ab6b0e7434e5cbfe7ce06bae1bcea63c5064a90ef62068cb06df5f",
+      "checked_claims_by": [
+        "CfgEdges"
+      ]
+    },
+    {
+      "worker": "BranchForms",
+      "model": "GPT-6.2 Astra",
+      "report": "output/BranchForms/result.md",
+      "sha256": "a3c214a0ae24da68584c407c3345853c3663bef3d689e730b645cd49e16dfc01",
+      "checked_claims_by": [
+        "RegionReview"
+      ]
+    },
+    {
+      "worker": "CondAudit",
+      "model": "GPT-6.3 Astra",
+      "report": "output/CondAudit/result.md",
+      "sha256": "0d306aa8fab6dd4b0b1ae35b92925c39cb3bf9cebe5b57312d5a545bb794f26d",
+      "checked_claims_by": [
+        "BranchForms"
+      ]
+    },
+    {
+      "worker": "FoldProof",
+      "model": "Opus 5.6",
+      "report": "output/FoldProof/result.md",
+      "sha256": "4c26be01a684792d8325dcfd3e0995f29c28d532cdabb534933a3d5ca850ea2c",
+      "checked_claims_by": [
+        "CondAudit"
+      ]
+    },
+    {
+      "worker": "FlowProof",
+      "model": "GPT-6.2 Astra",
+      "report": "output/FlowProof/result.md",
+      "sha256": "1d055bef6df319328c82118a65cded178e48d86dfd292ded5d2e74c6ba3d6f79",
+      "checked_claims_by": [
+        "FoldProof"
+      ]
+    },
+    {
+      "worker": "CallPolicy",
+      "model": "GPT-6.3 Astra",
+      "report": "output/CallPolicy/result.md",
+      "sha256": "778b5d835052d5f2f95bb7d8d7fe1133446e524c1d0c5159b6d377e6d47f99d9",
+      "checked_claims_by": []
+    },
+    {
+      "worker": "CallFacts",
+      "model": "Opus 5.6",
+      "report": "output/CallFacts/result.md",
+      "sha256": "f813757e42944fdf21debdc1411d2ea7364f627595b9dcbd0264068074b75294",
+      "checked_claims_by": [
+        "CallPolicy"
+      ]
+    },
+    {
+      "worker": "CallReview",
+      "model": "GPT-6.2 Astra",
+      "report": "output/CallReview/result.md",
+      "sha256": "e2c9be51cc223e6bf775227e6ac47c310c5a0bcd6d8e9814105f4540271542f7",
+      "checked_claims_by": [
+        "CallFacts",
+        "TransferGate"
+      ]
+    },
+    {
+      "worker": "TransferGate",
+      "model": "GPT-6.3 Astra",
+      "report": "output/TransferGate/result.md",
+      "sha256": "13503cf8cd1df88cacdb625194f2b28d50e520328a43d131ca99dd9074902ce0",
+      "checked_claims_by": [
+        "CallReview"
+      ]
+    },
+    {
+      "worker": "ScriptAlerts",
+      "model": "Opus 5.6",
+      "report": "output/ScriptAlerts/result.md",
+      "sha256": "2bca55f0d7e14d3a81cd2976a9e9e79a68b9c211d23467feb36e4b7322070725",
+      "checked_claims_by": [
+        "PyChecks"
+      ]
+    },
+    {
+      "worker": "PyCatalog",
+      "model": "GPT-6.2 Astra",
+      "report": "output/PyCatalog/result.md",
+      "sha256": "486be0b66fd2a28afa79479732fb88a4293c7f089dd0d1d9d2d3c9c7d7f6bf3b",
+      "checked_claims_by": [
+        "ScriptAlerts"
+      ]
+    },
+    {
+      "worker": "PyChecks",
+      "model": "GPT-6.3 Astra",
+      "report": "output/PyChecks/result.md",
+      "sha256": "21f4966706b3f452a3d6f4304a8fed36737b65cbd2e4cd192866112e84a651b2",
+      "checked_claims_by": [
+        "PyCatalog"
+      ]
+    },
+    {
+      "worker": "PlatformProof",
+      "model": "Opus 5.6",
+      "report": "output/PlatformProof/result.md",
+      "sha256": "44f58eef8e2635ec53d870b7da6f800a19fea66b600764bf772a4322f03febc4",
+      "checked_claims_by": [
+        "GuestBoundary"
+      ]
+    },
+    {
+      "worker": "GateTrace",
+      "model": "GPT-6.2 Astra",
+      "report": "output/GateTrace/result.md",
+      "sha256": "89dde00d312fdc28720bc130b531017bb55d8af5cb892a731c44f4a3ef46d80c",
+      "checked_claims_by": [
+        "PlatformProof"
+      ]
+    },
+    {
+      "worker": "GuestBoundary",
+      "model": "GPT-6.3 Astra",
+      "report": "output/GuestBoundary/result.md",
+      "sha256": "1967c4727092955e8a2aa30905dcf687bd400ebe9b1de4dc6866356c51a79209",
+      "checked_claims_by": [
+        "GateTrace"
+      ]
+    },
+    {
+      "worker": "DiffProof",
+      "model": "Opus 5.6",
+      "report": "output/DiffProof/result.md",
+      "sha256": "081ea423981b44d3f7b60f49dce2b03f813ad40b551b982a2e4c5f155f939ed2",
+      "checked_claims_by": [
+        "BenchProof"
+      ]
+    },
+    {
+      "worker": "BranchCases",
+      "model": "GPT-6.2 Astra",
+      "report": "output/BranchCases/result.md",
+      "sha256": "db9c7635fe921209d3b519955029e46528475c258c330cbd73dbf59545b11668",
+      "checked_claims_by": [
+        "DiffProof"
+      ]
+    },
+    {
+      "worker": "BenchProof",
+      "model": "GPT-6.3 Astra",
+      "report": "output/BenchProof/result.md",
+      "sha256": "8d7d7a4b0f20f680d99f1f398f34fdb1570d6737cecff4137eeddbed6e15030e",
+      "checked_claims_by": [
+        "BranchCases"
+      ]
+    }
+  ],
+  "mcp": {
+    "commits": [
+      "002797ba1e6cac5cd55b907337dff46f27311425",
+      "42d1dc07ad9496f4cff69ad79e50da49f840a014",
+      "f02784b52e78251482085c6c9ff3c479545d8eb5"
+    ],
+    "tests_passed": 45,
+    "helper": "679a56dc47d6dc83463e47019a9e5b17e46574f847c446d956f0318cd64433ac"
+  },
+  "ffi": {
+    "host_grants": 0,
+    "guest_targets_only": 3400
+  },
+  "compiler": {
+    "compiled_not_linked_not_executed": true,
+    "generation": {
+      "instructions": 171792,
+      "ops": 840628,
+      "bytes": 443534,
+      "direct_calls": 9560,
+      "conditional_branches": 14934,
+      "entries": 32173,
+      "emitted": 4221,
+      "changed": 0,
+      "shards": 69,
+      "internal_edges": 3400,
+      "refused": {
+        "exception-handler": 16230,
+        "register-class": 6883,
+        "not-near-direct-call": 2529,
+        "out-of-body-branch": 582,
+        "instruction:FLD": 361,
+        "instruction:MOVSS": 304,
+        "instruction:MOVSD.REP": 212,
+        "non-local-transfer": 210,
+        "thunk": 158,
+        "instruction:SBB": 74,
+        "instruction:XORPS": 71,
+        "instruction:FLDZ": 57,
+        "instruction:IDIV": 46,
+        "instruction:CMPSB.REPE": 43,
+        "instruction:DIV": 40,
+        "instruction:FILD": 21,
+        "instruction:CMOVG": 17,
+        "instruction:MUL": 16,
+        "instruction:RDTSC": 15,
+        "instruction:FST": 14,
+        "instruction:FSTP": 11,
+        "instruction:CMOVL": 10,
+        "instruction:FLD1": 9,
+        "instruction:ADC": 6,
+        "instruction:SHRD": 4,
+        "instruction:CVTSI2SS": 4,
+        "instruction:STOSD.REP": 4,
+        "instruction:CMOVZ": 3,
+        "instruction:CMOVA": 3,
+        "instruction:CVTTSS2SI": 2,
+        "instruction:ROL": 2,
+        "instruction:FNSTCW": 2,
+        "instruction:ADD.LOCK": 1,
+        "instruction:XADD.LOCK": 1,
+        "instruction:CMPXCHG.LOCK": 1,
+        "instruction:FSUB": 1,
+        "return-encoding": 1,
+        "instruction:MOVAPD": 1,
+        "instruction:PUSHFD": 1,
+        "instruction:CMOVLE": 1,
+        "instruction:FMUL": 1
+      }
+    },
+    "warm": {
+      "preview": [
+        {
+          "ms": 247.14,
+          "instructions": 1799,
+          "ops": 8483,
+          "bytes": 4507,
+          "direct_calls": 80,
+          "conditional_branches": 163,
+          "preview_band": 64,
+          "emitted": 58,
+          "changed": 0
+        },
+        {
+          "ms": 234.44,
+          "instructions": 1799,
+          "ops": 8483,
+          "bytes": 4507,
+          "direct_calls": 80,
+          "conditional_branches": 163,
+          "preview_band": 64,
+          "emitted": 58,
+          "changed": 0
+        },
+        {
+          "ms": 232.28,
+          "instructions": 1799,
+          "ops": 8483,
+          "bytes": 4507,
+          "direct_calls": 80,
+          "conditional_branches": 163,
+          "preview_band": 64,
+          "emitted": 58,
+          "changed": 0
+        }
+      ],
+      "preview_median_ms": 234.44,
+      "build_ms": 31.65,
+      "no_work": true
+    },
+    "synthetic_ctest": 21
+  },
+  "extent": {
+    "entries_gaining_own_bytes": 3687,
+    "entries_losing_bytes_despite_nonnegative_net": 0,
+    "entries_losing_own_bytes": 0,
+    "gained_owner_assignments_bytes": 37585,
+    "gained_union_bytes": 37585,
+    "gained_union_origin_bytes": {
+      "after_old_body": 24478,
+      "interior_old_gap": 10524,
+      "new_entry": 2583
+    },
+    "lost_owner_assignments_bytes": 0,
+    "lost_union_bytes": 0,
+    "missing_entries": 0,
+    "net_union_bytes": 37585,
+    "net_vs_old_union": {
+      "denominator": 3957655,
+      "numerator": 37585,
+      "ratio": 0.009496785343846292
+    },
+    "net_vs_text": {
+      "denominator": 4859895,
+      "numerator": 37585,
+      "ratio": 0.0077337061808948546
+    },
+    "new_entries": 287,
+    "retained_entries": 31886,
+    "retained_entry_ratio": {
+      "denominator": 31886,
+      "numerator": 31886,
+      "ratio": 1.0
+    }
+  },
+  "repair": {
+    "sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "helper_sha256": "679a56dc47d6dc83463e47019a9e5b17e46574f847c446d956f0318cd64433ac",
+    "functions_sha256": "d965f63dfb9c6eb93283b077f582240ae50d845d8a3a96c2cefdf9eab9b40d62",
+    "internal_entries": 32173,
+    "export": {
+      "instructions": 1407631,
+      "decoded_bytes": 4369827,
+      "ops": 6148104,
+      "empty_ops": 711,
+      "bands": 75
+    },
+    "sites": 4082,
+    "callers": 3400,
+    "decoded_resume": 4172,
+    "additional_calls": 90,
+    "instruction_sha256": "714d653dbfe33983bb020ea2dad51eff19ab6b8a7bd4cc4f80f5515d8aca99ef",
+    "local_correction": "ASCII log at 0x987034, not a code pointer to 0x676f6c",
+    "other_noreturn": [
+      "_CxxThrowException",
+      "__CxxFrameHandler3",
+      "_exit",
+      "_invoke_watson",
+      "abort",
+      "exit",
+      "terminate"
+    ]
+  },
+  "scripts": {
+    "catalog_inputs_checked": 106,
+    "compiled": 0,
+    "comparison": "NOT_TESTED"
+  },
+  "checks": {
+    "checks/boot-joins.json": "a02929bc9971be1912a8a0164ab085e3bc787b34dd746975f2192589f0258542",
+    "checks/extent-join.json": "a0d3538c3127a4b4f5db2f7b3c4ef7e935e3e07c50f96689f40b80694de13ff1",
+    "checks/feedback.json": "bdad1f1507c7645f5ef62816bf3c296126d6764ccdfbe707885f46e76fceb838",
+    "checks/generation.json": "c10a9020d89114079cf796c46766d9eecea01e39ef0b132f52971733f7298888",
+    "checks/race-alert.json": "e219b804693e15367a6b163d03c4df1f111524bd9c8a1cb367db3580a3de51d9",
+    "checks/script-comparison.json": "39a2fc9d3c91563ca5ae3039d8ed1aca4bc62d0e3a96a41ba2fa005df7cb19f6",
+    "checks/shard-audit.json": "3ddeec630bfaa57a81e5b76d661c75b719ef8ba55d2d97c49c8574fd61dd98ee",
+    "checks/ctest.log": "bf0099178bcb014258f5b0e9446e9998a668dcc0b61f4dfbdc4c4456eb45e2ec",
+    "checks/rebuild.log": "71aa391ec7d7e291b419a7f40fba91919e14ac2394ab4e8b66ed126e267d70f6",
+    "export/functions.tsv": "d965f63dfb9c6eb93283b077f582240ae50d845d8a3a96c2cefdf9eab9b40d62",
+    "export/repair.json": "58eec1ea89b645a9d68474b450457a1f4ed539785668dc58ecb62a50eedbaa06",
+    "export/indexed/index.json": "e340bc38f9365eaf7c36f22e82daf9087bb686f8992fc500b2ef3ee746ee7ab6",
+    "export/indexed/sho.text.jsonl.gz": "714d653dbfe33983bb020ea2dad51eff19ab6b8a7bd4cc4f80f5515d8aca99ef",
+    "export/indexed/sho.text.jsonl.gz.registers.tsv": "f55ddf30dea0278e2e7f678ef31e6e69b61ff152bd1d186a15e299e3696ce489",
+    "export/indexed/sho.text.jsonl.gz.tsv": "ad533570bc8a12dd6247ca247ed23a87f5ff618e1db98e6561490d075bf5c2d9",
+    "export/indexed/sho.text.jsonl.gz.widths": "c381ef3afa2cc7cd3cb38ccf8fff43ccb72b826cf65de73cf98f7949ace48989",
+    "derived/integer/dispatch.cpp": "cab1c163719c3832d2a480fe57f4e7d48b408b916a8ba30f021ef1fc412d3009",
+    "derived/integer/regions.tsv": "46a3bdce614ee7c57f6cbb9d6fbd9d5ccfe69754d35ef145967f86480c12dffd",
+    "derived/integer/sources.cmake": "2aa61e4c73fa8b3a42435ddc8289ae634aa281872c9a269efb85c371e9b19ba2",
+    "derived/integer/shards/band_0040.cpp": "07d681ec72f0b82deabb627b1eeeaebec764edd1b000e44ad0e91055f5a1a70f",
+    "derived/integer/shards/band_0041.cpp": "c512b9e4b6a6ac063057557a809ac63d4c99934ec35b8e431d332fcda9428c73",
+    "derived/integer/shards/band_0042.cpp": "dc46dace8a73d73a44ef9373178912359c867d504aacfde25128fd3110fbdfda",
+    "derived/integer/shards/band_0043.cpp": "c87c8915dc3b32906b87ab3ddb693301af960f105e51cb88864c244afe615fcc",
+    "derived/integer/shards/band_0044.cpp": "e9f3e94404099a93580cc621fde46f1e74ebbf6473712b281d8046807723cfca",
+    "derived/integer/shards/band_0045.cpp": "46c6606394ee5474584e497edfb4c258dbe2af27c6c52dde4cf5291b65387ff6",
+    "derived/integer/shards/band_0046.cpp": "f24c2d0df689b898c6d8c15eee69c292d08a699125383e6db570590a50861c64",
+    "derived/integer/shards/band_0047.cpp": "b8b8f188c386c25b7823e09700b77f112c7ebc212ab94f4a3e1aff80449fd08e",
+    "derived/integer/shards/band_0048.cpp": "c1e22ec9427f9597b60b6f875b7c97295b51be4f5f7051f251724a08d31b4e46",
+    "derived/integer/shards/band_0049.cpp": "09fd07daaef97653ed4819ff4f81046ecd71e815f56fab00b51c995d3b0beed2",
+    "derived/integer/shards/band_004a.cpp": "0fc378d8a0eee842a766530d9c1218de015286f1555f9b0eb322473950499c17",
+    "derived/integer/shards/band_004b.cpp": "54b17b1d8b36a5123cd0cbefd36faca8f807e288f94d8559b5f093b0dde15165",
+    "derived/integer/shards/band_004c.cpp": "d4e176111da5ae6d5b336e7ce9c00bf52f25680624ac382b58c167c73b49cad3",
+    "derived/integer/shards/band_004d.cpp": "5ca149ecf87dcb0915e610743bb3ba5c15836f45e0b08fdfe58872d4b21647f2",
+    "derived/integer/shards/band_004e.cpp": "32375ad17990dca61d4208b128e77d6db55a4236dc3bff3f3efec5997f355dab",
+    "derived/integer/shards/band_004f.cpp": "7eed559e2ff13538ca621df814aaf45d6c3a49afb74799e993f531dd15f043f9",
+    "derived/integer/shards/band_0050.cpp": "58ecd5d31246832e9c9230e958dd015b2150b4670efed26b10dcd9d2b79774bd",
+    "derived/integer/shards/band_0051.cpp": "b69f8bb74bdb8d2b9d32277c73a83d7830207525c0a8b7a4b97da9e74cc996d0",
+    "derived/integer/shards/band_0052.cpp": "d3c95367f04996151ea0f974fb5e54dc175cf9836db3facbf7adb74b5d634333",
+    "derived/integer/shards/band_0053.cpp": "825039c37d493c62dc103d099685c3981922906cdb97ba32571f9cf2e68df89a",
+    "derived/integer/shards/band_0054.cpp": "0a62a064ee431ee58cfd8b7b9590bd03d043ddb3638343e47591b76f1a79ac7d",
+    "derived/integer/shards/band_0055.cpp": "bdeececd0f9e50f2c504c6eb8cad06638b1df70cb8fc2833ed8de58be097e1a1",
+    "derived/integer/shards/band_0056.cpp": "e0148a482cadf45baef1ad203cd442c32ce2f291b718ee152017ec215346bc44",
+    "derived/integer/shards/band_0057.cpp": "9650c8e4a6e29921205b573a5ccdc3e08f1f2907040e948e34728f96be998fb1",
+    "derived/integer/shards/band_0058.cpp": "037e2990d90dac02090005f6b11f42c89387a18ac9407a26c1f7d22326d98c77",
+    "derived/integer/shards/band_0059.cpp": "0e01d9ac7d1bb508915db193fdb045ec4d660bc9c4704af3ae871c6ca5068f64",
+    "derived/integer/shards/band_005a.cpp": "1d3371e3a88d03f9fc5e8264c9b31b24a8869166ec01469325a1393fec04e7bf",
+    "derived/integer/shards/band_005b.cpp": "1d205e71600e623334173de6765b7e07e3ae1b0816d4c236a4bff56175b0d44b",
+    "derived/integer/shards/band_005c.cpp": "8f64dbdc8ea099a9ab0ad0e2547303e262ca6347135151930c49eddd711165c0",
+    "derived/integer/shards/band_005d.cpp": "5125c2cca56375eb99c11c51626c346af14f2805c276af9f78c0e4ef9a88161f",
+    "derived/integer/shards/band_005e.cpp": "ad2b1d62721e8a67fd62dd3c9a4c597d659cdab5b35ab6bd580e05e40dcc57b6",
+    "derived/integer/shards/band_005f.cpp": "2558e53854e4b09889545321a79e9f1575df2951ebc1bc6927de739791652237",
+    "derived/integer/shards/band_0060.cpp": "d46e148ec3b7299b60096d3aa14304a3f9a29771ee78ef199ab20513730f14c9",
+    "derived/integer/shards/band_0061.cpp": "96ca702e5abc8a5385cd54fdeef7c0dc5c659bc3b10a4ecb6f39946d64c10cf9",
+    "derived/integer/shards/band_0062.cpp": "b57515195dbc6ed2f3aceff50c92e9defcbe304d49ccfc01d31016fc2cd29501",
+    "derived/integer/shards/band_0063.cpp": "d0b0f72e2591abc87b70725c8ff313fa2de46498e62205bfa39781ecfe3ee5fe",
+    "derived/integer/shards/band_0064.cpp": "6850ca946f9597085b62f16f17c93278eef59ebc5dfea4805e3eba8a974e233f",
+    "derived/integer/shards/band_0065.cpp": "f2bbe0ad08273539fde521e2582fc6072558452c2eeb30215c4b6173726518b7",
+    "derived/integer/shards/band_0066.cpp": "6eb9cdb091f83fc7f88224315c5408d90db5e2f6da25ae45ceb79b48af47924c",
+    "derived/integer/shards/band_0067.cpp": "2138c13d3b242ec9d424dbbb3eb2c73ed4b84f763208a4a834646cb654442f9d",
+    "derived/integer/shards/band_0068.cpp": "53bf438f79dc625659175d40802af30de6fc682f55ec403a9e2c0988bef7872b",
+    "derived/integer/shards/band_0069.cpp": "854a8aa9bbb8917337b9039478cd4371d8d00a196eaec248c347a5183e4c9c95",
+    "derived/integer/shards/band_006a.cpp": "663929f6d9b997208035cba8b625f130e56b83a74b96c37dfc4e3d55e0508191",
+    "derived/integer/shards/band_006b.cpp": "2e05e7a6298869746689d2959464793625c136492895902f2ce9330291a16901",
+    "derived/integer/shards/band_006c.cpp": "688f8b85d757a5984e9ce8fc04f29bd171b209b52995d3ee73230d7ffd341407",
+    "derived/integer/shards/band_006d.cpp": "91ea542e663fa20269c145d61e10392e9d580ed5c02e31ef023a74d44b1081bf",
+    "derived/integer/shards/band_006e.cpp": "82a6b83a98830f2a1dce0987a0327e1a8edf9c75e9f5a6aec52c0f8efddc654d",
+    "derived/integer/shards/band_006f.cpp": "8c9b44c822b92711b996e249c1248804e4216ea12f7ef1ac378622be428d9556",
+    "derived/integer/shards/band_0070.cpp": "80cb32bd9dc641ccf57e12e660a5b8238e459c3b801ada9d6b87e3d7d3116302",
+    "derived/integer/shards/band_0071.cpp": "44d3a45c10c716dc79f51f653d6bd288ae38fcfe402e082d64acb6c7989a3d10",
+    "derived/integer/shards/band_0072.cpp": "ceabca4a92fa1157088400c575a8f7c048736d41582ebac2c8c9fa05026d328f",
+    "derived/integer/shards/band_0073.cpp": "f87e7ec66048b8b467fad70537e353591b6faef31f64bd4c5ee8d6524667ae38",
+    "derived/integer/shards/band_0074.cpp": "d0378de9697e3f40437ee09a38220b5e01e109c7031125863aa1619c7a556693",
+    "derived/integer/shards/band_0075.cpp": "260ceabfd25e650c7e7207ddd8d4abc95edff8072096b0cb38f5e8d561dfdab8",
+    "derived/integer/shards/band_0076.cpp": "5575b363bcab19cb342103aab64821c0a33861fc2596af58b20e3d9ed5e159cd",
+    "derived/integer/shards/band_0077.cpp": "163870ea32f5626958ec71fe9d99f7d9d28fd0c539c25707d754d3d5f9ff2ea7",
+    "derived/integer/shards/band_0078.cpp": "b16db0c024c7bf17817d9908d651e5ec7fed01b5654f7146c42e8e13acd7016d",
+    "derived/integer/shards/band_0079.cpp": "92d79ee42ea4b747878d236828d6473cc25026a36fa0470c4417623a5ba1ab81",
+    "derived/integer/shards/band_007a.cpp": "d985ec70c3e1658baccb3f059c997910d99e3a407d47f344a9664f5c54dbeed6",
+    "derived/integer/shards/band_007b.cpp": "8df4be0ead2e3194ca514b4951ad08e7e97637e3f9fb18cbea0a1a1d8a80558f",
+    "derived/integer/shards/band_007c.cpp": "06edb61866480212b1b81ebab4292b91c64c655579d80743927c9ad60653998e",
+    "derived/integer/shards/band_007d.cpp": "ab25456d10bf01795502d01fe53508fd4b12807d607c3454749f12492899d859",
+    "derived/integer/shards/band_007e.cpp": "dcbb3ee7c2a8ebb719d5c8646c3509b5f1652db74aeaedd1221831431fcbfe30",
+    "derived/integer/shards/band_007f.cpp": "6a732258f1d0eed67fef9f6240b80539de9745eeb7bba035a7f033c14e8b8044",
+    "derived/integer/shards/band_0080.cpp": "0aeef9a43550a6be37060f4905c953b2f4068f3f83ca0fe31a9527dc749fbfe7",
+    "derived/integer/shards/band_0081.cpp": "1f79e06d7258114feab3d1b0f5b96923e0866eb1e7aec4e8dfc0571e4f8ada9b",
+    "derived/integer/shards/band_0082.cpp": "0518e840d9aaf28bad32c9c6406cbd11348725def14cea055c3f7cb7c1d3c454",
+    "derived/integer/shards/band_0089.cpp": "93d1b20c97b6912c40be368e39121a528464be39a2cc3b1f22049e3067886f0e",
+    "derived/integer/shards/band_008a.cpp": "3bdaed5366b5c012c38cfe52d4409db7d1a0229ec486557cca6499989c1f1f5f",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/dispatch.cpp.obj": "e6cd29466f5ac07e723a4f7826c6a25a896b128be83eee2cd7d75b479cd91ac0",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0040.cpp.obj": "74e6d9b1149c56519fff6917a588cc731c708fb0c95579daad087df2b893da01",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0041.cpp.obj": "a7950a69fd7f80de0ba1ef47a7b966ceaaabfbaba034b70af92bb46ef3f1afa2",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0042.cpp.obj": "51f2039226beaf230b5bf147799e07d243fac87f72641ac5fa049ea66a00705e",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0043.cpp.obj": "f12916082ceeee9bb14306252c900a8485c8614110833cc06894e6c7b157e745",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0044.cpp.obj": "03316da846cb74ac47f48fe4ce03edab067760f4dae83e2aa4f03ff38d70d05a",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0045.cpp.obj": "e69af47f4cc06b19d9893cd2548d3750063588180913da15703ab0b13a01784f",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0046.cpp.obj": "42b06b9ac01a8415ef536f615529d72cbb96f5d9f578691c2f8f617a86e775f6",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0047.cpp.obj": "0399e2bfc6b569bb90345fb57fe3e15c1edc6b66ae8faf4ae588f96bc8ec354d",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0048.cpp.obj": "636dd024ac326f8263066a16f716bf4276db29d6941546cb783c6920ced15381",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0049.cpp.obj": "c976a6cffb19562838eaa8032aeb86a15905c77c2c499e4ecdaf2a8d70f90343",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_004a.cpp.obj": "2e73c11b1fa0de456cc851f20b76caa2145b6f2f13b90ac723854b30b33c2425",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_004b.cpp.obj": "3ccd4de7325ac4cb450f87d4d7ed5b5cc692519e5324e1fa5204ea6be22dd13f",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_004c.cpp.obj": "736c3dbafd82fc569da1896754b3ebbaed3aaa7cd0d207be0511ad4898ef89d2",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_004d.cpp.obj": "6aad89413fed1d6e29b9b39463dbb1747a4cbf9444defcd56af5a6b85082210f",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_004e.cpp.obj": "58e565f4b6a6a64a521effc157e944e29582de8a5cbe033e1cc0d58106af9e9c",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_004f.cpp.obj": "8659c41e99f679e2aa6e0d1b607521cb9c359651254512cc250cb01ddc680ed0",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0050.cpp.obj": "196306bec9b502d266e159290894b95668037139834ea224983e7866e17d2b67",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0051.cpp.obj": "d4a87dc3c4d24220c5f14478351d0ff7c5d9fe0efac0896b437bdbc29189acf0",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0052.cpp.obj": "0b6c27dad7de835ec657d7930720318250589b11ce8e42385f5c80abfcca678e",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0053.cpp.obj": "26ae73e2d4d3dc2186da59cb9d945e2038eaafe5c4b8d96a67a9759a31b52e20",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0054.cpp.obj": "de3d19e7bfcb281fa10fc35922e3ee0d06865ac685bfa2b125d6b81e85e02b0a",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0055.cpp.obj": "b79a175776c06d9dcff4cee0fa5af947685400b66753034642f4acb354cb8ab4",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0056.cpp.obj": "b6cd2235de3bdaf41351d3a817c18e7a4ef379f2dba9efe7318d2f2389441019",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0057.cpp.obj": "8b9b8dd2f7e96dead43fe9dd172e38af2a2841f15ee502edaf896de9deb91416",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0058.cpp.obj": "2704dcea8272d6f7fdfe868a45f4a7ccd49bc1ae602112ca34b035650e247845",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0059.cpp.obj": "54371000eea07aa085e986955a2cb27ed3eb75552f00858e7f517297b2891b4a",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_005a.cpp.obj": "9c1721e58945675dea30a173732e4ddc9d00c6dbe875709ab15bf57cbe6747df",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_005b.cpp.obj": "dbd3823b3581220cca1c0acb9625d7ce30bfbb62e29710004a425d762743dcc4",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_005c.cpp.obj": "9202303d2b94851bb94167a67e7cc323633ae9dc1388b425d72427e0656b846e",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_005d.cpp.obj": "7de02fcacb86e2d4bc5878c9699e183c5bbbe2366865415a424d73e6174c9c84",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_005e.cpp.obj": "865e94e499b980774b694fab997f218b3880eab7c09b653aab2fba3eda48d51d",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_005f.cpp.obj": "2e4544d5d7c7264c202de7a5da9b45d93328e577ce9e7f74c272de5effc9919e",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0060.cpp.obj": "b8bd129b923cdbc8cf69101ed1ccd9bf8ab1dc4ccf6190949707cdf2dfd5b71d",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0061.cpp.obj": "d70b7521e0de4776380353eeef7e69cc81da098bf291fc7686550a2fe7a86b1b",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0062.cpp.obj": "2e31df918899d4e0fa1c5dc95b5f6ea19b2275cc1ea3c90584b9c65754f970b9",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0063.cpp.obj": "1b59c8bb86cb1db072417f41f6f4fa5e2e438490f92760bfbae2fbe9d58948bc",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0064.cpp.obj": "d20cd4ace0cf25009e641334fc98ef0e282a6ae8af717b73ddb1a9785936bd92",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0065.cpp.obj": "e96f9c17f628bcb0a77ef115f1f09f8cdc9587b087872ff3bf0b696dc7186887",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0066.cpp.obj": "6374d622422da86d5b03f24e9d4fa1185783ce4ee307305ac69ce40da4bd6b71",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0067.cpp.obj": "f8765959f9bdbdce523cf1baa66c7f96566c2d5f28d20c13030657c43ab6cb81",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0068.cpp.obj": "f43592bccd0e8b1877d37ff5f9b4b707c4db832add2bb46a97800c3a673cdad8",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0069.cpp.obj": "f18fc0f48225ccb670045986b2de5b434937c52420eab59fa288a0c05ec915a5",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_006a.cpp.obj": "c0b899141adb239fc8caaa42bc81aa4cd9c96b0359eea34342d3ba29e707f188",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_006b.cpp.obj": "33be9c7dceaec08bf80ca6b75b3a5e356f129f3fe61c232b8d2096d5ca241028",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_006c.cpp.obj": "e41f602e6cff1b7ef7d2c7b15b9d73348f80b461138b3df31cf443f0da85ff37",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_006d.cpp.obj": "b450a02d4a7a25929d495f03a021ac393304ccadb39bdf67158d98cc6db6887a",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_006e.cpp.obj": "2ec7b224c9072ce1a470600db34ab22570bfa2475a48d1521c9c719128a3a5a2",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_006f.cpp.obj": "efa5dbd3e95cecc433e49feb624f19bcec22a8ab605f5fd37fc5b236608ffddb",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0070.cpp.obj": "545a4fdd0b6397c9df8d5664f40f648291d1d75c208c9349082e15653bf53735",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0071.cpp.obj": "6b2d4b1a72ec5f3dbd842d5ef79970b20e72a9f026d43a566a6d9ea33c24663f",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0072.cpp.obj": "c8eca1b7d83cd5a186de822303a50dff2aabf5a15b39857bb16ed86fc12a3c2b",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0073.cpp.obj": "96d1d6ccc6c99d91b2ba637f560c486136c99f9c3e60ba01f16568a320ffd793",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0074.cpp.obj": "a983e4faa43c1a3cfd041bd46e162631aee5b5fefda20f43f5996b2d16289be0",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0075.cpp.obj": "72ab2aaa8b6cacd9d435243fe632f162a74ba940276b964c22d9bd81c1fdec85",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0076.cpp.obj": "69c46ba3f0ef8b9be106146536b4accc199814d3f93a47e052d840384f83365a",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0077.cpp.obj": "ff87d2a785923f5e649240bd3cd5e93b152e3a5aed389d5b26ef181953ab736b",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0078.cpp.obj": "62460a574b07f4e4543de6d8dfe54896e39c462f7763788fbe806fcfbaa393c8",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0079.cpp.obj": "8cb45b822e47ee14a360568d50f5587639de42438d6a1642820b8ca5324f666a",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_007a.cpp.obj": "a57db8602ee69425097d706750aacb0ad29b5fd1ddeda5125f503b208c6a69b5",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_007b.cpp.obj": "c31f78080fe4bd2f98799ab1978b33e70f3d09360340b9505479862ce770e49b",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_007c.cpp.obj": "c5060adb9f6e59cecbb55238de4d7b44c4999daf1260297d9d955f97d992204a",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_007d.cpp.obj": "c03e123b8c7e79803f3f6c66e69a8bb24f6914f7eb373cdf9d9033e54235c628",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_007e.cpp.obj": "38c09bb09bae4c41058b0ba3afe896ecd077cdbfd8535323f7e77445fb1fa061",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_007f.cpp.obj": "3ea31f38d87586e2bfac011b3827de3c74cbe21a445fd1c4c35d4625ea615d15",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0080.cpp.obj": "e6d801143842d76314625c110e494778d10737bf22e27314a506e0a5a7eb6d72",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0081.cpp.obj": "98dd90dbc04a107f4566b4c88c9b8df2c37969ce077d85820d755a6e3e829aa8",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0082.cpp.obj": "b935722b31f30da8a5024d4ca41b25e9517cc310664794c62b08377d7d19e3e8",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_0089.cpp.obj": "3a66fc58cdf43c24599811b074bbd3248a83b212c20aee52a81bc7e767ebd939",
+    "build/CMakeFiles/integer_regions.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave3-913311e/derived/integer/shards/band_008a.cpp.obj": "066de14ce85a75d20207c7840fad2e54da1b04a4c692a2896d95bbf7c9c94942"
+  },
+  "sources": {
+    "tools/evidence_replay.py": "9c80d2af2aa61ecdb38f15518c2c131be1d81dc012a446db07eedba717d71d65",
+    "tools/export_returns.py": "212b4432b401e6ff099753a1ff9b5b1a5bff368ee68d100d7cb66075132e8eaa",
+    "tools/GhidraListing.java": "c33de82405d766bce2f494b13c175a4ca18203b7b44597e5772b5f45822409cf",
+    "tools/ghidra_listing.py": "0b39b615ee42784de55d2e4db309f18992e3d7dd104ba82d6a0489a1a89a833f",
+    "tools/profile_gate.py": "cb215310fd04904ae5d14649acdb359ce796cf6884b45696a1a23082b2e9af6d",
+    "tools/skyrace.py": "a980b1ed4ecbed442b02bd8ee40c4d530d31a135ffe4fedd270e83b1fb64b16e",
+    "tools/lift/audit_int.py": "d9a87fb948117dd802775dc7f62bb274e606dbed63eea902f93a29068f7e1acb",
+    "tools/lift/build_regions.py": "8c4939b752adebaa9ef6654f03d8dd4e29e20eba70c3fb9d590f1e0c89f61121",
+    "tools/lift/checked_host.hpp": "1df6f06167260b5f1477a33504e9103163d5a3f1870050ad10381d75fab20c54",
+    "tools/lift/check_int_emit.py": "b957c278bea04d7495ff87a849c9f140671ce746b90febb593a8d9fa0239847d",
+    "tools/lift/check_lift.py": "fc1a44f8be98b32e065c48cd1452e240168bf4d4a9eb576ebb5b1eae6e71ae90",
+    "tools/lift/CMakeLists.txt": "f707050d0f4da8596eff21dff555c0b4817c0df81290daf4310bd9063402d08d",
+    "tools/lift/flags.hpp": "6aa5c221169aec1dabcb2083fdba0336e25186b7b7c88763bf8ecd7eed979804",
+    "tools/lift/fp_arith.hpp": "e37a5d39fed479f3275a83fb1e1253105bbaadd2588bfe992a5bc01f7507ae14",
+    "tools/lift/fp_codec.hpp": "09c0b23be3e0e7376c3ab91887fec8f405e3445f6419a24ed98d19304b8c46f3",
+    "tools/lift/fp_stack.hpp": "5f5308e4550727e2acd5c418228a503c3f12ed9415709eb80801254e2f5a7dfd",
+    "tools/lift/fp_status.hpp": "cb397d8b8daba066afed112c7f195a4413b8e4280501ac8cdee4ec065fc2f464",
+    "tools/lift/guest_memory.hpp": "a0372d870c36a7b9343f6d7f9635e661eb58d287d9e60ea31b4c2c9056149a38",
+    "tools/lift/int_ops.hpp": "23461e1674d92187aa8796fee8df673537d3a7e4f8595518604986a2f7d58d65",
+    "tools/lift/lift_emit.py": "c08f681ebd58669333fe4effbaeb3d431843e12579489b6896d1d7fbea2d99d3",
+    "tools/lift/pcode_runtime.hpp": "08f510157e9f968e0a6884cd42510c228cbb87969f8ac899c65812ea8a2a372a",
+    "tools/lift/platform_gate.hpp": "2298c1628170ad76aab53f6799de284fcf236d8920c3aae200112ff61d592ed6",
+    "tools/listing/export_audit.py": "cf849191babfae930abf96e7c3b6041bcb1290a2f90dd7df1026c9ed928ecf90",
+    "tools/listing/extent_join.py": "50063b3668d4d0ad7b23246e6c5b74fc4cf787a1d18b29962446f8b1cb83ea30",
+    "tools/listing/flow_graph.py": "d79d5acb3def6c76b7367d032e845bd12210783b11858b9c074ec984d3346368",
+    "tools/listing/inventory.py": "dc567159bfd9a73999e368b2b7cd76fe52f9ac0795db7576b9745e8696554c7b",
+    "tools/listing/region_gate.py": "574d35f526305af332fcc641c33edc7197544536b51a1e0bbc907249aed31eb5",
+    "tools/listing/register_schema.py": "999243ad15912d8ca4b856a2e06422617acea42851454f28addadd9d9d1fe7c3",
+    "tools/offline/boot_gate.py": "9d605f0cc7320008d63cfd25fbc722f8ab67c1a0800777ab0660bc91ae43307c",
+    "tools/offline/checkpoints.tsv": "9b0cd8fb2deb2e2ca2c9b75de64826c1306bded8fe12b07887fd9a8df99711dc",
+    "tools/offline/import_policy.py": "5ca2e01866302f740b84f2d906ad369faf33b53fb16e94bd9c9de41921e70dbb",
+    "tools/offline/pe_imports.py": "300757127d7df84f661ce319df4380f709c19ec723e86a4734f5515d19b5a393",
+    "tools/offline/policy.json": "2928e896513b01ace793950e0bd7ab41bdee833b35f6b8e9ad96e983fcc0bce4",
+    "tools/offline/script_policy.json": "ef4e802d3485c93f22b5bdab5e18adedc963de48e0bf4fe9b918fa2b728ebb17",
+    "tools/offline/script_policy.py": "1f75b35a2e9b2789c6598bc1180a694c7c2598c8add0df16dd492584c4493736",
+    "tools/py25/compare_catalog.py": "b5ca84b932fbae23f95426eec024d2acf1d577228b01d20400f3fdd1490f17b4",
+    "tools/py25/denied_images.json": "c4c13a110db5ac9c0bf23b82830cd633a38da38816bffb082983e13cf6626235",
+    "tools/py25/inventory.py": "301e7c99a3d716e3063b25c21f2253a8311e028792504ca45e865def681b2161",
+    "tools/py25/prepare.py": "015d6db9d7909c83a2dbd746f5fe59f51e669e751373edd0df74213ffde6bf50",
+    "tools/py25/py25_compile.py": "f403e4f6e8c2a0b0d0c500de1b08f0aa6856ff240282a527e349e5b337fbe634",
+    "tools/py25/py25_worker.py": "58608c5d35171b5f4c5d04d1cd506740090207e9c2bee720fcd269ade0cf9f12",
+    "tools/py25/pyc_compare.py": "779ac6204ea0ddfcb6c1a64aef304da705ed93d570a1724614193d1a7046da2d",
+    "tools/py25/py_drift.py": "e18ac216bd3e0f9ca332e5d3187e4ebe4ea95b93bc65ab0f47f9b0700265fb0b",
+    "tools/lift/integer/audit_markers.py": "5fda5222c97e2addd98582826cda1e5a679c35e454d256398ff50f83a4a18d25",
+    "tools/lift/integer/call_policy.hpp": "d646dafe86da4b25d4bcd30c1704b2b9a40a9386b17fb8691054f281ad104ada",
+    "tools/lift/integer/dup_load.py": "238b247df0b16a5910b40372b139eb783dbeced61ea42310e68b043ffd9168f5",
+    "tools/lift/integer/emit.py": "382b0dd7397b2dfc946f141b838c62e716fb10f50dc67dbf68559f83b136ed2d",
+    "tools/lift/integer/flag_state.hpp": "3683d6f2130d2934564c0b56b854ebbe9864df70a8ecacccf15b57c48cd3b6cb",
+    "tools/lift/integer/machine.hpp": "adf93a87f6a9ec74cca085f95315f884bf1de37499c89cd8a7f871900e84563b",
+    "tools/lift/integer/predicates.hpp": "69a24b6ceddaf5b746bc5089fdbfba2b921b2befba24ca46147efe2beed2f67a",
+    "tools/lift/integer/shifts.hpp": "89057edd45d0870304210d9e414f62b91bcfd86533cf5ce0a25425ff9fd5d84f",
+    "tools/lift/integer/word_ops.hpp": "994af17efefcb00e98d9e3113017c785b045184cb650c552539750b186c5d672",
+    "tests/test_evidence_replay.py": "6be423abd1e0e32ce96f69a40c8c1ea111a921990c1d119e5fa2154b42ea7e1e",
+    "tests/test_input_gate.py": "23861510a901d6eb9c75ed72641a1e560527c3dc5eb3e2b0f1f371483786fe3c",
+    "tests/test_integer_translation.py": "e52835f2b413b9e5dd1d5902e22ee4a86373b1757323c55c2cc1d6eea9efd92a",
+    "tests/test_listing.py": "c856cea7bf8b983f96f20540e90cdf797225d597be1dde3e41463efaf2ce2c0a",
+    "tests/test_profile_gate.py": "2ec9fd18a770640730d6b7f2de977f9891699dc38358ea5f5d6a59c50e1bfa88",
+    "tests/test_skyrace.py": "31ffbe0e2930e03f1488b464ce5c06cd591939c9076d892c0b669d31ae318d3c",
+    "tests/lift/fp_vectors.inc": "63ee9810bf2c7efc7c255ece8a22491f61b4c238d4bac1ea6ffa80e77e86d119",
+    "tests/lift/generate.py": "44630747713d1b32ad9c06e6f0cb4691827b55462628d25555c82ab35f866247",
+    "tests/lift/test_CheckedHost.cpp": "3afcdeeeb053e599869647ae8a8ca932b37316bfcd55350c50592b2d41a0437d",
+    "tests/lift/test_FlagSem.cpp": "4c33e388971b539d7f34782800fb9c4c2e26f84fd527f5c5e0dae75ec9766eda",
+    "tests/lift/test_FpArith.cpp": "145c79b8e264e034ad0634b802623e1927e7ecf75c8fc34f9b294c38a41347df",
+    "tests/lift/test_FpCodec.cpp": "2a6ae5a169962203ab3fbda00e2650d581b5678607c70ba6124c4bdba19dc1fb",
+    "tests/lift/test_FpStack.cpp": "f31a93907d0baacdcbb572a452ef1e399467fe94cda3634dbbe7d6d9fd10489c",
+    "tests/lift/test_FpStatus.cpp": "0312a698934426b8484a5ae5d68591e63a6d5cd32a917296ca14aeab2cb17172",
+    "tests/lift/test_FpVerify.cpp": "5e7c3ff56b9c6fcd6ee44712b087f707b1cccef8bb971e7caa0bf5d36d0c779b",
+    "tests/lift/test_GuestRam.cpp": "69033a5ddb6575e0044aca583e4f6de43317951bc2195e460c9d42668422ba0f",
+    "tests/lift/test_IntOps.cpp": "132f6c157b397083c598e9212efee4f90787f3ead5c7e178e6f016436f955a7b",
+    "tests/lift/test_PlatformGate.cpp": "adc067b983dd42e00c0967e2ac299744b3845bc23ed0851500a90a3f9a588192",
+    "tests/lift/test_ReviewInt.cpp": "72f72b19e1cdf0ce1b5c169919ec0ca3e2cb8a41e593c3e5b2ca8454e87b396d",
+    "tests/offline/test_boot_gate.py": "1cbf73291bbb1d49c68038c04cb9b3034b627559a6d712cd4df218caf845d9b5",
+    "tests/offline/test_import_policy.py": "c6bfa9f33ef8dbb50a2706399f94d979fa6ee7a417cc3f26628cefafc20b8ffb",
+    "tests/offline/test_script_policy.py": "48e8312111fe0c887cd76b764b479b5de9038ffb52dd7e4dc1d27cf0f3c45aa6",
+    "tests/py25/test_compare_catalog.py": "b217af883efb67e9394b6954638bfe12b5d9529ef0cf938acd86b2d5d6fcf982",
+    "tests/py25/test_inventory.py": "87a10e57b0287981423f79f821f3cb4e7d5c0ac85850c84664e8d2f679deb847",
+    "tests/py25/test_py25_compile.py": "6cb3474c84798763a56daf02b07d4f873c9ed641e44e1233d92ef5c779cf0700",
+    "tests/py25/test_pyc_compare.py": "305f51289034e34d2dc196266c90af767df77cb3f69f500d88fa5d4d3fdb2717",
+    "tests/lift/integer/test_BranchCases.cpp": "d0d547fc669b1de0ce928b7f487ed75a46dbbe0d4814508e2cb89869a0a25c30",
+    "tests/lift/integer/test_CallPolicy.cpp": "8493d772ba24c7ffbb07c3c0ab972577952933e57c3a56c4940cf12d9a6d55dc",
+    "tests/lift/integer/test_CallReview.cpp": "9f92f62ff3ca6127dc1bcc905a2744d193eaf4048b2768564613a53a03ec6666",
+    "tests/lift/integer/test_FlagTrack.cpp": "be610b7a5c5a02b6ef01bf7acb6a24b9f1d5d9f849b095d90f4b11d764dbad9a",
+    "tests/lift/integer/test_GuestBoundary.cpp": "fd77e92690f84722ca8c9224069c7eda55e9e659e55124ba2f8480b6be3eb16b",
+    "tests/lift/integer/test_Machine.cpp": "ade92aeb7a863b3151bf893d7a294d0ff645bbc93bb3f3267b6b991ea0ae8ca9",
+    "tests/lift/integer/test_OpProof.cpp": "084210ebc2b5cf820f9d9bdaa84116bd18d39bcac50fdf275326776a6c28b34c",
+    "tests/lift/integer/test_Predicates.cpp": "908f46d76bee9d76bde982408a67a2249cee57deb91b99f03060a5e702f042cd",
+    "tests/lift/integer/test_ShiftOps.cpp": "c218d0c861f9d631efcb80451a8c13edfd95a0517ddd3a7021011b8f76d491e2",
+    "tests/lift/integer/test_WordOps.cpp": "088d4bb2f6caef94fb3e13a1f8d230251df6453411919567d9c5f1b66a8c7b3d"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "invented_static_controls": "pass",
+  "refused": [
+    "different-base",
+    "other-offset",
+    "narrow-selector",
+    "different-source",
+    "signed-selector",
+    "off-by-one-threshold",
+    "different-flag",
+    "subsequent-flag-overwrite",
+    "other-external-arm",
+    "inline-is-a-load",
+    "swapped-target",
+    "wrong-condition",
+    "reads-wrong-register",
+    "reads-dword-instead-of-char",
+    "writes-source-instead-of-destination",
+    "copies-wrong-char",
+    "skips-source-byte",
+    "different-nul-tested",
+    "nonzero-sentinel",
+    "reversed-loop",
+    "loop-skips-first-read",
+    "literal-byte-drift",
+    "crosses-owner-end",
+    "same-bytes-other-owner",
+    "nonempty-grant-even-with-a-plausible-shape",
+    "ambiguous-crlf-header"
+  ],
+  "count": 26,
+  "executes_guest_operations": false
+}

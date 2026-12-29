@@ -1,0 +1,146 @@
+{
+  "cut_join": {
+    "by_callee": {
+      "0x694fc6": 3954
+    },
+    "joined_sites": 3954,
+    "reached_bytes": 37481
+  },
+  "delta": {
+    "entries_gaining_own_bytes": 0,
+    "entries_losing_bytes_despite_nonnegative_net": 0,
+    "entries_losing_own_bytes": 0,
+    "gained_owner_assignments_bytes": 0,
+    "gained_union_bytes": 0,
+    "gained_union_origin_bytes": {},
+    "lost_owner_assignments_bytes": 0,
+    "lost_union_bytes": 0,
+    "missing_entries": 0,
+    "net_union_bytes": 0,
+    "net_vs_old_union": {
+      "denominator": 3957655,
+      "numerator": 0,
+      "ratio": 0.0
+    },
+    "net_vs_text": {
+      "denominator": 4859895,
+      "numerator": 0,
+      "ratio": 0.0
+    },
+    "new_entries": 0,
+    "retained_entries": 31886,
+    "retained_entry_ratio": {
+      "denominator": 31886,
+      "numerator": 31886,
+      "ratio": 1.0
+    }
+  },
+  "funclets": {
+    "entry_byte_transitions": {
+      "catch": {
+        "self->self": 1170,
+        "unowned->unowned": 287
+      },
+      "unwind": {
+        "self->self": 14773
+      }
+    },
+    "newly_foreign_root_count": 0,
+    "newly_foreign_root_owners": {},
+    "roots": 16230
+  },
+  "hypotheses": {
+    "by_verdict": {
+      "consistent": {
+        "ambiguous": 0,
+        "expected_only": 0,
+        "gap_bytes": 31473,
+        "sites": 3905,
+        "sites_by_ownership": {
+          "absent": 3905
+        },
+        "trial_decoded_instructions": 12122,
+        "trial_instructions_in_full_consistent_gaps": 0,
+        "trial_owned_bytes": 31473,
+        "unowned": 31473,
+        "wrong_only": 0
+      },
+      "incomplete_disassembly": {
+        "ambiguous": 0,
+        "expected_only": 0,
+        "gap_bytes": 5865,
+        "sites": 46,
+        "sites_by_ownership": {
+          "absent": 46
+        },
+        "trial_decoded_instructions": 603,
+        "trial_instructions_in_full_consistent_gaps": 0,
+        "trial_owned_bytes": 0,
+        "unowned": 5865,
+        "wrong_only": 0
+      },
+      "unproven_limit": {
+        "ambiguous": 0,
+        "expected_only": 0,
+        "gap_bytes": 252,
+        "sites": 3,
+        "sites_by_ownership": {
+          "absent": 3
+        },
+        "trial_decoded_instructions": 0,
+        "trial_instructions_in_full_consistent_gaps": 0,
+        "trial_owned_bytes": 0,
+        "unowned": 252,
+        "wrong_only": 0
+      }
+    },
+    "consistent_byte_recall": {
+      "denominator": 31473,
+      "numerator": 0,
+      "ratio": 0.0
+    },
+    "consistent_share_of_gained_union": {
+      "denominator": 0,
+      "numerator": 0,
+      "ratio": null
+    },
+    "distinct_owners": 3400,
+    "gained_union_outside_unique_expected_consistent_bytes": 0,
+    "sites": 3954
+  },
+  "listing": null,
+  "new": {
+    "duplicate_owner_bytes": 0,
+    "entries": 31886,
+    "excess_owner_bytes": 0,
+    "ranges": 35585,
+    "text_coverage": {
+      "denominator": 4859895,
+      "numerator": 3957655,
+      "ratio": 0.8143498985060377
+    },
+    "union_bytes": 3957655
+  },
+  "old": {
+    "duplicate_owner_bytes": 0,
+    "entries": 31886,
+    "excess_owner_bytes": 0,
+    "ranges": 35585,
+    "text_coverage": {
+      "denominator": 4859895,
+      "numerator": 3957655,
+      "ratio": 0.8143498985060377
+    },
+    "union_bytes": 3957655
+  },
+  "passed": false,
+  "policy": "w2-exact",
+  "require_listed_gains": false,
+  "text_half_open_hex": [
+    "0x401000",
+    "0x8a37f7"
+  ],
+  "violations": [
+    "consistent_gaps_not_all_fully_restored"
+  ]
+}

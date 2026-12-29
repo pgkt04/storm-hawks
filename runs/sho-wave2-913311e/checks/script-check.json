@@ -1,0 +1,174 @@
+{
+ "launch_clearance": false,
+ "modules": {
+  "ambiguities": {
+   "case_only": [
+    [
+     "User",
+     "user"
+    ]
+   ],
+   "several_candidates": [
+    "idlelib/idle"
+   ],
+   "source_and_bytecode": [
+    "BWPersonality",
+    "Bitcasters/Const",
+    "Bitcasters/GUI/Component",
+    "Bitcasters/GUI/Inventorybutton",
+    "Bitcasters/OfflineSave",
+    "Bitcasters/mode/CharCreation",
+    "Bitcasters/mode/CharSelection",
+    "Bitcasters/mode/Inventory",
+    "Bitcasters/mode/Prelogin",
+    "Bitcasters/mode/RaceMode",
+    "Bitcasters/mode/ShopMode",
+    "Bitcasters/mode/WorldMode",
+    "RaceInfo",
+    "Race_Boost",
+    "Race_Crystal",
+    "User",
+    "Vendor",
+    "items"
+   ],
+   "source_only": [
+    "BWPersonalityOG"
+   ]
+  },
+  "loaded_form": "unknown",
+  "paired_bytecode_older_or_newer_than_source": 18,
+  "pinned_code_files": 810,
+  "selection": {
+   "form": "bytecode",
+   "game_modules": 106
+  },
+  "status": "static_match"
+ },
+ "policy_sha256": "ef4e802d3485c93f22b5bdab5e18adedc963de48e0bf4fe9b918fa2b728ebb17",
+ "profiles": [
+  {
+   "files": {
+    "SHOConfig.xml": {
+     "sha256": "d881c40b61dd47a8ec2f4d94b3ff5a02797852b56b33bcbf6282def9e3ce6ccd",
+     "status": "accepted"
+    },
+    "entities/client/particles.bpf": {
+     "sha256": "17180e83817208d542e203bc80bab4d88c6fe5f68e40731f82bb2faf9938ff47",
+     "status": "accepted"
+    },
+    "gui/common.bsd": {
+     "sha256": "6d5b0272b3db66caf660222c746c8bc089d95d294441fc68a9611d2c56f5b268",
+     "status": "accepted"
+    },
+    "offline.txt": {
+     "sha256": "e077d30142aa08e865e184338b69de1a1343b1253a6ad7b04fa44d3925546648",
+     "space": "saharr_test_2",
+     "status": "accepted"
+    },
+    "paths.xml": {
+     "sha256": "a98657523dd48f84c885d4cf6cdfe1ad024bed1568f130ad154783c6f5f733a7",
+     "status": "accepted"
+    },
+    "player.dat": {
+     "rows": [
+      {
+       "row": 0,
+       "status": "accepted"
+      }
+     ],
+     "sha256": "b1fee49fad46ac87952048bbd3172df7b28afa28261d6c4032a503a5eaf6179f",
+     "status": "accepted"
+    }
+   },
+   "index": 0,
+   "save": "pinned_initial",
+   "status": "accepted"
+  },
+  {
+   "files": {
+    "SHOConfig.xml": {
+     "sha256": "d881c40b61dd47a8ec2f4d94b3ff5a02797852b56b33bcbf6282def9e3ce6ccd",
+     "status": "accepted"
+    },
+    "entities/client/particles.bpf": {
+     "sha256": "17180e83817208d542e203bc80bab4d88c6fe5f68e40731f82bb2faf9938ff47",
+     "status": "accepted"
+    },
+    "gui/common.bsd": {
+     "sha256": "6d5b0272b3db66caf660222c746c8bc089d95d294441fc68a9611d2c56f5b268",
+     "status": "accepted"
+    },
+    "offline.txt": {
+     "sha256": "bd3530c550784c169e50f7f108c3d96062e50cdf856838fea0a535e353a123e4",
+     "space": "cave_track",
+     "status": "accepted"
+    },
+    "paths.xml": {
+     "sha256": "a98657523dd48f84c885d4cf6cdfe1ad024bed1568f130ad154783c6f5f733a7",
+     "status": "accepted"
+    },
+    "player.dat": {
+     "rows": [
+      {
+       "row": 0,
+       "status": "accepted"
+      }
+     ],
+     "sha256": "b1fee49fad46ac87952048bbd3172df7b28afa28261d6c4032a503a5eaf6179f",
+     "status": "accepted"
+    }
+   },
+   "index": 1,
+   "save": "pinned_initial",
+   "status": "accepted"
+  }
+ ],
+ "revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+ "runtime_observation": "not_run",
+ "schema": 1,
+ "shipped": {
+  "files": {
+   "res/SHOConfig.xml": {
+    "status": "accepted"
+   },
+   "res/SHODefaultConfig.xml": {
+    "status": "accepted"
+   },
+   "res/entities/client/particles.bpf": {
+    "status": "accepted"
+   },
+   "res/gui/common.bsd": {
+    "status": "accepted"
+   },
+   "res/player.dat": {
+    "rows": [
+     {
+      "code": "conflicting_fields",
+      "row": 0,
+      "status": "rejected",
+      "where": "gold"
+     },
+     {
+      "code": "conflicting_fields",
+      "row": 1,
+      "status": "rejected",
+      "where": "gold"
+     },
+     {
+      "code": "conflicting_fields",
+      "row": 2,
+      "status": "rejected",
+      "where": "gold"
+     },
+     {
+      "row": 3,
+      "status": "accepted"
+     }
+    ],
+    "status": "rejected"
+   }
+  },
+  "status": "static_match"
+ },
+ "status": "static_match"
+}

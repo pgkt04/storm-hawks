@@ -1,0 +1,226 @@
+{
+  "description": "Static data comparisons only. Examples are first in address order, not extra proposal rows.",
+  "real_rejected_examples": {
+    "branch-outside-or-not-at-listed-boundary": {
+      "cell": "0x8becc4",
+      "entry": "0x5868b0",
+      "pc": "0x5868cf",
+      "run_end": "0x8becc8",
+      "run_start": "0x8bec94",
+      "target": "0x56e1e0"
+    },
+    "insufficient-known-majority": {
+      "cells": 78,
+      "known": 0,
+      "known_distinct": 0,
+      "run_end": "0x8a4b84",
+      "run_start": "0x8a4a4c"
+    },
+    "invalid-cell:inside-existing-owner": {
+      "cell": "0x8a8ad8",
+      "cells": 20,
+      "known": 14,
+      "known_distinct": 9,
+      "run_end": "0x8a8b24",
+      "run_start": "0x8a8ad4",
+      "target": "0x495547"
+    },
+    "invalid-cell:mid-instruction": {
+      "cell": "0x8ac454",
+      "cells": 3,
+      "known": 2,
+      "known_distinct": 2,
+      "run_end": "0x8ac460",
+      "run_start": "0x8ac454",
+      "target": "0x656d61"
+    },
+    "invalid-cell:thunk-or-absolute-jump": {
+      "cell": "0x8a863c",
+      "cells": 19,
+      "known": 12,
+      "known_distinct": 6,
+      "run_end": "0x8a866c",
+      "run_start": "0x8a8620",
+      "target": "0x695014"
+    },
+    "invalid-cell:unlisted-text-byte": {
+      "cell": "0x8a89a4",
+      "cells": 6,
+      "known": 4,
+      "known_distinct": 4,
+      "run_end": "0x8a89b8",
+      "run_start": "0x8a89a0",
+      "target": "0x420e70"
+    },
+    "no-complete-two-sided-delimiters": {
+      "cells": 16,
+      "known": 0,
+      "known_distinct": 0,
+      "run_end": "0x8a4040",
+      "run_start": "0x8a4000"
+    },
+    "no-independent-installers-at-same-offset": {
+      "cells": 5,
+      "known": 4,
+      "known_distinct": 4,
+      "observed_installers": [
+        "0x43e1f8"
+      ],
+      "run_end": "0x8abdec",
+      "run_start": "0x8abdd8"
+    },
+    "no-isolated-left-boundary": {
+      "cell": "0x8a7bac",
+      "entry": "0x419670",
+      "prior_end": "0x41966f",
+      "prior_pc": "0x41966a",
+      "run_end": "0x8a7c44",
+      "run_start": "0x8a7b98"
+    },
+    "no-whitelisted-base-store": {
+      "cells": 5,
+      "known": 4,
+      "known_distinct": 4,
+      "run_end": "0x8a8768",
+      "run_start": "0x8a8754"
+    },
+    "other-code-reference-to-base": {
+      "cells": 13,
+      "known": 10,
+      "known_distinct": 10,
+      "run_end": "0x8be4fc",
+      "run_start": "0x8be4c8",
+      "sources": [
+        "0x57b62a"
+      ]
+    },
+    "partial-or-open-right-boundary": {
+      "cell": "0x8a8114",
+      "entry": "0x41ba50",
+      "next_pc": "0x41ba60",
+      "pc": "0x41ba55",
+      "run_end": "0x8a8174",
+      "run_start": "0x8a80c8"
+    },
+    "pe-directory-overlap": {
+      "cells": 1,
+      "known": 0,
+      "known_distinct": 0,
+      "run_end": "0x8a4048",
+      "run_start": "0x8a4044"
+    },
+    "referenced-interior-not-one-proven-run": {
+      "aligned_data_sources": [
+        "0xa0d160"
+      ],
+      "cells": 8,
+      "code_sources": [
+        "0x89ce00"
+      ],
+      "interior_cell": "0x8a8694",
+      "known": 6,
+      "known_distinct": 4,
+      "run_end": "0x8a86a8",
+      "run_start": "0x8a8688"
+    },
+    "short-or-isolated-word": {
+      "cells": 1,
+      "known": 0,
+      "known_distinct": 0,
+      "run_end": "0x8a4c9c",
+      "run_start": "0x8a4c98"
+    },
+    "string-like-unknown-cell": {
+      "cell": "0x8ac2b8",
+      "cells": 40,
+      "known": 26,
+      "known_distinct": 22,
+      "run_end": "0x8ac350",
+      "run_start": "0x8ac2b0",
+      "target": "0x446960"
+    },
+    "unlisted-body-form": {
+      "cell": "0x8c2e58",
+      "entry": "0x5a8ab0",
+      "kind": "stop",
+      "mnemonic": "MOV",
+      "pc": "0x5a8ab8",
+      "reason": "unknown-thread-field",
+      "run_end": "0x8c2e6c",
+      "run_start": "0x8c2e38"
+    }
+  },
+  "real_word_controls": {
+    "historical-ascii-collision": {
+      "bytes": "6c6f6700",
+      "cell": "0x987034",
+      "cells": 1,
+      "run_start": "0x987034",
+      "status": "mid-instruction",
+      "text_value": "0x676f6c"
+    },
+    "initializer-target": {
+      "cell": "0x8a4a4c",
+      "run_end": "0x8a4b84",
+      "run_start": "0x8a4a4c",
+      "target": "0x694c9e"
+    },
+    "inside-existing-owner": {
+      "cell": "0x8a4000",
+      "run_end": "0x8a4040",
+      "run_start": "0x8a4000",
+      "target": "0x60c7ae"
+    },
+    "mid-instruction": {
+      "cell": "0x8a4004",
+      "run_end": "0x8a4040",
+      "run_start": "0x8a4000",
+      "target": "0x60c79a"
+    },
+    "partial-final-rdata-word": {
+      "available_bytes": 2,
+      "cell": "0xa0cd00",
+      "initialized_end_exclusive": "0xa0cd02",
+      "scanned": false
+    },
+    "thunk-or-absolute-jump": {
+      "cell": "0x8a6eb4",
+      "run_end": "0x8a6f5c",
+      "run_start": "0x8a6eb0",
+      "target": "0x695014"
+    },
+    "unaligned-ownerless-start": {
+      "cell": "0x8a7014",
+      "run_end": "0x8a70b8",
+      "run_start": "0x8a6f60",
+      "target": "0x74634f"
+    },
+    "unlisted-text-byte": {
+      "cell": "0x8a4138",
+      "run_end": "0x8a41f0",
+      "run_start": "0x8a404c",
+      "target": "0x60c9ae"
+    },
+    "writable-section": {
+      "cell": "0xa0d298",
+      "scanned": false,
+      "section": ".data",
+      "target": "0x436b80"
+    }
+  },
+  "synthetic_shape_rejections": [
+    "absolute-not-object",
+    "bare-constant-no-store",
+    "different-temporary",
+    "extra-operation",
+    "not-four-byte-constant",
+    "partial-immediate",
+    "register-destination",
+    "repeated-same-owner",
+    "stack-spill",
+    "unmatched-field-offset",
+    "wrong-modrm-extension",
+    "wrong-register",
+    "wrong-value"
+  ]
+}

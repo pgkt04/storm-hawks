@@ -1,0 +1,2447 @@
+{
+  "revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+  "image": "Storm Hawks Sky Race/dev/game/sho.exe",
+  "sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "image_base": "0x400000",
+  "range_index_sha256": "fd7169dc8e9902630a3d7d3ed33da440c6f628df919a948af23188f9ee600247",
+  "ranges_source": "runs/sho-wave0-913311e/output/client-functions.tsv",
+  "notation": "Preferred image VAs (file offsets where specified). Encoding-only rows have no W0 boundary validation. Register loads are not calls; rel32 includes tails and is not exhaustive. Method rows and string hits do not imply invocation.",
+  "imports": [
+    {
+      "dll": "KERNEL32.dll",
+      "name": "LoadLibraryA",
+      "iat_va": "0x8a4090",
+      "references": [
+        {
+          "operand_va": "0x45de43",
+          "file_offset": "0x5de43",
+          "insn": "0x45de41",
+          "op": "call dword ptr [0x8a4090]",
+          "owner": "0x45de30",
+          "alignment": "W0"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetProcAddress",
+      "iat_va": "0x8a4094",
+      "references": [
+        {
+          "operand_va": "0x45de55",
+          "file_offset": "0x5de55",
+          "insn": "0x45de53",
+          "op": "call dword ptr [0x8a4094]",
+          "owner": "0x45de30",
+          "alignment": "W0"
+        },
+        {
+          "operand_va": "0x72371b",
+          "file_offset": "0x32371b",
+          "insn": "0x723719",
+          "op": "call dword ptr [0x8a4094]",
+          "owner": "0x723540",
+          "alignment": "W0"
+        },
+        {
+          "operand_va": "0x74f440",
+          "file_offset": "0x34f440",
+          "insn": "0x74f43e",
+          "op": "call dword ptr [0x8a4094]",
+          "owner": "0x74f420",
+          "alignment": "W0"
+        },
+        {
+          "operand_va": "0x79eab1",
+          "file_offset": "0x39eab1",
+          "insn": "0x79eaaf",
+          "op": "call dword ptr [0x8a4094]",
+          "owner": "0x79ea80",
+          "alignment": "W0"
+        },
+        {
+          "operand_va": "0x79eac2",
+          "file_offset": "0x39eac2",
+          "insn": "0x79eac0",
+          "op": "call dword ptr [0x8a4094]",
+          "owner": "0x79ea80",
+          "alignment": "W0"
+        },
+        {
+          "operand_va": "0x79eb5a",
+          "file_offset": "0x39eb5a",
+          "insn": "0x79eb58",
+          "op": "mov ebx, dword ptr [0x8a4094]",
+          "owner": "0x79eb30",
+          "alignment": "W0"
+        },
+        {
+          "operand_va": "0x7a211c",
+          "file_offset": "0x3a211c",
+          "insn": "0x7a211a",
+          "op": "mov edi, dword ptr [0x8a4094]",
+          "owner": "0x7a20c0",
+          "alignment": "selected-window"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "FreeLibrary",
+      "iat_va": "0x8a40a8",
+      "references": [
+        {
+          "operand_va": "0x45dd2d",
+          "file_offset": "0x5dd2d",
+          "insn": "0x45dd2b",
+          "op": "call dword ptr [0x8a40a8]",
+          "owner": "0x45dcf0",
+          "alignment": "W0"
+        },
+        {
+          "operand_va": "0x7236f3",
+          "file_offset": "0x3236f3",
+          "insn": "0x7236f1",
+          "op": "call dword ptr [0x8a40a8]",
+          "owner": "0x723540",
+          "alignment": "W0"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "CreateProcessA",
+      "iat_va": "0x8a40c0",
+      "references": [
+        {
+          "operand_va": "0x420443",
+          "file_offset": "0x20443",
+          "insn": "0x420441",
+          "op": "call dword ptr [0x8a40c0]",
+          "owner": "0x4203f0",
+          "alignment": "W0"
+        },
+        {
+          "operand_va": "0x782ec0",
+          "file_offset": "0x382ec0",
+          "insn": "0x782ebe",
+          "op": "call dword ptr [0x8a40c0]",
+          "owner": "0x782ca0",
+          "alignment": "W0"
+        },
+        {
+          "operand_va": "0x7a1103",
+          "file_offset": "0x3a1103",
+          "insn": "0x7a1101",
+          "op": "call dword ptr [0x8a40c0]",
+          "owner": "0x7a0dd0",
+          "alignment": "W0"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "LoadLibraryExA",
+      "iat_va": "0x8a412c",
+      "references": [
+        {
+          "operand_va": "0x723523",
+          "file_offset": "0x323523",
+          "insn": "0x723521",
+          "op": "call dword ptr [0x8a412c]",
+          "owner": "0x7234d0",
+          "alignment": "W0"
+        }
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetModuleHandleA",
+      "iat_va": "0x8a4138",
+      "references": [
+        {
+          "operand_va": "0x74f430",
+          "file_offset": "0x34f430",
+          "insn": "0x74f42e",
+          "op": "call dword ptr [0x8a4138]",
+          "owner": "0x74f420",
+          "alignment": "W0"
+        },
+        {
+          "operand_va": "0x79eaa3",
+          "file_offset": "0x39eaa3",
+          "insn": "0x79eaa1",
+          "op": "call dword ptr [0x8a4138]",
+          "owner": "0x79ea80",
+          "alignment": "W0"
+        },
+        {
+          "operand_va": "0x79eb54",
+          "file_offset": "0x39eb54",
+          "insn": "0x79eb52",
+          "op": "call dword ptr [0x8a4138]",
+          "owner": "0x79eb30",
+          "alignment": "W0"
+        },
+        {
+          "operand_va": "0x7a2110",
+          "file_offset": "0x3a2110",
+          "insn": "0x7a210e",
+          "op": "call dword ptr [0x8a4138]",
+          "owner": "0x7a20c0",
+          "alignment": "selected-window"
+        }
+      ]
+    },
+    {
+      "dll": "MSVCR80.dll",
+      "name": "_execve",
+      "iat_va": "0x8a44dc",
+      "references": [
+        {
+          "operand_va": "0x7a05c2",
+          "file_offset": "0x3a05c2",
+          "insn": "0x7a05c0",
+          "op": "call dword ptr [0x8a44dc]",
+          "owner": "0x7a0360",
+          "alignment": "W0"
+        }
+      ]
+    },
+    {
+      "dll": "MSVCR80.dll",
+      "name": "_execv",
+      "iat_va": "0x8a44e0",
+      "references": [
+        {
+          "operand_va": "0x7a02bf",
+          "file_offset": "0x3a02bf",
+          "insn": "0x7a02bd",
+          "op": "call dword ptr [0x8a44e0]",
+          "owner": "0x7a0180",
+          "alignment": "selected-window"
+        }
+      ]
+    },
+    {
+      "dll": "MSVCR80.dll",
+      "name": "system",
+      "iat_va": "0x8a47d8",
+      "references": [
+        {
+          "operand_va": "0x79fd0d",
+          "file_offset": "0x39fd0d",
+          "insn": "0x79fd0b",
+          "op": "call dword ptr [0x8a47d8]",
+          "owner": "0x79fce0",
+          "alignment": "selected-window"
+        }
+      ]
+    },
+    {
+      "dll": "MSVCR80.dll",
+      "name": "_spawnv",
+      "iat_va": "0x8a47dc",
+      "references": [
+        {
+          "operand_va": "0x7a08b4",
+          "file_offset": "0x3a08b4",
+          "insn": "0x7a08b2",
+          "op": "call dword ptr [0x8a47dc]",
+          "owner": "0x7a0750",
+          "alignment": "selected-window"
+        }
+      ]
+    },
+    {
+      "dll": "MSVCR80.dll",
+      "name": "_spawnve",
+      "iat_va": "0x8a47e0",
+      "references": [
+        {
+          "operand_va": "0x7a0c0b",
+          "file_offset": "0x3a0c0b",
+          "insn": "0x7a0c09",
+          "op": "call dword ptr [0x8a47e0]",
+          "owner": "0x7a0980",
+          "alignment": "W0"
+        }
+      ]
+    },
+    {
+      "dll": "SHELL32.dll",
+      "name": "ShellExecuteW",
+      "iat_va": "0x8a482c",
+      "references": [
+        {
+          "operand_va": "0x7a200e",
+          "file_offset": "0x3a200e",
+          "insn": "0x7a200c",
+          "op": "call dword ptr [0x8a482c]",
+          "owner": "0x7a1f30",
+          "alignment": "W0"
+        }
+      ]
+    },
+    {
+      "dll": "SHELL32.dll",
+      "name": "ShellExecuteA",
+      "iat_va": "0x8a4830",
+      "references": [
+        {
+          "operand_va": "0x7a2065",
+          "file_offset": "0x3a2065",
+          "insn": "0x7a2063",
+          "op": "call dword ptr [0x8a4830]",
+          "owner": "0x7a1f30",
+          "alignment": "W0"
+        }
+      ]
+    }
+  ],
+  "selected_rel32_edges": [
+    {
+      "va": "0x42026d",
+      "file_offset": "0x2026d",
+      "target": "0x45e010",
+      "op": "jmp",
+      "alignment": "W0",
+      "owner": "0x420260"
+    },
+    {
+      "va": "0x42199f",
+      "file_offset": "0x2199f",
+      "target": "0x45e010",
+      "op": "call",
+      "alignment": "encoding only"
+    },
+    {
+      "va": "0x42550e",
+      "file_offset": "0x2550e",
+      "target": "0x45e010",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x4254c0"
+    },
+    {
+      "va": "0x4257ad",
+      "file_offset": "0x257ad",
+      "target": "0x45e010",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x425760"
+    },
+    {
+      "va": "0x4266ba",
+      "file_offset": "0x266ba",
+      "target": "0x45e010",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x426650"
+    },
+    {
+      "va": "0x4273ea",
+      "file_offset": "0x273ea",
+      "target": "0x813bc0",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x426650"
+    },
+    {
+      "va": "0x42c701",
+      "file_offset": "0x2c701",
+      "target": "0x45e010",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x42c040"
+    },
+    {
+      "va": "0x42c7f6",
+      "file_offset": "0x2c7f6",
+      "target": "0x45e010",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x42c040"
+    },
+    {
+      "va": "0x42e405",
+      "file_offset": "0x2e405",
+      "target": "0x45e010",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x42e3a0"
+    },
+    {
+      "va": "0x42f892",
+      "file_offset": "0x2f892",
+      "target": "0x45e010",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x42f830"
+    },
+    {
+      "va": "0x43ebfc",
+      "file_offset": "0x3ebfc",
+      "target": "0x4783d0",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x43e9d0"
+    },
+    {
+      "va": "0x44c429",
+      "file_offset": "0x4c429",
+      "target": "0x4203f0",
+      "op": "call",
+      "alignment": "selected-window",
+      "owner": "0x44c410"
+    },
+    {
+      "va": "0x45df23",
+      "file_offset": "0x5df23",
+      "target": "0x45de30",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x45df20"
+    },
+    {
+      "va": "0x45df33",
+      "file_offset": "0x5df33",
+      "target": "0x45de30",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x45df30"
+    },
+    {
+      "va": "0x45df43",
+      "file_offset": "0x5df43",
+      "target": "0x45de30",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x45df40"
+    },
+    {
+      "va": "0x45df53",
+      "file_offset": "0x5df53",
+      "target": "0x45de30",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x45df50"
+    },
+    {
+      "va": "0x45df63",
+      "file_offset": "0x5df63",
+      "target": "0x45de30",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x45df60"
+    },
+    {
+      "va": "0x45df73",
+      "file_offset": "0x5df73",
+      "target": "0x45de30",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x45df70"
+    },
+    {
+      "va": "0x45df83",
+      "file_offset": "0x5df83",
+      "target": "0x45de30",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x45df80"
+    },
+    {
+      "va": "0x45df93",
+      "file_offset": "0x5df93",
+      "target": "0x45de30",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x45df90"
+    },
+    {
+      "va": "0x45dfa3",
+      "file_offset": "0x5dfa3",
+      "target": "0x45de30",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x45dfa0"
+    },
+    {
+      "va": "0x45dfb3",
+      "file_offset": "0x5dfb3",
+      "target": "0x45de30",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x45dfb0"
+    },
+    {
+      "va": "0x45dfc3",
+      "file_offset": "0x5dfc3",
+      "target": "0x45de30",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x45dfc0"
+    },
+    {
+      "va": "0x45dfd3",
+      "file_offset": "0x5dfd3",
+      "target": "0x45de30",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x45dfd0"
+    },
+    {
+      "va": "0x45dfe3",
+      "file_offset": "0x5dfe3",
+      "target": "0x45de30",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x45dfe0"
+    },
+    {
+      "va": "0x45dff3",
+      "file_offset": "0x5dff3",
+      "target": "0x45de30",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x45dff0"
+    },
+    {
+      "va": "0x45e003",
+      "file_offset": "0x5e003",
+      "target": "0x45de30",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x45e000"
+    },
+    {
+      "va": "0x45e01d",
+      "file_offset": "0x5e01d",
+      "target": "0x45de30",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x45e010"
+    },
+    {
+      "va": "0x4765f1",
+      "file_offset": "0x765f1",
+      "target": "0x4203f0",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x476550"
+    },
+    {
+      "va": "0x477bca",
+      "file_offset": "0x77bca",
+      "target": "0x476550",
+      "op": "call",
+      "alignment": "selected-window",
+      "owner": "0x477bb0"
+    },
+    {
+      "va": "0x47847f",
+      "file_offset": "0x7847f",
+      "target": "0x4203f0",
+      "op": "call",
+      "alignment": "selected-window",
+      "owner": "0x4783d0"
+    },
+    {
+      "va": "0x47c4bd",
+      "file_offset": "0x7c4bd",
+      "target": "0x476550",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x47c1d0"
+    },
+    {
+      "va": "0x47cb70",
+      "file_offset": "0x7cb70",
+      "target": "0x47c1d0",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x47c640"
+    },
+    {
+      "va": "0x47cc3e",
+      "file_offset": "0x7cc3e",
+      "target": "0x47c1d0",
+      "op": "call",
+      "alignment": "encoding only"
+    },
+    {
+      "va": "0x49670a",
+      "file_offset": "0x9670a",
+      "target": "0x4203f0",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x4966b0"
+    },
+    {
+      "va": "0x62bba5",
+      "file_offset": "0x22bba5",
+      "target": "0x627c60",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x62b880"
+    },
+    {
+      "va": "0x65732b",
+      "file_offset": "0x25732b",
+      "target": "0x7234d0",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x657290"
+    },
+    {
+      "va": "0x6f74da",
+      "file_offset": "0x2f74da",
+      "target": "0x74f9e0",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x6f7470"
+    },
+    {
+      "va": "0x6f831b",
+      "file_offset": "0x2f831b",
+      "target": "0x74f9e0",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x6f82c0"
+    },
+    {
+      "va": "0x6f854b",
+      "file_offset": "0x2f854b",
+      "target": "0x6f82c0",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x6f8440"
+    },
+    {
+      "va": "0x6f87da",
+      "file_offset": "0x2f87da",
+      "target": "0x6f82c0",
+      "op": "call",
+      "alignment": "encoding only"
+    },
+    {
+      "va": "0x6f8945",
+      "file_offset": "0x2f8945",
+      "target": "0x6f82c0",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x6f8860"
+    },
+    {
+      "va": "0x6f8a6b",
+      "file_offset": "0x2f8a6b",
+      "target": "0x6f82c0",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x6f8960"
+    },
+    {
+      "va": "0x72357e",
+      "file_offset": "0x32357e",
+      "target": "0x657290",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x723540"
+    },
+    {
+      "va": "0x74f6c6",
+      "file_offset": "0x34f6c6",
+      "target": "0x74f420",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x74f6a0"
+    },
+    {
+      "va": "0x74fa23",
+      "file_offset": "0x34fa23",
+      "target": "0x723540",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x74f9e0"
+    },
+    {
+      "va": "0x79ebf1",
+      "file_offset": "0x39ebf1",
+      "target": "0x79ea80",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x79ebe0"
+    },
+    {
+      "va": "0x79ecb2",
+      "file_offset": "0x39ecb2",
+      "target": "0x79eb30",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x79eca0"
+    },
+    {
+      "va": "0x7a2a82",
+      "file_offset": "0x3a2a82",
+      "target": "0x7a0dd0",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x7a25c0"
+    },
+    {
+      "va": "0x7a2e02",
+      "file_offset": "0x3a2e02",
+      "target": "0x7a25c0",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x7a2d60"
+    },
+    {
+      "va": "0x7a2e19",
+      "file_offset": "0x3a2e19",
+      "target": "0x7a25c0",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x7a2d60"
+    },
+    {
+      "va": "0x7a2ec2",
+      "file_offset": "0x3a2ec2",
+      "target": "0x7a25c0",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x7a2e30"
+    },
+    {
+      "va": "0x7a2f62",
+      "file_offset": "0x3a2f62",
+      "target": "0x7a25c0",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x7a2ed0"
+    },
+    {
+      "va": "0x7a3002",
+      "file_offset": "0x3a3002",
+      "target": "0x7a25c0",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x7a2f70"
+    },
+    {
+      "va": "0x813d16",
+      "file_offset": "0x413d16",
+      "target": "0x817958",
+      "op": "call",
+      "alignment": "W0",
+      "owner": "0x813bc0"
+    },
+    {
+      "va": "0x88f145",
+      "file_offset": "0x48f145",
+      "target": "0x41fa40",
+      "op": "call",
+      "alignment": "selected-window",
+      "owner": "0x88f140"
+    }
+  ],
+  "builtin_methods": [
+    {
+      "module": "nt",
+      "builtin_row": "0xa2ea68",
+      "init": "0x7a2460",
+      "table": "0xa4d0c0",
+      "methods": [
+        {
+          "method": "system",
+          "row": "0xa4d180",
+          "callback": "0x79fce0",
+          "flags": "0x1"
+        },
+        {
+          "method": "execv",
+          "row": "0xa4d1f0",
+          "callback": "0x7a0180",
+          "flags": "0x1"
+        },
+        {
+          "method": "execve",
+          "row": "0xa4d200",
+          "callback": "0x7a0360",
+          "flags": "0x1"
+        },
+        {
+          "method": "spawnv",
+          "row": "0xa4d210",
+          "callback": "0x7a0750",
+          "flags": "0x1"
+        },
+        {
+          "method": "spawnve",
+          "row": "0xa4d220",
+          "callback": "0x7a0980",
+          "flags": "0x1"
+        },
+        {
+          "method": "popen",
+          "row": "0xa4d240",
+          "callback": "0x7a2d60",
+          "flags": "0x1"
+        },
+        {
+          "method": "popen2",
+          "row": "0xa4d250",
+          "callback": "0x7a2e30",
+          "flags": "0x1"
+        },
+        {
+          "method": "popen3",
+          "row": "0xa4d260",
+          "callback": "0x7a2ed0",
+          "flags": "0x1"
+        },
+        {
+          "method": "popen4",
+          "row": "0xa4d270",
+          "callback": "0x7a2f70",
+          "flags": "0x1"
+        },
+        {
+          "method": "startfile",
+          "row": "0xa4d280",
+          "callback": "0x7a1f30",
+          "flags": "0x1"
+        }
+      ],
+      "table_push_va": "0x7a246d",
+      "module_push_va": "0x7a2472"
+    },
+    {
+      "module": "_subprocess",
+      "builtin_row": "0xa2ead8",
+      "init": "0x783160",
+      "table": "0xa45990",
+      "methods": [
+        {
+          "method": "CreateProcess",
+          "row": "0xa459d0",
+          "callback": "0x782ca0",
+          "flags": "0x1"
+        }
+      ],
+      "table_push_va": "0x783169",
+      "module_push_va": "0x78316e"
+    },
+    {
+      "module": "imp",
+      "builtin_row": "0xa2ebc8",
+      "init": "0x6f76a0",
+      "table": "0xa1c420",
+      "methods": [
+        {
+          "method": "load_dynamic",
+          "row": "0xa1c500",
+          "callback": "0x6f7470",
+          "flags": "0x1"
+        }
+      ],
+      "table_push_va": "0x6f76c2",
+      "module_push_va": "0x6f76c7"
+    }
+  ],
+  "BigWorld_CRT_patterns": [
+    {
+      "module": "BigWorld",
+      "name": "restartGame",
+      "crt_slot": "0x8a4fd8",
+      "ctor": "0x88fdb0",
+      "callback": "0x44c410",
+      "register_call_va": "0x88fdc4",
+      "register_target": "0x65a6a0"
+    },
+    {
+      "module": "BigWorld",
+      "name": "resUpdateInstallAndRelaunch",
+      "crt_slot": "0x8a549c",
+      "ctor": "0x891560",
+      "callback": "0x477bb0",
+      "register_call_va": "0x891574",
+      "register_target": "0x65a6a0"
+    }
+  ],
+  "instruction_landmarks": {
+    "relaunch_or_close": [
+      {
+        "va": "0x4203f3",
+        "file_offset": "0x203f3",
+        "op": "cmp byte ptr [esp + 0x58], 0"
+      },
+      {
+        "va": "0x4203fb",
+        "file_offset": "0x203fb",
+        "op": "je 0x420447"
+      },
+      {
+        "va": "0x420438",
+        "file_offset": "0x20438",
+        "op": "call dword ptr [0x8a40bc]"
+      },
+      {
+        "va": "0x42043e",
+        "file_offset": "0x2043e",
+        "op": "push eax"
+      },
+      {
+        "va": "0x42043f",
+        "file_offset": "0x2043f",
+        "op": "push 0"
+      },
+      {
+        "va": "0x420441",
+        "file_offset": "0x20441",
+        "op": "call dword ptr [0x8a40c0]"
+      },
+      {
+        "va": "0x420451",
+        "file_offset": "0x20451",
+        "op": "push 0x10"
+      },
+      {
+        "va": "0x420454",
+        "file_offset": "0x20454",
+        "op": "call dword ptr [0x8a4860]"
+      },
+      {
+        "va": "0x44c427",
+        "file_offset": "0x4c427",
+        "op": "push 1"
+      },
+      {
+        "va": "0x44c429",
+        "file_offset": "0x4c429",
+        "op": "call 0x4203f0"
+      },
+      {
+        "va": "0x4765ef",
+        "file_offset": "0x765ef",
+        "op": "push 1"
+      },
+      {
+        "va": "0x4765f1",
+        "file_offset": "0x765f1",
+        "op": "call 0x4203f0"
+      },
+      {
+        "va": "0x478404",
+        "file_offset": "0x78404",
+        "op": "cmp edi, ebx"
+      },
+      {
+        "va": "0x478406",
+        "file_offset": "0x78406",
+        "op": "je 0x478486"
+      },
+      {
+        "va": "0x47842f",
+        "file_offset": "0x7842f",
+        "op": "push 0x8b03f0"
+      },
+      {
+        "va": "0x47847d",
+        "file_offset": "0x7847d",
+        "op": "push 1"
+      },
+      {
+        "va": "0x47847f",
+        "file_offset": "0x7847f",
+        "op": "call 0x4203f0"
+      },
+      {
+        "va": "0x496708",
+        "file_offset": "0x96708",
+        "op": "push 0"
+      },
+      {
+        "va": "0x49670a",
+        "file_offset": "0x9670a",
+        "op": "call 0x4203f0"
+      },
+      {
+        "va": "0x43ebf5",
+        "file_offset": "0x3ebf5",
+        "op": "call 0x4772c0"
+      },
+      {
+        "va": "0x43ebfc",
+        "file_offset": "0x3ebfc",
+        "op": "call 0x4783d0"
+      },
+      {
+        "va": "0x47c4b9",
+        "file_offset": "0x7c4b9",
+        "op": "push 1"
+      },
+      {
+        "va": "0x47c4bd",
+        "file_offset": "0x7c4bd",
+        "op": "call 0x476550"
+      }
+    ],
+    "debug_state": [
+      {
+        "va": "0x88f140",
+        "file_offset": "0x48f140",
+        "op": "mov ecx, 0xa54370"
+      },
+      {
+        "va": "0x88f145",
+        "file_offset": "0x48f145",
+        "op": "call 0x41fa40"
+      },
+      {
+        "va": "0x41fa72",
+        "file_offset": "0x1fa72",
+        "op": "mov dword ptr [esi], 0x8a86c0"
+      },
+      {
+        "va": "0x41fa78",
+        "file_offset": "0x1fa78",
+        "op": "mov dword ptr [esi + 8], ebx"
+      },
+      {
+        "va": "0x4276ae",
+        "file_offset": "0x276ae",
+        "op": "push 0xf8"
+      },
+      {
+        "va": "0x4276be",
+        "file_offset": "0x276be",
+        "op": "call 0x694fd8"
+      },
+      {
+        "va": "0x4276d8",
+        "file_offset": "0x276d8",
+        "op": "call 0x45dc00"
+      },
+      {
+        "va": "0x4276eb",
+        "file_offset": "0x276eb",
+        "op": "mov dword ptr [esi + 8], eax"
+      },
+      {
+        "va": "0x45dc86",
+        "file_offset": "0x5dc86",
+        "op": "mov dword ptr [esi + 0xa4], edi"
+      },
+      {
+        "va": "0x45dc8c",
+        "file_offset": "0x5dc8c",
+        "op": "mov dword ptr [esi + 0xa8], edi"
+      },
+      {
+        "va": "0x4266ac",
+        "file_offset": "0x266ac",
+        "op": "mov ecx, dword ptr [0xa54378]"
+      },
+      {
+        "va": "0x4266b4",
+        "file_offset": "0x266b4",
+        "op": "jne 0x4266ba"
+      },
+      {
+        "va": "0x4266ba",
+        "file_offset": "0x266ba",
+        "op": "call 0x45e010"
+      },
+      {
+        "va": "0x42f892",
+        "file_offset": "0x2f892",
+        "op": "call 0x45e010"
+      },
+      {
+        "va": "0x42c701",
+        "file_offset": "0x2c701",
+        "op": "call 0x45e010"
+      },
+      {
+        "va": "0x45e01d",
+        "file_offset": "0x5e01d",
+        "op": "call 0x45de30"
+      },
+      {
+        "va": "0x45de33",
+        "file_offset": "0x5de33",
+        "op": "cmp dword ptr [esi + 0xa8], 0"
+      },
+      {
+        "va": "0x45de3a",
+        "file_offset": "0x5de3a",
+        "op": "jne 0x45de5f"
+      },
+      {
+        "va": "0x45de3c",
+        "file_offset": "0x5de3c",
+        "op": "push 0x8aeac0"
+      },
+      {
+        "va": "0x45de41",
+        "file_offset": "0x5de41",
+        "op": "call dword ptr [0x8a4090]"
+      },
+      {
+        "va": "0x45de47",
+        "file_offset": "0x5de47",
+        "op": "push 0x8aeaa8"
+      },
+      {
+        "va": "0x45de53",
+        "file_offset": "0x5de53",
+        "op": "call dword ptr [0x8a4094]"
+      },
+      {
+        "va": "0x45de59",
+        "file_offset": "0x5de59",
+        "op": "mov dword ptr [esi + 0xa4], eax"
+      },
+      {
+        "va": "0x45debd",
+        "file_offset": "0x5debd",
+        "op": "je 0x45df0f"
+      },
+      {
+        "va": "0x45ded5",
+        "file_offset": "0x5ded5",
+        "op": "call ecx"
+      },
+      {
+        "va": "0x45dd2b",
+        "file_offset": "0x5dd2b",
+        "op": "call dword ptr [0x8a40a8]"
+      }
+    ],
+    "extension_load": [
+      {
+        "va": "0x6f749c",
+        "file_offset": "0x2f749c",
+        "op": "call 0x6e7c80"
+      },
+      {
+        "va": "0x6f74da",
+        "file_offset": "0x2f74da",
+        "op": "call 0x74f9e0"
+      },
+      {
+        "va": "0x6f82ee",
+        "file_offset": "0x2f82ee",
+        "op": "lea edx, [esi - 1]"
+      },
+      {
+        "va": "0x6f82fa",
+        "file_offset": "0x2f82fa",
+        "op": "jmp dword ptr [edx*4 + 0x6f8418]"
+      },
+      {
+        "va": "0x6f831b",
+        "file_offset": "0x2f831b",
+        "op": "call 0x74f9e0"
+      },
+      {
+        "va": "0x74f9ec",
+        "file_offset": "0x34f9ec",
+        "op": "call 0x6f7810"
+      },
+      {
+        "va": "0x74f9f6",
+        "file_offset": "0x34f9f6",
+        "op": "je 0x74f9fe"
+      },
+      {
+        "va": "0x74fa23",
+        "file_offset": "0x34fa23",
+        "op": "call 0x723540"
+      },
+      {
+        "va": "0x74fa36",
+        "file_offset": "0x34fa36",
+        "op": "test ebx, ebx"
+      },
+      {
+        "va": "0x74fa62",
+        "file_offset": "0x34fa62",
+        "op": "call ebx"
+      },
+      {
+        "va": "0x723564",
+        "file_offset": "0x323564",
+        "op": "push 0x8d9bc8"
+      },
+      {
+        "va": "0x72357e",
+        "file_offset": "0x32357e",
+        "op": "call 0x657290"
+      },
+      {
+        "va": "0x6572c9",
+        "file_offset": "0x2572c9",
+        "op": "call edx"
+      },
+      {
+        "va": "0x6572d7",
+        "file_offset": "0x2572d7",
+        "op": "cmp edi, 2"
+      },
+      {
+        "va": "0x6572da",
+        "file_offset": "0x2572da",
+        "op": "jne 0x657352"
+      },
+      {
+        "va": "0x6572f1",
+        "file_offset": "0x2572f1",
+        "op": "call 0x405370"
+      },
+      {
+        "va": "0x657313",
+        "file_offset": "0x257313",
+        "op": "call 0x520c80"
+      },
+      {
+        "va": "0x65732b",
+        "file_offset": "0x25732b",
+        "op": "call 0x7234d0"
+      },
+      {
+        "va": "0x7234fc",
+        "file_offset": "0x3234fc",
+        "op": "call dword ptr [0x8a4100]"
+      },
+      {
+        "va": "0x723504",
+        "file_offset": "0x323504",
+        "op": "jne 0x72351c"
+      },
+      {
+        "va": "0x72351c",
+        "file_offset": "0x32351c",
+        "op": "push 8"
+      },
+      {
+        "va": "0x723520",
+        "file_offset": "0x323520",
+        "op": "push esi"
+      },
+      {
+        "va": "0x723521",
+        "file_offset": "0x323521",
+        "op": "call dword ptr [0x8a412c]"
+      },
+      {
+        "va": "0x7236f1",
+        "file_offset": "0x3236f1",
+        "op": "call dword ptr [0x8a40a8]"
+      },
+      {
+        "va": "0x723719",
+        "file_offset": "0x323719",
+        "op": "call dword ptr [0x8a4094]"
+      }
+    ],
+    "builtins": [
+      {
+        "va": "0x7a2477",
+        "file_offset": "0x3a2477",
+        "op": "call 0x6e9610"
+      },
+      {
+        "va": "0x783187",
+        "file_offset": "0x383187",
+        "op": "call 0x6e9610"
+      },
+      {
+        "va": "0x6f76cc",
+        "file_offset": "0x2f76cc",
+        "op": "call 0x6e9610"
+      }
+    ],
+    "middleware_handoff": [
+      {
+        "va": "0x4273ea",
+        "file_offset": "0x273ea",
+        "op": "call 0x813bc0"
+      },
+      {
+        "va": "0x813d16",
+        "file_offset": "0x413d16",
+        "op": "call 0x817958"
+      },
+      {
+        "va": "0x813d1d",
+        "file_offset": "0x413d1d",
+        "op": "jne 0x813d50"
+      },
+      {
+        "va": "0x813d21",
+        "file_offset": "0x413d21",
+        "op": "mov ecx, dword ptr [eax]"
+      },
+      {
+        "va": "0x813d23",
+        "file_offset": "0x413d23",
+        "op": "mov edx, dword ptr [ecx]"
+      },
+      {
+        "va": "0x813d2b",
+        "file_offset": "0x413d2b",
+        "op": "call edx"
+      },
+      {
+        "va": "0x817958",
+        "file_offset": "0x417958",
+        "op": "jmp dword ptr [0x8a49f4]"
+      }
+    ],
+    "existing_module_lookups": [
+      {
+        "va": "0x74f42e",
+        "file_offset": "0x34f42e",
+        "op": "call dword ptr [0x8a4138]"
+      },
+      {
+        "va": "0x74f438",
+        "file_offset": "0x34f438",
+        "op": "push 0x8debec"
+      },
+      {
+        "va": "0x74f43e",
+        "file_offset": "0x34f43e",
+        "op": "call dword ptr [0x8a4094]"
+      },
+      {
+        "va": "0x79eaa1",
+        "file_offset": "0x39eaa1",
+        "op": "call dword ptr [0x8a4138]"
+      },
+      {
+        "va": "0x79eaaf",
+        "file_offset": "0x39eaaf",
+        "op": "call dword ptr [0x8a4094]"
+      },
+      {
+        "va": "0x79eac0",
+        "file_offset": "0x39eac0",
+        "op": "call dword ptr [0x8a4094]"
+      },
+      {
+        "va": "0x79eb52",
+        "file_offset": "0x39eb52",
+        "op": "call dword ptr [0x8a4138]"
+      },
+      {
+        "va": "0x79eb58",
+        "file_offset": "0x39eb58",
+        "op": "mov ebx, dword ptr [0x8a4094]"
+      },
+      {
+        "va": "0x79eb66",
+        "file_offset": "0x39eb66",
+        "op": "call ebx"
+      },
+      {
+        "va": "0x79eb73",
+        "file_offset": "0x39eb73",
+        "op": "call ebx"
+      },
+      {
+        "va": "0x7a210e",
+        "file_offset": "0x3a210e",
+        "op": "call dword ptr [0x8a4138]"
+      },
+      {
+        "va": "0x7a211a",
+        "file_offset": "0x3a211a",
+        "op": "mov edi, dword ptr [0x8a4094]"
+      },
+      {
+        "va": "0x7a2126",
+        "file_offset": "0x3a2126",
+        "op": "call edi"
+      },
+      {
+        "va": "0x7a214d",
+        "file_offset": "0x3a214d",
+        "op": "call edi"
+      }
+    ]
+  },
+  "selected_literals": {
+    "0x8a86b4": "Debug/App",
+    "0x8a94ec": "DeviceApp::init: Initially using %d(~%d)KB\n",
+    "0x8aeac0": "PSAPI.DLL",
+    "0x8aeaa8": "GetProcessMemoryInfo",
+    "0x8ca7c0": "Script::PyOS_dlopen: dlopening '%s'\n",
+    "0x8c6690": ".pyd",
+    "0x8d9bc8": "init%.200s",
+    "0x8b03f0": "onResUpdateAutoRelaunch",
+    "0x8deb54": "_subprocess",
+    "0x8d5abc": "imp",
+    "0x8debac": "nt",
+    "0x8dec08": "kernel32.dll",
+    "0x8debec": "InterlockedCompareExchange",
+    "0x986558": "GetFileAttributesExA",
+    "0x986540": "GetFileAttributesExW",
+    "0x986d4c": "advapi32.dll"
+  },
+  "application_scope": "Storm Hawks Sky Race/dev/res; .py lexical token hits include comments, .pyc only exact sized s/t/u byte-patterns (not instructions). No dynamic-name exclusion.",
+  "application_tokens": [
+    "restartGame",
+    "resUpdateInstallAndRelaunch",
+    "onResUpdateAutoRelaunch",
+    "onResUpdateRelaunch",
+    "startfile",
+    "webbrowser",
+    "subprocess",
+    "_subprocess",
+    "Popen",
+    "CreateProcess",
+    "ShellExecute",
+    "ShellExecuteA",
+    "ShellExecuteW",
+    "load_dynamic",
+    "ctypes",
+    "os.system",
+    "os.popen",
+    "execl",
+    "execle",
+    "execlp",
+    "execlpe",
+    "execv",
+    "execve",
+    "execvp",
+    "execvpe",
+    "spawnl",
+    "spawnle",
+    "spawnlp",
+    "spawnlpe",
+    "spawnv",
+    "spawnve",
+    "spawnvp",
+    "spawnvpe",
+    "popen",
+    "popen2",
+    "popen3",
+    "popen4",
+    "openURL",
+    "openBrowser",
+    "system"
+  ],
+  "application": {
+    "files": {
+      ".py": 19,
+      ".pyc": 105
+    },
+    "hits": [
+      {
+        "path": "entities/client/Bitcasters/GUI/Component.py",
+        "name": "system",
+        "lines_or_file_offsets": [
+          37,
+          40
+        ]
+      },
+      {
+        "path": "entities/client/Bitcasters/OfflineSave.py",
+        "name": "system",
+        "lines_or_file_offsets": [
+          5
+        ]
+      },
+      {
+        "path": "entities/client/Bitcasters/ParticleEffect.pyc",
+        "name": "system",
+        "lines_or_file_offsets": [
+          "0x1a4"
+        ]
+      },
+      {
+        "path": "entities/client/BWPersonality.py",
+        "name": "system",
+        "lines_or_file_offsets": [
+          288
+        ]
+      }
+    ]
+  },
+  "packed_script_scope": "Storm Hawks Sky Race/dev/big_res_packed",
+  "packed_scripts": {
+    "files": {
+      ".py": 0,
+      ".pyc": 621
+    },
+    "hits": [
+      {
+        "path": "entities/common/Lib/CGIHTTPServer.pyc",
+        "name": "execve",
+        "lines_or_file_offsets": [
+          "0x1e55"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/CGIHTTPServer.pyc",
+        "name": "popen2",
+        "lines_or_file_offsets": [
+          "0x564"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/CGIHTTPServer.pyc",
+        "name": "popen3",
+        "lines_or_file_offsets": [
+          "0x56f"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/commands.pyc",
+        "name": "popen",
+        "lines_or_file_offsets": [
+          "0x56c"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/_endian.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x827"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/__init__.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0xf7f"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/runtests.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x2bb"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_anon.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0xbe0"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_array_in_pointer.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x829"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_arrays.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0xd44"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_as_parameter.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x1fbd"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_bitfields.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x2a16"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_buffers.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x8a7"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_byteswap.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x2498"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_callbacks.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x185f"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_cast.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0xc1c"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_cfuncs.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x26c8"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_checkretval.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x60b"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_delattr.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x4bf"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_errcheck.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x60"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_find.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x741"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_funcptr.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0xf41"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_functions.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x37a8"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_incomplete.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x371"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_init.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x67e"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_internals.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0xfa6"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_keeprefs.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x1874"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_libc.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x5de"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_loading.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0xecc"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_memfunctions.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0xa58"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_numbers.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x18bf"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_objects.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x693"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_parameters.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x1b7"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_pointers.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0xed4"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_prototypes.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x1841"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_python_api.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x882"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_random_things.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0xb8c"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_refcounts.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x30d"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_repr.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x565"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_returnfuncptrs.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x58e"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_simplesubclasses.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0xa09"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_sizes.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x5dd"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_slicing.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x1039"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_stringptr.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x9d4"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_strings.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x19fb"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_struct_fields.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0xb05"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_structures.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x48bd"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_unaligned_structures.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x67a"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_unicode.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x1d1"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_values.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x8fa"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_varsize_struct.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x8df"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/test/test_win32.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0xbae"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/util.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x127e"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/util.pyc",
+        "name": "popen",
+        "lines_or_file_offsets": [
+          "0x704"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ctypes/wintypes.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x12e4"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/curses/has_key.pyc",
+        "name": "system",
+        "lines_or_file_offsets": [
+          "0x169d"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/distutils/command/bdist_rpm.pyc",
+        "name": "popen",
+        "lines_or_file_offsets": [
+          "0x2331"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/distutils/cygwinccompiler.pyc",
+        "name": "popen",
+        "lines_or_file_offsets": [
+          "0x21ae"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/distutils/emxccompiler.pyc",
+        "name": "popen",
+        "lines_or_file_offsets": [
+          "0x1b27"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/distutils/spawn.pyc",
+        "name": "execv",
+        "lines_or_file_offsets": [
+          "0x1017"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/distutils/spawn.pyc",
+        "name": "execvp",
+        "lines_or_file_offsets": [
+          "0x100c"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/distutils/spawn.pyc",
+        "name": "spawnv",
+        "lines_or_file_offsets": [
+          "0x9cf"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/idlelib/EditorWindow.pyc",
+        "name": "startfile",
+        "lines_or_file_offsets": [
+          "0x3873"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/idlelib/EditorWindow.pyc",
+        "name": "webbrowser",
+        "lines_or_file_offsets": [
+          "0x3886"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/idlelib/IOBinding.pyc",
+        "name": "popen",
+        "lines_or_file_offsets": [
+          "0x31ed"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/idlelib/PyShell.pyc",
+        "name": "spawnv",
+        "lines_or_file_offsets": [
+          "0x2dab"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/ihooks.pyc",
+        "name": "load_dynamic",
+        "lines_or_file_offsets": [
+          "0x1e9f"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/imaplib.pyc",
+        "name": "popen2",
+        "lines_or_file_offsets": [
+          "0x9602"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/mailcap.pyc",
+        "name": "system",
+        "lines_or_file_offsets": [
+          "0x1107"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/mhlib.pyc",
+        "name": "popen",
+        "lines_or_file_offsets": [
+          "0x82da"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/mhlib.pyc",
+        "name": "system",
+        "lines_or_file_offsets": [
+          "0x8290"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/mimetools.pyc",
+        "name": "popen",
+        "lines_or_file_offsets": [
+          "0x1a24"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/os.pyc",
+        "name": "execl",
+        "lines_or_file_offsets": [
+          "0x2592"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/os.pyc",
+        "name": "execle",
+        "lines_or_file_offsets": [
+          "0x26c9"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/os.pyc",
+        "name": "execlp",
+        "lines_or_file_offsets": [
+          "0x27f0"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/os.pyc",
+        "name": "execlpe",
+        "lines_or_file_offsets": [
+          "0x294f"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/os.pyc",
+        "name": "execv",
+        "lines_or_file_offsets": [
+          "0x2548"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/os.pyc",
+        "name": "execve",
+        "lines_or_file_offsets": [
+          "0x267e"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/os.pyc",
+        "name": "execvp",
+        "lines_or_file_offsets": [
+          "0x27ad"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/os.pyc",
+        "name": "execvpe",
+        "lines_or_file_offsets": [
+          "0x2906"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/os.pyc",
+        "name": "spawnl",
+        "lines_or_file_offsets": [
+          "0x4997"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/os.pyc",
+        "name": "spawnle",
+        "lines_or_file_offsets": [
+          "0x4b79"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/os.pyc",
+        "name": "spawnlp",
+        "lines_or_file_offsets": [
+          "0x4d74"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/os.pyc",
+        "name": "spawnlpe",
+        "lines_or_file_offsets": [
+          "0x4f7a"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/os.pyc",
+        "name": "spawnv",
+        "lines_or_file_offsets": [
+          "0x3e5b"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/os.pyc",
+        "name": "spawnve",
+        "lines_or_file_offsets": [
+          "0x4421"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/os.pyc",
+        "name": "spawnvp",
+        "lines_or_file_offsets": [
+          "0x45f8"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/os.pyc",
+        "name": "spawnvpe",
+        "lines_or_file_offsets": [
+          "0x47f2"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/os.pyc",
+        "name": "popen2",
+        "lines_or_file_offsets": [
+          "0x4fa3"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/os.pyc",
+        "name": "popen3",
+        "lines_or_file_offsets": [
+          "0x5256"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/os.pyc",
+        "name": "popen4",
+        "lines_or_file_offsets": [
+          "0x5512"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/pdb.pyc",
+        "name": "system",
+        "lines_or_file_offsets": [
+          "0x9b6c"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/pipes.pyc",
+        "name": "popen",
+        "lines_or_file_offsets": [
+          "0x18ab"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/pipes.pyc",
+        "name": "system",
+        "lines_or_file_offsets": [
+          "0x1a97"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/platform.pyc",
+        "name": "popen",
+        "lines_or_file_offsets": [
+          "0x203e"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/platform.pyc",
+        "name": "system",
+        "lines_or_file_offsets": [
+          "0x1b31"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/popen2.pyc",
+        "name": "execvp",
+        "lines_or_file_offsets": [
+          "0xcbe"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/popen2.pyc",
+        "name": "popen2",
+        "lines_or_file_offsets": [
+          "0x2fb"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/popen2.pyc",
+        "name": "popen3",
+        "lines_or_file_offsets": [
+          "0x306"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/popen2.pyc",
+        "name": "popen4",
+        "lines_or_file_offsets": [
+          "0x311"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/pty.pyc",
+        "name": "execlp",
+        "lines_or_file_offsets": [
+          "0x1177"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/pydoc.pyc",
+        "name": "webbrowser",
+        "lines_or_file_offsets": [
+          "0x148f5"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/pydoc.pyc",
+        "name": "popen",
+        "lines_or_file_offsets": [
+          "0xc5e3"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/pydoc.pyc",
+        "name": "system",
+        "lines_or_file_offsets": [
+          "0xc201"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/rexec.pyc",
+        "name": "load_dynamic",
+        "lines_or_file_offsets": [
+          "0x11c5"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/subprocess.pyc",
+        "name": "_subprocess",
+        "lines_or_file_offsets": [
+          "0x79d1"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/subprocess.pyc",
+        "name": "Popen",
+        "lines_or_file_offsets": [
+          "0x31ed"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/subprocess.pyc",
+        "name": "CreateProcess",
+        "lines_or_file_offsets": [
+          "0x55e5"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/subprocess.pyc",
+        "name": "execvp",
+        "lines_or_file_offsets": [
+          "0x6810"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/subprocess.pyc",
+        "name": "execvpe",
+        "lines_or_file_offsets": [
+          "0x681b"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/uuid.pyc",
+        "name": "ctypes",
+        "lines_or_file_offsets": [
+          "0x3b39"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/uuid.pyc",
+        "name": "popen",
+        "lines_or_file_offsets": [
+          "0x342a"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/webbrowser.pyc",
+        "name": "startfile",
+        "lines_or_file_offsets": [
+          "0x3b7b"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/webbrowser.pyc",
+        "name": "subprocess",
+        "lines_or_file_offsets": [
+          "0x1af2"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/webbrowser.pyc",
+        "name": "Popen",
+        "lines_or_file_offsets": [
+          "0x1b01"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/webbrowser.pyc",
+        "name": "popen",
+        "lines_or_file_offsets": [
+          "0x39aa"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/webbrowser.pyc",
+        "name": "openURL",
+        "lines_or_file_offsets": [
+          "0x2f2b"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/wsgiref/simple_server.pyc",
+        "name": "webbrowser",
+        "lines_or_file_offsets": [
+          "0x170d"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/xml/etree/ElementTree.pyc",
+        "name": "system",
+        "lines_or_file_offsets": [
+          "0x614a"
+        ]
+      },
+      {
+        "path": "entities/common/Lib/xmlrpclib.pyc",
+        "name": "system",
+        "lines_or_file_offsets": [
+          "0x6f8e"
+        ]
+      }
+    ]
+  },
+  "packed_stdlib_scope": "Storm Hawks Sky Race/dev/big_res_packed/entities/common/Lib",
+  "packed_stdlib_exact_sized_tokens": {
+    "webbrowser": {
+      "startfile": [
+        "0x3b7b"
+      ],
+      "os": [
+        "0xf49"
+      ],
+      "open": [
+        "0x536"
+      ],
+      "WindowsDefault": [
+        "0x3af5"
+      ]
+    },
+    "subprocess": {
+      "_subprocess": [
+        "0x79d1"
+      ],
+      "CreateProcess": [
+        "0x55e5"
+      ],
+      "Popen": [
+        "0x31ed"
+      ]
+    },
+    "os": {
+      "nt": [
+        "0xe78",
+        "0x5c86",
+        "0x5c9a"
+      ],
+      "startfile": [],
+      "popen": [],
+      "system": []
+    }
+  },
+  "loose_pyd_paths": [],
+  "token_scan_exclusion": "keys.py / keys.pyc excluded by filename; other file types are not scanned.",
+  "ordinary_import_descriptors": [
+    {
+      "descriptor_va": "0xa06d08",
+      "name": "WINMM.dll"
+    },
+    {
+      "descriptor_va": "0xa06d1c",
+      "name": "USER32.dll"
+    },
+    {
+      "descriptor_va": "0xa06d30",
+      "name": "MSVCP80.dll"
+    },
+    {
+      "descriptor_va": "0xa06d44",
+      "name": "MSVCR80.dll"
+    },
+    {
+      "descriptor_va": "0xa06d58",
+      "name": "WS2_32.dll"
+    },
+    {
+      "descriptor_va": "0xa06d6c",
+      "name": "ole32.dll"
+    },
+    {
+      "descriptor_va": "0xa06d80",
+      "name": "DINPUT8.dll"
+    },
+    {
+      "descriptor_va": "0xa06d94",
+      "name": "d3dx9_36.dll"
+    },
+    {
+      "descriptor_va": "0xa06da8",
+      "name": "d3d9.dll"
+    },
+    {
+      "descriptor_va": "0xa06dbc",
+      "name": "SHLWAPI.dll"
+    },
+    {
+      "descriptor_va": "0xa06dd0",
+      "name": "LIBEAY32.dll"
+    },
+    {
+      "descriptor_va": "0xa06de4",
+      "name": "KERNEL32.dll"
+    },
+    {
+      "descriptor_va": "0xa06df8",
+      "name": "fmod_event.dll"
+    },
+    {
+      "descriptor_va": "0xa06e0c",
+      "name": "ADVAPI32.dll"
+    },
+    {
+      "descriptor_va": "0xa06e20",
+      "name": "SHELL32.dll"
+    }
+  ],
+  "delay_directory_rva_and_size": [
+    "0x0",
+    "0x0"
+  ],
+  "extension_dispatch": {
+    "suffix_row_va": "0x8d9b24",
+    "suffix": ".pyd",
+    "type": 3,
+    "type3_case_va": "0x6f8318"
+  },
+  "packed_browser_call": {
+    "file": "Storm Hawks Sky Race/dev/big_res_packed/entities/common/Lib/webbrowser.pyc",
+    "sha256": "30a3f7cd3bbfbed7aa17554d3608c18e794b3d869f0eb3a6cfa92c3d13b27bf7",
+    "magic": "b3f20d0a",
+    "code_file_offset": "0x3b55",
+    "call_file_offset": "0x3b5e",
+    "attribute_name_file_offset": "0x3b7b",
+    "argument_count": 1,
+    "ops": "LOAD_GLOBAL 0; LOAD_ATTR 1 (startfile); LOAD_FAST 1; CALL_FUNCTION 1; POP_TOP; LOAD_GLOBAL 2; RETURN_VALUE",
+    "bounds": "Class name token WindowsDefault at 0x3af5; runtime binding of global #0 and selected browser not proven."
+  }
+}

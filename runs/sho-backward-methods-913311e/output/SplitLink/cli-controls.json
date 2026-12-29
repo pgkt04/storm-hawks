@@ -1,0 +1,38 @@
+{
+  "whole-held-interior": {
+    "status": 1,
+    "refusal": "unauthorized or held approval row"
+  },
+  "external-alias-entry": {
+    "status": 1,
+    "refusal": "unauthorized or held approval row"
+  },
+  "bridged-gap": {
+    "status": 1,
+    "refusal": "unauthorized or held approval row"
+  },
+  "duplicated-authority": {
+    "status": 1,
+    "refusal": "approval duplicate/order"
+  },
+  "CRLF-authority": {
+    "status": 1,
+    "refusal": "bad approval header/encoding"
+  },
+  "wrong-authority-pin": {
+    "status": 1,
+    "refusal": "digest mismatch"
+  },
+  "wrong-baseline-pin": {
+    "status": 1,
+    "refusal": "unsigned W38 control"
+  },
+  "post-without-physical-owners": {
+    "status": 1,
+    "refusal": "post requires --owners --owners-sha --build"
+  },
+  "orphan-generator-pin": {
+    "status": 1,
+    "refusal": "generator pin requires post"
+  }
+}

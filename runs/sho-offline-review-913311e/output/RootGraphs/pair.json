@@ -1,0 +1,137 @@
+{
+  "check": "NamedCuts: OK",
+  "depth_limited": [
+    {
+      "cut_edges": {
+        "depth": 1
+      },
+      "cuts": 6,
+      "root": "0x694230",
+      "states": 1402
+    }
+  ],
+  "nonemitted": [
+    {
+      "cause": "policy-gated",
+      "checkpoint": "updater.traversal",
+      "pending_resumes": [
+        "0x43f326",
+        "0x43e465"
+      ],
+      "rank": 23,
+      "reason": "offline:updater.traversal",
+      "root": "0x43f310",
+      "steps": 109,
+      "va": "0x47c67b"
+    },
+    {
+      "cause": "policy-gated",
+      "checkpoint": "updater.direct_restart",
+      "pending_resumes": [],
+      "rank": 1,
+      "reason": "offline:updater.direct_restart",
+      "root": "0x44c410",
+      "steps": 16,
+      "va": "0x44c429"
+    },
+    {
+      "cause": "policy-gated",
+      "checkpoint": "device.optional_module",
+      "pending_resumes": [
+        "0x44ceb6",
+        "0x45e022"
+      ],
+      "rank": 1,
+      "reason": "offline:device.optional_module",
+      "root": "0x44cea0",
+      "steps": 28,
+      "va": "0x45de41"
+    },
+    {
+      "cause": "policy-gated",
+      "checkpoint": "updater.script_install",
+      "pending_resumes": [],
+      "rank": 1,
+      "reason": "offline:updater.script_install",
+      "root": "0x477bb0",
+      "steps": 35,
+      "va": "0x477bca"
+    },
+    {
+      "cause": "policy-gated",
+      "checkpoint": "discovery.destroy",
+      "pending_resumes": [
+        "0x490437"
+      ],
+      "rank": 1,
+      "reason": "offline:discovery.destroy",
+      "root": "0x490420",
+      "steps": 47,
+      "va": "0x48ff56"
+    },
+    {
+      "cause": "wrong-parent",
+      "checkpoint": null,
+      "pending_resumes": [
+        "0x490437",
+        "0x48ff90",
+        "0x6233f5",
+        "0x623376",
+        "0x6231f8",
+        "0x6221b6"
+      ],
+      "rank": 7,
+      "reason": "requires caller 0x62212f",
+      "root": "0x490420",
+      "steps": 169,
+      "va": "0x7b2822"
+    },
+    {
+      "cause": "wrong-parent",
+      "checkpoint": null,
+      "pending_resumes": [
+        "0x4d94f6",
+        "0x4d90ed",
+        "0x4d90da",
+        "0x4d8cd9"
+      ],
+      "rank": 5,
+      "reason": "requires caller 0x622119",
+      "root": "0x4d94e0",
+      "steps": 69,
+      "va": "0x7b2495"
+    }
+  ],
+  "path_edge_occurrences": 584326,
+  "peer_evidence_file_sha256": "864762d2e34cac09c89b9c03732f613a1027220bdd09fd42668283bf1ecfaf80",
+  "root_keys_sha256": "974aaaa9b3946950895e9d528ec57f33f74dc829cd4e122d707af76e70dff257",
+  "source": "preflight evidence (not an actual candidate check)",
+  "summary": {
+    "bytes": 8745648,
+    "causes": {
+      "emitted-stop": 7350,
+      "policy-gated": 5,
+      "wrong-parent": 2
+    },
+    "cuts": 7357,
+    "domain": {
+      "data": 97,
+      "entry": 997,
+      "gap": 96,
+      "unowned": 653
+    },
+    "empty": 58,
+    "limits": {
+      "depth": 1,
+      "states": 32759
+    },
+    "max_steps": 236,
+    "max_stops": 37,
+    "over_eight": 393,
+    "paths_with_repeats": 271,
+    "post": false,
+    "sha256": "8105b8435b88743375897c4f9fa9c427b789829cef2fab853e4bfd551a3a2d88",
+    "states": 905001,
+    "truncated": 435
+  }
+}

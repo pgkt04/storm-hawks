@@ -1,0 +1,308 @@
+{
+ "schema": 1,
+ "scope": "static data only; not proof that startup ran",
+ "inputs": {
+  "client": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "functions": "d60d2f5078df36870fa1a2d9294481a1f49fd261d4bc41744ba7a2001b9c81b3",
+  "listing": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+  "listed_rows": 1422697
+ },
+ "window": [
+  "0x694f28",
+  "0x694f71"
+ ],
+ "owner": "0x694ec8",
+ "edges_into_window": [],
+ "references": {
+  "__set_app_type": {
+   "va": "0x8a451c",
+   "raw_literals": [
+    "0x694f31"
+   ],
+   "listed": [
+    [
+     "0x694f2f",
+     "CALL",
+     "read",
+     0,
+     4
+    ]
+   ]
+  },
+  "__p__fmode": {
+   "va": "0x8a4520",
+   "raw_literals": [
+    "0x694f4b"
+   ],
+   "listed": [
+    [
+     "0x694f49",
+     "CALL",
+     "read",
+     0,
+     4
+    ]
+   ]
+  },
+  "__p__commode": {
+   "va": "0x8a4524",
+   "raw_literals": [
+    "0x694f59"
+   ],
+   "listed": [
+    [
+     "0x694f57",
+     "CALL",
+     "read",
+     0,
+     4
+    ]
+   ]
+  },
+  "_adjust_fdiv": {
+   "va": "0x8a4528",
+   "raw_literals": [
+    "0x694f66"
+   ],
+   "listed": [
+    [
+     "0x694f65",
+     "MOV",
+     "read",
+     0,
+     4
+    ]
+   ]
+  },
+  "fmode source": {
+   "va": "0xa6b430",
+   "raw_literals": [
+    "0x694f51"
+   ],
+   "listed": [
+    [
+     "0x694f4f",
+     "MOV",
+     "read",
+     0,
+     4
+    ]
+   ]
+  },
+  "commode source": {
+   "va": "0xa6b42c",
+   "raw_literals": [
+    "0x694f5f"
+   ],
+   "listed": [
+    [
+     "0x694f5d",
+     "MOV",
+     "read",
+     0,
+     4
+    ]
+   ]
+  },
+  "adjust_fdiv copy": {
+   "va": "0xa74b0c",
+   "raw_literals": [
+    "0x694f6d"
+   ],
+   "listed": [
+    [
+     "0x694f6c",
+     "MOV",
+     "write",
+     0,
+     4
+    ]
+   ]
+  }
+ },
+ "calls": [
+  {
+   "pc": "0x694f2f",
+   "name": "__set_app_type",
+   "resume": "0x694f35",
+   "esp_at_call": -4,
+   "stack": [
+    [
+     "0x694f28",
+     [
+      "const",
+      2,
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "pc": "0x694f37",
+   "name": "_encode_pointer",
+   "resume": "0x694f3d",
+   "esp_at_call": -8,
+   "stack": [
+    [
+     "0x694f35",
+     [
+      "const",
+      4294967295,
+      4
+     ]
+    ],
+    [
+     "0x694f28",
+     [
+      "const",
+      2,
+      4
+     ]
+    ]
+   ]
+  },
+  {
+   "pc": "0x694f49",
+   "name": "__p__fmode",
+   "resume": "0x694f4f",
+   "esp_at_call": 0,
+   "stack": []
+  },
+  {
+   "pc": "0x694f57",
+   "name": "__p__commode",
+   "resume": "0x694f5d",
+   "esp_at_call": 0,
+   "stack": []
+  }
+ ],
+ "cleanup": [
+  [
+   "0x694f3d",
+   -8,
+   [
+    6901557,
+    [
+     "const",
+     4294967295,
+     4
+    ]
+   ]
+  ],
+  [
+   "0x694f3e",
+   -4,
+   [
+    6901544,
+    [
+     "const",
+     2,
+     4
+    ]
+   ]
+  ]
+ ],
+ "stores": [
+  [
+   "0x694f2a",
+   "image:0xa6b0e0",
+   "entry:EAX",
+   4
+  ],
+  [
+   "0x694f3f",
+   "image:0xa74b1c",
+   "ret:_encode_pointer",
+   4
+  ],
+  [
+   "0x694f44",
+   "image:0xa74b20",
+   "ret:_encode_pointer",
+   4
+  ],
+  [
+   "0x694f55",
+   "ret:__p__fmode",
+   "image:0xa6b430:4",
+   4
+  ],
+  [
+   "0x694f63",
+   "ret:__p__commode",
+   "image:0xa6b42c:4",
+   4
+  ],
+  [
+   "0x694f6c",
+   "image:0xa74b0c",
+   "deref:slot:_adjust_fdiv:4",
+   4
+  ]
+ ],
+ "result_uses": [
+  [
+   "0x694f3f",
+   "ret:_encode_pointer"
+  ],
+  [
+   "0x694f44",
+   "ret:_encode_pointer"
+  ],
+  [
+   "0x694f55",
+   "ret:__p__fmode"
+  ],
+  [
+   "0x694f63",
+   "ret:__p__commode"
+  ]
+ ],
+ "mode_consumers": [
+  {
+   "site": "0x68bdec",
+   "import": "fopen",
+   "mode": "a",
+   "consults_fmode": true
+  },
+  {
+   "site": "0x7a2745",
+   "import": "_fdopen",
+   "mode": "w",
+   "consults_fmode": true
+  },
+  {
+   "site": "0x7a279a",
+   "import": "_fdopen",
+   "mode": "r",
+   "consults_fmode": true
+  },
+  {
+   "site": "0x40aa0d",
+   "import": "fopen",
+   "mode": "w+bD",
+   "consults_fmode": false
+  }
+ ],
+ "image_cells_zero_filled": [
+  "0xa6b430",
+  "0xa6b42c",
+  "0xa74b0c"
+ ],
+ "controls_refused": {
+  "app type 1": "app-type argument",
+  "cleanup skipped": "accessor arguments",
+  "fmode and commode slots swapped": "call order",
+  "fmode and commode sources swapped": "mode cell stores",
+  "fmode store narrowed to 2 bytes": "unknown or partial value at 0x694f55",
+  "commode source narrowed to 2 bytes": "mode cell stores",
+  "fdiv load narrowed to 2 bytes": "unknown or partial value at 0x694f6a",
+  "fdiv slot replaced by commode slot": "adjust-fdiv copy",
+  "fdiv pointer copied without dereference": "adjust-fdiv copy",
+  "accessor address saved": "mode cell stores",
+  "stores through EDX left by the call": "volatile result read",
+  "__set_app_type pops its argument": "deferred argument layout",
+  "__p__fmode pops 4 bytes": "accessor arguments",
+  "__p__commode pops 4 bytes": "unbalanced stack"
+ }
+}

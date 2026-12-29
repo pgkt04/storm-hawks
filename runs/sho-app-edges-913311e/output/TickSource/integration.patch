@@ -1,0 +1,45 @@
+--- a/tools/lift/whole/program.hpp
++++ b/tools/lift/whole/program.hpp
+@@ -7,3 +7,4 @@
+ #include "command_guard.hpp"
++#include "tick_history.hpp"
+ #include "flag_pair.hpp"
+ #include "stream_words.hpp"
+@@ -49,4 +50,5 @@
+ struct Client : Machine {
+     using Machine::Machine;
+     Environment environment{};
++    tick_source::History tick{};
+     std::span<const StorageRule> storage;
+--- a/tools/lift/whole/service.hpp
++++ b/tools/lift/whole/service.hpp
+@@ -14,3 +14,3 @@
+     allocate_new, allocate_array, canonicalize_path, resource_environment, long_divide,
+-    release_new, release_array, string_search, load_cursor, register_class
++    release_new, release_array, string_search, load_cursor, register_class, time_get
+ };
+--- a/tools/lift/whole/service.cpp
++++ b/tools/lift/whole/service.cpp
+@@ -6,3 +6,4 @@
+ #include "clock_boundary.hpp"
++#include "tick_service.hpp"
+ #include "core_crt.hpp"
+ #include "control_precision.hpp"
+@@ -29,3 +30,4 @@
+     case Service::command_line:
++    case Service::time_get:
+     case Service::tick_count:
+     case Service::process_id:
+@@ -157,3 +159,12 @@
++    case Service::time_get: {
++        tick_source::require_call(m, frame);
++        const auto sample = sample_input();
++        const auto next = tick_source::prepare(frame, m.period, m.tick, sample);
++        finish();
++        m.tick = next;
++        m.environment.input = sample;
++        return;
++    }
+     case Service::startup_info:  // A constant record; no host state is involved.
+         clock_service(frame, service);
+         break;

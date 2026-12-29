@@ -1,0 +1,81 @@
+{
+  "synthetic_positive": {
+    "cases": 4,
+    "kinds": {
+      "native": 3,
+      "stop": 1
+    },
+    "stop_reasons": {
+      "call-unowned-resume": 1
+    },
+    "call_stop_reasons": {
+      "call-unowned-resume": 1
+    },
+    "stops_by_form": {
+      "CALL/call-unowned-resume": 1
+    },
+    "branches_by_literal_destination": {},
+    "bands": 2,
+    "blocks": 4,
+    "distinct_kernels": 1,
+    "ordinary_step_kernel_call_sites": 3,
+    "kernel_literal_witness": {
+      "argument_words": 0,
+      "signed_typed_source_literals": 0,
+      "other_generated_zero": 0
+    },
+    "W42_exact_kernel_bodies": 1,
+    "new_kernel_instances_of_W42_family": {}
+  },
+  "negative_controls": 48,
+  "rejected": [
+    "active registration",
+    "scope promotion",
+    "implicit merging of adjacent method",
+    "implicit merging across hole",
+    "early success before stop",
+    "stopped operand changed",
+    "stop reason changed",
+    "native retirement rewritten",
+    "native PC swapped",
+    "fallthrough owner attached",
+    "label after island",
+    "header coupling",
+    "header elevation",
+    "kernel body replaced",
+    "prototype reused across bands",
+    "hidden extra implementation",
+    "kernel call arity",
+    "extra content after kernels",
+    "foreign argument with unchanged arity",
+    "duplicate literal slots",
+    "ledger owner",
+    "ledger target",
+    "ledger CALL grant",
+    "location end",
+    "source line off by one",
+    "missing own selector",
+    "selector borrowed by empty row",
+    "width zero",
+    "boolean RAM tag",
+    "selector in ordinary varnode",
+    "coherent forged denial instead of call-unresolved-entry",
+    "coherent forged denial instead of call-thunk",
+    "coherent forged denial instead of call-unowned-resume",
+    "coherent forged denial instead of call-offline-boundary",
+    "coherent forged denial instead of offline:toy",
+    "coherent forged denial instead of not-near-direct-call",
+    "new active destination in inert JMP",
+    "manifest runtime_authority",
+    "manifest linked",
+    "manifest kinds",
+    "manifest entries",
+    "manifest files",
+    "manifest stops",
+    "manifest kernels",
+    "manifest owners",
+    "reidentified new kernel changes non-slot width",
+    "duplicate manifest field",
+    "trailing ledger fields"
+  ]
+}

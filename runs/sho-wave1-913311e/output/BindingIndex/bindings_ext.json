@@ -1,0 +1,6116 @@
+{
+ "summary": {
+  "image_sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "registrar_call_sites": 238,
+  "rejected": [],
+  "rows": 242,
+  "distinct_members": 242,
+  "duplicate_members": [],
+  "by_module_kind": {
+   "BigWorld/method": 112,
+   "BigWorld/provider": 8,
+   "BigWorld/type": 41,
+   "GUI/method": 13,
+   "GUI/type": 16,
+   "Math/method": 1,
+   "Math/type": 14,
+   "Pixie/method": 3,
+   "Pixie/type": 24,
+   "ResMgr/method": 3,
+   "ResMgr/provider": 1,
+   "ResMgr/type": 2,
+   "_BWp/method": 4
+  },
+  "script_pairs": 66,
+  "script_pairs_resolved": 65,
+  "script_sites": 387,
+  "script_sites_resolved": 386,
+  "script_unresolved": [
+   "BigWorld.FullScreenApsectRatio"
+  ],
+  "wave0_rows": 145,
+  "wave0_rows_not_reproduced": [],
+  "with_signature": 154,
+  "with_signature_or_format": 185
+ },
+ "bindings": [
+  {
+   "module": "BigWorld",
+   "member": "ActionMatcher",
+   "kind": "type",
+   "target": "0xa0dd68",
+   "registration": "0x891600",
+   "call": "0x891615",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a54b4",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "ActionMatcher",
+    "basicsize": 128,
+    "tp_new": "0x482e00",
+    "getattro": "0x480f10",
+    "setattro": "0x480f40",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "Motor",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x48208c",
+    "text": "BigWorld.ActionMatcher: Expected an entity"
+   },
+   "parse_formats": [
+    "O"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "ArmTrackerNodeInfo",
+   "kind": "type",
+   "target": "0xa0fbf8",
+   "registration": "0x894810",
+   "call": "0x894825",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a597c",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "ArmTrackerNodeInfo",
+    "basicsize": 80,
+    "tp_new": "0x539fa0",
+    "getattro": "0x53c070",
+    "setattro": "0x53c0a0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "BaseNodeInfo",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": null,
+   "parse_formats": [
+    "Ossffffffffffffif"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "AvatarDropFilter",
+   "kind": "type",
+   "target": "0xa0ed30",
+   "registration": "0x891f50",
+   "call": "0x891f65",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5620",
+   "name_source": "tp_name",
+   "direct_script_sites": 1,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "AvatarDropFilter",
+    "basicsize": 384,
+    "tp_new": "0x4a7db0",
+    "getattro": "0x4a67e0",
+    "setattro": "0x4a6810",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "AvatarFilter",
+     "Filter",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x4a6af9",
+    "text": "BigWorld.AvatarDropFilter() expects no arguments"
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "AvatarFilter",
+   "kind": "type",
+   "target": "0xa0ec60",
+   "registration": "0x891ef0",
+   "call": "0x891f05",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5614",
+   "name_source": "tp_name",
+   "direct_script_sites": 3,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "AvatarFilter",
+    "basicsize": 384,
+    "tp_new": "0x4a7da0",
+    "getattro": "0x4a67e0",
+    "setattro": "0x4a6810",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "Filter",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x4a6a58",
+    "text": "BigWorld.AvatarFilter() expects no arguments"
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "BoidsFilter",
+   "kind": "type",
+   "target": "0xa0eeb0",
+   "registration": "0x891ff0",
+   "call": "0x892005",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5630",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "BoidsFilter",
+    "basicsize": 440,
+    "tp_new": "0x4a7dc0",
+    "getattro": "0x4a6890",
+    "setattro": "0x4a68c0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "AvatarFilter",
+     "Filter",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x4a6c48",
+    "text": "BigWorld.BoidsFilter() expects no arguments"
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "Bouncer",
+   "kind": "type",
+   "target": "0xa10518",
+   "registration": "0x894e30",
+   "call": "0x894e45",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5a50",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "Bouncer",
+    "basicsize": 80,
+    "tp_new": "0x54fed0",
+    "getattro": "0x550170",
+    "setattro": "0x5501a0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "Motor",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x54f8df",
+    "text": "BigWorld.Bouncer brooks no arguments (%d given)"
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "BoxAttachment",
+   "kind": "type",
+   "target": "0xa10960",
+   "registration": "0x894fc0",
+   "call": "0x894fd5",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5a90",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "BoxAttachment",
+    "basicsize": 128,
+    "tp_new": "0x55a060",
+    "getattro": "0x55a6a0",
+    "setattro": "0x55a6d0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyAttachment",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x559fef",
+    "text": "BigWorld.BoxAttachment brooks no arguments (%d given)"
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "CursorCamera",
+   "kind": "type",
+   "target": "0xa53d00",
+   "registration": "0x89ca90",
+   "call": "0x89caa5",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a68b4",
+   "name_source": "tp_name",
+   "direct_script_sites": 4,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "CursorCamera",
+    "basicsize": 320,
+    "tp_new": "0x8259b0",
+    "getattro": "0x825f30",
+    "setattro": "0x825f60",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "BaseCamera",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "DiffDirProvider",
+   "kind": "type",
+   "target": "0xa0e450",
+   "registration": "0x891b30",
+   "call": "0x891b45",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5580",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "DiffDirProvider",
+    "basicsize": 20,
+    "tp_new": "0x494290",
+    "getattro": "0x6c3bc0",
+    "setattro": "0x4931d0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "MatrixProvider",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "DumbFilter",
+   "kind": "type",
+   "target": "0xa0eba0",
+   "registration": "0x891ea0",
+   "call": "0x891eb5",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a560c",
+   "name_source": "tp_name",
+   "direct_script_sites": 4,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "DumbFilter",
+    "basicsize": 48,
+    "tp_new": "0x4a2130",
+    "getattro": "0x4a6860",
+    "setattro": "0x4a6790",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "Filter",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x4a1c38",
+    "text": "BigWorld.DumbFilter() expects no arguments"
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "Entity",
+   "kind": "type",
+   "target": "0xa0e808",
+   "registration": "0x44cc8f",
+   "call": "0x44cca4",
+   "registrar": "0x6df800",
+   "crt_slot": null,
+   "name_source": "direct_setattr",
+   "direct_script_sites": 16,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "Entity",
+    "basicsize": 264,
+    "tp_new": null,
+    "getattro": "0x49c570",
+    "setattro": "0x49c590",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": true,
+    "base_chain": [
+     "PyObjectPlus"
+    ]
+   }
+  },
+  {
+   "module": "BigWorld",
+   "member": "EntityDirProvider",
+   "kind": "type",
+   "target": "0xa0e390",
+   "registration": "0x891ae0",
+   "call": "0x891af5",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5578",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "EntityDirProvider",
+    "basicsize": 24,
+    "tp_new": "0x4947a0",
+    "getattro": "0x6c3bc0",
+    "setattro": "0x4931d0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "MatrixProvider",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": null,
+   "parse_formats": [
+    "Oii"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "FlexiCam",
+   "kind": "type",
+   "target": "0xa53c38",
+   "registration": "0x89c9c0",
+   "call": "0x89c9d5",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a689c",
+   "name_source": "tp_name",
+   "direct_script_sites": 1,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "FlexiCam",
+    "basicsize": 272,
+    "tp_new": "0x822e00",
+    "getattro": "0x8234c0",
+    "setattro": "0x8234f0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "BaseCamera",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "FootTrigger",
+   "kind": "type",
+   "target": "0xa0f968",
+   "registration": "0x8946b0",
+   "call": "0x8946c4",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5950",
+   "name_source": "literal",
+   "direct_script_sites": 3,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "FootTrigger",
+    "basicsize": 96,
+    "tp_new": "0x5322a0",
+    "getattro": "0x5330c0",
+    "setattro": "0x5330f0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyAttachment",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x5323bd",
+    "min": 0,
+    "max": 2,
+    "types": [
+     "bool",
+     "std::string"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "FreeCamera",
+   "kind": "type",
+   "target": "0xa53df8",
+   "registration": "0x89cae0",
+   "call": "0x89caf5",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a68bc",
+   "name_source": "tp_name",
+   "direct_script_sites": 1,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "FreeCamera",
+    "basicsize": 176,
+    "tp_new": "0x827450",
+    "getattro": "0x8279d0",
+    "setattro": "0x827a00",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "BaseCamera",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "Homer",
+   "kind": "type",
+   "target": "0xa10450",
+   "registration": "0x894d60",
+   "call": "0x894d75",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5a38",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "Homer",
+    "basicsize": 76,
+    "tp_new": "0x54df70",
+    "getattro": "0x54e4f0",
+    "setattro": "0x54e520",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "Motor",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x54de3f",
+    "text": "BigWorld.Homer brooks no arguments (%d given)"
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "LatencyInfo",
+   "kind": "type",
+   "target": "0xa0d4b0",
+   "registration": "0x88f900",
+   "call": "0x88f914",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a4f30",
+   "name_source": "literal",
+   "direct_script_sites": 1,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "LatencyInfo",
+    "basicsize": 12,
+    "tp_new": "0x43e1b0",
+    "getattro": "0x6c3bc0",
+    "setattro": "0x65c270",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "Vector4Provider",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "LinearHomer",
+   "kind": "type",
+   "target": "0xa107d0",
+   "registration": "0x894f20",
+   "call": "0x894f35",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5a80",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "LinearHomer",
+    "basicsize": 176,
+    "tp_new": "0x5568b0",
+    "getattro": "0x556e30",
+    "setattro": "0x556e60",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "Motor",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x55676f",
+    "text": "BigWorld.LinearHomer brooks no arguments (%d given)"
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "Model",
+   "kind": "type",
+   "target": "0xa0f7b0",
+   "registration": "0x894420",
+   "call": "0x894434",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a58d8",
+   "name_source": "literal",
+   "direct_script_sites": 14,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyModel",
+    "basicsize": 512,
+    "tp_new": "0x530d30",
+    "getattro": "0x52fb20",
+    "setattro": "0x530ce0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyAttachment",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x530562",
+    "text": "Model(): expected a number (>0) of strings"
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "Orbitor",
+   "kind": "type",
+   "target": "0xa10898",
+   "registration": "0x894f70",
+   "call": "0x894f85",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5a88",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "Orbitor",
+    "basicsize": 80,
+    "tp_new": "0x5584c0",
+    "getattro": "0x558a40",
+    "setattro": "0x558a70",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "Motor",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x55838f",
+    "text": "BigWorld.Orbitor brooks no arguments (%d given)"
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "OrthogonalNodeInfo",
+   "kind": "type",
+   "target": "0xa0fcb8",
+   "registration": "0x894860",
+   "call": "0x894875",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5984",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "OrthogonalNodeInfo",
+    "basicsize": 56,
+    "tp_new": "0x539fb0",
+    "getattro": "0x53c0f0",
+    "setattro": "0x53c120",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "BaseNodeInfo",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x538775",
+    "text": "OrthogonalNodeInfo() expects a PyModel as the first argument"
+   },
+   "parse_formats": [
+    "Osssffffiif"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "Oscillator",
+   "kind": "type",
+   "target": "0xa102b8",
+   "registration": "0x894cc0",
+   "call": "0x894cd5",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5a28",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "Oscillator",
+    "basicsize": 32,
+    "tp_new": "0x54b1c0",
+    "getattro": "0x54c490",
+    "setattro": "0x54c4c0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "Motor",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "Oscillator2",
+   "kind": "type",
+   "target": "0xa10378",
+   "registration": "0x894d10",
+   "call": "0x894d25",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5a30",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "Oscillator2",
+    "basicsize": 32,
+    "tp_new": "0x54b1d0",
+    "getattro": "0x54c510",
+    "setattro": "0x54c540",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "Oscillator",
+     "Motor",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "PatrolPath",
+   "kind": "type",
+   "target": "0xa13b28",
+   "registration": "0x898a00",
+   "call": "0x898a15",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a623c",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PatrolPath",
+    "basicsize": 12,
+    "tp_new": "0x688cc0",
+    "getattro": "0x68a100",
+    "setattro": "0x64e740",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x6888f6",
+    "text": "PatrolPath: Argument parsing error: Expected a graph ID (string)"
+   },
+   "parse_formats": [
+    "s"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "PlayerAvatarFilter",
+   "kind": "type",
+   "target": "0xa0edf0",
+   "registration": "0x891fa0",
+   "call": "0x891fb5",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5628",
+   "name_source": "tp_name",
+   "direct_script_sites": 3,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PlayerAvatarFilter",
+    "basicsize": 56,
+    "tp_new": "0x4a1a20",
+    "getattro": "0x4a6860",
+    "setattro": "0x4a6790",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "Filter",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x4a13c8",
+    "text": "BigWorld.PlayerAvatarFilter() expects no arguments"
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "PlayerMatrix",
+   "kind": "type",
+   "target": "0xa0d3b8",
+   "registration": "0x88f7a0",
+   "call": "0x88f7b4",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a4ef0",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PlayerMProv",
+    "basicsize": 12,
+    "tp_new": "0x43b5e0",
+    "getattro": "0x6c3bc0",
+    "setattro": "0x4931d0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "MatrixProvider",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "Propellor",
+   "kind": "type",
+   "target": "0xa10640",
+   "registration": "0x894e80",
+   "call": "0x894e95",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5a70",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "Propellor",
+    "basicsize": 68,
+    "tp_new": "0x553880",
+    "getattro": "0x553e00",
+    "setattro": "0x553e30",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "Motor",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x553819",
+    "text": "BigWorld.Propellor brooks no arguments (%d given)"
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "PyChunkLight",
+   "kind": "type",
+   "target": "0xa0d920",
+   "registration": "0x891360",
+   "call": "0x891375",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5420",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyChunkLight",
+    "basicsize": 56,
+    "tp_new": "0x461bd0",
+    "getattro": "0x461730",
+    "setattro": "0x461760",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x461bef",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "PyChunkModel",
+   "kind": "type",
+   "target": "0xa0ea10",
+   "registration": "0x891e30",
+   "call": "0x891e45",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a55f8",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyChunkModel",
+    "basicsize": 16,
+    "tp_new": "0x4a04b0",
+    "getattro": "0x49fc60",
+    "setattro": "0x64e6d0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x4a0488",
+    "text": "PyChunkModel(): Expected a model name, a space ID and a matrix provider"
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "PyChunkSpotLight",
+   "kind": "type",
+   "target": "0xa0d848",
+   "registration": "0x891300",
+   "call": "0x891315",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5414",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyChunkSpotLight",
+    "basicsize": 56,
+    "tp_new": "0x45fa90",
+    "getattro": "0x45f600",
+    "setattro": "0x45f630",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x45faaf",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "PyModelObstacle",
+   "kind": "type",
+   "target": "0xa100c8",
+   "registration": "0x894b80",
+   "call": "0x894b95",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a59e0",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyModelObstacle",
+    "basicsize": 88,
+    "tp_new": "0x548590",
+    "getattro": "0x546560",
+    "setattro": "0x546d60",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x548425",
+    "text": "PyModelObstacle() expects some model names optionally followed by a MatrixProvider and a boolean dynamic flag"
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "PyModelRenderer",
+   "kind": "type",
+   "target": "0xa101c0",
+   "registration": "0x894c50",
+   "call": "0x894c65",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a59f8",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyModelRenderer",
+    "basicsize": 100,
+    "tp_new": "0x54ade0",
+    "getattro": "0x549bc0",
+    "setattro": "0x549bf0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x54ad48",
+    "text": "BigWorld.PyModelRenderer() expects width and height integer arguments"
+   },
+   "parse_formats": [
+    "ii"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "PyMorphControl",
+   "kind": "type",
+   "target": "0xa0ff18",
+   "registration": "0x894900",
+   "call": "0x894915",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5994",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyMorphControl",
+    "basicsize": 76,
+    "tp_new": "0x540770",
+    "getattro": "0x53ff80",
+    "setattro": "0x53ffb0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyFashion",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x54078f",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "PySceneRenderer",
+   "kind": "type",
+   "target": "0xa0df00",
+   "registration": "0x891800",
+   "call": "0x891815",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a54f8",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PySceneRenderer",
+    "basicsize": 104,
+    "tp_new": "0x489fb0",
+    "getattro": "0x48a570",
+    "setattro": "0x48a5a0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x489e58",
+    "text": "BigWorld.PySceneRenderer() expects width and height integer arguments"
+   },
+   "parse_formats": [
+    "ii"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "PyTextureProvider",
+   "kind": "type",
+   "target": "0xa14290",
+   "registration": "0x8991d0",
+   "call": "0x8991e5",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a62e4",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyTextureProvider",
+    "basicsize": 20,
+    "tp_new": "0x6a99b0",
+    "getattro": "0x6ab5a0",
+    "setattro": "0x6ab5d0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x6a93bc",
+    "text": "BigWorld.PyTextureProvider() expects a string texture name argument"
+   },
+   "parse_formats": [
+    "s"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "ScanDirProvider",
+   "kind": "type",
+   "target": "0xa0e510",
+   "registration": "0x891b80",
+   "call": "0x891b95",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5588",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "ScanDirProvider",
+    "basicsize": 32,
+    "tp_new": "0x494470",
+    "getattro": "0x6c3bc0",
+    "setattro": "0x4931d0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "MatrixProvider",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": null,
+   "parse_formats": [
+    "ff|fO"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "Servo",
+   "kind": "type",
+   "target": "0xa10708",
+   "registration": "0x894ed0",
+   "call": "0x894ee5",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5a78",
+   "name_source": "tp_name",
+   "direct_script_sites": 1,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "Servo",
+    "basicsize": 20,
+    "tp_new": "0x554d50",
+    "getattro": "0x5552d0",
+    "setattro": "0x555300",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "Motor",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": null,
+   "parse_formats": [
+    "O"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "SkeletonCollider",
+   "kind": "type",
+   "target": "0xa10a28",
+   "registration": "0x895050",
+   "call": "0x895065",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5aa0",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "SkeletonCollider",
+    "basicsize": 52,
+    "tp_new": "0x55d080",
+    "getattro": "0x55c680",
+    "setattro": "0x55c6a0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x55d01f",
+    "text": "BigWorld.SkeletonCollider brooks no arguments (%d given)"
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "Splodge",
+   "kind": "type",
+   "target": "0xa0ffe0",
+   "registration": "0x894a70",
+   "call": "0x894a84",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a59bc",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PySplodge",
+    "basicsize": 40,
+    "tp_new": "0x540ed0",
+    "getattro": "0x541970",
+    "setattro": "0x5419a0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyAttachment",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": null,
+   "parse_formats": [
+    "fff"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "Tracker",
+   "kind": "type",
+   "target": "0xa0fe38",
+   "registration": "0x8948b0",
+   "call": "0x8948c5",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a598c",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "Tracker",
+    "basicsize": 88,
+    "tp_new": "0x53a080",
+    "getattro": "0x53c170",
+    "setattro": "0x53c1a0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyFashion",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x53a182",
+    "min": 0,
+    "max": 1,
+    "types": [
+     "SmartPointer<PyObject>"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "TrackerNodeInfo",
+   "kind": "type",
+   "target": "0xa0fb38",
+   "registration": "0x8947c0",
+   "call": "0x8947d5",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5974",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "TrackerNodeInfo",
+    "basicsize": 64,
+    "tp_new": "0x53f2a0",
+    "getattro": "0x53c040",
+    "setattro": "0x53bff0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "BaseNodeInfo",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x53eeb5",
+    "text": "TrackerNodeInfo() expects: (string, float) pair in the secondaryNodesList"
+   },
+   "parse_formats": [
+    "OsO!sfffff"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "addAlwaysUpdateModel",
+   "kind": "method",
+   "target": "0x42ff00",
+   "registration": "0x88f280",
+   "call": "0x88f294",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4b20",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x430013",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "PyModelPtr"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "addDecal",
+   "kind": "method",
+   "target": "0x560850",
+   "registration": "0x895270",
+   "call": "0x895284",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5ac8",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x560953",
+    "min": 4,
+    "max": 4,
+    "types": [
+     "Vector3",
+     "Vector3",
+     "float",
+     "int"
+    ]
+   },
+   "parse_formats": [
+    "fff"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "addFogEmitter",
+   "kind": "method",
+   "target": "0x518cf0",
+   "registration": "0x893e80",
+   "call": "0x893e94",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5858",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": [
+    "(fff)fffii"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "addMat",
+   "kind": "method",
+   "target": "0x491c70",
+   "registration": "0x891a10",
+   "call": "0x891a24",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5550",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x491e64",
+    "min": 2,
+    "max": 3,
+    "types": [
+     "MatrixProviderPtr",
+     "SmartPointer<PyObject>",
+     "MatrixProviderPtr"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "addPot",
+   "kind": "method",
+   "target": "0x491a50",
+   "registration": "0x8919b0",
+   "call": "0x8919c4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5548",
+   "name_source": "literal",
+   "direct_script_sites": 4,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x491c47",
+    "min": 3,
+    "max": 3,
+    "types": [
+     "MatrixProviderPtr",
+     "float",
+     "SmartPointer<PyObject>"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "addShadowEntity",
+   "kind": "method",
+   "target": "0x441880",
+   "registration": "0x88f990",
+   "call": "0x88f9a4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4f58",
+   "name_source": "literal",
+   "direct_script_sites": 1,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x441992",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "EntityPtr"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "addSpaceGeometryMapping",
+   "kind": "method",
+   "target": "0x44e510",
+   "registration": "0x88fcc0",
+   "call": "0x88fcd4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4fc4",
+   "name_source": "literal",
+   "direct_script_sites": 4,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44e658",
+    "min": 3,
+    "max": 3,
+    "types": [
+     "SpaceID",
+     "MatrixProviderPtr",
+     "std::string"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "addTextureFeed",
+   "kind": "method",
+   "target": "0x4e4ac0",
+   "registration": "0x892d10",
+   "call": "0x892d24",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5760",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x4e4beb",
+    "min": 2,
+    "max": 2,
+    "types": [
+     "std::string",
+     "PyTextureProviderPtr"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "addWatcher",
+   "kind": "method",
+   "target": "0x6f7690",
+   "registration": "0x898b90",
+   "call": "0x898ba4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a6268",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "allEntities",
+   "kind": "provider",
+   "target": "0x48b010",
+   "registration": "0x8918b0",
+   "call": "0x8918c4",
+   "registrar": "0x65a6f0",
+   "crt_slot": "0x8a5510",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "provides": {
+    "type": "0xa0e000",
+    "tp_name": "PyEntities",
+    "site": "0x48b04d",
+    "callable": false,
+    "mapping": true
+   }
+  },
+  {
+   "module": "BigWorld",
+   "member": "axisDirection",
+   "kind": "method",
+   "target": "0x6521a0",
+   "registration": "0x8980c0",
+   "call": "0x8980d4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5e74",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": [
+    "i"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "cachedEntities",
+   "kind": "provider",
+   "target": "0x48af90",
+   "registration": "0x891880",
+   "call": "0x891894",
+   "registrar": "0x65a6f0",
+   "crt_slot": "0x8a550c",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "provides": {
+    "type": "0xa0e000",
+    "tp_name": "PyEntities",
+    "site": "0x48afd0",
+    "callable": false,
+    "mapping": true
+   }
+  },
+  {
+   "module": "BigWorld",
+   "member": "callback",
+   "kind": "method",
+   "target": "0x450750",
+   "registration": "0x890040",
+   "call": "0x890054",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5014",
+   "name_source": "literal",
+   "direct_script_sites": 43,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": [
+    "dO"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "camera",
+   "kind": "method",
+   "target": "0x464780",
+   "registration": "0x891460",
+   "call": "0x891474",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a543c",
+   "name_source": "literal",
+   "direct_script_sites": 9,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x464880",
+    "min": 0,
+    "max": 1,
+    "types": [
+     "BaseCameraPtr"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "cameraSpaceID",
+   "kind": "method",
+   "target": "0x44e140",
+   "registration": "0x88fc20",
+   "call": "0x88fc34",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4fb4",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44e199",
+    "min": 0,
+    "max": 1,
+    "types": [
+     "SpaceID"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "cameraSpeed",
+   "kind": "provider",
+   "target": "0x469b70",
+   "registration": "0x891410",
+   "call": "0x891424",
+   "registrar": "0x65a6f0",
+   "crt_slot": "0x8a5434",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "provides": {
+    "type": "0xa0db78",
+    "tp_name": "CameraSpeed",
+    "site": "0x469b34",
+    "callable": false,
+    "mapping": false
+   }
+  },
+  {
+   "module": "BigWorld",
+   "member": "cancelCallback",
+   "kind": "method",
+   "target": "0x44ff10",
+   "registration": "0x890070",
+   "call": "0x890084",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5018",
+   "name_source": "literal",
+   "direct_script_sites": 6,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": [
+    "i"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "cancelFlyThrough",
+   "kind": "method",
+   "target": "0x496760",
+   "registration": "0x891c50",
+   "call": "0x891c64",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a55ac",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "changeFullScreenAspectRatio",
+   "kind": "method",
+   "target": "0x44d480",
+   "registration": "0x88ff60",
+   "call": "0x88ff74",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4ffc",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44d509",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "float"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "changeVideoMode",
+   "kind": "method",
+   "target": "0x44d1f0",
+   "registration": "0x88fe10",
+   "call": "0x88fe24",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4fe0",
+   "name_source": "literal",
+   "direct_script_sites": 4,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44d28e",
+    "min": 2,
+    "max": 2,
+    "types": [
+     "int",
+     "bool"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "chunkInhabitant",
+   "kind": "method",
+   "target": "0x4889d0",
+   "registration": "0x891730",
+   "call": "0x891744",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a54e4",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x488b25",
+    "min": 2,
+    "max": 3,
+    "types": [
+     "std::string",
+     "std::string",
+     "SpaceID"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "chunkTransform",
+   "kind": "method",
+   "target": "0x485a10",
+   "registration": "0x891790",
+   "call": "0x8917a4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a54ec",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x485b24",
+    "min": 1,
+    "max": 2,
+    "types": [
+     "std::string",
+     "SpaceID"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "clearDecals",
+   "kind": "method",
+   "target": "0x55e010",
+   "registration": "0x8952d0",
+   "call": "0x8952e4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5ad0",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x55e041",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "clearSpace",
+   "kind": "method",
+   "target": "0x44e930",
+   "registration": "0x88fd20",
+   "call": "0x88fd34",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4fcc",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44e992",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "SpaceID"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "collide",
+   "kind": "method",
+   "target": "0x44deb0",
+   "registration": "0x88fbc0",
+   "call": "0x88fbd4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4fac",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44df66",
+    "min": 3,
+    "max": 3,
+    "types": [
+     "SpaceID",
+     "Vector3",
+     "Vector3"
+    ]
+   },
+   "parse_formats": [
+    "fff"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "commitPendingGraphicsSettings",
+   "kind": "method",
+   "target": "0x6880e0",
+   "registration": "0x8988f0",
+   "call": "0x898904",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a6224",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x68810c",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "connect",
+   "kind": "method",
+   "target": "0x43f0d0",
+   "registration": "0x88f820",
+   "call": "0x88f834",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4f1c",
+   "name_source": "literal",
+   "direct_script_sites": 1,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x43f2a6",
+    "min": 3,
+    "max": 3,
+    "types": [
+     "std::string",
+     "SmartPointer<PyObject>",
+     "SmartPointer<PyObject>"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "connectedEntity",
+   "kind": "method",
+   "target": "0x44c570",
+   "registration": "0x890250",
+   "call": "0x890264",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5044",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44c5bf",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "controlEntity",
+   "kind": "method",
+   "target": "0x49a3d0",
+   "registration": "0x891dc0",
+   "call": "0x891dd4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a55c4",
+   "name_source": "literal",
+   "direct_script_sites": 3,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x49a53d",
+    "min": 2,
+    "max": 2,
+    "types": [
+     "SmartPointer<Entity>",
+     "bool"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "createEntity",
+   "kind": "method",
+   "target": "0x44b560",
+   "registration": "0x88fa20",
+   "call": "0x88fa34",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4f78",
+   "name_source": "literal",
+   "direct_script_sites": 7,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": [
+    "sii(fff)(fff)O!"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "createSpace",
+   "kind": "method",
+   "target": "0x4512c0",
+   "registration": "0x88fc60",
+   "call": "0x88fc74",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4fbc",
+   "name_source": "literal",
+   "direct_script_sites": 4,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x4512e9",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "createTranslationOverrideAnim",
+   "kind": "method",
+   "target": "0x450130",
+   "registration": "0x890130",
+   "call": "0x890144",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a502c",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x450337",
+    "min": 4,
+    "max": 4,
+    "types": [
+     "std::string",
+     "std::string",
+     "MyFunkySequence",
+     "std::string"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "darkenConsoleBackground",
+   "kind": "method",
+   "target": "0x4aff50",
+   "registration": "0x892100",
+   "call": "0x892114",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5688",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "message",
+    "site": "0x4aff20",
+    "text": "BigWorld.darkenConsoleBackground: Argument parsing error: Expected a boolean"
+   },
+   "parse_formats": [
+    "b"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "dcursor",
+   "kind": "method",
+   "target": "0x81a310",
+   "registration": "0x89c8b0",
+   "call": "0x89c8c4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a687c",
+   "name_source": "literal",
+   "direct_script_sites": 6,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "debugAQ",
+   "kind": "method",
+   "target": "0x52b220",
+   "registration": "0x8944e0",
+   "call": "0x8944f4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a58f0",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x52b32e",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "SmartPointer<PyModel>"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "decalTextureIndex",
+   "kind": "method",
+   "target": "0x55e9b0",
+   "registration": "0x8952a0",
+   "call": "0x8952b4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5acc",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x55ea76",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "std::string"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "delAlwaysUpdateModel",
+   "kind": "method",
+   "target": "0x42bf10",
+   "registration": "0x88f2b0",
+   "call": "0x88f2c4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4b24",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x42c023",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "PyModelPtr"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "delFogEmitter",
+   "kind": "method",
+   "target": "0x518bb0",
+   "registration": "0x893eb0",
+   "call": "0x893ec4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a585c",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": [
+    "i"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "delMat",
+   "kind": "method",
+   "target": "0x4912d0",
+   "registration": "0x891a40",
+   "call": "0x891a54",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5554",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x491332",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "uint32"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "delPot",
+   "kind": "method",
+   "target": "0x491260",
+   "registration": "0x8919e0",
+   "call": "0x8919f4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a554c",
+   "name_source": "literal",
+   "direct_script_sites": 4,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x4912c2",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "uint32"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "delShadowEntity",
+   "kind": "method",
+   "target": "0x441a20",
+   "registration": "0x88f9c0",
+   "call": "0x88f9d4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4f5c",
+   "name_source": "literal",
+   "direct_script_sites": 1,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x441b32",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "EntityPtr"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "delSpaceGeometryMapping",
+   "kind": "method",
+   "target": "0x44e7e0",
+   "registration": "0x88fcf0",
+   "call": "0x88fd04",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4fc8",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44e874",
+    "min": 2,
+    "max": 2,
+    "types": [
+     "SpaceID",
+     "uint32"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "delTextureFeed",
+   "kind": "method",
+   "target": "0x4e44b0",
+   "registration": "0x892d40",
+   "call": "0x892d54",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5764",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x4e4572",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "std::string"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "destroyEntity",
+   "kind": "method",
+   "target": "0x44b640",
+   "registration": "0x88fa50",
+   "call": "0x88fa64",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4f7c",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": [
+    "i"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "disconnect",
+   "kind": "method",
+   "target": "0x43f310",
+   "registration": "0x88f850",
+   "call": "0x88f864",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4f20",
+   "name_source": "literal",
+   "direct_script_sites": 2,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x43f33c",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "dumpMemCounters",
+   "kind": "method",
+   "target": "0x420310",
+   "registration": "0x88f4c0",
+   "call": "0x88f4d4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4b5c",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x420337",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "dumpRefs",
+   "kind": "method",
+   "target": "0x451b30",
+   "registration": "0x8902b0",
+   "call": "0x8902c4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a504c",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x451b5c",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "entities",
+   "kind": "provider",
+   "target": "0x48af10",
+   "registration": "0x891850",
+   "call": "0x891864",
+   "registrar": "0x65a6f0",
+   "crt_slot": "0x8a5508",
+   "name_source": "literal",
+   "direct_script_sites": 18,
+   "in_wave0": true,
+   "provides": {
+    "type": "0xa0e000",
+    "tp_name": "PyEntities",
+    "site": "0x48af50",
+    "callable": false,
+    "mapping": true
+   }
+  },
+  {
+   "module": "BigWorld",
+   "member": "entity",
+   "kind": "method",
+   "target": "0x44b190",
+   "registration": "0x88f9f0",
+   "call": "0x88fa04",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4f74",
+   "name_source": "literal",
+   "direct_script_sites": 1,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": [
+    "i|i"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "fetchModel",
+   "kind": "method",
+   "target": "0x531540",
+   "registration": "0x894450",
+   "call": "0x894464",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a58dc",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "message",
+    "site": "0x5314b3",
+    "text": "fetchModel(): Argument %d is not a string"
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "findChunkFromPoint",
+   "kind": "method",
+   "target": "0x485c40",
+   "registration": "0x891760",
+   "call": "0x891774",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a54e8",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x485cd7",
+    "min": 1,
+    "max": 2,
+    "types": [
+     "Vector3",
+     "SpaceID"
+    ]
+   },
+   "parse_formats": [
+    "fff"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "findDropPoint",
+   "kind": "method",
+   "target": "0x44dbb0",
+   "registration": "0x88fb90",
+   "call": "0x88fba4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4fa8",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44dc33",
+    "min": 2,
+    "max": 2,
+    "types": [
+     "SpaceID",
+     "Vector3"
+    ]
+   },
+   "parse_formats": [
+    "fff"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "flashBangAnimation",
+   "kind": "method",
+   "target": "0x42fd60",
+   "registration": "0x88f220",
+   "call": "0x88f234",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4b18",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x42fe73",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "Vector4ProviderPtr"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "floraReset",
+   "kind": "method",
+   "target": "0x4d94e0",
+   "registration": "0x892c00",
+   "call": "0x892c14",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5750",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x4d950c",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "floraVBSize",
+   "kind": "method",
+   "target": "0x4d9520",
+   "registration": "0x892c30",
+   "call": "0x892c44",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5754",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x4d9582",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "uint32"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "getMaterialKinds",
+   "kind": "method",
+   "target": "0x6884f0",
+   "registration": "0x8989b0",
+   "call": "0x8989c4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a6234",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x68850f",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "getSimple",
+   "kind": "method",
+   "target": "0x814e20",
+   "registration": "0x89c750",
+   "call": "0x89c764",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a6858",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": [
+    "s"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "getSound",
+   "kind": "method",
+   "target": "0x814e20",
+   "registration": "0x89c720",
+   "call": "0x89c734",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a6854",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": [
+    "s"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "getTextureFeed",
+   "kind": "method",
+   "target": "0x4e3c90",
+   "registration": "0x892d70",
+   "call": "0x892d84",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5768",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x4e3d9e",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "std::string"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "graphicsSettings",
+   "kind": "method",
+   "target": "0x688360",
+   "registration": "0x898890",
+   "call": "0x8988a4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a621c",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x68837f",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "graphicsSettingsNeedRestart",
+   "kind": "method",
+   "target": "0x688160",
+   "registration": "0x898950",
+   "call": "0x898964",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a622c",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x688191",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "hasPendingGraphicsSettings",
+   "kind": "method",
+   "target": "0x688120",
+   "registration": "0x898920",
+   "call": "0x898934",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a6228",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x688151",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "isKeyDown",
+   "kind": "method",
+   "target": "0x652000",
+   "registration": "0x898030",
+   "call": "0x898044",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5e68",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": [
+    "i"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "isVideoVSync",
+   "kind": "method",
+   "target": "0x44d2a0",
+   "registration": "0x88fe40",
+   "call": "0x88fe54",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4fe4",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44d2e9",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "isVideoWindowed",
+   "kind": "method",
+   "target": "0x44d430",
+   "registration": "0x88fed0",
+   "call": "0x88fee4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4ff0",
+   "name_source": "literal",
+   "direct_script_sites": 1,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44d476",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "keyToString",
+   "kind": "method",
+   "target": "0x652140",
+   "registration": "0x898090",
+   "call": "0x8980a4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5e70",
+   "name_source": "literal",
+   "direct_script_sites": 5,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": [
+    "i"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "listVideoModes",
+   "kind": "method",
+   "target": "0x44fdf0",
+   "registration": "0x88fde0",
+   "call": "0x88fdf4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4fdc",
+   "name_source": "literal",
+   "direct_script_sites": 1,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44fe0f",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "loadSoundGroup",
+   "kind": "method",
+   "target": "0x814ef0",
+   "registration": "0x89c780",
+   "call": "0x89c794",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a685c",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": [
+    "s"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "memUsed",
+   "kind": "method",
+   "target": "0x44cea0",
+   "registration": "0x890160",
+   "call": "0x890174",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5030",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44cec9",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "noPartialLocks",
+   "kind": "method",
+   "target": "0x46a280",
+   "registration": "0x8914e0",
+   "call": "0x8914f4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5480",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": [
+    "i"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "platform",
+   "kind": "provider",
+   "target": "0x420660",
+   "registration": "0x88f660",
+   "call": "0x88f674",
+   "registrar": "0x65a6f0",
+   "crt_slot": "0x8a4b7c",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "provides": null
+  },
+  {
+   "module": "BigWorld",
+   "member": "playMovie",
+   "kind": "method",
+   "target": "0x420630",
+   "registration": "0x88f5d0",
+   "call": "0x88f5e4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4b70",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x420657",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "playSimple",
+   "kind": "method",
+   "target": "0x814d30",
+   "registration": "0x89c6c0",
+   "call": "0x89c6d4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a684c",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": [
+    "s"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "playSound",
+   "kind": "method",
+   "target": "0x814d30",
+   "registration": "0x89c690",
+   "call": "0x89c6a4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a6848",
+   "name_source": "literal",
+   "direct_script_sites": 3,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": [
+    "s"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "playUISound",
+   "kind": "method",
+   "target": "0x814d30",
+   "registration": "0x89c6f0",
+   "call": "0x89c704",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a6850",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": [
+    "s"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "player",
+   "kind": "method",
+   "target": "0x43d430",
+   "registration": "0x88f750",
+   "call": "0x88f764",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4ee8",
+   "name_source": "literal",
+   "direct_script_sites": 119,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "playerDead",
+   "kind": "method",
+   "target": "0x43d550",
+   "registration": "0x88f7d0",
+   "call": "0x88f7e4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4ef4",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x43d5ba",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "bool"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "probe",
+   "kind": "method",
+   "target": "0x43f440",
+   "registration": "0x88f8b0",
+   "call": "0x88f8c4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4f28",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x43f56a",
+    "min": 2,
+    "max": 2,
+    "types": [
+     "std::string",
+     "SmartPointer<PyObject>"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "projection",
+   "kind": "method",
+   "target": "0x4627a0",
+   "registration": "0x891490",
+   "call": "0x8914a4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5440",
+   "name_source": "literal",
+   "direct_script_sites": 5,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x4627cd",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "quit",
+   "kind": "method",
+   "target": "0x4205e0",
+   "registration": "0x88f5a0",
+   "call": "0x88f5b4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4b6c",
+   "name_source": "literal",
+   "direct_script_sites": 4,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "releaseSpace",
+   "kind": "method",
+   "target": "0x450b30",
+   "registration": "0x88fc90",
+   "call": "0x88fca4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4fc0",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x450b92",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "SpaceID"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "reloadTextures",
+   "kind": "method",
+   "target": "0x44c3d0",
+   "registration": "0x88fd80",
+   "call": "0x88fd94",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4fd4",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44c403",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "removeFlashBangAnimation",
+   "kind": "method",
+   "target": "0x42bd40",
+   "registration": "0x88f250",
+   "call": "0x88f264",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4b1c",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x42be53",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "Vector4ProviderPtr"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "resUpdateInstallAndRelaunch",
+   "kind": "method",
+   "target": "0x477bb0",
+   "registration": "0x891560",
+   "call": "0x891574",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a549c",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "resetEntityManager",
+   "kind": "method",
+   "target": "0x44c390",
+   "registration": "0x88fbf0",
+   "call": "0x88fc04",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4fb0",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44c3c3",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "resizeWindow",
+   "kind": "method",
+   "target": "0x44ca50",
+   "registration": "0x88ff00",
+   "call": "0x88ff14",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4ff4",
+   "name_source": "literal",
+   "direct_script_sites": 4,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44cb0b",
+    "min": 2,
+    "max": 2,
+    "types": [
+     "int",
+     "int"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "restartGame",
+   "kind": "method",
+   "target": "0x44c410",
+   "registration": "0x88fdb0",
+   "call": "0x88fdc4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4fd8",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44c444",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "roolbackPendingGraphicsSettings",
+   "kind": "method",
+   "target": "0x6881a0",
+   "registration": "0x898980",
+   "call": "0x898994",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a6230",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x6881cc",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "rumble",
+   "kind": "method",
+   "target": "0x6521b0",
+   "registration": "0x8980f0",
+   "call": "0x898104",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5e78",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "runFlyThrough",
+   "kind": "method",
+   "target": "0x496740",
+   "registration": "0x891c20",
+   "call": "0x891c34",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a55a8",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "runProfiler",
+   "kind": "method",
+   "target": "0x496780",
+   "registration": "0x891c80",
+   "call": "0x891c94",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a55b0",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "savePreferences",
+   "kind": "method",
+   "target": "0x44c5d0",
+   "registration": "0x890280",
+   "call": "0x890294",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5048",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44c607",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "screenHeight",
+   "kind": "method",
+   "target": "0x44cf20",
+   "registration": "0x8901c0",
+   "call": "0x8901d4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5038",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44cf54",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "screenShot",
+   "kind": "method",
+   "target": "0x44d070",
+   "registration": "0x890220",
+   "call": "0x890234",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5040",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44d09c",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "screenSize",
+   "kind": "method",
+   "target": "0x44cfd0",
+   "registration": "0x8901f0",
+   "call": "0x890204",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a503c",
+   "name_source": "literal",
+   "direct_script_sites": 7,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44cfef",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "screenWidth",
+   "kind": "method",
+   "target": "0x44cee0",
+   "registration": "0x890190",
+   "call": "0x8901a4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5034",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44cf14",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "selectBloomPreset",
+   "kind": "method",
+   "target": "0x41fcd0",
+   "registration": "0x88f300",
+   "call": "0x88f314",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4b2c",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x41fd2e",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "uint32"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "server",
+   "kind": "method",
+   "target": "0x43f350",
+   "registration": "0x88f880",
+   "call": "0x88f894",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4f24",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x43f399",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "serverDiscovery",
+   "kind": "provider",
+   "target": "0x48fb10",
+   "registration": "0x891920",
+   "call": "0x891934",
+   "registrar": "0x65a6f0",
+   "crt_slot": "0x8a552c",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "provides": {
+    "type": "0xa0e110",
+    "tp_name": "ServerDiscovery",
+    "site": "0x48fb4b",
+    "callable": false,
+    "mapping": false
+   }
+  },
+  {
+   "module": "BigWorld",
+   "member": "serverTime",
+   "kind": "method",
+   "target": "0x44cb70",
+   "registration": "0x88fff0",
+   "call": "0x890004",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5008",
+   "name_source": "literal",
+   "direct_script_sites": 1,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "setCursor",
+   "kind": "method",
+   "target": "0x422360",
+   "registration": "0x88f050",
+   "call": "0x88f064",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4ae4",
+   "name_source": "literal",
+   "direct_script_sites": 3,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": [
+    "O"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "setDefaultSoundProject",
+   "kind": "method",
+   "target": "0x8150b0",
+   "registration": "0x89c7e0",
+   "call": "0x89c7f4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a6864",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": [
+    "s"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "setGraphicsSetting",
+   "kind": "method",
+   "target": "0x688740",
+   "registration": "0x8988c0",
+   "call": "0x8988d4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a6220",
+   "name_source": "literal",
+   "direct_script_sites": 1,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x688854",
+    "min": 2,
+    "max": 2,
+    "types": [
+     "std::string",
+     "int"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "setMasterVolume",
+   "kind": "method",
+   "target": "0x815110",
+   "registration": "0x89c810",
+   "call": "0x89c824",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a6868",
+   "name_source": "literal",
+   "direct_script_sites": 2,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": [
+    "f"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "setShimmerAlpha",
+   "kind": "method",
+   "target": "0x4b7810",
+   "registration": "0x892570",
+   "call": "0x892584",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a56c0",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x4b7923",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "Vector4ProviderPtr"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "setShimmerStyle",
+   "kind": "method",
+   "target": "0x4b7530",
+   "registration": "0x8925a0",
+   "call": "0x8925b4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a56c4",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x4b759d",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "int"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "setVideoVSync",
+   "kind": "method",
+   "target": "0x44d360",
+   "registration": "0x88fe70",
+   "call": "0x88fe84",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4fe8",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44d3ca",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "bool"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "spaceLoadStatus",
+   "kind": "method",
+   "target": "0x44eaa0",
+   "registration": "0x88fd50",
+   "call": "0x88fd64",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4fd0",
+   "name_source": "literal",
+   "direct_script_sites": 1,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44eb10",
+    "min": 0,
+    "max": 1,
+    "types": [
+     "float"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "spaceTimeOfDay",
+   "kind": "method",
+   "target": "0x424800",
+   "registration": "0x88f630",
+   "call": "0x88f644",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4b78",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x424901",
+    "min": 1,
+    "max": 2,
+    "types": [
+     "SpaceID",
+     "std::string"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "stime",
+   "kind": "method",
+   "target": "0x44cb70",
+   "registration": "0x88ffc0",
+   "call": "0x88ffd4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5004",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "stringToKey",
+   "kind": "method",
+   "target": "0x6520d0",
+   "registration": "0x898060",
+   "call": "0x898074",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5e6c",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": [
+    "s"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "target",
+   "kind": "provider",
+   "target": "0x46a8b0",
+   "registration": "0x891510",
+   "call": "0x891524",
+   "registrar": "0x65a6f0",
+   "crt_slot": "0x8a5484",
+   "name_source": "literal",
+   "direct_script_sites": 6,
+   "in_wave0": true,
+   "provides": {
+    "type": "0xa0dc40",
+    "tp_name": "PyTarget",
+    "site": "0x46a8ed",
+    "callable": true,
+    "mapping": false
+   }
+  },
+  {
+   "module": "BigWorld",
+   "member": "targeting",
+   "kind": "provider",
+   "target": "0x465c70",
+   "registration": "0x8913c0",
+   "call": "0x8913d4",
+   "registrar": "0x65a6f0",
+   "crt_slot": "0x8a542c",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "provides": {
+    "type": "0xa0dab8",
+    "tp_name": "Targeting",
+    "site": "0x465c34",
+    "callable": false,
+    "mapping": false
+   }
+  },
+  {
+   "module": "BigWorld",
+   "member": "time",
+   "kind": "method",
+   "target": "0x44c450",
+   "registration": "0x88ff90",
+   "call": "0x88ffa4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5000",
+   "name_source": "literal",
+   "direct_script_sites": 8,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "timeOfDay",
+   "kind": "method",
+   "target": "0x4245d0",
+   "registration": "0x88f600",
+   "call": "0x88f614",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4b74",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x4246a1",
+    "min": 0,
+    "max": 1,
+    "types": [
+     "std::string"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "unloadSoundGroup",
+   "kind": "method",
+   "target": "0x814fc0",
+   "registration": "0x89c7b0",
+   "call": "0x89c7c4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a6860",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": [
+    "s"
+   ]
+  },
+  {
+   "module": "BigWorld",
+   "member": "videoModeIndex",
+   "kind": "method",
+   "target": "0x44d3e0",
+   "registration": "0x88fea0",
+   "call": "0x88feb4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4fec",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44d426",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "weather",
+   "kind": "method",
+   "target": "0x44d920",
+   "registration": "0x88fb60",
+   "call": "0x88fb74",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4fa4",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x44d973",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "SpaceID"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "windowSize",
+   "kind": "method",
+   "target": "0x44cb20",
+   "registration": "0x88ff30",
+   "call": "0x88ff44",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4ff8",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "BigWorld",
+   "member": "worldDrawEnabled",
+   "kind": "method",
+   "target": "0x41fe40",
+   "registration": "0x88f3c0",
+   "call": "0x88f3d4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a4b40",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": [
+    "i"
+   ]
+  },
+  {
+   "module": "GUI",
+   "member": "AlphaShader",
+   "kind": "type",
+   "target": "0xa14db8",
+   "registration": "0x899f60",
+   "call": "0x899f74",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a63b0",
+   "name_source": "literal",
+   "direct_script_sites": 1,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "AlphaGUIShader",
+    "basicsize": 44,
+    "tp_new": "0x6ce510",
+    "getattro": "0x6ce490",
+    "setattro": "0x6ce4c0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "GUIShader",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x6ce27f",
+    "text": "GUI.AlphaShader: Argument parsing error: Expected an optional fade mode string"
+   },
+   "parse_formats": [
+    "|s"
+   ]
+  },
+  {
+   "module": "GUI",
+   "member": "Attachment",
+   "kind": "type",
+   "target": "0xa148e0",
+   "registration": "0x899a80",
+   "call": "0x899a94",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a6368",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "GuiAttachment",
+    "basicsize": 24,
+    "tp_new": "0x6c1560",
+    "getattro": "0x6c1ae0",
+    "setattro": "0x6c1b10",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyAttachment",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "GUI",
+   "member": "BoundingBox",
+   "kind": "type",
+   "target": "0xa141c8",
+   "registration": "0x899030",
+   "call": "0x899044",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a62c8",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "BoundingBoxGUIComponent",
+    "basicsize": 560,
+    "tp_new": "0x6a0670",
+    "getattro": "0x6a10a0",
+    "setattro": "0x6a10d0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "SimpleGUIComponent"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x69f94c",
+    "text": "pyGUI_BoundingBox: Argument parsing error: Expected a texture name"
+   },
+   "parse_formats": [
+    "s"
+   ]
+  },
+  {
+   "module": "GUI",
+   "member": "ClipShader",
+   "kind": "type",
+   "target": "0xa14ce0",
+   "registration": "0x899df0",
+   "call": "0x899e04",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a639c",
+   "name_source": "literal",
+   "direct_script_sites": 1,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "ClipGUIShader",
+    "basicsize": 52,
+    "tp_new": "0x6cb690",
+    "getattro": "0x6cb610",
+    "setattro": "0x6cb640",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "GUIShader",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x6cb40e",
+    "text": "GUI.ClipShader: Argument parsing error: Expected an optional clip mode string"
+   },
+   "parse_formats": [
+    "|s"
+   ]
+  },
+  {
+   "module": "GUI",
+   "member": "ColourShader",
+   "kind": "type",
+   "target": "0xa14c08",
+   "registration": "0x899d00",
+   "call": "0x899d14",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a6390",
+   "name_source": "literal",
+   "direct_script_sites": 1,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "ColourGUIShader",
+    "basicsize": 104,
+    "tp_new": "0x6c8ee0",
+    "getattro": "0x6c8640",
+    "setattro": "0x6c8670",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "GUIShader",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "GUI",
+   "member": "Console",
+   "kind": "type",
+   "target": "0xa14e90",
+   "registration": "0x89a0d0",
+   "call": "0x89a0e4",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a63c4",
+   "name_source": "literal",
+   "direct_script_sites": 1,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "ConsoleGUIComponent",
+    "basicsize": 336,
+    "tp_new": "0x6d04a0",
+    "getattro": "0x6d1770",
+    "setattro": "0x6d17a0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "SimpleGUIComponent"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x6d02d8",
+    "text": "GUI.Console: Argument parsing error: No arguments expected."
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "GUI",
+   "member": "Frame",
+   "kind": "type",
+   "target": "0xa14fc8",
+   "registration": "0x89a1c0",
+   "call": "0x89a1d4",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a63d0",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "FrameGUIComponent",
+    "basicsize": 352,
+    "tp_new": "0x6d31f0",
+    "getattro": "0x6d3d40",
+    "setattro": "0x6d3d70",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "SimpleGUIComponent"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x6d3002",
+    "text": "GUI.Frame: Argument parsing error: Expected 3 texture names then two integers"
+   },
+   "parse_formats": [
+    "sssii"
+   ]
+  },
+  {
+   "module": "GUI",
+   "member": "Gobo",
+   "kind": "type",
+   "target": "0xa14650",
+   "registration": "0x899820",
+   "call": "0x899834",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a633c",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "GoboComponent",
+    "basicsize": 336,
+    "tp_new": "0x6bc1d0",
+    "getattro": "0x6bc990",
+    "setattro": "0x6bc9c0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "SimpleGUIComponent"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x6bc05c",
+    "text": "GUI.Gobo: Argument parsing error: Expected a texture name"
+   },
+   "parse_formats": [
+    "s"
+   ]
+  },
+  {
+   "module": "GUI",
+   "member": "Graph",
+   "kind": "type",
+   "target": "0xa14818",
+   "registration": "0x899a30",
+   "call": "0x899a44",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a6360",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "GraphGUIComponent",
+    "basicsize": 384,
+    "tp_new": "0x6c0cc0",
+    "getattro": "0x6bfe40",
+    "setattro": "0x6bfe70",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "SimpleGUIComponent"
+    ]
+   },
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "GUI",
+   "member": "Latency",
+   "kind": "type",
+   "target": "0xa0e2c8",
+   "registration": "0x891a90",
+   "call": "0x891aa4",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5570",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "LatencyGUIComponent",
+    "basicsize": 336,
+    "tp_new": "0x4925b0",
+    "getattro": "0x492bf0",
+    "setattro": "0x492c20",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "SimpleGUIComponent"
+    ]
+   },
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "GUI",
+   "member": "MatrixShader",
+   "kind": "type",
+   "target": "0xa14b30",
+   "registration": "0x899c10",
+   "call": "0x899c24",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a6384",
+   "name_source": "literal",
+   "direct_script_sites": 1,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "MatrixGUIShader",
+    "basicsize": 68,
+    "tp_new": "0x6c4d50",
+    "getattro": "0x6c5ce0",
+    "setattro": "0x6c5d10",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "GUIShader",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x6c48b8",
+    "text": "GUI.MatrixShader() takes no arguments"
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "GUI",
+   "member": "MeshAdaptor",
+   "kind": "type",
+   "target": "0xa14750",
+   "registration": "0x899890",
+   "call": "0x8998a4",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a634c",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "MeshGUIAdaptor",
+    "basicsize": 336,
+    "tp_new": "0x6bdd20",
+    "getattro": "0x6be4f0",
+    "setattro": "0x6be520",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "SimpleGUIComponent"
+    ]
+   },
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "GUI",
+   "member": "Simple",
+   "kind": "type",
+   "target": "0xa14358",
+   "registration": "0x899220",
+   "call": "0x899234",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a62ec",
+   "name_source": "literal",
+   "direct_script_sites": 1,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "SimpleGUIComponent",
+    "basicsize": 320,
+    "tp_new": "0x6b2250",
+    "getattro": "0x6b3f90",
+    "setattro": "0x6b5ba0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": []
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x6b17fc",
+    "text": "GUI.Simple: Argument parsing error: Expected a texture name"
+   },
+   "parse_formats": [
+    "s"
+   ]
+  },
+  {
+   "module": "GUI",
+   "member": "Text",
+   "kind": "type",
+   "target": "0xa144a8",
+   "registration": "0x899540",
+   "call": "0x899554",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a631c",
+   "name_source": "literal",
+   "direct_script_sites": 2,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "TextGUIComponent",
+    "basicsize": 384,
+    "tp_new": "0x6b8870",
+    "getattro": "0x6b7a60",
+    "setattro": "0x6b7a90",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "SimpleGUIComponent"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x6b852c",
+    "text": "GUI.Text: Argument parsing error: Expected an optional text string (ansi or unicode) and optional font name"
+   },
+   "parse_formats": [
+    "|Os"
+   ]
+  },
+  {
+   "module": "GUI",
+   "member": "Window",
+   "kind": "type",
+   "target": "0xa149a8",
+   "registration": "0x899ad0",
+   "call": "0x899ae4",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a6370",
+   "name_source": "literal",
+   "direct_script_sites": 2,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "WindowGUIComponent",
+    "basicsize": 480,
+    "tp_new": "0x6c2780",
+    "getattro": "0x6c31e0",
+    "setattro": "0x6c3210",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "SimpleGUIComponent"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x6c2644",
+    "text": "GUI.Simple: Argument parsing error: Expected an optional texture name"
+   },
+   "parse_formats": [
+    "|s"
+   ]
+  },
+  {
+   "module": "GUI",
+   "member": "WorldToClipMP",
+   "kind": "type",
+   "target": "0xa14a70",
+   "registration": "0x899bc0",
+   "call": "0x899bd5",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a637c",
+   "name_source": "tp_name",
+   "direct_script_sites": 1,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "WorldToClipMP",
+    "basicsize": 16,
+    "tp_new": "0x6c47b0",
+    "getattro": "0x6c3bc0",
+    "setattro": "0x4931d0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "MatrixProvider",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x6c47da",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "GUI",
+   "member": "addRoot",
+   "kind": "method",
+   "target": "0x69dcf0",
+   "registration": "0x898d60",
+   "call": "0x898d74",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a6294",
+   "name_source": "literal",
+   "direct_script_sites": 4,
+   "in_wave0": true,
+   "signature": {
+    "source": "message",
+    "site": "0x69d611",
+    "text": "GUI.addRoot: Argument parsing error: Expected a GUI component"
+   },
+   "parse_formats": [
+    "O"
+   ]
+  },
+  {
+   "module": "GUI",
+   "member": "delRoot",
+   "kind": "method",
+   "target": "0x69dd00",
+   "registration": "0x898d90",
+   "call": "0x898da4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a6298",
+   "name_source": "literal",
+   "direct_script_sites": 5,
+   "in_wave0": true,
+   "signature": {
+    "source": "message",
+    "site": "0x69d6c1",
+    "text": "GUI.delRoot: Argument parsing error: Expected a GUI component"
+   },
+   "parse_formats": [
+    "O"
+   ]
+  },
+  {
+   "module": "GUI",
+   "member": "draw",
+   "kind": "method",
+   "target": "0x69e750",
+   "registration": "0x898e50",
+   "call": "0x898e64",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a62a8",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "message",
+    "site": "0x69e767",
+    "text": "GUI.draw: Argument parsing error: Expected no arguments"
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "GUI",
+   "member": "handleAxisEvent",
+   "kind": "method",
+   "target": "0x69dd60",
+   "registration": "0x898ee0",
+   "call": "0x898ef4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a62b4",
+   "name_source": "literal",
+   "direct_script_sites": 1,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "GUI",
+   "member": "handleKeyEvent",
+   "kind": "method",
+   "target": "0x69dd40",
+   "registration": "0x898e80",
+   "call": "0x898e94",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a62ac",
+   "name_source": "literal",
+   "direct_script_sites": 1,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "GUI",
+   "member": "handleMouseEvent",
+   "kind": "method",
+   "target": "0x69dd50",
+   "registration": "0x898eb0",
+   "call": "0x898ec4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a62b0",
+   "name_source": "literal",
+   "direct_script_sites": 1,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "GUI",
+   "member": "load",
+   "kind": "method",
+   "target": "0x6b5d70",
+   "registration": "0x899450",
+   "call": "0x899464",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a6310",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "message",
+    "site": "0x6b4aec",
+    "text": "GUI.load() expects a resource name string or data section"
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "GUI",
+   "member": "mcursor",
+   "kind": "method",
+   "target": "0x6bb0e0",
+   "registration": "0x8996b0",
+   "call": "0x8996c4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a632c",
+   "name_source": "literal",
+   "direct_script_sites": 4,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "GUI",
+   "member": "reSort",
+   "kind": "method",
+   "target": "0x69dd10",
+   "registration": "0x898dc0",
+   "call": "0x898dd4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a629c",
+   "name_source": "literal",
+   "direct_script_sites": 2,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "GUI",
+   "member": "roots",
+   "kind": "method",
+   "target": "0x69dd30",
+   "registration": "0x898df0",
+   "call": "0x898e04",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a62a0",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "GUI",
+   "member": "screenResolution",
+   "kind": "method",
+   "target": "0x69b660",
+   "registration": "0x898f10",
+   "call": "0x898f24",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a62b8",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "GUI",
+   "member": "setDragDistance",
+   "kind": "method",
+   "target": "0x69dd70",
+   "registration": "0x898f40",
+   "call": "0x898f54",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a62bc",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "message",
+    "site": "0x69d91c",
+    "text": "GUI.setDragDistance: Argument parsing error: Expected a float"
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "GUI",
+   "member": "update",
+   "kind": "method",
+   "target": "0x69e330",
+   "registration": "0x898e20",
+   "call": "0x898e34",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a62a4",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "message",
+    "site": "0x69e2f1",
+    "text": "GUI.update: Argument parsing error: Expected float dtime"
+   },
+   "parse_formats": [
+    "f"
+   ]
+  },
+  {
+   "module": "Math",
+   "member": "Matrix",
+   "kind": "type",
+   "target": "0xa122e0",
+   "registration": "0x8981b0",
+   "call": "0x8981c4",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5e90",
+   "name_source": "literal",
+   "direct_script_sites": 1,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyMatrix",
+    "basicsize": 80,
+    "tp_new": "0x669320",
+    "getattro": "0x6c3bc0",
+    "setattro": "0x4931d0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "MatrixProvider",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x668bf5",
+    "text": "Math.Matrix(): Expected an optional MatrixProvider"
+   },
+   "parse_formats": [
+    "|O"
+   ]
+  },
+  {
+   "module": "Math",
+   "member": "MatrixAnimation",
+   "kind": "type",
+   "target": "0xa12460",
+   "registration": "0x898250",
+   "call": "0x898265",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5ea0",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "MatrixAnimation",
+    "basicsize": 76,
+    "tp_new": "0x67b8d0",
+    "getattro": "0x6c3bc0",
+    "setattro": "0x4931d0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "MatrixProvider",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "Math",
+   "member": "MatrixProduct",
+   "kind": "type",
+   "target": "0xa123a0",
+   "registration": "0x898200",
+   "call": "0x898215",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5e98",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "MatrixProduct",
+    "basicsize": 20,
+    "tp_new": "0x664f50",
+    "getattro": "0x6c3bc0",
+    "setattro": "0x4931d0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "MatrixProvider",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x664f7a",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "Math",
+   "member": "Vector2",
+   "kind": "type",
+   "target": "0xa13508",
+   "registration": "0x662d22",
+   "call": "0x662d5c",
+   "registrar": "0x6e9fa0",
+   "crt_slot": null,
+   "name_source": "direct_setattr",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "Math.Vector2",
+    "basicsize": 24,
+    "tp_new": "0x661130",
+    "getattro": "0x6741a0",
+    "setattro": "0x6741d0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": []
+   },
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "Math",
+   "member": "Vector3",
+   "kind": "type",
+   "target": "0xa135c8",
+   "registration": "0x662d22",
+   "call": "0x662d89",
+   "registrar": "0x6e9fa0",
+   "crt_slot": null,
+   "name_source": "direct_setattr",
+   "direct_script_sites": 3,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "Math.Vector3",
+    "basicsize": 28,
+    "tp_new": "0x660ef0",
+    "getattro": "0x674120",
+    "setattro": "0x674150",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": []
+   },
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "Math",
+   "member": "Vector4",
+   "kind": "type",
+   "target": "0xa13688",
+   "registration": "0x662d22",
+   "call": "0x662daf",
+   "registrar": "0x6e9fa0",
+   "crt_slot": null,
+   "name_source": "direct_setattr",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "Math.Vector4",
+    "basicsize": 32,
+    "tp_new": "0x660e00",
+    "getattro": "0x6705c0",
+    "setattro": "0x6705f0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": []
+   },
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "Math",
+   "member": "Vector4Animation",
+   "kind": "type",
+   "target": "0xa128e0",
+   "registration": "0x8983e0",
+   "call": "0x8983f5",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5ecc",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "Vector4Animation",
+    "basicsize": 76,
+    "tp_new": "0x67b3e0",
+    "getattro": "0x6c3bc0",
+    "setattro": "0x65c270",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "Vector4Provider",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x67b40a",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "Math",
+   "member": "Vector4Combiner",
+   "kind": "type",
+   "target": "0xa12be0",
+   "registration": "0x8986a0",
+   "call": "0x8986b5",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5f04",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "Vector4Combiner",
+    "basicsize": 24,
+    "tp_new": "0x665e80",
+    "getattro": "0x6c3bc0",
+    "setattro": "0x65c270",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "Vector4Provider",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x665eaa",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "Math",
+   "member": "Vector4LFO",
+   "kind": "type",
+   "target": "0xa129a0",
+   "registration": "0x8984b0",
+   "call": "0x8984c5",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5edc",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "Vector4LFO",
+    "basicsize": 36,
+    "tp_new": "0x65fdb0",
+    "getattro": "0x6c3bc0",
+    "setattro": "0x65c270",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "Vector4Provider",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x65fdda",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "Math",
+   "member": "Vector4MatrixAdaptor",
+   "kind": "type",
+   "target": "0xa12a60",
+   "registration": "0x898580",
+   "call": "0x898595",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5eec",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "Vector4MatrixAdaptor",
+    "basicsize": 20,
+    "tp_new": "0x665a50",
+    "getattro": "0x6c3bc0",
+    "setattro": "0x4931d0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "MatrixProvider",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x665a7a",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "Math",
+   "member": "Vector4Product",
+   "kind": "type",
+   "target": "0xa12760",
+   "registration": "0x898340",
+   "call": "0x898355",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5ebc",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "Vector4Product",
+    "basicsize": 20,
+    "tp_new": "0x665520",
+    "getattro": "0x6c3bc0",
+    "setattro": "0x65c270",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "Vector4Provider",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x66554a",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "Math",
+   "member": "Vector4Shader",
+   "kind": "type",
+   "target": "0xa12d60",
+   "registration": "0x898710",
+   "call": "0x898725",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5f10",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "Vector4Shader",
+    "basicsize": 44,
+    "tp_new": "0x67a800",
+    "getattro": "0x6c3bc0",
+    "setattro": "0x65c270",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "Vector4Provider",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x67a82a",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "Math",
+   "member": "Vector4Swizzle",
+   "kind": "type",
+   "target": "0xa12b20",
+   "registration": "0x8985d0",
+   "call": "0x8985e5",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5ef4",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "Vector4Swizzle",
+    "basicsize": 28,
+    "tp_new": "0x665cb0",
+    "getattro": "0x6c3bc0",
+    "setattro": "0x65c270",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "Vector4Provider",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x665cda",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "Math",
+   "member": "Vector4TimeManipulator",
+   "kind": "type",
+   "target": "0xa12820",
+   "registration": "0x898390",
+   "call": "0x8983a5",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a5ec4",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "Vector4TimeManipulator",
+    "basicsize": 36,
+    "tp_new": "0x665700",
+    "getattro": "0x6c3bc0",
+    "setattro": "0x65c270",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "Vector4Provider",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x66572a",
+    "min": 0,
+    "max": 0,
+    "types": []
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "Math",
+   "member": "getRegister",
+   "kind": "method",
+   "target": "0x6690a0",
+   "registration": "0x898770",
+   "call": "0x898784",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5f18",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x669187",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "uint8"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "Pixie",
+   "member": "AmpParticleRenderer",
+   "kind": "type",
+   "target": "0xa52570",
+   "registration": "0x89b1a0",
+   "call": "0x89b1b4",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a6614",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyAmpParticleRenderer",
+    "basicsize": 20,
+    "tp_new": "0x7f0ca0",
+    "getattro": "0x7f1460",
+    "setattro": "0x7f1490",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyParticleSystemRenderer",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x7f0bad",
+    "text": "AmpParticleRenderer() expects an optional texture name string"
+   },
+   "parse_formats": [
+    "|s"
+   ]
+  },
+  {
+   "module": "Pixie",
+   "member": "BarrierPSA",
+   "kind": "type",
+   "target": "0xa529f8",
+   "registration": "0x89ba80",
+   "call": "0x89ba94",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a66c8",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyBarrierPSA",
+    "basicsize": 20,
+    "tp_new": "0x7fcc00",
+    "getattro": "0x7fdb50",
+    "setattro": "0x7fdb80",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyParticleSystemAction",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "Pixie",
+   "member": "BlurParticleRenderer",
+   "kind": "type",
+   "target": "0xa523a0",
+   "registration": "0x89afa0",
+   "call": "0x89afb4",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a65d8",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyBlurParticleRenderer",
+    "basicsize": 20,
+    "tp_new": "0x7ec870",
+    "getattro": "0x7ecf20",
+    "setattro": "0x7ecf50",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyParticleSystemRenderer",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x7ec77d",
+    "text": "BlurParticleRenderer() expects an optional texture name string"
+   },
+   "parse_formats": [
+    "|s"
+   ]
+  },
+  {
+   "module": "Pixie",
+   "member": "CollidePSA",
+   "kind": "type",
+   "target": "0xa52fe8",
+   "registration": "0x89bf60",
+   "call": "0x89bf74",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a6758",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyCollidePSA",
+    "basicsize": 20,
+    "tp_new": "0x8058a0",
+    "getattro": "0x8064b0",
+    "setattro": "0x8064e0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyParticleSystemAction",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": null,
+   "parse_formats": [
+    "f"
+   ]
+  },
+  {
+   "module": "Pixie",
+   "member": "FlarePSA",
+   "kind": "type",
+   "target": "0xa53388",
+   "registration": "0x89c2a0",
+   "call": "0x89c2b4",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a67d0",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyFlarePSA",
+    "basicsize": 20,
+    "tp_new": "0x80c0f0",
+    "getattro": "0x80bc20",
+    "setattro": "0x80bc50",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyParticleSystemAction",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x80bdfe",
+    "text": "FlarePSA:Expected a lens flare filename and optional params (flare step),(colourize),(useParticleSize)."
+   },
+   "parse_formats": [
+    "s|iii"
+   ]
+  },
+  {
+   "module": "Pixie",
+   "member": "ForcePSA",
+   "kind": "type",
+   "target": "0xa52b40",
+   "registration": "0x89bb50",
+   "call": "0x89bb64",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a66e0",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyForcePSA",
+    "basicsize": 20,
+    "tp_new": "0x7fe960",
+    "getattro": "0x7ff040",
+    "setattro": "0x7ff070",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyParticleSystemAction",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x7fe740",
+    "text": "ForcePSA() argument "
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "Pixie",
+   "member": "JitterPSA",
+   "kind": "type",
+   "target": "0xa52d10",
+   "registration": "0x89bcf0",
+   "call": "0x89bd04",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a6710",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyJitterPSA",
+    "basicsize": 20,
+    "tp_new": "0x801200",
+    "getattro": "0x8020b0",
+    "setattro": "0x8020e0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyParticleSystemAction",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x80113a",
+    "text": "JitterPSA:Expected two lists describing vector generators."
+   },
+   "parse_formats": [
+    "|OO"
+   ]
+  },
+  {
+   "module": "Pixie",
+   "member": "MagnetPSA",
+   "kind": "type",
+   "target": "0xa532a0",
+   "registration": "0x89c1d0",
+   "call": "0x89c1e4",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a67b8",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyMagnetPSA",
+    "basicsize": 20,
+    "tp_new": "0x809a60",
+    "getattro": "0x80a420",
+    "setattro": "0x80a450",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyParticleSystemAction",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x80981b",
+    "text": "MagnetPSA() argument "
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "Pixie",
+   "member": "MatrixSwarmPSA",
+   "kind": "type",
+   "target": "0xa530d0",
+   "registration": "0x89c030",
+   "call": "0x89c044",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a6770",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyMatrixSwarmPSA",
+    "basicsize": 60,
+    "tp_new": "0x807320",
+    "getattro": "0x8077e0",
+    "setattro": "0x807810",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyParticleSystemAction",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "Pixie",
+   "member": "MeshParticleRenderer",
+   "kind": "type",
+   "target": "0xa52740",
+   "registration": "0x89b5e0",
+   "call": "0x89b5f4",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a6664",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyMeshParticleRenderer",
+    "basicsize": 20,
+    "tp_new": "0x7f55d0",
+    "getattro": "0x7f72b0",
+    "setattro": "0x7f72e0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyParticleSystemRenderer",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x7f51dd",
+    "text": "MeshParticleRenderer() expects an optional visual name string"
+   },
+   "parse_formats": [
+    "|s"
+   ]
+  },
+  {
+   "module": "Pixie",
+   "member": "MetaParticleSystem",
+   "kind": "type",
+   "target": "0xa51d90",
+   "registration": "0x89a6f0",
+   "call": "0x89a704",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a6464",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyMetaParticleSystem",
+    "basicsize": 24,
+    "tp_new": "0x7d78c0",
+    "getattro": "0x7d8680",
+    "setattro": "0x7d86b0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyAttachment",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "Pixie",
+   "member": "NodeClampPSA",
+   "kind": "type",
+   "target": "0xa52f00",
+   "registration": "0x89be90",
+   "call": "0x89bea4",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a6740",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyNodeClampPSA",
+    "basicsize": 20,
+    "tp_new": "0x803fb0",
+    "getattro": "0x8046f0",
+    "setattro": "0x804720",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyParticleSystemAction",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "Pixie",
+   "member": "OrbitorPSA",
+   "kind": "type",
+   "target": "0xa53470",
+   "registration": "0x89c370",
+   "call": "0x89c384",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a67e8",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyOrbitorPSA",
+    "basicsize": 20,
+    "tp_new": "0x80dae0",
+    "getattro": "0x80d4a0",
+    "setattro": "0x80d4d0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyParticleSystemAction",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x80d576",
+    "text": "OrbitorPSA() first argument"
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "Pixie",
+   "member": "ParticleSystem",
+   "kind": "type",
+   "target": "0xa51bf8",
+   "registration": "0x89a620",
+   "call": "0x89a634",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a6434",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyParticleSystem",
+    "basicsize": 64,
+    "tp_new": "0x7d4d40",
+    "getattro": "0x7d5500",
+    "setattro": "0x7d5530",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyAttachment",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": null,
+   "parse_formats": [
+    "|i"
+   ]
+  },
+  {
+   "module": "Pixie",
+   "member": "PointSpriteRenderer",
+   "kind": "type",
+   "target": "0xa52828",
+   "registration": "0x89b7d0",
+   "call": "0x89b7e4",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a6690",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyPointSpriteParticleRenderer",
+    "basicsize": 20,
+    "tp_new": "0x7f9b70",
+    "getattro": "0x7fa210",
+    "setattro": "0x7fa240",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PySpriteParticleRenderer",
+     "PyParticleSystemRenderer",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x7f9aad",
+    "text": "PointSpriteRenderer() expects a optional texture name string"
+   },
+   "parse_formats": [
+    "|s"
+   ]
+  },
+  {
+   "module": "Pixie",
+   "member": "ScalerPSA",
+   "kind": "type",
+   "target": "0xa52e18",
+   "registration": "0x89bdc0",
+   "call": "0x89bdd4",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a6728",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyScalerPSA",
+    "basicsize": 20,
+    "tp_new": "0x802e10",
+    "getattro": "0x8034b0",
+    "setattro": "0x8034e0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyParticleSystemAction",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x802d41",
+    "text": "ScalerPSA:Expected two lists describing vector generators."
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "Pixie",
+   "member": "SinkPSA",
+   "kind": "type",
+   "target": "0xa52910",
+   "registration": "0x89b8a0",
+   "call": "0x89b8b4",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a66a8",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PySinkPSA",
+    "basicsize": 20,
+    "tp_new": "0x7fb350",
+    "getattro": "0x7fbac0",
+    "setattro": "0x7fbaf0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyParticleSystemAction",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x7fb28e",
+    "text": "SinkPSA:Expected two numbers."
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "Pixie",
+   "member": "SourcePSA",
+   "kind": "type",
+   "target": "0xa51f58",
+   "registration": "0x89a8b0",
+   "call": "0x89a8c4",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a64b8",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PySourcePSA",
+    "basicsize": 20,
+    "tp_new": "0x7dcef0",
+    "getattro": "0x7dece0",
+    "setattro": "0x7ded10",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyParticleSystemAction",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x7dcd18",
+    "text": "SourcePSA:Expected two lists describing vector generators."
+   },
+   "parse_formats": [
+    "OO"
+   ]
+  },
+  {
+   "module": "Pixie",
+   "member": "SplatPSA",
+   "kind": "type",
+   "target": "0xa531b8",
+   "registration": "0x89c100",
+   "call": "0x89c114",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a67a0",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PySplatPSA",
+    "basicsize": 20,
+    "tp_new": "0x808310",
+    "getattro": "0x808d00",
+    "setattro": "0x808d30",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyParticleSystemAction",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "Pixie",
+   "member": "SpriteRenderer",
+   "kind": "type",
+   "target": "0xa522b8",
+   "registration": "0x89adb0",
+   "call": "0x89adc4",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a65a4",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PySpriteParticleRenderer",
+    "basicsize": 20,
+    "tp_new": "0x7e82a0",
+    "getattro": "0x7e86b0",
+    "setattro": "0x7e86e0",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyParticleSystemRenderer",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x7e7d2d",
+    "text": "SpriteRenderer() expects a optional texture name string"
+   },
+   "parse_formats": [
+    "|s"
+   ]
+  },
+  {
+   "module": "Pixie",
+   "member": "StreamPSA",
+   "kind": "type",
+   "target": "0xa52c28",
+   "registration": "0x89bc20",
+   "call": "0x89bc34",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a66f8",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyStreamPSA",
+    "basicsize": 20,
+    "tp_new": "0x7ffd20",
+    "getattro": "0x800440",
+    "setattro": "0x800470",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyParticleSystemAction",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x7ffa3e",
+    "text": "StreamPSA() first argument"
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "Pixie",
+   "member": "TintShaderPSA",
+   "kind": "type",
+   "target": "0xa53558",
+   "registration": "0x89c440",
+   "call": "0x89c454",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a6800",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyTintShaderPSA",
+    "basicsize": 20,
+    "tp_new": "0x80ff40",
+    "getattro": "0x80fad0",
+    "setattro": "0x80fb00",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyParticleSystemAction",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "Pixie",
+   "member": "TrailParticleRenderer",
+   "kind": "type",
+   "target": "0xa52488",
+   "registration": "0x89b0b0",
+   "call": "0x89b0c4",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a65f8",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyTrailParticleRenderer",
+    "basicsize": 20,
+    "tp_new": "0x7efae0",
+    "getattro": "0x7ee920",
+    "setattro": "0x7ee950",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyParticleSystemRenderer",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x7ef96d",
+    "text": "TrailParticleRenderer() expects an optional texture name string"
+   },
+   "parse_formats": [
+    "|s"
+   ]
+  },
+  {
+   "module": "Pixie",
+   "member": "VisualParticleRenderer",
+   "kind": "type",
+   "target": "0xa52658",
+   "registration": "0x89b2d0",
+   "call": "0x89b2e4",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a6634",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyVisualParticleRenderer",
+    "basicsize": 20,
+    "tp_new": "0x7f2610",
+    "getattro": "0x7f2d20",
+    "setattro": "0x7f2d50",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyParticleSystemRenderer",
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x7f251d",
+    "text": "VisualParticleRenderer() expects an optional visual name string"
+   },
+   "parse_formats": [
+    "|s"
+   ]
+  },
+  {
+   "module": "Pixie",
+   "member": "create",
+   "kind": "method",
+   "target": "0x7d7e00",
+   "registration": "0x89a720",
+   "call": "0x89a734",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a6468",
+   "name_source": "literal",
+   "direct_script_sites": 3,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x7d7eba",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "std::string"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "Pixie",
+   "member": "createBG",
+   "kind": "method",
+   "target": "0x7d80b0",
+   "registration": "0x89a750",
+   "call": "0x89a764",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a646c",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x7d81a6",
+    "min": 2,
+    "max": 2,
+    "types": [
+     "std::string",
+     "PyObject*"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "Pixie",
+   "member": "prerequisites",
+   "kind": "method",
+   "target": "0x7d93a0",
+   "registration": "0x89a780",
+   "call": "0x89a794",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a6470",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": [
+    "O"
+   ]
+  },
+  {
+   "module": "ResMgr",
+   "member": "DataSection",
+   "kind": "type",
+   "target": "0xa13758",
+   "registration": "0x898860",
+   "call": "0x898874",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a6218",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "PyDataSection",
+    "basicsize": 12,
+    "tp_new": "0x684690",
+    "getattro": "0x685520",
+    "setattro": "0x685540",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "message",
+    "site": "0x683105",
+    "text": "PyDataSection() expected an optional string argument"
+   },
+   "parse_formats": [
+    "|s"
+   ]
+  },
+  {
+   "module": "ResMgr",
+   "member": "ResourceTable",
+   "kind": "type",
+   "target": "0xa14050",
+   "registration": "0x898c60",
+   "call": "0x898c75",
+   "registrar": "0x65a720",
+   "crt_slot": "0x8a627c",
+   "name_source": "tp_name",
+   "direct_script_sites": 0,
+   "in_wave0": false,
+   "type": {
+    "tp_name": "ResourceTable",
+    "basicsize": 52,
+    "tp_new": "0x694a20",
+    "getattro": "0x692d10",
+    "setattro": "0x692d30",
+    "static_methods": false,
+    "static_getset": false,
+    "subclassable": false,
+    "base_chain": [
+     "PyObjectPlus"
+    ]
+   },
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x694b63",
+    "min": 1,
+    "max": 2,
+    "types": [
+     "std::string",
+     "PyObjectPtr"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "ResMgr",
+   "member": "openSection",
+   "kind": "method",
+   "target": "0x68eb80",
+   "registration": "0x898ab0",
+   "call": "0x898ac4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a6254",
+   "name_source": "literal",
+   "direct_script_sites": 9,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x68ec7d",
+    "min": 1,
+    "max": 2,
+    "types": [
+     "std::string",
+     "bool"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "ResMgr",
+   "member": "purge",
+   "kind": "method",
+   "target": "0x68ed10",
+   "registration": "0x898b10",
+   "call": "0x898b24",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a625c",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x68ee15",
+    "min": 1,
+    "max": 2,
+    "types": [
+     "std::string",
+     "bool"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "ResMgr",
+   "member": "root",
+   "kind": "provider",
+   "target": "0x68e9c0",
+   "registration": "0x898b60",
+   "call": "0x898b74",
+   "registrar": "0x65a6f0",
+   "crt_slot": "0x8a6264",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "provides": {
+    "type": "0xa13758",
+    "tp_name": "PyDataSection",
+    "site": "0x68e9fe",
+    "callable": false,
+    "mapping": true
+   }
+  },
+  {
+   "module": "ResMgr",
+   "member": "save",
+   "kind": "method",
+   "target": "0x68e8d0",
+   "registration": "0x898ae0",
+   "call": "0x898af4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a6258",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": {
+    "source": "arg_error_call",
+    "site": "0x68e994",
+    "min": 1,
+    "max": 1,
+    "types": [
+     "std::string"
+    ]
+   },
+   "parse_formats": []
+  },
+  {
+   "module": "_BWp",
+   "member": "Array",
+   "kind": "method",
+   "target": "0x6339c0",
+   "registration": "0x897ca0",
+   "call": "0x897cb4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5e1c",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "_BWp",
+   "member": "Class",
+   "kind": "method",
+   "target": "0x6339c0",
+   "registration": "0x897e00",
+   "call": "0x897e14",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5e34",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "_BWp",
+   "member": "FixedDict",
+   "kind": "method",
+   "target": "0x6339c0",
+   "registration": "0x897e50",
+   "call": "0x897e64",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5e3c",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": []
+  },
+  {
+   "module": "_BWp",
+   "member": "MailBox",
+   "kind": "method",
+   "target": "0x64f020",
+   "registration": "0x897fc0",
+   "call": "0x897fd4",
+   "registrar": "0x65a6a0",
+   "crt_slot": "0x8a5e5c",
+   "name_source": "literal",
+   "direct_script_sites": 0,
+   "in_wave0": true,
+   "signature": null,
+   "parse_formats": []
+  }
+ ]
+}

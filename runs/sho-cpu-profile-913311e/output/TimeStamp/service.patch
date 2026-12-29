@@ -1,0 +1,106 @@
+--- a/tools/lift/whole/clock_boundary.hpp
++++ b/tools/lift/whole/clock_boundary.hpp
+@@ -51,7 +51,6 @@
+-// Publishes values already sampled into Environment::input; never samples a clock.
++// Consume the pending scalar sample; the caller publishes it only after retirement.
+ // Each case checks its input, then performs at most one guest write, then sets EAX.
+ // The two void services set no result: their EAX is unspecified.
+-inline void clock_service(Frame& frame, Service service) {
++inline void clock_service(Frame& frame, Service service, const LocalInput& input) {
+     using namespace clock_boundary;
+-    const LocalInput& input = frame.environment.input;
+     switch (service) {
+--- a/tools/lift/whole/service.cpp
++++ b/tools/lift/whole/service.cpp
+@@ -8,3 +8,4 @@
+ #include "clock_boundary.hpp"
++#include "time_stamp.hpp"
+ #include "core_crt.hpp"
+ #include "control_precision.hpp"
+@@ -80,9 +81,14 @@
+     if (status != Status::ok) throw Fault{Stop::memory, pc, status};
+-    // Save the guest return word only after validation. The service frame cannot
+-    // alias its slot, so no read can observe the store in the wrong order.
+-    step.store(pointer - 4, 4, pc + length);
++    const bool counts = service == Service::performance_counter || service == Service::period_begin ||
++                        service == Service::time_get;
++    const bool fixed = (counts || service == Service::performance_frequency) && m.flag_profile &&
++                       m.flag_profile->counter != CounterProfile::absent && cpu_view::timestamp_feature(m.flag_profile, pc);
++    // For the fixed counter domain, validate the sample before even staging
++    // the return word. Frame still forbids aliasing its preflighted slot.
++    if (!fixed) step.store(pointer - 4, 4, pc + length);
+     Frame frame(m, m.environment, site);
+     const auto finish = [&] {
+         if (frame.has_result() != abi.returns || frame.has_high_result() != abi.returns_edx)
+             frame.reject("result does not match the service signature");
++        if (fixed) step.store(pointer - 4, 4, pc + length);
+         stage_external_clobbers(step);
+@@ -93,3 +99,14 @@
+         m.forget_external_fp();
+     };
++    const auto read_sample = [&] {
++        const auto sample = sample_input();
++        if (fixed && (counts ? !valid_counter(m, sample) : sample.frequency != clock_units::counter_frequency))
++            frame.reject("invalid virtual counter sample");
++        return sample;
++    };
++    const auto finish_sampled = [&](const LocalInput& sample) {
++        finish();
++        m.environment.input = sample;
++        if (fixed && counts) m.counter_high_water = sample.counter;
++    };
+     switch (service) {
+@@ -112,7 +129,6 @@
+         const auto request = period_services::Boundary::require_begin(m, frame, m.period);
+-        const auto sample = sample_input();
++        const auto sample = read_sample();
+         const auto next = request.prepare(sample);
+-        finish();
++        finish_sampled(sample);
+         m.period = next;
+-        m.environment.input = sample;
+         return;
+@@ -127,7 +143,6 @@
+         tick_source::require_call(m, frame);
+-        const auto sample = sample_input();
++        const auto sample = read_sample();
+         const auto next = tick_source::prepare(frame, m.period, m.tick, sample);
+-        finish();
++        finish_sampled(sample);
+         m.tick = next;
+-        m.environment.input = sample;
+         return;
+@@ -193,9 +208,12 @@
+     case Service::startup_info:  // A constant record; no host state is involved.
+-        clock_service(frame, service);
++        clock_service(frame, service, m.environment.input);
+         break;
+-    default:
+-        m.environment.input = sample_input();
+-        clock_service(frame, service);
++    default: {
++        const auto sample = read_sample();
++        clock_service(frame, service, sample);
++        finish_sampled(sample);
++        return;
++    }
+     }
+     finish();
+ }
+--- a/tests/lift/whole/test_ClockBoundary.cpp
++++ b/tests/lift/whole/test_ClockBoundary.cpp
+@@ -79,3 +79,3 @@
+     Frame frame(world.machine, world.environment, call_site);
+-    clock_service(frame, service);
++    clock_service(frame, service, world.environment.input);
+     check(frame.has_result() && frame.result() == expected, what);
+@@ -87,3 +87,3 @@
+     Frame frame(world.machine, world.environment, call_site);
+-    clock_service(frame, service);
++    clock_service(frame, service, world.environment.input);
+     check(!frame.has_result(), what);
+@@ -98,3 +98,3 @@
+     try {
+-        clock_service(frame, service);
++        clock_service(frame, service, world.environment.input);
+     } catch (...) {

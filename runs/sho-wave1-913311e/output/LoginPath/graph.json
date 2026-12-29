@@ -1,0 +1,552 @@
+{
+ "exe_sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+ "revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+ "method": "static bytes and git blobs; nothing executed",
+ "nodes": {
+  "device_init": {
+   "kind": "root",
+   "what": "DeviceApp::init 0x426650, vtable slot 0x8a8694"
+  },
+  "conn_ctor": {
+   "kind": "native",
+   "what": "ConnectionControl singleton 0x43efb0, constructor 0x43ede0"
+  },
+  "nub_open": {
+   "kind": "native",
+   "what": "Mercury socket open 0x7bb1f0, interface NULL, port 0"
+  },
+  "logger_find": {
+   "kind": "native",
+   "what": "LoggerMessageForwarder query 0x7c2180 / 0x7c0570"
+  },
+  "frame": {
+   "kind": "root",
+   "what": "DeviceApp::tick 0x422e70 -> ConnectionControl::tick 0x43e9d0"
+  },
+  "boot_script": {
+   "kind": "script",
+   "what": "BWPersonality.init / enterGame"
+  },
+  "login_ui": {
+   "kind": "script",
+   "what": "Login mode"
+  },
+  "offline_ui": {
+   "kind": "script",
+   "what": "FakeAccount -> CharSelection(online=False) -> EnterOfflineWorld"
+  },
+  "cm_connect": {
+   "kind": "script",
+   "what": "ConnectionManager.connectToBigWorld"
+  },
+  "connect": {
+   "kind": "native",
+   "what": "BigWorld.connect 0x43f0d0 -> 0x43f020 -> 0x43e5b0"
+  },
+  "local_connect": {
+   "kind": "sink",
+   "what": "empty server: marks connected, no resolver or login send"
+  },
+  "logon": {
+   "kind": "native",
+   "what": "ServerConnection::logOnBegin 0x45d700"
+  },
+  "resolve": {
+   "kind": "native",
+   "what": "0x7bfb50 inet_addr, else gethostbyname"
+  },
+  "login_reply": {
+   "kind": "native",
+   "what": "LoginHandler reply 0x45bf10"
+  },
+  "baseapp": {
+   "kind": "native",
+   "what": "BaseApp attempt 0x4594b0, new Nub each time"
+  },
+  "disconnect": {
+   "kind": "native",
+   "what": "BigWorld.disconnect 0x43f310 -> 0x43f2d0"
+  },
+  "S_udp_bind": {
+   "kind": "sink",
+   "what": "UDP sockets bound to INADDR_ANY, ephemeral port"
+  },
+  "S_own_dns": {
+   "kind": "sink",
+   "what": "gethostname + gethostbyname(own host name)"
+  },
+  "S_broadcast": {
+   "kind": "sink",
+   "what": "UDP 255.255.255.255:20018, up to 3 tries"
+  },
+  "S_recv": {
+   "kind": "sink",
+   "what": "recvfrom poll on the bound Mercury socket"
+  },
+  "S_logger_send": {
+   "kind": "sink",
+   "what": "UDP registration/log text to an address taken from a logger reply"
+  },
+  "S_peer_dns": {
+   "kind": "sink",
+   "what": "gethostbyname(server host)"
+  },
+  "S_login_udp": {
+   "kind": "sink",
+   "what": "UDP login request to resolved server address, 10 attempts max"
+  },
+  "S_baseapp_udp": {
+   "kind": "sink",
+   "what": "UDP BaseApp login to address carried in login reply, 10 attempts max"
+  }
+ },
+ "edges": [
+  {
+   "from": "device_init",
+   "to": "conn_ctor",
+   "event": "auto",
+   "gate": "input-device init succeeded; first use only",
+   "destination": "",
+   "evidence": [
+    "0x426759",
+    "0x42675b",
+    "0x4267b3",
+    "0x43efd5",
+    "0x43eff0"
+   ]
+  },
+  {
+   "from": "conn_ctor",
+   "to": "nub_open",
+   "event": "auto",
+   "gate": "none",
+   "destination": "",
+   "evidence": [
+    "0x43ee2e",
+    "0x457b74",
+    "0x7bdd7b"
+   ]
+  },
+  {
+   "from": "conn_ctor",
+   "to": "S_udp_bind",
+   "event": "auto",
+   "gate": "none (second endpoint)",
+   "destination": "local bind, all interfaces",
+   "evidence": [
+    "0x43ee9a",
+    "0x43eea3"
+   ]
+  },
+  {
+   "from": "conn_ctor",
+   "to": "logger_find",
+   "event": "auto",
+   "gate": "none",
+   "destination": "",
+   "evidence": [
+    "0x43eedd",
+    "0x43ef3c",
+    "0x7c24f8",
+    "0x7c2193"
+   ]
+  },
+  {
+   "from": "nub_open",
+   "to": "S_udp_bind",
+   "event": "auto",
+   "gate": "socket() succeeded",
+   "destination": "local bind, all interfaces",
+   "evidence": [
+    "0x7bb28f",
+    "0x7bb3ac"
+   ]
+  },
+  {
+   "from": "nub_open",
+   "to": "S_own_dns",
+   "event": "auto",
+   "gate": "bound address is 0 and interface table 0xa6eca8 is 0",
+   "destination": "host resolver; may leave host",
+   "evidence": [
+    "0x7bb45d",
+    "0x7bfcb0",
+    "0x7bb47e",
+    "0x7b36d1",
+    "0x7b36db"
+   ]
+  },
+  {
+   "from": "logger_find",
+   "to": "S_broadcast",
+   "event": "auto",
+   "gate": "none before first send",
+   "destination": "LAN broadcast",
+   "evidence": [
+    "0x7c05ec",
+    "0x7cbfa5",
+    "0x7cbfd3",
+    "0x7cc03b",
+    "0x7cc049",
+    "0x7cc05d",
+    "0x7cbd68",
+    "0x7b390b",
+    "0x7b39b8"
+   ]
+  },
+  {
+   "from": "S_broadcast",
+   "to": "S_logger_send",
+   "event": "remote",
+   "gate": "a responder reports a message_logger with nonzero count",
+   "destination": "address chosen by responder",
+   "evidence": [
+    "0x7c213c",
+    "0x7c20b6",
+    "0x7c088d",
+    "0x7c1c12",
+    "0x7c1c18"
+   ]
+  },
+  {
+   "from": "frame",
+   "to": "S_recv",
+   "event": "auto",
+   "gate": "connected flag is 0, so runs before and without login",
+   "destination": "inbound",
+   "evidence": [
+    "0x43e9f9",
+    "0x43ea01",
+    "0x457538"
+   ]
+  },
+  {
+   "from": "boot_script",
+   "to": "login_ui",
+   "event": "auto",
+   "gate": "offlineSpaceName empty (shipped tree has no offline.txt); Prelogin arm is dead",
+   "destination": "",
+   "evidence": [
+    "913311e027f30ba27b887cb5a66569b8ffe7329d:BWPersonality.py:140",
+    "913311e027f30ba27b887cb5a66569b8ffe7329d:BWPersonality.py:141",
+    "913311e027f30ba27b887cb5a66569b8ffe7329d:BWPersonality.py:146"
+   ]
+  },
+  {
+   "from": "boot_script",
+   "to": "offline_ui",
+   "event": "config",
+   "gate": "offline.txt readable with nonempty first line",
+   "destination": "",
+   "evidence": [
+    "913311e027f30ba27b887cb5a66569b8ffe7329d:BWPersonality.py:68",
+    "913311e027f30ba27b887cb5a66569b8ffe7329d:BWPersonality.py:69",
+    "913311e027f30ba27b887cb5a66569b8ffe7329d:BWPersonality.py:140",
+    "913311e027f30ba27b887cb5a66569b8ffe7329d:BWPersonality.py:153",
+    "913311e027f30ba27b887cb5a66569b8ffe7329d:Bitcasters/mode/Prelogin.py:31",
+    "913311e027f30ba27b887cb5a66569b8ffe7329d:Bitcasters/mode/CharSelection.py:184"
+   ]
+  },
+  {
+   "from": "login_ui",
+   "to": "cm_connect",
+   "event": "user",
+   "gate": "Login button or Return with username, or Create an account",
+   "destination": "",
+   "evidence": [
+    "8c50cf4:Bitcasters/mode/Login.py:24",
+    "8c50cf4:Bitcasters/mode/Login.py:43",
+    "8c50cf4:Bitcasters/mode/Login.py:45",
+    "8c50cf4:Bitcasters/mode/Login.py:66"
+   ]
+  },
+  {
+   "from": "cm_connect",
+   "to": "connect",
+   "event": "auto",
+   "gate": "0.1 s callback after the user action",
+   "destination": "",
+   "evidence": [
+    "8c50cf4:ConnectionManager.py:70",
+    "913311e027f30ba27b887cb5a66569b8ffe7329d:Bitcasters/Const.py:21",
+    "8c50cf4:ConnectionManager.py:18"
+   ]
+  },
+  {
+   "from": "connect",
+   "to": "logon",
+   "event": "auto",
+   "gate": "not connected and server string nonempty",
+   "destination": "",
+   "evidence": [
+    "0x43e608",
+    "0x43e654",
+    "0x43e847"
+   ]
+  },
+  {
+   "from": "connect",
+   "to": "local_connect",
+   "event": "config",
+   "gate": "server string empty (offline.txt set)",
+   "destination": "none",
+   "evidence": [
+    "8c50cf4:ConnectionManager.py:21",
+    "0x43e650",
+    "0x43e654",
+    "0x43e6ad"
+   ]
+  },
+  {
+   "from": "logon",
+   "to": "resolve",
+   "event": "auto",
+   "gate": "no live channel at +0x698",
+   "destination": "",
+   "evidence": [
+    "0x45d876",
+    "0x45d87d",
+    "0x45d9cd"
+   ]
+  },
+  {
+   "from": "resolve",
+   "to": "S_peer_dns",
+   "event": "config",
+   "gate": "host is not a dotted IPv4 literal (default literal does not take this)",
+   "destination": "host resolver",
+   "evidence": [
+    "0x7bfb5b",
+    "0x7bfb5e",
+    "0x7bfb6b"
+   ]
+  },
+  {
+   "from": "resolve",
+   "to": "S_login_udp",
+   "event": "auto",
+   "gate": "resolved nonzero and loginapp.pubkey loads",
+   "destination": "loopback 127.0.0.1:8000 by default",
+   "evidence": [
+    "0x45d9d7",
+    "0x45da1a",
+    "0x45da46",
+    "0x45daff",
+    "0x45bed1",
+    "0x4596d1",
+    "0x45941f",
+    "0x45945a",
+    "0x4556ac",
+    "0x7bbc75"
+   ]
+  },
+  {
+   "from": "S_login_udp",
+   "to": "login_reply",
+   "event": "remote",
+   "gate": "reply status 1",
+   "destination": "",
+   "evidence": [
+    "0x45bf4a",
+    "0x45bf4f"
+   ]
+  },
+  {
+   "from": "login_reply",
+   "to": "baseapp",
+   "event": "auto",
+   "gate": "fewer than 10 attempts; no compare with login address found",
+   "destination": "",
+   "evidence": [
+    "0x45bfbe",
+    "0x45bfde",
+    "0x45bfe4",
+    "0x45bfec",
+    "0x459714"
+   ]
+  },
+  {
+   "from": "baseapp",
+   "to": "nub_open",
+   "event": "auto",
+   "gate": "none",
+   "destination": "",
+   "evidence": [
+    "0x45954a"
+   ]
+  },
+  {
+   "from": "baseapp",
+   "to": "S_baseapp_udp",
+   "event": "auto",
+   "gate": "none",
+   "destination": "any IPv4 the login server returns",
+   "evidence": [
+    "0x4594fa",
+    "0x459651"
+   ]
+  },
+  {
+   "from": "offline_ui",
+   "to": "disconnect",
+   "event": "user",
+   "gate": "Back/Escape at character select",
+   "destination": "",
+   "evidence": [
+    "913311e027f30ba27b887cb5a66569b8ffe7329d:Bitcasters/mode/CharSelection.py:169",
+    "8c50cf4:ConnectionManager.py:63"
+   ]
+  },
+  {
+   "from": "disconnect",
+   "to": "nub_open",
+   "event": "config",
+   "gate": "connected flag set; false on the offline route",
+   "destination": "",
+   "evidence": [
+    "0x43f2d8",
+    "0x43f2dc",
+    "0x43f308",
+    "0x43e46f"
+   ]
+  }
+ ],
+ "scenarios": {
+  "offline_marker": {
+   "sinks": [
+    "S_broadcast",
+    "S_own_dns",
+    "S_recv",
+    "S_udp_bind"
+   ],
+   "reached": [
+    "S_broadcast",
+    "S_own_dns",
+    "S_recv",
+    "S_udp_bind",
+    "boot_script",
+    "conn_ctor",
+    "device_init",
+    "disconnect",
+    "frame",
+    "logger_find",
+    "nub_open",
+    "offline_ui"
+   ]
+  },
+  "default_no_input": {
+   "sinks": [
+    "S_broadcast",
+    "S_own_dns",
+    "S_recv",
+    "S_udp_bind"
+   ],
+   "reached": [
+    "S_broadcast",
+    "S_own_dns",
+    "S_recv",
+    "S_udp_bind",
+    "boot_script",
+    "conn_ctor",
+    "device_init",
+    "frame",
+    "logger_find",
+    "login_ui",
+    "nub_open"
+   ]
+  },
+  "default_submit_no_reply": {
+   "sinks": [
+    "S_broadcast",
+    "S_login_udp",
+    "S_own_dns",
+    "S_recv",
+    "S_udp_bind"
+   ],
+   "reached": [
+    "S_broadcast",
+    "S_login_udp",
+    "S_own_dns",
+    "S_recv",
+    "S_udp_bind",
+    "boot_script",
+    "cm_connect",
+    "conn_ctor",
+    "connect",
+    "device_init",
+    "frame",
+    "logger_find",
+    "login_ui",
+    "logon",
+    "nub_open",
+    "resolve"
+   ]
+  },
+  "default_submit_server_replies": {
+   "sinks": [
+    "S_baseapp_udp",
+    "S_broadcast",
+    "S_login_udp",
+    "S_own_dns",
+    "S_recv",
+    "S_udp_bind"
+   ],
+   "reached": [
+    "S_baseapp_udp",
+    "S_broadcast",
+    "S_login_udp",
+    "S_own_dns",
+    "S_recv",
+    "S_udp_bind",
+    "baseapp",
+    "boot_script",
+    "cm_connect",
+    "conn_ctor",
+    "connect",
+    "device_init",
+    "frame",
+    "logger_find",
+    "login_reply",
+    "login_ui",
+    "logon",
+    "nub_open",
+    "resolve"
+   ]
+  }
+ },
+ "winsock_ordinals": {
+  "1": "accept",
+  "2": "bind",
+  "3": "closesocket",
+  "6": "getsockname",
+  "8": "htonl",
+  "9": "htons",
+  "10": "ioctlsocket",
+  "11": "inet_addr",
+  "12": "inet_ntoa",
+  "14": "ntohl",
+  "15": "ntohs",
+  "16": "recv",
+  "17": "recvfrom",
+  "18": "select",
+  "19": "send",
+  "20": "sendto",
+  "21": "setsockopt",
+  "23": "socket",
+  "52": "gethostbyname",
+  "57": "gethostname",
+  "111": "WSAGetLastError",
+  "112": "WSASetLastError",
+  "115": "WSAStartup",
+  "151": "__WSAFDIsSet"
+ },
+ "checks": {
+  "passed": 179,
+  "total": 179,
+  "failed": []
+ },
+ "controls": {
+  "rejected": 138,
+  "total": 138
+ }
+}

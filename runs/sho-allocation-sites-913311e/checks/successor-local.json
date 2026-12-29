@@ -1,0 +1,53 @@
+{
+  "baseline_sha": "f15dfdabd0c6e8c06b2cc90a94d180307e18209c1ee6c128cf22c8016efdc9c1",
+  "eligible": 986,
+  "first_kind": {
+    "copy": 392,
+    "full-compare": 100,
+    "full-self-test": 79,
+    "store": 415
+  },
+  "held": {},
+  "intervening_fixed_disjoint_store": 125,
+  "outside_joint_scope": {
+    "0x5df29f": "0x5df2a4 83c410: unsupported or partial operand (ADD)",
+    "0x62350f": "0x62350c 83c701: unsupported or partial operand (ADD)",
+    "0x68b5d2": "0x68b5cf 894620: no full literal size; intervening store not a disjoint fixed ESP store",
+    "0x7b2495": "0x7b2494 52: no full literal size; intervening push-register not a disjoint fixed ESP store",
+    "0x895424": "alternate reference raw-dword:.text 0x479398->0x895424",
+    "0x897a23": "0x897a2b 33c9: INT_XOR reads stale volatile ECX (4 byte(s)) before any full definition"
+  },
+  "pins": {
+    "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "runs/sho-data-ops-913311e/INDEX.json": "6e05b743e675df93f16c8e36b539f827c3132e6d3956368b00ce36e1588135c8",
+    "runs/sho-data-ops-913311e/generated/sites.tsv": "233f6f1b60858d03e059a2cb0ecb6939cab5bbbbe6ed282c67855d3c40f8939d",
+    "runs/sho-lifetime-913311e/INDEX.json": "87f60946008f9ad6e9f2fcc251bdaae28dd8958ad84f3611c629726fb3ca257e",
+    "runs/sho-lifetime-913311e/approved.tsv": "94b761f5ec86df41a4bf26b8ca7be780141e554d0b74f607420091f54eceab25",
+    "runs/sho-lifetime-913311e/generated/sites.tsv": "3f725c0ea07e78d91d9de0040440913798b6ce2b4fe3305061aa0457c0b09806",
+    "runs/sho-lifetime-913311e/output/NewGuard/per_site.tsv": "66137a953719ce0a35768eabbf53a756b5f352c33ee07afb342f4ebcd5b03fe2",
+    "runs/sho-lifetime-913311e/output/NewWitness/witness.tsv": "c6bee8e965997148c54956f0a576eae8b8a46bfbbd325df1338dccf74b150a1b",
+    "runs/sho-script-owners-913311e/export/functions.tsv": "42998fd3f741f6bf46bfbaa357699abaa569f3b851b399992d660914f93b9226",
+    "runs/sho-script-owners-913311e/export/indexed/index.json": "f4b1e4c2841d2c0109da733a18b7af217058ae1225cc90df31ba1d2d2139d4db",
+    "runs/sho-script-owners-913311e/export/indexed/sho.text.jsonl.gz": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "runs/sho-script-owners-913311e/export/indexed/sho.text.jsonl.gz.registers.tsv": "f55ddf30dea0278e2e7f678ef31e6e69b61ff152bd1d186a15e299e3696ce489",
+    "runs/sho-script-owners-913311e/export/indexed/sho.text.jsonl.gz.tsv": "5dd31e51dc43e13489598e831ee34329de9d257ef026e813966211cc1b34f665",
+    "runs/sho-script-owners-913311e/export/indexed/sho.text.jsonl.gz.widths": "dad95aeb16bec34ec919b5b23b73a62ea5be541dd79b3cf023ffd3239ba4ac6f"
+  },
+  "prior_approved_excluded": 39,
+  "proposed_sha256": "fd23e6220d8d5a8adbf8c67185c6d18284818e40c52322d6f30dd04f2458dc30",
+  "provider": {
+    "descriptor": "0xa06d44",
+    "hint_name_rva": "0x60ac82",
+    "lookup_entry": "0xa074d8",
+    "name": "MSVCR80.dll!??2@YAPAXI@Z",
+    "slot": "0x8a4690",
+    "target": "0x694fd8"
+  },
+  "qualified": 986,
+  "scope": "Literal/extent/continuation qualification only. No exposure or ingress conclusion, grant or activation.",
+  "use_kind": {
+    "full-compare": 107,
+    "full-self-test": 241,
+    "pointer-word-store": 638
+  }
+}

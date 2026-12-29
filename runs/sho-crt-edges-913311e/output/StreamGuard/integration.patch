@@ -1,0 +1,30 @@
+--- a/tools/lift/whole/program.hpp
++++ b/tools/lift/whole/program.hpp
+@@ -6,7 +6,7 @@
+ #include "startup_c.hpp"
+ #include "command_guard.hpp"
+ #include "flag_pair.hpp"
+-#include "bootstrap_files.hpp"
++#include "stream_words.hpp"
+ #include <optional>
+ 
+ namespace whole {
+@@ -29,7 +29,7 @@
+     std::optional<FlagProfile> flag_profile;
+     std::span<const u8> module_paths;
+     std::optional<VfsReader> resources;
+-    std::optional<BootstrapFiles> descriptors;
++    std::optional<StreamWords> descriptors;
+     startup_c::Stack stack{};
+     // Walk borrows this Client's RAM. In-place, nonmoving storage keeps the
+     // borrow valid and needs no allocation on the initializer path.
+--- a/tools/lift/CMakeLists.txt
++++ b/tools/lift/CMakeLists.txt
+@@ -31,6 +31,6 @@
+                  FlagPair CpuView PrecisionHost PrecisionHostCall ByteControl FrameIntegration
+                  SseSingle SseCases ModeFlags SimdCompare WinPaths Allocation StringStep CommandCrt
+-                 PathScope PathRules PathMirror FileOpen CarryOps FpMemory FpRegister)
++                 PathScope PathRules PathMirror FileOpen StreamGuard CarryOps FpMemory FpRegister)
+         if(case STREQUAL "GprSse")
+             set(group integer)
+         else()

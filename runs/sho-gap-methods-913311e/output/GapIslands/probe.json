@@ -1,0 +1,149 @@
+{
+  "adjacent": {
+    "0x529380": [
+      "0x52937f",
+      "RET",
+      "RETURN"
+    ],
+    "0x660070": [
+      "0x66006d",
+      "RET",
+      "RETURN"
+    ],
+    "0x661200": [
+      "0x6611ff",
+      "RET",
+      "RETURN"
+    ],
+    "0x664210": [
+      "0x66420f",
+      "RET",
+      "RETURN"
+    ],
+    "0x7387f0": [
+      "0x7387ef",
+      "RET",
+      "RETURN"
+    ],
+    "0x81a280": [
+      "0x81a27d",
+      "RET",
+      "RETURN"
+    ]
+  },
+  "affected_gaps": 13,
+  "artifacts": {
+    "calls.tsv": "e95e753a0f0adfbf67023fd8e5e4ef3136c2aefcc54c448d3da5986911865c63",
+    "controls.tsv": "330bff25b00f74dbfc88f74540e2e84248680642a532b692c1929b61e6d1ad0b",
+    "holds.tsv": "18b8d968c27b8c661193003b45965d2a43073c720ef8b95cf70c78bdc715cdfe",
+    "islands.tsv": "cdd9b6eddb27251956a7dcacd4560e5bbc485208e89415c9e6419c084c577f47",
+    "proposed.tsv": "ae1ab6934b410195a9db1e9be018154ab0f8d346681d3d686a34dc74bdb185e2",
+    "remnants.tsv": "dc0e8f3178c329d62dfdff835db86cf1849ede40b1f3a32dfe166de0920114aa",
+    "witnesses.tsv": "6238834b719583ece44e174787e39939e3298b70e099d417e557e5affa6481e7"
+  },
+  "baseline": {
+    "bytes": 450402,
+    "gaps": 27412,
+    "gaps_sha256": "2a2a6b047ccc9b3c2fd4cea52257c0690393c09d92de3f1a981b073511b02b87",
+    "unlisted_sha256": "f13f15fa58ed1a4f5091bd2f3730efa70e12616b1b8baa41fb95ec0d67d1c884"
+  },
+  "baseline_pins": [
+    "6280b351087533c3bf25f81feefdc81b4d2fd01d1a1fb07799f3fa65c729d4cb",
+    "3ce58333612445f60d97e7669cd93460340bbccbfcbd595a68393218dc2aa068",
+    "662ed88b2f23a4bd029f3ca6bdf38c6ff73d803d1e8c41dbb8cec33de142f25c",
+    "237e1e27739d36c1288f166431385734750bfc8f334f0e14bbfbedad79cf4915"
+  ],
+  "cells": 127,
+  "complete_listing_sha256": "4881c8fc03bce266ea6b3a7a1646b8409b7455cdb0d900689a643e411bfcea76",
+  "complete_widths_sha256": "4f5f69d4502c0d153c687e87f802a1b1273ccca63bce458c920135cb4364b58f",
+  "controls": [
+    "wrong digest",
+    "non-LF",
+    "held",
+    "partial",
+    "duplicate",
+    "permuted",
+    "hole swallowed",
+    "missing LF",
+    "padded entry",
+    "overlapping cut",
+    "outside cut",
+    "duplicated segment",
+    "extra selector",
+    "missing selector",
+    "unexpected selector width",
+    "bad destination",
+    "unreachable component",
+    "closed cycle",
+    "stranded subcycle"
+  ],
+  "eligible": 51,
+  "entries": 125,
+  "holds_nonexclusive": {
+    "cross-owner-or-unknown-branch": 16,
+    "incomplete-or-outside": 1,
+    "indirect-transfer": 25,
+    "multiple-control": 1,
+    "no-structural-exit-path": 16,
+    "not-exact-entry-closure": 16,
+    "old-direct-transfer": 1,
+    "old-thunk": 12,
+    "outside-or-midpoint": 16,
+    "unresolved-entry": 29
+  },
+  "inventory": {
+    "bands": 75,
+    "instructions": 1422697,
+    "widths": 920218
+  },
+  "old_incoming": {
+    "0x65b8c0": [
+      [
+        "0x65c100",
+        "BRANCH",
+        "0x65b8c0"
+      ]
+    ]
+  },
+  "pins": {
+    "gaps": "2a2a6b047ccc9b3c2fd4cea52257c0690393c09d92de3f1a981b073511b02b87",
+    "image": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "listing_index": "f4b1e4c2841d2c0109da733a18b7af217058ae1225cc90df31ba1d2d2139d4db",
+    "packets": "6a599ebc6b562b6c35652bf8fa9233874650b5c42b3c0dab1767cde54456f1ed",
+    "seeds": "77b4dcdec2d24f6ce6af7f0ea3e14d5faf2c14579158f0778c26548f0bd2460f",
+    "trial": "91634d9bc56176f075aa144647e80cca162e040d4ce44cc3210d34a16bf1ff3a"
+  },
+  "projection": {
+    "bytes": 449284,
+    "gaps": 27440,
+    "gaps_sha256": "b9724355e34aaaa057cb9af40c3ca1c67c66e45767e842d021e8d328644d7435",
+    "unlisted_sha256": "9d04cc9e1dbe5dd7fe052aa8525e5cfdbf119a0ef138bc86e217508ce76cffaa"
+  },
+  "proposed_sha256": "ae1ab6934b410195a9db1e9be018154ab0f8d346681d3d686a34dc74bdb185e2",
+  "seed_gaps": 80,
+  "selected": 29,
+  "selected_listing_sha256": "ecdbc817c29784ad62f026c56fc5ea911feefb7be34fbb9f0bea30915d59ccc6",
+  "selected_sha256": "70b600111846cff7e3b1849e49d911413c8178750607f093513853b24e471b38",
+  "selected_totals": {
+    "BRANCH": 1,
+    "CALL": 54,
+    "CBRANCH": 27,
+    "RETURN": 51,
+    "bytes": 1118,
+    "fip": 0,
+    "ops": 1585,
+    "rows": 408,
+    "selectors": 283
+  },
+  "selected_widths_sha256": "d88ca83d3594ef0fdfc56ad09c287f115ccc714fb11e0715553d14c8a670edaf",
+  "source": "player-method",
+  "totals": {
+    "bytes": 10747,
+    "fip": 66,
+    "ops": 16479,
+    "rows": 3789,
+    "selectors": 2307
+  },
+  "witnessed_controls": 935,
+  "witnessed_forms": 19
+}

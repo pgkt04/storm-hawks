@@ -1,0 +1,88 @@
+{
+  "authority": "none; arrival evidence only",
+  "contacts_sha256": "a92b8b37fe23faad4db13b4032b96bd1c47da99c3ca730aef5e1f91dd6f44cec",
+  "diagnostic": false,
+  "dispatch": {
+    "bands": 75,
+    "cases": {
+      "bind": 3,
+      "branch": 130985,
+      "call": 61384,
+      "data": 1,
+      "initializer": 1,
+      "invoke": 5,
+      "native": 1137256,
+      "ret": 31645,
+      "service": 1902,
+      "stop": 59515
+    },
+    "edges": 61385,
+    "partitions": 45790
+  },
+  "events": {
+    "emitted.branch-next/adjacent": 7,
+    "emitted.branch/hold": 29,
+    "emitted.next/adjacent": 183,
+    "emitted.next/source-start": 7,
+    "emitted.resume/source-start": 23,
+    "ledger.physical/adjacent": 220,
+    "ledger.physical/source-start": 30,
+    "ledger.resume/own-return": 30,
+    "ledger.resume/source-start": 23,
+    "ledger.target/hold": 29,
+    "pe.le32-file-offset/hold": 1,
+    "program.resume/source-start": 23,
+    "raw.e8-resume/own-return": 30,
+    "raw.e8-resume/source-start": 23,
+    "raw.embedded-target/embedded-not-dispatchable": 8,
+    "raw.listed-target/hold": 29,
+    "typed.CBRANCH/hold": 29,
+    "typed.operand/source-start": 23,
+    "typed.own-store/own-return": 30,
+    "typed.resume/own-return": 30,
+    "typed.resume/source-start": 23
+  },
+  "held": 29,
+  "holds_sha256": "0635d8231c58b466cc31017bcf3699a38990558f38cb630e63ec4644d1b1c7d9",
+  "listing": {
+    "disputed_rows": 1006,
+    "ledger_targets": 215057,
+    "listed_bytes": 4409493,
+    "operations": 6214283,
+    "rows": 1422697,
+    "selectors": 920218,
+    "typed_direct": 216063
+  },
+  "manifest_sha256": "02c9356181ad9506ddf2bf921d24245d79d853f557b603e53d5e94164b87fb08",
+  "owners": {
+    "entries": 34243,
+    "ranges": 35892,
+    "thunks": 158
+  },
+  "pe": {
+    "callbacks": 0,
+    "entry": "0x694faa",
+    "handlers": 6870
+  },
+  "pins": {
+    "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "runs/sho-allocation-sites-913311e/INDEX.json": "f685de12bcea06f61f4ac4a25112f11057b59accd98239a25b07878400e6758c",
+    "runs/sho-allocation-sites-913311e/approved.tsv": "c55a97a12591c753a7f10f009bb14d0368f3d22ef15300eaa53189521048a2f2",
+    "runs/sho-lifetime-913311e/approved.tsv": "94b761f5ec86df41a4bf26b8ca7be780141e554d0b74f607420091f54eceab25",
+    "runs/sho-script-owners-913311e/export/functions.tsv": "42998fd3f741f6bf46bfbaa357699abaa569f3b851b399992d660914f93b9226",
+    "runs/sho-script-owners-913311e/export/indexed/sho.text.jsonl.gz": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "runs/sho-script-owners-913311e/export/indexed/sho.text.jsonl.gz.widths": "dad95aeb16bec34ec919b5b23b73a62ea5be541dd79b3cf023ffd3239ba4ac6f"
+  },
+  "raw": {
+    "embedded-target": 8,
+    "executable-bytes": 4861952,
+    "le32-matches": 1,
+    "le32-offsets": 6651901,
+    "listed-return": 53,
+    "listed-target": 29,
+    "relative-patterns": 358206
+  },
+  "scope": 30,
+  "sites_sha256": "ce00c25a3f64b917cbce040a4770b99fe5ebd826b4d27338aeb01958a92442c5",
+  "windows_sha256": "208d1d54831be20c4425be673464a643b949a9e99ae35d30940be97ab46fbcfa"
+}

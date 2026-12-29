@@ -1,0 +1,9 @@
+pc	owner	role	literal_frame_evidence	disposition
+0x45cbc3	0x45cb50	CreateSemaphoreA	ESI PUSHes and intervening EAX/ECX/ESI stack stores; resume 0x45cbc9 stores EAX to [ESP+0x30]	hold
+0x45d256	0x45d220	CreateSemaphoreA	EBX PUSHes around literal 0x7fff; intervening stack store; resume 0x45d25c stores EAX to [ESP+0x20]	hold
+0x45d40a	0x45d3d0	CreateSemaphoreA	four matching literal PUSHes but intervening [ESP+0x28] store; resume 0x45d410 stores EAX to [ESP+0x1c]	hold
+0x59a670	0x59a660	CreateSemaphoreA	EBX PUSHes and object stores; three PUSH EBX at resume before [ESI+4] EAX save; no slot or exit closure	hold
+0x624b13	0x624af0	CreateSemaphoreA	EBX PUSHes interleaved with object initialization; three PUSH EBX at resume before [ESI+0x1c] EAX save	hold
+0x74f936	0x74f900	CreateSemaphoreA	literal maximum 1; intervening stack stores from EAX and ECX; resume is TEST EAX,EAX; stack-relative EAX save	hold
+0x89725b	0x897250	CreateSemaphoreA	dormant slot 1224; four literal PUSHes; exit literal at resume 0x897261 then A3 0xa67558; registration 0x89726b	proposed-only
+0x89728b	0x897280	CreateSemaphoreA	dormant slot 1225; four literal PUSHes; exit literal at resume 0x897291 then A3 0xa6755c; registration 0x89729b	proposed-only

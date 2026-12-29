@@ -1,0 +1,410 @@
+{
+  "all_external_ram_const_inputs": [
+    [
+      "0x4014e2",
+      "CALL",
+      "ram",
+      "0x401080",
+      4
+    ],
+    [
+      "0x4014fb",
+      "COPY",
+      "ram",
+      "0x8a4844",
+      4
+    ],
+    [
+      "0x40151d",
+      "COPY",
+      "const",
+      "0x4012b0",
+      4
+    ],
+    [
+      "0x401531",
+      "COPY",
+      "ram",
+      "0x8a484c",
+      4
+    ],
+    [
+      "0x4016ed",
+      "COPY",
+      "const",
+      "0x401630",
+      4
+    ],
+    [
+      "0x694e24",
+      "CALL",
+      "ram",
+      "0x4014b0",
+      4
+    ],
+    [
+      "0x694faf",
+      "BRANCH",
+      "ram",
+      "0x694ce9",
+      4
+    ]
+  ],
+  "exception_word_chain": {
+    "0x4014b6": "0x82ae4b",
+    "0x4016ee": "0x401630",
+    "0x694cec": "0x9ef078",
+    "0x82ae60": "0x999be4",
+    "0x999bb4": "0x4016e3",
+    "0x999bc8": "0x999ba8",
+    "0x999bec": "0x999bcc",
+    "0x999bf4": "0x999bb8",
+    "0x9ef08c": "0x694eaf",
+    "0x9ef090": "0x694eb3",
+    "0x9ef098": "0x694e63",
+    "0x9ef09c": "0x694e77"
+  },
+  "external_edges": [
+    [
+      "0x4014e2",
+      "0x401080",
+      "call"
+    ],
+    [
+      "0x694e24",
+      "0x4014b0",
+      "call"
+    ],
+    [
+      "0x694faf",
+      "0x694ce9",
+      "branch"
+    ]
+  ],
+  "external_rel32_rel8_byte_candidates": [
+    [
+      "0x4014e2",
+      "0x401080"
+    ],
+    [
+      "0x694e24",
+      "0x4014b0"
+    ],
+    [
+      "0x694faf",
+      "0x694ce9"
+    ],
+    [
+      "0x401474",
+      "0x4014d6"
+    ]
+  ],
+  "gaps": [
+    {
+      "bytes": "25",
+      "end_exclusive": "0x4014b0",
+      "sha256": "e9c1e007e1aad6bdba7c6c3a59a7c4c08a88741679beaece7d8304139486ce32",
+      "start": "0x401497"
+    },
+    {
+      "bytes": "6",
+      "end_exclusive": "0x401660",
+      "sha256": "9c0c14b32f072e4754db06cf03a739a0bc15ee7771300256e607504f53b3c43a",
+      "start": "0x40165a"
+    },
+    {
+      "bytes": "47",
+      "end_exclusive": "0x694e92",
+      "sha256": "9280eb4c775a2e3c2d4e94712fd8847bf6056d9c76b64da61bd7f433e8f3289d",
+      "start": "0x694e63"
+    },
+    {
+      "bytes": "7",
+      "end_exclusive": "0x694eb6",
+      "sha256": "be07bc783978b461ceef438da7f705cf4d208d786254682d5fc51383d13bd97d",
+      "start": "0x694eaf"
+    }
+  ],
+  "global_held_call_jump_counts_not_callers": {
+    "CALL:call-thunk": 9202,
+    "CALL:call-unowned-resume": 10638,
+    "CALL:import": 17184,
+    "CALL:import-noreturn": 1,
+    "CALL:not-near-direct-call": 14717,
+    "CALL:offline": 36,
+    "JMP:indirect-or-local-branch": 5823,
+    "JMP:out-of-body-branch": 2083
+  },
+  "owners": {
+    "0x0": {
+      "join_sha256": "05bc63f00c20a767c6d066cb1339daa93c8d548c76f624a7fab35f0296e16e3b",
+      "ops": 22,
+      "rows": 7
+    },
+    "0x401080": {
+      "join_sha256": "77b7e92d9ab3f46ab856c1a5ad6c644794337aa9707280524d33f05b20c081d3",
+      "ops": 968,
+      "rows": 180
+    },
+    "0x4012b0": {
+      "join_sha256": "fe97e1ceceb04e24a724494585d2eaaecfd1e062263f7c34cb0a48c122c398dc",
+      "ops": 762,
+      "rows": 180
+    },
+    "0x4014b0": {
+      "join_sha256": "061f78e75e917f68528e92bf39a12e65be53df71a8f74d768d90a70f8965a2ef",
+      "ops": 590,
+      "rows": 176
+    },
+    "0x4016e3": {
+      "join_sha256": "eec2821d84f92e83e4ef378d019573b82633254412bee96724aee6e00acae30b",
+      "ops": 14,
+      "rows": 5
+    },
+    "0x4046d0": {
+      "join_sha256": "ddedd7abe12ef6c87dd1260aa814cd1042128071b0d16a51289a58be221cb654",
+      "ops": 560,
+      "rows": 128
+    },
+    "0x694b8e": {
+      "join_sha256": "079d72812e7a2870cd1ac334730b3ab85d6bcb9f1a7c2a487e04e0f95c98689e",
+      "ops": 16,
+      "rows": 4
+    },
+    "0x694ce9": {
+      "join_sha256": "33a978c4b6ab2eb91e41d63d3d471d4f5b4dac749344b72dae01dc97e92d7c81",
+      "ops": 534,
+      "rows": 136
+    },
+    "0x694ec8": {
+      "join_sha256": "cace5e2bcb1415e626c373eacfcfe9413a6ede1f1f7c9d7862ed098c2d0ad80f",
+      "ops": 246,
+      "rows": 56
+    },
+    "0x694faa": {
+      "join_sha256": "7aa9833bf0fe7427b7f96e1db6ec7928271dd0d6733bdcaf465eaa43510b5967",
+      "ops": 4,
+      "rows": 2
+    },
+    "0x69557c": {
+      "join_sha256": "a685ff764c11881fade15f024e6a3bec46e6c83c7f9aa183499eacdaf05638b8",
+      "ops": 87,
+      "rows": 21
+    },
+    "0x6955c1": {
+      "join_sha256": "9feed2dad4f2e3eed10e96af093296e2f04d5f09845bb390d69c9b7effb828f4",
+      "ops": 37,
+      "rows": 11
+    },
+    "0x695766": {
+      "join_sha256": "d43ebe608022ec9c65925bd825c21caa8279371c382ba76f35ec510069e9bf80",
+      "ops": 270,
+      "rows": 52
+    },
+    "0x6958aa": {
+      "join_sha256": "5db6c57ce76e01967ced3c6fcb8393b38e9b75ac53c7e4a676bedb3938febdf4",
+      "ops": 16,
+      "rows": 4
+    }
+  },
+  "selected_services": {
+    "0x4010c3": "string_token",
+    "0x401212": "allocate_array",
+    "0x401247": "string_token",
+    "0x694d01": "startup_info",
+    "0x694d27": "interlocked_compare_exchange",
+    "0x694db8": "interlocked_exchange",
+    "0x694e51": "lead_byte",
+    "0x694f2f": "set_app",
+    "0x694f49": "get_fmode",
+    "0x694f57": "get_commode",
+    "0x69579b": "system_filetime",
+    "0x6957a7": "process_id",
+    "0x6957af": "thread_id",
+    "0x6957b7": "tick_count",
+    "0x6957c3": "performance_counter"
+  },
+  "sha256": {
+    "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz.registers.tsv": "f55ddf30dea0278e2e7f678ef31e6e69b61ff152bd1d186a15e299e3696ce489",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz.tsv": "5dd31e51dc43e13489598e831ee34329de9d257ef026e813966211cc1b34f665",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz.widths": "dad95aeb16bec34ec919b5b23b73a62ea5be541dd79b3cf023ffd3239ba4ac6f",
+    "runs/sho-init-913311e/export/resolved_calls.tsv": "466f9c4e5f6b34d43c2061cca66f9f371d9cfb2dab00ee3628ae573cd36088ea",
+    "runs/sho-lifetime-913311e/INDEX.json": "87f60946008f9ad6e9f2fcc251bdaae28dd8958ad84f3611c629726fb3ca257e",
+    "runs/sho-lifetime-913311e/generated/gaps.tsv": "2a2a6b047ccc9b3c2fd4cea52257c0690393c09d92de3f1a981b073511b02b87",
+    "runs/sho-lifetime-913311e/generated/program.cpp": "adad4cd7282e295e66682cbcee82bcbaba3e05c8724098ef004d0749820155fc",
+    "runs/sho-lifetime-913311e/generated/services.tsv": "cf6e21a6ba3e3e200bd248949078d8f307b85642f58e714f5d1bc0d7609551ae",
+    "runs/sho-lifetime-913311e/generated/sites.tsv": "3f725c0ea07e78d91d9de0040440913798b6ce2b4fe3305061aa0457c0b09806",
+    "runs/sho-shutdown-913311e/export/functions.tsv": "77a2c180559b306e4f9a2ab7d7868cfa2be2a86d53078974cef1fb019e21d9bc"
+  },
+  "slot_va_ilt_rva_hint_name_rva": {
+    "MSVCR80.dll!_acmdln": [
+      "0x8a453c",
+      "0x607384",
+      "0x60afbc"
+    ],
+    "USER32.dll!LoadCursorA": [
+      "0x8a4844",
+      "0x60768c",
+      "0x6079ae"
+    ],
+    "USER32.dll!RegisterClassA": [
+      "0x8a484c",
+      "0x607694",
+      "0x60799c"
+    ]
+  },
+  "stops_by_owner": {
+    "0x0": {
+      "0x82ae5a": "call-unowned-resume"
+    },
+    "0x401080": {},
+    "0x4012b0": {
+      "0x4012e2": "indirect-or-local-branch",
+      "0x4012fd": "import:USER32.dll!DefWindowProcA",
+      "0x401318": "import:USER32.dll!DefWindowProcA",
+      "0x401358": "import:USER32.dll!DefWindowProcA",
+      "0x401399": "import:USER32.dll!DefWindowProcA",
+      "0x4013b4": "import:USER32.dll!DefWindowProcA",
+      "0x4013d3": "import:USER32.dll!GetClientRect",
+      "0x4013e1": "import:USER32.dll!GetDC",
+      "0x4013e8": "import:USER32.dll!FillRect",
+      "0x4013f2": "import:USER32.dll!DefWindowProcA",
+      "0x401424": "import:USER32.dll!PostQuitMessage",
+      "0x40142e": "import:USER32.dll!DefWindowProcA",
+      "0x40144d": "import:USER32.dll!DefWindowProcA",
+      "0x40146d": "import:USER32.dll!SetCursor",
+      "0x401486": "not-near-direct-call"
+    },
+    "0x4014b0": {
+      "0x4014fb": "import:USER32.dll!LoadCursorA",
+      "0x401531": "import:USER32.dll!RegisterClassA",
+      "0x401540": "import-value:USER32.dll!GetSystemMetrics",
+      "0x401548": "not-near-direct-call",
+      "0x40154e": "not-near-direct-call",
+      "0x401552": "not-near-direct-call",
+      "0x401585": "import:USER32.dll!CreateWindowExA",
+      "0x401595": "import:USER32.dll!ShowWindow",
+      "0x40159c": "import:USER32.dll!UpdateWindow",
+      "0x4015a2": "import-value:USER32.dll!PeekMessageA",
+      "0x4015b4": "not-near-direct-call",
+      "0x4015c4": "import:USER32.dll!TranslateMessage",
+      "0x4015ce": "import:USER32.dll!DispatchMessageA",
+      "0x4015e0": "not-near-direct-call",
+      "0x4015e8": "import:WINMM.dll!timeBeginPeriod",
+      "0x40161b": "import:USER32.dll!DestroyWindow",
+      "0x401646": "import-value:USER32.dll!PostQuitMessage",
+      "0x401675": "not-near-direct-call",
+      "0x401684": "import:USER32.dll!TranslateMessage",
+      "0x40168e": "import:USER32.dll!DispatchMessageA",
+      "0x4016af": "not-near-direct-call",
+      "0x4016c4": "import:WINMM.dll!timeEndPeriod"
+    },
+    "0x4016e3": {
+      "0x4016e7": "import:USER32.dll!DestroyWindow"
+    },
+    "0x4046d0": {
+      "0x404760": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+      "0x404777": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+      "0x4047a5": "import:MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ",
+      "0x4047b7": "import:MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ",
+      "0x4047ff": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+      "0x404816": "import:MSVCP80.dll!??Y?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PBD@Z",
+      "0x404820": "import:MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ",
+      "0x404827": "import:MSVCR80.dll!_putenv",
+      "0x40483c": "import:MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ",
+      "0x40485d": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+    },
+    "0x694b8e": {},
+    "0x694ce9": {
+      "0x694d41": "import:KERNEL32.dll!Sleep",
+      "0x694d57": "call-thunk",
+      "0x694da1": "offline:crt.constructor_dispatch",
+      "0x694ddc": "not-near-direct-call",
+      "0x694e38": "import:MSVCR80.dll!exit",
+      "0x694e9b": "import:MSVCR80.dll!_cexit"
+    },
+    "0x694ec8": {
+      "0x694f37": "import:MSVCR80.dll!_encode_pointer",
+      "0x694f65": "import-value:MSVCR80.dll!_adjust_fdiv",
+      "0x694f89": "import:MSVCR80.dll!__setusermatherr",
+      "0x694fa0": "import:MSVCR80.dll!_configthreadlocale"
+    },
+    "0x694faa": {},
+    "0x69557c": {},
+    "0x6955c1": {},
+    "0x695766": {},
+    "0x6958aa": {}
+  },
+  "unaligned_or_aligned_word_hits": [
+    [
+      "0x401498",
+      "0x401422"
+    ],
+    [
+      "0x40149c",
+      "0x401328"
+    ],
+    [
+      "0x4014a0",
+      "0x401449"
+    ],
+    [
+      "0x4014a4",
+      "0x401368"
+    ],
+    [
+      "0x4014a8",
+      "0x4012e9"
+    ],
+    [
+      "0x4014fd",
+      "0x8a4844"
+    ],
+    [
+      "0x401520",
+      "0x4012b0"
+    ],
+    [
+      "0x401533",
+      "0x8a484c"
+    ],
+    [
+      "0x4016ee",
+      "0x401630"
+    ],
+    [
+      "0x8df415",
+      "0x401400"
+    ],
+    [
+      "0x8df545",
+      "0x401200"
+    ],
+    [
+      "0x8df57d",
+      "0x401600"
+    ],
+    [
+      "0x980ef7",
+      "0x694e00"
+    ],
+    [
+      "0x9ef08c",
+      "0x694eaf"
+    ],
+    [
+      "0x9ef090",
+      "0x694eb3"
+    ],
+    [
+      "0x9ef098",
+      "0x694e63"
+    ],
+    [
+      "0x9ef09c",
+      "0x694e77"
+    ]
+  ]
+}

@@ -1,0 +1,3574 @@
+{
+  "pins": {
+    "runs\\sho-init-913311e\\export\\functions.tsv": "d60d2f5078df36870fa1a2d9294481a1f49fd261d4bc41744ba7a2001b9c81b3",
+    "runs\\sho-init-913311e\\export\\indexed\\sho.text.jsonl.gz": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "runs\\sho-init-913311e\\export\\indexed\\sho.text.jsonl.gz.tsv": "5dd31e51dc43e13489598e831ee34329de9d257ef026e813966211cc1b34f665",
+    "runs\\sho-libraries-913311e\\generated\\sites.tsv": "32451a8d864a04ca1f88928e0bc534ee89a7d9a5da7791c8e951fba9cc0f3547",
+    "Storm Hawks Sky Race\\dev\\game\\sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd"
+  },
+  "windows": [],
+  "records": {
+    "0x409030": {
+      "cells": [
+        "0x8b8a20"
+      ],
+      "sites": 2,
+      "bytes": 5,
+      "components": [
+        {
+          "start": "0x409030",
+          "end_exclusive": "0x409035",
+          "previous": "0x409026",
+          "padding": 9,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x409032",
+          "kind": "RETURN",
+          "encoding": "c20800",
+          "pop": 8
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a7080",
+        "0x8b78f0",
+        "0x8b78fc",
+        "0x8b7908",
+        "0x8b8a0c",
+        "0x8b8a20",
+        "0x8b9290",
+        "0x8b929c",
+        "0x8b983c",
+        "0x8ba148",
+        "0x8ba3b8",
+        "0x8ba578",
+        "0x8bde04",
+        "0x8bf974",
+        "0x8c345c",
+        "0x8c3468",
+        "0x8c3474",
+        "0x8c3480",
+        "0x8c34a0",
+        "0x8c40e8",
+        "0x8c40f4",
+        "0x8c4100",
+        "0x8c4148",
+        "0x8c4160",
+        "0x8c416c",
+        "0x8c4184",
+        "0x8c41d4",
+        "0x8c41e0",
+        "0x8c41ec",
+        "0x8c41f8",
+        "0x8cd850",
+        "0x8cd85c",
+        "0x8cf230",
+        "0x98eec8",
+        "0x98efd0",
+        "0x98f0c8"
+      ]
+    },
+    "0x40a5a0": {
+      "cells": [
+        "0x8a7764"
+      ],
+      "sites": 2,
+      "bytes": 5,
+      "components": [
+        {
+          "start": "0x40a5a0",
+          "end_exclusive": "0x40a5a5",
+          "previous": "0x40a590",
+          "padding": 13,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x40a5a2",
+          "kind": "RETURN",
+          "encoding": "c20800",
+          "pop": 8
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a6f28",
+        "0x8a6f2c",
+        "0x8a6f30",
+        "0x8a6f34",
+        "0x8a6f44",
+        "0x8a6f48",
+        "0x8a6f4c",
+        "0x8a6f50",
+        "0x8a6fd8",
+        "0x8a6fdc",
+        "0x8a6fe0",
+        "0x8a6fe4",
+        "0x8a6ff4",
+        "0x8a6ff8",
+        "0x8a6ffc",
+        "0x8a7000",
+        "0x8a7764",
+        "0x8a8038",
+        "0x8a803c",
+        "0x8a8040",
+        "0x8a8044",
+        "0x8a8054",
+        "0x8a8058",
+        "0x8a805c",
+        "0x8a8060",
+        "0x8a8140",
+        "0x8a8144",
+        "0x8a8148",
+        "0x8a814c",
+        "0x8a815c",
+        "0x8a8160",
+        "0x8a8164",
+        "0x8a8168",
+        "0x8b6868",
+        "0x8b6900",
+        "0x8b6958",
+        "0x8b69a0",
+        "0x8b6df8",
+        "0x8cfd10"
+      ]
+    },
+    "0x40a950": {
+      "cells": [
+        "0x8a7760"
+      ],
+      "sites": 11,
+      "bytes": 27,
+      "components": [
+        {
+          "start": "0x40a950",
+          "end_exclusive": "0x40a96b",
+          "previous": "0x40a94a",
+          "padding": 3,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x40a956",
+          "kind": "CBRANCH",
+          "encoding": "740e",
+          "target": "0x40a966"
+        },
+        {
+          "pc": "0x40a95c",
+          "kind": "CBRANCH",
+          "encoding": "7508",
+          "target": "0x40a966"
+        },
+        {
+          "pc": "0x40a964",
+          "kind": "CALLIND",
+          "encoding": "ffd2",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x40a968",
+          "kind": "RETURN",
+          "encoding": "c20c00",
+          "pop": 12
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a7760"
+      ]
+    },
+    "0x40d8f0": {
+      "cells": [
+        "0x8a8150"
+      ],
+      "sites": 2,
+      "bytes": 5,
+      "components": [
+        {
+          "start": "0x40d8f0",
+          "end_exclusive": "0x40d8f5",
+          "previous": "0x40d8df",
+          "padding": 14,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x40d8f2",
+          "kind": "RETURN",
+          "encoding": "c20c00",
+          "pop": 12
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a6f38",
+        "0x8a6fe8",
+        "0x8a8048",
+        "0x8a8150"
+      ]
+    },
+    "0x40e1d0": {
+      "cells": [
+        "0x8a7c3c"
+      ],
+      "sites": 11,
+      "bytes": 27,
+      "components": [
+        {
+          "start": "0x40e1d0",
+          "end_exclusive": "0x40e1eb",
+          "previous": "0x40e1c5",
+          "padding": 10,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x40e1d6",
+          "kind": "CBRANCH",
+          "encoding": "740e",
+          "target": "0x40e1e6"
+        },
+        {
+          "pc": "0x40e1dc",
+          "kind": "CBRANCH",
+          "encoding": "7508",
+          "target": "0x40e1e6"
+        },
+        {
+          "pc": "0x40e1e4",
+          "kind": "CALLIND",
+          "encoding": "ffd2",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x40e1e8",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a6f54",
+        "0x8a7004",
+        "0x8a7c3c",
+        "0x8a816c"
+      ]
+    },
+    "0x4151c0": {
+      "cells": [
+        "0x8a7bc4"
+      ],
+      "sites": 22,
+      "bytes": 56,
+      "components": [
+        {
+          "start": "0x4151c0",
+          "end_exclusive": "0x4151f8",
+          "previous": "0x4151bb",
+          "padding": 2,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x4151d3",
+          "kind": "CBRANCH",
+          "encoding": "7410",
+          "target": "0x4151e5"
+        },
+        {
+          "pc": "0x4151d8",
+          "kind": "CALLIND",
+          "encoding": "ff1534438a00",
+          "stop": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+        },
+        {
+          "pc": "0x4151e2",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        },
+        {
+          "pc": "0x4151eb",
+          "kind": "CALLIND",
+          "encoding": "ff153c438a00",
+          "stop": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z"
+        },
+        {
+          "pc": "0x4151f5",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a7bc4"
+      ]
+    },
+    "0x4154b0": {
+      "cells": [
+        "0x8a7bf0"
+      ],
+      "sites": 22,
+      "bytes": 56,
+      "components": [
+        {
+          "start": "0x4154b0",
+          "end_exclusive": "0x4154e8",
+          "previous": "0x4154a0",
+          "padding": 13,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x4154c3",
+          "kind": "CBRANCH",
+          "encoding": "7410",
+          "target": "0x4154d5"
+        },
+        {
+          "pc": "0x4154c8",
+          "kind": "CALLIND",
+          "encoding": "ff1534438a00",
+          "stop": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+        },
+        {
+          "pc": "0x4154d2",
+          "kind": "RETURN",
+          "encoding": "c20c00",
+          "pop": 12
+        },
+        {
+          "pc": "0x4154db",
+          "kind": "CALLIND",
+          "encoding": "ff153c438a00",
+          "stop": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z"
+        },
+        {
+          "pc": "0x4154e5",
+          "kind": "RETURN",
+          "encoding": "c20c00",
+          "pop": 12
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a7bf0"
+      ]
+    },
+    "0x415a10": {
+      "cells": [
+        "0x8a7c24"
+      ],
+      "sites": 7,
+      "bytes": 26,
+      "components": [
+        {
+          "start": "0x415a10",
+          "end_exclusive": "0x415a2a",
+          "previous": "0x415a07",
+          "padding": 6,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x415a1f",
+          "kind": "CALLIND",
+          "encoding": "ff1558438a00",
+          "stop": "import:MSVCP80.dll!??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z"
+        },
+        {
+          "pc": "0x415a27",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a7c24"
+      ]
+    },
+    "0x415df0": {
+      "cells": [
+        "0x8a7b9c"
+      ],
+      "sites": 9,
+      "bytes": 19,
+      "components": [
+        {
+          "start": "0x415df0",
+          "end_exclusive": "0x415e03",
+          "previous": "0x415de2",
+          "padding": 13,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x415df5",
+          "kind": "CBRANCH",
+          "encoding": "7503",
+          "target": "0x415dfa"
+        },
+        {
+          "pc": "0x415df9",
+          "kind": "RETURN",
+          "encoding": "c3",
+          "pop": 0
+        },
+        {
+          "pc": "0x415e02",
+          "kind": "RETURN",
+          "encoding": "c3",
+          "pop": 0
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a7b9c"
+      ]
+    },
+    "0x4166d0": {
+      "cells": [
+        "0x8a7bc8"
+      ],
+      "sites": 16,
+      "bytes": 48,
+      "components": [
+        {
+          "start": "0x4166d0",
+          "end_exclusive": "0x416700",
+          "previous": "0x4166c3",
+          "padding": 12,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x4166d8",
+          "kind": "CBRANCH",
+          "encoding": "7405",
+          "target": "0x4166df"
+        },
+        {
+          "pc": "0x4166dd",
+          "kind": "BRANCH",
+          "encoding": "eb02",
+          "target": "0x4166e1"
+        },
+        {
+          "pc": "0x4166f4",
+          "kind": "CBRANCH",
+          "encoding": "7f04",
+          "target": "0x4166fa"
+        },
+        {
+          "pc": "0x4166ff",
+          "kind": "RETURN",
+          "encoding": "c3",
+          "pop": 0
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a7bc8"
+      ]
+    },
+    "0x417510": {
+      "cells": [
+        "0x8a7ba4"
+      ],
+      "sites": 41,
+      "bytes": 108,
+      "components": [
+        {
+          "start": "0x417510",
+          "end_exclusive": "0x41757c",
+          "previous": "0x417508",
+          "padding": 7,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x417523",
+          "kind": "CBRANCH",
+          "encoding": "7427",
+          "target": "0x41754c"
+        },
+        {
+          "pc": "0x41752f",
+          "kind": "CBRANCH",
+          "encoding": "731b",
+          "target": "0x41754c"
+        },
+        {
+          "pc": "0x41753e",
+          "kind": "CBRANCH",
+          "encoding": "7405",
+          "target": "0x417545"
+        },
+        {
+          "pc": "0x417540",
+          "kind": "CALL",
+          "encoding": "e88ba5feff",
+          "target": "0x401ad0",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x417549",
+          "kind": "RETURN",
+          "encoding": "c20800",
+          "pop": 8
+        },
+        {
+          "pc": "0x417550",
+          "kind": "CBRANCH",
+          "encoding": "7504",
+          "target": "0x417556"
+        },
+        {
+          "pc": "0x417554",
+          "kind": "BRANCH",
+          "encoding": "eb08",
+          "target": "0x41755e"
+        },
+        {
+          "pc": "0x417565",
+          "kind": "CALL",
+          "encoding": "e816971000",
+          "target": "0x520c80",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x417579",
+          "kind": "RETURN",
+          "encoding": "c20800",
+          "pop": 8
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a7ba4"
+      ]
+    },
+    "0x417800": {
+      "cells": [
+        "0x8a7bcc"
+      ],
+      "sites": 39,
+      "bytes": 94,
+      "components": [
+        {
+          "start": "0x417800",
+          "end_exclusive": "0x41785e",
+          "previous": "0x4177f7",
+          "padding": 6,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x41780c",
+          "kind": "CBRANCH",
+          "encoding": "7415",
+          "target": "0x417823"
+        },
+        {
+          "pc": "0x417817",
+          "kind": "CALL",
+          "encoding": "e8048bffff",
+          "target": "0x410320",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x417821",
+          "kind": "CBRANCH",
+          "encoding": "7414",
+          "target": "0x417837"
+        },
+        {
+          "pc": "0x417828",
+          "kind": "CBRANCH",
+          "encoding": "7514",
+          "target": "0x41783e"
+        },
+        {
+          "pc": "0x41782f",
+          "kind": "CALL",
+          "encoding": "e84c941000",
+          "target": "0x520c80",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x41783b",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        },
+        {
+          "pc": "0x41784b",
+          "kind": "CALL",
+          "encoding": "e880a2feff",
+          "target": "0x401ad0",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x417857",
+          "kind": "CALLIND",
+          "encoding": "ffd2",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x41785b",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [
+        "aligned data word names interior 0x417845"
+      ],
+      "data_words": [
+        "0x8a7bcc"
+      ]
+    },
+    "0x418490": {
+      "cells": [
+        "0x8a7be8"
+      ],
+      "sites": 7,
+      "bytes": 20,
+      "components": [
+        {
+          "start": "0x418490",
+          "end_exclusive": "0x4184a4",
+          "previous": "0x41848c",
+          "padding": 1,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x41849f",
+          "kind": "CALLIND",
+          "encoding": "ffd2",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x4184a1",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a7be8"
+      ]
+    },
+    "0x418aa0": {
+      "cells": [
+        "0x8a7bc0"
+      ],
+      "sites": 33,
+      "bytes": 72,
+      "components": [
+        {
+          "start": "0x418aa0",
+          "end_exclusive": "0x418ae8",
+          "previous": "0x418a9b",
+          "padding": 2,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x418aad",
+          "kind": "CBRANCH",
+          "encoding": "7436",
+          "target": "0x418ae5"
+        },
+        {
+          "pc": "0x418ac7",
+          "kind": "CALL",
+          "encoding": "e874101b00",
+          "target": "0x5c9b40",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x418ad9",
+          "kind": "CALL",
+          "encoding": "e8226b0300",
+          "target": "0x44f600",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x418ae7",
+          "kind": "RETURN",
+          "encoding": "c3",
+          "pop": 0
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a7bc0"
+      ]
+    },
+    "0x419a70": {
+      "cells": [
+        "0x8a7e7c"
+      ],
+      "sites": 49,
+      "bytes": 165,
+      "components": [
+        {
+          "start": "0x419a70",
+          "end_exclusive": "0x419b15",
+          "previous": "0x419a6f",
+          "padding": 0,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x419aa3",
+          "kind": "CALLIND",
+          "encoding": "ff15e4408a00",
+          "stop": "import:KERNEL32.dll!FileTimeToSystemTime"
+        },
+        {
+          "pc": "0x419aeb",
+          "kind": "CALLIND",
+          "encoding": "ff1550468a00",
+          "stop": "import:MSVCR80.dll!sprintf"
+        },
+        {
+          "pc": "0x419afb",
+          "kind": "CALLIND",
+          "encoding": "ff1534438a00",
+          "stop": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+        },
+        {
+          "pc": "0x419b0a",
+          "kind": "CALL",
+          "encoding": "e87fb02700",
+          "target": "0x694b8e",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x419b12",
+          "kind": "RETURN",
+          "encoding": "c20c00",
+          "pop": 12
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a7e7c"
+      ]
+    },
+    "0x41ba20": {
+      "cells": [
+        "0x8a80f4"
+      ],
+      "sites": 12,
+      "bytes": 33,
+      "components": [
+        {
+          "start": "0x41ba20",
+          "end_exclusive": "0x41ba41",
+          "previous": "0x41ba12",
+          "padding": 13,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x41ba34",
+          "kind": "CALLIND",
+          "encoding": "ff1534438a00",
+          "stop": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+        },
+        {
+          "pc": "0x41ba3e",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a80f4"
+      ]
+    },
+    "0x41bc30": {
+      "cells": [
+        "0x8a80f8"
+      ],
+      "sites": 5,
+      "bytes": 12,
+      "components": [
+        {
+          "start": "0x41bc30",
+          "end_exclusive": "0x41bc3c",
+          "previous": "0x41bc2f",
+          "padding": 0,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x41bc36",
+          "kind": "CBRANCH",
+          "encoding": "7d03",
+          "target": "0x41bc3b"
+        },
+        {
+          "pc": "0x41bc3b",
+          "kind": "RETURN",
+          "encoding": "c3",
+          "pop": 0
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a80f8"
+      ]
+    },
+    "0x41bc40": {
+      "cells": [
+        "0x8a80fc"
+      ],
+      "sites": 8,
+      "bytes": 29,
+      "components": [
+        {
+          "start": "0x41bc40",
+          "end_exclusive": "0x41bc5d",
+          "previous": "0x41bc3b",
+          "padding": 4,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x41bc44",
+          "kind": "CALLIND",
+          "encoding": "ff1554438a00",
+          "stop": "import:MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ"
+        },
+        {
+          "pc": "0x41bc50",
+          "kind": "CALL",
+          "encoding": "e82b501000",
+          "target": "0x520c80",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x41bc5a",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a80fc"
+      ]
+    },
+    "0x41f9e0": {
+      "cells": [
+        "0x8a8698"
+      ],
+      "sites": 23,
+      "bytes": 85,
+      "components": [
+        {
+          "start": "0x41f9e0",
+          "end_exclusive": "0x41fa35",
+          "previous": "0x41f9d6",
+          "padding": 9,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x41f9e0",
+          "kind": "CALL",
+          "encoding": "e8db180200",
+          "target": "0x4412c0",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x41f9e7",
+          "kind": "CALL",
+          "encoding": "e824170200",
+          "target": "0x441110",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x41f9ec",
+          "kind": "CALL",
+          "encoding": "e88f301900",
+          "target": "0x5b2a80",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x41f9f9",
+          "kind": "CBRANCH",
+          "encoding": "7412",
+          "target": "0x41fa0d"
+        },
+        {
+          "pc": "0x41fa01",
+          "kind": "CALLIND",
+          "encoding": "ffd2",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x41fa15",
+          "kind": "CBRANCH",
+          "encoding": "7412",
+          "target": "0x41fa29"
+        },
+        {
+          "pc": "0x41fa1d",
+          "kind": "CALLIND",
+          "encoding": "ffd2",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x41fa29",
+          "kind": "CALL",
+          "encoding": "e8c27a1800",
+          "target": "0x5a74f0",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x41fa30",
+          "kind": "owner-exit",
+          "encoding": "e9bb7d1800",
+          "target": "0x5a77f0",
+          "stop": "out-of-body-branch"
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a8698"
+      ]
+    },
+    "0x41fbf0": {
+      "cells": [
+        "0x8a86d8"
+      ],
+      "sites": 10,
+      "bytes": 38,
+      "components": [
+        {
+          "start": "0x41fbf0",
+          "end_exclusive": "0x41fc16",
+          "previous": "0x41fbdf",
+          "padding": 14,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x41fbf0",
+          "kind": "CALL",
+          "encoding": "e87b472000",
+          "target": "0x624370",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x41fbfd",
+          "kind": "CBRANCH",
+          "encoding": "7412",
+          "target": "0x41fc11"
+        },
+        {
+          "pc": "0x41fc05",
+          "kind": "CALLIND",
+          "encoding": "ffd2",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x41fc11",
+          "kind": "owner-exit",
+          "encoding": "e92ac90200",
+          "target": "0x44c540",
+          "stop": "out-of-body-branch"
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a86d8"
+      ]
+    },
+    "0x41fc60": {
+      "cells": [
+        "0x8a86e4"
+      ],
+      "sites": 7,
+      "bytes": 18,
+      "components": [
+        {
+          "start": "0x41fc60",
+          "end_exclusive": "0x41fc72",
+          "previous": "0x41fc59",
+          "padding": 6,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x41fc6d",
+          "kind": "CALLIND",
+          "encoding": "ffd2",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x41fc6f",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a86e4"
+      ]
+    },
+    "0x41fe50": {
+      "cells": [
+        "0x8a937c"
+      ],
+      "sites": 31,
+      "bytes": 95,
+      "components": [
+        {
+          "start": "0x41fe50",
+          "end_exclusive": "0x41feaf",
+          "previous": "0x41fe44",
+          "padding": 7,
+          "previous_mnemonic": "JMP",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x41fe5a",
+          "kind": "CBRANCH",
+          "encoding": "7451",
+          "target": "0x41fead"
+        },
+        {
+          "pc": "0x41fe5c",
+          "kind": "CALL",
+          "encoding": "e8bfae0900",
+          "target": "0x4bad20",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x41fe6e",
+          "kind": "CALLIND",
+          "encoding": "ffd0",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x41fe77",
+          "kind": "CBRANCH",
+          "encoding": "7425",
+          "target": "0x41fe9e"
+        },
+        {
+          "pc": "0x41fe7e",
+          "kind": "CALL",
+          "encoding": "e85d3f0900",
+          "target": "0x4b3de0",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x41fe83",
+          "kind": "CALL",
+          "encoding": "e898920900",
+          "target": "0x4b9120",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x41fe8a",
+          "kind": "CALL",
+          "encoding": "e8f1920900",
+          "target": "0x4b9180",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x41fe97",
+          "kind": "CBRANCH",
+          "encoding": "7405",
+          "target": "0x41fe9e"
+        },
+        {
+          "pc": "0x41fe99",
+          "kind": "CALL",
+          "encoding": "e8a28e0900",
+          "target": "0x4b8d40",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x41fe9e",
+          "kind": "CALL",
+          "encoding": "e87dae0900",
+          "target": "0x4bad20",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x41feab",
+          "kind": "BRANCHIND",
+          "encoding": "ffe0",
+          "stop": "indirect-or-local-branch"
+        },
+        {
+          "pc": "0x41feae",
+          "kind": "RETURN",
+          "encoding": "c3",
+          "pop": 0
+        }
+      ],
+      "hold": [
+        "unresolved indirect jump"
+      ],
+      "data_words": [
+        "0x8a937c"
+      ]
+    },
+    "0x420230": {
+      "cells": [
+        "0x8a8be4"
+      ],
+      "sites": 6,
+      "bytes": 14,
+      "components": [
+        {
+          "start": "0x420230",
+          "end_exclusive": "0x42023e",
+          "previous": "0x420228",
+          "padding": 7,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x420232",
+          "kind": "CBRANCH",
+          "encoding": "7407",
+          "target": "0x42023b"
+        },
+        {
+          "pc": "0x42023a",
+          "kind": "RETURN",
+          "encoding": "c3",
+          "pop": 0
+        },
+        {
+          "pc": "0x42023d",
+          "kind": "RETURN",
+          "encoding": "c3",
+          "pop": 0
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a8b04",
+        "0x8a8be4",
+        "0x8b46d4",
+        "0x8b4724",
+        "0x8b4818",
+        "0x8b4860",
+        "0x8cfb1c"
+      ]
+    },
+    "0x420290": {
+      "cells": [
+        "0x8a93b8"
+      ],
+      "sites": 17,
+      "bytes": 64,
+      "components": [
+        {
+          "start": "0x420290",
+          "end_exclusive": "0x4202d0",
+          "previous": "0x420285",
+          "padding": 10,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x42029b",
+          "kind": "CBRANCH",
+          "encoding": "7530",
+          "target": "0x4202cd"
+        },
+        {
+          "pc": "0x4202a4",
+          "kind": "CBRANCH",
+          "encoding": "7403",
+          "target": "0x4202a9"
+        },
+        {
+          "pc": "0x4202b0",
+          "kind": "CBRANCH",
+          "encoding": "7403",
+          "target": "0x4202b5"
+        },
+        {
+          "pc": "0x4202bc",
+          "kind": "CBRANCH",
+          "encoding": "7403",
+          "target": "0x4202c1"
+        },
+        {
+          "pc": "0x4202c8",
+          "kind": "CBRANCH",
+          "encoding": "7403",
+          "target": "0x4202cd"
+        },
+        {
+          "pc": "0x4202cd",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a93b8"
+      ]
+    },
+    "0x4202d0": {
+      "cells": [
+        "0x8a93cc"
+      ],
+      "sites": 3,
+      "bytes": 10,
+      "components": [
+        {
+          "start": "0x4202d0",
+          "end_exclusive": "0x4202da",
+          "previous": "0x4202cd",
+          "padding": 0,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x4202d7",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a93cc"
+      ]
+    },
+    "0x45f100": {
+      "cells": [
+        "0x8be6d0"
+      ],
+      "sites": 1,
+      "bytes": 3,
+      "components": [
+        {
+          "start": "0x45f100",
+          "end_exclusive": "0x45f103",
+          "previous": "0x45f0f3",
+          "padding": 8,
+          "previous_mnemonic": "JMP",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x45f100",
+          "kind": "RETURN",
+          "encoding": "c20c00",
+          "pop": 12
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8aebf8",
+        "0x8aec50",
+        "0x8b0fd4",
+        "0x8b1000",
+        "0x8b1038",
+        "0x8b13e0",
+        "0x8b65ac",
+        "0x8b65c8",
+        "0x8b65e4",
+        "0x8bb158",
+        "0x8bb190",
+        "0x8bbdc0",
+        "0x8bbe50",
+        "0x8bdb58",
+        "0x8bdbd8",
+        "0x8bdc20",
+        "0x8be4d8",
+        "0x8be688",
+        "0x8be6d0",
+        "0x8be718",
+        "0x8be760",
+        "0x8be810",
+        "0x8be8f0",
+        "0x8be9e8",
+        "0x8bebf0",
+        "0x8beca4",
+        "0x8bed28",
+        "0x8beddc",
+        "0x8bf8e4",
+        "0x8bf9a0",
+        "0x8bfa38",
+        "0x8bfb60",
+        "0x98d3d8",
+        "0x98d3fc",
+        "0x98e6a8",
+        "0x98eb88",
+        "0x98ed94",
+        "0x98eed0",
+        "0x98efd8",
+        "0x98f274",
+        "0x98ffb0"
+      ]
+    },
+    "0x45f110": {
+      "cells": [
+        "0x8be6dc"
+      ],
+      "sites": 2,
+      "bytes": 6,
+      "components": [
+        {
+          "start": "0x45f110",
+          "end_exclusive": "0x45f116",
+          "previous": "0x45f100",
+          "padding": 13,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x45f115",
+          "kind": "RETURN",
+          "encoding": "c3",
+          "pop": 0
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8aec04",
+        "0x8aec5c",
+        "0x8b0fe0",
+        "0x8b100c",
+        "0x8b1044",
+        "0x8b13ec",
+        "0x8bb164",
+        "0x8bbdcc",
+        "0x8bbe5c",
+        "0x8bdb64",
+        "0x8bdbe4",
+        "0x8bdc2c",
+        "0x8be694",
+        "0x8be6dc",
+        "0x8be724",
+        "0x8be76c",
+        "0x8be81c",
+        "0x8be8fc",
+        "0x8be9f4",
+        "0x8bebfc",
+        "0x8becb0",
+        "0x8bed34",
+        "0x8bede8",
+        "0x8bf8f0",
+        "0x8bf954",
+        "0x8bfa44",
+        "0x8bfb6c"
+      ]
+    },
+    "0x461250": {
+      "cells": [
+        "0x8be738"
+      ],
+      "sites": 3,
+      "bytes": 7,
+      "components": [
+        {
+          "start": "0x461250",
+          "end_exclusive": "0x461257",
+          "previous": "0x461243",
+          "padding": 8,
+          "previous_mnemonic": "JMP",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x461256",
+          "kind": "RETURN",
+          "encoding": "c3",
+          "pop": 0
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8aec70",
+        "0x8be738"
+      ]
+    },
+    "0x46e390": {
+      "cells": [
+        "0x8af8a4"
+      ],
+      "sites": 3,
+      "bytes": 10,
+      "components": [
+        {
+          "start": "0x46e390",
+          "end_exclusive": "0x46e39a",
+          "previous": "0x46e38f",
+          "padding": 0,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x46e397",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8af8a4"
+      ]
+    },
+    "0x47f0d0": {
+      "cells": [
+        "0x8bc18c"
+      ],
+      "sites": 6,
+      "bytes": 17,
+      "components": [
+        {
+          "start": "0x47f0d0",
+          "end_exclusive": "0x47f0e1",
+          "previous": "0x47f0c2",
+          "padding": 13,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x47f0dc",
+          "kind": "CALLIND",
+          "encoding": "ffd0",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x47f0de",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8b0e78",
+        "0x8bc18c",
+        "0x8bc1a8",
+        "0x8bc278",
+        "0x8bc3a8",
+        "0x8bc508",
+        "0x8bc764",
+        "0x8bc7dc",
+        "0x8bc8e0"
+      ]
+    },
+    "0x482fc0": {
+      "cells": [
+        "0x8be9dc"
+      ],
+      "sites": 3,
+      "bytes": 10,
+      "components": [
+        {
+          "start": "0x482fc0",
+          "end_exclusive": "0x482fca",
+          "previous": "0x482fbc",
+          "padding": 1,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x482fc7",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8b0fc8",
+        "0x8b0ff4",
+        "0x8bdb4c",
+        "0x8bdbcc",
+        "0x8bdc14",
+        "0x8be9dc",
+        "0x8bebe4",
+        "0x8bf8d8",
+        "0x8bfb54"
+      ]
+    },
+    "0x496a50": {
+      "cells": [
+        "0x8b2040"
+      ],
+      "sites": 87,
+      "bytes": 212,
+      "components": [
+        {
+          "start": "0x496a50",
+          "end_exclusive": "0x496b24",
+          "previous": "0x496a40",
+          "padding": 13,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x496a81",
+          "kind": "CBRANCH",
+          "encoding": "7a29",
+          "target": "0x496aac"
+        },
+        {
+          "pc": "0x496a91",
+          "kind": "CALL",
+          "encoding": "e8e0e51f00",
+          "target": "0x695076",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x496aa4",
+          "kind": "CBRANCH",
+          "encoding": "72fa",
+          "target": "0x496aa0"
+        },
+        {
+          "pc": "0x496aa6",
+          "kind": "CBRANCH",
+          "encoding": "7704",
+          "target": "0x496aac"
+        },
+        {
+          "pc": "0x496aaa",
+          "kind": "CBRANCH",
+          "encoding": "72f4",
+          "target": "0x496aa0"
+        },
+        {
+          "pc": "0x496ab3",
+          "kind": "CBRANCH",
+          "encoding": "7a17",
+          "target": "0x496acc"
+        },
+        {
+          "pc": "0x496aca",
+          "kind": "BRANCH",
+          "encoding": "eb06",
+          "target": "0x496ad2"
+        },
+        {
+          "pc": "0x496ada",
+          "kind": "CBRANCH",
+          "encoding": "7e27",
+          "target": "0x496b03"
+        },
+        {
+          "pc": "0x496ae4",
+          "kind": "CALLIND",
+          "encoding": "ff15bc458a00",
+          "stop": "import:MSVCR80.dll!malloc"
+        },
+        {
+          "pc": "0x496aef",
+          "kind": "CBRANCH",
+          "encoding": "7412",
+          "target": "0x496b03"
+        },
+        {
+          "pc": "0x496af5",
+          "kind": "CALL",
+          "encoding": "e826e51f00",
+          "target": "0x695020",
+          "stop": "call-thunk"
+        },
+        {
+          "pc": "0x496b0b",
+          "kind": "CALL",
+          "encoding": "e8a0fbffff",
+          "target": "0x4966b0",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x496b1a",
+          "kind": "CALL",
+          "encoding": "e881fcffff",
+          "target": "0x4967a0",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x496b21",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8b2040"
+      ]
+    },
+    "0x496b30": {
+      "cells": [
+        "0x8b2038"
+      ],
+      "sites": 99,
+      "bytes": 265,
+      "components": [
+        {
+          "start": "0x496b30",
+          "end_exclusive": "0x496c39",
+          "previous": "0x496b21",
+          "padding": 12,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x496b4a",
+          "kind": "CALL",
+          "encoding": "e841bff8ff",
+          "target": "0x422a90",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x496b5b",
+          "kind": "CBRANCH",
+          "encoding": "740d",
+          "target": "0x496b6a"
+        },
+        {
+          "pc": "0x496b60",
+          "kind": "CBRANCH",
+          "encoding": "7508",
+          "target": "0x496b6a"
+        },
+        {
+          "pc": "0x496b68",
+          "kind": "CALLIND",
+          "encoding": "ffd0",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x496b7f",
+          "kind": "CALL",
+          "encoding": "e80cbff8ff",
+          "target": "0x422a90",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x496b8d",
+          "kind": "CBRANCH",
+          "encoding": "740d",
+          "target": "0x496b9c"
+        },
+        {
+          "pc": "0x496b92",
+          "kind": "CBRANCH",
+          "encoding": "7508",
+          "target": "0x496b9c"
+        },
+        {
+          "pc": "0x496b9a",
+          "kind": "CALLIND",
+          "encoding": "ffd2",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x496bb1",
+          "kind": "CALL",
+          "encoding": "e8dabef8ff",
+          "target": "0x422a90",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x496bbf",
+          "kind": "CBRANCH",
+          "encoding": "740d",
+          "target": "0x496bce"
+        },
+        {
+          "pc": "0x496bc4",
+          "kind": "CBRANCH",
+          "encoding": "7508",
+          "target": "0x496bce"
+        },
+        {
+          "pc": "0x496bcc",
+          "kind": "CALLIND",
+          "encoding": "ffd0",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x496be3",
+          "kind": "CALL",
+          "encoding": "e8a8bef8ff",
+          "target": "0x422a90",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x496bf1",
+          "kind": "CBRANCH",
+          "encoding": "740d",
+          "target": "0x496c00"
+        },
+        {
+          "pc": "0x496bf6",
+          "kind": "CBRANCH",
+          "encoding": "7508",
+          "target": "0x496c00"
+        },
+        {
+          "pc": "0x496bfe",
+          "kind": "CALLIND",
+          "encoding": "ffd0",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x496c16",
+          "kind": "CALL",
+          "encoding": "e875bef8ff",
+          "target": "0x422a90",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x496c24",
+          "kind": "CBRANCH",
+          "encoding": "740d",
+          "target": "0x496c33"
+        },
+        {
+          "pc": "0x496c29",
+          "kind": "CBRANCH",
+          "encoding": "7508",
+          "target": "0x496c33"
+        },
+        {
+          "pc": "0x496c31",
+          "kind": "CALLIND",
+          "encoding": "ffd0",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x496c38",
+          "kind": "RETURN",
+          "encoding": "c3",
+          "pop": 0
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8b2038"
+      ]
+    },
+    "0x4af080": {
+      "cells": [
+        "0x8be6e4"
+      ],
+      "sites": 7,
+      "bytes": 15,
+      "components": [
+        {
+          "start": "0x4af080",
+          "end_exclusive": "0x4af08f",
+          "previous": "0x4af07c",
+          "padding": 1,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x4af084",
+          "kind": "CBRANCH",
+          "encoding": "7508",
+          "target": "0x4af08e"
+        },
+        {
+          "pc": "0x4af08c",
+          "kind": "CALLIND",
+          "encoding": "ffd2",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x4af08e",
+          "kind": "RETURN",
+          "encoding": "c3",
+          "pop": 0
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8b0fe8",
+        "0x8b1014",
+        "0x8b104c",
+        "0x8b3a44",
+        "0x8b4c70",
+        "0x8bb16c",
+        "0x8bbdd4",
+        "0x8bbe64",
+        "0x8bdb6c",
+        "0x8bdbec",
+        "0x8bdc34",
+        "0x8be4ec",
+        "0x8be69c",
+        "0x8be6e4",
+        "0x8be72c",
+        "0x8be774",
+        "0x8be824",
+        "0x8be904",
+        "0x8be9fc",
+        "0x8bec04",
+        "0x8becb8",
+        "0x8bed3c",
+        "0x8bedf0",
+        "0x8bf8f8",
+        "0x8bf95c",
+        "0x8bfa4c",
+        "0x8bfb74",
+        "0x98d3ec"
+      ]
+    },
+    "0x4bc8c0": {
+      "cells": [
+        "0x8a8be8"
+      ],
+      "sites": 1,
+      "bytes": 5,
+      "components": [
+        {
+          "start": "0x4bc8c0",
+          "end_exclusive": "0x4bc8c5",
+          "previous": "0x4bc8bb",
+          "padding": 4,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x4bc8c0",
+          "kind": "owner-exit",
+          "encoding": "e91beeffff",
+          "target": "0x4bb6e0",
+          "stop": "out-of-body-branch"
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a8be8"
+      ]
+    },
+    "0x4bc8d0": {
+      "cells": [
+        "0x8a8bec"
+      ],
+      "sites": 2,
+      "bytes": 11,
+      "components": [
+        {
+          "start": "0x4bc8d0",
+          "end_exclusive": "0x4bc8db",
+          "previous": "0x4bc8c0",
+          "padding": 11,
+          "previous_mnemonic": "JMP",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x4bc8d6",
+          "kind": "owner-exit",
+          "encoding": "e945460000",
+          "target": "0x4c0f20",
+          "stop": "out-of-body-branch"
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8a8bec",
+        "0x8b46dc",
+        "0x8b472c",
+        "0x8cfb24"
+      ]
+    },
+    "0x51de00": {
+      "cells": [
+        "0x8b9d38"
+      ],
+      "sites": 10,
+      "bytes": 25,
+      "components": [
+        {
+          "start": "0x51de00",
+          "end_exclusive": "0x51de19",
+          "previous": "0x51ddf2",
+          "padding": 11,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x51de08",
+          "kind": "CBRANCH",
+          "encoding": "740e",
+          "target": "0x51de18"
+        },
+        {
+          "pc": "0x51de13",
+          "kind": "CALL",
+          "encoding": "e8a8fdffff",
+          "target": "0x51dbc0",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x51de18",
+          "kind": "RETURN",
+          "encoding": "c3",
+          "pop": 0
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8b9d38"
+      ]
+    },
+    "0x522280": {
+      "cells": [
+        "0x8ba280"
+      ],
+      "sites": 21,
+      "bytes": 49,
+      "components": [
+        {
+          "start": "0x522280",
+          "end_exclusive": "0x5222b1",
+          "previous": "0x52226e",
+          "padding": 15,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x522285",
+          "kind": "CBRANCH",
+          "encoding": "750a",
+          "target": "0x522291"
+        },
+        {
+          "pc": "0x522290",
+          "kind": "RETURN",
+          "encoding": "c3",
+          "pop": 0
+        },
+        {
+          "pc": "0x5222b0",
+          "kind": "RETURN",
+          "encoding": "c3",
+          "pop": 0
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8ba280"
+      ]
+    },
+    "0x531fa0": {
+      "cells": [
+        "0x8bc9d0"
+      ],
+      "sites": 51,
+      "bytes": 214,
+      "components": [
+        {
+          "start": "0x531fa0",
+          "end_exclusive": "0x532076",
+          "previous": "0x531f9c",
+          "padding": 1,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x531fb0",
+          "kind": "CBRANCH",
+          "encoding": "771e",
+          "target": "0x531fd0"
+        },
+        {
+          "pc": "0x531fbf",
+          "kind": "CBRANCH",
+          "encoding": "770f",
+          "target": "0x531fd0"
+        },
+        {
+          "pc": "0x531fce",
+          "kind": "CBRANCH",
+          "encoding": "7638",
+          "target": "0x532008"
+        },
+        {
+          "pc": "0x532005",
+          "kind": "RETURN",
+          "encoding": "c20800",
+          "pop": 8
+        },
+        {
+          "pc": "0x532013",
+          "kind": "CBRANCH",
+          "encoding": "7604",
+          "target": "0x532019"
+        },
+        {
+          "pc": "0x532024",
+          "kind": "CBRANCH",
+          "encoding": "7605",
+          "target": "0x53202b"
+        },
+        {
+          "pc": "0x532036",
+          "kind": "CBRANCH",
+          "encoding": "7605",
+          "target": "0x53203d"
+        },
+        {
+          "pc": "0x532048",
+          "kind": "CBRANCH",
+          "encoding": "7605",
+          "target": "0x53204f"
+        },
+        {
+          "pc": "0x53205a",
+          "kind": "CBRANCH",
+          "encoding": "7605",
+          "target": "0x532061"
+        },
+        {
+          "pc": "0x53206c",
+          "kind": "CBRANCH",
+          "encoding": "7605",
+          "target": "0x532073"
+        },
+        {
+          "pc": "0x532073",
+          "kind": "RETURN",
+          "encoding": "c20800",
+          "pop": 8
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8baff8",
+        "0x8bbc68",
+        "0x8bc9d0",
+        "0x8bcfd4"
+      ]
+    },
+    "0x532080": {
+      "cells": [
+        "0x8bc9d4"
+      ],
+      "sites": 51,
+      "bytes": 214,
+      "components": [
+        {
+          "start": "0x532080",
+          "end_exclusive": "0x532156",
+          "previous": "0x532073",
+          "padding": 10,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x532090",
+          "kind": "CBRANCH",
+          "encoding": "771e",
+          "target": "0x5320b0"
+        },
+        {
+          "pc": "0x53209f",
+          "kind": "CBRANCH",
+          "encoding": "770f",
+          "target": "0x5320b0"
+        },
+        {
+          "pc": "0x5320ae",
+          "kind": "CBRANCH",
+          "encoding": "7638",
+          "target": "0x5320e8"
+        },
+        {
+          "pc": "0x5320e5",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        },
+        {
+          "pc": "0x5320f3",
+          "kind": "CBRANCH",
+          "encoding": "7604",
+          "target": "0x5320f9"
+        },
+        {
+          "pc": "0x532104",
+          "kind": "CBRANCH",
+          "encoding": "7605",
+          "target": "0x53210b"
+        },
+        {
+          "pc": "0x532116",
+          "kind": "CBRANCH",
+          "encoding": "7605",
+          "target": "0x53211d"
+        },
+        {
+          "pc": "0x532128",
+          "kind": "CBRANCH",
+          "encoding": "7605",
+          "target": "0x53212f"
+        },
+        {
+          "pc": "0x53213a",
+          "kind": "CBRANCH",
+          "encoding": "7605",
+          "target": "0x532141"
+        },
+        {
+          "pc": "0x53214c",
+          "kind": "CBRANCH",
+          "encoding": "7605",
+          "target": "0x532153"
+        },
+        {
+          "pc": "0x532153",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8baffc",
+        "0x8bbc6c",
+        "0x8bc9d4",
+        "0x8bcfd8",
+        "0x8cf490"
+      ]
+    },
+    "0x534210": {
+      "cells": [
+        "0x8bb074"
+      ],
+      "sites": 5,
+      "bytes": 16,
+      "components": [
+        {
+          "start": "0x534210",
+          "end_exclusive": "0x534220",
+          "previous": "0x534202",
+          "padding": 11,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x534218",
+          "kind": "CALL",
+          "encoding": "e8a3feffff",
+          "target": "0x5340c0",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x53421d",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8bb074"
+      ]
+    },
+    "0x5717a0": {
+      "cells": [
+        "0x8bdd5c"
+      ],
+      "sites": 4,
+      "bytes": 16,
+      "components": [
+        {
+          "start": "0x5717a0",
+          "end_exclusive": "0x5717b0",
+          "previous": "0x57179d",
+          "padding": 0,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x5717ab",
+          "kind": "owner-exit",
+          "encoding": "e980feffff",
+          "target": "0x571630",
+          "stop": "out-of-body-branch"
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8bdd5c"
+      ]
+    },
+    "0x57d440": {
+      "cells": [
+        "0x8be6f0"
+      ],
+      "sites": 3,
+      "bytes": 7,
+      "components": [
+        {
+          "start": "0x57d440",
+          "end_exclusive": "0x57d447",
+          "previous": "0x57d434",
+          "padding": 11,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x57d446",
+          "kind": "RETURN",
+          "encoding": "c3",
+          "pop": 0
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8be6f0"
+      ]
+    },
+    "0x57d450": {
+      "cells": [
+        "0x8be700"
+      ],
+      "sites": 2,
+      "bytes": 8,
+      "components": [
+        {
+          "start": "0x57d450",
+          "end_exclusive": "0x57d458",
+          "previous": "0x57d446",
+          "padding": 9,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x57d453",
+          "kind": "owner-exit",
+          "encoding": "e9f8080900",
+          "target": "0x60dd50",
+          "stop": "out-of-body-branch"
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8be700"
+      ]
+    },
+    "0x57d4d0": {
+      "cells": [
+        "0x8be748"
+      ],
+      "sites": 2,
+      "bytes": 8,
+      "components": [
+        {
+          "start": "0x57d4d0",
+          "end_exclusive": "0x57d4d8",
+          "previous": "0x57d4c4",
+          "padding": 11,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x57d4d3",
+          "kind": "owner-exit",
+          "encoding": "e9c86a0700",
+          "target": "0x5f3fa0",
+          "stop": "out-of-body-branch"
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8aec80",
+        "0x8be748",
+        "0x8be840"
+      ]
+    },
+    "0x57f900": {
+      "cells": [
+        "0x8be6c4"
+      ],
+      "sites": 59,
+      "bytes": 143,
+      "components": [
+        {
+          "start": "0x57f900",
+          "end_exclusive": "0x57f98f",
+          "previous": "0x57f8fc",
+          "padding": 3,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x57f90a",
+          "kind": "CBRANCH",
+          "encoding": "7444",
+          "target": "0x57f950"
+        },
+        {
+          "pc": "0x57f912",
+          "kind": "CALL",
+          "encoding": "e829baebff",
+          "target": "0x43b340",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x57f923",
+          "kind": "CALL",
+          "encoding": "e838deffff",
+          "target": "0x57d760",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x57f92f",
+          "kind": "CALLIND",
+          "encoding": "ffd0",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x57f93b",
+          "kind": "CALL",
+          "encoding": "e8f0b42800",
+          "target": "0x80ae30",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x57f947",
+          "kind": "CALLIND",
+          "encoding": "ffd0",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x57f94b",
+          "kind": "CALL",
+          "encoding": "e800ffffff",
+          "target": "0x57f850",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x57f959",
+          "kind": "CBRANCH",
+          "encoding": "742e",
+          "target": "0x57f989"
+        },
+        {
+          "pc": "0x57f961",
+          "kind": "CALL",
+          "encoding": "e8dab9ebff",
+          "target": "0x43b340",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x57f976",
+          "kind": "CALLIND",
+          "encoding": "ffd2",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x57f980",
+          "kind": "CALLIND",
+          "encoding": "ffd2",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x57f984",
+          "kind": "CALL",
+          "encoding": "e8c7feffff",
+          "target": "0x57f850",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x57f98c",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8aebec",
+        "0x8aec44",
+        "0x8be67c",
+        "0x8be6c4",
+        "0x8be70c",
+        "0x8be754",
+        "0x8be804"
+      ]
+    },
+    "0x589f50": {
+      "cells": [
+        "0x8bee74"
+      ],
+      "sites": 82,
+      "bytes": 230,
+      "components": [
+        {
+          "start": "0x589f50",
+          "end_exclusive": "0x58a036",
+          "previous": "0x589f49",
+          "padding": 4,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x589f59",
+          "kind": "CALL",
+          "encoding": "e8f2f8ffff",
+          "target": "0x589850",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x589f62",
+          "kind": "CBRANCH",
+          "encoding": "0f85c9000000",
+          "target": "0x58a031"
+        },
+        {
+          "pc": "0x589f75",
+          "kind": "CBRANCH",
+          "encoding": "742c",
+          "target": "0x589fa3"
+        },
+        {
+          "pc": "0x589f81",
+          "kind": "CBRANCH",
+          "encoding": "7320",
+          "target": "0x589fa3"
+        },
+        {
+          "pc": "0x589f8d",
+          "kind": "CBRANCH",
+          "encoding": "750f",
+          "target": "0x589f9e"
+        },
+        {
+          "pc": "0x589f96",
+          "kind": "CALL",
+          "encoding": "e8c57b0000",
+          "target": "0x591b60",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x589fa1",
+          "kind": "BRANCH",
+          "encoding": "ebcd",
+          "target": "0x589f70"
+        },
+        {
+          "pc": "0x589fb5",
+          "kind": "CBRANCH",
+          "encoding": "7459",
+          "target": "0x58a010"
+        },
+        {
+          "pc": "0x589fc0",
+          "kind": "CBRANCH",
+          "encoding": "7446",
+          "target": "0x58a008"
+        },
+        {
+          "pc": "0x589fca",
+          "kind": "CBRANCH",
+          "encoding": "7631",
+          "target": "0x589ffd"
+        },
+        {
+          "pc": "0x589fd0",
+          "kind": "CBRANCH",
+          "encoding": "742b",
+          "target": "0x589ffd"
+        },
+        {
+          "pc": "0x589fd6",
+          "kind": "CBRANCH",
+          "encoding": "7425",
+          "target": "0x589ffd"
+        },
+        {
+          "pc": "0x589fe8",
+          "kind": "CBRANCH",
+          "encoding": "7413",
+          "target": "0x589ffd"
+        },
+        {
+          "pc": "0x589ff0",
+          "kind": "CALL",
+          "encoding": "e84b7beaff",
+          "target": "0x431b40",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x589ff8",
+          "kind": "CALL",
+          "encoding": "e893fbffff",
+          "target": "0x589b90",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x58a006",
+          "kind": "CBRANCH",
+          "encoding": "75ba",
+          "target": "0x589fc2"
+        },
+        {
+          "pc": "0x58a00e",
+          "kind": "CBRANCH",
+          "encoding": "75a7",
+          "target": "0x589fb7"
+        },
+        {
+          "pc": "0x58a016",
+          "kind": "CALL",
+          "encoding": "e8c5f7ffff",
+          "target": "0x5897e0",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x58a023",
+          "kind": "CBRANCH",
+          "encoding": "7408",
+          "target": "0x58a02d"
+        },
+        {
+          "pc": "0x58a033",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8bee74"
+      ]
+    },
+    "0x5aa910": {
+      "cells": [
+        "0x8c2e50"
+      ],
+      "sites": 1,
+      "bytes": 3,
+      "components": [
+        {
+          "start": "0x5aa910",
+          "end_exclusive": "0x5aa913",
+          "previous": "0x5aa906",
+          "padding": 7,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x5aa910",
+          "kind": "RETURN",
+          "encoding": "c21400",
+          "pop": 20
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8c2e50",
+        "0x8c4c78",
+        "0x8c5cb8",
+        "0x8c608c",
+        "0x8c61dc",
+        "0x8c6324"
+      ]
+    },
+    "0x5aa9d0": {
+      "cells": [
+        "0x8c2e40"
+      ],
+      "sites": 83,
+      "bytes": 293,
+      "components": [
+        {
+          "start": "0x5aa9d0",
+          "end_exclusive": "0x5aaaf5",
+          "previous": "0x5aa9c9",
+          "padding": 2,
+          "previous_mnemonic": "JMP",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x5aa9f0",
+          "kind": "CALL",
+          "encoding": "e8bbf1ffff",
+          "target": "0x5a9bb0",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x5aaa12",
+          "kind": "CALL",
+          "encoding": "e869f2ffff",
+          "target": "0x5a9c80",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x5aaa34",
+          "kind": "CALL",
+          "encoding": "e847f2ffff",
+          "target": "0x5a9c80",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x5aaa46",
+          "kind": "CALL",
+          "encoding": "e873c20e00",
+          "target": "0x696cbe",
+          "stop": "call-thunk"
+        },
+        {
+          "pc": "0x5aaaf2",
+          "kind": "RETURN",
+          "encoding": "c20800",
+          "pop": 8
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8c2e40"
+      ]
+    },
+    "0x61ee40": {
+      "cells": [
+        "0x8c6284"
+      ],
+      "sites": 41,
+      "bytes": 99,
+      "components": [
+        {
+          "start": "0x61ee40",
+          "end_exclusive": "0x61eea3",
+          "previous": "0x61ee35",
+          "padding": 10,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x61ee52",
+          "kind": "CBRANCH",
+          "encoding": "7448",
+          "target": "0x61ee9c"
+        },
+        {
+          "pc": "0x61ee58",
+          "kind": "CBRANCH",
+          "encoding": "7442",
+          "target": "0x61ee9c"
+        },
+        {
+          "pc": "0x61ee5c",
+          "kind": "CALL",
+          "encoding": "e88f86f8ff",
+          "target": "0x5a74f0",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x61ee6a",
+          "kind": "CALL",
+          "encoding": "e88186f8ff",
+          "target": "0x5a74f0",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x61ee93",
+          "kind": "CALLIND",
+          "encoding": "ffd2",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x61ee99",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        },
+        {
+          "pc": "0x61eea0",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8c6284"
+      ]
+    },
+    "0x621c40": {
+      "cells": [
+        "0x8c6504"
+      ],
+      "sites": 21,
+      "bytes": 47,
+      "components": [
+        {
+          "start": "0x621c40",
+          "end_exclusive": "0x621c6f",
+          "previous": "0x621c34",
+          "padding": 9,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x621c47",
+          "kind": "CBRANCH",
+          "encoding": "7424",
+          "target": "0x621c6d"
+        },
+        {
+          "pc": "0x621c50",
+          "kind": "CBRANCH",
+          "encoding": "741a",
+          "target": "0x621c6c"
+        },
+        {
+          "pc": "0x621c62",
+          "kind": "CALLIND",
+          "encoding": "ffd0",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x621c6a",
+          "kind": "CBRANCH",
+          "encoding": "75e6",
+          "target": "0x621c52"
+        },
+        {
+          "pc": "0x621c6e",
+          "kind": "RETURN",
+          "encoding": "c3",
+          "pop": 0
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8c6504"
+      ]
+    },
+    "0x63bfc0": {
+      "cells": [
+        "0x8c8954"
+      ],
+      "sites": 13,
+      "bytes": 35,
+      "components": [
+        {
+          "start": "0x63bfc0",
+          "end_exclusive": "0x63bfe3",
+          "previous": "0x63bfaf",
+          "padding": 14,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x63bfd5",
+          "kind": "CBRANCH",
+          "encoding": "7405",
+          "target": "0x63bfdc"
+        },
+        {
+          "pc": "0x63bfd7",
+          "kind": "CALL",
+          "encoding": "e8f45adcff",
+          "target": "0x401ad0",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x63bfe0",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8c8954"
+      ]
+    },
+    "0x63eba0": {
+      "cells": [
+        "0x8c8944"
+      ],
+      "sites": 1,
+      "bytes": 5,
+      "components": [
+        {
+          "start": "0x63eba0",
+          "end_exclusive": "0x63eba5",
+          "previous": "0x63eb97",
+          "padding": 6,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x63eba0",
+          "kind": "owner-exit",
+          "encoding": "e93bbaffff",
+          "target": "0x63a5e0",
+          "stop": "out-of-body-branch"
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8c8944"
+      ]
+    },
+    "0x63ec50": {
+      "cells": [
+        "0x8c8950"
+      ],
+      "sites": 73,
+      "bytes": 211,
+      "components": [
+        {
+          "start": "0x63ec50",
+          "end_exclusive": "0x63ed23",
+          "previous": "0x63ec40",
+          "padding": 13,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x63ec62",
+          "kind": "CBRANCH",
+          "encoding": "7424",
+          "target": "0x63ec88"
+        },
+        {
+          "pc": "0x63ec6d",
+          "kind": "CALL",
+          "encoding": "e85e2edcff",
+          "target": "0x401ad0",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x63ec7e",
+          "kind": "CALLIND",
+          "encoding": "ffd2",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x63ec85",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        },
+        {
+          "pc": "0x63ec8c",
+          "kind": "CBRANCH",
+          "encoding": "7507",
+          "target": "0x63ec95"
+        },
+        {
+          "pc": "0x63ec90",
+          "kind": "CALL",
+          "encoding": "e84bb9ffff",
+          "target": "0x63a5e0",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x63ec9a",
+          "kind": "CBRANCH",
+          "encoding": "7538",
+          "target": "0x63ecd4"
+        },
+        {
+          "pc": "0x63ec9f",
+          "kind": "CALLIND",
+          "encoding": "ff1554438a00",
+          "stop": "import:MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ"
+        },
+        {
+          "pc": "0x63eca9",
+          "kind": "CALLIND",
+          "encoding": "ff1554438a00",
+          "stop": "import:MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ"
+        },
+        {
+          "pc": "0x63ecb5",
+          "kind": "CALL",
+          "encoding": "e8c61feeff",
+          "target": "0x520c80",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x63ecd1",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        },
+        {
+          "pc": "0x63ecdf",
+          "kind": "CALL",
+          "encoding": "e8fc4b0c00",
+          "target": "0x7038e0",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x63ece9",
+          "kind": "CBRANCH",
+          "encoding": "752a",
+          "target": "0x63ed15"
+        },
+        {
+          "pc": "0x63ecee",
+          "kind": "CALLIND",
+          "encoding": "ff1554438a00",
+          "stop": "import:MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ"
+        },
+        {
+          "pc": "0x63ecf8",
+          "kind": "CALLIND",
+          "encoding": "ff1554438a00",
+          "stop": "import:MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ"
+        },
+        {
+          "pc": "0x63ed04",
+          "kind": "CALL",
+          "encoding": "e8771feeff",
+          "target": "0x520c80",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x63ed0b",
+          "kind": "CALL",
+          "encoding": "e880a00a00",
+          "target": "0x6e8d90",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x63ed13",
+          "kind": "BRANCH",
+          "encoding": "eba8",
+          "target": "0x63ecbd"
+        },
+        {
+          "pc": "0x63ed20",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8c8950"
+      ]
+    },
+    "0x649ad0": {
+      "cells": [
+        "0x8c9714"
+      ],
+      "sites": 13,
+      "bytes": 35,
+      "components": [
+        {
+          "start": "0x649ad0",
+          "end_exclusive": "0x649af3",
+          "previous": "0x649ac2",
+          "padding": 13,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x649ae5",
+          "kind": "CBRANCH",
+          "encoding": "7405",
+          "target": "0x649aec"
+        },
+        {
+          "pc": "0x649ae7",
+          "kind": "CALL",
+          "encoding": "e8e47fdbff",
+          "target": "0x401ad0",
+          "stop": "call-unowned-resume"
+        },
+        {
+          "pc": "0x649af0",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8c9714"
+      ]
+    },
+    "0x65a750": {
+      "cells": [
+        "0x8cabe0"
+      ],
+      "sites": 11,
+      "bytes": 31,
+      "components": [
+        {
+          "start": "0x65a750",
+          "end_exclusive": "0x65a76f",
+          "previous": "0x65a748",
+          "padding": 5,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x65a75e",
+          "kind": "CBRANCH",
+          "encoding": "7409",
+          "target": "0x65a769"
+        },
+        {
+          "pc": "0x65a761",
+          "kind": "CALL",
+          "encoding": "e860a80300",
+          "target": "0x694fc6",
+          "stop": "call-thunk"
+        },
+        {
+          "pc": "0x65a76c",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8ca578",
+        "0x8cabd8",
+        "0x8cabe0",
+        "0x8cabe8"
+      ]
+    },
+    "0x6c88c0": {
+      "cells": [
+        "0x8cf6ac"
+      ],
+      "sites": 2,
+      "bytes": 6,
+      "components": [
+        {
+          "start": "0x6c88c0",
+          "end_exclusive": "0x6c88c6",
+          "previous": "0x6c88bb",
+          "padding": 2,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x6c88c5",
+          "kind": "RETURN",
+          "encoding": "c3",
+          "pop": 0
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8cf6ac"
+      ]
+    },
+    "0x6c88d0": {
+      "cells": [
+        "0x8cf6a0"
+      ],
+      "sites": 7,
+      "bytes": 28,
+      "components": [
+        {
+          "start": "0x6c88d0",
+          "end_exclusive": "0x6c88ec",
+          "previous": "0x6c88c5",
+          "padding": 10,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x6c88e9",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8cf6a0"
+      ]
+    },
+    "0x6c9f50": {
+      "cells": [
+        "0x8cf738"
+      ],
+      "sites": 2,
+      "bytes": 6,
+      "components": [
+        {
+          "start": "0x6c9f50",
+          "end_exclusive": "0x6c9f56",
+          "previous": "0x6c9f47",
+          "padding": 8,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x6c9f55",
+          "kind": "RETURN",
+          "encoding": "c3",
+          "pop": 0
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8cf738"
+      ]
+    },
+    "0x6c9f60": {
+      "cells": [
+        "0x8cf72c"
+      ],
+      "sites": 7,
+      "bytes": 28,
+      "components": [
+        {
+          "start": "0x6c9f60",
+          "end_exclusive": "0x6c9f7c",
+          "previous": "0x6c9f55",
+          "padding": 10,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x6c9f79",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8cf72c"
+      ]
+    },
+    "0x6cc810": {
+      "cells": [
+        "0x8cf804"
+      ],
+      "sites": 2,
+      "bytes": 6,
+      "components": [
+        {
+          "start": "0x6cc810",
+          "end_exclusive": "0x6cc816",
+          "previous": "0x6cc806",
+          "padding": 7,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x6cc815",
+          "kind": "RETURN",
+          "encoding": "c3",
+          "pop": 0
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8cf804"
+      ]
+    },
+    "0x6ccaf0": {
+      "cells": [
+        "0x8cf7f8"
+      ],
+      "sites": 7,
+      "bytes": 28,
+      "components": [
+        {
+          "start": "0x6ccaf0",
+          "end_exclusive": "0x6ccb0c",
+          "previous": "0x6ccae2",
+          "padding": 13,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x6ccb09",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x8cf7f8"
+      ]
+    },
+    "0x7c72a0": {
+      "cells": [
+        "0x98c490"
+      ],
+      "sites": 2,
+      "bytes": 6,
+      "components": [
+        {
+          "start": "0x7c72a0",
+          "end_exclusive": "0x7c72a6",
+          "previous": "0x7c729b",
+          "padding": 4,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x7c72a5",
+          "kind": "RETURN",
+          "encoding": "c3",
+          "pop": 0
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x98c490"
+      ]
+    },
+    "0x7d3ea0": {
+      "cells": [
+        "0x98d658"
+      ],
+      "sites": 8,
+      "bytes": 21,
+      "components": [
+        {
+          "start": "0x7d3ea0",
+          "end_exclusive": "0x7d3eb5",
+          "previous": "0x7d3e98",
+          "padding": 5,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x7d3eb0",
+          "kind": "CALLIND",
+          "encoding": "ffd2",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x7d3eb2",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x98d658"
+      ]
+    },
+    "0x7d3ec0": {
+      "cells": [
+        "0x98d65c"
+      ],
+      "sites": 10,
+      "bytes": 26,
+      "components": [
+        {
+          "start": "0x7d3ec0",
+          "end_exclusive": "0x7d3eda",
+          "previous": "0x7d3eb2",
+          "padding": 11,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x7d3ed5",
+          "kind": "CALLIND",
+          "encoding": "ffd0",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x7d3ed7",
+          "kind": "RETURN",
+          "encoding": "c20800",
+          "pop": 8
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x98d65c"
+      ]
+    },
+    "0x7d9b00": {
+      "cells": [
+        "0x98db84"
+      ],
+      "sites": 32,
+      "bytes": 67,
+      "components": [
+        {
+          "start": "0x7d9b00",
+          "end_exclusive": "0x7d9b43",
+          "previous": "0x7d9afa",
+          "padding": 3,
+          "previous_mnemonic": "RET",
+          "inbound": []
+        }
+      ],
+      "transfers": [
+        {
+          "pc": "0x7d9b07",
+          "kind": "CBRANCH",
+          "encoding": "7406",
+          "target": "0x7d9b0f"
+        },
+        {
+          "pc": "0x7d9b0c",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        },
+        {
+          "pc": "0x7d9b24",
+          "kind": "CBRANCH",
+          "encoding": "7414",
+          "target": "0x7d9b3a"
+        },
+        {
+          "pc": "0x7d9b2e",
+          "kind": "CALLIND",
+          "encoding": "ffd2",
+          "stop": "not-near-direct-call"
+        },
+        {
+          "pc": "0x7d9b38",
+          "kind": "CBRANCH",
+          "encoding": "75ec",
+          "target": "0x7d9b26"
+        },
+        {
+          "pc": "0x7d9b40",
+          "kind": "RETURN",
+          "encoding": "c20400",
+          "pop": 4
+        }
+      ],
+      "hold": [],
+      "data_words": [
+        "0x98db84"
+      ]
+    }
+  },
+  "checked_sites": 1235,
+  "single_extent_candidates": [
+    "0x409030",
+    "0x40a5a0",
+    "0x40a950",
+    "0x40d8f0",
+    "0x40e1d0",
+    "0x4151c0",
+    "0x4154b0",
+    "0x415a10",
+    "0x415df0",
+    "0x4166d0",
+    "0x417510",
+    "0x418490",
+    "0x418aa0",
+    "0x419a70",
+    "0x41ba20",
+    "0x41bc30",
+    "0x41bc40",
+    "0x41f9e0",
+    "0x41fbf0",
+    "0x41fc60",
+    "0x420230",
+    "0x420290",
+    "0x4202d0",
+    "0x45f100",
+    "0x45f110",
+    "0x461250",
+    "0x46e390",
+    "0x47f0d0",
+    "0x482fc0",
+    "0x496a50",
+    "0x496b30",
+    "0x4af080",
+    "0x4bc8c0",
+    "0x4bc8d0",
+    "0x51de00",
+    "0x522280",
+    "0x531fa0",
+    "0x532080",
+    "0x534210",
+    "0x5717a0",
+    "0x57d440",
+    "0x57d450",
+    "0x57d4d0",
+    "0x57f900",
+    "0x589f50",
+    "0x5aa910",
+    "0x5aa9d0",
+    "0x61ee40",
+    "0x621c40",
+    "0x63bfc0",
+    "0x63eba0",
+    "0x63ec50",
+    "0x649ad0",
+    "0x65a750",
+    "0x6c88c0",
+    "0x6c88d0",
+    "0x6c9f50",
+    "0x6c9f60",
+    "0x6cc810",
+    "0x6ccaf0",
+    "0x7c72a0",
+    "0x7d3ea0",
+    "0x7d3ec0",
+    "0x7d9b00"
+  ],
+  "checked_functions": 64
+}

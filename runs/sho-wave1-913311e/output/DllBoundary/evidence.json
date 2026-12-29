@@ -1,0 +1,4499 @@
+{
+  "event_imports_core": {
+    "absent": [],
+    "distinct_target_rvas": 105,
+    "requested": 105,
+    "unique": 105
+  },
+  "flat": {
+    "fmodex": {
+      "dll_strings": [
+        {
+          "literal": "wnaspi32.dll",
+          "operand_vas": [
+            "0x100010ec"
+          ],
+          "va": "0x10085278"
+        },
+        {
+          "literal": "avrt.dll",
+          "operand_vas": [
+            "0x10002d4d"
+          ],
+          "va": "0x10092530"
+        },
+        {
+          "literal": "openal32.dll",
+          "operand_vas": [
+            "0x100043f5"
+          ],
+          "va": "0x10092ac0"
+        },
+        {
+          "literal": "\\d3d9.dll",
+          "operand_vas": [
+            "0x1000c09a"
+          ],
+          "va": "0x10092da8"
+        },
+        {
+          "literal": "dsound3d.dll",
+          "operand_vas": [
+            "0x1000bfec"
+          ],
+          "va": "0x10092de0"
+        },
+        {
+          "literal": "dsound.dll",
+          "operand_vas": [
+            "0x1000bfd6"
+          ],
+          "va": "0x10092df0"
+        },
+        {
+          "literal": "wmvcore.dll",
+          "operand_vas": [
+            "0x1003532b"
+          ],
+          "va": "0x10096b84"
+        },
+        {
+          "literal": ".dll",
+          "operand_vas": [
+            "0x10065375"
+          ],
+          "va": "0x1009c0c0"
+        }
+      ],
+      "duplicate_module_symbols": [],
+      "ff15_ff25_controls": {
+        "BE_flat": 292,
+        "BE_rva": 0,
+        "LE_flat": 0,
+        "LE_preferred_va": 0,
+        "LE_rva": 0
+      },
+      "ff15_ff25_not_iat": [
+        {
+          "candidate_va": "0x100a3e68",
+          "form": "call",
+          "site": "0x10001080"
+        },
+        {
+          "candidate_va": "0x100a3e6c",
+          "form": "call",
+          "site": "0x100010ca"
+        },
+        {
+          "candidate_va": "0x100a3e6c",
+          "form": "call",
+          "site": "0x10001fc5"
+        },
+        {
+          "candidate_va": "0x100a3e6c",
+          "form": "call",
+          "site": "0x1000206e"
+        },
+        {
+          "candidate_va": null,
+          "form": "jmp",
+          "site": "0x1001b4a0"
+        },
+        {
+          "candidate_va": "0x100e4f28",
+          "form": "call",
+          "site": "0x100353cf"
+        },
+        {
+          "candidate_va": null,
+          "form": "jmp",
+          "site": "0x10046b73"
+        }
+      ],
+      "flat_base": "0x10001000",
+      "flat_only_modules": [],
+      "iat_all_zero_span": [
+        "0x84000",
+        "0x84278"
+      ],
+      "length": 1626112,
+      "match_forms": {
+        "call_mem": 244,
+        "cmp_reg_mem": 1,
+        "jmp_mem": 48,
+        "mov_reg_mem": 47
+      },
+      "modules": {
+        "ADVAPI32.dll": 5,
+        "KERNEL32.DLL": 42,
+        "MSACM32.dll": 6,
+        "MSVCRT.dll": 53,
+        "USER32.dll": 2,
+        "WINMM.dll": 22,
+        "WSOCK32.dll": 14,
+        "ole32.dll": 6
+      },
+      "multiple_jmp_sites": {},
+      "non_text_coincidences": [
+        {
+          "flat_off": "0xa1c91",
+          "match": "sprintf"
+        },
+        {
+          "flat_off": "0xa1cb9",
+          "match": "atoi"
+        }
+      ],
+      "packed_only_modules": [],
+      "packed_slots": [
+        {
+          "in_flat": true,
+          "module": "KERNEL32.DLL",
+          "slot_va": "0x1019347c",
+          "symbol": "LoadLibraryA"
+        },
+        {
+          "in_flat": true,
+          "module": "KERNEL32.DLL",
+          "slot_va": "0x10193480",
+          "symbol": "GetProcAddress"
+        },
+        {
+          "in_flat": false,
+          "module": "KERNEL32.DLL",
+          "slot_va": "0x10193484",
+          "symbol": "VirtualProtect"
+        },
+        {
+          "in_flat": true,
+          "module": "ADVAPI32.dll",
+          "slot_va": "0x1019348c",
+          "symbol": "RegEnumKeyA"
+        },
+        {
+          "in_flat": true,
+          "module": "MSACM32.dll",
+          "slot_va": "0x10193494",
+          "symbol": "acmStreamSize"
+        },
+        {
+          "in_flat": true,
+          "module": "MSVCRT.dll",
+          "slot_va": "0x1019349c",
+          "symbol": "sin"
+        },
+        {
+          "in_flat": true,
+          "module": "ole32.dll",
+          "slot_va": "0x101934a4",
+          "symbol": "CoInitialize"
+        },
+        {
+          "in_flat": true,
+          "module": "USER32.dll",
+          "slot_va": "0x101934ac",
+          "symbol": "CharLowerBuffA"
+        },
+        {
+          "in_flat": true,
+          "module": "WINMM.dll",
+          "slot_va": "0x101934b4",
+          "symbol": "waveInOpen"
+        },
+        {
+          "in_flat": true,
+          "module": "WSOCK32.dll",
+          "slot_va": "0x101934bc",
+          "symbol": "#12"
+        }
+      ],
+      "reviewed_loader_calls": [
+        {
+          "api": "LoadLibraryA",
+          "argument": "wnaspi32.dll",
+          "register_source": "0x100010fd",
+          "site": "0x1000110c"
+        },
+        {
+          "api": "LoadLibraryA",
+          "argument": "<system>\\wnaspi32.dll",
+          "register_source": "0x100010fd",
+          "site": "0x10001156"
+        },
+        {
+          "api": "LoadLibraryA",
+          "argument": "<windows>\\wnaspi32.dll",
+          "register_source": "0x100010fd",
+          "site": "0x10001197"
+        },
+        {
+          "api": "LoadLibraryA",
+          "argument": "wrapper argument (avrt.dll or computed plugin path)",
+          "site": "0x10002efe"
+        },
+        {
+          "api": "LoadLibraryA",
+          "argument": "openal32.dll",
+          "site": "0x100043f9"
+        },
+        {
+          "api": "LoadLibraryA",
+          "argument": "dsound.dll",
+          "register_source": "0x1000bfc1",
+          "site": "0x1000bfda"
+        },
+        {
+          "api": "LoadLibraryA",
+          "argument": "dsound3d.dll",
+          "register_source": "0x1000bfc1",
+          "site": "0x1000bff0"
+        },
+        {
+          "api": "LoadLibraryA",
+          "argument": "wmvcore.dll",
+          "site": "0x1003532f"
+        }
+      ],
+      "slot_count": 150,
+      "slots": [
+        {
+          "flat_off": "0x84000",
+          "iat_rva": "0x85000",
+          "iat_va": "0x10085000",
+          "module": "ADVAPI32.dll",
+          "sites": {
+            "call_mem": [
+              "0x10003f1c",
+              "0x1000415b"
+            ]
+          },
+          "symbol": "RegEnumKeyA"
+        },
+        {
+          "flat_off": "0x84004",
+          "iat_rva": "0x85004",
+          "iat_va": "0x10085004",
+          "module": "ADVAPI32.dll",
+          "sites": {
+            "call_mem": [
+              "0x10003eff",
+              "0x10004123"
+            ]
+          },
+          "symbol": "RegOpenKeyA"
+        },
+        {
+          "flat_off": "0x84008",
+          "iat_rva": "0x85008",
+          "iat_va": "0x10085008",
+          "module": "ADVAPI32.dll",
+          "sites": {
+            "call_mem": [
+              "0x100041f0"
+            ],
+            "mov_reg_mem": [
+              "0x10003fab"
+            ]
+          },
+          "symbol": "RegQueryValueExA"
+        },
+        {
+          "flat_off": "0x8400c",
+          "iat_rva": "0x8500c",
+          "iat_va": "0x1008500c",
+          "module": "ADVAPI32.dll",
+          "sites": {
+            "call_mem": [
+              "0x10003f9a"
+            ],
+            "mov_reg_mem": [
+              "0x10004132"
+            ]
+          },
+          "symbol": "RegOpenKeyExA"
+        },
+        {
+          "flat_off": "0x84010",
+          "iat_rva": "0x85010",
+          "iat_va": "0x10085010",
+          "module": "ADVAPI32.dll",
+          "sites": {
+            "call_mem": [
+              "0x10003f47",
+              "0x100040c3",
+              "0x10004237",
+              "0x10004240",
+              "0x10004258"
+            ]
+          },
+          "symbol": "RegCloseKey"
+        },
+        {
+          "flat_off": "0x84018",
+          "iat_rva": "0x85018",
+          "iat_va": "0x10085018",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10003b07"
+            ]
+          },
+          "symbol": "OpenFileMappingA"
+        },
+        {
+          "flat_off": "0x8401c",
+          "iat_rva": "0x8501c",
+          "iat_va": "0x1008501c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10003b18"
+            ]
+          },
+          "symbol": "CreateFileMappingA"
+        },
+        {
+          "flat_off": "0x84020",
+          "iat_rva": "0x85020",
+          "iat_va": "0x10085020",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10003b35"
+            ]
+          },
+          "symbol": "MapViewOfFile"
+        },
+        {
+          "flat_off": "0x84024",
+          "iat_rva": "0x85024",
+          "iat_va": "0x10085024",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10003b6a",
+              "0x10003bc1"
+            ],
+            "mov_reg_mem": [
+              "0x10003b92"
+            ]
+          },
+          "symbol": "InterlockedExchange"
+        },
+        {
+          "flat_off": "0x84028",
+          "iat_rva": "0x85028",
+          "iat_va": "0x10085028",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10003ac2"
+            ]
+          },
+          "symbol": "OpenEventA"
+        },
+        {
+          "flat_off": "0x8402c",
+          "iat_rva": "0x8502c",
+          "iat_va": "0x1008502c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10003a2a"
+            ]
+          },
+          "symbol": "UnmapViewOfFile"
+        },
+        {
+          "flat_off": "0x84030",
+          "iat_rva": "0x85030",
+          "iat_va": "0x10085030",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x100039f0"
+            ]
+          },
+          "symbol": "SetEvent"
+        },
+        {
+          "flat_off": "0x84034",
+          "iat_rva": "0x85034",
+          "iat_va": "0x10085034",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10003945",
+              "0x10003a0f"
+            ]
+          },
+          "symbol": "SetLastError"
+        },
+        {
+          "flat_off": "0x84038",
+          "iat_rva": "0x85038",
+          "iat_va": "0x10085038",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10002e6b"
+            ]
+          },
+          "symbol": "LeaveCriticalSection"
+        },
+        {
+          "flat_off": "0x8403c",
+          "iat_rva": "0x8503c",
+          "iat_va": "0x1008503c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10002e53"
+            ]
+          },
+          "symbol": "EnterCriticalSection"
+        },
+        {
+          "flat_off": "0x84040",
+          "iat_rva": "0x85040",
+          "iat_va": "0x10085040",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10002e18"
+            ]
+          },
+          "symbol": "DeleteCriticalSection"
+        },
+        {
+          "flat_off": "0x84044",
+          "iat_rva": "0x85044",
+          "iat_va": "0x10085044",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10002dd9"
+            ]
+          },
+          "symbol": "InitializeCriticalSection"
+        },
+        {
+          "flat_off": "0x84048",
+          "iat_rva": "0x85048",
+          "iat_va": "0x10085048",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10002d08"
+            ]
+          },
+          "symbol": "CreateThread"
+        },
+        {
+          "flat_off": "0x8404c",
+          "iat_rva": "0x8504c",
+          "iat_va": "0x1008504c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10002d3f",
+              "0x10002da4"
+            ]
+          },
+          "symbol": "SetThreadPriority"
+        },
+        {
+          "flat_off": "0x84050",
+          "iat_rva": "0x85050",
+          "iat_va": "0x10085050",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10002cd9"
+            ]
+          },
+          "symbol": "GetCurrentThreadId"
+        },
+        {
+          "flat_off": "0x84054",
+          "iat_rva": "0x85054",
+          "iat_va": "0x10085054",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10002cd0",
+              "0x10003b73",
+              "0x10003b9c"
+            ]
+          },
+          "symbol": "Sleep"
+        },
+        {
+          "flat_off": "0x84058",
+          "iat_rva": "0x85058",
+          "iat_va": "0x10085058",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10002c7f"
+            ]
+          },
+          "symbol": "QueryPerformanceCounter"
+        },
+        {
+          "flat_off": "0x8405c",
+          "iat_rva": "0x8505c",
+          "iat_va": "0x1008505c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10002c8d"
+            ]
+          },
+          "symbol": "QueryPerformanceFrequency"
+        },
+        {
+          "flat_off": "0x84060",
+          "iat_rva": "0x85060",
+          "iat_va": "0x10085060",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1000404d"
+            ]
+          },
+          "symbol": "MultiByteToWideChar"
+        },
+        {
+          "flat_off": "0x84064",
+          "iat_rva": "0x85064",
+          "iat_va": "0x10085064",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10002c64"
+            ]
+          },
+          "symbol": "SetFilePointer"
+        },
+        {
+          "flat_off": "0x84068",
+          "iat_rva": "0x85068",
+          "iat_va": "0x10085068",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10002c2f"
+            ]
+          },
+          "symbol": "ReadFile"
+        },
+        {
+          "flat_off": "0x8406c",
+          "iat_rva": "0x8506c",
+          "iat_va": "0x1008506c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10002bbb"
+            ]
+          },
+          "symbol": "CreateFileW"
+        },
+        {
+          "flat_off": "0x84070",
+          "iat_rva": "0x85070",
+          "iat_va": "0x10085070",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10002bf5"
+            ]
+          },
+          "symbol": "GetFileSize"
+        },
+        {
+          "flat_off": "0x84074",
+          "iat_rva": "0x85074",
+          "iat_va": "0x10085074",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10002ad3",
+              "0x10002bd5",
+              "0x10002c39",
+              "0x10002f0a",
+              "0x10003b25"
+            ]
+          },
+          "symbol": "GetLastError"
+        },
+        {
+          "flat_off": "0x84078",
+          "iat_rva": "0x85078",
+          "iat_va": "0x10085078",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x100027dc"
+            ]
+          },
+          "symbol": "GetDriveTypeA"
+        },
+        {
+          "flat_off": "0x8407c",
+          "iat_rva": "0x8507c",
+          "iat_va": "0x1008507c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10002a90"
+            ],
+            "mov_reg_mem": [
+              "0x1000269d"
+            ]
+          },
+          "symbol": "DeviceIoControl"
+        },
+        {
+          "flat_off": "0x84080",
+          "iat_rva": "0x85080",
+          "iat_va": "0x10085080",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x100025b7",
+              "0x10003385"
+            ]
+          },
+          "symbol": "GetVersionExA"
+        },
+        {
+          "flat_off": "0x84084",
+          "iat_rva": "0x85084",
+          "iat_va": "0x10085084",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10002bc3"
+            ],
+            "mov_reg_mem": [
+              "0x100025f4"
+            ]
+          },
+          "symbol": "CreateFileA"
+        },
+        {
+          "flat_off": "0x84088",
+          "iat_rva": "0x85088",
+          "iat_va": "0x10085088",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10001fe7",
+              "0x10003ace"
+            ]
+          },
+          "symbol": "CreateEventA"
+        },
+        {
+          "flat_off": "0x8408c",
+          "iat_rva": "0x8508c",
+          "iat_va": "0x1008508c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1000396a"
+            ],
+            "mov_reg_mem": [
+              "0x10002052"
+            ]
+          },
+          "symbol": "ResetEvent"
+        },
+        {
+          "flat_off": "0x84090",
+          "iat_rva": "0x85090",
+          "iat_va": "0x10085090",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10002080",
+              "0x1000397d"
+            ]
+          },
+          "symbol": "WaitForSingleObject"
+        },
+        {
+          "flat_off": "0x84094",
+          "iat_rva": "0x85094",
+          "iat_va": "0x10085094",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10001932",
+              "0x100020a5",
+              "0x100020c9",
+              "0x1000274b",
+              "0x10002854",
+              "0x10002b05",
+              "0x10002c14",
+              "0x10002db4"
+            ],
+            "mov_reg_mem": [
+              "0x10003a34"
+            ]
+          },
+          "symbol": "CloseHandle"
+        },
+        {
+          "flat_off": "0x84098",
+          "iat_rva": "0x85098",
+          "iat_va": "0x10085098",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x100012b8",
+              "0x10002f5c",
+              "0x10004acc"
+            ],
+            "mov_reg_mem": [
+              "0x1000cc18"
+            ]
+          },
+          "symbol": "FreeLibrary"
+        },
+        {
+          "flat_off": "0x8409c",
+          "iat_rva": "0x8509c",
+          "iat_va": "0x1008509c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "mov_reg_mem": [
+              "0x1000109a"
+            ]
+          },
+          "symbol": "GetTickCount"
+        },
+        {
+          "flat_off": "0x840a0",
+          "iat_rva": "0x850a0",
+          "iat_va": "0x100850a0",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10002efe",
+              "0x100043f9",
+              "0x1003532f"
+            ],
+            "mov_reg_mem": [
+              "0x100010fd",
+              "0x1000bfc1"
+            ]
+          },
+          "symbol": "LoadLibraryA"
+        },
+        {
+          "flat_off": "0x840a4",
+          "iat_rva": "0x850a4",
+          "iat_va": "0x100850a4",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10001127",
+              "0x1000c057"
+            ]
+          },
+          "symbol": "GetSystemDirectoryA"
+        },
+        {
+          "flat_off": "0x840a8",
+          "iat_rva": "0x850a8",
+          "iat_va": "0x100850a8",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1000116d"
+            ]
+          },
+          "symbol": "GetWindowsDirectoryA"
+        },
+        {
+          "flat_off": "0x840ac",
+          "iat_rva": "0x850ac",
+          "iat_va": "0x100850ac",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10002f35",
+              "0x1003534b"
+            ],
+            "mov_reg_mem": [
+              "0x100011a2",
+              "0x10004415",
+              "0x1000bff8"
+            ]
+          },
+          "symbol": "GetProcAddress"
+        },
+        {
+          "flat_off": "0x840b0",
+          "iat_rva": "0x850b0",
+          "iat_va": "0x100850b0",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10004227"
+            ]
+          },
+          "symbol": "OpenFile"
+        },
+        {
+          "flat_off": "0x840b4",
+          "iat_rva": "0x850b4",
+          "iat_va": "0x100850b4",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10035c2a"
+            ]
+          },
+          "symbol": "InterlockedIncrement"
+        },
+        {
+          "flat_off": "0x840b8",
+          "iat_rva": "0x850b8",
+          "iat_va": "0x100850b8",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10035c3c"
+            ]
+          },
+          "symbol": "InterlockedDecrement"
+        },
+        {
+          "flat_off": "0x840bc",
+          "iat_rva": "0x850bc",
+          "iat_va": "0x100850bc",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10084082"
+            ]
+          },
+          "symbol": "DisableThreadLibraryCalls"
+        },
+        {
+          "flat_off": "0x840c4",
+          "iat_rva": "0x850c4",
+          "iat_va": "0x100850c4",
+          "module": "MSACM32.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10074cdc"
+            ]
+          },
+          "symbol": "acmStreamPrepareHeader"
+        },
+        {
+          "flat_off": "0x840c8",
+          "iat_rva": "0x850c8",
+          "iat_va": "0x100850c8",
+          "module": "MSACM32.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10074cbe"
+            ]
+          },
+          "symbol": "acmStreamSize"
+        },
+        {
+          "flat_off": "0x840cc",
+          "iat_rva": "0x850cc",
+          "iat_va": "0x100850cc",
+          "module": "MSACM32.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10074cc4"
+            ]
+          },
+          "symbol": "acmStreamOpen"
+        },
+        {
+          "flat_off": "0x840d0",
+          "iat_rva": "0x850d0",
+          "iat_va": "0x100850d0",
+          "module": "MSACM32.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10074cca"
+            ]
+          },
+          "symbol": "acmFormatSuggest"
+        },
+        {
+          "flat_off": "0x840d4",
+          "iat_rva": "0x850d4",
+          "iat_va": "0x100850d4",
+          "module": "MSACM32.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10074cd0"
+            ]
+          },
+          "symbol": "acmStreamUnprepareHeader"
+        },
+        {
+          "flat_off": "0x840d8",
+          "iat_rva": "0x850d8",
+          "iat_va": "0x100850d8",
+          "module": "MSACM32.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10074cd6"
+            ]
+          },
+          "symbol": "acmStreamConvert"
+        },
+        {
+          "flat_off": "0x840e0",
+          "iat_rva": "0x850e0",
+          "iat_va": "0x100850e0",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x1007ebb8"
+            ]
+          },
+          "symbol": "memchr"
+        },
+        {
+          "flat_off": "0x840e4",
+          "iat_rva": "0x850e4",
+          "iat_va": "0x100850e4",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10084062"
+            ]
+          },
+          "symbol": "__dllonexit"
+        },
+        {
+          "flat_off": "0x840e8",
+          "iat_rva": "0x850e8",
+          "iat_va": "0x100850e8",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x10083db1"
+            ]
+          },
+          "symbol": "_onexit"
+        },
+        {
+          "flat_off": "0x840ec",
+          "iat_rva": "0x850ec",
+          "iat_va": "0x100850ec",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10084068"
+            ]
+          },
+          "symbol": "_initterm"
+        },
+        {
+          "flat_off": "0x840f0",
+          "iat_rva": "0x850f0",
+          "iat_va": "0x100850f0",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "mov_reg_mem": [
+              "0x10083ee8"
+            ]
+          },
+          "symbol": "_adjust_fdiv"
+        },
+        {
+          "flat_off": "0x840f4",
+          "iat_rva": "0x850f4",
+          "iat_va": "0x100850f4",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x10080365",
+              "0x10081328",
+              "0x1008279f",
+              "0x10083955"
+            ]
+          },
+          "symbol": "floor"
+        },
+        {
+          "flat_off": "0x840f8",
+          "iat_rva": "0x850f8",
+          "iat_va": "0x100850f8",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10083bcc"
+            ]
+          },
+          "symbol": "memset"
+        },
+        {
+          "flat_off": "0x840fc",
+          "iat_rva": "0x850fc",
+          "iat_va": "0x100850fc",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10083bd2"
+            ]
+          },
+          "symbol": "memcpy"
+        },
+        {
+          "flat_off": "0x84100",
+          "iat_rva": "0x85100",
+          "iat_va": "0x10085100",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x100025eb",
+              "0x100027cf",
+              "0x100123f6",
+              "0x10012543",
+              "0x10012755",
+              "0x10020442",
+              "0x10021064",
+              "0x1002433d",
+              "0x10024943",
+              "0x1002498b",
+              "0x10025c52",
+              "0x1002625f",
+              "0x10026735",
+              "0x10026793",
+              "0x10027a96",
+              "0x10028178",
+              "0x100284f1",
+              "0x1002891f",
+              "0x100293c9",
+              "0x1002ab44",
+              "0x1002abb0",
+              "0x1002f7d1",
+              "0x1002f837",
+              "0x100301c6",
+              "0x100301f9",
+              "0x10035eda",
+              "0x1003e40e",
+              "0x1004136c",
+              "0x10043932",
+              "0x1004e3b7",
+              "0x1004fd27",
+              "0x1004fd90",
+              "0x10054e62"
+            ],
+            "mov_reg_mem": [
+              "0x1000230a",
+              "0x100181cc",
+              "0x100653dc"
+            ]
+          },
+          "symbol": "sprintf"
+        },
+        {
+          "flat_off": "0x84104",
+          "iat_rva": "0x85104",
+          "iat_va": "0x10085104",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x10074da9",
+              "0x10075bb9",
+              "0x10075c34",
+              "0x10076ef7",
+              "0x10078e30",
+              "0x1007b98a",
+              "0x1007bb85",
+              "0x10083f00"
+            ],
+            "jmp_mem": [
+              "0x10002b8b"
+            ],
+            "mov_reg_mem": [
+              "0x10076277",
+              "0x100767a2"
+            ]
+          },
+          "symbol": "malloc"
+        },
+        {
+          "flat_off": "0x84108",
+          "iat_rva": "0x85108",
+          "iat_va": "0x10085108",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x1007610c",
+              "0x1007b96c"
+            ],
+            "jmp_mem": [
+              "0x10002b91"
+            ],
+            "mov_reg_mem": [
+              "0x10078d9a"
+            ]
+          },
+          "symbol": "realloc"
+        },
+        {
+          "flat_off": "0x8410c",
+          "iat_rva": "0x8510c",
+          "iat_va": "0x1008510c",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x10074d23",
+              "0x100754d0",
+              "0x10075cd3",
+              "0x10075df8",
+              "0x10078dfc",
+              "0x10078e6f",
+              "0x1007b983",
+              "0x1007bb2a",
+              "0x1007bbce",
+              "0x10083f68"
+            ],
+            "jmp_mem": [
+              "0x10002b97"
+            ],
+            "mov_reg_mem": [
+              "0x10074d47",
+              "0x10074d6f",
+              "0x10074dd2",
+              "0x10074e80",
+              "0x10075157",
+              "0x10075ce1",
+              "0x10075d31",
+              "0x10075dc1",
+              "0x10076e89",
+              "0x10078d46"
+            ]
+          },
+          "symbol": "free"
+        },
+        {
+          "flat_off": "0x84110",
+          "iat_rva": "0x85110",
+          "iat_va": "0x10085110",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10083d40"
+            ]
+          },
+          "symbol": "_ftol"
+        },
+        {
+          "flat_off": "0x84114",
+          "iat_rva": "0x85114",
+          "iat_va": "0x10085114",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10083d46"
+            ]
+          },
+          "symbol": "strlen"
+        },
+        {
+          "flat_off": "0x84118",
+          "iat_rva": "0x85118",
+          "iat_va": "0x10085118",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10083d4c"
+            ]
+          },
+          "symbol": "strcpy"
+        },
+        {
+          "flat_off": "0x8411c",
+          "iat_rva": "0x8511c",
+          "iat_va": "0x1008511c",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10083d52"
+            ]
+          },
+          "symbol": "??3@YAXPAX@Z"
+        },
+        {
+          "flat_off": "0x84120",
+          "iat_rva": "0x85120",
+          "iat_va": "0x10085120",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10083d58"
+            ]
+          },
+          "symbol": "__CxxFrameHandler"
+        },
+        {
+          "flat_off": "0x84124",
+          "iat_rva": "0x85124",
+          "iat_va": "0x10085124",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10083d80"
+            ]
+          },
+          "symbol": "strcmp"
+        },
+        {
+          "flat_off": "0x84128",
+          "iat_rva": "0x85128",
+          "iat_va": "0x10085128",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10083d86"
+            ]
+          },
+          "symbol": "log10"
+        },
+        {
+          "flat_off": "0x8412c",
+          "iat_rva": "0x8512c",
+          "iat_va": "0x1008512c",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10083d8c"
+            ]
+          },
+          "symbol": "sqrt"
+        },
+        {
+          "flat_off": "0x84130",
+          "iat_rva": "0x85130",
+          "iat_va": "0x10085130",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10083d92"
+            ]
+          },
+          "symbol": "memcmp"
+        },
+        {
+          "flat_off": "0x84134",
+          "iat_rva": "0x85134",
+          "iat_va": "0x10085134",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10083d98"
+            ]
+          },
+          "symbol": "sin"
+        },
+        {
+          "flat_off": "0x84138",
+          "iat_rva": "0x85138",
+          "iat_va": "0x10085138",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10083d9e"
+            ]
+          },
+          "symbol": "cos"
+        },
+        {
+          "flat_off": "0x8413c",
+          "iat_rva": "0x8513c",
+          "iat_va": "0x1008513c",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x1000c1ce",
+              "0x1000e8cc",
+              "0x100419fb",
+              "0x10041ca8",
+              "0x10041ce9"
+            ]
+          },
+          "symbol": "strncpy"
+        },
+        {
+          "flat_off": "0x84140",
+          "iat_rva": "0x85140",
+          "iat_va": "0x10085140",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x100141b2",
+              "0x100149f6"
+            ]
+          },
+          "symbol": "fopen"
+        },
+        {
+          "flat_off": "0x84144",
+          "iat_rva": "0x85144",
+          "iat_va": "0x10085144",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x10014218",
+              "0x10014a2a",
+              "0x1007521e"
+            ]
+          },
+          "symbol": "fclose"
+        },
+        {
+          "flat_off": "0x84148",
+          "iat_rva": "0x85148",
+          "iat_va": "0x10085148",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x10014844"
+            ],
+            "mov_reg_mem": [
+              "0x100142d1",
+              "0x10014440",
+              "0x10014962"
+            ]
+          },
+          "symbol": "fwrite"
+        },
+        {
+          "flat_off": "0x8414c",
+          "iat_rva": "0x8514c",
+          "iat_va": "0x1008514c",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x10014358",
+              "0x1001487a"
+            ]
+          },
+          "symbol": "fseek"
+        },
+        {
+          "flat_off": "0x84150",
+          "iat_rva": "0x85150",
+          "iat_va": "0x10085150",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10083de2"
+            ]
+          },
+          "symbol": "_purecall"
+        },
+        {
+          "flat_off": "0x84154",
+          "iat_rva": "0x85154",
+          "iat_va": "0x10085154",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x10017dc5"
+            ]
+          },
+          "symbol": "_fullpath"
+        },
+        {
+          "flat_off": "0x84158",
+          "iat_rva": "0x85158",
+          "iat_va": "0x10085158",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x10018108",
+              "0x1001859e",
+              "0x10018607",
+              "0x1001a0e6",
+              "0x1001a377",
+              "0x100437dd",
+              "0x1004bf1f",
+              "0x1004c176"
+            ]
+          },
+          "symbol": "atoi"
+        },
+        {
+          "flat_off": "0x8415c",
+          "iat_rva": "0x8515c",
+          "iat_va": "0x1008515c",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x10018e3a"
+            ]
+          },
+          "symbol": "sscanf"
+        },
+        {
+          "flat_off": "0x84160",
+          "iat_rva": "0x85160",
+          "iat_va": "0x10085160",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10083e20"
+            ]
+          },
+          "symbol": "log"
+        },
+        {
+          "flat_off": "0x84164",
+          "iat_rva": "0x85164",
+          "iat_va": "0x10085164",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x1001fac2",
+              "0x1002a306",
+              "0x1007922a",
+              "0x1007ea5c"
+            ],
+            "mov_reg_mem": [
+              "0x1007ecb5"
+            ]
+          },
+          "symbol": "memmove"
+        },
+        {
+          "flat_off": "0x84168",
+          "iat_rva": "0x85168",
+          "iat_va": "0x10085168",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10083e26"
+            ]
+          },
+          "symbol": "exp"
+        },
+        {
+          "flat_off": "0x8416c",
+          "iat_rva": "0x8516c",
+          "iat_va": "0x1008516c",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10083e2c"
+            ]
+          },
+          "symbol": "pow"
+        },
+        {
+          "flat_off": "0x84170",
+          "iat_rva": "0x85170",
+          "iat_va": "0x10085170",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10083e32"
+            ]
+          },
+          "symbol": "fabs"
+        },
+        {
+          "flat_off": "0x84174",
+          "iat_rva": "0x85174",
+          "iat_va": "0x10085174",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10083e38"
+            ]
+          },
+          "symbol": "tan"
+        },
+        {
+          "flat_off": "0x84178",
+          "iat_rva": "0x85178",
+          "iat_va": "0x10085178",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10083e3e"
+            ]
+          },
+          "symbol": "atan"
+        },
+        {
+          "flat_off": "0x8417c",
+          "iat_rva": "0x8517c",
+          "iat_va": "0x1008517c",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x10028684",
+              "0x1003a294",
+              "0x1003a352",
+              "0x10042769",
+              "0x1004cacf",
+              "0x1004cb97",
+              "0x100528bd"
+            ],
+            "mov_reg_mem": [
+              "0x1005dc3b"
+            ]
+          },
+          "symbol": "rand"
+        },
+        {
+          "flat_off": "0x84180",
+          "iat_rva": "0x85180",
+          "iat_va": "0x10085180",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10083e44"
+            ]
+          },
+          "symbol": "atan2"
+        },
+        {
+          "flat_off": "0x84184",
+          "iat_rva": "0x85184",
+          "iat_va": "0x10085184",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x100347fe",
+              "0x10034825",
+              "0x100801d2"
+            ]
+          },
+          "symbol": "ldexp"
+        },
+        {
+          "flat_off": "0x84188",
+          "iat_rva": "0x85188",
+          "iat_va": "0x10085188",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x100358b3",
+              "0x100504b3",
+              "0x10050516",
+              "0x10050579",
+              "0x100505dc",
+              "0x10050643",
+              "0x1005072e",
+              "0x10050816"
+            ]
+          },
+          "symbol": "wcstombs"
+        },
+        {
+          "flat_off": "0x8418c",
+          "iat_rva": "0x8518c",
+          "iat_va": "0x1008518c",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x10040fb2"
+            ]
+          },
+          "symbol": "printf"
+        },
+        {
+          "flat_off": "0x84190",
+          "iat_rva": "0x85190",
+          "iat_va": "0x10085190",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x10041ccd",
+              "0x10041d0e"
+            ]
+          },
+          "symbol": "_stat"
+        },
+        {
+          "flat_off": "0x84194",
+          "iat_rva": "0x85194",
+          "iat_va": "0x10085194",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10083ec6"
+            ]
+          },
+          "symbol": "strcat"
+        },
+        {
+          "flat_off": "0x84198",
+          "iat_rva": "0x85198",
+          "iat_va": "0x10085198",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x10041c8d"
+            ]
+          },
+          "symbol": "getenv"
+        },
+        {
+          "flat_off": "0x8419c",
+          "iat_rva": "0x8519c",
+          "iat_va": "0x1008519c",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10083ecc"
+            ]
+          },
+          "symbol": "abs"
+        },
+        {
+          "flat_off": "0x841a0",
+          "iat_rva": "0x851a0",
+          "iat_va": "0x100851a0",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x100764ed",
+              "0x10076669",
+              "0x10078de4"
+            ],
+            "mov_reg_mem": [
+              "0x10074cf3"
+            ]
+          },
+          "symbol": "calloc"
+        },
+        {
+          "flat_off": "0x841a4",
+          "iat_rva": "0x851a4",
+          "iat_va": "0x100851a4",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "cmp_reg_mem": [
+              "0x10075215"
+            ],
+            "mov_reg_mem": [
+              "0x1007547b"
+            ]
+          },
+          "symbol": "_iob"
+        },
+        {
+          "flat_off": "0x841a8",
+          "iat_rva": "0x851a8",
+          "iat_va": "0x100851a8",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x100806f3",
+              "0x10082f14"
+            ]
+          },
+          "symbol": "qsort"
+        },
+        {
+          "flat_off": "0x841ac",
+          "iat_rva": "0x851ac",
+          "iat_va": "0x100851ac",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "call_mem": [
+              "0x10083b6c"
+            ]
+          },
+          "symbol": "frexp"
+        },
+        {
+          "flat_off": "0x841b0",
+          "iat_rva": "0x851b0",
+          "iat_va": "0x100851b0",
+          "module": "MSVCRT.dll",
+          "sites": {
+            "mov_reg_mem": [
+              "0x1007c27c"
+            ]
+          },
+          "symbol": "_errno"
+        },
+        {
+          "flat_off": "0x841b8",
+          "iat_rva": "0x851b8",
+          "iat_va": "0x100851b8",
+          "module": "USER32.dll",
+          "sites": {
+            "call_mem": [
+              "0x1000c5a2"
+            ]
+          },
+          "symbol": "GetDesktopWindow"
+        },
+        {
+          "flat_off": "0x841bc",
+          "iat_rva": "0x851bc",
+          "iat_va": "0x100851bc",
+          "module": "USER32.dll",
+          "sites": {
+            "call_mem": [
+              "0x1000410f",
+              "0x1000417e"
+            ]
+          },
+          "symbol": "CharLowerBuffA"
+        },
+        {
+          "flat_off": "0x841c4",
+          "iat_rva": "0x851c4",
+          "iat_va": "0x100851c4",
+          "module": "WINMM.dll",
+          "sites": {
+            "mov_reg_mem": [
+              "0x100014ad",
+              "0x1000156f",
+              "0x100017da"
+            ]
+          },
+          "symbol": "mciSendCommandA"
+        },
+        {
+          "flat_off": "0x841c8",
+          "iat_rva": "0x851c8",
+          "iat_va": "0x100851c8",
+          "module": "WINMM.dll",
+          "sites": {
+            "call_mem": [
+              "0x10002cb7"
+            ]
+          },
+          "symbol": "timeGetTime"
+        },
+        {
+          "flat_off": "0x841cc",
+          "iat_rva": "0x851cc",
+          "iat_va": "0x100851cc",
+          "module": "WINMM.dll",
+          "sites": {
+            "call_mem": [
+              "0x10003881",
+              "0x10013bc4"
+            ]
+          },
+          "symbol": "timeSetEvent"
+        },
+        {
+          "flat_off": "0x841d0",
+          "iat_rva": "0x851d0",
+          "iat_va": "0x100851d0",
+          "module": "WINMM.dll",
+          "sites": {
+            "call_mem": [
+              "0x100038a6",
+              "0x10013c6b"
+            ]
+          },
+          "symbol": "timeKillEvent"
+        },
+        {
+          "flat_off": "0x841d4",
+          "iat_rva": "0x851d4",
+          "iat_va": "0x100851d4",
+          "module": "WINMM.dll",
+          "sites": {
+            "call_mem": [
+              "0x10014c01"
+            ]
+          },
+          "symbol": "waveOutGetNumDevs"
+        },
+        {
+          "flat_off": "0x841d8",
+          "iat_rva": "0x851d8",
+          "iat_va": "0x100851d8",
+          "module": "WINMM.dll",
+          "sites": {
+            "call_mem": [
+              "0x10014c21"
+            ]
+          },
+          "symbol": "waveOutGetDevCapsA"
+        },
+        {
+          "flat_off": "0x841dc",
+          "iat_rva": "0x851dc",
+          "iat_va": "0x100851dc",
+          "module": "WINMM.dll",
+          "sites": {
+            "call_mem": [
+              "0x10014d14",
+              "0x1001514f"
+            ]
+          },
+          "symbol": "waveOutClose"
+        },
+        {
+          "flat_off": "0x841e0",
+          "iat_rva": "0x851e0",
+          "iat_va": "0x100851e0",
+          "module": "WINMM.dll",
+          "sites": {
+            "call_mem": [
+              "0x1001564e"
+            ]
+          },
+          "symbol": "waveInReset"
+        },
+        {
+          "flat_off": "0x841e4",
+          "iat_rva": "0x851e4",
+          "iat_va": "0x100851e4",
+          "module": "WINMM.dll",
+          "sites": {
+            "call_mem": [
+              "0x1001565a"
+            ]
+          },
+          "symbol": "waveInClose"
+        },
+        {
+          "flat_off": "0x841e8",
+          "iat_rva": "0x851e8",
+          "iat_va": "0x100851e8",
+          "module": "WINMM.dll",
+          "sites": {
+            "call_mem": [
+              "0x100154e1"
+            ]
+          },
+          "symbol": "waveInOpen"
+        },
+        {
+          "flat_off": "0x841ec",
+          "iat_rva": "0x851ec",
+          "iat_va": "0x100851ec",
+          "module": "WINMM.dll",
+          "sites": {
+            "call_mem": [
+              "0x100155e2"
+            ]
+          },
+          "symbol": "waveInStart"
+        },
+        {
+          "flat_off": "0x841f0",
+          "iat_rva": "0x851f0",
+          "iat_va": "0x100851f0",
+          "module": "WINMM.dll",
+          "sites": {
+            "call_mem": [
+              "0x100153b4"
+            ]
+          },
+          "symbol": "waveInGetDevCapsA"
+        },
+        {
+          "flat_off": "0x841f4",
+          "iat_rva": "0x851f4",
+          "iat_va": "0x100851f4",
+          "module": "WINMM.dll",
+          "sites": {
+            "call_mem": [
+              "0x10015388"
+            ]
+          },
+          "symbol": "waveInGetNumDevs"
+        },
+        {
+          "flat_off": "0x841f8",
+          "iat_rva": "0x851f8",
+          "iat_va": "0x100851f8",
+          "module": "WINMM.dll",
+          "sites": {
+            "call_mem": [
+              "0x100152f3",
+              "0x10015675"
+            ]
+          },
+          "symbol": "waveInUnprepareHeader"
+        },
+        {
+          "flat_off": "0x841fc",
+          "iat_rva": "0x851fc",
+          "iat_va": "0x100851fc",
+          "module": "WINMM.dll",
+          "sites": {
+            "call_mem": [
+              "0x10015316",
+              "0x10015585"
+            ]
+          },
+          "symbol": "waveInPrepareHeader"
+        },
+        {
+          "flat_off": "0x84200",
+          "iat_rva": "0x85200",
+          "iat_va": "0x10085200",
+          "module": "WINMM.dll",
+          "sites": {
+            "call_mem": [
+              "0x10015325",
+              "0x10015594"
+            ]
+          },
+          "symbol": "waveInAddBuffer"
+        },
+        {
+          "flat_off": "0x84204",
+          "iat_rva": "0x85204",
+          "iat_va": "0x10085204",
+          "module": "WINMM.dll",
+          "sites": {
+            "call_mem": [
+              "0x100151ff"
+            ]
+          },
+          "symbol": "waveOutGetPosition"
+        },
+        {
+          "flat_off": "0x84208",
+          "iat_rva": "0x85208",
+          "iat_va": "0x10085208",
+          "module": "WINMM.dll",
+          "sites": {
+            "call_mem": [
+              "0x100151d9"
+            ]
+          },
+          "symbol": "waveOutReset"
+        },
+        {
+          "flat_off": "0x8420c",
+          "iat_rva": "0x8520c",
+          "iat_va": "0x1008520c",
+          "module": "WINMM.dll",
+          "sites": {
+            "call_mem": [
+              "0x1001519c"
+            ]
+          },
+          "symbol": "waveOutWrite"
+        },
+        {
+          "flat_off": "0x84210",
+          "iat_rva": "0x85210",
+          "iat_va": "0x10085210",
+          "module": "WINMM.dll",
+          "sites": {
+            "call_mem": [
+              "0x10015100"
+            ]
+          },
+          "symbol": "waveOutUnprepareHeader"
+        },
+        {
+          "flat_off": "0x84214",
+          "iat_rva": "0x85214",
+          "iat_va": "0x10085214",
+          "module": "WINMM.dll",
+          "sites": {
+            "call_mem": [
+              "0x1001504b"
+            ]
+          },
+          "symbol": "waveOutPrepareHeader"
+        },
+        {
+          "flat_off": "0x84218",
+          "iat_rva": "0x85218",
+          "iat_va": "0x10085218",
+          "module": "WINMM.dll",
+          "sites": {
+            "call_mem": [
+              "0x10014d09",
+              "0x10014ed5"
+            ]
+          },
+          "symbol": "waveOutOpen"
+        },
+        {
+          "flat_off": "0x84220",
+          "iat_rva": "0x85220",
+          "iat_va": "0x10085220",
+          "module": "WSOCK32.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10074c70"
+            ]
+          },
+          "symbol": "#115"
+        },
+        {
+          "flat_off": "0x84224",
+          "iat_rva": "0x85224",
+          "iat_va": "0x10085224",
+          "module": "WSOCK32.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10074c76"
+            ]
+          },
+          "symbol": "#18"
+        },
+        {
+          "flat_off": "0x84228",
+          "iat_rva": "0x85228",
+          "iat_va": "0x10085228",
+          "module": "WSOCK32.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10074c7c"
+            ]
+          },
+          "symbol": "#108"
+        },
+        {
+          "flat_off": "0x8422c",
+          "iat_rva": "0x8522c",
+          "iat_va": "0x1008522c",
+          "module": "WSOCK32.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10074c82"
+            ]
+          },
+          "symbol": "#3"
+        },
+        {
+          "flat_off": "0x84230",
+          "iat_rva": "0x85230",
+          "iat_va": "0x10085230",
+          "module": "WSOCK32.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10074c88"
+            ]
+          },
+          "symbol": "#111"
+        },
+        {
+          "flat_off": "0x84234",
+          "iat_rva": "0x85234",
+          "iat_va": "0x10085234",
+          "module": "WSOCK32.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10074c8e"
+            ]
+          },
+          "symbol": "#4"
+        },
+        {
+          "flat_off": "0x84238",
+          "iat_rva": "0x85238",
+          "iat_va": "0x10085238",
+          "module": "WSOCK32.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10074cb8"
+            ]
+          },
+          "symbol": "#16"
+        },
+        {
+          "flat_off": "0x8423c",
+          "iat_rva": "0x8523c",
+          "iat_va": "0x1008523c",
+          "module": "WSOCK32.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10074cb2"
+            ]
+          },
+          "symbol": "#19"
+        },
+        {
+          "flat_off": "0x84240",
+          "iat_rva": "0x85240",
+          "iat_va": "0x10085240",
+          "module": "WSOCK32.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10074c6a"
+            ]
+          },
+          "symbol": "#116"
+        },
+        {
+          "flat_off": "0x84244",
+          "iat_rva": "0x85244",
+          "iat_va": "0x10085244",
+          "module": "WSOCK32.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10074cac"
+            ]
+          },
+          "symbol": "#23"
+        },
+        {
+          "flat_off": "0x84248",
+          "iat_rva": "0x85248",
+          "iat_va": "0x10085248",
+          "module": "WSOCK32.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10074ca6"
+            ]
+          },
+          "symbol": "#10"
+        },
+        {
+          "flat_off": "0x8424c",
+          "iat_rva": "0x8524c",
+          "iat_va": "0x1008524c",
+          "module": "WSOCK32.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10074ca0"
+            ]
+          },
+          "symbol": "#103"
+        },
+        {
+          "flat_off": "0x84250",
+          "iat_rva": "0x85250",
+          "iat_va": "0x10085250",
+          "module": "WSOCK32.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10074c9a"
+            ]
+          },
+          "symbol": "#9"
+        },
+        {
+          "flat_off": "0x84254",
+          "iat_rva": "0x85254",
+          "iat_va": "0x10085254",
+          "module": "WSOCK32.dll",
+          "sites": {
+            "jmp_mem": [
+              "0x10074c94"
+            ]
+          },
+          "symbol": "#12"
+        },
+        {
+          "flat_off": "0x8425c",
+          "iat_rva": "0x8525c",
+          "iat_va": "0x1008525c",
+          "module": "ole32.dll",
+          "sites": {
+            "call_mem": [
+              "0x10012b6e",
+              "0x10012bd8",
+              "0x10012d7b",
+              "0x10013226",
+              "0x1001326c"
+            ],
+            "mov_reg_mem": [
+              "0x10013126",
+              "0x10013bf0"
+            ]
+          },
+          "symbol": "CoTaskMemFree"
+        },
+        {
+          "flat_off": "0x84260",
+          "iat_rva": "0x85260",
+          "iat_va": "0x10085260",
+          "module": "ole32.dll",
+          "sites": {
+            "call_mem": [
+              "0x10012470",
+              "0x1001247a"
+            ],
+            "mov_reg_mem": [
+              "0x100125b9",
+              "0x100128e7",
+              "0x10012953"
+            ]
+          },
+          "symbol": "PropVariantClear"
+        },
+        {
+          "flat_off": "0x84264",
+          "iat_rva": "0x85264",
+          "iat_va": "0x10085264",
+          "module": "ole32.dll",
+          "sites": {
+            "call_mem": [
+              "0x100042f6",
+              "0x10012647",
+              "0x10012a68",
+              "0x10012d31",
+              "0x10012e64",
+              "0x100138df"
+            ]
+          },
+          "symbol": "CoCreateInstance"
+        },
+        {
+          "flat_off": "0x84268",
+          "iat_rva": "0x85268",
+          "iat_va": "0x10085268",
+          "module": "ole32.dll",
+          "sites": {
+            "call_mem": [
+              "0x10004274",
+              "0x100132a8"
+            ]
+          },
+          "symbol": "CoUninitialize"
+        },
+        {
+          "flat_off": "0x8426c",
+          "iat_rva": "0x8526c",
+          "iat_va": "0x1008526c",
+          "module": "ole32.dll",
+          "sites": {
+            "call_mem": [
+              "0x1000405e"
+            ]
+          },
+          "symbol": "CLSIDFromString"
+        },
+        {
+          "flat_off": "0x84270",
+          "iat_rva": "0x85270",
+          "iat_va": "0x10085270",
+          "module": "ole32.dll",
+          "sites": {
+            "call_mem": [
+              "0x10003f64",
+              "0x1000c2fd",
+              "0x1000c550",
+              "0x1001262d",
+              "0x10014e01",
+              "0x100353b5"
+            ]
+          },
+          "symbol": "CoInitialize"
+        }
+      ],
+      "slots_without_call_or_jmp": [
+        "GetTickCount",
+        "_adjust_fdiv",
+        "_iob",
+        "_errno",
+        "mciSendCommandA"
+      ],
+      "slots_without_match": [],
+      "text_end_exclusive": "0x10084b32",
+      "unlisted_iat_dwords_va": [
+        "0x10085014",
+        "0x100850c0",
+        "0x100850dc",
+        "0x100851b4",
+        "0x100851c0",
+        "0x1008521c",
+        "0x10085258",
+        "0x10085274"
+      ]
+    },
+    "umbra": {
+      "dll_strings": [
+        {
+          "literal": "KERNEL32.DLL",
+          "operand_vas": [
+            "0x100815f3",
+            "0x1008166a",
+            "0x1008175c",
+            "0x10081a35"
+          ],
+          "va": "0x100ac7fc"
+        },
+        {
+          "literal": "mscoree.dll",
+          "operand_vas": [
+            "0x1008334d"
+          ],
+          "va": "0x100ac880"
+        },
+        {
+          "literal": "USER32.DLL",
+          "operand_vas": [
+            "0x10091e4e"
+          ],
+          "va": "0x100b1ff4"
+        },
+        {
+          "literal": "ADVAPI32.DLL",
+          "operand_vas": [
+            "0x10092df0"
+          ],
+          "va": "0x100b2078"
+        },
+        {
+          "literal": "kernel32.dll",
+          "operand_vas": [
+            "0x10092f0d"
+          ],
+          "va": "0x100b20b0"
+        }
+      ],
+      "duplicate_module_symbols": [],
+      "ff15_ff25_controls": {
+        "BE_flat": 326,
+        "BE_rva": 0,
+        "LE_flat": 0,
+        "LE_preferred_va": 0,
+        "LE_rva": 0
+      },
+      "ff15_ff25_not_iat": [
+        {
+          "candidate_va": "0x100ac850",
+          "form": "call",
+          "site": "0x1007f7b2"
+        },
+        {
+          "candidate_va": "0x100ac158",
+          "form": "call",
+          "site": "0x10083582"
+        },
+        {
+          "candidate_va": "0x100c9f94",
+          "form": "call",
+          "site": "0x100835ef"
+        },
+        {
+          "candidate_va": null,
+          "form": "jmp",
+          "site": "0x10088390"
+        },
+        {
+          "candidate_va": null,
+          "form": "jmp",
+          "site": "0x1008c7db"
+        },
+        {
+          "candidate_va": "0x100c8d04",
+          "form": "call",
+          "site": "0x1008e840"
+        },
+        {
+          "candidate_va": "0x100c8d04",
+          "form": "call",
+          "site": "0x1008eb30"
+        },
+        {
+          "candidate_va": "0x100c8d04",
+          "form": "call",
+          "site": "0x1008f3d4"
+        },
+        {
+          "candidate_va": "0x100c8cd0",
+          "form": "call",
+          "site": "0x1009105a"
+        }
+      ],
+      "flat_base": "0x10001000",
+      "flat_only_modules": [],
+      "iat_all_zero_span": [
+        "0xa9000",
+        "0xa9168"
+      ],
+      "length": 851968,
+      "match_forms": {
+        "call_mem": 235,
+        "jmp_mem": 91,
+        "mov_eax_mem": 2,
+        "mov_reg_mem": 42
+      },
+      "modules": {
+        "KERNEL32.DLL": 89
+      },
+      "multiple_jmp_sites": {
+        "GetCurrentThread": [
+          "0x10081a2d",
+          "0x100a52c8"
+        ],
+        "GetCurrentThreadId": [
+          "0x10081a27",
+          "0x100a5256"
+        ]
+      },
+      "non_text_coincidences": [],
+      "packed_only_modules": [],
+      "packed_slots": [
+        {
+          "in_flat": true,
+          "module": "KERNEL32.DLL",
+          "slot_va": "0x100d6450",
+          "symbol": "LoadLibraryA"
+        },
+        {
+          "in_flat": true,
+          "module": "KERNEL32.DLL",
+          "slot_va": "0x100d6454",
+          "symbol": "GetProcAddress"
+        },
+        {
+          "in_flat": false,
+          "module": "KERNEL32.DLL",
+          "slot_va": "0x100d6458",
+          "symbol": "VirtualProtect"
+        }
+      ],
+      "reviewed_loader_calls": [
+        {
+          "api": "GetModuleHandleA",
+          "argument": "KERNEL32",
+          "site": "0x1008081a"
+        },
+        {
+          "api": "GetModuleHandleA",
+          "argument": "NULL (current executable)",
+          "site": "0x1008157a"
+        },
+        {
+          "api": "GetModuleHandleA",
+          "argument": "KERNEL32.DLL",
+          "site": "0x100815f7"
+        },
+        {
+          "api": "GetModuleHandleA",
+          "argument": "KERNEL32.DLL",
+          "site": "0x1008166e"
+        },
+        {
+          "api": "GetModuleHandleA",
+          "argument": "KERNEL32.DLL",
+          "site": "0x10081760"
+        },
+        {
+          "api": "GetModuleHandleA",
+          "argument": "KERNEL32.DLL",
+          "site": "0x10081a39"
+        },
+        {
+          "api": "GetModuleHandleA",
+          "argument": "mscoree.dll",
+          "site": "0x10083351"
+        },
+        {
+          "api": "LoadLibraryA",
+          "argument": "USER32.DLL",
+          "site": "0x10091e52"
+        },
+        {
+          "api": "LoadLibraryA",
+          "argument": "ADVAPI32.DLL",
+          "site": "0x10092df4"
+        },
+        {
+          "api": "GetModuleHandleA",
+          "argument": "kernel32.dll",
+          "site": "0x10092f11"
+        }
+      ],
+      "slot_count": 89,
+      "slots": [
+        {
+          "flat_off": "0xa9000",
+          "iat_rva": "0xaa000",
+          "iat_va": "0x100aa000",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1001af57",
+              "0x100898ed"
+            ],
+            "jmp_mem": [
+              "0x1007da10"
+            ]
+          },
+          "symbol": "QueryPerformanceCounter"
+        },
+        {
+          "flat_off": "0xa9004",
+          "iat_rva": "0xaa004",
+          "iat_va": "0x100aa004",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1001af98"
+            ],
+            "jmp_mem": [
+              "0x1007da16"
+            ]
+          },
+          "symbol": "QueryPerformanceFrequency"
+        },
+        {
+          "flat_off": "0xa9008",
+          "iat_rva": "0xaa008",
+          "iat_va": "0x100aa008",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "jmp_mem": [
+              "0x100a523e"
+            ]
+          },
+          "symbol": "RtlUnwind"
+        },
+        {
+          "flat_off": "0xa900c",
+          "iat_rva": "0xaa00c",
+          "iat_va": "0x100aa00c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1007efec",
+              "0x1007f01c",
+              "0x1007f88c",
+              "0x10086d74",
+              "0x1008714b",
+              "0x10092a6d",
+              "0x10092be9",
+              "0x100a1bbc"
+            ],
+            "jmp_mem": [
+              "0x100a5244"
+            ],
+            "mov_reg_mem": [
+              "0x1007f033"
+            ]
+          },
+          "symbol": "HeapAlloc"
+        },
+        {
+          "flat_off": "0xa9010",
+          "iat_rva": "0xaa010",
+          "iat_va": "0x100aa010",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1007f160",
+              "0x10081810",
+              "0x10081c0b",
+              "0x10085761",
+              "0x10089591",
+              "0x10091b6b",
+              "0x100921c1",
+              "0x10092337",
+              "0x10092c87",
+              "0x10092d14",
+              "0x10092fda",
+              "0x10093623",
+              "0x1009366e",
+              "0x1009399d",
+              "0x10094e77",
+              "0x10094fe5",
+              "0x1009537d",
+              "0x100953be",
+              "0x1009565f",
+              "0x10097720",
+              "0x10097b02",
+              "0x100a17e4",
+              "0x100a1cc7",
+              "0x100a20c4",
+              "0x100a220b",
+              "0x100a22f0",
+              "0x100a238c",
+              "0x100a24ff",
+              "0x100a4029",
+              "0x100a48ba"
+            ],
+            "jmp_mem": [
+              "0x100a524a"
+            ],
+            "mov_reg_mem": [
+              "0x10092e35"
+            ]
+          },
+          "symbol": "GetLastError"
+        },
+        {
+          "flat_off": "0xa9014",
+          "iat_rva": "0xaa014",
+          "iat_va": "0x100aa014",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1007f14f",
+              "0x1007f8b2",
+              "0x1007f8d8",
+              "0x1008708e",
+              "0x1008717c",
+              "0x10087614",
+              "0x100a1c3f"
+            ],
+            "jmp_mem": [
+              "0x100a5250"
+            ],
+            "mov_reg_mem": [
+              "0x10087d7f"
+            ]
+          },
+          "symbol": "HeapFree"
+        },
+        {
+          "flat_off": "0xa9018",
+          "iat_rva": "0xaa018",
+          "iat_va": "0x100aa018",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1007fa11",
+              "0x10081862",
+              "0x10081b9c",
+              "0x100898d9"
+            ],
+            "jmp_mem": [
+              "0x10081a27",
+              "0x100a5256"
+            ]
+          },
+          "symbol": "GetCurrentThreadId"
+        },
+        {
+          "flat_off": "0xa901c",
+          "iat_rva": "0xaa01c",
+          "iat_va": "0x100aa01c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1007f93d"
+            ],
+            "jmp_mem": [
+              "0x100a525c"
+            ]
+          },
+          "symbol": "GetCommandLineA"
+        },
+        {
+          "flat_off": "0xa9020",
+          "iat_rva": "0xaa020",
+          "iat_va": "0x100aa020",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1007f8a2"
+            ],
+            "jmp_mem": [
+              "0x100a5262"
+            ]
+          },
+          "symbol": "GetVersionExA"
+        },
+        {
+          "flat_off": "0xa9024",
+          "iat_rva": "0xaa024",
+          "iat_va": "0x100aa024",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x100a1bb5",
+              "0x100a1c38"
+            ],
+            "jmp_mem": [
+              "0x100a5268"
+            ],
+            "mov_reg_mem": [
+              "0x1007f87b"
+            ]
+          },
+          "symbol": "GetProcessHeap"
+        },
+        {
+          "flat_off": "0xa9028",
+          "iat_rva": "0xaa028",
+          "iat_va": "0x100aa028",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1007fb62",
+              "0x1007fba5",
+              "0x100898c5"
+            ],
+            "jmp_mem": [
+              "0x100a526e"
+            ]
+          },
+          "symbol": "GetSystemTimeAsFileTime"
+        },
+        {
+          "flat_off": "0xa902c",
+          "iat_rva": "0xaa02c",
+          "iat_va": "0x100aa02c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1008082a",
+              "0x10081612",
+              "0x10081689",
+              "0x10083361",
+              "0x10092e24",
+              "0x10092f21"
+            ],
+            "jmp_mem": [
+              "0x100a5274"
+            ],
+            "mov_reg_mem": [
+              "0x1008178e",
+              "0x10081a4f",
+              "0x10091e62"
+            ]
+          },
+          "symbol": "GetProcAddress"
+        },
+        {
+          "flat_off": "0xa9030",
+          "iat_rva": "0xaa030",
+          "iat_va": "0x100aa030",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1008081a",
+              "0x1008157a",
+              "0x100815f7",
+              "0x1008166e",
+              "0x10081760",
+              "0x10081a39",
+              "0x10083351",
+              "0x10092f11"
+            ],
+            "jmp_mem": [
+              "0x100a527a"
+            ]
+          },
+          "symbol": "GetModuleHandleA"
+        },
+        {
+          "flat_off": "0xa9034",
+          "iat_rva": "0xaa034",
+          "iat_va": "0x100aa034",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1008132d",
+              "0x10081df4",
+              "0x100843ee"
+            ],
+            "jmp_mem": [
+              "0x100a5280"
+            ]
+          },
+          "symbol": "UnhandledExceptionFilter"
+        },
+        {
+          "flat_off": "0xa9038",
+          "iat_rva": "0xaa038",
+          "iat_va": "0x100aa038",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10081323",
+              "0x10081de9",
+              "0x100843e4"
+            ],
+            "jmp_mem": [
+              "0x100a5286"
+            ]
+          },
+          "symbol": "SetUnhandledExceptionFilter"
+        },
+        {
+          "flat_off": "0xa903c",
+          "iat_rva": "0xaa03c",
+          "iat_va": "0x100aa03c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x100814ed",
+              "0x1009333b",
+              "0x1009337c",
+              "0x10093496",
+              "0x10093539",
+              "0x10093610",
+              "0x10093658"
+            ],
+            "jmp_mem": [
+              "0x100a528c"
+            ]
+          },
+          "symbol": "WriteFile"
+        },
+        {
+          "flat_off": "0xa9040",
+          "iat_rva": "0xaa040",
+          "iat_va": "0x100aa040",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x100814c2",
+              "0x10085ebb"
+            ],
+            "jmp_mem": [
+              "0x100a5292"
+            ]
+          },
+          "symbol": "GetStdHandle"
+        },
+        {
+          "flat_off": "0xa9044",
+          "iat_rva": "0xaa044",
+          "iat_va": "0x100aa044",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x100813f2",
+              "0x100894d2"
+            ],
+            "jmp_mem": [
+              "0x100a5298"
+            ]
+          },
+          "symbol": "GetModuleFileNameA"
+        },
+        {
+          "flat_off": "0xa9048",
+          "iat_rva": "0xaa048",
+          "iat_va": "0x100aa048",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x100816b6",
+              "0x100816ce"
+            ],
+            "jmp_mem": [
+              "0x100a529e"
+            ],
+            "mov_eax_mem": [
+              "0x10081aae"
+            ],
+            "mov_reg_mem": [
+              "0x100815c5",
+              "0x1008163c",
+              "0x100819d7"
+            ]
+          },
+          "symbol": "TlsGetValue"
+        },
+        {
+          "flat_off": "0xa904c",
+          "iat_rva": "0xaa04c",
+          "iat_va": "0x100aa04c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x100816a3",
+              "0x10081ad2"
+            ],
+            "jmp_mem": [
+              "0x100a52a4"
+            ]
+          },
+          "symbol": "TlsAlloc"
+        },
+        {
+          "flat_off": "0xa9050",
+          "iat_rva": "0xaa050",
+          "iat_va": "0x100aa050",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x100816ef",
+              "0x10081a20"
+            ],
+            "jmp_mem": [
+              "0x100a52aa"
+            ],
+            "mov_reg_mem": [
+              "0x10081a8b"
+            ]
+          },
+          "symbol": "TlsSetValue"
+        },
+        {
+          "flat_off": "0xa9054",
+          "iat_rva": "0xaa054",
+          "iat_va": "0x100aa054",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1008173d"
+            ],
+            "jmp_mem": [
+              "0x100a52b0"
+            ],
+            "mov_eax_mem": [
+              "0x10081ab8"
+            ]
+          },
+          "symbol": "TlsFree"
+        },
+        {
+          "flat_off": "0xa9058",
+          "iat_rva": "0xaa058",
+          "iat_va": "0x100aa058",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x100817c6",
+              "0x10089c9f",
+              "0x1008a5fe"
+            ],
+            "jmp_mem": [
+              "0x100a52b6"
+            ],
+            "mov_reg_mem": [
+              "0x10089fe3",
+              "0x1008a25a"
+            ]
+          },
+          "symbol": "InterlockedIncrement"
+        },
+        {
+          "flat_off": "0xa905c",
+          "iat_rva": "0xaa05c",
+          "iat_va": "0x100aa05c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1008187a",
+              "0x10092f73"
+            ],
+            "jmp_mem": [
+              "0x100a52bc"
+            ]
+          },
+          "symbol": "SetLastError"
+        },
+        {
+          "flat_off": "0xa9060",
+          "iat_rva": "0xaa060",
+          "iat_va": "0x100aa060",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1008192d",
+              "0x10089c74",
+              "0x10089fc4",
+              "0x1008a07b",
+              "0x1008a512",
+              "0x1008ade2",
+              "0x100982f7",
+              "0x1009886f",
+              "0x10098880",
+              "0x10098b47",
+              "0x10098c0f"
+            ],
+            "jmp_mem": [
+              "0x100a52c2"
+            ],
+            "mov_reg_mem": [
+              "0x1008a2e4",
+              "0x1008a8d2",
+              "0x1008a91d",
+              "0x100984eb"
+            ]
+          },
+          "symbol": "InterlockedDecrement"
+        },
+        {
+          "flat_off": "0xa9064",
+          "iat_rva": "0xaa064",
+          "iat_va": "0x100aa064",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "jmp_mem": [
+              "0x10081a2d",
+              "0x100a52c8"
+            ]
+          },
+          "symbol": "GetCurrentThread"
+        },
+        {
+          "flat_off": "0xa9068",
+          "iat_rva": "0xaa068",
+          "iat_va": "0x100aa068",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10081e17",
+              "0x10084410"
+            ],
+            "jmp_mem": [
+              "0x100a52ce"
+            ]
+          },
+          "symbol": "TerminateProcess"
+        },
+        {
+          "flat_off": "0xa906c",
+          "iat_rva": "0xaa06c",
+          "iat_va": "0x100aa06c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10081e10",
+              "0x10084409"
+            ],
+            "jmp_mem": [
+              "0x100a52d4"
+            ]
+          },
+          "symbol": "GetCurrentProcess"
+        },
+        {
+          "flat_off": "0xa9070",
+          "iat_rva": "0xaa070",
+          "iat_va": "0x100aa070",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10081dd4",
+              "0x100843da"
+            ],
+            "jmp_mem": [
+              "0x100a52da"
+            ]
+          },
+          "symbol": "IsDebuggerPresent"
+        },
+        {
+          "flat_off": "0xa9074",
+          "iat_rva": "0xaa074",
+          "iat_va": "0x100aa074",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1008311b",
+              "0x10083163",
+              "0x100831ab",
+              "0x100831f6",
+              "0x10083246"
+            ],
+            "jmp_mem": [
+              "0x100a52e0"
+            ]
+          },
+          "symbol": "Sleep"
+        },
+        {
+          "flat_off": "0xa9078",
+          "iat_rva": "0xaa078",
+          "iat_va": "0x100aa078",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10083307"
+            ],
+            "jmp_mem": [
+              "0x100a52e6"
+            ]
+          },
+          "symbol": "HeapSize"
+        },
+        {
+          "flat_off": "0xa907c",
+          "iat_rva": "0xaa07c",
+          "iat_va": "0x100aa07c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10083380"
+            ],
+            "jmp_mem": [
+              "0x100a52ec"
+            ]
+          },
+          "symbol": "ExitProcess"
+        },
+        {
+          "flat_off": "0xa9080",
+          "iat_rva": "0xaa080",
+          "iat_va": "0x100aa080",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10085757",
+              "0x100953d0",
+              "0x10095633"
+            ],
+            "jmp_mem": [
+              "0x100a52f2"
+            ],
+            "mov_reg_mem": [
+              "0x100a3fa2"
+            ]
+          },
+          "symbol": "CloseHandle"
+        },
+        {
+          "flat_off": "0xa9084",
+          "iat_rva": "0xaa084",
+          "iat_va": "0x100aa084",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10085bab",
+              "0x10085bda",
+              "0x10086513",
+              "0x10086cbb",
+              "0x10094c5c",
+              "0x10094d50"
+            ],
+            "jmp_mem": [
+              "0x100a52f8"
+            ]
+          },
+          "symbol": "EnterCriticalSection"
+        },
+        {
+          "flat_off": "0xa9088",
+          "iat_rva": "0xaa088",
+          "iat_va": "0x100aa088",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10085c10",
+              "0x10085c3a",
+              "0x10086bb0",
+              "0x10094c94",
+              "0x10094d5d"
+            ],
+            "jmp_mem": [
+              "0x100a52fe"
+            ]
+          },
+          "symbol": "LeaveCriticalSection"
+        },
+        {
+          "flat_off": "0xa908c",
+          "iat_rva": "0xaa08c",
+          "iat_va": "0x100aa08c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10085f25"
+            ],
+            "jmp_mem": [
+              "0x100a5304"
+            ]
+          },
+          "symbol": "SetHandleCount"
+        },
+        {
+          "flat_off": "0xa9090",
+          "iat_rva": "0xaa090",
+          "iat_va": "0x100aa090",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10085e31",
+              "0x10085ecd",
+              "0x10094e6d",
+              "0x10095399"
+            ],
+            "jmp_mem": [
+              "0x100a530a"
+            ]
+          },
+          "symbol": "GetFileType"
+        },
+        {
+          "flat_off": "0xa9094",
+          "iat_rva": "0xaa094",
+          "iat_va": "0x100aa094",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10085d1b"
+            ],
+            "jmp_mem": [
+              "0x100a5310"
+            ]
+          },
+          "symbol": "GetStartupInfoA"
+        },
+        {
+          "flat_off": "0xa9098",
+          "iat_rva": "0xaa098",
+          "iat_va": "0x100aa098",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10085f65",
+              "0x10095092"
+            ],
+            "jmp_mem": [
+              "0x100a5316"
+            ],
+            "mov_reg_mem": [
+              "0x10086b4f"
+            ]
+          },
+          "symbol": "DeleteCriticalSection"
+        },
+        {
+          "flat_off": "0xa909c",
+          "iat_rva": "0xaa09c",
+          "iat_va": "0x100aa09c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10086bbe"
+            ],
+            "jmp_mem": [
+              "0x100a531c"
+            ]
+          },
+          "symbol": "FatalAppExitA"
+        },
+        {
+          "flat_off": "0xa90a0",
+          "iat_rva": "0xaa0a0",
+          "iat_va": "0x100aa0a0",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x100875a7",
+              "0x10087da3"
+            ],
+            "jmp_mem": [
+              "0x100a5322"
+            ],
+            "mov_reg_mem": [
+              "0x10087009"
+            ]
+          },
+          "symbol": "VirtualFree"
+        },
+        {
+          "flat_off": "0xa90a4",
+          "iat_rva": "0xaa0a4",
+          "iat_va": "0x100aa0a4",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10087165",
+              "0x100871f0"
+            ],
+            "jmp_mem": [
+              "0x100a5328"
+            ]
+          },
+          "symbol": "VirtualAlloc"
+        },
+        {
+          "flat_off": "0xa90a8",
+          "iat_rva": "0xaa0a8",
+          "iat_va": "0x100aa0a8",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10087115",
+              "0x10092c40",
+              "0x10092cc1"
+            ],
+            "jmp_mem": [
+              "0x100a532e"
+            ]
+          },
+          "symbol": "HeapReAlloc"
+        },
+        {
+          "flat_off": "0xa90ac",
+          "iat_rva": "0xaa0ac",
+          "iat_va": "0x100aa0ac",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10087d5f",
+              "0x10087dd8"
+            ],
+            "jmp_mem": [
+              "0x100a5334"
+            ]
+          },
+          "symbol": "HeapDestroy"
+        },
+        {
+          "flat_off": "0xa90b0",
+          "iat_rva": "0xaa0b0",
+          "iat_va": "0x100aa0b0",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10087d29"
+            ],
+            "jmp_mem": [
+              "0x100a533a"
+            ]
+          },
+          "symbol": "HeapCreate"
+        },
+        {
+          "flat_off": "0xa90b4",
+          "iat_rva": "0xaa0b4",
+          "iat_va": "0x100aa0b4",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10089670",
+              "0x10089687"
+            ],
+            "jmp_mem": [
+              "0x100a5340"
+            ]
+          },
+          "symbol": "FreeEnvironmentStringsA"
+        },
+        {
+          "flat_off": "0xa90b8",
+          "iat_rva": "0xaa0b8",
+          "iat_va": "0x100aa0b8",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1008963f"
+            ],
+            "jmp_mem": [
+              "0x100a5346"
+            ]
+          },
+          "symbol": "GetEnvironmentStrings"
+        },
+        {
+          "flat_off": "0xa90bc",
+          "iat_rva": "0xaa0bc",
+          "iat_va": "0x100aa0bc",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1008962d"
+            ],
+            "jmp_mem": [
+              "0x100a534c"
+            ]
+          },
+          "symbol": "FreeEnvironmentStringsW"
+        },
+        {
+          "flat_off": "0xa90c0",
+          "iat_rva": "0xaa0c0",
+          "iat_va": "0x100aa0c0",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10092405",
+              "0x10093318",
+              "0x100935e9",
+              "0x1009397f",
+              "0x100978f4",
+              "0x100a180b",
+              "0x100a2cb7"
+            ],
+            "jmp_mem": [
+              "0x100a5352"
+            ],
+            "mov_reg_mem": [
+              "0x100895db",
+              "0x100a2cc9",
+              "0x100a307d",
+              "0x100a409c",
+              "0x100a47bd"
+            ]
+          },
+          "symbol": "WideCharToMultiByte"
+        },
+        {
+          "flat_off": "0xa90c4",
+          "iat_rva": "0xaa0c4",
+          "iat_va": "0x100aa0c4",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "jmp_mem": [
+              "0x100a5358"
+            ],
+            "mov_reg_mem": [
+              "0x1008956c"
+            ]
+          },
+          "symbol": "GetEnvironmentStringsW"
+        },
+        {
+          "flat_off": "0xa90c8",
+          "iat_rva": "0xaa0c8",
+          "iat_va": "0x100aa0c8",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x100898e1"
+            ],
+            "jmp_mem": [
+              "0x100a535e"
+            ]
+          },
+          "symbol": "GetTickCount"
+        },
+        {
+          "flat_off": "0xa90cc",
+          "iat_rva": "0xaa0cc",
+          "iat_va": "0x100aa0cc",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x100898d1"
+            ],
+            "jmp_mem": [
+              "0x100a5364"
+            ]
+          },
+          "symbol": "GetCurrentProcessId"
+        },
+        {
+          "flat_off": "0xa90d0",
+          "iat_rva": "0xaa0d0",
+          "iat_va": "0x100aa0d0",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10089ab5",
+              "0x10089dbd",
+              "0x100989a8",
+              "0x100a4987"
+            ],
+            "jmp_mem": [
+              "0x100a536a"
+            ],
+            "mov_reg_mem": [
+              "0x100a2bcb"
+            ]
+          },
+          "symbol": "GetCPInfo"
+        },
+        {
+          "flat_off": "0xa90d4",
+          "iat_rva": "0xaa0d4",
+          "iat_va": "0x100aa0d4",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10089d09"
+            ],
+            "jmp_mem": [
+              "0x100a5370"
+            ]
+          },
+          "symbol": "GetACP"
+        },
+        {
+          "flat_off": "0xa90d8",
+          "iat_rva": "0xaa0d8",
+          "iat_va": "0x100aa0d8",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10089ce6"
+            ],
+            "jmp_mem": [
+              "0x100a5376"
+            ]
+          },
+          "symbol": "GetOEMCP"
+        },
+        {
+          "flat_off": "0xa90dc",
+          "iat_rva": "0xaa0dc",
+          "iat_va": "0x100aa0dc",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10089daa",
+              "0x1009a4e8"
+            ],
+            "jmp_mem": [
+              "0x100a537c"
+            ]
+          },
+          "symbol": "IsValidCodePage"
+        },
+        {
+          "flat_off": "0xa90e0",
+          "iat_rva": "0xaa0e0",
+          "iat_va": "0x100aa0e0",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10091b4f"
+            ],
+            "jmp_mem": [
+              "0x100a5382"
+            ]
+          },
+          "symbol": "SetConsoleCtrlHandler"
+        },
+        {
+          "flat_off": "0xa90e4",
+          "iat_rva": "0xaa0e4",
+          "iat_va": "0x100aa0e4",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10091e52",
+              "0x10092df4"
+            ],
+            "jmp_mem": [
+              "0x100a5388"
+            ]
+          },
+          "symbol": "LoadLibraryA"
+        },
+        {
+          "flat_off": "0xa90e8",
+          "iat_rva": "0xaa0e8",
+          "iat_va": "0x100aa0e8",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1009229f",
+              "0x100a19c4",
+              "0x100a1a32",
+              "0x100a21fe"
+            ],
+            "jmp_mem": [
+              "0x100a538e"
+            ],
+            "mov_reg_mem": [
+              "0x1009778b",
+              "0x10097b46",
+              "0x100a2bda",
+              "0x100a49fc"
+            ]
+          },
+          "symbol": "MultiByteToWideChar"
+        },
+        {
+          "flat_off": "0xa90ec",
+          "iat_rva": "0xaa0ec",
+          "iat_va": "0x100aa0ec",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10092424",
+              "0x10099ed0",
+              "0x10099fa0",
+              "0x1009a01b",
+              "0x1009a278",
+              "0x100a2b68"
+            ],
+            "jmp_mem": [
+              "0x100a5394"
+            ],
+            "mov_reg_mem": [
+              "0x10092214",
+              "0x1009a08e",
+              "0x1009a531"
+            ]
+          },
+          "symbol": "GetLocaleInfoA"
+        },
+        {
+          "flat_off": "0xa90f0",
+          "iat_rva": "0xaa0f0",
+          "iat_va": "0x100aa0f0",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "jmp_mem": [
+              "0x100a539a"
+            ],
+            "mov_reg_mem": [
+              "0x1009219f",
+              "0x10092314"
+            ]
+          },
+          "symbol": "GetLocaleInfoW"
+        },
+        {
+          "flat_off": "0xa90f4",
+          "iat_rva": "0xaa0f4",
+          "iat_va": "0x100aa0f4",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10092846",
+              "0x100a0f2b"
+            ],
+            "jmp_mem": [
+              "0x100a53a0"
+            ]
+          },
+          "symbol": "RaiseException"
+        },
+        {
+          "flat_off": "0xa90f8",
+          "iat_rva": "0xaa0f8",
+          "iat_va": "0x100aa0f8",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10092e84"
+            ],
+            "jmp_mem": [
+              "0x100a53a6"
+            ]
+          },
+          "symbol": "FreeLibrary"
+        },
+        {
+          "flat_off": "0xa90fc",
+          "iat_rva": "0xaa0fc",
+          "iat_va": "0x100aa0fc",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10092e77",
+              "0x100a270c"
+            ],
+            "jmp_mem": [
+              "0x100a53ac"
+            ]
+          },
+          "symbol": "InterlockedExchange"
+        },
+        {
+          "flat_off": "0xa9100",
+          "iat_rva": "0xaa100",
+          "iat_va": "0x100aa100",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10092ebc"
+            ],
+            "jmp_mem": [
+              "0x100a53b2"
+            ]
+          },
+          "symbol": "InitializeCriticalSection"
+        },
+        {
+          "flat_off": "0xa9104",
+          "iat_rva": "0xaa104",
+          "iat_va": "0x100aa104",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10092fcd",
+              "0x100a24f2"
+            ],
+            "jmp_mem": [
+              "0x100a53b8"
+            ]
+          },
+          "symbol": "SetFilePointer"
+        },
+        {
+          "flat_off": "0xa9108",
+          "iat_rva": "0xaa108",
+          "iat_va": "0x100aa108",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10093262"
+            ],
+            "jmp_mem": [
+              "0x100a53be"
+            ]
+          },
+          "symbol": "GetConsoleCP"
+        },
+        {
+          "flat_off": "0xa910c",
+          "iat_rva": "0xaa10c",
+          "iat_va": "0x100aa10c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10093246"
+            ],
+            "jmp_mem": [
+              "0x100a53c4"
+            ]
+          },
+          "symbol": "GetConsoleMode"
+        },
+        {
+          "flat_off": "0xa9110",
+          "iat_rva": "0xaa110",
+          "iat_va": "0x100aa110",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10094abe",
+              "0x10094b3f"
+            ],
+            "jmp_mem": [
+              "0x100a53ca"
+            ]
+          },
+          "symbol": "SetStdHandle"
+        },
+        {
+          "flat_off": "0xa9114",
+          "iat_rva": "0xaa114",
+          "iat_va": "0x100aa114",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10094fdb"
+            ],
+            "jmp_mem": [
+              "0x100a53d0"
+            ]
+          },
+          "symbol": "FlushFileBuffers"
+        },
+        {
+          "flat_off": "0xa9118",
+          "iat_rva": "0xaa118",
+          "iat_va": "0x100aa118",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10095650",
+              "0x100a3f6e",
+              "0x100a3f8d"
+            ],
+            "jmp_mem": [
+              "0x100a53d6"
+            ],
+            "mov_reg_mem": [
+              "0x100952ff"
+            ]
+          },
+          "symbol": "CreateFileA"
+        },
+        {
+          "flat_off": "0xa911c",
+          "iat_rva": "0xaa11c",
+          "iat_va": "0x100aa11c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10097a43"
+            ],
+            "jmp_mem": [
+              "0x100a53dc"
+            ],
+            "mov_reg_mem": [
+              "0x10097972"
+            ]
+          },
+          "symbol": "LCMapStringA"
+        },
+        {
+          "flat_off": "0xa9120",
+          "iat_rva": "0xaa120",
+          "iat_va": "0x100aa120",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1009770e",
+              "0x100978d1"
+            ],
+            "jmp_mem": [
+              "0x100a53e2"
+            ],
+            "mov_reg_mem": [
+              "0x10097822"
+            ]
+          },
+          "symbol": "LCMapStringW"
+        },
+        {
+          "flat_off": "0xa9124",
+          "iat_rva": "0xaa124",
+          "iat_va": "0x100aa124",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10097c54",
+              "0x100a41b0"
+            ],
+            "jmp_mem": [
+              "0x100a53e8"
+            ]
+          },
+          "symbol": "GetStringTypeA"
+        },
+        {
+          "flat_off": "0xa9128",
+          "iat_rva": "0xaa128",
+          "iat_va": "0x100aa128",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10097af0",
+              "0x10097bdf"
+            ],
+            "jmp_mem": [
+              "0x100a53ee"
+            ],
+            "mov_reg_mem": [
+              "0x100a4001"
+            ]
+          },
+          "symbol": "GetStringTypeW"
+        },
+        {
+          "flat_off": "0xa912c",
+          "iat_rva": "0xaa12c",
+          "iat_va": "0x100aa12c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "jmp_mem": [
+              "0x100a53f4"
+            ],
+            "mov_reg_mem": [
+              "0x1009977f"
+            ]
+          },
+          "symbol": "GetTimeFormatA"
+        },
+        {
+          "flat_off": "0xa9130",
+          "iat_rva": "0xaa130",
+          "iat_va": "0x100aa130",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "jmp_mem": [
+              "0x100a53fa"
+            ],
+            "mov_reg_mem": [
+              "0x10099777"
+            ]
+          },
+          "symbol": "GetDateFormatA"
+        },
+        {
+          "flat_off": "0xa9134",
+          "iat_rva": "0xaa134",
+          "iat_va": "0x100aa134",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x10099e6d",
+              "0x1009a498"
+            ],
+            "jmp_mem": [
+              "0x100a5400"
+            ]
+          },
+          "symbol": "GetUserDefaultLCID"
+        },
+        {
+          "flat_off": "0xa9138",
+          "iat_rva": "0xaa138",
+          "iat_va": "0x100aa138",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1009a30e",
+              "0x1009a366",
+              "0x1009a3af",
+              "0x1009a480"
+            ],
+            "jmp_mem": [
+              "0x100a5406"
+            ]
+          },
+          "symbol": "EnumSystemLocalesA"
+        },
+        {
+          "flat_off": "0xa913c",
+          "iat_rva": "0xaa13c",
+          "iat_va": "0x100aa13c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x1009a4fb"
+            ],
+            "jmp_mem": [
+              "0x100a540c"
+            ]
+          },
+          "symbol": "IsValidLocale"
+        },
+        {
+          "flat_off": "0xa9140",
+          "iat_rva": "0xaa140",
+          "iat_va": "0x100aa140",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x100a1827"
+            ],
+            "jmp_mem": [
+              "0x100a5412"
+            ]
+          },
+          "symbol": "WriteConsoleA"
+        },
+        {
+          "flat_off": "0xa9144",
+          "iat_rva": "0xaa144",
+          "iat_va": "0x100aa144",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x100a1804"
+            ],
+            "jmp_mem": [
+              "0x100a5418"
+            ]
+          },
+          "symbol": "GetConsoleOutputCP"
+        },
+        {
+          "flat_off": "0xa9148",
+          "iat_rva": "0xaa148",
+          "iat_va": "0x100aa148",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x100a17d1"
+            ],
+            "jmp_mem": [
+              "0x100a541e"
+            ]
+          },
+          "symbol": "WriteConsoleW"
+        },
+        {
+          "flat_off": "0xa914c",
+          "iat_rva": "0xaa14c",
+          "iat_va": "0x100aa14c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x100a1c9a"
+            ],
+            "jmp_mem": [
+              "0x100a5424"
+            ]
+          },
+          "symbol": "SetEndOfFile"
+        },
+        {
+          "flat_off": "0xa9150",
+          "iat_rva": "0xaa150",
+          "iat_va": "0x100aa150",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x100a2002",
+              "0x100a20ba",
+              "0x100a22e6"
+            ],
+            "jmp_mem": [
+              "0x100a542a"
+            ]
+          },
+          "symbol": "ReadFile"
+        },
+        {
+          "flat_off": "0xa9154",
+          "iat_rva": "0xaa154",
+          "iat_va": "0x100aa154",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x100a3005"
+            ],
+            "jmp_mem": [
+              "0x100a5430"
+            ]
+          },
+          "symbol": "GetTimeZoneInformation"
+        },
+        {
+          "flat_off": "0xa9158",
+          "iat_rva": "0xaa158",
+          "iat_va": "0x100aa158",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x100a4bc8"
+            ],
+            "jmp_mem": [
+              "0x100a5436"
+            ]
+          },
+          "symbol": "CompareStringA"
+        },
+        {
+          "flat_off": "0xa915c",
+          "iat_rva": "0xaa15c",
+          "iat_va": "0x100aa15c",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x100a48a4",
+              "0x100a4b0e"
+            ],
+            "jmp_mem": [
+              "0x100a543c"
+            ]
+          },
+          "symbol": "CompareStringW"
+        },
+        {
+          "flat_off": "0xa9160",
+          "iat_rva": "0xaa160",
+          "iat_va": "0x100aa160",
+          "module": "KERNEL32.DLL",
+          "sites": {
+            "call_mem": [
+              "0x100a4ffb"
+            ],
+            "jmp_mem": [
+              "0x100a5442"
+            ]
+          },
+          "symbol": "SetEnvironmentVariableA"
+        }
+      ],
+      "slots_without_call_or_jmp": [],
+      "slots_without_match": [],
+      "text_end_exclusive": "0x100a97f4",
+      "unlisted_iat_dwords_va": [
+        "0x100aa164"
+      ]
+    }
+  },
+  "input_sha256": {
+    "game": {
+      "fmod_event.dll": "8ce7f1ed5a0dfadbfabeff7827210a6200e597dc41672456a5c0246bba95c1c5",
+      "fmodex.dll": "a63a5d0351bdd626b4c5d4951de39a8d91020b4bef75003d75b412c972c2da53",
+      "libeay32.dll": "ec2f01cf600849e6519bf25756e5aa5370ee720a4849374193cc631583a50dba",
+      "sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+      "ssleay32.dll": "f93b383ae5009f42203a89d4f50065f492c512e5db92672896c1565846f8f7fa",
+      "umbra.dll": "346de4fb3a50ca53c496a912c31593097c62da181d79f25fd7daa93a1ad73937"
+    },
+    "inspection": {
+      "fmodex": {
+        "image.bin": "c159b46f7bee75594f6a8c2980c79c866103815f4e59a2475b117ebf8da04a15",
+        "imports.tsv": "560b2fbec9411beaa55bd5301216e4c61728030da2f84f3af65d174b41380055",
+        "sections.tsv": "171cd63928d0858a98b87875fc16cfe381256f99b2b4dfc8fa09c0a0cd91787a"
+      },
+      "umbra": {
+        "image.bin": "38f29dcdbe74036e008db1a97a307ff8137a62a55f36141e41c6898a87532884",
+        "imports.tsv": "72759da1949c5a3990abd1d129543a899796067c713dead5235f98808fc421f3",
+        "sections.tsv": "86f9b81ff6c8ff531ca24f5e21586d5ecb01eebb7bafc8cfe2636cdd6e32f00c"
+      }
+    }
+  },
+  "pe": {
+    "fmod_event.dll": {
+      "base": "0x10000000",
+      "distinct_named_target_rvas": 303,
+      "export_dll": "fmod_event.dll",
+      "export_dll_file": "0x1ea08",
+      "export_dll_rva": "0x1ea08",
+      "named_exports": 328,
+      "ordinary": [
+        {
+          "descriptor_rva": "0x1bdb0",
+          "iat_va": "0x1001b0ac",
+          "module": "WINMM.dll",
+          "slots": 1
+        },
+        {
+          "descriptor_rva": "0x1bdc4",
+          "iat_va": "0x1001b0b4",
+          "module": "fmodex.dll",
+          "slots": 105
+        },
+        {
+          "descriptor_rva": "0x1bdd8",
+          "iat_va": "0x1001b060",
+          "module": "MSVCRT.dll",
+          "slots": 18
+        },
+        {
+          "descriptor_rva": "0x1bdec",
+          "iat_va": "0x1001b000",
+          "module": "KERNEL32.dll",
+          "slots": 23
+        }
+      ]
+    },
+    "fmodex.dll": {
+      "base": "0x10000000",
+      "distinct_named_target_rvas": 632,
+      "export_dll": "fmodex.dll",
+      "export_dll_file": "0x472d2",
+      "export_dll_rva": "0x194ed2",
+      "named_exports": 641,
+      "ordinary": [
+        {
+          "descriptor_rva": "0x1933c8",
+          "iat_va": "0x1019347c",
+          "module": "KERNEL32.DLL",
+          "slots": 3
+        },
+        {
+          "descriptor_rva": "0x1933dc",
+          "iat_va": "0x1019348c",
+          "module": "ADVAPI32.dll",
+          "slots": 1
+        },
+        {
+          "descriptor_rva": "0x1933f0",
+          "iat_va": "0x10193494",
+          "module": "MSACM32.dll",
+          "slots": 1
+        },
+        {
+          "descriptor_rva": "0x193404",
+          "iat_va": "0x1019349c",
+          "module": "MSVCRT.dll",
+          "slots": 1
+        },
+        {
+          "descriptor_rva": "0x193418",
+          "iat_va": "0x101934a4",
+          "module": "ole32.dll",
+          "slots": 1
+        },
+        {
+          "descriptor_rva": "0x19342c",
+          "iat_va": "0x101934ac",
+          "module": "USER32.dll",
+          "slots": 1
+        },
+        {
+          "descriptor_rva": "0x193440",
+          "iat_va": "0x101934b4",
+          "module": "WINMM.dll",
+          "slots": 1
+        },
+        {
+          "descriptor_rva": "0x193454",
+          "iat_va": "0x101934bc",
+          "module": "WSOCK32.dll",
+          "slots": 1
+        }
+      ]
+    },
+    "libeay32.dll": {
+      "base": "0x10000000",
+      "distinct_named_target_rvas": 2857,
+      "export_dll": "LIBEAY32.dll",
+      "export_dll_file": "0xd255e",
+      "export_dll_rva": "0xd255e",
+      "named_exports": 2999,
+      "ordinary": [
+        {
+          "descriptor_rva": "0xc97ac",
+          "iat_va": "0x100a4208",
+          "module": "WSOCK32.dll",
+          "slots": 25
+        },
+        {
+          "descriptor_rva": "0xc97c0",
+          "iat_va": "0x100a4010",
+          "module": "GDI32.dll",
+          "slots": 10
+        },
+        {
+          "descriptor_rva": "0xc97d4",
+          "iat_va": "0x100a4000",
+          "module": "ADVAPI32.dll",
+          "slots": 3
+        },
+        {
+          "descriptor_rva": "0xc97e8",
+          "iat_va": "0x100a41f4",
+          "module": "USER32.dll",
+          "slots": 4
+        },
+        {
+          "descriptor_rva": "0xc97fc",
+          "iat_va": "0x100a40c0",
+          "module": "MSVCR80.dll",
+          "slots": 76
+        },
+        {
+          "descriptor_rva": "0xc9810",
+          "iat_va": "0x100a403c",
+          "module": "KERNEL32.dll",
+          "slots": 32
+        }
+      ]
+    },
+    "sho.exe": {
+      "base": "0x400000",
+      "distinct_named_target_rvas": 0,
+      "named_exports": 0,
+      "ordinary": [
+        {
+          "descriptor_rva": "0x606d08",
+          "iat_va": "0x8a48d8",
+          "module": "WINMM.dll",
+          "slots": 3
+        },
+        {
+          "descriptor_rva": "0x606d1c",
+          "iat_va": "0x8a4844",
+          "module": "USER32.dll",
+          "slots": 36
+        },
+        {
+          "descriptor_rva": "0x606d30",
+          "iat_va": "0x8a423c",
+          "module": "MSVCP80.dll",
+          "slots": 161
+        },
+        {
+          "descriptor_rva": "0x606d44",
+          "iat_va": "0x8a44c4",
+          "module": "MSVCR80.dll",
+          "slots": 217
+        },
+        {
+          "descriptor_rva": "0x606d58",
+          "iat_va": "0x8a48e8",
+          "module": "WS2_32.dll",
+          "slots": 24
+        },
+        {
+          "descriptor_rva": "0x606d6c",
+          "iat_va": "0x8a4a40",
+          "module": "ole32.dll",
+          "slots": 1
+        },
+        {
+          "descriptor_rva": "0x606d80",
+          "iat_va": "0x8a4044",
+          "module": "DINPUT8.dll",
+          "slots": 1
+        },
+        {
+          "descriptor_rva": "0x606d94",
+          "iat_va": "0x8a4954",
+          "module": "d3dx9_36.dll",
+          "slots": 39
+        },
+        {
+          "descriptor_rva": "0x606da8",
+          "iat_va": "0x8a494c",
+          "module": "d3d9.dll",
+          "slots": 1
+        },
+        {
+          "descriptor_rva": "0x606dbc",
+          "iat_va": "0x8a4838",
+          "module": "SHLWAPI.dll",
+          "slots": 2
+        },
+        {
+          "descriptor_rva": "0x606dd0",
+          "iat_va": "0x8a41f4",
+          "module": "LIBEAY32.dll",
+          "slots": 17
+        },
+        {
+          "descriptor_rva": "0x606de4",
+          "iat_va": "0x8a404c",
+          "module": "KERNEL32.dll",
+          "slots": 105
+        },
+        {
+          "descriptor_rva": "0x606df8",
+          "iat_va": "0x8a49f4",
+          "module": "fmod_event.dll",
+          "slots": 18
+        },
+        {
+          "descriptor_rva": "0x606e0c",
+          "iat_va": "0x8a4000",
+          "module": "ADVAPI32.dll",
+          "slots": 16
+        },
+        {
+          "descriptor_rva": "0x606e20",
+          "iat_va": "0x8a482c",
+          "module": "SHELL32.dll",
+          "slots": 2
+        }
+      ]
+    },
+    "ssleay32.dll": {
+      "base": "0x10000000",
+      "distinct_named_target_rvas": 212,
+      "export_dll": "SSLEAY32.dll",
+      "export_dll_file": "0x29a02",
+      "export_dll_rva": "0x29a02",
+      "named_exports": 219,
+      "ordinary": [
+        {
+          "descriptor_rva": "0x2884c",
+          "iat_va": "0x10023044",
+          "module": "LIBEAY32.dll",
+          "slots": 251
+        },
+        {
+          "descriptor_rva": "0x28860",
+          "iat_va": "0x10023434",
+          "module": "MSVCR80.dll",
+          "slots": 25
+        },
+        {
+          "descriptor_rva": "0x28874",
+          "iat_va": "0x10023000",
+          "module": "KERNEL32.dll",
+          "slots": 16
+        }
+      ]
+    },
+    "umbra.dll": {
+      "base": "0x10000000",
+      "distinct_named_target_rvas": 151,
+      "export_dll": "umbra.dll",
+      "export_dll_file": "0x428aa",
+      "export_dll_rva": "0xd6aaa",
+      "named_exports": 151,
+      "ordinary": [
+        {
+          "descriptor_rva": "0xd6428",
+          "iat_va": "0x100d6450",
+          "module": "KERNEL32.DLL",
+          "slots": 3
+        }
+      ]
+    }
+  },
+  "plugin_names": {
+    "lookup_name_by_push_va": {
+      "0x100653f1": "_FMODGetCodecDescription@0",
+      "0x1006542c": "_FMODGetCodecDescriptionEx@0",
+      "0x10065467": "_FMODGetDSPDescription@0",
+      "0x100654a2": "_FMODGetDSPDescriptionEx@0",
+      "0x100654d5": "_FMODGetOutputDescription@0",
+      "0x10065510": "_FMODGetOutputDescriptionEx@0",
+      "0x1006554a": "main",
+      "0x1006574b": "winampDSPGetHeader2"
+    },
+    "named_export_overlap_by_packaged_dll": {
+      "fmod_event.dll": [],
+      "fmodex.dll": [],
+      "libeay32.dll": [],
+      "ssleay32.dll": [],
+      "umbra.dll": []
+    }
+  },
+  "plugin_path": {
+    "call_rel32": {
+      "core:0x10002d51": "0x10002eea",
+      "core:0x1001d477": "0x100708d3",
+      "core:0x100653bb": "0x10002eea",
+      "core:0x100653cd": "0x10002eea",
+      "core:0x10065404": "0x10002f1d",
+      "core:0x1006543f": "0x10002f1d",
+      "core:0x1006547a": "0x10002f1d",
+      "core:0x100654b5": "0x10002f1d",
+      "core:0x100654e8": "0x10002f1d",
+      "core:0x10065523": "0x10002f1d",
+      "core:0x10065552": "0x10002f1d",
+      "core:0x10065753": "0x10002f1d",
+      "core:0x100708f9": "0x100652c3",
+      "event:0x10002d87": "0x10013230",
+      "event:0x100132c3": "0x100158c0",
+      "event:0x100132e9": "0x10002bd0",
+      "event:0x100162ae": "0x100029c0",
+      "event:0x100162d2": "0x10002b10",
+      "event:0x10016320": "0x1001a2c0",
+      "event:0x10016344": "0x1001a2ba",
+      "event:0x100163aa": "0x1001a2b4",
+      "sho:0x813d16": "0x817958"
+    },
+    "event_import_uses": {
+      "0x10016266": "sprintf",
+      "0x1001628e": "_findfirst",
+      "0x100162a3": "_findnext"
+    },
+    "event_literals": {
+      "0x100132e4": ".\\",
+      "0x1001626c": "\\",
+      "0x10016279": "%s%s*.*",
+      "0x100162bf": ".dll",
+      "0x100162ff": "%s%s%s"
+    },
+    "event_non_descriptor_strings": {
+      "WSOCK32.dll": {
+        "file_offset": "0x1c088",
+        "pointer_offsets": []
+      },
+      "wnaspi32.dll": {
+        "file_offset": "0x1b260",
+        "pointer_offsets": []
+      }
+    },
+    "event_vtable": "0x1001b8a0",
+    "event_vtable_targets": {
+      "0x0": "0x10015e60",
+      "0x10": "0x100164a0",
+      "0x94": "0x10016250",
+      "0xc": "0x10016400"
+    },
+    "joins": [
+      {
+        "import_slot": "0x8a49f4",
+        "module": "fmod_event.dll",
+        "provider_va": "0x10002d80",
+        "site": "sho:0x813d16",
+        "symbol": "_FMOD_EventSystem_Create@4",
+        "thunk": "0x817958"
+      },
+      {
+        "import_slot": "0x1001b128",
+        "module": "fmodex.dll",
+        "provider_va": "0x1001d456",
+        "site": "event:0x10016320",
+        "symbol": "?loadPlugin@System@FMOD@@QAG?AW4FMOD_RESULT@@PBDPAW4FMOD_PLUGINTYPE@@PAH@Z",
+        "thunk": "0x1001a2c0"
+      }
+    ],
+    "sho_cwd_slots": {
+      "SetCurrentDirectoryA": "0x8a4108",
+      "SetCurrentDirectoryW": "0x8a4198"
+    }
+  },
+  "revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+  "runtime_observation": "none",
+  "sho_imports_event": {
+    "absent": [],
+    "distinct_target_rvas": 18,
+    "requested": 18,
+    "unique": 18
+  }
+}

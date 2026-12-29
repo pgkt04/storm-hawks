@@ -1,0 +1,623 @@
+{
+  "input": {
+    "sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "ghidra": "12.2",
+    "language": "x86:LE:32:default",
+    "compiler": "windows"
+  },
+  "registers": [
+    [
+      "EAX",
+      "0x0",
+      4
+    ],
+    [
+      "ECX",
+      "0x4",
+      4
+    ],
+    [
+      "ESP",
+      "0x10",
+      4
+    ],
+    [
+      "CF",
+      "0x200",
+      1
+    ],
+    [
+      "PF",
+      "0x202",
+      1
+    ],
+    [
+      "ZF",
+      "0x206",
+      1
+    ],
+    [
+      "SF",
+      "0x207",
+      1
+    ],
+    [
+      "OF",
+      "0x20b",
+      1
+    ],
+    [
+      "EIP",
+      "0x284",
+      4
+    ]
+  ],
+  "units": [
+    {
+      "function_va": "0062ed90",
+      "start": "0x62ed90",
+      "end_exclusive": "0x62eda1",
+      "sha256": "67447d2168df9e4063f1ef213f1efe716ee9ba58f46d6cd5ba7c3b0e53a91b17",
+      "instructions": [
+        {
+          "va": "0x62ed90",
+          "mnemonic": "MOVZX",
+          "bytes": 5,
+          "sha256": "04dca4f648affb64f17a8e4de87deb8512f73cd422747f5ef033660e188a6e9e",
+          "ops": [
+            {
+              "op": "INT_ADD",
+              "out": [
+                "unique",
+                "0x7600",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x4",
+                  4
+                ],
+                [
+                  "register",
+                  "0x10",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "LOAD",
+              "out": [
+                "unique",
+                "0x17100",
+                2
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x1a1",
+                  4
+                ],
+                [
+                  "unique",
+                  "0x7600",
+                  4
+                ]
+              ],
+              "space": "ram"
+            },
+            {
+              "op": "INT_ZEXT",
+              "out": [
+                "register",
+                "0x0",
+                4
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0x17100",
+                  2
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "va": "0x62ed95",
+          "mnemonic": "IMUL",
+          "bytes": 6,
+          "sha256": "78549bd7bd916f347ebb824fb3ce1426b45ca8f0433c2c80cbc1cb9cc575ef65",
+          "ops": [
+            {
+              "op": "INT_SEXT",
+              "out": [
+                "unique",
+                "0x76700",
+                8
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x0",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "INT_SEXT",
+              "out": [
+                "unique",
+                "0x76800",
+                8
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x104",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "INT_MULT",
+              "out": [
+                "unique",
+                "0x76a00",
+                8
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0x76700",
+                  8
+                ],
+                [
+                  "unique",
+                  "0x76800",
+                  8
+                ]
+              ]
+            },
+            {
+              "op": "SUBPIECE",
+              "out": [
+                "register",
+                "0x0",
+                4
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0x76a00",
+                  8
+                ],
+                [
+                  "const",
+                  "0x0",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "SUBPIECE",
+              "out": [
+                "unique",
+                "0x76d00",
+                4
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0x76a00",
+                  8
+                ],
+                [
+                  "const",
+                  "0x4",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "INT_SEXT",
+              "out": [
+                "unique",
+                "0x4b700",
+                8
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x0",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "INT_NOTEQUAL",
+              "out": [
+                "register",
+                "0x200",
+                1
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0x4b700",
+                  8
+                ],
+                [
+                  "unique",
+                  "0x76a00",
+                  8
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x20b",
+                1
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x200",
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "va": "0x62ed9b",
+          "mnemonic": "ADD",
+          "bytes": 3,
+          "sha256": "59bd3e48e326f610a2f9fe92697cde8e10138d8741a924f93fac5fb5163e7705",
+          "ops": [
+            {
+              "op": "INT_ADD",
+              "out": [
+                "unique",
+                "0x6600",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x4",
+                  4
+                ],
+                [
+                  "const",
+                  "0x4",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "LOAD",
+              "out": [
+                "unique",
+                "0x17200",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x1a1",
+                  4
+                ],
+                [
+                  "unique",
+                  "0x6600",
+                  4
+                ]
+              ],
+              "space": "ram"
+            },
+            {
+              "op": "INT_CARRY",
+              "out": [
+                "register",
+                "0x200",
+                1
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x0",
+                  4
+                ],
+                [
+                  "unique",
+                  "0x17200",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "LOAD",
+              "out": [
+                "unique",
+                "0x17200",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x1a1",
+                  4
+                ],
+                [
+                  "unique",
+                  "0x6600",
+                  4
+                ]
+              ],
+              "space": "ram"
+            },
+            {
+              "op": "INT_SCARRY",
+              "out": [
+                "register",
+                "0x20b",
+                1
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x0",
+                  4
+                ],
+                [
+                  "unique",
+                  "0x17200",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "LOAD",
+              "out": [
+                "unique",
+                "0x17200",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x1a1",
+                  4
+                ],
+                [
+                  "unique",
+                  "0x6600",
+                  4
+                ]
+              ],
+              "space": "ram"
+            },
+            {
+              "op": "INT_ADD",
+              "out": [
+                "register",
+                "0x0",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x0",
+                  4
+                ],
+                [
+                  "unique",
+                  "0x17200",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "INT_SLESS",
+              "out": [
+                "register",
+                "0x207",
+                1
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x0",
+                  4
+                ],
+                [
+                  "const",
+                  "0x0",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "INT_EQUAL",
+              "out": [
+                "register",
+                "0x206",
+                1
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x0",
+                  4
+                ],
+                [
+                  "const",
+                  "0x0",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "INT_AND",
+              "out": [
+                "unique",
+                "0x49800",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x0",
+                  4
+                ],
+                [
+                  "const",
+                  "0xff",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "POPCOUNT",
+              "out": [
+                "unique",
+                "0x49900",
+                1
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0x49800",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "INT_AND",
+              "out": [
+                "unique",
+                "0x49a00",
+                1
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0x49900",
+                  1
+                ],
+                [
+                  "const",
+                  "0x1",
+                  1
+                ]
+              ]
+            },
+            {
+              "op": "INT_EQUAL",
+              "out": [
+                "register",
+                "0x202",
+                1
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0x49a00",
+                  1
+                ],
+                [
+                  "const",
+                  "0x0",
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "va": "0x62ed9e",
+          "mnemonic": "RET",
+          "bytes": 3,
+          "sha256": "e598d0c3ba86d917b177d7adde0556aa99bc355543c57aee0a3e50b684dd7e99",
+          "ops": [
+            {
+              "op": "LOAD",
+              "out": [
+                "register",
+                "0x284",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x1a1",
+                  8
+                ],
+                [
+                  "register",
+                  "0x10",
+                  4
+                ]
+              ],
+              "space": "ram"
+            },
+            {
+              "op": "INT_ADD",
+              "out": [
+                "register",
+                "0x10",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x10",
+                  4
+                ],
+                [
+                  "const",
+                  "0x4",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "INT_ADD",
+              "out": [
+                "register",
+                "0x10",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x10",
+                  4
+                ],
+                [
+                  "const",
+                  "0x4",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "RETURN",
+              "out": null,
+              "inputs": [
+                [
+                  "register",
+                  "0x284",
+                  4
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

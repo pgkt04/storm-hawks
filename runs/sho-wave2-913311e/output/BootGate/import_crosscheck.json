@@ -1,0 +1,341 @@
+{
+  "comparison": "selected instruction-derived slots vs ImportPolicy/sites.tsv, image + view + slot + selector",
+  "peer_sha256": "95fcd62539f1e6bcf51b8edd17527e022d4dfec4c95a639463503ff78d000d63",
+  "host_dispatch_allowed": false,
+  "launch_authorized": false,
+  "qualification": "MAPPED and INTERNAL do not grant a host call. Both recovered-core joins rely on the same imports.tsv for identities.",
+  "counts": {
+    "MAPPED": 6,
+    "DENY": 18,
+    "INTERNAL": 2
+  },
+  "slots": [
+    {
+      "slot": "0x8a4538",
+      "image": "sho.exe",
+      "view": "disk",
+      "identity": "MSVCR80.dll!_initterm",
+      "sites": [
+        "sho:0x694da1"
+      ],
+      "line": 231,
+      "disposition": "MAPPED",
+      "category": "crt_pure_or_runtime"
+    },
+    {
+      "slot": "0x8a4848",
+      "image": "sho.exe",
+      "view": "disk",
+      "identity": "USER32.dll!CreateWindowExA",
+      "sites": [
+        "sho:0x401585"
+      ],
+      "line": 6,
+      "disposition": "MAPPED",
+      "category": "window_input"
+    },
+    {
+      "slot": "0x8a4090",
+      "image": "sho.exe",
+      "view": "disk",
+      "identity": "KERNEL32.dll!LoadLibraryA",
+      "sites": [
+        "sho:0x45de41"
+      ],
+      "line": 521,
+      "disposition": "DENY",
+      "category": "plugin_dynamic_load"
+    },
+    {
+      "slot": "0x8a4094",
+      "image": "sho.exe",
+      "view": "disk",
+      "identity": "KERNEL32.dll!GetProcAddress",
+      "sites": [
+        "sho:0x45de53"
+      ],
+      "line": 522,
+      "disposition": "DENY",
+      "category": "plugin_dynamic_load"
+    },
+    {
+      "slot": "0x8a4044",
+      "image": "sho.exe",
+      "view": "disk",
+      "identity": "DINPUT8.dll!DirectInput8Create",
+      "sites": [
+        "sho:0x650aca",
+        "sho:0x696ca0"
+      ],
+      "line": 444,
+      "disposition": "MAPPED",
+      "category": "input_device"
+    },
+    {
+      "slot": "0x8a48f0",
+      "image": "sho.exe",
+      "view": "disk",
+      "identity": "WS2_32.dll!#115",
+      "sites": [
+        "sho:0x7bfbcd",
+        "sho:0x82adbc"
+      ],
+      "line": 421,
+      "disposition": "DENY",
+      "category": "network"
+    },
+    {
+      "slot": "0x8a4910",
+      "image": "sho.exe",
+      "view": "disk",
+      "identity": "WS2_32.dll!#57",
+      "sites": [
+        "sho:0x7b36d1"
+      ],
+      "line": 429,
+      "disposition": "DENY",
+      "category": "network"
+    },
+    {
+      "slot": "0x8a4908",
+      "image": "sho.exe",
+      "view": "disk",
+      "identity": "WS2_32.dll!#52",
+      "sites": [
+        "sho:0x7b36db"
+      ],
+      "line": 427,
+      "disposition": "DENY",
+      "category": "network"
+    },
+    {
+      "slot": "0x8a491c",
+      "image": "sho.exe",
+      "view": "disk",
+      "identity": "WS2_32.dll!#23",
+      "sites": [
+        "sho:0x43dfbe",
+        "sho:0x6958ee"
+      ],
+      "line": 432,
+      "disposition": "DENY",
+      "category": "network"
+    },
+    {
+      "slot": "0x8a4920",
+      "image": "sho.exe",
+      "view": "disk",
+      "identity": "WS2_32.dll!#2",
+      "sites": [
+        "sho:0x43e071",
+        "sho:0x6958f4"
+      ],
+      "line": 433,
+      "disposition": "DENY",
+      "category": "network"
+    },
+    {
+      "slot": "0x8a4934",
+      "image": "sho.exe",
+      "view": "disk",
+      "identity": "WS2_32.dll!#21",
+      "sites": [
+        "sho:0x7cbfd3",
+        "sho:0x48fa7e",
+        "sho:0x7b3c58"
+      ],
+      "line": 438,
+      "disposition": "DENY",
+      "category": "network"
+    },
+    {
+      "slot": "0x8a492c",
+      "image": "sho.exe",
+      "view": "disk",
+      "identity": "WS2_32.dll!#9",
+      "sites": [
+        "sho:0x7cc052"
+      ],
+      "line": 436,
+      "disposition": "DENY",
+      "category": "network"
+    },
+    {
+      "slot": "0x8a4904",
+      "image": "sho.exe",
+      "view": "disk",
+      "identity": "WS2_32.dll!#20",
+      "sites": [
+        "sho:0x7b39b8",
+        "sho:0x82ad9e"
+      ],
+      "line": 426,
+      "disposition": "DENY",
+      "category": "network"
+    },
+    {
+      "slot": "0x8a4938",
+      "image": "sho.exe",
+      "view": "disk",
+      "identity": "WS2_32.dll!#17",
+      "sites": [
+        "sho:0x48c903",
+        "sho:0x695918"
+      ],
+      "line": 439,
+      "disposition": "DENY",
+      "category": "network"
+    },
+    {
+      "slot": "0x8a48f8",
+      "image": "sho.exe",
+      "view": "disk",
+      "identity": "WS2_32.dll!#18",
+      "sites": [
+        "sho:0x7cc0b9"
+      ],
+      "line": 423,
+      "disposition": "DENY",
+      "category": "network"
+    },
+    {
+      "slot": "0x8a40bc",
+      "image": "sho.exe",
+      "view": "disk",
+      "identity": "KERNEL32.dll!GetCommandLineA",
+      "sites": [
+        "sho:0x420438"
+      ],
+      "line": 532,
+      "disposition": "MAPPED",
+      "category": "process_self"
+    },
+    {
+      "slot": "0x8a40c0",
+      "image": "sho.exe",
+      "view": "disk",
+      "identity": "KERNEL32.dll!CreateProcessA",
+      "sites": [
+        "sho:0x420441"
+      ],
+      "line": 533,
+      "disposition": "DENY",
+      "category": "process_shell"
+    },
+    {
+      "slot": "0x8a4860",
+      "image": "sho.exe",
+      "view": "disk",
+      "identity": "USER32.dll!PostMessageA",
+      "sites": [
+        "sho:0x420454"
+      ],
+      "line": 12,
+      "disposition": "MAPPED",
+      "category": "window_input"
+    },
+    {
+      "slot": "0x8a49f4",
+      "image": "sho.exe",
+      "view": "disk",
+      "identity": "fmod_event.dll!_FMOD_EventSystem_Create@4",
+      "sites": [
+        "sho:0x813d16",
+        "sho:0x817958"
+      ],
+      "line": 609,
+      "disposition": "INTERNAL",
+      "category": "shipped:FMOD_EVENT.DLL"
+    },
+    {
+      "slot": "0x1001b114",
+      "image": "fmod_event.dll",
+      "view": "disk",
+      "identity": "fmodex.dll!?init@System@FMOD@@QAG?AW4FMOD_RESULT@@HIPAX@Z",
+      "sites": [
+        "event:0x10015eb0"
+      ],
+      "line": 670,
+      "disposition": "INTERNAL",
+      "category": "shipped:FMODEX.DLL"
+    },
+    {
+      "slot": "0x1001b06c",
+      "image": "fmod_event.dll",
+      "view": "disk",
+      "identity": "MSVCRT.dll!_findfirst",
+      "sites": [
+        "event:0x1001628e"
+      ],
+      "line": 754,
+      "disposition": "MAPPED",
+      "category": "crt_file"
+    },
+    {
+      "slot": "0x1001b128",
+      "image": "fmod_event.dll",
+      "view": "disk",
+      "identity": "fmodex.dll!?loadPlugin@System@FMOD@@QAG?AW4FMOD_RESULT@@PBDPAW4FMOD_PLUGINTYPE@@PAH@Z",
+      "sites": [
+        "event:0x10016320",
+        "event:0x1001a2c0"
+      ],
+      "line": 675,
+      "disposition": "DENY",
+      "category": "plugin_dynamic_load"
+    },
+    {
+      "slot": "0x100850a0",
+      "image": "fmodex.dll",
+      "view": "recovered",
+      "identity": "KERNEL32.DLL!LoadLibraryA",
+      "sites": [
+        "core:0x10002efe"
+      ],
+      "line": 836,
+      "disposition": "DENY",
+      "category": "plugin_dynamic_load"
+    },
+    {
+      "slot": "0x8a4928",
+      "image": "sho.exe",
+      "view": "disk",
+      "identity": "WS2_32.dll!#3",
+      "sites": [
+        "sho:0x7b3ea4",
+        "sho:0x7b3e58",
+        "sho:0x695900",
+        "sho:0x490040",
+        "sho:0x48ff56"
+      ],
+      "line": 435,
+      "disposition": "DENY",
+      "category": "network"
+    },
+    {
+      "slot": "0x10085240",
+      "image": "fmodex.dll",
+      "view": "recovered",
+      "identity": "WSOCK32.dll!#116",
+      "sites": [
+        "core:0x10002fd2",
+        "core:0x10074c6a"
+      ],
+      "line": 946,
+      "disposition": "DENY",
+      "category": "network"
+    },
+    {
+      "slot": "0x10085220",
+      "image": "fmodex.dll",
+      "view": "recovered",
+      "identity": "WSOCK32.dll!#115",
+      "sites": [
+        "core:0x10002f83"
+      ],
+      "line": 938,
+      "disposition": "DENY",
+      "category": "network"
+    }
+  ]
+}

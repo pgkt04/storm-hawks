@@ -1,0 +1,26 @@
+root_va	site_va	mnemonic	cell_va	access	section	origin	initial
+0x694ec8	0x694ec8	CMP	0x400000	read2	headers	public-format:PE header	file
+0x694ec8	0x694ed7	MOV	0x40003c	read4	headers	public-format:PE header	file
+0x694ec8	0x694edc	CMP	0x400000	address	headers	public-format:PE header	file
+0x694ec8	0x694ee8	MOVZX	0x400018	address	headers	public-format:PE header	file
+0x694ec8	0x694eff	CMP	0x400084	address	headers	public-format:PE header	file
+0x694ec8	0x694f0a	CMP	0x4000f8	address	headers	public-format:PE header	file
+0x694ec8	0x694f12	CMP	0x400074	address	headers	public-format:PE header	file
+0x694ec8	0x694f1d	CMP	0x4000e8	address	headers	public-format:PE header	file
+0x694ec8	0x694f2a	MOV	0xa6b0e0	write4	.data	private-cell:rw	0x0 (zero-fill)
+0x694ec8	0x694f2f	CALL	0x8a451c	read4	.rdata	public-import:MSVCR80.dll!__set_app_type	loader-bound
+0x694ec8	0x694f37	CALL	0x8a4574	read4	.rdata	public-import:MSVCR80.dll!_encode_pointer	loader-bound
+0x694ec8	0x694f3f	MOV	0xa74b1c	write4	.data	private-cell:rw	0x0 (zero-fill)
+0x694ec8	0x694f44	MOV	0xa74b20	write4	.data	private-cell:rw	0x0 (zero-fill)
+0x694ec8	0x694f49	CALL	0x8a4520	read4	.rdata	public-import:MSVCR80.dll!__p__fmode	loader-bound
+0x694ec8	0x694f4f	MOV	0xa6b430	read4	.data	private-cell:rw	0x0 (zero-fill)
+0x694ec8	0x694f57	CALL	0x8a4524	read4	.rdata	public-import:MSVCR80.dll!__p__commode	loader-bound
+0x694ec8	0x694f5d	MOV	0xa6b42c	read4	.data	private-cell:rw	0x0 (zero-fill)
+0x694ec8	0x694f65	MOV	0x8a4528	read4	.rdata	public-import:MSVCR80.dll!_adjust_fdiv	loader-bound
+0x694ec8	0x694f6c	MOV	0xa74b0c	write4	.data	private-cell:rw	0x0 (zero-fill)
+0x694ec8	0x694f7b	CMP	0xa141bc	read4	.data	private-cell:rw	0x1 (file)
+0x694ec8	0x694f84	PUSH	0x695763	address	.text	code-address:unowned-undecoded	-
+0x694ec8	0x694f89	CALL	0x8a452c	read4	.rdata	public-import:MSVCR80.dll!__setusermatherr	loader-bound
+0x694ec8	0x694f95	CMP	0xa141b8	read4	.data	private-cell:rw	0xfffffffe (file)
+0x694ec8	0x694fa0	CALL	0x8a4530	read4	.rdata	public-import:MSVCR80.dll!_configthreadlocale	loader-bound
+0x6958aa	0x6958af	MOV	0xa74b08	write4	.data	private-cell:rw	0x0 (zero-fill)

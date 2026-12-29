@@ -1,0 +1,92 @@
+{
+  "bands": 21,
+  "bytes": 19637,
+  "cases": {
+    "branch": 251,
+    "native": 4723,
+    "ret": 697,
+    "stop": 845
+  },
+  "controls": [
+    "gap in tile",
+    "cross-end tile",
+    "gap-bridging row",
+    "shared byte",
+    "entry inside literal row",
+    "trailing row",
+    "original owner collision",
+    "width reordered",
+    "suffix selector missing",
+    "literal operand drift",
+    "missing original PC",
+    "repinned inclusive endpoint drift",
+    "repinned stop recategorization",
+    "wrong PE literal byte",
+    "raw padding beyond virtual section",
+    "unbacked PE section"
+  ],
+  "exceptional": [
+    {
+      "branch": "9",
+      "bytes": "249",
+      "entry": "0x44ff10",
+      "native": "65",
+      "ops": "452",
+      "ranges": "0044fe20-0044ff18",
+      "ret": "3",
+      "rows": "83",
+      "stops": "6"
+    },
+    {
+      "branch": "8",
+      "bytes": "147",
+      "entry": "0x529110",
+      "native": "44",
+      "ops": "336",
+      "ranges": "00529110-0052913c;00529140-005291a5",
+      "ret": "1",
+      "rows": "56",
+      "stops": "3"
+    },
+    {
+      "branch": "5",
+      "bytes": "63",
+      "entry": "0x6f5130",
+      "native": "23",
+      "ops": "126",
+      "ranges": "006f5130-006f5149;006f5150-006f5174",
+      "ret": "1",
+      "rows": "30",
+      "stops": "1"
+    }
+  ],
+  "fragments": 655,
+  "indexed_rows_examined": 418268,
+  "ir_jsonl_bytes": 1935331,
+  "ir_jsonl_sha256": "4618bb62e8df06e0e0cc5a637d817289ed91486a4883deba40c9482b02a6933f",
+  "ledger_sha256": "bd39fe677b09b59ad4607677ca71356f14500a87f1e2e75f737a155d9c05071b",
+  "ops": 29490,
+  "orphans_bytes": 28551,
+  "orphans_sha256": "fa03e7453f87930a878b8040dac8b38eaa20a1d20b2d30f4c240621828eb04db",
+  "owner_census": {
+    "sho-gap-methods-913311e": 34277,
+    "sho-init-913311e": 34054
+  },
+  "packets": 6516,
+  "pe_subset_sha256": "e290b2dabeeac20974384a2ac72576c598a53554f503f6f530b543d5eecaab78",
+  "refusals": {
+    "CALL:call-thunk": 11,
+    "CALL:call-unowned-resume": 718,
+    "CALL:not-near-direct-call": 20,
+    "JMP:out-of-body-branch": 96
+  },
+  "roots": 653,
+  "selectors": 4410,
+  "table_header": "entry\tranges\trows\tbytes\tops\tnative\tbranch\tret\tstops",
+  "total_named": 1843,
+  "width_histogram": {
+    "4": 1096,
+    "8": 3314
+  },
+  "width_stream_sha256": "b38fcb484b03f79c74cbb4e719bf6654c08852ea899234fbb26ccca20ed8a21e"
+}

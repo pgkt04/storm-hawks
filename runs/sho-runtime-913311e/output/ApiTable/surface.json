@@ -1,0 +1,56 @@
+{
+ "boot": {
+  "roots": 2,
+  "owners": 11,
+  "string_imports": {
+   "MSVCR80.dll!_acmdln": 1,
+   "MSVCR80.dll!_ismbblead": 1
+  },
+  "string_ops": {},
+  "unresolved_indirect": 1,
+  "unowned_edges": []
+ },
+ "C": {
+  "roots": 2,
+  "owners": 6,
+  "string_imports": {
+   "MSVCR80.dll!_configthreadlocale": 1
+  },
+  "string_ops": {},
+  "unresolved_indirect": 0,
+  "unowned_edges": [
+   [
+    "0x694f71",
+    "0x6955fe"
+   ],
+   [
+    "0x694f76",
+    "0x695763"
+   ],
+   [
+    "0x694f90",
+    "0x69573a"
+   ]
+  ]
+ },
+ "C++": {
+  "roots": 1301,
+  "owners": 3576,
+  "string_imports": {
+   "MSVCR80.dll!__getmainargs": 1,
+   "MSVCR80.dll!_snprintf": 1,
+   "MSVCR80.dll!memcpy": 13,
+   "MSVCR80.dll!memmove_s": 5,
+   "MSVCR80.dll!memset": 33,
+   "MSVCR80.dll!strchr": 1,
+   "MSVCR80.dll!vsprintf": 1
+  },
+  "string_ops": {
+   "MOVSD.REP": 7,
+   "MOVSW": 1,
+   "STOSD.REP": 1
+  },
+  "unresolved_indirect": 74,
+  "unowned_edges": []
+ }
+}

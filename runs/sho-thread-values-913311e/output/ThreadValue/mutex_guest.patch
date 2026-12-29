@@ -1,0 +1,17 @@
+--- a/tools/lift/whole/mutex_guest.hpp
++++ b/tools/lift/whole/mutex_guest.hpp
+@@ -1,2 +1,4 @@
+ #pragma once
++
++namespace whole::thread_value { class Issuer; }
+ 
+@@ -31,4 +33,9 @@
+     [[nodiscard]] bool ready(const Ram& ram) const noexcept {
+         return owner_ == &ram && epoch_ == ram.snapshot_epoch();
+     }
++
++    friend class thread_value::Issuer; // shares the single established thread ID, never a handle lookup
++    [[nodiscard]] bool accepts_thread(const Ram& ram, u32 id) const noexcept {
++        return ready(ram) && id && (!thread_ || thread_ == id);
++    }
+ 

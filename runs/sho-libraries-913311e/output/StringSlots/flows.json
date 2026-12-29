@@ -1,0 +1,3140 @@
+{
+ "flows": [
+  {
+   "owner": "0x401080",
+   "load": "0x40111e",
+   "bytes": "8b3dbc468a00",
+   "ir": [
+    [
+     "COPY",
+     [
+      "register",
+      28,
+      4
+     ],
+     [
+      [
+       "ram",
+       9062076,
+       4
+      ]
+     ]
+    ]
+   ],
+   "register": "EDI",
+   "reg_offset": 28,
+   "slot": "0x8a46bc",
+   "import": "MSVCR80.dll!strtok",
+   "uses": [
+    {
+     "pc": "0x40112e",
+     "bytes": "ffd7",
+     "ir": [
+      [
+       "COPY",
+       [
+        "unique",
+        388864,
+        4
+       ],
+       [
+        [
+         "register",
+         28,
+         4
+        ]
+       ]
+      ],
+      [
+       "INT_SUB",
+       [
+        "register",
+        16,
+        4
+       ],
+       [
+        [
+         "register",
+         16,
+         4
+        ],
+        [
+         "const",
+         4,
+         4
+        ]
+       ]
+      ],
+      [
+       "STORE",
+       null,
+       [
+        [
+         "const",
+         417,
+         8
+        ],
+        [
+         "register",
+         16,
+         4
+        ],
+        [
+         "const",
+         4198704,
+         4
+        ]
+       ]
+      ],
+      [
+       "CALLIND",
+       null,
+       [
+        [
+         "unique",
+         388864,
+         4
+        ]
+       ]
+      ]
+     ],
+     "arguments": [
+      {
+       "pc": "0x401129",
+       "bytes": "6a00",
+       "source": [
+        "const",
+        0,
+        4
+       ]
+      },
+      {
+       "pc": "0x401128",
+       "bytes": "51",
+       "source": [
+        "register",
+        4,
+        4
+       ]
+      }
+     ],
+     "cleanup": "0x401130"
+    },
+    {
+     "pc": "0x4011aa",
+     "bytes": "ffd7",
+     "ir": [
+      [
+       "COPY",
+       [
+        "unique",
+        388864,
+        4
+       ],
+       [
+        [
+         "register",
+         28,
+         4
+        ]
+       ]
+      ],
+      [
+       "INT_SUB",
+       [
+        "register",
+        16,
+        4
+       ],
+       [
+        [
+         "register",
+         16,
+         4
+        ],
+        [
+         "const",
+         4,
+         4
+        ]
+       ]
+      ],
+      [
+       "STORE",
+       null,
+       [
+        [
+         "const",
+         417,
+         8
+        ],
+        [
+         "register",
+         16,
+         4
+        ],
+        [
+         "const",
+         4198828,
+         4
+        ]
+       ]
+      ],
+      [
+       "CALLIND",
+       null,
+       [
+        [
+         "unique",
+         388864,
+         4
+        ]
+       ]
+      ]
+     ],
+     "arguments": [
+      {
+       "pc": "0x4011a8",
+       "bytes": "6a00",
+       "source": [
+        "const",
+        0,
+        4
+       ]
+      },
+      {
+       "pc": "0x4011a7",
+       "bytes": "52",
+       "source": [
+        "register",
+        8,
+        4
+       ]
+      }
+     ],
+     "cleanup": "0x4011b0"
+    }
+   ],
+   "conditional": [],
+   "escapes": [],
+   "boundaries": [
+    "0x401212",
+    "0x401262"
+   ],
+   "kills": [
+    "0x4010e4",
+    "0x4011ac",
+    "0x40126c",
+    "0x40128f"
+   ],
+   "live": [
+    "0x4010e0",
+    "0x4010e4",
+    "0x401124",
+    "0x401128",
+    "0x401129",
+    "0x40112b",
+    "0x40112e",
+    "0x401130",
+    "0x401133",
+    "0x401135",
+    "0x40113b",
+    "0x40113e",
+    "0x401144",
+    "0x401146",
+    "0x401149",
+    "0x401150",
+    "0x401152",
+    "0x401155",
+    "0x401157",
+    "0x401159",
+    "0x40115b",
+    "0x401160",
+    "0x401162",
+    "0x401164",
+    "0x401167",
+    "0x401169",
+    "0x40116c",
+    "0x40116e",
+    "0x401170",
+    "0x401172",
+    "0x401176",
+    "0x401179",
+    "0x40117d",
+    "0x40117f",
+    "0x401180",
+    "0x401182",
+    "0x401185",
+    "0x401188",
+    "0x40118a",
+    "0x40118c",
+    "0x40118e",
+    "0x401191",
+    "0x401195",
+    "0x401197",
+    "0x401199",
+    "0x40119c",
+    "0x40119f",
+    "0x4011a1",
+    "0x4011a3",
+    "0x4011a7",
+    "0x4011a8",
+    "0x4011aa",
+    "0x4011ac",
+    "0x4011fc",
+    "0x401200",
+    "0x401203",
+    "0x401205",
+    "0x401208",
+    "0x40120a",
+    "0x40120c",
+    "0x40120e",
+    "0x401211",
+    "0x401212",
+    "0x401217",
+    "0x40121a",
+    "0x40121e",
+    "0x401222",
+    "0x401224",
+    "0x401226",
+    "0x401228",
+    "0x40122b",
+    "0x40122e",
+    "0x401230",
+    "0x401232",
+    "0x401234",
+    "0x401238",
+    "0x40123b",
+    "0x40123e",
+    "0x401240",
+    "0x401244",
+    "0x401245",
+    "0x401247",
+    "0x40124d",
+    "0x401250",
+    "0x401252",
+    "0x401256",
+    "0x40125c",
+    "0x401260",
+    "0x401261",
+    "0x401262",
+    "0x401267",
+    "0x40126a",
+    "0x40126c",
+    "0x401288",
+    "0x40128f"
+   ],
+   "live_sha256": "f13af07d43ab0ae676c18f912be8a863b2cc78f6917925eff8c2ba36facbe98b",
+   "status": "grant",
+   "incoming": [
+    [
+     "0x401200",
+     "0x8df545",
+     "word"
+    ]
+   ],
+   "service": true,
+   "boundary_views": [
+    {
+     "pc": "0x401212",
+     "target": "0x694b89",
+     "status": "thunk-or-unowned"
+    },
+    {
+     "pc": "0x401262",
+     "target": "0x4046d0",
+     "status": "summarized",
+     "push": [
+      "0x4046ef"
+     ],
+     "kill": [
+      "0x404733",
+      "0x4048aa"
+     ]
+    }
+   ]
+  },
+  {
+   "owner": "0x4ea730",
+   "load": "0x4ea9f3",
+   "bytes": "8b2dbc468a00",
+   "ir": [
+    [
+     "COPY",
+     [
+      "register",
+      20,
+      4
+     ],
+     [
+      [
+       "ram",
+       9062076,
+       4
+      ]
+     ]
+    ]
+   ],
+   "register": "EBP",
+   "reg_offset": 20,
+   "slot": "0x8a46bc",
+   "import": "MSVCR80.dll!strtok",
+   "uses": [
+    {
+     "pc": "0x4ea9fa",
+     "bytes": "ffd5"
+    }
+   ],
+   "conditional": [
+    [
+     "0x4eaa1c",
+     "crosses-unreviewed-call"
+    ],
+    [
+     "0x4eaace",
+     "crosses-unreviewed-call"
+    ],
+    [
+     "0x4eaaf0",
+     "crosses-unreviewed-call"
+    ]
+   ],
+   "escapes": [],
+   "boundaries": [
+    "0x4eaa04",
+    "0x4eaa2e",
+    "0x4eaa45",
+    "0x4eaa65",
+    "0x4eaa74",
+    "0x4eaa7f",
+    "0x4eaa91",
+    "0x4eaaa3",
+    "0x4eaab5",
+    "0x4eaac7",
+    "0x4eaad8",
+    "0x4eab04",
+    "0x4eab17",
+    "0x4eab29"
+   ],
+   "kills": [
+    "0x4eab3c"
+   ],
+   "live": [
+    "0x4ea9f9",
+    "0x4ea9fa",
+    "0x4ea9fc",
+    "0x4ea9ff",
+    "0x4eaa01",
+    "0x4eaa03",
+    "0x4eaa04",
+    "0x4eaa0a",
+    "0x4eaa0c",
+    "0x4eaa11",
+    "0x4eaa13",
+    "0x4eaa18",
+    "0x4eaa19",
+    "0x4eaa1c",
+    "0x4eaa1e",
+    "0x4eaa21",
+    "0x4eaa23",
+    "0x4eaa25",
+    "0x4eaa2a",
+    "0x4eaa2e",
+    "0x4eaa34",
+    "0x4eaa39",
+    "0x4eaa3d",
+    "0x4eaa45",
+    "0x4eaa4b",
+    "0x4eaa4c",
+    "0x4eaa50",
+    "0x4eaa51",
+    "0x4eaa55",
+    "0x4eaa56",
+    "0x4eaa5a",
+    "0x4eaa5b",
+    "0x4eaa5d",
+    "0x4eaa65",
+    "0x4eaa6a",
+    "0x4eaa6c",
+    "0x4eaa74",
+    "0x4eaa7a",
+    "0x4eaa7b",
+    "0x4eaa7f",
+    "0x4eaa85",
+    "0x4eaa89",
+    "0x4eaa91",
+    "0x4eaa97",
+    "0x4eaa9b",
+    "0x4eaaa3",
+    "0x4eaaa9",
+    "0x4eaaad",
+    "0x4eaab5",
+    "0x4eaabb",
+    "0x4eaac0",
+    "0x4eaac4",
+    "0x4eaac7",
+    "0x4eaacd",
+    "0x4eaace",
+    "0x4eaad0",
+    "0x4eaad3",
+    "0x4eaad5",
+    "0x4eaad7",
+    "0x4eaad8",
+    "0x4eaade",
+    "0x4eaae0",
+    "0x4eaae5",
+    "0x4eaae7",
+    "0x4eaaec",
+    "0x4eaaed",
+    "0x4eaaf0",
+    "0x4eaaf2",
+    "0x4eaaf5",
+    "0x4eaaf7",
+    "0x4eaaf9",
+    "0x4eaafd",
+    "0x4eab04",
+    "0x4eab0a",
+    "0x4eab0c",
+    "0x4eab17",
+    "0x4eab1c",
+    "0x4eab1f",
+    "0x4eab21",
+    "0x4eab23",
+    "0x4eab25",
+    "0x4eab27",
+    "0x4eab29",
+    "0x4eab2b",
+    "0x4eab32",
+    "0x4eab39",
+    "0x4eab3a",
+    "0x4eab3b",
+    "0x4eab3c"
+   ],
+   "live_sha256": "53dec711f315412b3325d92538fd0aa8ca06b456a3e68820662e289abd807fbe",
+   "status": "refuse",
+   "reason": "argument-control",
+   "incoming": [],
+   "service": true,
+   "boundary_views": [
+    {
+     "pc": "0x4eaa04",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x4eaa2e",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x4eaa45",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x4eaa65",
+     "target": "0x40f140",
+     "status": "summarized",
+     "push": [
+      "0x40f14f"
+     ],
+     "kill": [
+      "0x40f182"
+     ]
+    },
+    {
+     "pc": "0x4eaa74",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x4eaa7f",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x4eaa91",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x4eaaa3",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x4eaab5",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x4eaac7",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x4eaad8",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x4eab04",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x4eab17",
+     "target": "0x401ae0",
+     "status": "summarized"
+    },
+    {
+     "pc": "0x4eab29",
+     "target": null,
+     "status": "indirect"
+    }
+   ]
+  },
+  {
+   "owner": "0x623e00",
+   "load": "0x623e3e",
+   "bytes": "8b1db0468a00",
+   "ir": [
+    [
+     "COPY",
+     [
+      "register",
+      12,
+      4
+     ],
+     [
+      [
+       "ram",
+       9062064,
+       4
+      ]
+     ]
+    ]
+   ],
+   "register": "EBX",
+   "reg_offset": 12,
+   "slot": "0x8a46b0",
+   "import": "MSVCR80.dll!strchr",
+   "uses": [
+    {
+     "pc": "0x623e4f",
+     "bytes": "ffd3",
+     "ir": [
+      [
+       "COPY",
+       [
+        "unique",
+        388864,
+        4
+       ],
+       [
+        [
+         "register",
+         12,
+         4
+        ]
+       ]
+      ],
+      [
+       "INT_SUB",
+       [
+        "register",
+        16,
+        4
+       ],
+       [
+        [
+         "register",
+         16,
+         4
+        ],
+        [
+         "const",
+         4,
+         4
+        ]
+       ]
+      ],
+      [
+       "STORE",
+       null,
+       [
+        [
+         "const",
+         417,
+         8
+        ],
+        [
+         "register",
+         16,
+         4
+        ],
+        [
+         "const",
+         6438481,
+         4
+        ]
+       ]
+      ],
+      [
+       "CALLIND",
+       null,
+       [
+        [
+         "unique",
+         388864,
+         4
+        ]
+       ]
+      ]
+     ],
+     "arguments": [
+      {
+       "pc": "0x623e46",
+       "bytes": "55",
+       "source": [
+        "register",
+        20,
+        4
+       ]
+      },
+      {
+       "pc": "0x623e44",
+       "bytes": "6a2f",
+       "source": [
+        "const",
+        47,
+        4
+       ]
+      }
+     ],
+     "cleanup": "0x623e53"
+    }
+   ],
+   "conditional": [
+    [
+     "0x623f00",
+     "crosses-unreviewed-call"
+    ]
+   ],
+   "escapes": [],
+   "boundaries": [
+    "0x623e6a",
+    "0x623e87",
+    "0x623e95",
+    "0x623ea7",
+    "0x623ebe",
+    "0x623ed0",
+    "0x623ed9",
+    "0x623ef7"
+   ],
+   "kills": [
+    "0x623f11"
+   ],
+   "live": [
+    "0x623e44",
+    "0x623e46",
+    "0x623e47",
+    "0x623e4b",
+    "0x623e4f",
+    "0x623e51",
+    "0x623e53",
+    "0x623e56",
+    "0x623e58",
+    "0x623e5e",
+    "0x623e60",
+    "0x623e62",
+    "0x623e64",
+    "0x623e65",
+    "0x623e66",
+    "0x623e6a",
+    "0x623e70",
+    "0x623e73",
+    "0x623e77",
+    "0x623e79",
+    "0x623e7d",
+    "0x623e7f",
+    "0x623e80",
+    "0x623e87",
+    "0x623e8d",
+    "0x623e91",
+    "0x623e92",
+    "0x623e95",
+    "0x623e9a",
+    "0x623e9d",
+    "0x623ea1",
+    "0x623ea3",
+    "0x623ea5",
+    "0x623ea7",
+    "0x623eac",
+    "0x623eaf",
+    "0x623eb3",
+    "0x623eb5",
+    "0x623eba",
+    "0x623ebc",
+    "0x623ebe",
+    "0x623ec3",
+    "0x623ec5",
+    "0x623ec7",
+    "0x623ecb",
+    "0x623ed0",
+    "0x623ed6",
+    "0x623ed7",
+    "0x623ed8",
+    "0x623ed9",
+    "0x623ede",
+    "0x623ee1",
+    "0x623ee3",
+    "0x623ee5",
+    "0x623ee8",
+    "0x623eec",
+    "0x623eef",
+    "0x623ef7",
+    "0x623efd",
+    "0x623eff",
+    "0x623f00",
+    "0x623f02",
+    "0x623f04",
+    "0x623f07",
+    "0x623f09",
+    "0x623f0f",
+    "0x623f11"
+   ],
+   "live_sha256": "fad34a4128f9e04de04997258f98cf6f4466791abebf91637be9e8ad3642293e",
+   "status": "closed",
+   "incoming": [],
+   "service": false,
+   "boundary_views": [
+    {
+     "pc": "0x623e6a",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x623e87",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x623e95",
+     "target": "0x623910",
+     "status": "summarized"
+    },
+    {
+     "pc": "0x623ea7",
+     "target": "0x694fd8",
+     "status": "thunk-or-unowned"
+    },
+    {
+     "pc": "0x623ebe",
+     "target": "0x623340",
+     "status": "summarized"
+    },
+    {
+     "pc": "0x623ed0",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x623ed9",
+     "target": "0x623e00",
+     "status": "summarized",
+     "push": [
+      "0x623e1c"
+     ],
+     "kill": [
+      "0x623e3e"
+     ]
+    },
+    {
+     "pc": "0x623ef7",
+     "target": null,
+     "status": "indirect"
+    }
+   ]
+  },
+  {
+   "owner": "0x624130",
+   "load": "0x624166",
+   "bytes": "8b2db0468a00",
+   "ir": [
+    [
+     "COPY",
+     [
+      "register",
+      20,
+      4
+     ],
+     [
+      [
+       "ram",
+       9062064,
+       4
+      ]
+     ]
+    ]
+   ],
+   "register": "EBP",
+   "reg_offset": 20,
+   "slot": "0x8a46b0",
+   "import": "MSVCR80.dll!strchr",
+   "uses": [
+    {
+     "pc": "0x624171",
+     "bytes": "ffd5",
+     "ir": [
+      [
+       "COPY",
+       [
+        "unique",
+        388864,
+        4
+       ],
+       [
+        [
+         "register",
+         20,
+         4
+        ]
+       ]
+      ],
+      [
+       "INT_SUB",
+       [
+        "register",
+        16,
+        4
+       ],
+       [
+        [
+         "register",
+         16,
+         4
+        ],
+        [
+         "const",
+         4,
+         4
+        ]
+       ]
+      ],
+      [
+       "STORE",
+       null,
+       [
+        [
+         "const",
+         417,
+         8
+        ],
+        [
+         "register",
+         16,
+         4
+        ],
+        [
+         "const",
+         6439283,
+         4
+        ]
+       ]
+      ],
+      [
+       "CALLIND",
+       null,
+       [
+        [
+         "unique",
+         388864,
+         4
+        ]
+       ]
+      ]
+     ],
+     "arguments": [
+      {
+       "pc": "0x62416e",
+       "bytes": "57",
+       "source": [
+        "register",
+        28,
+        4
+       ]
+      },
+      {
+       "pc": "0x62416c",
+       "bytes": "6a2f",
+       "source": [
+        "const",
+        47,
+        4
+       ]
+      }
+     ],
+     "cleanup": "0x624175"
+    }
+   ],
+   "conditional": [
+    [
+     "0x6241df",
+     "crosses-unreviewed-call"
+    ]
+   ],
+   "escapes": [],
+   "boundaries": [
+    "0x62418a",
+    "0x6241a6",
+    "0x6241b4",
+    "0x6241d6",
+    "0x6241f1",
+    "0x624202"
+   ],
+   "kills": [
+    "0x624207"
+   ],
+   "live": [
+    "0x62416c",
+    "0x62416e",
+    "0x62416f",
+    "0x624171",
+    "0x624173",
+    "0x624175",
+    "0x624178",
+    "0x62417a",
+    "0x62417c",
+    "0x624180",
+    "0x624182",
+    "0x624184",
+    "0x624185",
+    "0x624186",
+    "0x62418a",
+    "0x624190",
+    "0x624193",
+    "0x624197",
+    "0x624199",
+    "0x62419d",
+    "0x62419e",
+    "0x6241a6",
+    "0x6241ac",
+    "0x6241b0",
+    "0x6241b1",
+    "0x6241b4",
+    "0x6241b9",
+    "0x6241bc",
+    "0x6241c0",
+    "0x6241c2",
+    "0x6241ca",
+    "0x6241ce",
+    "0x6241d0",
+    "0x6241d3",
+    "0x6241d6",
+    "0x6241dc",
+    "0x6241de",
+    "0x6241df",
+    "0x6241e1",
+    "0x6241e3",
+    "0x6241e6",
+    "0x6241e8",
+    "0x6241ea",
+    "0x6241ec",
+    "0x6241f1",
+    "0x6241f7",
+    "0x6241f9",
+    "0x6241fa",
+    "0x6241fe",
+    "0x624201",
+    "0x624202",
+    "0x624207"
+   ],
+   "live_sha256": "e9ad78915173414ac59e47b1e7bfbc94117317a22b911489bb39e5d8683f2d26",
+   "status": "closed",
+   "incoming": [],
+   "service": false,
+   "boundary_views": [
+    {
+     "pc": "0x62418a",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x6241a6",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x6241b4",
+     "target": "0x623910",
+     "status": "summarized"
+    },
+    {
+     "pc": "0x6241d6",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x6241f1",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x624202",
+     "target": "0x6236e0",
+     "status": "summarized",
+     "push": [
+      "0x6236e4"
+     ],
+     "kill": [
+      "0x6236f2"
+     ]
+    }
+   ]
+  },
+  {
+   "owner": "0x6e7f60",
+   "load": "0x6e7f87",
+   "bytes": "8b1db0468a00",
+   "ir": [
+    [
+     "COPY",
+     [
+      "register",
+      12,
+      4
+     ],
+     [
+      [
+       "ram",
+       9062064,
+       4
+      ]
+     ]
+    ]
+   ],
+   "register": "EBX",
+   "reg_offset": 12,
+   "slot": "0x8a46b0",
+   "import": "MSVCR80.dll!strchr",
+   "uses": [
+    {
+     "pc": "0x6e7f90",
+     "bytes": "ffd3",
+     "ir": [
+      [
+       "COPY",
+       [
+        "unique",
+        388864,
+        4
+       ],
+       [
+        [
+         "register",
+         12,
+         4
+        ]
+       ]
+      ],
+      [
+       "INT_SUB",
+       [
+        "register",
+        16,
+        4
+       ],
+       [
+        [
+         "register",
+         16,
+         4
+        ],
+        [
+         "const",
+         4,
+         4
+        ]
+       ]
+      ],
+      [
+       "STORE",
+       null,
+       [
+        [
+         "const",
+         417,
+         8
+        ],
+        [
+         "register",
+         16,
+         4
+        ],
+        [
+         "const",
+         7241618,
+         4
+        ]
+       ]
+      ],
+      [
+       "CALLIND",
+       null,
+       [
+        [
+         "unique",
+         388864,
+         4
+        ]
+       ]
+      ]
+     ],
+     "arguments": [
+      {
+       "pc": "0x6e7f8f",
+       "bytes": "56",
+       "source": [
+        "register",
+        24,
+        4
+       ]
+      },
+      {
+       "pc": "0x6e7f8d",
+       "bytes": "6a0a",
+       "source": [
+        "const",
+        10,
+        4
+       ]
+      }
+     ],
+     "cleanup": "0x6e7f92"
+    }
+   ],
+   "conditional": [
+    [
+     "0x6e7fb4",
+     "crosses-unreviewed-call"
+    ]
+   ],
+   "escapes": [],
+   "boundaries": [],
+   "kills": [
+    "0x6e7fbd"
+   ],
+   "live": [
+    "0x6e7f8d",
+    "0x6e7f8f",
+    "0x6e7f90",
+    "0x6e7f92",
+    "0x6e7f95",
+    "0x6e7f97",
+    "0x6e7f99",
+    "0x6e7fa0",
+    "0x6e7fa2",
+    "0x6e7fa4",
+    "0x6e7fa6",
+    "0x6e7fa8",
+    "0x6e7faa",
+    "0x6e7fae",
+    "0x6e7fb1",
+    "0x6e7fb3",
+    "0x6e7fb4",
+    "0x6e7fb6",
+    "0x6e7fb9",
+    "0x6e7fbb",
+    "0x6e7fbd"
+   ],
+   "live_sha256": "2a9fba8efbccae5649e4f49b6af8e4fbb845a501103514425cc3b70ab108a753",
+   "status": "closed",
+   "incoming": [],
+   "service": false,
+   "boundary_views": []
+  },
+  {
+   "owner": "0x7166e0",
+   "load": "0x71671a",
+   "bytes": "8b3db0468a00",
+   "ir": [
+    [
+     "COPY",
+     [
+      "register",
+      28,
+      4
+     ],
+     [
+      [
+       "ram",
+       9062064,
+       4
+      ]
+     ]
+    ]
+   ],
+   "register": "EDI",
+   "reg_offset": 28,
+   "slot": "0x8a46b0",
+   "import": "MSVCR80.dll!strchr",
+   "uses": [
+    {
+     "pc": "0x716726",
+     "bytes": "ffd7"
+    }
+   ],
+   "conditional": [
+    [
+     "0x716736",
+     "crosses-unreviewed-call"
+    ]
+   ],
+   "escapes": [],
+   "boundaries": [],
+   "kills": [
+    "0x716746"
+   ],
+   "live": [
+    "0x716720",
+    "0x716723",
+    "0x716725",
+    "0x716726",
+    "0x716728",
+    "0x71672c",
+    "0x71672f",
+    "0x716731",
+    "0x716732",
+    "0x716736",
+    "0x716738",
+    "0x71673e",
+    "0x716740",
+    "0x716745",
+    "0x716746"
+   ],
+   "live_sha256": "7d710c4f7517a5497f339eac47bce9b15025ff8aa9ee0b0039eba58261392b04",
+   "status": "refuse",
+   "reason": "cleanup-shape",
+   "incoming": [],
+   "service": false,
+   "boundary_views": []
+  },
+  {
+   "owner": "0x7168a0",
+   "load": "0x7168a4",
+   "bytes": "8b1db0468a00",
+   "ir": [
+    [
+     "COPY",
+     [
+      "register",
+      12,
+      4
+     ],
+     [
+      [
+       "ram",
+       9062064,
+       4
+      ]
+     ]
+    ]
+   ],
+   "register": "EBX",
+   "reg_offset": 12,
+   "slot": "0x8a46b0",
+   "import": "MSVCR80.dll!strchr",
+   "uses": [
+    {
+     "pc": "0x7168ba",
+     "bytes": "ffd3",
+     "ir": [
+      [
+       "COPY",
+       [
+        "unique",
+        388864,
+        4
+       ],
+       [
+        [
+         "register",
+         12,
+         4
+        ]
+       ]
+      ],
+      [
+       "INT_SUB",
+       [
+        "register",
+        16,
+        4
+       ],
+       [
+        [
+         "register",
+         16,
+         4
+        ],
+        [
+         "const",
+         4,
+         4
+        ]
+       ]
+      ],
+      [
+       "STORE",
+       null,
+       [
+        [
+         "const",
+         417,
+         8
+        ],
+        [
+         "register",
+         16,
+         4
+        ],
+        [
+         "const",
+         7432380,
+         4
+        ]
+       ]
+      ],
+      [
+       "CALLIND",
+       null,
+       [
+        [
+         "unique",
+         388864,
+         4
+        ]
+       ]
+      ]
+     ],
+     "arguments": [
+      {
+       "pc": "0x7168b4",
+       "bytes": "57",
+       "source": [
+        "register",
+        28,
+        4
+       ]
+      },
+      {
+       "pc": "0x7168b3",
+       "bytes": "55",
+       "source": [
+        "register",
+        20,
+        4
+       ]
+      }
+     ],
+     "cleanup": "0x7168bc"
+    }
+   ],
+   "conditional": [
+    [
+     "0x7168cb",
+     "crosses-unreviewed-call"
+    ],
+    [
+     "0x7168f2",
+     "crosses-unreviewed-call"
+    ],
+    [
+     "0x7168ff",
+     "crosses-unreviewed-call"
+    ]
+   ],
+   "escapes": [],
+   "boundaries": [
+    "0x7168d5",
+    "0x71690c",
+    "0x716923",
+    "0x71694a"
+   ],
+   "kills": [
+    "0x716954",
+    "0x71695e"
+   ],
+   "live": [
+    "0x7168aa",
+    "0x7168ab",
+    "0x7168af",
+    "0x7168b0",
+    "0x7168b1",
+    "0x7168b3",
+    "0x7168b4",
+    "0x7168b5",
+    "0x7168ba",
+    "0x7168bc",
+    "0x7168bf",
+    "0x7168c1",
+    "0x7168c3",
+    "0x7168c6",
+    "0x7168c7",
+    "0x7168c8",
+    "0x7168cb",
+    "0x7168cd",
+    "0x7168d0",
+    "0x7168d2",
+    "0x7168d4",
+    "0x7168d5",
+    "0x7168da",
+    "0x7168dd",
+    "0x7168df",
+    "0x7168e3",
+    "0x7168e5",
+    "0x7168ed",
+    "0x7168f0",
+    "0x7168f1",
+    "0x7168f2",
+    "0x7168f4",
+    "0x7168f6",
+    "0x7168f9",
+    "0x7168fb",
+    "0x7168fd",
+    "0x7168fe",
+    "0x7168ff",
+    "0x716901",
+    "0x716904",
+    "0x716906",
+    "0x716908",
+    "0x71690a",
+    "0x71690b",
+    "0x71690c",
+    "0x716911",
+    "0x716914",
+    "0x716916",
+    "0x716918",
+    "0x71691c",
+    "0x716920",
+    "0x716921",
+    "0x716922",
+    "0x716923",
+    "0x716928",
+    "0x71692b",
+    "0x71692e",
+    "0x716930",
+    "0x716935",
+    "0x716938",
+    "0x71693a",
+    "0x71693e",
+    "0x716941",
+    "0x716943",
+    "0x716946",
+    "0x716947",
+    "0x71694a",
+    "0x71694c",
+    "0x71694f",
+    "0x716950",
+    "0x716951",
+    "0x716952",
+    "0x716954",
+    "0x716959",
+    "0x71695b",
+    "0x71695c",
+    "0x71695d",
+    "0x71695e"
+   ],
+   "live_sha256": "1d7da62d0dd68c2a146bfbf622cdef808ea8726e4b7371f42ca4e74f98648cf4",
+   "status": "closed",
+   "incoming": [],
+   "service": false,
+   "boundary_views": [
+    {
+     "pc": "0x7168d5",
+     "target": "0x6f2650",
+     "status": "summarized",
+     "push": [
+      "0x6f2672"
+     ],
+     "kill": [
+      "0x6f2673"
+     ]
+    },
+    {
+     "pc": "0x71690c",
+     "target": "0x6ec9b0",
+     "status": "summarized",
+     "push": [
+      "0x6ec9b0"
+     ],
+     "kill": [
+      "0x6ec9b1"
+     ]
+    },
+    {
+     "pc": "0x716923",
+     "target": "0x6f2810",
+     "status": "summarized"
+    },
+    {
+     "pc": "0x71694a",
+     "target": null,
+     "status": "indirect"
+    }
+   ]
+  },
+  {
+   "owner": "0x72fd50",
+   "load": "0x72fdad",
+   "bytes": "8b1db0468a00",
+   "ir": [
+    [
+     "COPY",
+     [
+      "register",
+      12,
+      4
+     ],
+     [
+      [
+       "ram",
+       9062064,
+       4
+      ]
+     ]
+    ]
+   ],
+   "register": "EBX",
+   "reg_offset": 12,
+   "slot": "0x8a46b0",
+   "import": "MSVCR80.dll!strchr",
+   "uses": [
+    {
+     "pc": "0x72fdc3",
+     "bytes": "ffd3"
+    }
+   ],
+   "conditional": [
+    [
+     "0x72fdd4",
+     "crosses-unreviewed-call"
+    ]
+   ],
+   "escapes": [],
+   "boundaries": [],
+   "kills": [
+    "0x72fdfa"
+   ],
+   "live": [
+    "0x72fdb3",
+    "0x72fdb6",
+    "0x72fdba",
+    "0x72fdbc",
+    "0x72fdbd",
+    "0x72fdc0",
+    "0x72fdc3",
+    "0x72fdc5",
+    "0x72fdc7",
+    "0x72fdc9",
+    "0x72fdcb",
+    "0x72fdcd",
+    "0x72fdce",
+    "0x72fdd1",
+    "0x72fdd4",
+    "0x72fdd6",
+    "0x72fdd9",
+    "0x72fddb",
+    "0x72fddd",
+    "0x72fddf",
+    "0x72fde2",
+    "0x72fde5",
+    "0x72fde8",
+    "0x72fdef",
+    "0x72fdf2",
+    "0x72fdf3",
+    "0x72fdfa"
+   ],
+   "live_sha256": "d5a4b0ae2ae8724a2aaaebca7c780c0a5bf6afbdba7664a7c3d42ddb9f576a46",
+   "status": "refuse",
+   "reason": "argument-overwrite",
+   "incoming": [],
+   "service": false,
+   "boundary_views": []
+  },
+  {
+   "owner": "0x72fe10",
+   "load": "0x72fe4a",
+   "bytes": "8b2db0468a00",
+   "ir": [
+    [
+     "COPY",
+     [
+      "register",
+      20,
+      4
+     ],
+     [
+      [
+       "ram",
+       9062064,
+       4
+      ]
+     ]
+    ]
+   ],
+   "register": "EBP",
+   "reg_offset": 20,
+   "slot": "0x8a46b0",
+   "import": "MSVCR80.dll!strchr",
+   "uses": [
+    {
+     "pc": "0x72fe53",
+     "bytes": "ffd5",
+     "ir": [
+      [
+       "COPY",
+       [
+        "unique",
+        388864,
+        4
+       ],
+       [
+        [
+         "register",
+         20,
+         4
+        ]
+       ]
+      ],
+      [
+       "INT_SUB",
+       [
+        "register",
+        16,
+        4
+       ],
+       [
+        [
+         "register",
+         16,
+         4
+        ],
+        [
+         "const",
+         4,
+         4
+        ]
+       ]
+      ],
+      [
+       "STORE",
+       null,
+       [
+        [
+         "const",
+         417,
+         8
+        ],
+        [
+         "register",
+         16,
+         4
+        ],
+        [
+         "const",
+         7536213,
+         4
+        ]
+       ]
+      ],
+      [
+       "CALLIND",
+       null,
+       [
+        [
+         "unique",
+         388864,
+         4
+        ]
+       ]
+      ]
+     ],
+     "arguments": [
+      {
+       "pc": "0x72fe52",
+       "bytes": "56",
+       "source": [
+        "register",
+        24,
+        4
+       ]
+      },
+      {
+       "pc": "0x72fe50",
+       "bytes": "6a55",
+       "source": [
+        "const",
+        85,
+        4
+       ]
+      }
+     ],
+     "cleanup": "0x72fe55"
+    }
+   ],
+   "conditional": [
+    [
+     "0x72fea7",
+     "crosses-unreviewed-call"
+    ]
+   ],
+   "escapes": [],
+   "boundaries": [
+    "0x72fe70",
+    "0x72fe9c",
+    "0x72fec9",
+    "0x72fee3",
+    "0x72ff0e"
+   ],
+   "kills": [
+    "0x72fed1",
+    "0x72feeb",
+    "0x72ff16"
+   ],
+   "live": [
+    "0x72fe50",
+    "0x72fe52",
+    "0x72fe53",
+    "0x72fe55",
+    "0x72fe58",
+    "0x72fe5a",
+    "0x72fe60",
+    "0x72fe66",
+    "0x72fe68",
+    "0x72fe6a",
+    "0x72fe6b",
+    "0x72fe6e",
+    "0x72fe6f",
+    "0x72fe70",
+    "0x72fe72",
+    "0x72fe74",
+    "0x72fe77",
+    "0x72fe79",
+    "0x72fe7b",
+    "0x72fe7d",
+    "0x72fe7f",
+    "0x72fe81",
+    "0x72fe83",
+    "0x72fe85",
+    "0x72fe88",
+    "0x72fe8a",
+    "0x72fe8d",
+    "0x72fe8f",
+    "0x72fe91",
+    "0x72fe93",
+    "0x72fe96",
+    "0x72fe97",
+    "0x72fe9a",
+    "0x72fe9b",
+    "0x72fe9c",
+    "0x72fe9e",
+    "0x72fea1",
+    "0x72fea4",
+    "0x72fea6",
+    "0x72fea7",
+    "0x72fea9",
+    "0x72feac",
+    "0x72feae",
+    "0x72feb0",
+    "0x72feb2",
+    "0x72feb5",
+    "0x72feb7",
+    "0x72feba",
+    "0x72febc",
+    "0x72febe",
+    "0x72fec0",
+    "0x72fec1",
+    "0x72fec4",
+    "0x72fec5",
+    "0x72fec8",
+    "0x72fec9",
+    "0x72fecb",
+    "0x72fece",
+    "0x72fed1",
+    "0x72fed8",
+    "0x72fedd",
+    "0x72fee2",
+    "0x72fee3",
+    "0x72fee8",
+    "0x72feeb",
+    "0x72fef3",
+    "0x72fef5",
+    "0x72fef7",
+    "0x72fef9",
+    "0x72fefb",
+    "0x72fefd",
+    "0x72feff",
+    "0x72ff01",
+    "0x72ff07",
+    "0x72ff08",
+    "0x72ff0d",
+    "0x72ff0e",
+    "0x72ff13",
+    "0x72ff16"
+   ],
+   "live_sha256": "76aa7c65b0707fbd557e778ec2037e56db40f502ccc185b286f7553ad2f140c5",
+   "status": "closed",
+   "incoming": [],
+   "service": false,
+   "boundary_views": [
+    {
+     "pc": "0x72fe70",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x72fe9c",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x72fec9",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x72fee3",
+     "target": "0x6e15d0",
+     "status": "summarized"
+    },
+    {
+     "pc": "0x72ff0e",
+     "target": "0x6e15d0",
+     "status": "summarized"
+    }
+   ]
+  },
+  {
+   "owner": "0x72fe10",
+   "load": "0x72fe60",
+   "bytes": "8b1d90458a00",
+   "ir": [
+    [
+     "COPY",
+     [
+      "register",
+      12,
+      4
+     ],
+     [
+      [
+       "ram",
+       9061776,
+       4
+      ]
+     ]
+    ]
+   ],
+   "register": "EBX",
+   "reg_offset": 12,
+   "slot": "0x8a4590",
+   "import": "MSVCR80.dll!memmove",
+   "uses": [
+    {
+     "pc": "0x72fe70",
+     "bytes": "ffd3",
+     "ir": [
+      [
+       "COPY",
+       [
+        "unique",
+        388864,
+        4
+       ],
+       [
+        [
+         "register",
+         12,
+         4
+        ]
+       ]
+      ],
+      [
+       "INT_SUB",
+       [
+        "register",
+        16,
+        4
+       ],
+       [
+        [
+         "register",
+         16,
+         4
+        ],
+        [
+         "const",
+         4,
+         4
+        ]
+       ]
+      ],
+      [
+       "STORE",
+       null,
+       [
+        [
+         "const",
+         417,
+         8
+        ],
+        [
+         "register",
+         16,
+         4
+        ],
+        [
+         "const",
+         7536242,
+         4
+        ]
+       ]
+      ],
+      [
+       "CALLIND",
+       null,
+       [
+        [
+         "unique",
+         388864,
+         4
+        ]
+       ]
+      ]
+     ],
+     "arguments": [
+      {
+       "pc": "0x72fe6f",
+       "bytes": "50",
+       "source": [
+        "register",
+        0,
+        4
+       ]
+      },
+      {
+       "pc": "0x72fe6e",
+       "bytes": "51",
+       "source": [
+        "register",
+        4,
+        4
+       ]
+      },
+      {
+       "pc": "0x72fe6a",
+       "bytes": "57",
+       "source": [
+        "register",
+        28,
+        4
+       ]
+      }
+     ],
+     "cleanup": "0x72fe74"
+    },
+    {
+     "pc": "0x72fe9c",
+     "bytes": "ffd3",
+     "ir": [
+      [
+       "COPY",
+       [
+        "unique",
+        388864,
+        4
+       ],
+       [
+        [
+         "register",
+         12,
+         4
+        ]
+       ]
+      ],
+      [
+       "INT_SUB",
+       [
+        "register",
+        16,
+        4
+       ],
+       [
+        [
+         "register",
+         16,
+         4
+        ],
+        [
+         "const",
+         4,
+         4
+        ]
+       ]
+      ],
+      [
+       "STORE",
+       null,
+       [
+        [
+         "const",
+         417,
+         8
+        ],
+        [
+         "register",
+         16,
+         4
+        ],
+        [
+         "const",
+         7536286,
+         4
+        ]
+       ]
+      ],
+      [
+       "CALLIND",
+       null,
+       [
+        [
+         "unique",
+         388864,
+         4
+        ]
+       ]
+      ]
+     ],
+     "arguments": [
+      {
+       "pc": "0x72fe9b",
+       "bytes": "52",
+       "source": [
+        "register",
+        8,
+        4
+       ]
+      },
+      {
+       "pc": "0x72fe9a",
+       "bytes": "56",
+       "source": [
+        "register",
+        24,
+        4
+       ]
+      },
+      {
+       "pc": "0x72fe96",
+       "bytes": "50",
+       "source": [
+        "register",
+        0,
+        4
+       ]
+      }
+     ],
+     "cleanup": "0x72fe9e"
+    }
+   ],
+   "conditional": [
+    [
+     "0x72fec9",
+     "crosses-unreviewed-call"
+    ]
+   ],
+   "escapes": [],
+   "boundaries": [
+    "0x72fea7",
+    "0x72fee3"
+   ],
+   "kills": [
+    "0x72fed2",
+    "0x72feec"
+   ],
+   "live": [
+    "0x72fe66",
+    "0x72fe68",
+    "0x72fe6a",
+    "0x72fe6b",
+    "0x72fe6e",
+    "0x72fe6f",
+    "0x72fe70",
+    "0x72fe72",
+    "0x72fe74",
+    "0x72fe77",
+    "0x72fe79",
+    "0x72fe7b",
+    "0x72fe7d",
+    "0x72fe7f",
+    "0x72fe81",
+    "0x72fe83",
+    "0x72fe85",
+    "0x72fe88",
+    "0x72fe8a",
+    "0x72fe8d",
+    "0x72fe8f",
+    "0x72fe91",
+    "0x72fe93",
+    "0x72fe96",
+    "0x72fe97",
+    "0x72fe9a",
+    "0x72fe9b",
+    "0x72fe9c",
+    "0x72fe9e",
+    "0x72fea1",
+    "0x72fea4",
+    "0x72fea6",
+    "0x72fea7",
+    "0x72fea9",
+    "0x72feac",
+    "0x72feae",
+    "0x72feb0",
+    "0x72feb2",
+    "0x72feb5",
+    "0x72feb7",
+    "0x72feba",
+    "0x72febc",
+    "0x72febe",
+    "0x72fec0",
+    "0x72fec1",
+    "0x72fec4",
+    "0x72fec5",
+    "0x72fec8",
+    "0x72fec9",
+    "0x72fecb",
+    "0x72fece",
+    "0x72fed1",
+    "0x72fed2",
+    "0x72fed8",
+    "0x72fedd",
+    "0x72fee2",
+    "0x72fee3",
+    "0x72fee8",
+    "0x72feeb",
+    "0x72feec"
+   ],
+   "live_sha256": "d692e8c6f6c7120f10bac743c23e1aafd40886370de2929f826e4e27593eab92",
+   "status": "grant",
+   "incoming": [],
+   "service": true,
+   "boundary_views": [
+    {
+     "pc": "0x72fea7",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x72fee3",
+     "target": "0x6e15d0",
+     "status": "summarized"
+    }
+   ]
+  },
+  {
+   "owner": "0x749e90",
+   "load": "0x749f00",
+   "bytes": "8b35b0468a00",
+   "ir": [
+    [
+     "COPY",
+     [
+      "register",
+      24,
+      4
+     ],
+     [
+      [
+       "ram",
+       9062064,
+       4
+      ]
+     ]
+    ]
+   ],
+   "register": "ESI",
+   "reg_offset": 24,
+   "slot": "0x8a46b0",
+   "import": "MSVCR80.dll!strchr",
+   "uses": [
+    {
+     "pc": "0x749f09",
+     "bytes": "ffd6",
+     "ir": [
+      [
+       "COPY",
+       [
+        "unique",
+        388864,
+        4
+       ],
+       [
+        [
+         "register",
+         24,
+         4
+        ]
+       ]
+      ],
+      [
+       "INT_SUB",
+       [
+        "register",
+        16,
+        4
+       ],
+       [
+        [
+         "register",
+         16,
+         4
+        ],
+        [
+         "const",
+         4,
+         4
+        ]
+       ]
+      ],
+      [
+       "STORE",
+       null,
+       [
+        [
+         "const",
+         417,
+         8
+        ],
+        [
+         "register",
+         16,
+         4
+        ],
+        [
+         "const",
+         7642891,
+         4
+        ]
+       ]
+      ],
+      [
+       "CALLIND",
+       null,
+       [
+        [
+         "unique",
+         388864,
+         4
+        ]
+       ]
+      ]
+     ],
+     "arguments": [
+      {
+       "pc": "0x749f08",
+       "bytes": "53",
+       "source": [
+        "register",
+        12,
+        4
+       ]
+      },
+      {
+       "pc": "0x749f06",
+       "bytes": "6a5c",
+       "source": [
+        "const",
+        92,
+        4
+       ]
+      }
+     ],
+     "cleanup": "0x749f0b"
+    }
+   ],
+   "conditional": [
+    [
+     "0x749f19",
+     "crosses-unreviewed-call"
+    ],
+    [
+     "0x749f33",
+     "mixed-definitions"
+    ]
+   ],
+   "escapes": [],
+   "boundaries": [
+    "0x749f70",
+    "0x749f7f",
+    "0x749f8a",
+    "0x749fd2"
+   ],
+   "kills": [
+    "0x749f3e",
+    "0x749f9f",
+    "0x749fb3",
+    "0x749fba",
+    "0x749fdc"
+   ],
+   "live": [
+    "0x749f06",
+    "0x749f08",
+    "0x749f09",
+    "0x749f0b",
+    "0x749f0e",
+    "0x749f10",
+    "0x749f16",
+    "0x749f18",
+    "0x749f19",
+    "0x749f1b",
+    "0x749f1e",
+    "0x749f20",
+    "0x749f26",
+    "0x749f28",
+    "0x749f2e",
+    "0x749f2f",
+    "0x749f30",
+    "0x749f32",
+    "0x749f33",
+    "0x749f35",
+    "0x749f37",
+    "0x749f3a",
+    "0x749f3c",
+    "0x749f3e",
+    "0x749f65",
+    "0x749f6a",
+    "0x749f6b",
+    "0x749f70",
+    "0x749f76",
+    "0x749f79",
+    "0x749f7a",
+    "0x749f7f",
+    "0x749f84",
+    "0x749f88",
+    "0x749f89",
+    "0x749f8a",
+    "0x749f90",
+    "0x749f93",
+    "0x749f95",
+    "0x749f97",
+    "0x749f99",
+    "0x749f9b",
+    "0x749f9f",
+    "0x749faa",
+    "0x749fb1",
+    "0x749fb2",
+    "0x749fb3",
+    "0x749fb9",
+    "0x749fba",
+    "0x749fc7",
+    "0x749fcc",
+    "0x749fcd",
+    "0x749fd2",
+    "0x749fd8",
+    "0x749fdb",
+    "0x749fdc"
+   ],
+   "live_sha256": "733e9d20831b4c7703e49adb36e52fdfcb1fefac121ddcd9f4bd6e97b7f4045a",
+   "status": "closed",
+   "incoming": [],
+   "service": false,
+   "boundary_views": [
+    {
+     "pc": "0x749f70",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x749f7f",
+     "target": "0x749a00",
+     "status": "summarized",
+     "push": [
+      "0x749a0a"
+     ],
+     "kill": [
+      "0x749a12",
+      "0x749a16"
+     ]
+    },
+    {
+     "pc": "0x749f8a",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x749fd2",
+     "target": null,
+     "status": "indirect"
+    }
+   ]
+  },
+  {
+   "owner": "0x749e90",
+   "load": "0x749f9f",
+   "bytes": "8b35b0468a00",
+   "ir": [
+    [
+     "COPY",
+     [
+      "register",
+      24,
+      4
+     ],
+     [
+      [
+       "ram",
+       9062064,
+       4
+      ]
+     ]
+    ]
+   ],
+   "register": "ESI",
+   "reg_offset": 24,
+   "slot": "0x8a46b0",
+   "import": "MSVCR80.dll!strchr",
+   "uses": [],
+   "conditional": [
+    [
+     "0x749f33",
+     "mixed-definitions"
+    ]
+   ],
+   "escapes": [],
+   "boundaries": [
+    "0x749f70",
+    "0x749f7f",
+    "0x749f8a"
+   ],
+   "kills": [
+    "0x749f3e",
+    "0x749f9f",
+    "0x749fb3"
+   ],
+   "live": [
+    "0x749f30",
+    "0x749f32",
+    "0x749f33",
+    "0x749f35",
+    "0x749f37",
+    "0x749f3a",
+    "0x749f3c",
+    "0x749f3e",
+    "0x749f65",
+    "0x749f6a",
+    "0x749f6b",
+    "0x749f70",
+    "0x749f76",
+    "0x749f79",
+    "0x749f7a",
+    "0x749f7f",
+    "0x749f84",
+    "0x749f88",
+    "0x749f89",
+    "0x749f8a",
+    "0x749f90",
+    "0x749f93",
+    "0x749f95",
+    "0x749f97",
+    "0x749f99",
+    "0x749f9b",
+    "0x749f9f",
+    "0x749fa5",
+    "0x749fa8",
+    "0x749faa",
+    "0x749fb1",
+    "0x749fb2",
+    "0x749fb3"
+   ],
+   "live_sha256": "d0272a0b9e5243585d50541cb63840e7d3e4e8cd6b163a8c33d9a74c48bbd9f1",
+   "status": "refuse",
+   "reason": "no-closed-use",
+   "incoming": [],
+   "service": false,
+   "boundary_views": [
+    {
+     "pc": "0x749f70",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x749f7f",
+     "target": "0x749a00",
+     "status": "summarized",
+     "push": [
+      "0x749a0a"
+     ],
+     "kill": [
+      "0x749a12",
+      "0x749a16"
+     ]
+    },
+    {
+     "pc": "0x749f8a",
+     "target": null,
+     "status": "indirect"
+    }
+   ]
+  },
+  {
+   "owner": "0x749ff0",
+   "load": "0x74a312",
+   "bytes": "8b1db0468a00",
+   "ir": [
+    [
+     "COPY",
+     [
+      "register",
+      12,
+      4
+     ],
+     [
+      [
+       "ram",
+       9062064,
+       4
+      ]
+     ]
+    ]
+   ],
+   "register": "EBX",
+   "reg_offset": 12,
+   "slot": "0x8a46b0",
+   "import": "MSVCR80.dll!strchr",
+   "uses": [
+    {
+     "pc": "0x74a32f",
+     "bytes": "ffd3",
+     "ir": [
+      [
+       "COPY",
+       [
+        "unique",
+        388864,
+        4
+       ],
+       [
+        [
+         "register",
+         12,
+         4
+        ]
+       ]
+      ],
+      [
+       "INT_SUB",
+       [
+        "register",
+        16,
+        4
+       ],
+       [
+        [
+         "register",
+         16,
+         4
+        ],
+        [
+         "const",
+         4,
+         4
+        ]
+       ]
+      ],
+      [
+       "STORE",
+       null,
+       [
+        [
+         "const",
+         417,
+         8
+        ],
+        [
+         "register",
+         16,
+         4
+        ],
+        [
+         "const",
+         7643953,
+         4
+        ]
+       ]
+      ],
+      [
+       "CALLIND",
+       null,
+       [
+        [
+         "unique",
+         388864,
+         4
+        ]
+       ]
+      ]
+     ],
+     "arguments": [
+      {
+       "pc": "0x74a32e",
+       "bytes": "55",
+       "source": [
+        "register",
+        20,
+        4
+       ]
+      },
+      {
+       "pc": "0x74a32c",
+       "bytes": "6a00",
+       "source": [
+        "const",
+        0,
+        4
+       ]
+      }
+     ],
+     "cleanup": "0x74a333"
+    }
+   ],
+   "conditional": [
+    [
+     "0x74a363",
+     "crosses-unreviewed-call"
+    ],
+    [
+     "0x74a394",
+     "crosses-unreviewed-call"
+    ],
+    [
+     "0x74a3c2",
+     "crosses-unreviewed-call"
+    ],
+    [
+     "0x74a3f7",
+     "crosses-unreviewed-call"
+    ],
+    [
+     "0x74a4b6",
+     "mixed-definitions"
+    ]
+   ],
+   "escapes": [],
+   "boundaries": [
+    "0x74a3a0",
+    "0x74a3ce",
+    "0x74a413"
+   ],
+   "kills": [
+    "0x74a2fd",
+    "0x74a419",
+    "0x74a4cb"
+   ],
+   "live": [
+    "0x74a2f3",
+    "0x74a2fa",
+    "0x74a2fb",
+    "0x74a2fc",
+    "0x74a2fd",
+    "0x74a318",
+    "0x74a31a",
+    "0x74a31c",
+    "0x74a31e",
+    "0x74a320",
+    "0x74a322",
+    "0x74a325",
+    "0x74a328",
+    "0x74a32a",
+    "0x74a32c",
+    "0x74a32e",
+    "0x74a32f",
+    "0x74a331",
+    "0x74a333",
+    "0x74a336",
+    "0x74a33a",
+    "0x74a33d",
+    "0x74a345",
+    "0x74a347",
+    "0x74a34e",
+    "0x74a350",
+    "0x74a352",
+    "0x74a354",
+    "0x74a356",
+    "0x74a359",
+    "0x74a35c",
+    "0x74a35e",
+    "0x74a360",
+    "0x74a362",
+    "0x74a363",
+    "0x74a365",
+    "0x74a367",
+    "0x74a36a",
+    "0x74a36e",
+    "0x74a371",
+    "0x74a375",
+    "0x74a377",
+    "0x74a37d",
+    "0x74a37f",
+    "0x74a381",
+    "0x74a383",
+    "0x74a385",
+    "0x74a387",
+    "0x74a38a",
+    "0x74a38d",
+    "0x74a38f",
+    "0x74a391",
+    "0x74a393",
+    "0x74a394",
+    "0x74a396",
+    "0x74a398",
+    "0x74a39c",
+    "0x74a39d",
+    "0x74a3a0",
+    "0x74a3a2",
+    "0x74a3a5",
+    "0x74a3a9",
+    "0x74a3ab",
+    "0x74a3ad",
+    "0x74a3af",
+    "0x74a3b1",
+    "0x74a3b3",
+    "0x74a3b5",
+    "0x74a3b8",
+    "0x74a3bb",
+    "0x74a3bd",
+    "0x74a3bf",
+    "0x74a3c1",
+    "0x74a3c2",
+    "0x74a3c4",
+    "0x74a3c6",
+    "0x74a3ca",
+    "0x74a3cb",
+    "0x74a3ce",
+    "0x74a3d0",
+    "0x74a3d3",
+    "0x74a3d8",
+    "0x74a3da",
+    "0x74a3df",
+    "0x74a3e5",
+    "0x74a3ea",
+    "0x74a3ef",
+    "0x74a3f1",
+    "0x74a3f3",
+    "0x74a3f5",
+    "0x74a3f6",
+    "0x74a3f7",
+    "0x74a3f9",
+    "0x74a3fc",
+    "0x74a3fe",
+    "0x74a403",
+    "0x74a408",
+    "0x74a410",
+    "0x74a412",
+    "0x74a413",
+    "0x74a419",
+    "0x74a496",
+    "0x74a49a",
+    "0x74a49d",
+    "0x74a4a1",
+    "0x74a4a3",
+    "0x74a4a5",
+    "0x74a4a7",
+    "0x74a4a9",
+    "0x74a4ac",
+    "0x74a4af",
+    "0x74a4b1",
+    "0x74a4b3",
+    "0x74a4b5",
+    "0x74a4b6",
+    "0x74a4b8",
+    "0x74a4bb",
+    "0x74a4be",
+    "0x74a4c5",
+    "0x74a4cb"
+   ],
+   "live_sha256": "fa57300a4266d79cfe18526b3de663c960c68e29a0a0544750037563363e7666",
+   "status": "closed",
+   "incoming": [],
+   "service": false,
+   "boundary_views": [
+    {
+     "pc": "0x74a3a0",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x74a3ce",
+     "target": null,
+     "status": "indirect"
+    },
+    {
+     "pc": "0x74a413",
+     "target": null,
+     "status": "indirect"
+    }
+   ]
+  },
+  {
+   "owner": "0x749ff0",
+   "load": "0x74a490",
+   "bytes": "8b1db0468a00",
+   "ir": [
+    [
+     "COPY",
+     [
+      "register",
+      12,
+      4
+     ],
+     [
+      [
+       "ram",
+       9062064,
+       4
+      ]
+     ]
+    ]
+   ],
+   "register": "EBX",
+   "reg_offset": 12,
+   "slot": "0x8a46b0",
+   "import": "MSVCR80.dll!strchr",
+   "uses": [],
+   "conditional": [
+    [
+     "0x74a4b6",
+     "mixed-definitions"
+    ]
+   ],
+   "escapes": [],
+   "boundaries": [],
+   "kills": [
+    "0x74a2fd",
+    "0x74a4cb"
+   ],
+   "live": [
+    "0x74a2f3",
+    "0x74a2fa",
+    "0x74a2fb",
+    "0x74a2fc",
+    "0x74a2fd",
+    "0x74a496",
+    "0x74a49a",
+    "0x74a49d",
+    "0x74a4a1",
+    "0x74a4a3",
+    "0x74a4a5",
+    "0x74a4a7",
+    "0x74a4a9",
+    "0x74a4ac",
+    "0x74a4af",
+    "0x74a4b1",
+    "0x74a4b3",
+    "0x74a4b5",
+    "0x74a4b6",
+    "0x74a4b8",
+    "0x74a4bb",
+    "0x74a4be",
+    "0x74a4c5",
+    "0x74a4cb"
+   ],
+   "live_sha256": "0b6d32f7ad210feb59367839684c29c249c57a6b9c9ba93d96704d332570d2fa",
+   "status": "refuse",
+   "reason": "no-closed-use",
+   "incoming": [],
+   "service": false,
+   "boundary_views": []
+  },
+  {
+   "owner": "0x753c30",
+   "load": "0x754005",
+   "bytes": "8b3db0468a00",
+   "ir": [
+    [
+     "COPY",
+     [
+      "register",
+      28,
+      4
+     ],
+     [
+      [
+       "ram",
+       9062064,
+       4
+      ]
+     ]
+    ]
+   ],
+   "register": "EDI",
+   "reg_offset": 28,
+   "slot": "0x8a46b0",
+   "import": "MSVCR80.dll!strchr",
+   "uses": [
+    {
+     "pc": "0x75400d",
+     "bytes": "ffd7",
+     "ir": [
+      [
+       "COPY",
+       [
+        "unique",
+        388864,
+        4
+       ],
+       [
+        [
+         "register",
+         28,
+         4
+        ]
+       ]
+      ],
+      [
+       "INT_SUB",
+       [
+        "register",
+        16,
+        4
+       ],
+       [
+        [
+         "register",
+         16,
+         4
+        ],
+        [
+         "const",
+         4,
+         4
+        ]
+       ]
+      ],
+      [
+       "STORE",
+       null,
+       [
+        [
+         "const",
+         417,
+         8
+        ],
+        [
+         "register",
+         16,
+         4
+        ],
+        [
+         "const",
+         7684111,
+         4
+        ]
+       ]
+      ],
+      [
+       "CALLIND",
+       null,
+       [
+        [
+         "unique",
+         388864,
+         4
+        ]
+       ]
+      ]
+     ],
+     "arguments": [
+      {
+       "pc": "0x75400c",
+       "bytes": "51",
+       "source": [
+        "register",
+        4,
+        4
+       ]
+      },
+      {
+       "pc": "0x75400b",
+       "bytes": "53",
+       "source": [
+        "register",
+        12,
+        4
+       ]
+      }
+     ],
+     "cleanup": "0x75400f"
+    }
+   ],
+   "conditional": [
+    [
+     "0x75404d",
+     "crosses-unreviewed-call"
+    ]
+   ],
+   "escapes": [],
+   "boundaries": [],
+   "kills": [
+    "0x754034",
+    "0x75405e"
+   ],
+   "live": [
+    "0x75400b",
+    "0x75400c",
+    "0x75400d",
+    "0x75400f",
+    "0x754012",
+    "0x754014",
+    "0x754016",
+    "0x754019",
+    "0x75401d",
+    "0x75401f",
+    "0x754022",
+    "0x754024",
+    "0x754027",
+    "0x75402e",
+    "0x754034",
+    "0x754047",
+    "0x75404a",
+    "0x75404c",
+    "0x75404d",
+    "0x75404f",
+    "0x754052",
+    "0x754055",
+    "0x754057",
+    "0x75405e"
+   ],
+   "live_sha256": "54e42aa07f086ebe12d24e18d91d134c1e4196353c41e77f7cb54485697c3339",
+   "status": "closed",
+   "incoming": [],
+   "service": false,
+   "boundary_views": []
+  }
+ ],
+ "unresolved": [
+  {
+   "owner": "0x72a740",
+   "reason": "indirect-jump:0x72a846"
+  },
+  {
+   "owner": "0x761b30",
+   "reason": "incoming-control-inside-instruction"
+  },
+  {
+   "owner": "0x77cdf0",
+   "reason": "incoming-control-inside-instruction"
+  }
+ ]
+}

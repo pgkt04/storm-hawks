@@ -1,0 +1,638 @@
+{
+  "authority": "none",
+  "catalog": "d489b379ce00546dae3168bddfa6fcdd0e27c126bc54d7993a03823d9332548d",
+  "counts": {
+    "bind": 3,
+    "branch": 130985,
+    "call": 61384,
+    "data": 1,
+    "initializer": 1,
+    "invoke": 5,
+    "native": 1137408,
+    "ret": 31645,
+    "service": 1916,
+    "stop": 59349
+  },
+  "digests": {
+    "holds.tsv": "db160d60e11035906d5c259022cb969cd76280d218cfe3f998318f3a75ae6c26",
+    "ingress.tsv": "ee30359a8fb9eb94504aa1dbd764b653bcd3e1da024e9f635fa4dab002cc66c6",
+    "matched.tsv": "e20a5c4bee361bc0b0cdcaa0e1915f601ccca1a0991cf0227bd0fa05570e8832",
+    "paths.tsv": "237d7c2ee97533137692c9fe68b3d739b6765283a1547840af1cf1ba65d61143",
+    "physical.tsv": "b196d74894e84ba19dd723b293bd6608bc1ae403a28df895b065a74d07cc5a16",
+    "role_holds.tsv": "d56edf3516615b399ee9f2813c84d71058c697448b4b0b3a9c57792ccb3fefdd"
+  },
+  "eligible": 28,
+  "events": {
+    "dispatch": 2,
+    "entry": 2,
+    "ledger": 1422697,
+    "ledger.resume": 60,
+    "ledger.target": 44,
+    "program.resume": 2,
+    "program.target": 11,
+    "range": 2,
+    "raw.embedded": 11,
+    "raw.head": 44,
+    "raw.resume.embedded": 2,
+    "raw.resume.head": 2,
+    "relative": 358206,
+    "selectors": 920218,
+    "typed": 1422697,
+    "typed.CALL": 12,
+    "typed.CBRANCH": 32,
+    "typed.STORE": 60
+  },
+  "handlers": {
+    "catch": 1457,
+    "fs": 6870,
+    "safe": 6870,
+    "scope": 16,
+    "unwind": 14773
+  },
+  "held": {
+    "0x441cba": [
+      "to:frames",
+      "to:guard-literal",
+      "to:guard-service",
+      "to:prior-alloc",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x492335": [
+      "independent:aligned-volatile"
+    ],
+    "0x4a038f": [
+      "independent:aligned-volatile",
+      "to:prior-alloc"
+    ],
+    "0x4d839f": [
+      "matched:frames",
+      "matched:handlers",
+      "matched:prior-alloc",
+      "matched:registration",
+      "matched:registration-helper",
+      "to:frames",
+      "to:handlers",
+      "to:prior-alloc",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x4d9dd1": [
+      "to:frames",
+      "to:handlers",
+      "to:prior-alloc",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x504113": [
+      "to:prior-alloc"
+    ],
+    "0x52b0b2": [
+      "independent:aligned-volatile"
+    ],
+    "0x52d084": [
+      "independent:aligned-volatile",
+      "to:guard-literal",
+      "to:guard-service",
+      "to:old-refusal",
+      "to:prior-alloc"
+    ],
+    "0x5304cd": [
+      "matched:frames",
+      "matched:guard-literal",
+      "matched:guard-service",
+      "matched:old-refusal",
+      "matched:prior-alloc",
+      "matched:registration",
+      "matched:registration-helper",
+      "to:guard-literal",
+      "to:guard-service",
+      "to:prior-alloc"
+    ],
+    "0x535c8d": [
+      "independent:aligned-volatile"
+    ],
+    "0x55d400": [
+      "independent:aligned-volatile",
+      "to:guard-literal",
+      "to:guard-service",
+      "to:prior-alloc"
+    ],
+    "0x5741be": [
+      "matched:frames",
+      "matched:guard-literal",
+      "matched:guard-service",
+      "matched:handlers",
+      "matched:old-refusal",
+      "matched:prior-alloc",
+      "matched:registration",
+      "matched:registration-helper",
+      "to:guard-literal",
+      "to:guard-service",
+      "to:prior-alloc"
+    ],
+    "0x5ed30c": [
+      "matched:guard-literal",
+      "matched:guard-service",
+      "matched:old-refusal",
+      "matched:prior-alloc"
+    ],
+    "0x6038f2": [
+      "independent:aligned-volatile",
+      "to:frames",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x6082f7": [
+      "independent:aligned-volatile",
+      "to:guard-literal",
+      "to:guard-service",
+      "to:prior-alloc"
+    ],
+    "0x668b83": [
+      "independent:aligned-volatile"
+    ],
+    "0x69f77c": [
+      "to:frames",
+      "to:guard-literal",
+      "to:guard-service",
+      "to:old-refusal",
+      "to:prior-alloc",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x6b8707": [
+      "independent:aligned-volatile"
+    ],
+    "0x6d2bd8": [
+      "to:frames",
+      "to:guard-literal",
+      "to:guard-service",
+      "to:old-refusal",
+      "to:prior-alloc",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x6d2c74": [
+      "to:frames",
+      "to:guard-literal",
+      "to:guard-service",
+      "to:old-refusal",
+      "to:prior-alloc",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x6ff015": [
+      "from:script-doc"
+    ],
+    "0x705055": [
+      "from:denied",
+      "from:handlers",
+      "from:script-doc"
+    ],
+    "0x71f8ee": [
+      "matched:script"
+    ],
+    "0x753dc3": [
+      "independent:plain-matched-volatile"
+    ],
+    "0x7e60f5": [
+      "independent:aligned-volatile",
+      "to:frames",
+      "to:guard-literal",
+      "to:guard-service",
+      "to:old-refusal",
+      "to:prior-alloc",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x7f9295": [
+      "independent:aligned-volatile",
+      "to:frames",
+      "to:guard-literal",
+      "to:guard-service",
+      "to:old-refusal",
+      "to:prior-alloc",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x822cca": [
+      "independent:aligned-volatile"
+    ]
+  },
+  "image": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "index": "69af891e205bd663a8fb76f0f3d777b22e8b849d3bfa74ea6b9f20834d7edff4",
+  "listing": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+  "local": 55,
+  "owners": "42998fd3f741f6bf46bfbaa357699abaa569f3b851b399992d660914f93b9226",
+  "physical": 204,
+  "policy": "9b0cd8fb2deb2e2ca2c9b75de64826c1306bded8fe12b07887fd9a8df99711dc",
+  "profile": {
+    "activation": {
+      "from_projected": [
+        1398,
+        0
+      ],
+      "from_stopped": [
+        1398,
+        0
+      ],
+      "owners": 5,
+      "sites": 5,
+      "to_projected": [
+        45,
+        0
+      ],
+      "to_stopped": [
+        45,
+        0
+      ]
+    },
+    "bind": {
+      "owners": 3,
+      "sites": 3,
+      "to_projected": [
+        968,
+        0
+      ],
+      "to_stopped": [
+        968,
+        0
+      ]
+    },
+    "data": {
+      "owners": 1,
+      "sites": 1,
+      "to_projected": [
+        67,
+        0
+      ],
+      "to_stopped": [
+        67,
+        0
+      ]
+    },
+    "denied": {
+      "from_projected": [
+        17925,
+        1
+      ],
+      "from_stopped": [
+        17903,
+        1
+      ],
+      "owners": 26,
+      "sites": 26,
+      "to_projected": [
+        2683,
+        0
+      ],
+      "to_stopped": [
+        2683,
+        0
+      ]
+    },
+    "detached": {
+      "from_projected": [
+        60405,
+        1
+      ],
+      "from_stopped": [
+        59915,
+        1
+      ],
+      "owners": 1301,
+      "sites": 1301,
+      "to_projected": [
+        1301,
+        0
+      ],
+      "to_stopped": [
+        1301,
+        0
+      ]
+    },
+    "evidence": {
+      "owners": 56,
+      "sites": 120,
+      "to_projected": [
+        5227,
+        0
+      ],
+      "to_stopped": [
+        5227,
+        0
+      ]
+    },
+    "exit": {
+      "from_projected": [
+        20950,
+        0
+      ],
+      "from_stopped": [
+        20950,
+        0
+      ],
+      "owners": 816,
+      "sites": 1080,
+      "to_projected": [
+        1080,
+        0
+      ],
+      "to_stopped": [
+        1080,
+        0
+      ]
+    },
+    "frames": {
+      "from_projected": [
+        652,
+        0
+      ],
+      "from_stopped": [
+        652,
+        0
+      ],
+      "owners": 10,
+      "sites": 20,
+      "to_projected": [
+        69083,
+        10
+      ],
+      "to_stopped": [
+        68801,
+        10
+      ]
+    },
+    "guard-literal": {
+      "owners": 322,
+      "sites": 381,
+      "to_projected": [
+        146049,
+        11
+      ],
+      "to_stopped": [
+        140945,
+        11
+      ]
+    },
+    "guard-service": {
+      "owners": 6,
+      "sites": 11,
+      "to_projected": [
+        139841,
+        11
+      ],
+      "to_stopped": [
+        134669,
+        11
+      ]
+    },
+    "handlers": {
+      "from_projected": [
+        112431,
+        1
+      ],
+      "from_stopped": [
+        112409,
+        1
+      ],
+      "owners": 16234,
+      "sites": 23116,
+      "to_projected": [
+        25640,
+        2
+      ],
+      "to_stopped": [
+        25634,
+        2
+      ]
+    },
+    "initializer": {
+      "owners": 1,
+      "sites": 1,
+      "to_projected": [
+        41,
+        0
+      ],
+      "to_stopped": [
+        41,
+        0
+      ]
+    },
+    "installer": {
+      "owners": 6866,
+      "sites": 6870
+    },
+    "invoke": {
+      "owners": 3,
+      "sites": 5,
+      "to_projected": [
+        1001,
+        0
+      ],
+      "to_stopped": [
+        1001,
+        0
+      ]
+    },
+    "old-refusal": {
+      "owners": 16,
+      "sites": 21,
+      "to_projected": [
+        45443,
+        6
+      ],
+      "to_stopped": [
+        43643,
+        6
+      ]
+    },
+    "paired": {
+      "from_projected": [
+        27508,
+        0
+      ],
+      "from_stopped": [
+        27508,
+        0
+      ],
+      "owners": 292,
+      "sites": 292,
+      "to_projected": [
+        438,
+        0
+      ],
+      "to_stopped": [
+        438,
+        0
+      ]
+    },
+    "policy": {
+      "owners": 25,
+      "sites": 39,
+      "to_projected": [
+        5122,
+        0
+      ],
+      "to_stopped": [
+        5122,
+        0
+      ]
+    },
+    "prior-alloc": {
+      "owners": 755,
+      "sites": 992,
+      "to_projected": [
+        200699,
+        15
+      ],
+      "to_stopped": [
+        199385,
+        15
+      ]
+    },
+    "registration": {
+      "owners": 1049,
+      "sites": 1084,
+      "to_projected": [
+        66625,
+        10
+      ],
+      "to_stopped": [
+        66343,
+        10
+      ]
+    },
+    "registration-helper": {
+      "from_projected": [
+        34,
+        0
+      ],
+      "from_stopped": [
+        34,
+        0
+      ],
+      "owners": 2,
+      "sites": 2,
+      "to_projected": [
+        66628,
+        10
+      ],
+      "to_stopped": [
+        66346,
+        10
+      ]
+    },
+    "release": {
+      "owners": 10,
+      "sites": 10,
+      "to_projected": [
+        5692,
+        0
+      ],
+      "to_stopped": [
+        5692,
+        0
+      ]
+    },
+    "release-collar": {
+      "owners": 7,
+      "sites": 217,
+      "to_projected": [
+        4725,
+        0
+      ],
+      "to_stopped": [
+        4725,
+        0
+      ]
+    },
+    "retained-import": {
+      "owners": 376,
+      "sites": 527,
+      "to_projected": [
+        226434,
+        34
+      ],
+      "to_stopped": [
+        226434,
+        34
+      ]
+    },
+    "review": {
+      "from_projected": [
+        5873,
+        0
+      ],
+      "from_stopped": [
+        5873,
+        0
+      ],
+      "owners": 9,
+      "sites": 9
+    },
+    "script": {
+      "from_projected": [
+        300,
+        0
+      ],
+      "from_stopped": [
+        300,
+        0
+      ],
+      "owners": 42,
+      "sites": 42,
+      "to_projected": [
+        2710,
+        0
+      ],
+      "to_stopped": [
+        2710,
+        0
+      ]
+    },
+    "script-doc": {
+      "from_projected": [
+        26044,
+        2
+      ],
+      "from_stopped": [
+        26000,
+        2
+      ],
+      "owners": 202,
+      "sites": 1913,
+      "to_projected": [
+        5987,
+        0
+      ],
+      "to_stopped": [
+        5987,
+        0
+      ]
+    },
+    "service": {
+      "owners": 1402,
+      "sites": 1916
+    }
+  },
+  "program": "7a077c0a28426c49264cb9425807ccbc4afee5ad7c718559e3be13a3f2db41de",
+  "retained": {
+    "import-value:MSVCR80.dll!_aligned_free": 5,
+    "import-value:MSVCR80.dll!_aligned_malloc": 2,
+    "import-value:MSVCR80.dll!_errno": 38,
+    "import-value:MSVCR80.dll!free": 18,
+    "import-value:MSVCR80.dll!malloc": 7,
+    "import:MSVCR80.dll!_aligned_free": 91,
+    "import:MSVCR80.dll!_aligned_malloc": 97,
+    "import:MSVCR80.dll!_errno": 29,
+    "import:MSVCR80.dll!_invalid_parameter_noinfo": 9,
+    "import:MSVCR80.dll!_set_invalid_parameter_handler": 2,
+    "import:MSVCR80.dll!free": 118,
+    "import:MSVCR80.dll!malloc": 85,
+    "import:MSVCR80.dll!realloc": 26
+  },
+  "services": "8e83ac358c3588cfaae8eaf9e264c91e7ad6d45b9a03dafd08b2e3b2ae9eb34d",
+  "sites": "399daf68fc1c7c8110b3120f9edf27bd8423d8f3d0a6bb98172dc4b9e2ae8bbb"
+}

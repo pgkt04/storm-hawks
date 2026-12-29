@@ -1,0 +1,240 @@
+{
+  "status": "matched-closed",
+  "grants": [],
+  "input_sha256": {
+    "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "runs/sho-init-913311e/export/functions.tsv": "d60d2f5078df36870fa1a2d9294481a1f49fd261d4bc41744ba7a2001b9c81b3",
+    "runs/sho-methods-913311e/export/functions.tsv": "6ad64025814a80a6416749c2a557eb5bca113faadf3cdc3f86beab4ae132e759",
+    "runs/sho-effects-913311e/generated/sites.tsv": "62738a69afb48174ea38128af439b2f31772a0d85388d504dbdc72a9817f0ff0",
+    "runs/sho-effects-913311e/generated/services.tsv": "23acc636ef4f8bb6bd51b22aaba709acabd75e35e65f9a0a8a07921a5be6b0f9",
+    "runs/sho-effects-913311e/generated/vfs_bootstrap_catalog.hpp": "8ff4f2cce3c2c678688e9e146d49bcc323541f2d89e4e8e8fe7ace6ad6ca6520"
+  },
+  "windows": {
+    "0x40433d": {
+      "end_exclusive": "0x4043f4",
+      "owner": "0x404190",
+      "ir_sha256": "2bc2ffaaa271f4967f7626306871152e86f32cb508a5baa946b9631a7b2e3fa8",
+      "rows": 50
+    },
+    "0x418e54": {
+      "end_exclusive": "0x418e57",
+      "owner": "0x418d40",
+      "ir_sha256": "31bc5bf4026c3a2e3f086b32323a762a24730618c29a8cae2da3cc9fe9a30926",
+      "rows": 1
+    },
+    "0x419bb0": {
+      "end_exclusive": "0x419c53",
+      "owner": "0x419bb0",
+      "ir_sha256": "0c8884db13e13ca5fcbb900c5ce91980aa0b9bf4b0da4f0d7b706bb0ff7d2457",
+      "rows": 48
+    },
+    "0x419d20": {
+      "end_exclusive": "0x419d29",
+      "owner": "0x419d20",
+      "ir_sha256": "da2dc5108ab7dd6e2618b0e54313dc7db7c79d922862febe3b320c017086b53c",
+      "rows": 4
+    },
+    "0x41a010": {
+      "end_exclusive": "0x41a2c1",
+      "owner": "0x41a010",
+      "ir_sha256": "6fd3de8eb3cdb5e9444711b84655a2526b43c848497a5706f912e209316dc11e",
+      "rows": 201
+    },
+    "0x41a830": {
+      "end_exclusive": "0x41a901",
+      "owner": "0x41a830",
+      "ir_sha256": "bcce8c820667b60b5d548fe80f2d526a9cd915d6f3eb9cd463b325d4a0fd38a1",
+      "rows": 72
+    }
+  },
+  "W12_family_stops_by_reason": {
+    "import-value:MSVCR80.dll!fclose": 10,
+    "import-value:MSVCR80.dll!fopen": 1,
+    "import-value:MSVCR80.dll!fread": 2,
+    "import-value:MSVCR80.dll!fseek": 9,
+    "import-value:MSVCR80.dll!ftell": 1,
+    "import:MSVCR80.dll!fclose": 49,
+    "import:MSVCR80.dll!fopen": 4,
+    "import:MSVCR80.dll!fread": 19,
+    "import:MSVCR80.dll!fseek": 15,
+    "import:MSVCR80.dll!ftell": 7
+  },
+  "outside_direct_targets_into_open_or_read_interior": [],
+  "stream_calls": [
+    {
+      "pc": "0x419c0e",
+      "name": "fopen",
+      "slot": "0x8a4640",
+      "bytes": "ff1540468a00",
+      "owner": "0x419bb0",
+      "resume": "0x419c14",
+      "abi": "cdecl",
+      "args": [
+        "c_str",
+        "rb"
+      ],
+      "callee_pop": 0,
+      "return_slot_minus_P": "0x3c",
+      "cleanup_pc": "0x419c14",
+      "cleanup_bytes": "0x8",
+      "denial": "import:MSVCR80.dll!fopen"
+    },
+    {
+      "pc": "0x41a0e4",
+      "name": "fseek",
+      "slot": "0x8a464c",
+      "bytes": "ffd6",
+      "owner": "0x41a010",
+      "resume": "0x41a0e6",
+      "abi": "cdecl",
+      "args": [
+        "EDI",
+        0,
+        2
+      ],
+      "callee_pop": 0,
+      "return_slot_minus_P": "0x80",
+      "cleanup_pc": "0x41a0fa",
+      "cleanup_bytes": "0x1c",
+      "denial": "not-near-direct-call"
+    },
+    {
+      "pc": "0x41a0e7",
+      "name": "ftell",
+      "slot": "0x8a4610",
+      "bytes": "ff1510468a00",
+      "owner": "0x41a010",
+      "resume": "0x41a0ed",
+      "abi": "cdecl",
+      "args": [
+        "EDI"
+      ],
+      "callee_pop": 0,
+      "return_slot_minus_P": "0x84",
+      "cleanup_pc": "0x41a0fa",
+      "cleanup_bytes": "0x1c",
+      "denial": "import:MSVCR80.dll!ftell"
+    },
+    {
+      "pc": "0x41a0f8",
+      "name": "fseek",
+      "slot": "0x8a464c",
+      "bytes": "ffd6",
+      "owner": "0x41a010",
+      "resume": "0x41a0fa",
+      "abi": "cdecl",
+      "args": [
+        "EDI",
+        0,
+        0
+      ],
+      "callee_pop": 0,
+      "return_slot_minus_P": "0x90",
+      "cleanup_pc": "0x41a0fa",
+      "cleanup_bytes": "0x1c",
+      "denial": "not-near-direct-call"
+    },
+    {
+      "pc": "0x41a115",
+      "name": "fclose",
+      "slot": "0x8a4644",
+      "bytes": "ff1544468a00",
+      "owner": "0x41a010",
+      "resume": "0x41a11b",
+      "abi": "cdecl",
+      "args": [
+        "EDI"
+      ],
+      "callee_pop": 0,
+      "return_slot_minus_P": "0x80",
+      "cleanup_pc": "0x41a122",
+      "cleanup_bytes": "0xc",
+      "denial": "import:MSVCR80.dll!fclose"
+    },
+    {
+      "pc": "0x41a193",
+      "name": "fclose",
+      "slot": "0x8a4644",
+      "bytes": "ff1544468a00",
+      "owner": "0x41a010",
+      "resume": "0x41a199",
+      "abi": "cdecl",
+      "args": [
+        "EDI"
+      ],
+      "callee_pop": 0,
+      "return_slot_minus_P": "0x80",
+      "cleanup_pc": "0x41a1a0",
+      "cleanup_bytes": "0xc",
+      "denial": "import:MSVCR80.dll!fclose"
+    },
+    {
+      "pc": "0x41a23e",
+      "name": "fread",
+      "slot": "0x8a463c",
+      "bytes": "ff153c468a00",
+      "owner": "0x41a010",
+      "resume": "0x41a244",
+      "abi": "cdecl",
+      "args": [
+        "data+EBX",
+        "width",
+        1,
+        "EDI"
+      ],
+      "callee_pop": 0,
+      "return_slot_minus_P": "0x84",
+      "cleanup_pc": "0x41a246",
+      "cleanup_bytes": "0x10",
+      "denial": "import:MSVCR80.dll!fread"
+    },
+    {
+      "pc": "0x41a27a",
+      "name": "fclose",
+      "slot": "0x8a4644",
+      "bytes": "ff1544468a00",
+      "owner": "0x41a010",
+      "resume": "0x41a280",
+      "abi": "cdecl",
+      "args": [
+        "EDI"
+      ],
+      "callee_pop": 0,
+      "return_slot_minus_P": "0x78",
+      "cleanup_pc": "0x41a28e",
+      "cleanup_bytes": "0x4",
+      "denial": "import:MSVCR80.dll!fclose"
+    }
+  ],
+  "binding": {
+    "ESI_definition": "0x41a0d9",
+    "uses": [
+      "0x41a0e4",
+      "0x41a0f8"
+    ],
+    "interposed": "0x41a0e7",
+    "callee_saves_ESI_EDI": [
+      "0x41a840",
+      "0x41a841"
+    ],
+    "positive_branch_replacements": [
+      "0x41a161",
+      "0x41a165"
+    ]
+  },
+  "module_bytes": 281,
+  "first_read_only": [
+    "data",
+    281,
+    1,
+    "EDI"
+  ],
+  "unproven": [
+    "reachability",
+    "dynamic receiver and string",
+    "exact live carrier and frame",
+    "barrier preservation",
+    "guest block origin, nonaliasing and lifetime"
+  ]
+}

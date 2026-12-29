@@ -1,0 +1,21 @@
+--- a/tools/lift/whole/generate.py
++++ b/tools/lift/whole/generate.py
+@@ -40,1 +40,2 @@
+ import import_flow
++import strchr_flow
+@@ -62,2 +63,3 @@
+ STRING_GRANTS = LIBRARIES / 'output/StringSlots/grants.tsv'
++WINDOW_GRANTS = REPO / 'runs/sho-window-contracts-913311e/output/CharFlow/grants.tsv'
+ ALLOCATION_EVIDENCE = LIBRARIES / 'output/HeapReview/evidence.json'
+@@ -533,2 +535,2 @@
+-    tools = [Path(__file__), DIVISION_EVIDENCE, storage_calls.LEDGER,
++    tools = [Path(__file__), DIVISION_EVIDENCE, storage_calls.LEDGER, WINDOW_GRANTS, Path(strchr_flow.__file__),
+              *(Path(m.__file__) for m in modules),
+@@ -606,4 +608,7 @@
+     slots = import_flow.plan((STRING_GRANTS).read_bytes(), STRING_SLOTS_SHA,
+                              image, layout, imports, services)
++    slash = strchr_flow.collect(export, image, layout, imports, denied, WINDOW_GRANTS.read_bytes())
++    require(slots.keys().isdisjoint(slash), 'duplicate sealed service site')
++    slots.update(slash)
+     compiler = Compiler(layout, image, denied, imports, services=services, frames=rules, stubs=stubs,
+                         command=command, slots=slots)

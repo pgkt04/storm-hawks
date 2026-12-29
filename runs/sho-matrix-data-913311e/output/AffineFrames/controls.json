@@ -1,0 +1,52 @@
+{
+  "positive": [
+    "five-byte direct",
+    "typed ESP displacement",
+    "negative frame displacement",
+    "x87 store without pop",
+    "XMM5 low scalar",
+    "owner-only pop",
+    "partial kill plus nested return",
+    "full kill on both arms",
+    "high FLAGS alias",
+    "high x87 status alias",
+    "XMM upper lane self read",
+    "ordered literal selection"
+  ],
+  "refusal": [
+    "moved PC",
+    "wrong target",
+    "typed wrong target",
+    "six-byte resume",
+    "selector mismatch",
+    "jump not call",
+    "output register alias",
+    "stale displacement",
+    "scaled ESP SIB",
+    "wrong frame sign",
+    "input precision",
+    "hidden input selector",
+    "two writes",
+    "missing pop",
+    "wrong scalar address",
+    "wrong source bank",
+    "wider scalar",
+    "store selector",
+    "service bytes instead of owner bytes",
+    "owner operands on plain RET",
+    "swap",
+    "duplicate",
+    "uppercase",
+    "noncanonical padding",
+    "slot substitution",
+    "resume substitution",
+    "missing LF",
+    "CRLF",
+    "role veto",
+    "unsigned alternative"
+  ],
+  "counts": [
+    12,
+    30
+  ]
+}

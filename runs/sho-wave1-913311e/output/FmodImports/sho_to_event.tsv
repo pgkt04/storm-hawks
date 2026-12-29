@@ -1,0 +1,32 @@
+kind	api	phase	slot	arg_bytes	sites	check	note	owners
+import	_FMOD_EventSystem_Create@4	startup	0x8a49f4		0x813d16	resolves by name		0x813bc0
+virtual	init@EventSystem	startup	0x0	20	0x813d2b	pushes match decorated C API size	args (64,0,0,0)	0x813bc0
+virtual	load@EventSystem	startup	0x20	16	0x813315	pushes match decorated C API size	soundMgr/soundbanks; also on demand for project-qualified paths	0x813160
+virtual	setMediaPath@EventSystem	startup	0xc	8	0x8114ab	pushes match decorated C API size	soundMgr/mediapath	0x811410
+virtual	set3DListenerAttributes@EventSystem	frame	0x78	24	0x81162b	pushes match decorated C API size	listener 0	0x811530
+virtual	update@EventSystem	frame	0x8	4	0x8113c9	pushes match decorated C API size		0x8113b0
+import	getInfo@Event	script	0x8a49f8		0x811701;0x814673;0x8148f0;0x814950	resolves by name		0x8116f0;0x814620;0x8148e0;0x814940
+import	getInfo@EventParameter	script	0x8a4a24		0x81661d;0x816832	resolves by name		0x816610;0x816780
+import	getParameter@Event	script	0x8a4a20		0x81536f	resolves by name		0x815320
+import	getParameterByIndex@Event	script	0x8a4a28		0x816692	resolves by name		0x816660
+import	getParentGroup@Event	script	0x8a4a10		0x8146ae	resolves by name		0x814620
+import	getRange@EventParameter	script	0x8a4a2c		0x8167f0	resolves by name		0x816780
+import	getState@Event	script	0x8a4a14		0x814783;0x8149e5	resolves by name		0x814770;0x8149a0
+import	set3DAttributes@Event	script	0x8a49fc		0x811873	resolves by name		0x811830
+import	setCallback@Event	script	0x8a4a08		0x811cad;0x811d0c;0x81225f;0x812317;0x812ac0	resolves by name		0x811c70;0x811cf0;0x812210;0x8122c0;0x812ab0
+import	setValue@EventParameter	script	0x8a4a34		0x81692b	resolves by name		0x8168f0
+import	start@Event	script	0x8a4a38		0x529b5a;0x529f92;0x814133;0x81541b	resolves by name		0x529b40;0x529ee0;0x814120;0x815400
+import	stop@Event	script	0x8a4a0c		0x811d14;0x81472a	resolves by name		0x811cf0;ghidra-gap
+virtual	getCategory@EventSystem	script	0x34	12	0x811677	pushes match decorated C API size	'master'; BigWorld.setMasterVolume	0x811640
+virtual	getEvent@EventGroup	script	0x20	16	0x8135ee	pushes match decorated C API size	mode=0	0x813160
+virtual	getEventByIndex@EventGroup	script	0x24	16	0x8147ca	pushes match decorated C API size	re-acquire a PySound event	0x814770
+virtual	getGroup@EventProject	script	0x8	16	0x813565	pushes match decorated C API size	cacheevents=1, first use of a group	0x813160
+virtual	setVolume@EventCategory	script	0x1c	8	0x8116b3	pushes match decorated C API size	BigWorld.setMasterVolume	0x811640
+import	getValue@EventParameter	engine-only	0x8a4a30		0x816898	resolves by name		0x816880
+import	getVelocity@EventParameter	engine-only	0x8a4a04		0x8169d8	resolves by name		0x8169c0
+import	getVolume@Event	engine-only	0x8a4a18		0x81484b	resolves by name		0x814840
+import	setVelocity@EventParameter	engine-only	0x8a4a00		0x816a4b	resolves by name		0x816a30
+import	setVolume@Event	engine-only	0x8a4a1c		0x81489f	resolves by name		0x814890
+virtual	freeEventData@EventGroup	engine-only	0x8	12	0x813895	manual: two branch-selected slots; 3 pushes on each path by manual review	one site selects load or free	0x813830
+virtual	loadEventData@EventGroup	engine-only	0x4	12	0x813895	manual: two branch-selected slots; 3 pushes on each path by manual review	one site selects load or free	0x813830
+virtual	release@EventProject	shutdown	0x0	4	0x813acb	pushes match decorated C API size	SoundManager destructor	0x813a80

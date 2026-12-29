@@ -1,0 +1,48 @@
+--- a/tools/lift/guest_memory.hpp
++++ b/tools/lift/guest_memory.hpp
+@@ -67,15 +67,14 @@
+         if (rights != Rights::read && rights != Rights::write && rights != Rights::read_write)
+             return reject(bad_rights);
+         if (initial.size() > page_size || first >= limit || limit > page_size) return reject(oversized);
+-        // Setup cannot replace a live allocation or resurrect a retired address.
+-        if (base >= heap_base && base < heap_frontier_) return reject(alias);
+-        try {
+-            if (!pages_.try_emplace(base / page_size, rights, initial, first, limit).second)
+-                return reject(alias);
+-        } catch (const std::bad_alloc&) {
+-            return reject(no_memory);
+-        }
+-        return Status::ok;
++        return insert_page(site, base, rights, initial, first, limit);
++    }
++
++    // Trusted setup only. Permanently hold one page with no accessible byte:
++    // every load and store is denied, and no later mapping can take its place.
++    [[nodiscard]] Status reserve_page(Site site, u32 base) {
++        if (base % page_size != 0) return fail(bad_alignment, site, Access::map, base, 0, base);
++        return insert_page(site, base, Rights::read, {}, 0, 0);
+     }
+ 
+     // Caller supplies non-aliasing bytes. Validate every page first: a fault
+@@ -184,6 +183,21 @@
+         return status;
+     }
+ 
++    // Arguments already checked. An empty [first, limit) grants no access.
++    Status insert_page(Site site, u32 base, Rights rights, std::span<const u8> initial,
++                       u32 first, u32 limit) {
++        // Setup cannot replace a live allocation or resurrect a retired address.
++        if (base >= heap_base && base < heap_frontier_)
++            return fail(alias, site, Access::map, base, initial.size(), base);
++        try {
++            if (!pages_.try_emplace(base / page_size, rights, initial, first, limit).second)
++                return fail(alias, site, Access::map, base, initial.size(), base);
++        } catch (const std::bad_alloc&) {
++            return fail(no_memory, site, Access::map, base, initial.size(), base);
++        }
++        return Status::ok;
++    }
++
+     Status locate(std::uint64_t address, Rights needed, Page*& result, std::size_t width) noexcept {
+         if (address > UINT32_MAX) return wrap;
+         const auto it = pages_.find(static_cast<u32>(address) / page_size);

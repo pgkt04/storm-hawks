@@ -1,0 +1,105 @@
+{
+  "lower_only_crossing": [
+    {
+      "site": "0x490047",
+      "mnemonic": "JNZ",
+      "op_index": 1,
+      "operator": "CBRANCH",
+      "input": 0,
+      "space": "ram",
+      "width": 4,
+      "target": "0x490063",
+      "target_mnemonic": "PUSH",
+      "target_width": "1",
+      "owner": "",
+      "points_into_higher_VA": false,
+      "storage": false,
+      "numeric_overlap": [
+        "0x490065",
+        "0x490066"
+      ],
+      "domain": "0x44ff10.registration.pad",
+      "bytes": "751a"
+    },
+    {
+      "site": "0x595687",
+      "mnemonic": "JNZ",
+      "op_index": 1,
+      "operator": "CBRANCH",
+      "input": 0,
+      "space": "ram",
+      "width": 4,
+      "target": "0x5956a6",
+      "target_mnemonic": "MOV",
+      "target_width": "2",
+      "owner": "0x595620",
+      "points_into_higher_VA": false,
+      "storage": false,
+      "numeric_overlap": [
+        "0x5956a8",
+        "0x5956a9"
+      ],
+      "domain": "cell.0x9956a8",
+      "bytes": "751d"
+    },
+    {
+      "site": "0x5956c8",
+      "mnemonic": "JZ",
+      "op_index": 0,
+      "operator": "CBRANCH",
+      "input": 0,
+      "space": "ram",
+      "width": 4,
+      "target": "0x5956a6",
+      "target_mnemonic": "MOV",
+      "target_width": "2",
+      "owner": "0x595620",
+      "points_into_higher_VA": false,
+      "storage": false,
+      "numeric_overlap": [
+        "0x5956a8",
+        "0x5956a9"
+      ],
+      "domain": "cell.0x9956a8",
+      "bytes": "74dc"
+    },
+    {
+      "site": "0x5956dd",
+      "mnemonic": "JZ",
+      "op_index": 0,
+      "operator": "CBRANCH",
+      "input": 0,
+      "space": "ram",
+      "width": 4,
+      "target": "0x5956a6",
+      "target_mnemonic": "MOV",
+      "target_width": "2",
+      "owner": "0x595620",
+      "points_into_higher_VA": false,
+      "storage": false,
+      "numeric_overlap": [
+        "0x5956a8",
+        "0x5956a9"
+      ],
+      "domain": "cell.0x9956a8",
+      "bytes": "74c7"
+    }
+  ],
+  "sizes": {
+    "4": 268693,
+    "1": 1067,
+    "2": 67,
+    "8": 392
+  },
+  "authority": false,
+  "sites_sha": "b32c859c59916e5f642e55587b90a016b1d2eb92be93938f87d20bb60d53394d",
+  "memory_input_spaces": {
+    "STORE:register": 358796,
+    "LOAD:unique": 259228,
+    "LOAD:register": 164857,
+    "STORE:unique": 137337
+  },
+  "constant_address_widths": {},
+  "explicit_literal_storage_overlaps": 0,
+  "operations": 6214283
+}

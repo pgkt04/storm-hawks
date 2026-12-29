@@ -1,0 +1,829 @@
+{
+ "verdict": "BLOCKED",
+ "launch_clearance": false,
+ "host_calls_granted": 0,
+ "edges": 1484,
+ "dispositions": {
+  "DENY": 107,
+  "INTERNAL": 386,
+  "MAPPED": 991
+ },
+ "ordinal_edges": 332,
+ "delay_edges": 0,
+ "forwarded_edges": 0,
+ "host_edges_with_unexamined_forwarding": 1093,
+ "by_image": [
+  {
+   "image": "fmod_event.dll",
+   "view": "disk",
+   "disposition": "DENY",
+   "class": "plugin_dynamic_load",
+   "count": 3
+  },
+  {
+   "image": "fmod_event.dll",
+   "view": "disk",
+   "disposition": "INTERNAL",
+   "class": "shipped:FMODEX.DLL",
+   "count": 102
+  },
+  {
+   "image": "fmod_event.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "crt_file",
+   "count": 6
+  },
+  {
+   "image": "fmod_event.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "crt_pure_or_runtime",
+   "count": 12
+  },
+  {
+   "image": "fmod_event.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "exception_error",
+   "count": 2
+  },
+  {
+   "image": "fmod_event.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "filesystem_read",
+   "count": 1
+  },
+  {
+   "image": "fmod_event.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "handle",
+   "count": 1
+  },
+  {
+   "image": "fmod_event.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "shared_memory_or_ipc",
+   "count": 4
+  },
+  {
+   "image": "fmod_event.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "thread_sync",
+   "count": 13
+  },
+  {
+   "image": "fmod_event.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "time_system",
+   "count": 2
+  },
+  {
+   "image": "fmod_event.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "timer",
+   "count": 1
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "disk",
+   "disposition": "DENY",
+   "class": "network",
+   "count": 1
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "disk",
+   "disposition": "DENY",
+   "class": "plugin_dynamic_load",
+   "count": 3
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "audio_codec",
+   "count": 1
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "audio_device",
+   "count": 1
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "crt_pure_or_runtime",
+   "count": 1
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "memory",
+   "count": 1
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "registry_read",
+   "count": 1
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "text",
+   "count": 1
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "recovered",
+   "disposition": "DENY",
+   "class": "network",
+   "count": 14
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "recovered",
+   "disposition": "DENY",
+   "class": "plugin_dynamic_load",
+   "count": 9
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "audio_codec",
+   "count": 6
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "audio_device",
+   "count": 19
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "crt_console",
+   "count": 1
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "crt_file",
+   "count": 7
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "crt_process_self",
+   "count": 1
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "crt_pure_or_runtime",
+   "count": 44
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "exception_error",
+   "count": 2
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "filesystem_read",
+   "count": 6
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "filesystem_write_or_open",
+   "count": 3
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "handle",
+   "count": 1
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "locale_text",
+   "count": 1
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "raw_device",
+   "count": 1
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "registry_read",
+   "count": 5
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "shared_memory_or_ipc",
+   "count": 4
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "text",
+   "count": 1
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "thread_sync",
+   "count": 17
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "time_system",
+   "count": 4
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "timer",
+   "count": 3
+  },
+  {
+   "image": "fmodex.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "window_input",
+   "count": 1
+  },
+  {
+   "image": "libeay32.dll",
+   "view": "disk",
+   "disposition": "DENY",
+   "class": "network",
+   "count": 25
+  },
+  {
+   "image": "libeay32.dll",
+   "view": "disk",
+   "disposition": "DENY",
+   "class": "plugin_dynamic_load",
+   "count": 4
+  },
+  {
+   "image": "libeay32.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "console_debug",
+   "count": 3
+  },
+  {
+   "image": "libeay32.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "crt_console",
+   "count": 3
+  },
+  {
+   "image": "libeay32.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "crt_file",
+   "count": 20
+  },
+  {
+   "image": "libeay32.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "crt_process_self",
+   "count": 6
+  },
+  {
+   "image": "libeay32.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "crt_pure_or_runtime",
+   "count": 47
+  },
+  {
+   "image": "libeay32.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "event_log",
+   "count": 3
+  },
+  {
+   "image": "libeay32.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "exception_error",
+   "count": 4
+  },
+  {
+   "image": "libeay32.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "filesystem_read",
+   "count": 4
+  },
+  {
+   "image": "libeay32.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "gdi_screen_capture_surface",
+   "count": 10
+  },
+  {
+   "image": "libeay32.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "handle",
+   "count": 1
+  },
+  {
+   "image": "libeay32.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "memory",
+   "count": 1
+  },
+  {
+   "image": "libeay32.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "process_self",
+   "count": 4
+  },
+  {
+   "image": "libeay32.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "thread_sync",
+   "count": 6
+  },
+  {
+   "image": "libeay32.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "time_system",
+   "count": 5
+  },
+  {
+   "image": "libeay32.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "window_input",
+   "count": 4
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "DENY",
+   "class": "network",
+   "count": 25
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "DENY",
+   "class": "plugin_dynamic_load",
+   "count": 6
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "DENY",
+   "class": "process_shell",
+   "count": 9
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "INTERNAL",
+   "class": "shipped:FMOD_EVENT.DLL",
+   "count": 18
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "INTERNAL",
+   "class": "shipped:LIBEAY32.DLL",
+   "count": 17
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "console_debug",
+   "count": 6
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "crt_console",
+   "count": 7
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "crt_file",
+   "count": 49
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "crt_process_self",
+   "count": 12
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "crt_pure_or_runtime",
+   "count": 140
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "crt_thread",
+   "count": 3
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "cxx_file_stream",
+   "count": 4
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "cxx_stdlib",
+   "count": 157
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "exception_error",
+   "count": 4
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "filesystem_read",
+   "count": 18
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "filesystem_write_or_open",
+   "count": 16
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "graphics_device",
+   "count": 1
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "graphics_file_write",
+   "count": 2
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "graphics_math",
+   "count": 29
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "graphics_resource",
+   "count": 8
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "handle",
+   "count": 2
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "input_device",
+   "count": 1
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "locale_text",
+   "count": 6
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "memory",
+   "count": 2
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "module_query",
+   "count": 1
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "path_text",
+   "count": 2
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "process_self",
+   "count": 10
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "registry_read",
+   "count": 7
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "registry_write",
+   "count": 8
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "shared_memory_or_ipc",
+   "count": 5
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "text",
+   "count": 3
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "thread_sync",
+   "count": 19
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "time_system",
+   "count": 10
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "timer",
+   "count": 3
+  },
+  {
+   "image": "sho.exe",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "window_input",
+   "count": 33
+  },
+  {
+   "image": "ssleay32.dll",
+   "view": "disk",
+   "disposition": "DENY",
+   "class": "network",
+   "count": 2
+  },
+  {
+   "image": "ssleay32.dll",
+   "view": "disk",
+   "disposition": "INTERNAL",
+   "class": "shipped:LIBEAY32.DLL",
+   "count": 249
+  },
+  {
+   "image": "ssleay32.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "console_debug",
+   "count": 1
+  },
+  {
+   "image": "ssleay32.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "crt_file",
+   "count": 2
+  },
+  {
+   "image": "ssleay32.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "crt_process_self",
+   "count": 1
+  },
+  {
+   "image": "ssleay32.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "crt_pure_or_runtime",
+   "count": 22
+  },
+  {
+   "image": "ssleay32.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "exception_error",
+   "count": 4
+  },
+  {
+   "image": "ssleay32.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "process_self",
+   "count": 3
+  },
+  {
+   "image": "ssleay32.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "thread_sync",
+   "count": 5
+  },
+  {
+   "image": "ssleay32.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "time_system",
+   "count": 3
+  },
+  {
+   "image": "umbra.dll",
+   "view": "disk",
+   "disposition": "DENY",
+   "class": "plugin_dynamic_load",
+   "count": 2
+  },
+  {
+   "image": "umbra.dll",
+   "view": "disk",
+   "disposition": "MAPPED",
+   "class": "memory",
+   "count": 1
+  },
+  {
+   "image": "umbra.dll",
+   "view": "recovered",
+   "disposition": "DENY",
+   "class": "plugin_dynamic_load",
+   "count": 4
+  },
+  {
+   "image": "umbra.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "console_debug",
+   "count": 9
+  },
+  {
+   "image": "umbra.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "exception_error",
+   "count": 6
+  },
+  {
+   "image": "umbra.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "filesystem_read",
+   "count": 3
+  },
+  {
+   "image": "umbra.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "filesystem_write_or_open",
+   "count": 4
+  },
+  {
+   "image": "umbra.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "handle",
+   "count": 2
+  },
+  {
+   "image": "umbra.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "locale_text",
+   "count": 19
+  },
+  {
+   "image": "umbra.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "memory",
+   "count": 9
+  },
+  {
+   "image": "umbra.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "module_query",
+   "count": 1
+  },
+  {
+   "image": "umbra.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "process_self",
+   "count": 12
+  },
+  {
+   "image": "umbra.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "thread_sync",
+   "count": 14
+  },
+  {
+   "image": "umbra.dll",
+   "view": "recovered",
+   "disposition": "MAPPED",
+   "class": "time_system",
+   "count": 6
+  }
+ ]
+}

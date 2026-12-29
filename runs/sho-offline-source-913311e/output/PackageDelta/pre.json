@@ -1,0 +1,134 @@
+{
+  "index": "219b71f683477d79fdd43855454ad93cfbcf51dccaffc56c9745d8e2c2664c1b",
+  "generated": "ce5f5b0ce3ccc0e6afb40fa2515c1b25dec194f6c65b27e3144f2a42da5dcc01",
+  "seeds": {
+    "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "runs/sho-gap-methods-913311e/export/functions.tsv": "bf2fcabcbaf852dea279db0ddd1d25f03f2dd2ebfc1c7792e10b220d65610142",
+    "runs/sho-gap-methods-913311e/export/indexed/sho.text.jsonl.gz": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "tools/offline/checkpoints.tsv": "9b0cd8fb2deb2e2ca2c9b75de64826c1306bded8fe12b07887fd9a8df99711dc"
+  },
+  "snapshot_source_files": 488,
+  "generated_files": 106,
+  "compiler_files": 121,
+  "compiler_tools": 75,
+  "compiler_run_data": 46,
+  "compiler_bytes": 2954881,
+  "compiler_pinset_sha256": "f7b0d57c6ec5aaacde4ec9d1d30b403b1540474f0d4962f79d9da9bec6169ee0",
+  "native_inputs": 311,
+  "generated_inputs": 97,
+  "linkage": {
+    "native_units": 6,
+    "generated_units": 93,
+    "prior_objects": 99,
+    "prior_synthetic_tests": 172,
+    "prior_link_sha256": "286c46db095f73952211fa89764fe3ab97acb15a690dda895e32b50bc0ef15f9",
+    "prior_map_sha256": "4f7312d313b9f5d8de111b9a6934fb8bf9045e9217dc04910496c8c647d1b7bf",
+    "import_names": 93,
+    "entry": "0x694faa",
+    "functions": 34277,
+    "blocks": 45821,
+    "operations": 7858,
+    "stops": 59259,
+    "switches": 2,
+    "live_clearance": false,
+    "observed_gameplay": false
+  },
+  "mode": "pre",
+  "catalog": "8ecde7830d5c7b319ad4a191b42809d14646f779f936ea81207f24bc3b601da2",
+  "manifest": "ffe6b1b37a86064cd09a48f2a82e5b552b313a392e6a6b7a8b9f2adcb9d7ecdc",
+  "source_inputs": 408,
+  "source_bytes": 195402100,
+  "manifest_bytes": 44914,
+  "prior_files": 517,
+  "prior_bytes": 280279396,
+  "review_payloads": 107,
+  "held": {
+    "methods": {
+      "entries": 95,
+      "rows": 3318,
+      "kernels": 240,
+      "stops": {
+        "call-thunk": 12,
+        "call-unowned-resume": 238,
+        "call-unresolved-entry": 45,
+        "indirect-or-local-branch": 2,
+        "not-near-direct-call": 24,
+        "out-of-body-branch": 9
+      },
+      "linked": false,
+      "runtime_authority": false
+    },
+    "helpers": {
+      "entries": 27,
+      "rows": 1440,
+      "kernels": 249,
+      "stops": {
+        "call-thunk": 6,
+        "call-unowned-resume": 83,
+        "call-unresolved-entry": 1,
+        "import-value:MSVCR80.dll!memmove_s": 1,
+        "import:MSVCR80.dll!sprintf": 1,
+        "not-near-direct-call": 31
+      },
+      "linked": false,
+      "runtime_authority": false
+    },
+    "mixed": {
+      "entries": 8,
+      "rows": 805,
+      "kernels": 185,
+      "stops": {
+        "call-unowned-resume": 38,
+        "call-unresolved-entry": 2,
+        "import:MSVCR80.dll!sprintf": 1,
+        "indirect-or-local-branch": 4,
+        "not-near-direct-call": 10
+      },
+      "linked": false,
+      "runtime_authority": false
+    }
+  },
+  "required_delta": {
+    "unchanged": 515,
+    "replaced": [
+      "review/catalog.json",
+      "review/query.py"
+    ],
+    "added": [
+      "review/remaps.tsv"
+    ]
+  },
+  "required_remaps": "5571f8b9f208e70e364009ec00a79d897476a0a7990c2c3e0551b7bf548188dc",
+  "scope": "Physical file identity and prior static receipts; no build or launch.",
+  "boundary": {
+    "constructor_dispatch": {
+      "site": "0x694da1",
+      "reason": "offline:crt.constructor_dispatch"
+    },
+    "authorized": false,
+    "startup_stops": 12,
+    "named_roots": 997,
+    "frontier_records": 7357,
+    "cut_references": {
+      "0x6f1b10": 317,
+      "0x6e76d6": 84,
+      "0x6e98c1": 4,
+      "0x7090e5": 1
+    }
+  },
+  "projected": {
+    "files": 518,
+    "bytes": 280286194,
+    "payloads": 108,
+    "sizes": {
+      "review/catalog.json": 10343,
+      "review/query.py": 23812,
+      "review/remaps.tsv": 5961
+    },
+    "hashes": {
+      "review/catalog.json": "382afc76b53d38a94123154d26bb0b9f456c97423236d80ae2dd58f3963ceca5",
+      "review/query.py": "9d1cd9305e0c6ab47305934f6cefef8dcfe150b2a704f61fb6cbc7496d3be215",
+      "review/remaps.tsv": "5571f8b9f208e70e364009ec00a79d897476a0a7990c2c3e0551b7bf548188dc"
+    }
+  }
+}

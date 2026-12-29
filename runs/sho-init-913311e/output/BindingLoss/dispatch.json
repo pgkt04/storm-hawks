@@ -1,0 +1,745 @@
+{
+  "image_sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "mode": "static_evidence_only",
+  "indirect_grants": [],
+  "closed_dispatch_sets": [],
+  "root": {
+    "site": "0x42f2ce",
+    "getter": "0x6233b0",
+    "receiver_rw": "0xa67c08",
+    "guard_rw": "0xa67c54",
+    "ctor": "0x623340",
+    "write": "0x62336b",
+    "vslot0_ro": "0x8c64f8",
+    "slot_value": "0x623010",
+    "w4_status": "entry",
+    "w5_status": "entry",
+    "w5_symbol": "fn_00623010"
+  },
+  "conditional_sites": {
+    "0x6230d7": "mutable copied receiver vector, vslot 0",
+    "0x6240f0": "new insertion and original group +0x48 set, vslot 0",
+    "0x65a7bf": "job queue, vslot +4",
+    "0x657387": "mutable provider field +0xc"
+  },
+  "group_rules": [
+    {
+      "add": "0x42f1a3",
+      "name": "Device",
+      "name_va": "0x8ab010",
+      "rule": "",
+      "rule_va": null
+    },
+    {
+      "add": "0x42f1bf",
+      "name": "Script",
+      "name_va": "0x8a8cc4",
+      "rule": ">Device",
+      "rule_va": "0x8ab008"
+    },
+    {
+      "add": "0x42f1db",
+      "name": "Camera",
+      "name_va": "0x8aaff8",
+      "rule": ">Script",
+      "rule_va": "0x8ab000"
+    },
+    {
+      "add": "0x42f1f7",
+      "name": "Canvas",
+      "name_va": "0x8a85f0",
+      "rule": ">Camera",
+      "rule_va": "0x8aaff0"
+    },
+    {
+      "add": "0x42f213",
+      "name": "World",
+      "name_va": "0x8a85e8",
+      "rule": ">Canvas",
+      "rule_va": "0x8aafe8"
+    },
+    {
+      "add": "0x42f22f",
+      "name": "Flora",
+      "name_va": "0x8a85e0",
+      "rule": ">World",
+      "rule_va": "0x8aafe0"
+    },
+    {
+      "add": "0x42f24b",
+      "name": "Facade",
+      "name_va": "0x8a85d8",
+      "rule": ">Flora",
+      "rule_va": "0x8aafd8"
+    },
+    {
+      "add": "0x42f267",
+      "name": "Lens",
+      "name_va": "0x8a85d0",
+      "rule": ">Facade",
+      "rule_va": "0x8aafd0"
+    },
+    {
+      "add": "0x42f283",
+      "name": "GUI",
+      "name_va": "0x8a8ad8",
+      "rule": ">Lens",
+      "rule_va": "0x8aafc8"
+    },
+    {
+      "add": "0x42f29f",
+      "name": "Debug",
+      "name_va": "0x8aafb8",
+      "rule": ">GUI",
+      "rule_va": "0x8aafc0"
+    },
+    {
+      "add": "0x42f2bb",
+      "name": "Finale",
+      "name_va": "0x8aafa8",
+      "rule": ">Debug",
+      "rule_va": "0x8aafb0"
+    }
+  ],
+  "script": {
+    "w4_registrar_call_status": {
+      "call-unowned-resume": 236,
+      "unlisted": 2
+    },
+    "w4_unlisted": [
+      {
+        "root": "0x891e30",
+        "site": "0x891e45",
+        "registrar": "0x65a720"
+      },
+      {
+        "root": "0x891560",
+        "site": "0x891574",
+        "registrar": "0x65a6a0"
+      }
+    ],
+    "w5_owned_registrar_calls": 238,
+    "vslot4": [
+      {
+        "kind": "method",
+        "crt_registrations": 136,
+        "registrar": "0x65a6a0",
+        "base_call": "0x65a6a7",
+        "vptr_store": "0x65a6d1",
+        "slot_ro": "0x8cabdc",
+        "slot_value": "0x6564c0",
+        "w4_status": "unlisted",
+        "w5_status": "unlisted",
+        "w5_symbol": ""
+      },
+      {
+        "kind": "provider",
+        "crt_registrations": 9,
+        "registrar": "0x65a6f0",
+        "base_call": "0x65a6f5",
+        "vptr_store": "0x65a709",
+        "slot_ro": "0x8cabe4",
+        "slot_value": "0x657380",
+        "w4_status": "entry",
+        "w5_status": "entry",
+        "w5_symbol": "fn_00657380"
+      },
+      {
+        "kind": "type",
+        "crt_registrations": 93,
+        "registrar": "0x65a720",
+        "base_call": "0x65a725",
+        "vptr_store": "0x65a739",
+        "slot_ro": "0x8cabec",
+        "slot_value": "0x6573e0",
+        "w4_status": "entry",
+        "w5_status": "entry",
+        "w5_symbol": "fn_006573e0"
+      }
+    ],
+    "provider_callback_arguments": [
+      {
+        "name": "BigWorld.allEntities",
+        "slot": "0x8a5510",
+        "root": "0x8918b0",
+        "receiver": "0xa56cac",
+        "callback_argument": "0x48b010",
+        "w5_entry": true
+      },
+      {
+        "name": "BigWorld.cachedEntities",
+        "slot": "0x8a550c",
+        "root": "0x891880",
+        "receiver": "0xa56c9c",
+        "callback_argument": "0x48af90",
+        "w5_entry": true
+      },
+      {
+        "name": "BigWorld.cameraSpeed",
+        "slot": "0x8a5434",
+        "root": "0x891410",
+        "receiver": "0xa5673c",
+        "callback_argument": "0x469b70",
+        "w5_entry": true
+      },
+      {
+        "name": "BigWorld.entities",
+        "slot": "0x8a5508",
+        "root": "0x891850",
+        "receiver": "0xa56c8c",
+        "callback_argument": "0x48af10",
+        "w5_entry": true
+      },
+      {
+        "name": "BigWorld.platform",
+        "slot": "0x8a4b7c",
+        "root": "0x88f660",
+        "receiver": "0xa548cc",
+        "callback_argument": "0x420660",
+        "w5_entry": true
+      },
+      {
+        "name": "BigWorld.serverDiscovery",
+        "slot": "0x8a552c",
+        "root": "0x891920",
+        "receiver": "0xa56d74",
+        "callback_argument": "0x48fb10",
+        "w5_entry": true
+      },
+      {
+        "name": "BigWorld.target",
+        "slot": "0x8a5484",
+        "root": "0x891510",
+        "receiver": "0xa56870",
+        "callback_argument": "0x46a8b0",
+        "w5_entry": true
+      },
+      {
+        "name": "BigWorld.targeting",
+        "slot": "0x8a542c",
+        "root": "0x8913c0",
+        "receiver": "0xa566ac",
+        "callback_argument": "0x465c70",
+        "w5_entry": true
+      },
+      {
+        "name": "ResMgr.root",
+        "slot": "0x8a6264",
+        "root": "0x898b60",
+        "receiver": "0xa6af6c",
+        "callback_argument": "0x68e9c0",
+        "w5_entry": true
+      }
+    ]
+  },
+  "coverage": {
+    "App": {
+      "ranges": [
+        [
+          "0x42f170",
+          "0x42f343"
+        ]
+      ],
+      "instructions": 136,
+      "indirect": {
+        "register_indirect": 2,
+        "iat_memory": 1
+      }
+    },
+    "add": {
+      "ranges": [
+        [
+          "0x623e00",
+          "0x624124"
+        ]
+      ],
+      "instructions": 269,
+      "indirect": {
+        "iat_via_ebx": 2,
+        "iat_memory": 5,
+        "register_indirect": 1
+      }
+    },
+    "group": {
+      "ranges": [
+        [
+          "0x623010",
+          "0x623127"
+        ]
+      ],
+      "instructions": 107,
+      "indirect": {
+        "register_indirect": 1
+      }
+    },
+    "Device": {
+      "ranges": [
+        [
+          "0x426650",
+          "0x427582"
+        ]
+      ],
+      "instructions": 1010,
+      "indirect": {
+        "iat_memory": 41,
+        "register_indirect": 20
+      }
+    },
+    "Script": {
+      "ranges": [
+        [
+          "0x42f830",
+          "0x42fcec"
+        ]
+      ],
+      "instructions": 322,
+      "indirect": {
+        "register_indirect": 5,
+        "iat_memory": 14
+      }
+    },
+    "Finale": {
+      "ranges": [
+        [
+          "0x42c040",
+          "0x42cfbf"
+        ]
+      ],
+      "instructions": 1087,
+      "indirect": {
+        "iat_memory": 55,
+        "register_indirect": 23
+      }
+    },
+    "script_jobs": {
+      "ranges": [
+        [
+          "0x65a770",
+          "0x65a858"
+        ]
+      ],
+      "instructions": 79,
+      "indirect": {
+        "register_indirect": 1
+      }
+    },
+    "script_provider": {
+      "ranges": [
+        [
+          "0x657380",
+          "0x6573db"
+        ]
+      ],
+      "instructions": 39,
+      "indirect": {
+        "register_indirect": 2
+      }
+    }
+  },
+  "local_direct_call_stops": [
+    {
+      "scope": "add",
+      "site": "0x623ea7",
+      "target": "0x694fd8",
+      "w4": "call-thunk",
+      "w5": "call-thunk"
+    },
+    {
+      "scope": "add",
+      "site": "0x62405c",
+      "target": "0x694fd8",
+      "w4": "call-thunk",
+      "w5": "call-thunk"
+    },
+    {
+      "scope": "add",
+      "site": "0x6240fe",
+      "target": "0x694fc6",
+      "w4": "call-thunk",
+      "w5": "call-thunk"
+    },
+    {
+      "scope": "group",
+      "site": "0x6230e3",
+      "target": "0x694fc6",
+      "w4": "call-thunk",
+      "w5": "call-thunk"
+    },
+    {
+      "scope": "group",
+      "site": "0x62310a",
+      "target": "0x694fc6",
+      "w4": "call-thunk",
+      "w5": "call-thunk"
+    },
+    {
+      "scope": "Device",
+      "site": "0x426754",
+      "target": "0x650ab0",
+      "w4": "offline:device.direct_input",
+      "w5": "offline:device.direct_input"
+    },
+    {
+      "scope": "Device",
+      "site": "0x42679c",
+      "target": "0x7bfba0",
+      "w4": "offline:winsock.start",
+      "w5": "offline:winsock.start"
+    },
+    {
+      "scope": "Device",
+      "site": "0x4267b3",
+      "target": "0x43efb0",
+      "w4": "offline:connection.first_use",
+      "w5": "offline:connection.first_use"
+    },
+    {
+      "scope": "Device",
+      "site": "0x42703c",
+      "target": "0x694fd8",
+      "w4": "call-thunk",
+      "w5": "call-thunk"
+    },
+    {
+      "scope": "Device",
+      "site": "0x427061",
+      "target": "0x694fd8",
+      "w4": "call-thunk",
+      "w5": "call-thunk"
+    },
+    {
+      "scope": "Device",
+      "site": "0x4273ea",
+      "target": "0x813bc0",
+      "w4": "offline:plugins.sound_init",
+      "w5": "offline:plugins.sound_init"
+    },
+    {
+      "scope": "Script",
+      "site": "0x42f910",
+      "target": "0x694fd8",
+      "w4": "call-thunk",
+      "w5": "call-thunk"
+    },
+    {
+      "scope": "Script",
+      "site": "0x42facf",
+      "target": "0x694fd8",
+      "w4": "call-thunk",
+      "w5": "call-thunk"
+    },
+    {
+      "scope": "Script",
+      "site": "0x42fb8a",
+      "target": "0x694fd8",
+      "w4": "call-thunk",
+      "w5": "call-thunk"
+    },
+    {
+      "scope": "Script",
+      "site": "0x42fbeb",
+      "target": "0x694fd8",
+      "w4": "call-thunk",
+      "w5": "call-thunk"
+    },
+    {
+      "scope": "Finale",
+      "site": "0x42c996",
+      "target": "0x694fc6",
+      "w4": "call-thunk",
+      "w5": "call-thunk"
+    },
+    {
+      "scope": "Finale",
+      "site": "0x42cc24",
+      "target": "0x694fd8",
+      "w4": "call-thunk",
+      "w5": "call-thunk"
+    },
+    {
+      "scope": "Finale",
+      "site": "0x42cc78",
+      "target": "0x694fd8",
+      "w4": "call-thunk",
+      "w5": "call-thunk"
+    },
+    {
+      "scope": "Finale",
+      "site": "0x42cccd",
+      "target": "0x694fd8",
+      "w4": "call-thunk",
+      "w5": "call-thunk"
+    },
+    {
+      "scope": "Finale",
+      "site": "0x42cd1d",
+      "target": "0x694fd8",
+      "w4": "call-thunk",
+      "w5": "call-thunk"
+    },
+    {
+      "scope": "Finale",
+      "site": "0x42cf55",
+      "target": "0x694fc6",
+      "w4": "call-thunk",
+      "w5": "call-thunk"
+    },
+    {
+      "scope": "script_jobs",
+      "site": "0x65a830",
+      "target": "0x694fc6",
+      "w4": "call-thunk",
+      "w5": "call-thunk"
+    },
+    {
+      "scope": "script_jobs",
+      "site": "0x65a843",
+      "target": "0x694fc6",
+      "w4": "call-thunk",
+      "w5": "call-thunk"
+    }
+  ],
+  "unresolved_routes": [
+    {
+      "task": "Device/App",
+      "status": "unresolved",
+      "rule_install": "0x42f1a3",
+      "conditional_path": [
+        "0x42f2ce",
+        "0x6230d7",
+        "0x6230d7"
+      ],
+      "receiver_if_registered": "0xa0d160",
+      "slot_if_unchanged": "0x8a8694",
+      "blockers": [
+        "constructor_checkpoint",
+        "registration_success",
+        "live_root_and_subgroup",
+        "sorted_snapshot_membership",
+        "prior_results",
+        "receiver_lifetime_and_vptr"
+      ]
+    },
+    {
+      "task": "Script/App",
+      "status": "unresolved",
+      "rule_install": "0x42f1bf",
+      "conditional_path": [
+        "0x42f2ce",
+        "0x6230d7",
+        "0x6230d7"
+      ],
+      "receiver_if_registered": "0xa0d17c",
+      "slot_if_unchanged": "0x8a86d4",
+      "blockers": [
+        "constructor_checkpoint",
+        "registration_success",
+        "live_root_and_subgroup",
+        "sorted_snapshot_membership",
+        "prior_results",
+        "receiver_lifetime_and_vptr"
+      ]
+    },
+    {
+      "task": "Finale/App",
+      "status": "unresolved",
+      "rule_install": "0x42f2bb",
+      "conditional_path": [
+        "0x42f2ce",
+        "0x6230d7",
+        "0x6230d7"
+      ],
+      "receiver_if_registered": "0xa546cc",
+      "slot_if_unchanged": "0x8a93c4",
+      "blockers": [
+        "constructor_checkpoint",
+        "registration_success",
+        "live_root_and_subgroup",
+        "sorted_snapshot_membership",
+        "prior_results",
+        "receiver_lifetime_and_vptr"
+      ]
+    }
+  ],
+  "linked_ro_cells": [
+    {
+      "source": "Device/App",
+      "slot": "0x8a8694",
+      "value": "0x426650",
+      "symbol": "fn_00426650"
+    },
+    {
+      "source": "Script/App",
+      "slot": "0x8a86d4",
+      "value": "0x42f830",
+      "symbol": "fn_0042f830"
+    },
+    {
+      "source": "Camera/App",
+      "slot": "0x8a8700",
+      "value": "0x4254c0",
+      "symbol": "fn_004254c0"
+    },
+    {
+      "source": "Canvas/App",
+      "slot": "0x8aa5fc",
+      "value": "0x42e3a0",
+      "symbol": "fn_0042e3a0"
+    },
+    {
+      "source": "World/App",
+      "slot": "0x8a8754",
+      "value": "0x425760",
+      "symbol": "fn_00425760"
+    },
+    {
+      "source": "Flora/FootPrints",
+      "slot": "0x8bb02c",
+      "value": "0x5332d0",
+      "symbol": "fn_005332d0"
+    },
+    {
+      "source": "Flora/FootPrintsPloter",
+      "slot": "0x8bb06c",
+      "value": "0x41f190",
+      "symbol": "fn_0041f190"
+    },
+    {
+      "source": "Flora/Splodges",
+      "slot": "0x8bbca0",
+      "value": "0x541e60",
+      "symbol": "fn_00541e60"
+    },
+    {
+      "source": "Flora/Decal",
+      "slot": "0x8bcd4c",
+      "value": "0x55dbd0",
+      "symbol": "fn_0055dbd0"
+    },
+    {
+      "source": "Facade/App",
+      "slot": "0x8a8cd8",
+      "value": "0x423730",
+      "symbol": "fn_00423730"
+    },
+    {
+      "source": "Lens/App",
+      "slot": "0x8a9370",
+      "value": "0x42a370",
+      "symbol": "fn_0042a370"
+    },
+    {
+      "source": "GUI/App",
+      "slot": "0x8a87b4",
+      "value": "0x425da0",
+      "symbol": "fn_00425da0"
+    },
+    {
+      "source": "GUI/Alerts",
+      "slot": "0x8af89c",
+      "value": "0x46e680",
+      "symbol": "fn_0046e680"
+    },
+    {
+      "source": "Debug/App",
+      "slot": "0x8a86c0",
+      "value": "0x427660",
+      "symbol": "fn_00427660"
+    },
+    {
+      "source": "Finale/App",
+      "slot": "0x8a93c4",
+      "value": "0x42c040",
+      "symbol": "fn_0042c040"
+    },
+    {
+      "source": "Pots",
+      "slot": "0x8b1d1c",
+      "value": "0x41f190",
+      "symbol": "fn_0041f190"
+    },
+    {
+      "source": "Device/ServerDiscovery",
+      "slot": "0x8b1c0c",
+      "value": "0x41f190",
+      "symbol": "fn_0041f190"
+    },
+    {
+      "source": "job/provider",
+      "slot": "0x8cabe4",
+      "value": "0x657380",
+      "symbol": "fn_00657380"
+    },
+    {
+      "source": "job/type",
+      "slot": "0x8cabec",
+      "value": "0x6573e0",
+      "symbol": "fn_006573e0"
+    },
+    {
+      "source": "root_or_group",
+      "slot": "0x8c64f8",
+      "value": "0x623010",
+      "symbol": "fn_00623010"
+    }
+  ],
+  "scope": "Each value is exact for a named read-only cell only. No receiver, path, or call-site set is proved.",
+  "add_import_read": {
+    "site": "0x623e3e",
+    "slot": "0x8a46b0",
+    "w4": {
+      "owner": "0x623e00",
+      "kind": "native",
+      "target": "",
+      "reason": ""
+    },
+    "w5": {
+      "owner": "0x623e00",
+      "kind": "stop",
+      "target": "",
+      "reason": "import-value:MSVCR80.dll!strchr"
+    }
+  },
+  "w5_band_sha256": {
+    "0x400000": "5b7046cf36a41f84095afd38a86959c0c4e936df6fa32313a62bdccc897f9d24",
+    "0x410000": "1e0eee08f8577be75d7d0975bf27d877aa94fe366d8cd2e92a7d1105944c4251",
+    "0x420000": "f86853f1860817719f4acb5b67f2c0a7a2b1e1df384a2e0f0ea0a4f3fb9dbb88",
+    "0x440000": "7592ac5e82c3223fddb6e528e8e4c36243db9a519123b1a9348136995c41a6e9",
+    "0x460000": "1d962e7635f6ce3eef2d692ae24b91a1998d1a16d793dadd61bb4a6c8a4c4d47",
+    "0x480000": "cb494a66a08ae62ce54dd9c9dbd4f6a608c49a6cd9dacb782157646c60100cc7",
+    "0x490000": "9a9c2b8829b5c7cc55c2240ca63baec8dac1bf17352f30e6a5f26ce8e7ad3e77",
+    "0x530000": "2bb430057dec9717a02cae3ad64407f598320915f56fef055fd8a2abd584f21a",
+    "0x540000": "3b0e3aba7b804195ceba9187fcd807b501b3fce24d40d31e72dcabeaf908d850",
+    "0x550000": "92e16faca37d0814e0890600b978f80f39aef4596c01cb276b677876eb79b38e",
+    "0x620000": "4a1c466bbef7120387bb35b05949912ec3a7f4bb08335a18cc7d6b09dec74244",
+    "0x650000": "c558d01d8ad7cf419346751409c8659325fa3750c843c7963075003739bbb232",
+    "0x690000": "59d7146b1d50739bb2ef623934b5014c6ec1a1d6abb2dd3958dd46e8145c1856",
+    "0x880000": "14fd3b55872c5cfa85d8b02503d2c73e30816010830cb1304b888b378e71fc7e",
+    "0x890000": "8582f449e6e56ce6c6fb030e6f952deccde5015387a483d28d79a9b8bb498192"
+  },
+  "w4_selected_page_sha256": {
+    "0x8a4000": "0a1e55de41ec49c670bc76f74a2c2f0b1e11a629961242dcadba6b0e41aa095d",
+    "0x8a5000": "d997c14a1174342c65aebcab61d3b6fc13d7f1c8d24d6732a6480d0e97f73846",
+    "0x8a6000": "f0a94c03ab1654a893634bc6822f21a038d65bfa24cb202a5368fb0f808b711c",
+    "0x8a8000": "1bc0c12bae6c41f5c2abf8e132a14078832495fd044d1a1f09694cd845eeb88d",
+    "0x8a9000": "c86d1413c806127732b7033d986c05efcfd9b72b59ff3d1177e4f09333019c9e",
+    "0x8aa000": "d36612aae04899d56a8fe3ae6079970b517d3efb5f8a00bad43c1b6bb891089d",
+    "0x8ab000": "febeb52e3ee842d98f100896c5fa4e343234a74d9d3c55be8eede5dac657251c",
+    "0x8af000": "530da856af833ef839c67d3cf067547a0625f27aa41019ed56158f9e00838fce",
+    "0x8b1000": "90e197e3f26a2a73e1b8820223ffce1e3e84e64ac176dc08a9a74ab58ae83b24",
+    "0x8b2000": "5f4c3c80df6c6c70e3c0d84b3d44fbac3e02c07542ff0f2b9d918a51df3ddc3e",
+    "0x8bb000": "580afafa4e9bdaf883446c9da3bb74b4aa25d7ff4635e733c4ce9a2d4ee8ef64",
+    "0x8bc000": "e3ff6d362e3cdcfc49b85433bc51ed9405f305ac4f401d11c877bc1cc2cc3e00",
+    "0x8c6000": "cf2501991ddc4730c024bc385c92ffa742d12915c265301ea9b0c5d10d25fc42",
+    "0x8ca000": "3ad4f97b0902d4fa0ff0a62c43cf8039c66501a5a5058a48616164549aef7f8f",
+    "0x8cc000": "f59e494cc8a0a0d60cff32d65c473b05c2a6f67b30e419863dfd83013b4a9a37",
+    "0xa0d000": "6770e33fbe4eb2e38a392c6f8cbf2aad67faf6236540eea1eb517a01b9436347",
+    "0xa0e000": "18373c4d5ce7718ab29cfccfd463de3404e3a20b121ffd92bc4c3ab873182da7",
+    "0xa54000": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+    "0xa56000": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+    "0xa5a000": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+    "0xa5b000": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+    "0xa67000": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7",
+    "0xa6a000": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+  }
+}

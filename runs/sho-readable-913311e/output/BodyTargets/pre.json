@@ -1,0 +1,1306 @@
+{
+  "controls": {
+    "accepted": [
+      "prototype-not-body",
+      "inclusive-closing-brace",
+      "quoted/comment-braces",
+      "ordered-literal-preservation",
+      "same-symbol-independent-domains",
+      "inline-not-kernel",
+      "branch-prefix-order"
+    ],
+    "rejected": [
+      "duplicate-body",
+      "unterminated-body",
+      "wrong-case-literal",
+      "cross-domain-only-symbol",
+      "missing-forward-declaration",
+      "declaration-signature",
+      "omitted-operand",
+      "nonliteral-operand",
+      "wrong-mnemonic",
+      "wrong-site-kind",
+      "wrong-ledger-branch-target",
+      "stale-inclusive-end",
+      "dropped-domain-overlap",
+      "cross-domain-coordinate-swap",
+      "same-width-operand-substitution",
+      "same-width-body-edit",
+      "stale-external-pin",
+      "extra-unassigned-invocation"
+    ]
+  },
+  "domains": {
+    "active": {
+      "arity_histogram": {
+        "0": 257216,
+        "1": 588557,
+        "2": 163349,
+        "3": 134304,
+        "4": 109655,
+        "5": 14656,
+        "6": 38
+      },
+      "cases": 1423105,
+      "definitions": 7858,
+      "examples": {
+        "bind/inline": {
+          "case_line": 1070,
+          "domain": "active",
+          "kernel": null,
+          "kind": "bind",
+          "mnemonic": "MOV",
+          "owner": "0x401080",
+          "path": "generated/bands/00400000.cpp",
+          "reason": null,
+          "statement": "text_calls::bind(m,0x401080,0x40111e,text_calls::Definition{0x401080,0x40111e,0x8a46bc,28});",
+          "statement_line": 1072,
+          "target": null,
+          "va": "0x40111e"
+        },
+        "branch/inline": {
+          "case_line": 1028,
+          "domain": "active",
+          "kernel": null,
+          "kind": "branch",
+          "mnemonic": "CMPSB.REPE",
+          "owner": "0x401080",
+          "path": "generated/bands/00400000.cpp",
+          "reason": null,
+          "statement": "return branch(0x401080,0x4010f2,0x4010f4,compare_string_byte(m,0x4010f2));",
+          "statement_line": 1030,
+          "target": "0x4010f2",
+          "va": "0x4010f2"
+        },
+        "branch/operation": {
+          "case_line": 824,
+          "domain": "active",
+          "kernel": {
+            "branch_prefix_literals": [
+              "0x401000",
+              "0x401058",
+              "0x40101f"
+            ],
+            "end": 1888,
+            "line": 1883,
+            "operands": [],
+            "path": "generated/operations/e.cpp",
+            "source_sha256": "c623b67d9e0503e4979c3d56e55b854cc225125201555c92cc8562e9b5b26f16",
+            "symbol": "op_JZ_e0d8aa90cf1c04fd"
+          },
+          "kind": "branch",
+          "mnemonic": "JZ",
+          "owner": "0x401000",
+          "path": "generated/bands/00400000.cpp",
+          "reason": null,
+          "statement": "return branch(0x401000,0x401058,0x40101f,op_JZ_e0d8aa90cf1c04fd(m,0x40101d));",
+          "statement_line": 826,
+          "target": "0x401058",
+          "va": "0x40101d"
+        },
+        "call/inline": {
+          "case_line": 1418,
+          "domain": "active",
+          "kernel": null,
+          "kind": "call",
+          "mnemonic": "CALL",
+          "owner": "0x401080",
+          "path": "generated/bands/00400000.cpp",
+          "reason": null,
+          "statement": "return call(m,0x401080,0x401262,0x4046d0,0x401267);",
+          "statement_line": 1420,
+          "target": "0x4046d0",
+          "va": "0x401262"
+        },
+        "data/inline": {
+          "case_line": 2657,
+          "domain": "active",
+          "kernel": null,
+          "kind": "data",
+          "mnemonic": "MOV",
+          "owner": "0x401750",
+          "path": "generated/bands/00400000.cpp",
+          "reason": null,
+          "statement": "load_npos_cell(m,0x401751);",
+          "statement_line": 2659,
+          "target": null,
+          "va": "0x401751"
+        },
+        "initializer/inline": {
+          "case_line": 21320,
+          "domain": "active",
+          "kernel": null,
+          "kind": "initializer",
+          "mnemonic": "CALL",
+          "owner": "0x694ce9",
+          "path": "generated/bands/00690000.cpp",
+          "reason": null,
+          "statement": "return initialize_c(m,0x694ce9,0x694d78,0x695734,0x694d7d);",
+          "statement_line": 21322,
+          "target": "0x695734",
+          "va": "0x694d78"
+        },
+        "invoke/inline": {
+          "case_line": 1085,
+          "domain": "active",
+          "kernel": null,
+          "kind": "invoke",
+          "mnemonic": "CALL",
+          "owner": "0x401080",
+          "path": "generated/bands/00400000.cpp",
+          "reason": null,
+          "statement": "text_calls::invoke(m,0x401080,0x40112e,text_calls::Use{text_calls::Definition{0x401080,0x40111e,0x8a46bc,28},0x40112e});",
+          "statement_line": 1087,
+          "target": null,
+          "va": "0x40112e"
+        },
+        "native/operation": {
+          "case_line": 785,
+          "domain": "active",
+          "kernel": {
+            "branch_prefix_literals": [],
+            "end": 4838,
+            "line": 4825,
+            "operands": [
+              {
+                "formal": "p0",
+                "literal": "0x1cu",
+                "references": [
+                  4827,
+                  4828,
+                  4829,
+                  4830
+                ]
+              },
+              {
+                "formal": "p1",
+                "literal": "0x0u",
+                "references": [
+                  4831,
+                  4832,
+                  4836
+                ]
+              },
+              {
+                "formal": "p2",
+                "literal": "0xffu",
+                "references": [
+                  4833
+                ]
+              },
+              {
+                "formal": "p3",
+                "literal": "0x1u",
+                "references": [
+                  4835
+                ]
+              }
+            ],
+            "path": "generated/operations/6.cpp",
+            "source_sha256": "6609c3dc30db4da70eb04176b05c8b767c2a8278f359a59b529ab2d78d5f2f9d",
+            "symbol": "op_SUB_63d014e01d912413"
+          },
+          "kind": "native",
+          "mnemonic": "SUB",
+          "owner": "0x401000",
+          "path": "generated/bands/00400000.cpp",
+          "reason": null,
+          "statement": "op_SUB_63d014e01d912413(m,0x401000,0x1cu,0x0u,0xffu,0x1u);",
+          "statement_line": 787,
+          "target": null,
+          "va": "0x401000"
+        },
+        "ownerless/branch": {
+          "case_line": 28115,
+          "domain": "active",
+          "kernel": {
+            "branch_prefix_literals": [
+              "0x0",
+              "0x407f38",
+              "0x407f37"
+            ],
+            "end": 1979,
+            "line": 1973,
+            "operands": [],
+            "path": "generated/operations/5.cpp",
+            "source_sha256": "6c1d56c008d55814892c909921ce9cdaa9db23f17ab23966397c1a0772dd6d38",
+            "symbol": "op_JNZ_5ccbdc67fb56dacb"
+          },
+          "kind": "branch",
+          "mnemonic": "JNZ",
+          "owner": null,
+          "path": "generated/bands/00400000.cpp",
+          "reason": null,
+          "statement": "return branch(0x0,0x407f38,0x407f37,op_JNZ_5ccbdc67fb56dacb(m,0x407f35));",
+          "statement_line": 28117,
+          "target": "0x407f38",
+          "va": "0x407f35"
+        },
+        "ownerless/native": {
+          "case_line": 28057,
+          "domain": "active",
+          "kernel": {
+            "branch_prefix_literals": [],
+            "end": 3990,
+            "line": 3984,
+            "operands": [
+              {
+                "formal": "p0",
+                "literal": "0x4u",
+                "references": [
+                  3987
+                ]
+              }
+            ],
+            "path": "generated/operations/8.cpp",
+            "source_sha256": "052442e741d46f41b5f178716bab7cb6f6a867dfcdc3793d2a755a76c4f221d8",
+            "symbol": "op_PUSH_8c8b9ac7ec8fb54c"
+          },
+          "kind": "native",
+          "mnemonic": "PUSH",
+          "owner": null,
+          "path": "generated/bands/00400000.cpp",
+          "reason": null,
+          "statement": "op_PUSH_8c8b9ac7ec8fb54c(m,0x407ef0,0x4u);",
+          "statement_line": 28059,
+          "target": null,
+          "va": "0x407ef0"
+        },
+        "ret/inline": {
+          "case_line": 908,
+          "domain": "active",
+          "kernel": null,
+          "kind": "ret",
+          "mnemonic": "RET",
+          "owner": "0x401000",
+          "path": "generated/bands/00400000.cpp",
+          "reason": null,
+          "statement": "return ret(m,0x401060,1,0);",
+          "statement_line": 910,
+          "target": null,
+          "va": "0x401060"
+        },
+        "service/inline": {
+          "case_line": 989,
+          "domain": "active",
+          "kernel": null,
+          "kind": "service",
+          "mnemonic": "CALL",
+          "owner": "0x401080",
+          "path": "generated/bands/00400000.cpp",
+          "reason": null,
+          "statement": "local_call(m,0x4010c3,Service::string_token);",
+          "statement_line": 991,
+          "target": null,
+          "va": "0x4010c3"
+        },
+        "stop/inline": {
+          "case_line": 794,
+          "domain": "active",
+          "kernel": null,
+          "kind": "stop",
+          "mnemonic": "MOV",
+          "owner": "0x401000",
+          "path": "generated/bands/00400000.cpp",
+          "reason": "import-value:USER32.dll!PeekMessageA",
+          "statement": "return stop(0x401005,\"MOV\",\"import-value:USER32.dll!PeekMessageA\");",
+          "statement_line": 796,
+          "target": null,
+          "va": "0x401005"
+        },
+        "switch/inline": {
+          "case_line": 42569,
+          "domain": "active",
+          "kernel": null,
+          "kind": "switch",
+          "mnemonic": "JMP",
+          "owner": "0x72a740",
+          "path": "generated/bands/00720000.cpp",
+          "reason": null,
+          "statement": "return table_branch<0x72a86f,0x72a88c,0x72a87d,0x72a84d,0x72a85e>(m,0x72a846,0x72a740,0x0);",
+          "statement_line": 42571,
+          "target": null,
+          "va": "0x72a846"
+        }
+      },
+      "kinds": {
+        "bind/inline": 3,
+        "branch/inline": 927,
+        "branch/operation": 130086,
+        "call/inline": 61463,
+        "data/inline": 5,
+        "initializer/inline": 1,
+        "invoke/inline": 5,
+        "native/operation": 1137689,
+        "ret/inline": 31696,
+        "service/inline": 1969,
+        "stop/inline": 59259,
+        "switch/inline": 2
+      },
+      "operation_contacts": 1267775,
+      "relation_sha256": "c40eb89095fb604b4257925451714876a47938a984c6b4ce757522929e9698b8"
+    },
+    "helpers": {
+      "arity_histogram": {
+        "0": 254,
+        "1": 544,
+        "2": 141,
+        "3": 123,
+        "4": 195,
+        "5": 9
+      },
+      "cases": 1440,
+      "definitions": 249,
+      "examples": {
+        "branch/inline": {
+          "case_line": 3880,
+          "domain": "helpers",
+          "kernel": null,
+          "kind": "branch",
+          "mnemonic": "MOVSD.REP",
+          "owner": null,
+          "path": "review/helpers/review.cpp",
+          "reason": null,
+          "statement": "return branch(0x0,0x65f3d3,0x65f3d5,move_string<4>(m,0x65f3d3));",
+          "statement_line": 3882,
+          "target": "0x65f3d3",
+          "va": "0x65f3d3"
+        },
+        "branch/operation": {
+          "case_line": 228,
+          "domain": "helpers",
+          "kernel": {
+            "branch_prefix_literals": [
+              "0x0",
+              "0x4315e5",
+              "0x43158f"
+            ],
+            "end": 7564,
+            "line": 7559,
+            "operands": [],
+            "path": "review/helpers/review.cpp",
+            "source_sha256": "c623b67d9e0503e4979c3d56e55b854cc225125201555c92cc8562e9b5b26f16",
+            "symbol": "op_JZ_e0d8aa90cf1c04fd"
+          },
+          "kind": "branch",
+          "mnemonic": "JZ",
+          "owner": null,
+          "path": "review/helpers/review.cpp",
+          "reason": null,
+          "statement": "return branch(0x0,0x4315e5,0x43158f,op_JZ_e0d8aa90cf1c04fd(m,0x43158d));",
+          "statement_line": 230,
+          "target": "0x4315e5",
+          "va": "0x43158d"
+        },
+        "native/operation": {
+          "case_line": 94,
+          "domain": "helpers",
+          "kernel": {
+            "branch_prefix_literals": [],
+            "end": 7767,
+            "line": 7761,
+            "operands": [
+              {
+                "formal": "p0",
+                "literal": "0x4u",
+                "references": [
+                  7763
+                ]
+              }
+            ],
+            "path": "review/helpers/review.cpp",
+            "source_sha256": "3f980c19e22f2d8eba3c70698ae1bdc6bccfb3b4da2cc5092af871c21b5e043d",
+            "symbol": "op_MOV_f417114c8e63454e"
+          },
+          "kind": "native",
+          "mnemonic": "MOV",
+          "owner": null,
+          "path": "review/helpers/review.cpp",
+          "reason": null,
+          "statement": "op_MOV_f417114c8e63454e(m,0x4314f0,0x4u);",
+          "statement_line": 96,
+          "target": null,
+          "va": "0x4314f0"
+        },
+        "ret/inline": {
+          "case_line": 136,
+          "domain": "helpers",
+          "kernel": null,
+          "kind": "ret",
+          "mnemonic": "RET",
+          "owner": null,
+          "path": "review/helpers/review.cpp",
+          "reason": null,
+          "statement": "return ret(m,0x43152c,3,8);",
+          "statement_line": 138,
+          "target": null,
+          "va": "0x43152c"
+        },
+        "stop/inline": {
+          "case_line": 219,
+          "domain": "helpers",
+          "kernel": null,
+          "kind": "stop",
+          "mnemonic": "CALL",
+          "owner": null,
+          "path": "review/helpers/review.cpp",
+          "reason": "call-unowned-resume",
+          "statement": "return stop(0x431583,\"CALL\",\"call-unowned-resume\");",
+          "statement_line": 221,
+          "target": "0x6e7c80",
+          "va": "0x431583"
+        }
+      },
+      "kinds": {
+        "branch/inline": 1,
+        "branch/operation": 126,
+        "native/operation": 1140,
+        "ret/inline": 50,
+        "stop/inline": 123
+      },
+      "operation_contacts": 1266,
+      "relation_sha256": "9eb576f2dff2fd7694230df1b2adb605ad4adc25b9499d1131a5d36c55e5d865"
+    },
+    "methods": {
+      "arity_histogram": {
+        "0": 418,
+        "1": 1082,
+        "2": 569,
+        "3": 299,
+        "4": 427,
+        "5": 4,
+        "6": 1
+      },
+      "cases": 3318,
+      "definitions": 240,
+      "examples": {
+        "branch/inline": {
+          "case_line": 10832,
+          "domain": "methods",
+          "kernel": null,
+          "kind": "branch",
+          "mnemonic": "MOVSD.REP",
+          "owner": null,
+          "path": "review/methods/review.cpp",
+          "reason": null,
+          "statement": "return branch(0x0,0x81f6e7,0x81f6e9,move_string<4>(m,0x81f6e7));",
+          "statement_line": 10834,
+          "target": "0x81f6e7",
+          "va": "0x81f6e7"
+        },
+        "branch/operation": {
+          "case_line": 74,
+          "domain": "methods",
+          "kernel": {
+            "branch_prefix_literals": [
+              "0x0",
+              "0x431f63",
+              "0x431f5e"
+            ],
+            "end": 13396,
+            "line": 13391,
+            "operands": [],
+            "path": "review/methods/review.cpp",
+            "source_sha256": "c623b67d9e0503e4979c3d56e55b854cc225125201555c92cc8562e9b5b26f16",
+            "symbol": "op_JZ_e0d8aa90cf1c04fd"
+          },
+          "kind": "branch",
+          "mnemonic": "JZ",
+          "owner": null,
+          "path": "review/methods/review.cpp",
+          "reason": null,
+          "statement": "return branch(0x0,0x431f63,0x431f5e,op_JZ_e0d8aa90cf1c04fd(m,0x431f5c));",
+          "statement_line": 76,
+          "target": "0x431f63",
+          "va": "0x431f5c"
+        },
+        "native/operation": {
+          "case_line": 56,
+          "domain": "methods",
+          "kernel": {
+            "branch_prefix_literals": [],
+            "end": 13605,
+            "line": 13599,
+            "operands": [
+              {
+                "formal": "p0",
+                "literal": "0x4u",
+                "references": [
+                  13601
+                ]
+              }
+            ],
+            "path": "review/methods/review.cpp",
+            "source_sha256": "3f980c19e22f2d8eba3c70698ae1bdc6bccfb3b4da2cc5092af871c21b5e043d",
+            "symbol": "op_MOV_f417114c8e63454e"
+          },
+          "kind": "native",
+          "mnemonic": "MOV",
+          "owner": null,
+          "path": "review/methods/review.cpp",
+          "reason": null,
+          "statement": "op_MOV_f417114c8e63454e(m,0x431f50,0x4u);",
+          "statement_line": 58,
+          "target": null,
+          "va": "0x431f50"
+        },
+        "ret/inline": {
+          "case_line": 161,
+          "domain": "methods",
+          "kernel": null,
+          "kind": "ret",
+          "mnemonic": "RET",
+          "owner": null,
+          "path": "review/methods/review.cpp",
+          "reason": null,
+          "statement": "return ret(m,0x431faa,1,0);",
+          "statement_line": 163,
+          "target": null,
+          "va": "0x431faa"
+        },
+        "stop/inline": {
+          "case_line": 92,
+          "domain": "methods",
+          "kernel": null,
+          "kind": "stop",
+          "mnemonic": "CALL",
+          "owner": null,
+          "path": "review/methods/review.cpp",
+          "reason": "call-unowned-resume",
+          "statement": "return stop(0x431f6a,\"CALL\",\"call-unowned-resume\");",
+          "statement_line": 94,
+          "target": "0x6dfe20",
+          "va": "0x431f6a"
+        }
+      },
+      "kinds": {
+        "branch/inline": 1,
+        "branch/operation": 291,
+        "native/operation": 2509,
+        "ret/inline": 187,
+        "stop/inline": 330
+      },
+      "operation_contacts": 2800,
+      "relation_sha256": "e2d1ce82a3d21b2b46df9a3075e266abe66b366382de042eca5d11692819060d"
+    },
+    "mixed": {
+      "arity_histogram": {
+        "0": 192,
+        "1": 189,
+        "2": 95,
+        "3": 139,
+        "4": 101,
+        "5": 2
+      },
+      "cases": 805,
+      "definitions": 185,
+      "examples": {
+        "branch/operation": {
+          "case_line": 43,
+          "domain": "mixed",
+          "kernel": {
+            "branch_prefix_literals": [
+              "0x0",
+              "0x64ec3c",
+              "0x64ec37"
+            ],
+            "end": 4779,
+            "line": 4774,
+            "operands": [],
+            "path": "review/mixed/review.cpp",
+            "source_sha256": "c623b67d9e0503e4979c3d56e55b854cc225125201555c92cc8562e9b5b26f16",
+            "symbol": "op_JZ_e0d8aa90cf1c04fd"
+          },
+          "kind": "branch",
+          "mnemonic": "JZ",
+          "owner": null,
+          "path": "review/mixed/review.cpp",
+          "reason": null,
+          "statement": "return branch(0x0,0x64ec3c,0x64ec37,op_JZ_e0d8aa90cf1c04fd(m,0x64ec35));",
+          "statement_line": 45,
+          "target": "0x64ec3c",
+          "va": "0x64ec35"
+        },
+        "native/operation": {
+          "case_line": 37,
+          "domain": "mixed",
+          "kernel": {
+            "branch_prefix_literals": [],
+            "end": 3673,
+            "line": 3660,
+            "operands": [
+              {
+                "formal": "p0",
+                "literal": "0x1cu",
+                "references": [
+                  3662,
+                  3663,
+                  3664,
+                  3665
+                ]
+              },
+              {
+                "formal": "p1",
+                "literal": "0x0u",
+                "references": [
+                  3666,
+                  3667,
+                  3671
+                ]
+              },
+              {
+                "formal": "p2",
+                "literal": "0xffu",
+                "references": [
+                  3668
+                ]
+              },
+              {
+                "formal": "p3",
+                "literal": "0x1u",
+                "references": [
+                  3670
+                ]
+              }
+            ],
+            "path": "review/mixed/review.cpp",
+            "source_sha256": "6609c3dc30db4da70eb04176b05c8b767c2a8278f359a59b529ab2d78d5f2f9d",
+            "symbol": "op_SUB_63d014e01d912413"
+          },
+          "kind": "native",
+          "mnemonic": "SUB",
+          "owner": null,
+          "path": "review/mixed/review.cpp",
+          "reason": null,
+          "statement": "op_SUB_63d014e01d912413(m,0x64ec30,0x1cu,0x0u,0xffu,0x1u);",
+          "statement_line": 39,
+          "target": null,
+          "va": "0x64ec30"
+        },
+        "ret/inline": {
+          "case_line": 223,
+          "domain": "mixed",
+          "kernel": null,
+          "kind": "ret",
+          "mnemonic": "RET",
+          "owner": null,
+          "path": "review/mixed/review.cpp",
+          "reason": null,
+          "statement": "return ret(m,0x64ecf1,1,0);",
+          "statement_line": 225,
+          "target": null,
+          "va": "0x64ecf1"
+        },
+        "stop/inline": {
+          "case_line": 67,
+          "domain": "mixed",
+          "kernel": null,
+          "kind": "stop",
+          "mnemonic": "CALL",
+          "owner": null,
+          "path": "review/mixed/review.cpp",
+          "reason": "call-unowned-resume",
+          "statement": "return stop(0x64ec45,\"CALL\",\"call-unowned-resume\");",
+          "statement_line": 69,
+          "target": "0x64eb50",
+          "va": "0x64ec45"
+        }
+      },
+      "kinds": {
+        "branch/operation": 120,
+        "native/operation": 598,
+        "ret/inline": 32,
+        "stop/inline": 55
+      },
+      "operation_contacts": 718,
+      "relation_sha256": "2d9e8c27fab0abe2255d4c926266bfe5f9ffacf6f8bc15e02845a956cf700061"
+    }
+  },
+  "kernel_tsv_bytes": 582802,
+  "kernel_tsv_sha256": "b6a9a9aecc8cb3916248b45f6dda9c0d0fa13aea7e046aef151ff812c99305d4",
+  "observed_gameplay": false,
+  "overlaps": {
+    "detached_only": {
+      "op_CMP_386dd8f67efb8b68": [
+        "helpers"
+      ],
+      "op_CMP_9e66ce2055b7dacf": [
+        "mixed"
+      ],
+      "op_CMP_e7d53df79a6e163c": [
+        "methods"
+      ],
+      "op_FLD_27bacd248cf7a459": [
+        "methods"
+      ],
+      "op_LEA_54f4f82b42d65ec9": [
+        "methods"
+      ],
+      "op_LEA_b92d0b68c72d66bf": [
+        "methods"
+      ],
+      "op_LEA_bcc445fc3b2c886b": [
+        "helpers"
+      ],
+      "op_MOVSS_c858de4e36d3bee9": [
+        "methods"
+      ],
+      "op_TEST_d17b2a8dc538d099": [
+        "methods"
+      ]
+    },
+    "different_body_bytes_for_same_spelling": 0,
+    "distinct_spellings": 7867,
+    "domain_sets": {
+      "active": 7424,
+      "active+helpers": 111,
+      "active+helpers+mixed": 31,
+      "active+methods": 100,
+      "active+methods+helpers": 39,
+      "active+methods+helpers+mixed": 66,
+      "active+methods+mixed": 29,
+      "active+mixed": 58,
+      "helpers": 2,
+      "methods": 6,
+      "mixed": 1
+    },
+    "shared_spellings": 434
+  },
+  "pins": {
+    "catalog": "ce5f5b0ce3ccc0e6afb40fa2515c1b25dec194f6c65b27e3144f2a42da5dcc01",
+    "compiler_manifest": "ffe6b1b37a86064cd09a48f2a82e5b552b313a392e6a6b7a8b9f2adcb9d7ecdc",
+    "helpers": "961cedf3b3bacfcf9f1927f2c8c67929d13d66a83665eb8789f535c17d380d8e",
+    "index": "219b71f683477d79fdd43855454ad93cfbcf51dccaffc56c9745d8e2c2664c1b",
+    "methods": "011be44195516df659936d14cf998c8802f325ac6aedc153c9b761be17793c8c",
+    "mixed": "a75b758b0d3fcb320c19dfac468cd48a710b9923c50fc4694797b427d38b5ae1",
+    "sites": "50afa59df0828cb3e28829b9f4a0720a8f43682e48beec0584f023c84229320d"
+  },
+  "post_catalog_sha256": null,
+  "requested": [
+    {
+      "case_line": 785,
+      "domain": "active",
+      "kernel": {
+        "branch_prefix_literals": [],
+        "end": 4838,
+        "line": 4825,
+        "operands": [
+          {
+            "formal": "p0",
+            "literal": "0x1cu",
+            "references": [
+              4827,
+              4828,
+              4829,
+              4830
+            ]
+          },
+          {
+            "formal": "p1",
+            "literal": "0x0u",
+            "references": [
+              4831,
+              4832,
+              4836
+            ]
+          },
+          {
+            "formal": "p2",
+            "literal": "0xffu",
+            "references": [
+              4833
+            ]
+          },
+          {
+            "formal": "p3",
+            "literal": "0x1u",
+            "references": [
+              4835
+            ]
+          }
+        ],
+        "path": "generated/operations/6.cpp",
+        "source_sha256": "6609c3dc30db4da70eb04176b05c8b767c2a8278f359a59b529ab2d78d5f2f9d",
+        "symbol": "op_SUB_63d014e01d912413"
+      },
+      "kind": "native",
+      "mnemonic": "SUB",
+      "owner": "0x401000",
+      "path": "generated/bands/00400000.cpp",
+      "reason": null,
+      "statement": "op_SUB_63d014e01d912413(m,0x401000,0x1cu,0x0u,0xffu,0x1u);",
+      "statement_line": 787,
+      "target": null,
+      "va": "0x401000"
+    },
+    {
+      "case_line": 50260,
+      "domain": "active",
+      "kernel": {
+        "branch_prefix_literals": [],
+        "end": 3250,
+        "line": 3244,
+        "operands": [
+          {
+            "formal": "p0",
+            "literal": "0x8u",
+            "references": [
+              3246
+            ]
+          }
+        ],
+        "path": "generated/operations/f.cpp",
+        "source_sha256": "3f980c19e22f2d8eba3c70698ae1bdc6bccfb3b4da2cc5092af871c21b5e043d",
+        "symbol": "op_MOV_f417114c8e63454e"
+      },
+      "kind": "native",
+      "mnemonic": "MOV",
+      "owner": "0x43d430",
+      "path": "generated/bands/00430000.cpp",
+      "reason": null,
+      "statement": "op_MOV_f417114c8e63454e(m,0x43d430,0x8u);",
+      "statement_line": 50262,
+      "target": null,
+      "va": "0x43d430"
+    },
+    {
+      "case_line": 69463,
+      "domain": "active",
+      "kernel": {
+        "branch_prefix_literals": [],
+        "end": 3182,
+        "line": 3176,
+        "operands": [
+          {
+            "formal": "p0",
+            "literal": "0x8u",
+            "references": [
+              3178
+            ]
+          }
+        ],
+        "path": "generated/operations/7.cpp",
+        "source_sha256": "abcf675858af7092fa04b9ed581d466b61a121ee48d7f216cc66b8c3367620f4",
+        "symbol": "op_MOV_761ebe1786ca85de"
+      },
+      "kind": "native",
+      "mnemonic": "MOV",
+      "owner": null,
+      "path": "generated/bands/00440000.cpp",
+      "reason": null,
+      "statement": "op_MOV_761ebe1786ca85de(m,0x44ff10,0x8u);",
+      "statement_line": 69465,
+      "target": null,
+      "va": "0x44ff10"
+    },
+    {
+      "case_line": 2563,
+      "domain": "active",
+      "kernel": {
+        "branch_prefix_literals": [],
+        "end": 4728,
+        "line": 4715,
+        "operands": [
+          {
+            "formal": "p0",
+            "literal": "0x0u",
+            "references": [
+              4717,
+              4718,
+              4720,
+              4721,
+              4725
+            ]
+          },
+          {
+            "formal": "p1",
+            "literal": "0xffu",
+            "references": [
+              4722
+            ]
+          },
+          {
+            "formal": "p2",
+            "literal": "0x1u",
+            "references": [
+              4724
+            ]
+          }
+        ],
+        "path": "generated/operations/0.cpp",
+        "source_sha256": "d947c9bae72664f7a143c8e4a3de8b220270e9a0744fbb990e94b480263dda13",
+        "symbol": "op_XOR_0614199b9892816d"
+      },
+      "kind": "native",
+      "mnemonic": "XOR",
+      "owner": null,
+      "path": "generated/bands/006e0000.cpp",
+      "reason": null,
+      "statement": "op_XOR_0614199b9892816d(m,0x6e078e,0x0u,0xffu,0x1u);",
+      "statement_line": 2565,
+      "target": null,
+      "va": "0x6e078e"
+    },
+    {
+      "case_line": 9306,
+      "domain": "methods",
+      "kernel": {
+        "branch_prefix_literals": [],
+        "end": 12390,
+        "line": 12384,
+        "operands": [
+          {
+            "formal": "p0",
+            "literal": "0x4u",
+            "references": [
+              12387
+            ]
+          }
+        ],
+        "path": "review/methods/review.cpp",
+        "source_sha256": "052442e741d46f41b5f178716bab7cb6f6a867dfcdc3793d2a755a76c4f221d8",
+        "symbol": "op_PUSH_8c8b9ac7ec8fb54c"
+      },
+      "kind": "native",
+      "mnemonic": "PUSH",
+      "owner": null,
+      "path": "review/methods/review.cpp",
+      "reason": null,
+      "statement": "op_PUSH_8c8b9ac7ec8fb54c(m,0x6e0680,0x4u);",
+      "statement_line": 9308,
+      "target": null,
+      "va": "0x6e0680"
+    },
+    {
+      "case_line": 9617,
+      "domain": "methods",
+      "kernel": {
+        "branch_prefix_literals": [],
+        "end": 12662,
+        "line": 12656,
+        "operands": [
+          {
+            "formal": "p0",
+            "literal": "0x4u",
+            "references": [
+              12659
+            ]
+          }
+        ],
+        "path": "review/methods/review.cpp",
+        "source_sha256": "9b6bd9db6ab4105324ee662a36741079d5373f6bb8e32ba6300ee30dcdb07f92",
+        "symbol": "op_PUSH_a7e08b55719694fe"
+      },
+      "kind": "native",
+      "mnemonic": "PUSH",
+      "owner": null,
+      "path": "review/methods/review.cpp",
+      "reason": null,
+      "statement": "op_PUSH_a7e08b55719694fe(m,0x6ead90,0x4u);",
+      "statement_line": 9619,
+      "target": null,
+      "va": "0x6ead90"
+    },
+    {
+      "case_line": 37,
+      "domain": "mixed",
+      "kernel": {
+        "branch_prefix_literals": [],
+        "end": 3673,
+        "line": 3660,
+        "operands": [
+          {
+            "formal": "p0",
+            "literal": "0x1cu",
+            "references": [
+              3662,
+              3663,
+              3664,
+              3665
+            ]
+          },
+          {
+            "formal": "p1",
+            "literal": "0x0u",
+            "references": [
+              3666,
+              3667,
+              3671
+            ]
+          },
+          {
+            "formal": "p2",
+            "literal": "0xffu",
+            "references": [
+              3668
+            ]
+          },
+          {
+            "formal": "p3",
+            "literal": "0x1u",
+            "references": [
+              3670
+            ]
+          }
+        ],
+        "path": "review/mixed/review.cpp",
+        "source_sha256": "6609c3dc30db4da70eb04176b05c8b767c2a8278f359a59b529ab2d78d5f2f9d",
+        "symbol": "op_SUB_63d014e01d912413"
+      },
+      "kind": "native",
+      "mnemonic": "SUB",
+      "owner": null,
+      "path": "review/mixed/review.cpp",
+      "reason": null,
+      "statement": "op_SUB_63d014e01d912413(m,0x64ec30,0x1cu,0x0u,0xffu,0x1u);",
+      "statement_line": 39,
+      "target": null,
+      "va": "0x64ec30"
+    },
+    {
+      "case_line": 774,
+      "domain": "mixed",
+      "kernel": {
+        "branch_prefix_literals": [],
+        "end": 3914,
+        "line": 3908,
+        "operands": [
+          {
+            "formal": "p0",
+            "literal": "0x4u",
+            "references": [
+              3911
+            ]
+          }
+        ],
+        "path": "review/mixed/review.cpp",
+        "source_sha256": "052442e741d46f41b5f178716bab7cb6f6a867dfcdc3793d2a755a76c4f221d8",
+        "symbol": "op_PUSH_8c8b9ac7ec8fb54c"
+      },
+      "kind": "native",
+      "mnemonic": "PUSH",
+      "owner": null,
+      "path": "review/mixed/review.cpp",
+      "reason": null,
+      "statement": "op_PUSH_8c8b9ac7ec8fb54c(m,0x6e0680,0x4u);",
+      "statement_line": 776,
+      "target": null,
+      "va": "0x6e0680"
+    },
+    {
+      "case_line": 1080,
+      "domain": "mixed",
+      "kernel": {
+        "branch_prefix_literals": [],
+        "end": 2884,
+        "line": 2871,
+        "operands": [
+          {
+            "formal": "p0",
+            "literal": "0x0u",
+            "references": [
+              2873,
+              2874,
+              2876,
+              2877,
+              2881
+            ]
+          },
+          {
+            "formal": "p1",
+            "literal": "0xffu",
+            "references": [
+              2878
+            ]
+          },
+          {
+            "formal": "p2",
+            "literal": "0x1u",
+            "references": [
+              2880
+            ]
+          }
+        ],
+        "path": "review/mixed/review.cpp",
+        "source_sha256": "d947c9bae72664f7a143c8e4a3de8b220270e9a0744fbb990e94b480263dda13",
+        "symbol": "op_XOR_0614199b9892816d"
+      },
+      "kind": "native",
+      "mnemonic": "XOR",
+      "owner": null,
+      "path": "review/mixed/review.cpp",
+      "reason": null,
+      "statement": "op_XOR_0614199b9892816d(m,0x6e078e,0x0u,0xffu,0x1u);",
+      "statement_line": 1082,
+      "target": null,
+      "va": "0x6e078e"
+    },
+    {
+      "case_line": 1208,
+      "domain": "mixed",
+      "kernel": {
+        "branch_prefix_literals": [],
+        "end": 4246,
+        "line": 4240,
+        "operands": [
+          {
+            "formal": "p0",
+            "literal": "0x4u",
+            "references": [
+              4243
+            ]
+          }
+        ],
+        "path": "review/mixed/review.cpp",
+        "source_sha256": "9b6bd9db6ab4105324ee662a36741079d5373f6bb8e32ba6300ee30dcdb07f92",
+        "symbol": "op_PUSH_a7e08b55719694fe"
+      },
+      "kind": "native",
+      "mnemonic": "PUSH",
+      "owner": null,
+      "path": "review/mixed/review.cpp",
+      "reason": null,
+      "statement": "op_PUSH_a7e08b55719694fe(m,0x6ead90,0x4u);",
+      "statement_line": 1210,
+      "target": null,
+      "va": "0x6ead90"
+    }
+  ],
+  "runtime_authority": false,
+  "schema": 1,
+  "scope": "static-source-kernel-contact",
+  "shared_cases": {
+    "active+mixed": {
+      "all_owners_empty": 134,
+      "cases": 134,
+      "examples": {
+        "branch/branch": {
+          "cases": {
+            "active": [
+              "generated/bands/006e0000.cpp",
+              2572
+            ],
+            "mixed": [
+              "review/mixed/review.cpp",
+              1089
+            ]
+          },
+          "va": "0x6e0795"
+        },
+        "native/native": {
+          "cases": {
+            "active": [
+              "generated/bands/006e0000.cpp",
+              2563
+            ],
+            "mixed": [
+              "review/mixed/review.cpp",
+              1080
+            ]
+          },
+          "va": "0x6e078e"
+        },
+        "ret/ret": {
+          "cases": {
+            "active": [
+              "generated/bands/006e0000.cpp",
+              2662
+            ],
+            "mixed": [
+              "review/mixed/review.cpp",
+              1179
+            ]
+          },
+          "va": "0x6e07d8"
+        },
+        "stop/stop": {
+          "cases": {
+            "active": [
+              "generated/bands/00720000.cpp",
+              5230
+            ],
+            "mixed": [
+              "review/mixed/review.cpp",
+              2624
+            ]
+          },
+          "va": "0x72110c"
+        }
+      },
+      "identical_contact": 134,
+      "identical_statement_bytes": 134,
+      "kinds": {
+        "branch/branch": 11,
+        "native/native": 106,
+        "ret/ret": 11,
+        "stop/stop": 6
+      }
+    },
+    "methods+mixed": {
+      "all_owners_empty": 135,
+      "cases": 135,
+      "examples": {
+        "branch/branch": {
+          "cases": {
+            "methods": [
+              "review/methods/review.cpp",
+              9324
+            ],
+            "mixed": [
+              "review/mixed/review.cpp",
+              792
+            ]
+          },
+          "va": "0x6e068f"
+        },
+        "native/native": {
+          "cases": {
+            "methods": [
+              "review/methods/review.cpp",
+              9306
+            ],
+            "mixed": [
+              "review/mixed/review.cpp",
+              774
+            ]
+          },
+          "va": "0x6e0680"
+        },
+        "ret/ret": {
+          "cases": {
+            "methods": [
+              "review/methods/review.cpp",
+              9390
+            ],
+            "mixed": [
+              "review/mixed/review.cpp",
+              858
+            ]
+          },
+          "va": "0x6e06d2"
+        },
+        "stop/stop": {
+          "cases": {
+            "methods": [
+              "review/methods/review.cpp",
+              9333
+            ],
+            "mixed": [
+              "review/mixed/review.cpp",
+              801
+            ]
+          },
+          "va": "0x6e0697"
+        }
+      },
+      "identical_contact": 135,
+      "identical_statement_bytes": 135,
+      "kinds": {
+        "branch/branch": 21,
+        "native/native": 101,
+        "ret/ret": 5,
+        "stop/stop": 8
+      }
+    }
+  }
+}

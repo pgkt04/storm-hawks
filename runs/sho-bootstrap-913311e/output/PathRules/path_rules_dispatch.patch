@@ -1,0 +1,58 @@
+--- a/tools/lift/whole/service.cpp
++++ b/tools/lift/whole/service.cpp
+@@ -7,6 +7,7 @@
+ #include "string_services.hpp"
+ #include "text_calls.hpp"
+ #include "win_paths.hpp"
++#include "path_rules.hpp"
+ 
+ namespace whole {
+ namespace {
+@@ -32,6 +33,7 @@
+     case Service::lead_byte: return {1, true, true};
+     case Service::set_app: return {1, true, false};
+     case Service::module_file_name: return {3, false, true};
++    case Service::path_canonicalize: return {2, false, true};
+     case Service::allocate_new:
+     case Service::allocate_array: return {1, true, true};
+     case Service::get_fmode:
+@@ -87,6 +89,9 @@
+     case Service::module_file_name:
+         win_paths::module_file_name(frame, m);
+         break;
++    case Service::path_canonicalize:
++        path_rules::canonicalize(frame, m);
++        break;
+     case Service::control_precision:
+         control_precision(m, frame);
+         break;
+--- a/tools/lift/whole/service.hpp
++++ b/tools/lift/whole/service.hpp
+@@ -11,7 +11,7 @@
+     startup_info, interlocked_compare_exchange, interlocked_exchange, command_line,
+     string_length, string_compare, string_token, memory_copy, memory_move, memory_set,
+     lead_byte, set_app, get_fmode, get_commode, control_precision, module_file_name,
+-    allocate_new, allocate_array
++    allocate_new, allocate_array, path_canonicalize
+ };
+ 
+ // Fused stdcall/cdecl boundary. The guest ESP has not yet been adjusted for
+--- a/tools/lift/CMakeLists.txt
++++ b/tools/lift/CMakeLists.txt
+@@ -29,7 +29,7 @@
+                  InitOrder X87Codec LeadByteAscii InlineCold ImageHeaders FiniteX87 X87Review FrameFidelity
+                  StartupC CommandGuard TlsShape RuntimeProof InitProof VirtualTime CoreCrt ShadowReview VfsReview
+                  FlagPair CpuView PrecisionHost PrecisionHostCall ByteControl FrameIntegration
+-                 SseSingle SseCases ModeFlags WinPaths Allocation)
++                 SseSingle SseCases ModeFlags WinPaths Allocation PathRules)
+         if(case STREQUAL "GprSse")
+             set(group integer)
+         else()
+@@ -44,6 +44,7 @@
+     target_sources(test_FrameIntegration PRIVATE whole/program.cpp)
+     target_sources(test_PrecisionHostCall PRIVATE whole/service.cpp)
+     target_sources(test_Allocation PRIVATE whole/service.cpp)
++    target_sources(test_PathRules PRIVATE whole/service.cpp)
+     target_include_directories(test_ByteControl PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/lift/whole/synthetic")
+     foreach(case HostAudit RuntimeProof CoreCrt VirtualTime TextCalls)
+         target_sources(test_${case} PRIVATE whole/service.cpp whole/program.cpp)

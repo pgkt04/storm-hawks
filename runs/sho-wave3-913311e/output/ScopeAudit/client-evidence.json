@@ -1,0 +1,462 @@
+{
+  "preferred_image_base": "0x00400000",
+  "pe_import_directory_rva": "0x00606d08",
+  "selected_descriptors": [
+    {
+      "dll": "MSVCR80.dll",
+      "descriptor_rva": "0x00606d44",
+      "ilt_rva": "0x0060730c",
+      "iat_rva": "0x004a44c4"
+    }
+  ],
+  "selected_imports": [
+    {
+      "dll": "MSVCR80.dll",
+      "symbol": "_invoke_watson",
+      "contract_interpretation": "fatal CRT termination",
+      "index_zero_based": 15,
+      "ilt_entry_rva": "0x00607348",
+      "hint_name_rva": "0x0060b106",
+      "hint": 529,
+      "iat_va": "0x008a4500",
+      "iat_disk_dword": "06b16000",
+      "w0_ff25_thunks": []
+    },
+    {
+      "dll": "MSVCR80.dll",
+      "symbol": "?terminate@@YAXXZ",
+      "contract_interpretation": "termination",
+      "index_zero_based": 20,
+      "ilt_entry_rva": "0x0060735c",
+      "hint_name_rva": "0x0060b08c",
+      "hint": 65,
+      "iat_va": "0x008a4514",
+      "iat_disk_dword": "8cb06000",
+      "w0_ff25_thunks": []
+    },
+    {
+      "dll": "MSVCR80.dll",
+      "symbol": "_exit",
+      "contract_interpretation": "process termination",
+      "index_zero_based": 33,
+      "ilt_entry_rva": "0x00607390",
+      "hint_name_rva": "0x0060af98",
+      "hint": 383,
+      "iat_va": "0x008a4548",
+      "iat_disk_dword": "98af6000",
+      "w0_ff25_thunks": []
+    },
+    {
+      "dll": "MSVCR80.dll",
+      "symbol": "_cexit",
+      "contract_interpretation": "returning cleanup, not exit",
+      "index_zero_based": 34,
+      "ilt_entry_rva": "0x00607394",
+      "hint_name_rva": "0x0060af8e",
+      "hint": 303,
+      "iat_va": "0x008a454c",
+      "iat_disk_dword": "8eaf6000",
+      "w0_ff25_thunks": []
+    },
+    {
+      "dll": "MSVCR80.dll",
+      "symbol": "_amsg_exit",
+      "contract_interpretation": "fatal CRT termination",
+      "index_zero_based": 36,
+      "ilt_entry_rva": "0x0060739c",
+      "hint_name_rva": "0x0060af70",
+      "hint": 280,
+      "iat_va": "0x008a4554",
+      "iat_disk_dword": "70af6000",
+      "w0_ff25_thunks": [
+        {
+          "entry_va": "0x006955f8",
+          "display_name": "_amsg_exit",
+          "name_source": "DEFAULT",
+          "bytes": "ff2554458a00"
+        }
+      ]
+    },
+    {
+      "dll": "MSVCR80.dll",
+      "symbol": "_onexit",
+      "contract_interpretation": "registration, not exit",
+      "index_zero_based": 41,
+      "ilt_entry_rva": "0x006073b0",
+      "hint_name_rva": "0x0060af54",
+      "hint": 802,
+      "iat_va": "0x008a4568",
+      "iat_disk_dword": "54af6000",
+      "w0_ff25_thunks": []
+    },
+    {
+      "dll": "MSVCR80.dll",
+      "symbol": "__dllonexit",
+      "contract_interpretation": "registration, not exit",
+      "index_zero_based": 43,
+      "ilt_entry_rva": "0x006073b8",
+      "hint_name_rva": "0x0060af3e",
+      "hint": 151,
+      "iat_va": "0x008a4570",
+      "iat_disk_dword": "3eaf6000",
+      "w0_ff25_thunks": [
+        {
+          "entry_va": "0x00695570",
+          "display_name": "__dllonexit",
+          "name_source": "DEFAULT",
+          "bytes": "ff2570458a00"
+        }
+      ]
+    },
+    {
+      "dll": "MSVCR80.dll",
+      "symbol": "_invalid_parameter_noinfo",
+      "contract_interpretation": "handler dispatch: not an unconditional exit rule",
+      "index_zero_based": 59,
+      "ilt_entry_rva": "0x006073f8",
+      "hint_name_rva": "0x0060ae6c",
+      "hint": 528,
+      "iat_va": "0x008a45b0",
+      "iat_disk_dword": "6cae6000",
+      "w0_ff25_thunks": []
+    },
+    {
+      "dll": "MSVCR80.dll",
+      "symbol": "exit",
+      "contract_interpretation": "process termination",
+      "index_zero_based": 79,
+      "ilt_entry_rva": "0x00607448",
+      "hint_name_rva": "0x0060ada2",
+      "hint": 1238,
+      "iat_va": "0x008a4600",
+      "iat_disk_dword": "a2ad6000",
+      "w0_ff25_thunks": []
+    },
+    {
+      "dll": "MSVCR80.dll",
+      "symbol": "??_V@YAXPAX@Z",
+      "contract_interpretation": "array deallocation: separate overload",
+      "index_zero_based": 101,
+      "ilt_entry_rva": "0x006074a0",
+      "hint_name_rva": "0x0060acda",
+      "hint": 31,
+      "iat_va": "0x008a4658",
+      "iat_disk_dword": "daac6000",
+      "w0_ff25_thunks": [
+        {
+          "entry_va": "0x0069501a",
+          "display_name": "operator_delete[]",
+          "name_source": "DEFAULT",
+          "bytes": "ff2558468a00"
+        }
+      ]
+    },
+    {
+      "dll": "MSVCR80.dll",
+      "symbol": "_purecall",
+      "contract_interpretation": "out of scope: no inference from spelling",
+      "index_zero_based": 103,
+      "ilt_entry_rva": "0x006074a8",
+      "hint_name_rva": "0x0060acc2",
+      "hint": 819,
+      "iat_va": "0x008a4660",
+      "iat_disk_dword": "c2ac6000",
+      "w0_ff25_thunks": []
+    },
+    {
+      "dll": "MSVCR80.dll",
+      "symbol": "??2@YAPAXI@Z",
+      "contract_interpretation": "scalar allocation: separate operation",
+      "index_zero_based": 115,
+      "ilt_entry_rva": "0x006074d8",
+      "hint_name_rva": "0x0060ac82",
+      "hint": 15,
+      "iat_va": "0x008a4690",
+      "iat_disk_dword": "82ac6000",
+      "w0_ff25_thunks": [
+        {
+          "entry_va": "0x00694fd8",
+          "display_name": "operator_new",
+          "name_source": "DEFAULT",
+          "bytes": "ff2590468a00"
+        }
+      ]
+    },
+    {
+      "dll": "MSVCR80.dll",
+      "symbol": "_CxxThrowException",
+      "contract_interpretation": "exception transfer: no normal return (not necessarily process exit)",
+      "index_zero_based": 117,
+      "ilt_entry_rva": "0x006074e0",
+      "hint_name_rva": "0x0060ac4a",
+      "hint": 91,
+      "iat_va": "0x008a4698",
+      "iat_disk_dword": "4aac6000",
+      "w0_ff25_thunks": [
+        {
+          "entry_va": "0x00694fcc",
+          "display_name": "_CxxThrowException",
+          "name_source": "DEFAULT",
+          "bytes": "ff2598468a00"
+        }
+      ]
+    },
+    {
+      "dll": "MSVCR80.dll",
+      "symbol": "??3@YAXPAX@Z",
+      "contract_interpretation": "scalar deallocation: normal return possible",
+      "index_zero_based": 119,
+      "ilt_entry_rva": "0x006074e8",
+      "hint_name_rva": "0x0060ac1e",
+      "hint": 16,
+      "iat_va": "0x008a46a0",
+      "iat_disk_dword": "1eac6000",
+      "w0_ff25_thunks": [
+        {
+          "entry_va": "0x00694fc6",
+          "display_name": "operator_delete",
+          "name_source": "DEFAULT",
+          "bytes": "ff25a0468a00"
+        }
+      ]
+    },
+    {
+      "dll": "MSVCR80.dll",
+      "symbol": "??1exception@std@@UAE@XZ",
+      "contract_interpretation": "destructor: separate operation",
+      "index_zero_based": 120,
+      "ilt_entry_rva": "0x006074ec",
+      "hint_name_rva": "0x0060ac02",
+      "hint": 13,
+      "iat_va": "0x008a46a4",
+      "iat_disk_dword": "02ac6000",
+      "w0_ff25_thunks": []
+    },
+    {
+      "dll": "MSVCR80.dll",
+      "symbol": "_set_invalid_parameter_handler",
+      "contract_interpretation": "handler installation: not termination",
+      "index_zero_based": 137,
+      "ilt_entry_rva": "0x00607530",
+      "hint_name_rva": "0x0060c2ec",
+      "hint": 867,
+      "iat_va": "0x008a46e8",
+      "iat_disk_dword": "ecc26000",
+      "w0_ff25_thunks": []
+    },
+    {
+      "dll": "MSVCR80.dll",
+      "symbol": "abort",
+      "contract_interpretation": "process termination",
+      "index_zero_based": 139,
+      "ilt_entry_rva": "0x00607538",
+      "hint_name_rva": "0x0060c316",
+      "hint": 1215,
+      "iat_va": "0x008a46f0",
+      "iat_disk_dword": "16c36000",
+      "w0_ff25_thunks": []
+    }
+  ],
+  "w0_thunk_and_name_source_counts": {
+    "0:ANALYSIS": 15998,
+    "0:DEFAULT": 15729,
+    "0:IMPORTED": 1,
+    "1:DEFAULT": 158
+  },
+  "bounded_site_witnesses": [
+    {
+      "label": "scalar delete",
+      "site_va": "0x004019c7",
+      "site_bytes": "e8fa352900",
+      "listed_mnemonic": "CALL",
+      "listed_transfers": [
+        "CALL"
+      ],
+      "next_raw_8_not_a_flow_claim": "83c4048bc65ec204",
+      "offline_scope": "preserve_metadata",
+      "target_va": "0x00694fc6",
+      "exact_entry": {
+        "entry_va": "0x00694fc6",
+        "display_name": "operator_delete",
+        "name_source": "DEFAULT",
+        "bytes": "ff25a0468a00"
+      },
+      "iat_slot_va": "0x008a46a0",
+      "import_identity": [
+        "MSVCR80.dll",
+        "??3@YAXPAX@Z"
+      ]
+    },
+    {
+      "label": "throw",
+      "site_va": "0x00401aca",
+      "site_bytes": "e8fd342900",
+      "listed_mnemonic": "CALL",
+      "listed_transfers": [
+        "CALL"
+      ],
+      "next_raw_8_not_a_flow_claim": "ccf083410401c3cc",
+      "offline_scope": "different_import",
+      "target_va": "0x00694fcc",
+      "exact_entry": {
+        "entry_va": "0x00694fcc",
+        "display_name": "_CxxThrowException",
+        "name_source": "DEFAULT",
+        "bytes": "ff2598468a00"
+      },
+      "iat_slot_va": "0x008a4698",
+      "import_identity": [
+        "MSVCR80.dll",
+        "_CxxThrowException"
+      ]
+    },
+    {
+      "label": "array delete",
+      "site_va": "0x0040a4d6",
+      "site_bytes": "e83fab2800",
+      "listed_mnemonic": "CALL",
+      "listed_transfers": [
+        "CALL"
+      ],
+      "next_raw_8_not_a_flow_claim": "83c4045f5e8bc35b",
+      "offline_scope": "different_import",
+      "target_va": "0x0069501a",
+      "exact_entry": {
+        "entry_va": "0x0069501a",
+        "display_name": "operator_delete[]",
+        "name_source": "DEFAULT",
+        "bytes": "ff2558468a00"
+      },
+      "iat_slot_va": "0x008a4658",
+      "import_identity": [
+        "MSVCR80.dll",
+        "??_V@YAXPAX@Z"
+      ]
+    },
+    {
+      "label": "fatal CRT thunk",
+      "site_va": "0x00694d57",
+      "site_bytes": "e89c080000",
+      "listed_mnemonic": "CALL",
+      "listed_transfers": [
+        "CALL"
+      ],
+      "next_raw_8_not_a_flow_claim": "59eb2fa1104ba700",
+      "offline_scope": "different_import",
+      "target_va": "0x006955f8",
+      "exact_entry": {
+        "entry_va": "0x006955f8",
+        "display_name": "_amsg_exit",
+        "name_source": "DEFAULT",
+        "bytes": "ff2554458a00"
+      },
+      "iat_slot_va": "0x008a4554",
+      "import_identity": [
+        "MSVCR80.dll",
+        "_amsg_exit"
+      ]
+    },
+    {
+      "label": "IAT exit",
+      "site_va": "0x00694e38",
+      "site_bytes": "ff1500468a00",
+      "listed_mnemonic": "CALL",
+      "listed_transfers": [
+        "CALLIND"
+      ],
+      "next_raw_8_not_a_flow_claim": "3c22750b33c9394d",
+      "offline_scope": "not_direct_rel32",
+      "static_iat_slot_va": "0x008a4600",
+      "static_import_identity": [
+        "MSVCR80.dll",
+        "exit"
+      ]
+    },
+    {
+      "label": "IAT returning cleanup",
+      "site_va": "0x00694e9b",
+      "site_bytes": "ff154c458a00",
+      "listed_mnemonic": "CALL",
+      "listed_transfers": [
+        "CALLIND"
+      ],
+      "next_raw_8_not_a_flow_claim": "c745fcfeffffffa1",
+      "offline_scope": "not_direct_rel32",
+      "static_iat_slot_va": "0x008a454c",
+      "static_import_identity": [
+        "MSVCR80.dll",
+        "_cexit"
+      ]
+    },
+    {
+      "label": "register call",
+      "site_va": "0x00401019",
+      "site_bytes": "ffd6",
+      "listed_mnemonic": "CALL",
+      "listed_transfers": [
+        "CALLIND"
+      ],
+      "next_raw_8_not_a_flow_claim": "85c074398b3db448",
+      "offline_scope": "not_direct_rel32"
+    },
+    {
+      "label": "internal operator_new alias",
+      "site_va": "0x00401212",
+      "site_bytes": "e872392900",
+      "listed_mnemonic": "CALL",
+      "listed_transfers": [
+        "CALL"
+      ],
+      "next_raw_8_not_a_flow_claim": "83c4048944ac148d",
+      "offline_scope": "internal_alias",
+      "target_va": "0x00694b89",
+      "exact_entry": {
+        "entry_va": "0x00694b89",
+        "display_name": "operator_new",
+        "name_source": "DEFAULT",
+        "bytes": "e94a040000"
+      },
+      "internal_jump_destination_va": "0x00694fd8",
+      "onward_entry": {
+        "entry_va": "0x00694fd8",
+        "display_name": "operator_new",
+        "name_source": "DEFAULT",
+        "bytes": "ff2590468a00"
+      },
+      "onward_iat_slot_va": "0x008a4690",
+      "onward_import_identity": [
+        "MSVCR80.dll",
+        "??2@YAPAXI@Z"
+      ]
+    },
+    {
+      "label": "adjacent IAT exception destructor",
+      "site_va": "0x004019b9",
+      "site_bytes": "ff15a4468a00",
+      "listed_mnemonic": "CALL",
+      "listed_transfers": [
+        "CALLIND"
+      ],
+      "next_raw_8_not_a_flow_claim": "f644240801740956",
+      "offline_scope": "not_direct_rel32",
+      "static_iat_slot_va": "0x008a46a4",
+      "static_import_identity": [
+        "MSVCR80.dll",
+        "??1exception@std@@UAE@XZ"
+      ]
+    }
+  ],
+  "w2_hypotheses": {
+    "unique_raw_e8_sites_to_target": 3954,
+    "target_va": "0x00694fc6",
+    "by_w2_verdict": {
+      "consistent": 3905,
+      "incomplete_disassembly": 46,
+      "unproven_limit": 3
+    },
+    "residuals": {
+      "incomplete_disassembly:owned_after_trial_bytes=0": 46,
+      "unproven_limit:owned_after_trial_bytes=0": 3
+    }
+  }
+}

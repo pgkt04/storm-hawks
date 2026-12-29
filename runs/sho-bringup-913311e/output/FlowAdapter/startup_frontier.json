@@ -1,0 +1,147 @@
+{
+  "scope": "Static alternatives only; no values, faults, exception dispatch or service effects.",
+  "sites_sha256": "3375bac60374303ab4e0233cf62c4cd7ffc8e76a4c986cc0448fe5e5ad688ff4",
+  "ledger_sha256": "44dcce4ba3dd0fbd4ec30f625a6a3e82e191e065949d29f5301a710c0cd09599",
+  "frontier": {
+    "entry": "0x694faa",
+    "states": 78,
+    "truncated": false,
+    "cut_edges": {},
+    "assumed_returns": [
+      {
+        "va": "0x69579b",
+        "service": "system_filetime",
+        "iat": "0x8a40d4",
+        "name": "KERNEL32.dll!GetSystemTimeAsFileTime",
+        "resume": "0x6957a1",
+        "steps": 16
+      },
+      {
+        "va": "0x6957a7",
+        "service": "process_id",
+        "iat": "0x8a404c",
+        "name": "KERNEL32.dll!GetCurrentProcessId",
+        "resume": "0x6957ad",
+        "steps": 19
+      },
+      {
+        "va": "0x6957af",
+        "service": "thread_id",
+        "iat": "0x8a408c",
+        "name": "KERNEL32.dll!GetCurrentThreadId",
+        "resume": "0x6957b5",
+        "steps": 21
+      },
+      {
+        "va": "0x6957b7",
+        "service": "tick_count",
+        "iat": "0x8a4098",
+        "name": "KERNEL32.dll!GetTickCount",
+        "resume": "0x6957bd",
+        "steps": 23
+      },
+      {
+        "va": "0x6957c3",
+        "service": "performance_counter",
+        "iat": "0x8a4070",
+        "name": "KERNEL32.dll!QueryPerformanceCounter",
+        "resume": "0x6957c9",
+        "steps": 27
+      }
+    ],
+    "unused_declarations": [
+      "0x694d01"
+    ],
+    "unresolved": [
+      {
+        "va": "0x6955c0",
+        "size": "1",
+        "ops": "3",
+        "owner": "0x69557c",
+        "mnemonic": "RET",
+        "kind": "ret",
+        "target": "",
+        "reason": "",
+        "cause": "relocated-return-slot",
+        "steps": 46,
+        "destination": null,
+        "pending_resumes": [
+          "0x694cf5"
+        ]
+      }
+    ]
+  },
+  "structural_only_ignoring_slot_equality": {
+    "entry": "0x694faa",
+    "states": 87,
+    "truncated": false,
+    "cut_edges": {},
+    "assumed_returns": [
+      {
+        "va": "0x69579b",
+        "service": "system_filetime",
+        "iat": "0x8a40d4",
+        "name": "KERNEL32.dll!GetSystemTimeAsFileTime",
+        "resume": "0x6957a1",
+        "steps": 16
+      },
+      {
+        "va": "0x6957a7",
+        "service": "process_id",
+        "iat": "0x8a404c",
+        "name": "KERNEL32.dll!GetCurrentProcessId",
+        "resume": "0x6957ad",
+        "steps": 19
+      },
+      {
+        "va": "0x6957af",
+        "service": "thread_id",
+        "iat": "0x8a408c",
+        "name": "KERNEL32.dll!GetCurrentThreadId",
+        "resume": "0x6957b5",
+        "steps": 21
+      },
+      {
+        "va": "0x6957b7",
+        "service": "tick_count",
+        "iat": "0x8a4098",
+        "name": "KERNEL32.dll!GetTickCount",
+        "resume": "0x6957bd",
+        "steps": 23
+      },
+      {
+        "va": "0x6957c3",
+        "service": "performance_counter",
+        "iat": "0x8a4070",
+        "name": "KERNEL32.dll!QueryPerformanceCounter",
+        "resume": "0x6957c9",
+        "steps": 27
+      },
+      {
+        "va": "0x694d01",
+        "service": "startup_info",
+        "iat": "0x8a4060",
+        "name": "KERNEL32.dll!GetStartupInfoA",
+        "resume": "0x694d07",
+        "steps": 52
+      }
+    ],
+    "unused_declarations": [],
+    "unresolved": [
+      {
+        "va": "0x694d15",
+        "size": "6",
+        "ops": "3",
+        "owner": "0x694ce9",
+        "mnemonic": "MOV",
+        "kind": "stop",
+        "target": "",
+        "reason": "unknown-thread-field",
+        "cause": "emitted-stop",
+        "steps": 55,
+        "destination": null,
+        "pending_resumes": []
+      }
+    ]
+  }
+}

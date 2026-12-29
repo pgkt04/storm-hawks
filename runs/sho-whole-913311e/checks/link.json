@@ -1,0 +1,127 @@
+{
+  "functions": 32173,
+  "blocks": 45144,
+  "operation_bodies": 5762,
+  "entry": "0x694faa",
+  "entry_symbol_rva": "0x018f0020",
+  "imports": {
+    "KERNEL32.dll": [
+      "AcquireSRWLockExclusive",
+      "CloseHandle",
+      "DeleteCriticalSection",
+      "EnterCriticalSection",
+      "FlsAlloc",
+      "FlsGetValue",
+      "FlsSetValue",
+      "GetCurrentProcess",
+      "GetCurrentThreadId",
+      "GetLastError",
+      "GetSystemTimePreciseAsFileTime",
+      "GetThreadId",
+      "InitOnceExecuteOnce",
+      "InitializeCriticalSection",
+      "IsProcessorFeaturePresent",
+      "LeaveCriticalSection",
+      "QueryPerformanceCounter",
+      "QueryPerformanceFrequency",
+      "RaiseException",
+      "ReleaseSRWLockExclusive",
+      "RtlCaptureContext",
+      "RtlLookupFunctionEntry",
+      "RtlRestoreContext",
+      "RtlUnwindEx",
+      "RtlVirtualUnwind",
+      "SetUnhandledExceptionFilter",
+      "Sleep",
+      "SleepConditionVariableSRW",
+      "SwitchToThread",
+      "TerminateProcess",
+      "TryAcquireSRWLockExclusive",
+      "TryEnterCriticalSection",
+      "VirtualProtect",
+      "VirtualQuery",
+      "WaitForSingleObjectEx",
+      "WakeAllConditionVariable",
+      "WakeConditionVariable"
+    ],
+    "api-ms-win-crt-stdio-l1-1-0.dll": [
+      "__acrt_iob_func",
+      "__p__commode",
+      "__p__fmode",
+      "__stdio_common_vfprintf",
+      "_write",
+      "fflush",
+      "fputc",
+      "setvbuf"
+    ],
+    "api-ms-win-crt-locale-l1-1-0.dll": [
+      "_configthreadlocale",
+      "localeconv"
+    ],
+    "api-ms-win-crt-runtime-l1-1-0.dll": [
+      "__p___argc",
+      "__p___argv",
+      "_assert",
+      "_beginthreadex",
+      "_configure_narrow_argv",
+      "_crt_atexit",
+      "_errno",
+      "_exit",
+      "_fpreset",
+      "_initialize_narrow_environment",
+      "_initterm",
+      "_initterm_e",
+      "_seh_filter_exe",
+      "_set_app_type",
+      "_set_invalid_parameter_handler",
+      "abort",
+      "exit",
+      "strerror"
+    ],
+    "api-ms-win-crt-math-l1-1-0.dll": [
+      "__setusermatherr",
+      "ceilf"
+    ],
+    "api-ms-win-crt-heap-l1-1-0.dll": [
+      "_aligned_free",
+      "_aligned_malloc",
+      "_set_new_mode",
+      "calloc",
+      "free",
+      "malloc",
+      "realloc"
+    ],
+    "api-ms-win-crt-private-l1-1-0.dll": [
+      "memchr",
+      "memcmp",
+      "memcpy",
+      "memmove"
+    ],
+    "api-ms-win-crt-string-l1-1-0.dll": [
+      "memset",
+      "strcmp",
+      "strlen",
+      "strnlen",
+      "wcslen",
+      "wcsnlen"
+    ],
+    "api-ms-win-crt-environment-l1-1-0.dll": [
+      "__p__environ",
+      "getenv"
+    ],
+    "api-ms-win-crt-filesystem-l1-1-0.dll": [
+      "_lock_file",
+      "_unlock_file"
+    ],
+    "api-ms-win-crt-utility-l1-1-0.dll": [
+      "rand_s"
+    ],
+    "api-ms-win-crt-convert-l1-1-0.dll": [
+      "mbrtowc",
+      "wcrtomb"
+    ]
+  },
+  "sha256": "edebe4bf4f27ba6e04d3d328b5db8c75b84712a5cec0fa1d8bdf3bc5929206d3",
+  "bytes": 75081728,
+  "scope": "Static link and import check only; not runtime equivalence or network isolation."
+}

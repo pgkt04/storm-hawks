@@ -1,0 +1,57 @@
+--- a/tools/lift/integer/emit.py
++++ b/tools/lift/integer/emit.py
+@@ -70,6 +70,8 @@
+         self.flags = set()
+         self.condition = None
+         self.af = False
++        self.count = None
++        self.prior = set()
+ 
+     def read(self, v):
+         operand(v)
+@@ -81,6 +83,9 @@
+             return self.temps[off, size]
+         if space == 'ram':
+             return f's.load({constant(off)},{size})'
++        if off in FLAGS and off not in self.flags and self.form in SHIFT_FORMS:
++            self.prior.add(off)
++            return f's.prior_flag({off})'
+         return f's.flag({off})' if off in FLAGS else f's.reg({off},{size})'
+ 
+     def write(self, v, expr, index):
+@@ -160,6 +165,9 @@
+         else:
+             raise Refuse('op:' + op)
+         self.write(out, expr, idx)
++        if self.form in SHIFT_FORMS and op == 'INT_AND' and ins[1][:2] == ['const', 31]:
++            require(self.count is None and out[0] == 'unique', 'shift-count')
++            self.count = self.temps[out[1], out[2]]
+ 
+     def retire(self):
+         if self.form in ('AND', 'OR', 'XOR', 'TEST'):
+@@ -170,6 +178,9 @@
+         elif self.form in SHIFT_FORMS:
+             # Shift count zero preserves input flags; undefined outputs cannot authorize a branch.
+             self.code.extend(f's.invalidate({off});' for off in (512, 516, 523))
++            if self.prior:
++                require(self.count is not None and self.prior <= self.flags, 'shift-count')
++                self.code.extend(f's.keep_unknown({off},{self.count});' for off in (514, 518, 519))
+         elif self.form in ('ADD', 'SUB', 'CMP', 'INC', 'DEC', 'NEG'):
+             require(self.af, 'missing-auxiliary-carry')
+         if self.condition:
+--- a/tools/lift/integer/machine.hpp
++++ b/tools/lift/integer/machine.hpp
+@@ -95,6 +95,13 @@
+ 
+     void invalidate(unsigned off) { next.known.invalidate(off); }
+ 
++    // Shift p-code selects an old flag only when the masked count is zero. An
++    // unknown old flag is irrelevant otherwise, and stays unknown when it is not.
++    Word prior_flag(unsigned off) const { return next.known.defined(off) ? next.flags[off - flags_base] : 0; }
++    void keep_unknown(unsigned off, Word count) {
++        if (!count && !machine.regs.known.defined(off)) next.known.invalidate(off);
++    }
++
+     Word load(Word where, unsigned size) {
+         if (where > UINT32_MAX) throw Fault{Stop::memory, site.va, GuestMemory::wrap};
+         if (width) {

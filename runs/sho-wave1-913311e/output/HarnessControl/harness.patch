@@ -1,0 +1,156 @@
+--- a/tools/skyrace.py
++++ b/tools/skyrace.py
+@@ -167,5 +167,67 @@
+ 
+ 
++def _log_version(info):
++    import stat
++
++    if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or not info.st_ino or
++            getattr(info, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
++        raise ValueError('expected a regular, single-link, unredirected session log')
++    return (info.st_dev, info.st_ino, getattr(info, 'st_birthtime_ns', None), info.st_mtime_ns, info.st_size)
++
++
++def _same_input_log(log, version):
++    if log.resolve(strict=True) != log or _log_version(log.lstat()) != version:
++        raise ValueError('session log changed')
++
++
++def _session_time(started, birth_ns, modified_ns, now_ns):
++    # psutil reports epoch seconds as float. Do not authorize ties in the same millisecond.
++    if not (birth_ns is not None and 0 < started < now_ns / 1_000_000_000 and
++            int(started * 1000) < birth_ns // 1_000_000 and birth_ns <= modified_ns <= now_ns):
++        raise ValueError('need a new session log created after process start')
++
++
++def _input_snapshot(log, open_paths):
++    if not log.is_absolute() or log.name != 'python.log' or log.resolve(strict=True) != log:
++        raise ValueError('unexpected session log path')
++    if not any(Path(path) == log for path in open_paths):
++        raise ValueError('target has no observed open session log')
++    info = log.lstat()
++    version = _log_version(info)
++    if not 0 < info.st_size <= 8 << 20:
++        raise ValueError('session log empty or over 8 MiB')
++    with log.open('rb', buffering=0) as fp:
++        if _log_version(os.fstat(fp.fileno())) != version:
++            raise ValueError('session log replaced before read')
++        data = fp.read(info.st_size + 1)
++        if len(data) != info.st_size or _log_version(os.fstat(fp.fileno())) != version:
++            raise ValueError('session log changed during read')
++    _same_input_log(log, version)
++    if not data.endswith(b'\n') or b'\0' in data:
++        raise ValueError('incomplete or binary session log')
++    return version, data
++
++
++def _input_lines(log, started, open_paths):
++    import io
++
++    version, data = _input_snapshot(log, open_paths)
++    _session_time(started, version[2], version[3], time.time_ns())
++    return version, io.TextIOWrapper(io.BytesIO(data), encoding='utf-8')
++
++
++def _require_input_world(evidence):
++    if not (evidence.get('goal') == 'world' and evidence.get('status') == 'observed' and
++            evidence.get('errors') == [] and 'world' in evidence.get('checkpoints', ())):
++        raise ValueError('completed offline world entry required before input')
++
++
++def _click_position(x, y, width, height):
++    if not (0 <= x < width and 0 <= y < height and x <= 0x7fff and y <= 0x7fff):
++        raise ValueError('click outside client or signed message coordinates')
++    return y << 16 | x
++
++
+ def drive(args, work, entries):
+     import psutil
+     import win32api
+@@ -185,43 +247,63 @@
+     except psutil.Error as error:
+         raise ValueError(f'cannot validate target: {error}') from error
+     hwnd = win32gui.GetForegroundWindow()
+-    require(hwnd and win32process.GetWindowThreadProcessId(hwnd)[1] == args.pid, 'target is not foreground')
+-    require(not win32gui.IsIconic(hwnd), 'target minimized')
+-    log = work / 'python.log'
+-    if args.key or args.click:
+-        require(log.stat().st_mtime >= started and report(log, args.space, 'offline')['status'] == 'observed',
+-                'current offline log evidence required before input')
++    require(hwnd, 'no foreground window')
++    owner = win32process.GetWindowThreadProcessId(hwnd)
++    require(owner[0] and owner[1] == args.pid, 'target is not foreground')
++
++    def same_target():
++        return (proc.is_running() and win32gui.IsWindow(hwnd) and
++                win32process.GetWindowThreadProcessId(hwnd) == owner)
+ 
+     def focus():
+-        require(proc.is_running() and win32gui.GetForegroundWindow() == hwnd and
+-                win32process.GetWindowThreadProcessId(hwnd)[1] == args.pid, 'target changed')
++        require(same_target() and win32gui.IsWindowVisible(hwnd) and not win32gui.IsIconic(hwnd) and
++                win32gui.GetForegroundWindow() == hwnd, 'target changed, hidden or minimized')
+ 
+     focus()
+-    _, _, width, height = win32gui.GetClientRect(hwnd)
++    rect = win32gui.GetClientRect(hwnd)
++    _, _, width, height = rect
++    require(width > 0 and height > 0, 'empty client')
++    if args.capture:
++        x, y = win32gui.ClientToScreen(hwnd, (0, 0))
++        image = ImageGrab.grab((x, y, x + width, y + height), all_screens=True)
++        focus()
++        require(win32gui.GetClientRect(hwnd) == rect and win32gui.ClientToScreen(hwnd, (0, 0)) == (x, y),
++                'client moved or resized during capture')
++        dest = work / f'frame-{time.time_ns()}.png'
++        image.save(dest)
++        return {'pid': proc.pid, 'size': [width, height], 'frame': str(dest), 'proof': 'screen rectangle only'}
++
++    log = work / 'python.log'
++    try:
++        opened = proc.open_files()
++    except psutil.Error as error:
++        raise ValueError(f'cannot check target log: {error}') from error
++    version, lines = _input_lines(log, started, (item.path for item in opened))
++    with lines:
++        _require_input_world(observe(lines, args.space, 'world'))
++
++    def ready():
++        _same_input_log(log, version)
++        require(win32gui.GetClientRect(hwnd) == rect, 'client resized before input')
++        focus()
++
+     result = {'pid': proc.pid, 'size': [width, height], 'proof': 'input dispatched, not gameplay acceptance'}
+     if args.key:
+         vk = KEYS[args.key]
+         lp = (win32api.MapVirtualKey(vk, 0) << 16) | 1
+         down, up = (win32con.WM_KEYDOWN, vk, lp), (win32con.WM_KEYUP, vk, lp | 0xc0000000)
+-    elif args.click:
+-        x, y = args.click
+-        require(0 <= x < width and 0 <= y < height, 'click outside client')
+-        lp = y << 16 | x
++    else:
++        lp = _click_position(*args.click, width, height)
+         down, up = (win32con.WM_LBUTTONDOWN, 1, lp), (win32con.WM_LBUTTONUP, 0, lp)
++        ready()
+         win32gui.PostMessage(hwnd, win32con.WM_MOUSEMOVE, 0, lp)
+-    else:
+-        x, y = win32gui.ClientToScreen(hwnd, (0, 0))
+-        image = ImageGrab.grab((x, y, x + width, y + height), all_screens=True)
+-        focus()
+-        dest = work / f'frame-{time.time_ns()}.png'
+-        image.save(dest)
+-        return {'pid': proc.pid, 'size': [width, height], 'frame': str(dest), 'proof': 'visible client rectangle'}
+-    focus()
++    ready()
+     win32gui.PostMessage(hwnd, *down)
+     try:
+         time.sleep(args.ms / 1000)
+     finally:
+-        if proc.is_running() and win32gui.IsWindow(hwnd) and win32process.GetWindowThreadProcessId(hwnd)[1] == args.pid:
++        # Only release a dispatched press; losing foreground must not redirect the release.
++        if same_target():
+             win32gui.PostMessage(hwnd, *up)
+     focus()
+     return result

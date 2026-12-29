@@ -1,0 +1,14 @@
+--- a/tools/lift/whole/generate.py
++++ b/tools/lift/whole/generate.py
+@@ -50,6 +50,7 @@
+ import wide_shapes
+ import sqrt_shape
++import trig_shape
+ import store_integer_shape
+ import cmov_shape
+ import carry_ring_shape
+ import fi_shape
+@@ -118,2 +119,2 @@
+-SLICE_MATCHERS = (control_word, status_shape, fp_compare, fp_arithmetic, sqrt_shape, store_integer_shape,
++SLICE_MATCHERS = (control_word, status_shape, fp_compare, fp_arithmetic, sqrt_shape, trig_shape, store_integer_shape,
+                   wide_shapes, cmov_shape, carry_ring_shape, fi_shape, log_constant_shape, packed_move_shape,

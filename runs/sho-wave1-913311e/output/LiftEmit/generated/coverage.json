@@ -1,0 +1,1717 @@
+{
+ "pilot_sha256": "5d6165061336a39a21f9cdc94fd652b8a06ac41dc5d9055811c4ae472a8b6f8c",
+ "registers_sha256": "dedcd8a3d57c1ebf113ab720e9732c030702b08ac12332d7f1d2e2e71375261c",
+ "image_sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+ "totals": {
+  "regions": 2,
+  "instructions": 25,
+  "ops": 156,
+  "by_category": {
+   "emitted_exact": 115,
+   "host_memory": 19,
+   "host_float": 19,
+   "transfer": 3
+  },
+  "x87_instructions": 15,
+  "instructions_with_omitted_effects": 16
+ },
+ "claim": "generation coverage only; not compiled, executed or compared",
+ "regions": [
+  {
+   "function": "0x6027a0",
+   "start": "0x6027a0",
+   "end_exclusive": "0x6027c3",
+   "sha256": "1b8976a3094256813fb8510c91d651e4eef5ca93bc095c4e4210271b1dac3d1a",
+   "instructions": [
+    {
+     "va": "0x6027a0",
+     "mnemonic": "MOV",
+     "ops": [
+      {
+       "op": "INT_ADD",
+       "category": "emitted_exact",
+       "lines": [
+        46,
+        47
+       ]
+      },
+      {
+       "op": "LOAD",
+       "category": "host_memory",
+       "lines": [
+        48,
+        51
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        52,
+        53
+       ]
+      }
+     ],
+     "rollback": [],
+     "x87": null,
+     "host_supplies_omitted": []
+    },
+    {
+     "va": "0x6027a4",
+     "mnemonic": "FLD",
+     "ops": [
+      {
+       "op": "INT_ADD",
+       "category": "emitted_exact",
+       "lines": [
+        83,
+        84
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        85,
+        86
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        87,
+        88
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        89,
+        90
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        91,
+        92
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        93,
+        94
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        95,
+        96
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        97,
+        98
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        99,
+        100
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        101,
+        102
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        103,
+        104
+       ]
+      },
+      {
+       "op": "LOAD",
+       "category": "host_memory",
+       "lines": [
+        105,
+        108
+       ]
+      },
+      {
+       "op": "FLOAT2FLOAT",
+       "category": "host_float",
+       "lines": [
+        109,
+        112
+       ]
+      }
+     ],
+     "rollback": [
+      "FPUInstructionPointer",
+      "ST7",
+      "ST6",
+      "ST5",
+      "ST4",
+      "ST3",
+      "ST2",
+      "ST1",
+      "ST0"
+     ],
+     "x87": {
+      "stack_delta": 1,
+      "st_read_mask": 0
+     },
+     "host_supplies_omitted": [
+      "pending-exception and device check",
+      "TOP and tag word",
+      "status word and condition codes",
+      "last opcode",
+      "data pointer and FP selectors"
+     ]
+    },
+    {
+     "va": "0x6027a7",
+     "mnemonic": "FMUL",
+     "ops": [
+      {
+       "op": "INT_ADD",
+       "category": "emitted_exact",
+       "lines": [
+        127,
+        128
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        129,
+        130
+       ]
+      },
+      {
+       "op": "LOAD",
+       "category": "host_memory",
+       "lines": [
+        131,
+        134
+       ]
+      },
+      {
+       "op": "FLOAT2FLOAT",
+       "category": "host_float",
+       "lines": [
+        135,
+        138
+       ]
+      },
+      {
+       "op": "FLOAT_MULT",
+       "category": "host_float",
+       "lines": [
+        139,
+        142
+       ]
+      }
+     ],
+     "rollback": [
+      "FPUInstructionPointer"
+     ],
+     "x87": {
+      "stack_delta": 0,
+      "st_read_mask": 1
+     },
+     "host_supplies_omitted": [
+      "pending-exception and device check",
+      "TOP and tag word",
+      "status word and condition codes",
+      "last opcode",
+      "data pointer and FP selectors"
+     ]
+    },
+    {
+     "va": "0x6027aa",
+     "mnemonic": "FLD",
+     "ops": [
+      {
+       "op": "INT_ADD",
+       "category": "emitted_exact",
+       "lines": [
+        173,
+        174
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        175,
+        176
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        177,
+        178
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        179,
+        180
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        181,
+        182
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        183,
+        184
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        185,
+        186
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        187,
+        188
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        189,
+        190
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        191,
+        192
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        193,
+        194
+       ]
+      },
+      {
+       "op": "LOAD",
+       "category": "host_memory",
+       "lines": [
+        195,
+        198
+       ]
+      },
+      {
+       "op": "FLOAT2FLOAT",
+       "category": "host_float",
+       "lines": [
+        199,
+        202
+       ]
+      }
+     ],
+     "rollback": [
+      "FPUInstructionPointer",
+      "ST7",
+      "ST6",
+      "ST5",
+      "ST4",
+      "ST3",
+      "ST2",
+      "ST1",
+      "ST0"
+     ],
+     "x87": {
+      "stack_delta": 1,
+      "st_read_mask": 0
+     },
+     "host_supplies_omitted": [
+      "pending-exception and device check",
+      "TOP and tag word",
+      "status word and condition codes",
+      "last opcode",
+      "data pointer and FP selectors"
+     ]
+    },
+    {
+     "va": "0x6027ad",
+     "mnemonic": "FMUL",
+     "ops": [
+      {
+       "op": "INT_ADD",
+       "category": "emitted_exact",
+       "lines": [
+        217,
+        218
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        219,
+        220
+       ]
+      },
+      {
+       "op": "LOAD",
+       "category": "host_memory",
+       "lines": [
+        221,
+        224
+       ]
+      },
+      {
+       "op": "FLOAT2FLOAT",
+       "category": "host_float",
+       "lines": [
+        225,
+        228
+       ]
+      },
+      {
+       "op": "FLOAT_MULT",
+       "category": "host_float",
+       "lines": [
+        229,
+        232
+       ]
+      }
+     ],
+     "rollback": [
+      "FPUInstructionPointer"
+     ],
+     "x87": {
+      "stack_delta": 0,
+      "st_read_mask": 1
+     },
+     "host_supplies_omitted": [
+      "pending-exception and device check",
+      "TOP and tag word",
+      "status word and condition codes",
+      "last opcode",
+      "data pointer and FP selectors"
+     ]
+    },
+    {
+     "va": "0x6027b0",
+     "mnemonic": "FADDP",
+     "ops": [
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        247,
+        248
+       ]
+      },
+      {
+       "op": "FLOAT_ADD",
+       "category": "host_float",
+       "lines": [
+        249,
+        252
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        253,
+        254
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        255,
+        256
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        257,
+        258
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        259,
+        260
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        261,
+        262
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        263,
+        264
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        265,
+        266
+       ]
+      }
+     ],
+     "rollback": [
+      "FPUInstructionPointer"
+     ],
+     "x87": {
+      "stack_delta": -1,
+      "st_read_mask": 3
+     },
+     "host_supplies_omitted": [
+      "pending-exception and device check",
+      "TOP and tag word",
+      "status word and condition codes",
+      "last opcode",
+      "data pointer and FP selectors",
+      "popped register visible as ST7"
+     ]
+    },
+    {
+     "va": "0x6027b2",
+     "mnemonic": "FLD",
+     "ops": [
+      {
+       "op": "INT_ADD",
+       "category": "emitted_exact",
+       "lines": [
+        297,
+        298
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        299,
+        300
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        301,
+        302
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        303,
+        304
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        305,
+        306
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        307,
+        308
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        309,
+        310
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        311,
+        312
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        313,
+        314
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        315,
+        316
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        317,
+        318
+       ]
+      },
+      {
+       "op": "LOAD",
+       "category": "host_memory",
+       "lines": [
+        319,
+        322
+       ]
+      },
+      {
+       "op": "FLOAT2FLOAT",
+       "category": "host_float",
+       "lines": [
+        323,
+        326
+       ]
+      }
+     ],
+     "rollback": [
+      "FPUInstructionPointer",
+      "ST7",
+      "ST6",
+      "ST5",
+      "ST4",
+      "ST3",
+      "ST2",
+      "ST1",
+      "ST0"
+     ],
+     "x87": {
+      "stack_delta": 1,
+      "st_read_mask": 0
+     },
+     "host_supplies_omitted": [
+      "pending-exception and device check",
+      "TOP and tag word",
+      "status word and condition codes",
+      "last opcode",
+      "data pointer and FP selectors"
+     ]
+    },
+    {
+     "va": "0x6027b5",
+     "mnemonic": "FMUL",
+     "ops": [
+      {
+       "op": "INT_ADD",
+       "category": "emitted_exact",
+       "lines": [
+        341,
+        342
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        343,
+        344
+       ]
+      },
+      {
+       "op": "LOAD",
+       "category": "host_memory",
+       "lines": [
+        345,
+        348
+       ]
+      },
+      {
+       "op": "FLOAT2FLOAT",
+       "category": "host_float",
+       "lines": [
+        349,
+        352
+       ]
+      },
+      {
+       "op": "FLOAT_MULT",
+       "category": "host_float",
+       "lines": [
+        353,
+        356
+       ]
+      }
+     ],
+     "rollback": [
+      "FPUInstructionPointer"
+     ],
+     "x87": {
+      "stack_delta": 0,
+      "st_read_mask": 1
+     },
+     "host_supplies_omitted": [
+      "pending-exception and device check",
+      "TOP and tag word",
+      "status word and condition codes",
+      "last opcode",
+      "data pointer and FP selectors"
+     ]
+    },
+    {
+     "va": "0x6027b8",
+     "mnemonic": "FADDP",
+     "ops": [
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        371,
+        372
+       ]
+      },
+      {
+       "op": "FLOAT_ADD",
+       "category": "host_float",
+       "lines": [
+        373,
+        376
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        377,
+        378
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        379,
+        380
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        381,
+        382
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        383,
+        384
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        385,
+        386
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        387,
+        388
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        389,
+        390
+       ]
+      }
+     ],
+     "rollback": [
+      "FPUInstructionPointer"
+     ],
+     "x87": {
+      "stack_delta": -1,
+      "st_read_mask": 3
+     },
+     "host_supplies_omitted": [
+      "pending-exception and device check",
+      "TOP and tag word",
+      "status word and condition codes",
+      "last opcode",
+      "data pointer and FP selectors",
+      "popped register visible as ST7"
+     ]
+    },
+    {
+     "va": "0x6027ba",
+     "mnemonic": "FLD",
+     "ops": [
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        421,
+        422
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        423,
+        424
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        425,
+        426
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        427,
+        428
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        429,
+        430
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        431,
+        432
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        433,
+        434
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        435,
+        436
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        437,
+        438
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        439,
+        440
+       ]
+      },
+      {
+       "op": "LOAD",
+       "category": "host_memory",
+       "lines": [
+        441,
+        444
+       ]
+      },
+      {
+       "op": "FLOAT2FLOAT",
+       "category": "host_float",
+       "lines": [
+        445,
+        448
+       ]
+      }
+     ],
+     "rollback": [
+      "FPUInstructionPointer",
+      "ST7",
+      "ST6",
+      "ST5",
+      "ST4",
+      "ST3",
+      "ST2",
+      "ST1",
+      "ST0"
+     ],
+     "x87": {
+      "stack_delta": 1,
+      "st_read_mask": 0
+     },
+     "host_supplies_omitted": [
+      "pending-exception and device check",
+      "TOP and tag word",
+      "status word and condition codes",
+      "last opcode",
+      "data pointer and FP selectors"
+     ]
+    },
+    {
+     "va": "0x6027bc",
+     "mnemonic": "FMUL",
+     "ops": [
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        463,
+        464
+       ]
+      },
+      {
+       "op": "LOAD",
+       "category": "host_memory",
+       "lines": [
+        465,
+        468
+       ]
+      },
+      {
+       "op": "FLOAT2FLOAT",
+       "category": "host_float",
+       "lines": [
+        469,
+        472
+       ]
+      },
+      {
+       "op": "FLOAT_MULT",
+       "category": "host_float",
+       "lines": [
+        473,
+        476
+       ]
+      }
+     ],
+     "rollback": [
+      "FPUInstructionPointer"
+     ],
+     "x87": {
+      "stack_delta": 0,
+      "st_read_mask": 1
+     },
+     "host_supplies_omitted": [
+      "pending-exception and device check",
+      "TOP and tag word",
+      "status word and condition codes",
+      "last opcode",
+      "data pointer and FP selectors"
+     ]
+    },
+    {
+     "va": "0x6027be",
+     "mnemonic": "FADDP",
+     "ops": [
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        491,
+        492
+       ]
+      },
+      {
+       "op": "FLOAT_ADD",
+       "category": "host_float",
+       "lines": [
+        493,
+        496
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        497,
+        498
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        499,
+        500
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        501,
+        502
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        503,
+        504
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        505,
+        506
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        507,
+        508
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        509,
+        510
+       ]
+      }
+     ],
+     "rollback": [
+      "FPUInstructionPointer"
+     ],
+     "x87": {
+      "stack_delta": -1,
+      "st_read_mask": 3
+     },
+     "host_supplies_omitted": [
+      "pending-exception and device check",
+      "TOP and tag word",
+      "status word and condition codes",
+      "last opcode",
+      "data pointer and FP selectors",
+      "popped register visible as ST7"
+     ]
+    },
+    {
+     "va": "0x6027c0",
+     "mnemonic": "RET",
+     "ops": [
+      {
+       "op": "LOAD",
+       "category": "host_memory",
+       "lines": [
+        519,
+        522
+       ]
+      },
+      {
+       "op": "INT_ADD",
+       "category": "emitted_exact",
+       "lines": [
+        523,
+        524
+       ]
+      },
+      {
+       "op": "INT_ADD",
+       "category": "emitted_exact",
+       "lines": [
+        525,
+        526
+       ]
+      },
+      {
+       "op": "RETURN",
+       "category": "transfer",
+       "lines": [
+        527,
+        528
+       ]
+      }
+     ],
+     "rollback": [],
+     "x87": null,
+     "host_supplies_omitted": []
+    }
+   ]
+  },
+  {
+   "function": "0x663370",
+   "start": "0x6634d2",
+   "end_exclusive": "0x6634f1",
+   "sha256": "189eda8bf02754e2f1dbadbee4bc381838db3965ec20f546f7b4456c902bb7fa",
+   "instructions": [
+    {
+     "va": "0x6634d2",
+     "mnemonic": "LEA",
+     "ops": [
+      {
+       "op": "INT_ADD",
+       "category": "emitted_exact",
+       "lines": [
+        542,
+        543
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        544,
+        545
+       ]
+      }
+     ],
+     "rollback": [],
+     "x87": null,
+     "host_supplies_omitted": []
+    },
+    {
+     "va": "0x6634d6",
+     "mnemonic": "PUSH",
+     "ops": [
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        555,
+        556
+       ]
+      },
+      {
+       "op": "INT_SUB",
+       "category": "emitted_exact",
+       "lines": [
+        557,
+        558
+       ]
+      },
+      {
+       "op": "STORE",
+       "category": "host_memory",
+       "lines": [
+        559,
+        560
+       ]
+      }
+     ],
+     "rollback": [
+      "ESP"
+     ],
+     "x87": null,
+     "host_supplies_omitted": []
+    },
+    {
+     "va": "0x6634d7",
+     "mnemonic": "MOV",
+     "ops": [
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        565,
+        566
+       ]
+      }
+     ],
+     "rollback": [],
+     "x87": null,
+     "host_supplies_omitted": []
+    },
+    {
+     "va": "0x6634d9",
+     "mnemonic": "CALL",
+     "ops": [
+      {
+       "op": "INT_SUB",
+       "category": "emitted_exact",
+       "lines": [
+        576,
+        577
+       ]
+      },
+      {
+       "op": "STORE",
+       "category": "host_memory",
+       "lines": [
+        578,
+        579
+       ]
+      },
+      {
+       "op": "CALL",
+       "category": "transfer",
+       "lines": [
+        580,
+        581
+       ]
+      }
+     ],
+     "rollback": [
+      "ESP"
+     ],
+     "x87": null,
+     "host_supplies_omitted": []
+    },
+    {
+     "va": "0x6634de",
+     "mnemonic": "FST",
+     "ops": [
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        594,
+        595
+       ]
+      },
+      {
+       "op": "FLOAT2FLOAT",
+       "category": "host_float",
+       "lines": [
+        596,
+        599
+       ]
+      },
+      {
+       "op": "STORE",
+       "category": "host_memory",
+       "lines": [
+        600,
+        601
+       ]
+      }
+     ],
+     "rollback": [
+      "FPUInstructionPointer"
+     ],
+     "x87": {
+      "stack_delta": 0,
+      "st_read_mask": 1
+     },
+     "host_supplies_omitted": [
+      "pending-exception and device check",
+      "TOP and tag word",
+      "status word and condition codes",
+      "last opcode",
+      "data pointer and FP selectors"
+     ]
+    },
+    {
+     "va": "0x6634e0",
+     "mnemonic": "FST",
+     "ops": [
+      {
+       "op": "INT_ADD",
+       "category": "emitted_exact",
+       "lines": [
+        616,
+        617
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        618,
+        619
+       ]
+      },
+      {
+       "op": "FLOAT2FLOAT",
+       "category": "host_float",
+       "lines": [
+        620,
+        623
+       ]
+      },
+      {
+       "op": "STORE",
+       "category": "host_memory",
+       "lines": [
+        624,
+        625
+       ]
+      }
+     ],
+     "rollback": [
+      "FPUInstructionPointer"
+     ],
+     "x87": {
+      "stack_delta": 0,
+      "st_read_mask": 1
+     },
+     "host_supplies_omitted": [
+      "pending-exception and device check",
+      "TOP and tag word",
+      "status word and condition codes",
+      "last opcode",
+      "data pointer and FP selectors"
+     ]
+    },
+    {
+     "va": "0x6634e3",
+     "mnemonic": "FST",
+     "ops": [
+      {
+       "op": "INT_ADD",
+       "category": "emitted_exact",
+       "lines": [
+        640,
+        641
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        642,
+        643
+       ]
+      },
+      {
+       "op": "FLOAT2FLOAT",
+       "category": "host_float",
+       "lines": [
+        644,
+        647
+       ]
+      },
+      {
+       "op": "STORE",
+       "category": "host_memory",
+       "lines": [
+        648,
+        649
+       ]
+      }
+     ],
+     "rollback": [
+      "FPUInstructionPointer"
+     ],
+     "x87": {
+      "stack_delta": 0,
+      "st_read_mask": 1
+     },
+     "host_supplies_omitted": [
+      "pending-exception and device check",
+      "TOP and tag word",
+      "status word and condition codes",
+      "last opcode",
+      "data pointer and FP selectors"
+     ]
+    },
+    {
+     "va": "0x6634e6",
+     "mnemonic": "FSTP",
+     "ops": [
+      {
+       "op": "INT_ADD",
+       "category": "emitted_exact",
+       "lines": [
+        664,
+        665
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        666,
+        667
+       ]
+      },
+      {
+       "op": "FLOAT2FLOAT",
+       "category": "host_float",
+       "lines": [
+        668,
+        671
+       ]
+      },
+      {
+       "op": "STORE",
+       "category": "host_memory",
+       "lines": [
+        672,
+        673
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        674,
+        675
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        676,
+        677
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        678,
+        679
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        680,
+        681
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        682,
+        683
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        684,
+        685
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        686,
+        687
+       ]
+      }
+     ],
+     "rollback": [
+      "FPUInstructionPointer"
+     ],
+     "x87": {
+      "stack_delta": -1,
+      "st_read_mask": 1
+     },
+     "host_supplies_omitted": [
+      "pending-exception and device check",
+      "TOP and tag word",
+      "status word and condition codes",
+      "last opcode",
+      "data pointer and FP selectors",
+      "popped register visible as ST7"
+     ]
+    },
+    {
+     "va": "0x6634e9",
+     "mnemonic": "POP",
+     "ops": [
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        696,
+        697
+       ]
+      },
+      {
+       "op": "LOAD",
+       "category": "host_memory",
+       "lines": [
+        698,
+        701
+       ]
+      },
+      {
+       "op": "INT_ADD",
+       "category": "emitted_exact",
+       "lines": [
+        702,
+        703
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        704,
+        705
+       ]
+      }
+     ],
+     "rollback": [],
+     "x87": null,
+     "host_supplies_omitted": []
+    },
+    {
+     "va": "0x6634ea",
+     "mnemonic": "POP",
+     "ops": [
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        713,
+        714
+       ]
+      },
+      {
+       "op": "LOAD",
+       "category": "host_memory",
+       "lines": [
+        715,
+        718
+       ]
+      },
+      {
+       "op": "INT_ADD",
+       "category": "emitted_exact",
+       "lines": [
+        719,
+        720
+       ]
+      },
+      {
+       "op": "COPY",
+       "category": "emitted_exact",
+       "lines": [
+        721,
+        722
+       ]
+      }
+     ],
+     "rollback": [],
+     "x87": null,
+     "host_supplies_omitted": []
+    },
+    {
+     "va": "0x6634eb",
+     "mnemonic": "ADD",
+     "ops": [
+      {
+       "op": "INT_CARRY",
+       "category": "emitted_exact",
+       "lines": [
+        727,
+        729
+       ]
+      },
+      {
+       "op": "INT_SCARRY",
+       "category": "emitted_exact",
+       "lines": [
+        730,
+        731
+       ]
+      },
+      {
+       "op": "INT_ADD",
+       "category": "emitted_exact",
+       "lines": [
+        732,
+        733
+       ]
+      },
+      {
+       "op": "INT_SLESS",
+       "category": "emitted_exact",
+       "lines": [
+        734,
+        735
+       ]
+      },
+      {
+       "op": "INT_EQUAL",
+       "category": "emitted_exact",
+       "lines": [
+        736,
+        737
+       ]
+      },
+      {
+       "op": "INT_AND",
+       "category": "emitted_exact",
+       "lines": [
+        738,
+        739
+       ]
+      },
+      {
+       "op": "POPCOUNT",
+       "category": "emitted_exact",
+       "lines": [
+        740,
+        741
+       ]
+      },
+      {
+       "op": "INT_AND",
+       "category": "emitted_exact",
+       "lines": [
+        742,
+        743
+       ]
+      },
+      {
+       "op": "INT_EQUAL",
+       "category": "emitted_exact",
+       "lines": [
+        744,
+        745
+       ]
+      }
+     ],
+     "rollback": [],
+     "x87": null,
+     "host_supplies_omitted": [
+      "AF"
+     ]
+    },
+    {
+     "va": "0x6634ee",
+     "mnemonic": "RET",
+     "ops": [
+      {
+       "op": "LOAD",
+       "category": "host_memory",
+       "lines": [
+        753,
+        756
+       ]
+      },
+      {
+       "op": "INT_ADD",
+       "category": "emitted_exact",
+       "lines": [
+        757,
+        758
+       ]
+      },
+      {
+       "op": "INT_ADD",
+       "category": "emitted_exact",
+       "lines": [
+        759,
+        760
+       ]
+      },
+      {
+       "op": "RETURN",
+       "category": "transfer",
+       "lines": [
+        761,
+        762
+       ]
+      }
+     ],
+     "rollback": [],
+     "x87": null,
+     "host_supplies_omitted": []
+    }
+   ]
+  }
+ ]
+}

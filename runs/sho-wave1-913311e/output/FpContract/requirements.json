@@ -1,0 +1,650 @@
+{
+  "revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+  "sha256": {
+    "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "runs/sho-wave0-913311e/output/x87-static-pilot.json": "5d6165061336a39a21f9cdc94fd652b8a06ac41dc5d9055811c4ae472a8b6f8c",
+    "runs/sho-wave0-913311e/output/x87-registers.json": "dedcd8a3d57c1ebf113ab720e9732c030702b08ac12332d7f1d2e2e71375261c"
+  },
+  "authority": "STATIC_INPUT + STATIC_INFERENCE",
+  "equivalence": "BLOCKED",
+  "regions": [
+    {
+      "start": "0x6027a0",
+      "end_exclusive": "0x6027c3",
+      "file_offset": "0x2027a0",
+      "sha256": "1b8976a3094256813fb8510c91d651e4eef5ca93bc095c4e4210271b1dac3d1a",
+      "instruction_count": 13
+    },
+    {
+      "start": "0x6634d2",
+      "end_exclusive": "0x6634f1",
+      "file_offset": "0x2634d2",
+      "sha256": "189eda8bf02754e2f1dbadbee4bc381838db3965ec20f546f7b4456c902bb7fa",
+      "instruction_count": 12
+    }
+  ],
+  "sites_in_chain_order": [
+    {
+      "va": "0x6027a4",
+      "file_offset": "0x2027a4",
+      "rule": "FLD",
+      "operand": {
+        "base": "EAX",
+        "displacement": 12,
+        "bytes": 4,
+        "access": "read"
+      },
+      "relative_depth_before": 0,
+      "relative_depth_after": 1,
+      "pcode": {
+        "ops": {
+          "INT_ADD": 1,
+          "COPY": 10,
+          "LOAD": 1,
+          "FLOAT2FLOAT": 1
+        },
+        "reads": [
+          "EAX",
+          "ST0",
+          "ST1",
+          "ST2",
+          "ST3",
+          "ST4",
+          "ST5",
+          "ST6",
+          "ST7"
+        ],
+        "writes": [
+          "FPUInstructionPointer",
+          "ST0",
+          "ST1",
+          "ST2",
+          "ST3",
+          "ST4",
+          "ST5",
+          "ST6",
+          "ST7"
+        ]
+      }
+    },
+    {
+      "va": "0x6027a7",
+      "file_offset": "0x2027a7",
+      "rule": "FMUL",
+      "operand": {
+        "base": "ECX",
+        "displacement": 12,
+        "bytes": 4,
+        "access": "read"
+      },
+      "relative_depth_before": 1,
+      "relative_depth_after": 1,
+      "pcode": {
+        "ops": {
+          "INT_ADD": 1,
+          "COPY": 1,
+          "LOAD": 1,
+          "FLOAT2FLOAT": 1,
+          "FLOAT_MULT": 1
+        },
+        "reads": [
+          "ECX",
+          "ST0"
+        ],
+        "writes": [
+          "FPUInstructionPointer",
+          "ST0"
+        ]
+      }
+    },
+    {
+      "va": "0x6027aa",
+      "file_offset": "0x2027aa",
+      "rule": "FLD",
+      "operand": {
+        "base": "EAX",
+        "displacement": 8,
+        "bytes": 4,
+        "access": "read"
+      },
+      "relative_depth_before": 1,
+      "relative_depth_after": 2,
+      "pcode": {
+        "ops": {
+          "INT_ADD": 1,
+          "COPY": 10,
+          "LOAD": 1,
+          "FLOAT2FLOAT": 1
+        },
+        "reads": [
+          "EAX",
+          "ST0",
+          "ST1",
+          "ST2",
+          "ST3",
+          "ST4",
+          "ST5",
+          "ST6",
+          "ST7"
+        ],
+        "writes": [
+          "FPUInstructionPointer",
+          "ST0",
+          "ST1",
+          "ST2",
+          "ST3",
+          "ST4",
+          "ST5",
+          "ST6",
+          "ST7"
+        ]
+      }
+    },
+    {
+      "va": "0x6027ad",
+      "file_offset": "0x2027ad",
+      "rule": "FMUL",
+      "operand": {
+        "base": "ECX",
+        "displacement": 8,
+        "bytes": 4,
+        "access": "read"
+      },
+      "relative_depth_before": 2,
+      "relative_depth_after": 2,
+      "pcode": {
+        "ops": {
+          "INT_ADD": 1,
+          "COPY": 1,
+          "LOAD": 1,
+          "FLOAT2FLOAT": 1,
+          "FLOAT_MULT": 1
+        },
+        "reads": [
+          "ECX",
+          "ST0"
+        ],
+        "writes": [
+          "FPUInstructionPointer",
+          "ST0"
+        ]
+      }
+    },
+    {
+      "va": "0x6027b0",
+      "file_offset": "0x2027b0",
+      "rule": "FADDP",
+      "operand": null,
+      "relative_depth_before": 2,
+      "relative_depth_after": 1,
+      "pcode": {
+        "ops": {
+          "COPY": 8,
+          "FLOAT_ADD": 1
+        },
+        "reads": [
+          "ST0",
+          "ST1",
+          "ST2",
+          "ST3",
+          "ST4",
+          "ST5",
+          "ST6",
+          "ST7"
+        ],
+        "writes": [
+          "FPUInstructionPointer",
+          "ST0",
+          "ST1",
+          "ST2",
+          "ST3",
+          "ST4",
+          "ST5",
+          "ST6"
+        ]
+      }
+    },
+    {
+      "va": "0x6027b2",
+      "file_offset": "0x2027b2",
+      "rule": "FLD",
+      "operand": {
+        "base": "EAX",
+        "displacement": 4,
+        "bytes": 4,
+        "access": "read"
+      },
+      "relative_depth_before": 1,
+      "relative_depth_after": 2,
+      "pcode": {
+        "ops": {
+          "INT_ADD": 1,
+          "COPY": 10,
+          "LOAD": 1,
+          "FLOAT2FLOAT": 1
+        },
+        "reads": [
+          "EAX",
+          "ST0",
+          "ST1",
+          "ST2",
+          "ST3",
+          "ST4",
+          "ST5",
+          "ST6",
+          "ST7"
+        ],
+        "writes": [
+          "FPUInstructionPointer",
+          "ST0",
+          "ST1",
+          "ST2",
+          "ST3",
+          "ST4",
+          "ST5",
+          "ST6",
+          "ST7"
+        ]
+      }
+    },
+    {
+      "va": "0x6027b5",
+      "file_offset": "0x2027b5",
+      "rule": "FMUL",
+      "operand": {
+        "base": "ECX",
+        "displacement": 4,
+        "bytes": 4,
+        "access": "read"
+      },
+      "relative_depth_before": 2,
+      "relative_depth_after": 2,
+      "pcode": {
+        "ops": {
+          "INT_ADD": 1,
+          "COPY": 1,
+          "LOAD": 1,
+          "FLOAT2FLOAT": 1,
+          "FLOAT_MULT": 1
+        },
+        "reads": [
+          "ECX",
+          "ST0"
+        ],
+        "writes": [
+          "FPUInstructionPointer",
+          "ST0"
+        ]
+      }
+    },
+    {
+      "va": "0x6027b8",
+      "file_offset": "0x2027b8",
+      "rule": "FADDP",
+      "operand": null,
+      "relative_depth_before": 2,
+      "relative_depth_after": 1,
+      "pcode": {
+        "ops": {
+          "COPY": 8,
+          "FLOAT_ADD": 1
+        },
+        "reads": [
+          "ST0",
+          "ST1",
+          "ST2",
+          "ST3",
+          "ST4",
+          "ST5",
+          "ST6",
+          "ST7"
+        ],
+        "writes": [
+          "FPUInstructionPointer",
+          "ST0",
+          "ST1",
+          "ST2",
+          "ST3",
+          "ST4",
+          "ST5",
+          "ST6"
+        ]
+      }
+    },
+    {
+      "va": "0x6027ba",
+      "file_offset": "0x2027ba",
+      "rule": "FLD",
+      "operand": {
+        "base": "EAX",
+        "displacement": 0,
+        "bytes": 4,
+        "access": "read"
+      },
+      "relative_depth_before": 1,
+      "relative_depth_after": 2,
+      "pcode": {
+        "ops": {
+          "COPY": 10,
+          "LOAD": 1,
+          "FLOAT2FLOAT": 1
+        },
+        "reads": [
+          "EAX",
+          "ST0",
+          "ST1",
+          "ST2",
+          "ST3",
+          "ST4",
+          "ST5",
+          "ST6",
+          "ST7"
+        ],
+        "writes": [
+          "FPUInstructionPointer",
+          "ST0",
+          "ST1",
+          "ST2",
+          "ST3",
+          "ST4",
+          "ST5",
+          "ST6",
+          "ST7"
+        ]
+      }
+    },
+    {
+      "va": "0x6027bc",
+      "file_offset": "0x2027bc",
+      "rule": "FMUL",
+      "operand": {
+        "base": "ECX",
+        "displacement": 0,
+        "bytes": 4,
+        "access": "read"
+      },
+      "relative_depth_before": 2,
+      "relative_depth_after": 2,
+      "pcode": {
+        "ops": {
+          "COPY": 1,
+          "LOAD": 1,
+          "FLOAT2FLOAT": 1,
+          "FLOAT_MULT": 1
+        },
+        "reads": [
+          "ECX",
+          "ST0"
+        ],
+        "writes": [
+          "FPUInstructionPointer",
+          "ST0"
+        ]
+      }
+    },
+    {
+      "va": "0x6027be",
+      "file_offset": "0x2027be",
+      "rule": "FADDP",
+      "operand": null,
+      "relative_depth_before": 2,
+      "relative_depth_after": 1,
+      "pcode": {
+        "ops": {
+          "COPY": 8,
+          "FLOAT_ADD": 1
+        },
+        "reads": [
+          "ST0",
+          "ST1",
+          "ST2",
+          "ST3",
+          "ST4",
+          "ST5",
+          "ST6",
+          "ST7"
+        ],
+        "writes": [
+          "FPUInstructionPointer",
+          "ST0",
+          "ST1",
+          "ST2",
+          "ST3",
+          "ST4",
+          "ST5",
+          "ST6"
+        ]
+      }
+    },
+    {
+      "va": "0x6634de",
+      "file_offset": "0x2634de",
+      "rule": "FST",
+      "operand": {
+        "base": "ESI",
+        "displacement": 0,
+        "bytes": 4,
+        "access": "write"
+      },
+      "relative_depth_before": 1,
+      "relative_depth_after": 1,
+      "pcode": {
+        "ops": {
+          "COPY": 1,
+          "FLOAT2FLOAT": 1,
+          "STORE": 1
+        },
+        "reads": [
+          "ESI",
+          "ST0"
+        ],
+        "writes": [
+          "FPUInstructionPointer"
+        ]
+      }
+    },
+    {
+      "va": "0x6634e0",
+      "file_offset": "0x2634e0",
+      "rule": "FST",
+      "operand": {
+        "base": "ESI",
+        "displacement": 4,
+        "bytes": 4,
+        "access": "write"
+      },
+      "relative_depth_before": 1,
+      "relative_depth_after": 1,
+      "pcode": {
+        "ops": {
+          "INT_ADD": 1,
+          "COPY": 1,
+          "FLOAT2FLOAT": 1,
+          "STORE": 1
+        },
+        "reads": [
+          "ESI",
+          "ST0"
+        ],
+        "writes": [
+          "FPUInstructionPointer"
+        ]
+      }
+    },
+    {
+      "va": "0x6634e3",
+      "file_offset": "0x2634e3",
+      "rule": "FST",
+      "operand": {
+        "base": "ESI",
+        "displacement": 8,
+        "bytes": 4,
+        "access": "write"
+      },
+      "relative_depth_before": 1,
+      "relative_depth_after": 1,
+      "pcode": {
+        "ops": {
+          "INT_ADD": 1,
+          "COPY": 1,
+          "FLOAT2FLOAT": 1,
+          "STORE": 1
+        },
+        "reads": [
+          "ESI",
+          "ST0"
+        ],
+        "writes": [
+          "FPUInstructionPointer"
+        ]
+      }
+    },
+    {
+      "va": "0x6634e6",
+      "file_offset": "0x2634e6",
+      "rule": "FSTP",
+      "operand": {
+        "base": "ESI",
+        "displacement": 12,
+        "bytes": 4,
+        "access": "write"
+      },
+      "relative_depth_before": 1,
+      "relative_depth_after": 0,
+      "pcode": {
+        "ops": {
+          "INT_ADD": 1,
+          "COPY": 8,
+          "FLOAT2FLOAT": 1,
+          "STORE": 1
+        },
+        "reads": [
+          "ESI",
+          "ST0",
+          "ST1",
+          "ST2",
+          "ST3",
+          "ST4",
+          "ST5",
+          "ST6",
+          "ST7"
+        ],
+        "writes": [
+          "FPUInstructionPointer",
+          "ST0",
+          "ST1",
+          "ST2",
+          "ST3",
+          "ST4",
+          "ST5",
+          "ST6"
+        ]
+      }
+    }
+  ],
+  "entry": {
+    "leaf": "EAX gets B from [ESP+4]; A=ECX. Valid RET 4 frame.",
+    "chain": "S=ESP at suffix, B=S+8, A=ESI. PUSH [S-4]=B, CALL [S-8]=0x6634de. A writable and disjoint from [S-8,S+32); S,S+4 saved ESI/EDI, S+24 return, S+28 argument.",
+    "domain": "Mapped little-endian 4 x binary32 finite A,B. Normal completion. No pending exception. FCW per vector (all exceptions masked), FSW initially TOP only. TOP=T in 0..7. Physical slots (T-1)%8 and (T-2)%8 empty; other live values valid and preserved."
+  },
+  "indexing": "depths relative to entry. Physical ST(i)=(T-relative_depth+i)%8; ST operands use pre-state. Two-bit physical tags: 0 valid, 1 zero, 2 special, 3 empty. Compare all tags and full live 80-bit slots.",
+  "modes": {
+    "pc_bits_9_8": {
+      "24": 0,
+      "53": 2,
+      "64": 3
+    },
+    "reserved_pc": 1,
+    "rc_bits_11_10_in_order": [
+      "nearest_even",
+      "down",
+      "up",
+      "toward_zero"
+    ],
+    "rounding": "Round each arithmetic result once to PC significand in extended exponent range. Memory stores round ST0 directly to binary32 under RC, independent of PC."
+  },
+  "rules": {
+    "FLD": {
+      "require_empty": [
+        -1
+      ],
+      "read_st": [],
+      "write_st_before": -1,
+      "free_st": [],
+      "value": "exact widen m32 including zero sign; classify tag",
+      "possible_flags": [
+        "DE"
+      ]
+    },
+    "FMUL": {
+      "read_st": [
+        0
+      ],
+      "write_st_before": 0,
+      "free_st": [],
+      "value": "PC_RC(ST0 * exact_widen(m32)); reclassify tag",
+      "possible_flags": [
+        "DE",
+        "PE"
+      ]
+    },
+    "FADDP": {
+      "read_st": [
+        1,
+        0
+      ],
+      "write_st_before": 1,
+      "free_st": [
+        0
+      ],
+      "value": "PC_RC(ST1 + ST0); reclassify result tag then pop",
+      "possible_flags": [
+        "PE"
+      ]
+    },
+    "FST": {
+      "read_st": [
+        0
+      ],
+      "write_st_before": null,
+      "free_st": [],
+      "value": "write RC_m32(ST0); keep ST0 unmodified",
+      "possible_flags": [
+        "OE",
+        "UE",
+        "PE"
+      ]
+    },
+    "FSTP": {
+      "read_st": [
+        0
+      ],
+      "write_st_before": null,
+      "free_st": [
+        0
+      ],
+      "value": "write RC_m32(ST0) then pop",
+      "possible_flags": [
+        "OE",
+        "UE",
+        "PE"
+      ]
+    }
+  },
+  "required_beyond_pcode": {
+    "control": "Preserve FCW; consult PC and RC; no reassociation, fusion, implicit spills, FTZ or DAZ.",
+    "stack": "Negative ST index means new slot below current TOP. Check tags, update TOP and tags on each site. Ignore contents of empty registers, not their tags. Leaf net +1, chain net 0.",
+    "status": "Accumulate masked sticky exception flags; DE on binary32 subnormal operand, PE on inexact result, OE on store overflow, UE on tiny inexact store. Compare FSW flags/SF/ES/TOP and defined C1. C1 cleared for successful FLD; qualify arithmetic/store rounding indicator independently. C0/C2/C3 undefined for these operations, not equality evidence.",
+    "environment": "Qualify CPU-dependent FIP/FCS, FDP/FDS and FOP updates; not implied by P-Code FIP COPY. Record instruction VA, memory effective address and operation separately.",
+    "outside_fp": "Compare ordered writes including same-value stores; ESP leaf +8 or suffix +32; next EIP, live GPRs, defined EFLAGS including AF=0 at 0x6634eb, and unchanged XMM/MXCSR."
+  },
+  "not_covered": [
+    "runtime FCW or caller reachability",
+    "aliasing or mapping faults",
+    "unmasked or pending exceptions",
+    "invalid or full stack",
+    "nonfinite inputs, unsupported encodings or NaN payload propagation",
+    "CPU-specific environment and status reference",
+    "native or generated execution"
+  ]
+}

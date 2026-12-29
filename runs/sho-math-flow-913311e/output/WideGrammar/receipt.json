@@ -1,0 +1,74 @@
+{
+  "addressing": {
+    "DIV": {
+      "absolute": 1,
+      "base+disp32": 10,
+      "base+disp8": 3,
+      "esp-sib24+disp8": 1,
+      "reg": 75
+    },
+    "IDIV": {
+      "base+disp32": 2,
+      "base+disp8": 1,
+      "esp-sib24+disp8": 10,
+      "reg": 121
+    },
+    "MUL": {
+      "base+disp32": 4,
+      "base+disp8": 2,
+      "esp-sib24+disp8": 12,
+      "reg": 89
+    }
+  },
+  "distinct_owners": 201,
+  "focus": {
+    "alias": "distinct",
+    "encoding": "f7f1",
+    "form": "DIV",
+    "listing_line_sha256": "6e8e0ef04e64ecdf7abc76835607d89050090fa9d8efd429076b4609726d7676",
+    "ops": "9",
+    "owner": "0x7b2480",
+    "selector_widths": "-",
+    "shape": "reg",
+    "va": "0x7b24a6"
+  },
+  "forms": {
+    "DIV": 90,
+    "IDIV": 134,
+    "MUL": 107
+  },
+  "inputs": {
+    "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "runs/sho-lifetime-913311e/generated/sites.tsv": "3f725c0ea07e78d91d9de0040440913798b6ce2b4fe3305061aa0457c0b09806",
+    "runs/sho-shutdown-913311e/export/functions.tsv": "77a2c180559b306e4f9a2ab7d7868cfa2be2a86d53078974cef1fb019e21d9bc",
+    "runs/sho-shutdown-913311e/export/indexed/sho.text.jsonl.gz": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "runs/sho-shutdown-913311e/export/indexed/sho.text.jsonl.gz.widths": "dad95aeb16bec34ec919b5b23b73a62ea5be541dd79b3cf023ffd3239ba4ac6f"
+  },
+  "inventory_sha256": "ad312ecc1a54fbad470ab1b12362eae0281d2b3498136803ada6b26cd9219cdb",
+  "matched": 331,
+  "orphan": 6,
+  "orphan_by_form": {
+    "DIV": 2,
+    "IDIV": 2,
+    "MUL": 2
+  },
+  "owned": 325,
+  "scope": "structural only; no execution or authorization",
+  "selector_sidecar_bytes": 920218,
+  "source_aliases": {
+    "DIV": {
+      "-": 1,
+      "distinct": 75,
+      "ea-base-distinct": 14
+    },
+    "IDIV": {
+      "distinct": 121,
+      "ea-base-distinct": 13
+    },
+    "MUL": {
+      "distinct": 38,
+      "ea-base-distinct": 18,
+      "edx": 51
+    }
+  }
+}

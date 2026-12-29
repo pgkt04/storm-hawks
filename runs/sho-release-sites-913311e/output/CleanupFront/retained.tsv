@@ -1,0 +1,8 @@
+pc	owner	resume	family	witness	reason
+0x5a744b	0x5a6dd0	0x5a7450	release_new	0x5a73e3	foreign-in-span arrival 0x5a743e bypasses 0x5a7437 reload; retained hold
+0x621368			release_new	0x621368	no W22 full-span owner or W25 owned continuation
+0x62216d	0x622070	0x622172	release_new	0x62218a	ECX undefined across RET 12; both listed caller resumes subsequently define ECX; old origin and protected history not proved
+0x62310a	0x623010	0x62310f	release_new	0x623127	only AL defined; EAX upper bytes and EDX missing through RET; no ordinary direct caller
+0x6262c2	0x626270	0x6262c7	allocate_new	0x6262c0	allocation, not release; intervening byte store through ECX is not proved disjoint from pushed size or protected memory
+0x65a235	0x65a190	0x65a23a	release_new	0x65a252	EDX undefined through RET 4 and following caller CALL 0x65a5a5
+0x6a3f34	0x6a3f00	0x6a3f39	release_array	0x6a3f3f	W22 typed XOR reads ECX before write; W25 emitted self-XOR puts zero first; retain historical hold

@@ -1,0 +1,513 @@
+source_line	export_line	script	qualified_scope	spelling	origin	call_offset	role	target	before_status	before_owner	before_symbol	before_band	before_line	after_status	after_owner	after_symbol	after_band	after_line
+2	12	entities/client/Account.pyc	<module>	BigWorld.Entity	W0		type	0xa0e808	data					data				
+3	12	entities/client/Account.pyc	Account.__init__	BigWorld.Entity	W0		type	0xa0e808	data					data				
+4	118	entities/client/Account.pyc	Account.loaded	BigWorld.player	W0	194	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+5	12	entities/client/AccountRequester.pyc	<module>	BigWorld.Entity	W0		type	0xa0e808	data					data				
+6	12	entities/client/AccountRequester.pyc	AccountRequester.__init__	BigWorld.Entity	W0		type	0xa0e808	data					data				
+7	236	entities/client/AccountRequester.pyc	AccountRequester.succeedCreate	ResMgr.openSection	W0	53	method	0x68eb80	entry	0x68eb80	fn_0068eb80	bands/00680000.cpp	55327	entry	0x68eb80	fn_0068eb80	bands/00680000.cpp	55327
+8	55	entities/client/AnimationWrapper.pyc	TimedParticleEffect.__call__	BigWorld.callback	W0	31	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+9	55	entities/client/AnimationWrapper.pyc	TimedParticleEffect.__call__	BigWorld.callback	W0	62	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+10	59	entities/client/AnimationWrapper.pyc	TimedParticleEffect.stop	BigWorld.cancelCallback	W0	38	method	0x44ff10	unowned		orphan_0044fe20	bands/00440000.cpp	69463	unowned		orphan_0044fe20	bands/00440000.cpp	69463
+11	12	entities/client/Avatar.pyc	<module>	BigWorld.Entity	W0		type	0xa0e808	data					data				
+12	5	entities/client/Avatar.pyc	Avatar.enterWorld	BigWorld.AvatarFilter	W0	18	tp_new	0x4a7da0	entry	0x4a7da0	fn_004a7da0	bands/004a0000.cpp	34233	entry	0x4a7da0	fn_004a7da0	bands/004a0000.cpp	34233
+12	5	entities/client/Avatar.pyc	Avatar.enterWorld	BigWorld.AvatarFilter	W0	18	type	0xa0ec60	data					data				
+13	48	entities/client/Avatar.pyc	Avatar.enterWorld	BigWorld.addShadowEntity	W0	704	method	0x441880	entry	0x441880	fn_00441880	bands/00440000.cpp	7978	entry	0x441880	fn_00441880	bands/00440000.cpp	7978
+14	118	entities/client/Avatar.pyc	Avatar.enterWorld	BigWorld.player	W0	910	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+15	83	entities/client/Avatar.pyc	Avatar.leaveWorld	BigWorld.delShadowEntity	W0	18	method	0x441a20	entry	0x441a20	fn_00441a20	bands/00440000.cpp	8365	entry	0x441a20	fn_00441a20	bands/00440000.cpp	8365
+16	118	entities/client/Avatar.pyc	Avatar.transform	BigWorld.player	W0	166	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+17	55	entities/client/Avatar.pyc	Avatar.transform	BigWorld.callback	W0	269	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+18	118	entities/client/Avatar.pyc	Avatar.transform	BigWorld.player	W0	282	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+19	118	entities/client/Avatar.pyc	Avatar.rank	BigWorld.player	W0	9	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+20	38	entities/client/Avatar.pyc	Avatar.unlock	BigWorld.Servo	W0	55	tp_new	0x554d50	entry	0x554d50	fn_00554d50	bands/00550000.cpp	17454	entry	0x554d50	fn_00554d50	bands/00550000.cpp	17454
+20	38	entities/client/Avatar.pyc	Avatar.unlock	BigWorld.Servo	W0	55	type	0xa10708	data					data				
+21	231	entities/client/Avatar.pyc	Avatar.fxMaker	Pixie.create	W0	156	method	0x7d7e00	entry	0x7d7e00	fn_007d7e00	bands/007d0000.cpp	29202	entry	0x7d7e00	fn_007d7e00	bands/007d0000.cpp	29202
+22	55	entities/client/Avatar.pyc	PlayerAvatar.enterWorld	BigWorld.callback	W0	104	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+23	154	entities/client/Avatar.pyc	PlayerAvatar.enterWorld	BigWorld.target	W0		provider	0x46a8b0	entry	0x46a8b0	fn_0046a8b0	bands/00460000.cpp	41884	entry	0x46a8b0	fn_0046a8b0	bands/00460000.cpp	41884
+24	15	entities/client/Avatar.pyc	PlayerAvatar.enterWorld	BigWorld.FootTrigger	W0	294	tp_new	0x5322a0	entry	0x5322a0	fn_005322a0	bands/00530000.cpp	8733	entry	0x5322a0	fn_005322a0	bands/00530000.cpp	8733
+24	15	entities/client/Avatar.pyc	PlayerAvatar.enterWorld	BigWorld.FootTrigger	W0	294	type	0xa0f968	data					data				
+25	15	entities/client/Avatar.pyc	PlayerAvatar.enterWorld	BigWorld.FootTrigger	W0	318	tp_new	0x5322a0	entry	0x5322a0	fn_005322a0	bands/00530000.cpp	8733	entry	0x5322a0	fn_005322a0	bands/00530000.cpp	8733
+25	15	entities/client/Avatar.pyc	PlayerAvatar.enterWorld	BigWorld.FootTrigger	W0	318	type	0xa0f968	data					data				
+26	121	entities/client/Avatar.pyc	PlayerAvatar.enterWorld.increaseDrawDistance	BigWorld.projection	W0	9	method	0x4627a0	entry	0x4627a0	fn_004627a0	bands/00460000.cpp	10767	entry	0x4627a0	fn_004627a0	bands/00460000.cpp	10767
+27	90	entities/client/Avatar.pyc	PlayerAvatar.meetOtherPlayer	BigWorld.entities	W0		provider	0x48af10	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863
+28	90	entities/client/Avatar.pyc	PlayerAvatar.meetOtherPlayer	BigWorld.entities	W0		provider	0x48af10	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863
+29	90	entities/client/Avatar.pyc	PlayerAvatar.notifyOfProposal	BigWorld.entities	W0		provider	0x48af10	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863
+30	90	entities/client/Avatar.pyc	PlayerAvatar.addFriendByID	BigWorld.entities	W0		provider	0x48af10	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863
+31	90	entities/client/Avatar.pyc	PlayerAvatar.sendToAnyone	BigWorld.entities	W0		provider	0x48af10	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863
+32	90	entities/client/Avatar.pyc	PlayerAvatar.tradeStarted	BigWorld.entities	W0		provider	0x48af10	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863
+33	55	entities/client/Avatar.pyc	PlayerAvatar.boost	BigWorld.callback	W0	82	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+34	236	entities/client/BWPersonality.pyc	init	ResMgr.openSection	local_import	58	method	0x68eb80	entry	0x68eb80	fn_0068eb80	bands/00680000.cpp	55327	entry	0x68eb80	fn_0068eb80	bands/00680000.cpp	55327
+35	145	entities/client/BWPersonality.pyc	init	BigWorld.setGraphicsSetting	W0	378	method	0x688740	entry	0x688740	fn_00688740	bands/00680000.cpp	30349	entry	0x688740	fn_00688740	bands/00680000.cpp	30349
+36	56	entities/client/BWPersonality.pyc	init	BigWorld.camera	W0	501	method	0x464780	entry	0x464780	fn_00464780	bands/00460000.cpp	18547	entry	0x464780	fn_00464780	bands/00460000.cpp	18547
+37	9	entities/client/BWPersonality.pyc	init	BigWorld.CursorCamera	W0	498	tp_new	0x8259b0	entry	0x8259b0	fn_008259b0	bands/00820000.cpp	19648	entry	0x8259b0	fn_008259b0	bands/00820000.cpp	19648
+37	9	entities/client/BWPersonality.pyc	init	BigWorld.CursorCamera	W0	498	type	0xa53d00	data					data				
+38	55	entities/client/BWPersonality.pyc	init.onSpaceLoaded	BigWorld.callback	W0	15	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+39	55	entities/client/BWPersonality.pyc	init.onSpaceLoaded	BigWorld.callback	W0	31	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+40	107	entities/client/BWPersonality.pyc	checkAndFixGraphicsState	BigWorld.isVideoWindowed	W0	6	method	0x44d430	entry	0x44d430	fn_0044d430	bands/00440000.cpp	58172	entry	0x44d430	fn_0044d430	bands/00440000.cpp	58172
+41	128	entities/client/BWPersonality.pyc	checkAndFixGraphicsState	BigWorld.resizeWindow	W0	50	method	0x44ca50	entry	0x44ca50	fn_0044ca50	bands/00440000.cpp	55880	entry	0x44ca50	fn_0044ca50	bands/00440000.cpp	55880
+42	62	entities/client/BWPersonality.pyc	checkAndFixGraphicsState	BigWorld.changeVideoMode	W0	78	method	0x44d1f0	entry	0x44d1f0	fn_0044d1f0	bands/00440000.cpp	57599	entry	0x44d1f0	fn_0044d1f0	bands/00440000.cpp	57599
+43	109	entities/client/BWPersonality.pyc	start	BigWorld.listVideoModes	W0	15	method	0x44fdf0	entry	0x44fdf0	fn_0044fdf0	bands/00440000.cpp	69176	entry	0x44fdf0	fn_0044fdf0	bands/00440000.cpp	69176
+44	62	entities/client/BWPersonality.pyc	start	BigWorld.changeVideoMode	W0	64	method	0x44d1f0	entry	0x44d1f0	fn_0044d1f0	bands/00440000.cpp	57599	entry	0x44d1f0	fn_0044d1f0	bands/00440000.cpp	57599
+45		entities/client/BWPersonality.pyc	start	BigWorld.FullScreenApsectRatio	W0	81												
+46	62	entities/client/BWPersonality.pyc	start	BigWorld.changeVideoMode	W0	109	method	0x44d1f0	entry	0x44d1f0	fn_0044d1f0	bands/00440000.cpp	57599	entry	0x44d1f0	fn_0044d1f0	bands/00440000.cpp	57599
+47	128	entities/client/BWPersonality.pyc	start	BigWorld.resizeWindow	W0	125	method	0x44ca50	entry	0x44ca50	fn_0044ca50	bands/00440000.cpp	55880	entry	0x44ca50	fn_0044ca50	bands/00440000.cpp	55880
+48	62	entities/client/BWPersonality.pyc	start	BigWorld.changeVideoMode	W0	150	method	0x44d1f0	entry	0x44d1f0	fn_0044d1f0	bands/00440000.cpp	57599	entry	0x44d1f0	fn_0044d1f0	bands/00440000.cpp	57599
+49	128	entities/client/BWPersonality.pyc	start	BigWorld.resizeWindow	W0	166	method	0x44ca50	entry	0x44ca50	fn_0044ca50	bands/00440000.cpp	55880	entry	0x44ca50	fn_0044ca50	bands/00440000.cpp	55880
+50	236	entities/client/BWPersonality.pyc	enterGame	ResMgr.openSection	local_import	30	method	0x68eb80	entry	0x68eb80	fn_0068eb80	bands/00680000.cpp	55327	entry	0x68eb80	fn_0068eb80	bands/00680000.cpp	55327
+51	196	entities/client/BWPersonality.pyc	enterGame	Vector3	from	146	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+51	196	entities/client/BWPersonality.pyc	enterGame	Vector3	from	146	type	0xa135c8	data					data				
+52	196	entities/client/BWPersonality.pyc	enterGame	Vector3	from	164	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+52	196	entities/client/BWPersonality.pyc	enterGame	Vector3	from	164	type	0xa135c8	data					data				
+53	55	entities/client/BWPersonality.pyc	enterGame	BigWorld.callback	W0	296	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+54	118	entities/client/BWPersonality.pyc	fini	BigWorld.player	W0	6	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+55	118	entities/client/BWPersonality.pyc	fini	BigWorld.player	W0	28	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+56	87	entities/client/BWPersonality.pyc	fini	BigWorld.disconnect	W0	91	method	0x43f310	entry	0x43f310	fn_0043f310	bands/00430000.cpp	57780	entry	0x43f310	fn_0043f310	bands/00430000.cpp	57780
+57	183	entities/client/BWPersonality.pyc	handleKeyEvent	GUI.handleKeyEvent	W0	33	method	0x69dd40	entry	0x69dd40	fn_0069dd40	bands/00690000.cpp	53296	entry	0x69dd40	fn_0069dd40	bands/00690000.cpp	53296
+58	184	entities/client/BWPersonality.pyc	handleMouseEvent	GUI.handleMouseEvent	W0	33	method	0x69dd50	entry	0x69dd50	fn_0069dd50	bands/00690000.cpp	53317	entry	0x69dd50	fn_0069dd50	bands/00690000.cpp	53317
+59	182	entities/client/BWPersonality.pyc	handleAxisEvent	GUI.handleAxisEvent	W0	15	method	0x69dd60	entry	0x69dd60	fn_0069dd60	bands/00690000.cpp	53338	entry	0x69dd60	fn_0069dd60	bands/00690000.cpp	53338
+60	118	entities/client/BWPersonality.pyc	spawn_console	BigWorld.player	W0	6	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+61	196	entities/client/BWPersonality.pyc	spawn_console	Vector3	from	27	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+61	196	entities/client/BWPersonality.pyc	spawn_console	Vector3	from	27	type	0xa135c8	data					data				
+62	72	entities/client/BWPersonality.pyc	spawn_console	BigWorld.createEntity	W0	78	method	0x44b560	entry	0x44b560	fn_0044b560	bands/00440000.cpp	50922	entry	0x44b560	fn_0044b560	bands/00440000.cpp	50922
+63	196	entities/client/BWPersonality.pyc	spawn_vendor	Math.Vector3	W0	33	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+63	196	entities/client/BWPersonality.pyc	spawn_vendor	Math.Vector3	W0	33	type	0xa135c8	data					data				
+64	118	entities/client/BWPersonality.pyc	spawn_vendor._try	BigWorld.player	W0	6	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+65	72	entities/client/BWPersonality.pyc	spawn_vendor._try	BigWorld.createEntity	W0	65	method	0x44b560	entry	0x44b560	fn_0044b560	bands/00440000.cpp	50922	entry	0x44b560	fn_0044b560	bands/00440000.cpp	50922
+66	55	entities/client/BWPersonality.pyc	spawn_vendor._try	BigWorld.callback	W0	136	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+67	196	entities/client/BWPersonality.pyc	spawn_boost	Math.Vector3	W0	33	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+67	196	entities/client/BWPersonality.pyc	spawn_boost	Math.Vector3	W0	33	type	0xa135c8	data					data				
+68	118	entities/client/BWPersonality.pyc	spawn_boost	BigWorld.player	W0	66	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+69	72	entities/client/BWPersonality.pyc	spawn_boost	BigWorld.createEntity	W0	125	method	0x44b560	entry	0x44b560	fn_0044b560	bands/00440000.cpp	50922	entry	0x44b560	fn_0044b560	bands/00440000.cpp	50922
+70	196	entities/client/BWPersonality.pyc	spawn_crystal	Math.Vector3	W0	33	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+70	196	entities/client/BWPersonality.pyc	spawn_crystal	Math.Vector3	W0	33	type	0xa135c8	data					data				
+71	118	entities/client/BWPersonality.pyc	spawn_crystal	BigWorld.player	W0	66	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+72	72	entities/client/BWPersonality.pyc	spawn_crystal	BigWorld.createEntity	W0	125	method	0x44b560	entry	0x44b560	fn_0044b560	bands/00440000.cpp	50922	entry	0x44b560	fn_0044b560	bands/00440000.cpp	50922
+73	73	entities/client/BWPersonality.pyc	EnterOfflineWorld	BigWorld.createSpace	W0	45	method	0x4512c0	entry	0x4512c0	fn_004512c0	bands/00450000.cpp	6142	entry	0x4512c0	fn_004512c0	bands/00450000.cpp	6142
+74	49	entities/client/BWPersonality.pyc	EnterOfflineWorld	BigWorld.addSpaceGeometryMapping	W0	104	method	0x44e510	entry	0x44e510	fn_0044e510	bands/00440000.cpp	62501	entry	0x44e510	fn_0044e510	bands/00440000.cpp	62501
+75	49	entities/client/BWPersonality.pyc	EnterOfflineWorld	BigWorld.addSpaceGeometryMapping	W0	183	method	0x44e510	entry	0x44e510	fn_0044e510	bands/00440000.cpp	62501	entry	0x44e510	fn_0044e510	bands/00440000.cpp	62501
+76	72	entities/client/BWPersonality.pyc	EnterOfflineWorld	BigWorld.createEntity	W0	357	method	0x44b560	entry	0x44b560	fn_0044b560	bands/00440000.cpp	50922	entry	0x44b560	fn_0044b560	bands/00440000.cpp	50922
+77	118	entities/client/BWPersonality.pyc	EnterOfflineWorld	BigWorld.player	W0	400	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+78	90	entities/client/BWPersonality.pyc	EnterOfflineWorld	BigWorld.entities	W0		provider	0x48af10	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863
+79	71	entities/client/BWPersonality.pyc	EnterOfflineWorld	BigWorld.controlEntity	W0	422	method	0x49a3d0	entry	0x49a3d0	fn_0049a3d0	bands/00490000.cpp	42074	entry	0x49a3d0	fn_0049a3d0	bands/00490000.cpp	42074
+80	118	entities/client/BWPersonality.pyc	EnterOfflineWorld	BigWorld.player	W0	416	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+81	118	entities/client/BWPersonality.pyc	EnterOfflineWorld	BigWorld.player	W0	440	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+82	118	entities/client/BWPersonality.pyc	EnterOfflineWorld	BigWorld.player	W0	739	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+83	118	entities/client/BWPersonality.pyc	EnterOfflineWorld	BigWorld.player	W0	761	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+84	118	entities/client/BWPersonality.pyc	EnterOfflineWorld	BigWorld.player	W0	788	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+85	118	entities/client/BWPersonality.pyc	EnterOfflineWorld	BigWorld.player	W0	816	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+86	118	entities/client/BWPersonality.pyc	EnterOfflineWorld	BigWorld.player	W0	838	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+87	118	entities/client/BWPersonality.pyc	EnterOfflineWorld	BigWorld.player	W0	860	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+88	118	entities/client/BWPersonality.pyc	EnterOfflineWorld	BigWorld.player	W0	882	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+89	118	entities/client/BWPersonality.pyc	EnterOfflineWorld	BigWorld.player	W0	904	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+90	118	entities/client/BWPersonality.pyc	EnterOfflineWorld	BigWorld.player	W0	931	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+91	55	entities/client/BWPersonality.pyc	EnterOfflineWorld	BigWorld.callback	W0	1024	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+92	55	entities/client/BWPersonality.pyc	EnterOfflineWorld	BigWorld.callback	W0	1043	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+93	55	entities/client/BWPersonality.pyc	EnterOfflineWorld	BigWorld.callback	W0	1062	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+94	55	entities/client/BWPersonality.pyc	EnterOfflineWorld	BigWorld.callback	W0	1081	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+95	118	entities/client/BWPersonality.pyc	fixCamera	BigWorld.player	W0	25	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+96	122	entities/client/BWPersonality.pyc	confirmQuit	BigWorld.quit	W0		method	0x4205e0	entry	0x4205e0	fn_004205e0	bands/00420000.cpp	2228	entry	0x4205e0	fn_004205e0	bands/00420000.cpp	2228
+97	26	entities/client/BikePhysics.pyc	BikePhysics	BigWorld.PlayerAvatarFilter	W0		tp_new	0x4a1a20	entry	0x4a1a20	fn_004a1a20	bands/004a0000.cpp	7206	entry	0x4a1a20	fn_004a1a20	bands/004a0000.cpp	7206
+97	26	entities/client/BikePhysics.pyc	BikePhysics	BigWorld.PlayerAvatarFilter	W0		type	0xa0edf0	data					data				
+98	26	entities/client/BipedPhysics.pyc	BipedPhysics	BigWorld.PlayerAvatarFilter	W0		tp_new	0x4a1a20	entry	0x4a1a20	fn_004a1a20	bands/004a0000.cpp	7206	entry	0x4a1a20	fn_004a1a20	bands/004a0000.cpp	7206
+98	26	entities/client/BipedPhysics.pyc	BipedPhysics	BigWorld.PlayerAvatarFilter	W0		type	0xa0edf0	data					data				
+99	20	entities/client/Bitcasters/CharacterModel.pyc	make_hair	BigWorld.Model	W0	52	tp_new	0x530d30	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769
+99	20	entities/client/Bitcasters/CharacterModel.pyc	make_hair	BigWorld.Model	W0	52	type	0xa0f7b0	data					data				
+100	20	entities/client/Bitcasters/CharacterModel.pyc	make_armour	BigWorld.Model	W0	24	tp_new	0x530d30	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769
+100	20	entities/client/Bitcasters/CharacterModel.pyc	make_armour	BigWorld.Model	W0	24	type	0xa0f7b0	data					data				
+101	20	entities/client/Bitcasters/CharacterModel.pyc	make_vehicle	BigWorld.Model	W0	16	tp_new	0x530d30	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769
+101	20	entities/client/Bitcasters/CharacterModel.pyc	make_vehicle	BigWorld.Model	W0	16	type	0xa0f7b0	data					data				
+102	20	entities/client/Bitcasters/CharacterModel.pyc	Skyride.__init__	BigWorld.Model	W0	94	tp_new	0x530d30	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769
+102	20	entities/client/Bitcasters/CharacterModel.pyc	Skyride.__init__	BigWorld.Model	W0	94	type	0xa0f7b0	data					data				
+103	59	entities/client/Bitcasters/CharacterModel.pyc	CharacterModel._fixModel	BigWorld.cancelCallback	W0	25	method	0x44ff10	unowned		orphan_0044fe20	bands/00440000.cpp	69463	unowned		orphan_0044fe20	bands/00440000.cpp	69463
+104	20	entities/client/Bitcasters/CharacterModel.pyc	CharacterModel._fixModel	BigWorld.Model	W0	101	tp_new	0x530d30	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769
+104	20	entities/client/Bitcasters/CharacterModel.pyc	CharacterModel._fixModel	BigWorld.Model	W0	101	type	0xa0f7b0	data					data				
+105	55	entities/client/Bitcasters/CharacterModel.pyc	CharacterModel._fixClothes	BigWorld.callback	W0	134	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+106	59	entities/client/Bitcasters/CharacterModel.pyc	CharacterModel.emote	BigWorld.cancelCallback	W0	40	method	0x44ff10	unowned		orphan_0044fe20	bands/00440000.cpp	69463	unowned		orphan_0044fe20	bands/00440000.cpp	69463
+107	55	entities/client/Bitcasters/CharacterModel.pyc	CharacterModel.emote	BigWorld.callback	W0	60	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+108	49	entities/client/Bitcasters/Const.pyc	addGeometry	BigWorld.addSpaceGeometryMapping	W0	19	method	0x44e510	entry	0x44e510	fn_0044e510	bands/00440000.cpp	62501	entry	0x44e510	fn_0044e510	bands/00440000.cpp	62501
+109	72	entities/client/Bitcasters/Const.pyc	addViewer	BigWorld.createEntity	W0	24	method	0x44b560	entry	0x44b560	fn_0044b560	bands/00440000.cpp	50922	entry	0x44b560	fn_0044b560	bands/00440000.cpp	50922
+110	73	entities/client/Bitcasters/Const.pyc	makeSpaceAndViewer	BigWorld.createSpace	W0	6	method	0x4512c0	entry	0x4512c0	fn_004512c0	bands/00450000.cpp	6142	entry	0x4512c0	fn_004512c0	bands/00450000.cpp	6142
+111	118	entities/client/Bitcasters/Const.pyc	isOnline	BigWorld.player	W0	6	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+112	137	entities/client/Bitcasters/GUI/Component.pyc	ScreenToGUISize	BigWorld.screenSize	W0	18	method	0x44cfd0	entry	0x44cfd0	fn_0044cfd0	bands/00440000.cpp	57080	entry	0x44cfd0	fn_0044cfd0	bands/00440000.cpp	57080
+113	137	entities/client/Bitcasters/GUI/Component.pyc	GUIToScreenSize	BigWorld.screenSize	W0	18	method	0x44cfd0	entry	0x44cfd0	fn_0044cfd0	bands/00440000.cpp	57080	entry	0x44cfd0	fn_0044cfd0	bands/00440000.cpp	57080
+114	179	entities/client/Bitcasters/GUI/Component.pyc	ComponentBase.__init__	GUI.addRoot	W0	221	method	0x69dcf0	entry	0x69dcf0	fn_0069dcf0	bands/00690000.cpp	53209	entry	0x69dcf0	fn_0069dcf0	bands/00690000.cpp	53209
+115	137	entities/client/Bitcasters/GUI/Component.pyc	ComponentBase.fit	BigWorld.screenSize	W0	9	method	0x44cfd0	entry	0x44cfd0	fn_0044cfd0	bands/00440000.cpp	57080	entry	0x44cfd0	fn_0044cfd0	bands/00440000.cpp	57080
+116	128	entities/client/Bitcasters/GUI/Component.pyc	ComponentBase.fit	BigWorld.resizeWindow	W0	139	method	0x44ca50	entry	0x44ca50	fn_0044ca50	bands/00440000.cpp	55880	entry	0x44ca50	fn_0044ca50	bands/00440000.cpp	55880
+117	186	entities/client/Bitcasters/GUI/Component.pyc	ComponentBase.mouse_position	GUI.mcursor	W0	12	method	0x6bb0e0	entry	0x6bb0e0	fn_006bb0e0	bands/006b0000.cpp	42149	entry	0x6bb0e0	fn_006bb0e0	bands/006b0000.cpp	42149
+118	180	entities/client/Bitcasters/GUI/Component.pyc	ComponentBase.destroy	GUI.delRoot	W0	135	method	0x69dd00	entry	0x69dd00	fn_0069dd00	bands/00690000.cpp	53230	entry	0x69dd00	fn_0069dd00	bands/00690000.cpp	53230
+119	180	entities/client/Bitcasters/GUI/Component.pyc	ComponentBase.setParent	GUI.delRoot	W0	42	method	0x69dd00	entry	0x69dd00	fn_0069dd00	bands/00690000.cpp	53230	entry	0x69dd00	fn_0069dd00	bands/00690000.cpp	53230
+120	179	entities/client/Bitcasters/GUI/Component.pyc	ComponentBase.setParent	GUI.addRoot	W0	82	method	0x69dcf0	entry	0x69dcf0	fn_0069dcf0	bands/00690000.cpp	53209	entry	0x69dcf0	fn_0069dcf0	bands/00690000.cpp	53209
+121	175	entities/client/Bitcasters/GUI/Component.pyc	Component.__init__	GUI.Simple	W0	98	tp_new	0x6b2250	entry	0x6b2250	fn_006b2250	bands/006b0000.cpp	8790	entry	0x6b2250	fn_006b2250	bands/006b0000.cpp	8790
+121	175	entities/client/Bitcasters/GUI/Component.pyc	Component.__init__	GUI.Simple	W0	98	type	0xa14358	data					data				
+122	176	entities/client/Bitcasters/GUI/Component.pyc	make_tooltip_for	GUI.Text	W0	19	tp_new	0x6b8870	entry	0x6b8870	fn_006b8870	bands/006b0000.cpp	31933	entry	0x6b8870	fn_006b8870	bands/006b0000.cpp	31933
+122	176	entities/client/Bitcasters/GUI/Component.pyc	make_tooltip_for	GUI.Text	W0	19	type	0xa144a8	data					data				
+123	166	entities/client/Bitcasters/GUI/Gauge.pyc	Gauge.__init__	GUI.ClipShader	W0	136	tp_new	0x6cb690	entry	0x6cb690	fn_006cb690	bands/006c0000.cpp	46484	entry	0x6cb690	fn_006cb690	bands/006c0000.cpp	46484
+123	166	entities/client/Bitcasters/GUI/Gauge.pyc	Gauge.__init__	GUI.ClipShader	W0	136	type	0xa14ce0	data					data				
+124	176	entities/client/Bitcasters/GUI/Label.pyc	linewrap	Text	from	38	tp_new	0x6b8870	entry	0x6b8870	fn_006b8870	bands/006b0000.cpp	31933	entry	0x6b8870	fn_006b8870	bands/006b0000.cpp	31933
+124	176	entities/client/Bitcasters/GUI/Label.pyc	linewrap	Text	from	38	type	0xa144a8	data					data				
+125	177	entities/client/Bitcasters/GUI/Label.pyc	Label.__init__	GUI.Window	W0	234	tp_new	0x6c2780	entry	0x6c2780	fn_006c2780	bands/006c0000.cpp	10165	entry	0x6c2780	fn_006c2780	bands/006c0000.cpp	10165
+125	177	entities/client/Bitcasters/GUI/Label.pyc	Label.__init__	GUI.Window	W0	234	type	0xa149a8	data					data				
+126	176	entities/client/Bitcasters/GUI/Label.pyc	Label._makefield	GUI.Text	W0	9	tp_new	0x6b8870	entry	0x6b8870	fn_006b8870	bands/006b0000.cpp	31933	entry	0x6b8870	fn_006b8870	bands/006b0000.cpp	31933
+126	176	entities/client/Bitcasters/GUI/Label.pyc	Label._makefield	GUI.Text	W0	9	type	0xa144a8	data					data				
+127	137	entities/client/Bitcasters/GUI/Label.pyc	Label.fit	BigWorld.screenSize	W0	64	method	0x44cfd0	entry	0x44cfd0	fn_0044cfd0	bands/00440000.cpp	57080	entry	0x44cfd0	fn_0044cfd0	bands/00440000.cpp	57080
+128	156	entities/client/Bitcasters/GUI/TextField.pyc	Textfield.check_blink	BigWorld.time	W0	6	method	0x44c450	entry	0x44c450	fn_0044c450	bands/00440000.cpp	54515	entry	0x44c450	fn_0044c450	bands/00440000.cpp	54515
+129	59	entities/client/Bitcasters/GUI/Tooltip.pyc	Tooltip.hide	BigWorld.cancelCallback	W0	12	method	0x44ff10	unowned		orphan_0044fe20	bands/00440000.cpp	69463	unowned		orphan_0044fe20	bands/00440000.cpp	69463
+130	59	entities/client/Bitcasters/GUI/Tooltip.pyc	Tooltip.show	BigWorld.cancelCallback	W0	12	method	0x44ff10	unowned		orphan_0044fe20	bands/00440000.cpp	69463	unowned		orphan_0044fe20	bands/00440000.cpp	69463
+131	55	entities/client/Bitcasters/GUI/Tooltip.pyc	Tooltip.show	BigWorld.callback	W0	56	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+132	59	entities/client/Bitcasters/GUI/Tooltip.pyc	Tooltip.enter	BigWorld.cancelCallback	W0	12	method	0x44ff10	unowned		orphan_0044fe20	bands/00440000.cpp	69463	unowned		orphan_0044fe20	bands/00440000.cpp	69463
+133	55	entities/client/Bitcasters/GUI/Tooltip.pyc	Tooltip.enter	BigWorld.callback	W0	34	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+134	163	entities/client/Bitcasters/GUI/Viewport.pyc	Viewport.__init__	GUI.AlphaShader	W0	147	tp_new	0x6ce510	entry	0x6ce510	fn_006ce510	bands/006c0000.cpp	58224	entry	0x6ce510	fn_006ce510	bands/006c0000.cpp	58224
+134	163	entities/client/Bitcasters/GUI/Viewport.pyc	Viewport.__init__	GUI.AlphaShader	W0	147	type	0xa14db8	data					data				
+135	167	entities/client/Bitcasters/GUI/Viewport.pyc	Viewport.__init__	GUI.ColourShader	W0	162	tp_new	0x6c8ee0	entry	0x6c8ee0	fn_006c8ee0	bands/006c0000.cpp	36598	entry	0x6c8ee0	fn_006c8ee0	bands/006c0000.cpp	36598
+135	167	entities/client/Bitcasters/GUI/Viewport.pyc	Viewport.__init__	GUI.ColourShader	W0	162	type	0xa14c08	data					data				
+136	173	entities/client/Bitcasters/GUI/Viewport.pyc	Viewport.__init__	GUI.MatrixShader	W0	177	tp_new	0x6c4d50	entry	0x6c4d50	fn_006c4d50	bands/006c0000.cpp	19470	entry	0x6c4d50	fn_006c4d50	bands/006c0000.cpp	19470
+136	173	entities/client/Bitcasters/GUI/Viewport.pyc	Viewport.__init__	GUI.MatrixShader	W0	177	type	0xa14b30	data					data				
+137	177	entities/client/Bitcasters/GUI/Viewport.pyc	Viewport.__init__	GUI.Window	W0	264	tp_new	0x6c2780	entry	0x6c2780	fn_006c2780	bands/006c0000.cpp	10165	entry	0x6c2780	fn_006c2780	bands/006c0000.cpp	10165
+137	177	entities/client/Bitcasters/GUI/Viewport.pyc	Viewport.__init__	GUI.Window	W0	264	type	0xa149a8	data					data				
+138	178	entities/client/Bitcasters/GUI/Viewport.pyc	Viewport.anchorTo	GUI.WorldToClipMP	W0	19	tp_new	0x6c47b0	entry	0x6c47b0	fn_006c47b0	bands/006c0000.cpp	18053	entry	0x6c47b0	fn_006c47b0	bands/006c0000.cpp	18053
+138	178	entities/client/Bitcasters/GUI/Viewport.pyc	Viewport.anchorTo	GUI.WorldToClipMP	W0	19	type	0xa14a70	data					data				
+139	186	entities/client/Bitcasters/GUI/Viewport.pyc	Viewport.anchorAtCursor	GUI.mcursor	W0	46	method	0x6bb0e0	entry	0x6bb0e0	fn_006bb0e0	bands/006b0000.cpp	42149	entry	0x6bb0e0	fn_006bb0e0	bands/006b0000.cpp	42149
+140	198	entities/client/Bitcasters/GUI/Viewport.pyc	Viewport._impl	ColourSequence	from	120	tp_new	0x67b3e0	entry	0x67b3e0	fn_0067b3e0	bands/00670000.cpp	43285	entry	0x67b3e0	fn_0067b3e0	bands/00670000.cpp	43285
+140	198	entities/client/Bitcasters/GUI/Viewport.pyc	Viewport._impl	ColourSequence	from	120	type	0xa128e0	data					data				
+141	55	entities/client/Bitcasters/GUI/Viewport.pyc	Viewport._impl	BigWorld.callback	W0	180	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+142	137	entities/client/Bitcasters/GUI/Viewport.pyc	Viewport.fit	BigWorld.screenSize	W0	42	method	0x44cfd0	entry	0x44cfd0	fn_0044cfd0	bands/00440000.cpp	57080	entry	0x44cfd0	fn_0044cfd0	bands/00440000.cpp	57080
+143	137	entities/client/Bitcasters/GUI/Viewport.pyc	Viewport._fixScrollRange	BigWorld.screenSize	W0	15	method	0x44cfd0	entry	0x44cfd0	fn_0044cfd0	bands/00440000.cpp	57080	entry	0x44cfd0	fn_0044cfd0	bands/00440000.cpp	57080
+144	137	entities/client/Bitcasters/GUI/Viewport.pyc	Viewport.GUIvsize	BigWorld.screenSize	W0	21	method	0x44cfd0	entry	0x44cfd0	fn_0044cfd0	bands/00440000.cpp	57080	entry	0x44cfd0	fn_0044cfd0	bands/00440000.cpp	57080
+145	187	entities/client/Bitcasters/GUI/Viewport.pyc	Viewport._setz	GUI.reSort	W0	105	method	0x69dd10	entry	0x69dd10	fn_0069dd10	bands/00690000.cpp	53251	entry	0x69dd10	fn_0069dd10	bands/00690000.cpp	53251
+146	179	entities/client/Bitcasters/GUI/Viewport.pyc	Viewport.connectBackgroundToParent	GUI.addRoot	W0	12	method	0x69dcf0	entry	0x69dcf0	fn_0069dcf0	bands/00690000.cpp	53209	entry	0x69dcf0	fn_0069dcf0	bands/00690000.cpp	53209
+147	180	entities/client/Bitcasters/GUI/Viewport.pyc	Viewport.removeBackgroundFromParent	GUI.delRoot	W0	12	method	0x69dd00	entry	0x69dd00	fn_0069dd00	bands/00690000.cpp	53230	entry	0x69dd00	fn_0069dd00	bands/00690000.cpp	53230
+148	194	entities/client/Bitcasters/Math.pyc	MatrixProduct	BWMath.MatrixProduct	reexport	67	tp_new	0x664f50	entry	0x664f50	fn_00664f50	bands/00660000.cpp	16483	entry	0x664f50	fn_00664f50	bands/00660000.cpp	16483
+148	194	entities/client/Bitcasters/Math.pyc	MatrixProduct	BWMath.MatrixProduct	reexport	67	type	0xa123a0	data					data				
+149	192	entities/client/Bitcasters/Math.pyc	Matrix.__init__	BWMath.Matrix	reexport	6	tp_new	0x669320	entry	0x669320	fn_00669320	bands/00660000.cpp	33504	entry	0x669320	fn_00669320	bands/00660000.cpp	33504
+149	192	entities/client/Bitcasters/Math.pyc	Matrix.__init__	BWMath.Matrix	reexport	6	type	0xa122e0	data					data				
+150	192	entities/client/Bitcasters/Math.pyc	Matrix.rotate	BWMath.Matrix	reexport	6	tp_new	0x669320	entry	0x669320	fn_00669320	bands/00660000.cpp	33504	entry	0x669320	fn_00669320	bands/00660000.cpp	33504
+150	192	entities/client/Bitcasters/Math.pyc	Matrix.rotate	BWMath.Matrix	reexport	6	type	0xa122e0	data					data				
+151	196	entities/client/Bitcasters/Math.pyc	Matrix.translate	BWMath.Vector3	reexport	24	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+151	196	entities/client/Bitcasters/Math.pyc	Matrix.translate	BWMath.Vector3	reexport	24	type	0xa135c8	data					data				
+152	192	entities/client/Bitcasters/Math.pyc	Matrix.scale	BWMath.Matrix	reexport	6	tp_new	0x669320	entry	0x669320	fn_00669320	bands/00660000.cpp	33504	entry	0x669320	fn_00669320	bands/00660000.cpp	33504
+152	192	entities/client/Bitcasters/Math.pyc	Matrix.scale	BWMath.Matrix	reexport	6	type	0xa122e0	data					data				
+153	192	entities/client/Bitcasters/Math.pyc	CameraMatrix	BWMath.Matrix	reexport	6	tp_new	0x669320	entry	0x669320	fn_00669320	bands/00660000.cpp	33504	entry	0x669320	fn_00669320	bands/00660000.cpp	33504
+153	192	entities/client/Bitcasters/Math.pyc	CameraMatrix	BWMath.Matrix	reexport	6	type	0xa122e0	data					data				
+154	192	entities/client/Bitcasters/Math.pyc	OrthogonalProjectionMatrix	BWMath.Matrix	reexport	6	tp_new	0x669320	entry	0x669320	fn_00669320	bands/00660000.cpp	33504	entry	0x669320	fn_00669320	bands/00660000.cpp	33504
+154	192	entities/client/Bitcasters/Math.pyc	OrthogonalProjectionMatrix	BWMath.Matrix	reexport	6	type	0xa122e0	data					data				
+155	192	entities/client/Bitcasters/Math.pyc	PerspectiveProjectionMatrix	BWMath.Matrix	reexport	6	tp_new	0x669320	entry	0x669320	fn_00669320	bands/00660000.cpp	33504	entry	0x669320	fn_00669320	bands/00660000.cpp	33504
+155	192	entities/client/Bitcasters/Math.pyc	PerspectiveProjectionMatrix	BWMath.Matrix	reexport	6	type	0xa122e0	data					data				
+156	192	entities/client/Bitcasters/Math.pyc	IdentityMatrix	BWMath.Matrix	reexport	6	tp_new	0x669320	entry	0x669320	fn_00669320	bands/00660000.cpp	33504	entry	0x669320	fn_00669320	bands/00660000.cpp	33504
+156	192	entities/client/Bitcasters/Math.pyc	IdentityMatrix	BWMath.Matrix	reexport	6	type	0xa122e0	data					data				
+157	192	entities/client/Bitcasters/Math.pyc	ZeroMatrix	BWMath.Matrix	reexport	6	tp_new	0x669320	entry	0x669320	fn_00669320	bands/00660000.cpp	33504	entry	0x669320	fn_00669320	bands/00660000.cpp	33504
+157	192	entities/client/Bitcasters/Math.pyc	ZeroMatrix	BWMath.Matrix	reexport	6	type	0xa122e0	data					data				
+158	196	entities/client/Bitcasters/Math.pyc	IVector	BWMath.Vector3	reexport	15	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+158	196	entities/client/Bitcasters/Math.pyc	IVector	BWMath.Vector3	reexport	15	type	0xa135c8	data					data				
+159	196	entities/client/Bitcasters/Math.pyc	JVector	BWMath.Vector3	reexport	15	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+159	196	entities/client/Bitcasters/Math.pyc	JVector	BWMath.Vector3	reexport	15	type	0xa135c8	data					data				
+160	196	entities/client/Bitcasters/Math.pyc	KVector	BWMath.Vector3	reexport	15	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+160	196	entities/client/Bitcasters/Math.pyc	KVector	BWMath.Vector3	reexport	15	type	0xa135c8	data					data				
+161	196	entities/client/Bitcasters/Math.pyc	ZeroVector	BWMath.Vector3	reexport	15	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+161	196	entities/client/Bitcasters/Math.pyc	ZeroVector	BWMath.Vector3	reexport	15	type	0xa135c8	data					data				
+162	231	entities/client/Bitcasters/ParticleEffect.pyc	ParticleEffect.__init__	Pixie.create	W0	13	method	0x7d7e00	entry	0x7d7e00	fn_007d7e00	bands/007d0000.cpp	29202	entry	0x7d7e00	fn_007d7e00	bands/007d0000.cpp	29202
+163	156	entities/client/Bitcasters/RepeatedTask.pyc	RepeatedTask._setActive	BigWorld.time	W0	56	method	0x44c450	entry	0x44c450	fn_0044c450	bands/00440000.cpp	54515	entry	0x44c450	fn_0044c450	bands/00440000.cpp	54515
+164	156	entities/client/Bitcasters/RepeatedTask.pyc	RepeatedTask.run	BigWorld.time	W0	28	method	0x44c450	entry	0x44c450	fn_0044c450	bands/00440000.cpp	54515	entry	0x44c450	fn_0044c450	bands/00440000.cpp	54515
+165	55	entities/client/Bitcasters/RepeatedTask.pyc	RepeatedTask.run	BigWorld.callback	W0	242	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+166	118	entities/client/Bitcasters/layers/ChatConsole.pyc	Layer.getFriendNames	BigWorld.player	W0	6	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+167	90	entities/client/Bitcasters/layers/ChatConsole.pyc	Layer._do_minimize	BigWorld.entities	W0		provider	0x48af10	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863
+168	90	entities/client/Bitcasters/layers/ChatConsole.pyc	Layer.receiveMessage	BigWorld.entities	W0		provider	0x48af10	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863
+169	118	entities/client/Bitcasters/layers/ChatConsole.pyc	Layer.receiveMessage	BigWorld.player	W0	40	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+170	118	entities/client/Bitcasters/layers/ChatConsole.pyc	Layer.receiveMessage	BigWorld.player	W0	275	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+171	187	entities/client/Bitcasters/layers/Factory.pyc	Layer.__init__	GUI.reSort	local_import	269	method	0x69dd10	entry	0x69dd10	fn_0069dd10	bands/00690000.cpp	53251	entry	0x69dd10	fn_0069dd10	bands/00690000.cpp	53251
+172	118	entities/client/Bitcasters/layers/PlayerStatus.pyc	Layer.postinit	BigWorld.player	W0	98	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+173	118	entities/client/Bitcasters/layers/PlayerStatus.pyc	Layer.update	BigWorld.player	W0	6	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+174	91	entities/client/Bitcasters/layers/PlayerStatus.pyc	Layer.updateEntity	BigWorld.entity	W0	15	method	0x44b190	entry	0x44b190	fn_0044b190	bands/00440000.cpp	50049	entry	0x44b190	fn_0044b190	bands/00440000.cpp	50049
+175	118	entities/client/Bitcasters/layers/inventory.pyc	Layer.postinit	BigWorld.player	W0	73	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+176	55	entities/client/Bitcasters/mode/CharCreation.pyc	CharCreation.__init__	BigWorld.callback	W0	15	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+177	118	entities/client/Bitcasters/mode/CharCreation.pyc	CharCreation.click_cancel	BigWorld.player	W0	6	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+178	118	entities/client/Bitcasters/mode/CharCreation.pyc	CharCreation.click_done	BigWorld.player	W0	51	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+179	55	entities/client/Bitcasters/mode/CharSelection.pyc	CharSelection.__init__	BigWorld.callback	W0	30	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+180	55	entities/client/Bitcasters/mode/CharSelection.pyc	CharSelection.__init__	BigWorld.callback	W0	348	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+181	55	entities/client/Bitcasters/mode/CharSelection.pyc	CharSelection._refresh_later	BigWorld.callback	W0	27	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+182	118	entities/client/Bitcasters/mode/CharSelection.pyc	CharSelection.click_delete_character	BigWorld.player	W0	39	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+183	118	entities/client/Bitcasters/mode/Inventory.pyc	Inventory.__init__	BigWorld.player	W0	164	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+184	118	entities/client/Bitcasters/mode/Inventory.pyc	Inventory.click_icon	BigWorld.player	W0	42	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+185	118	entities/client/Bitcasters/mode/Inventory.pyc	Inventory.click_shirt	BigWorld.player	W0	11	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+186	118	entities/client/Bitcasters/mode/Inventory.pyc	Inventory.click_exit	BigWorld.player	W0	27	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+187	76	entities/client/Bitcasters/mode/Inventory.pyc	Inventory.click_exit	BigWorld.dcursor	W0	39	method	0x81a310	entry	0x81a310	fn_0081a310	bands/00810000.cpp	40210	entry	0x81a310	fn_0081a310	bands/00810000.cpp	40212
+188	118	entities/client/Bitcasters/mode/Inventory.pyc	Inventory.updateInventory	BigWorld.player	W0	6	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+189	118	entities/client/Bitcasters/mode/Leaderboard.pyc	Leaderboard.__init__	BigWorld.player	W0	106	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+190	55	entities/client/Bitcasters/mode/Loading.pyc	Loading.setProgress	BigWorld.callback	W0	59	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+191	236	entities/client/Bitcasters/mode/Login.pyc	Login.__init__	ResMgr.openSection	W0	188	method	0x68eb80	entry	0x68eb80	fn_0068eb80	bands/00680000.cpp	55327	entry	0x68eb80	fn_0068eb80	bands/00680000.cpp	55327
+192	236	entities/client/Bitcasters/mode/Login.pyc	Login.click_done	ResMgr.openSection	W0	86	method	0x68eb80	entry	0x68eb80	fn_0068eb80	bands/00680000.cpp	55327	entry	0x68eb80	fn_0068eb80	bands/00680000.cpp	55327
+193	118	entities/client/Bitcasters/mode/Mode.pyc	Mode.__init__	__import__().player	dynamic_import	30	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+194	55	entities/client/Bitcasters/mode/Prelogin.pyc	Prelogin.click	BigWorld.callback	W0	61	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+195	118	entities/client/Bitcasters/mode/RaceMode.pyc	RaceMode.__init__	BigWorld.player	W0	323	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+196	90	entities/client/Bitcasters/mode/RaceMode.pyc	RaceMode.__init__	BigWorld.entities	W0		provider	0x48af10	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863
+197	118	entities/client/Bitcasters/mode/RaceMode.pyc	RaceMode.cleanup	BigWorld.player	W0	92	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+198	118	entities/client/Bitcasters/mode/RaceMode.pyc	RaceMode.cleanup	BigWorld.player	W0	107	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+199	118	entities/client/Bitcasters/mode/RaceMode.pyc	RaceMode.cleanup	BigWorld.player	W0	122	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+200	118	entities/client/Bitcasters/mode/RaceMode.pyc	RaceMode.cleanup	BigWorld.player	W0	137	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+201	236	entities/client/Bitcasters/mode/RaceMode.pyc	RaceMode.handle_main	ResMgr.openSection	W0	24	method	0x68eb80	entry	0x68eb80	fn_0068eb80	bands/00680000.cpp	55327	entry	0x68eb80	fn_0068eb80	bands/00680000.cpp	55327
+202	236	entities/client/Bitcasters/mode/RaceMode.pyc	RaceMode.handle_main	ResMgr.openSection	W0	320	method	0x68eb80	entry	0x68eb80	fn_0068eb80	bands/00680000.cpp	55327	entry	0x68eb80	fn_0068eb80	bands/00680000.cpp	55327
+203	118	entities/client/Bitcasters/mode/RaceMode.pyc	RaceMode.give_up	BigWorld.player	W0	16	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+204	90	entities/client/Bitcasters/mode/ShopMode.pyc	ShopMode.__init__	BigWorld.entities	W0		provider	0x48af10	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863
+205	90	entities/client/Bitcasters/mode/ShopMode.pyc	ShopMode.__init__	BigWorld.entities	W0		provider	0x48af10	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863
+206	90	entities/client/Bitcasters/mode/ShopMode.pyc	ShopMode.__init__	BigWorld.entities	W0		provider	0x48af10	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863
+207	118	entities/client/Bitcasters/mode/ShopMode.pyc	ShopMode.updateInventory	BigWorld.player	W0	6	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+208	118	entities/client/Bitcasters/mode/ShopMode.pyc	ShopMode.click_ok	BigWorld.player	W0	6	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+209	118	entities/client/Bitcasters/mode/Trading.pyc	Trading.__init__	BigWorld.player	W0	132	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+210	118	entities/client/Bitcasters/mode/Trading.pyc	Trading.component_click_accept_refuse	BigWorld.player	W0	29	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+211	118	entities/client/Bitcasters/mode/Trading.pyc	Trading.component_click_accept_refuse	BigWorld.player	W0	65	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+212	118	entities/client/Bitcasters/mode/Trading.pyc	Trading.component_click_accept_refuse	BigWorld.player	W0	80	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+213	118	entities/client/Bitcasters/mode/Trading.pyc	Trading.click_exit	BigWorld.player	W0	32	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+214	118	entities/client/Bitcasters/mode/Trading.pyc	Trading.click_icon	BigWorld.player	W0	6	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+215	118	entities/client/Bitcasters/mode/Trading.pyc	Trading.click_give	BigWorld.player	W0	6	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+216	118	entities/client/Bitcasters/mode/Trading.pyc	Trading.click_get	BigWorld.player	W0	6	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+217	55	entities/client/Bitcasters/mode/Trading.pyc	Trading.endTrade	BigWorld.callback	W0	63	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+218	118	entities/client/Bitcasters/mode/Trading.pyc	Trading.updateInventory	BigWorld.player	W0	54	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+219	118	entities/client/Bitcasters/mode/Trading.pyc	Trading.updateInventory	BigWorld.player	W0	78	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+220	118	entities/client/Bitcasters/mode/WorldMode.pyc	Target.send_message	BigWorld.player	W0	25	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+221	118	entities/client/Bitcasters/mode/WorldMode.pyc	Target.send_message	BigWorld.player	W0	68	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+222	118	entities/client/Bitcasters/mode/WorldMode.pyc	Target.send_message	BigWorld.player	W0	91	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+223	118	entities/client/Bitcasters/mode/WorldMode.pyc	Target.send_message	BigWorld.player	W0	122	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+224	118	entities/client/Bitcasters/mode/WorldMode.pyc	All_Friends.send_message	BigWorld.player	W0	6	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+225	118	entities/client/Bitcasters/mode/WorldMode.pyc	All_Friends.send_message	BigWorld.player	W0	34	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+226	118	entities/client/Bitcasters/mode/WorldMode.pyc	No_Target.send_message	BigWorld.player	W0	6	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+227	118	entities/client/Bitcasters/mode/WorldMode.pyc	No_Target.send_message	BigWorld.player	W0	37	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+228	118	entities/client/Bitcasters/mode/WorldMode.pyc	WorldMode.__init__	BigWorld.player	W0	183	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+229	118	entities/client/Bitcasters/mode/WorldMode.pyc	WorldMode.__init__	BigWorld.player	W0	195	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+230	55	entities/client/Bitcasters/mode/WorldMode.pyc	WorldMode.__init__	BigWorld.callback	W0	408	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+231	118	entities/client/Bitcasters/mode/WorldMode.pyc	WorldMode.__init__	BigWorld.player	W0	418	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+232	90	entities/client/Bitcasters/mode/WorldMode.pyc	WorldMode.line_text	BigWorld.entities	W0		provider	0x48af10	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863
+233	118	entities/client/Bitcasters/mode/WorldMode.pyc	WorldMode.click_gestures	BigWorld.player	W0	6	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+234	118	entities/client/Bitcasters/mode/WorldMode.pyc	WorldMode.click_menu_race	BigWorld.player	W0	15	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+235	118	entities/client/Bitcasters/mode/WorldMode.pyc	WorldMode.click_menu_broadcast	BigWorld.player	W0	6	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+236	118	entities/client/Bitcasters/mode/WorldMode.pyc	WorldMode.click_menu_trade	BigWorld.player	W0	15	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+237	118	entities/client/Bitcasters/mode/WorldMode.pyc	WorldMode.click_menu_add_friend.<lambda>	BigWorld.player	W0	6	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+238	118	entities/client/Bitcasters/mode/WorldMode.pyc	WorldMode.click_menu_remove_friend.<lambda>	BigWorld.player	W0	6	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+239	236	entities/client/Bitcasters/mode/WorldMode.pyc	WorldMode.handle_main	ResMgr.openSection	W0	24	method	0x68eb80	entry	0x68eb80	fn_0068eb80	bands/00680000.cpp	55327	entry	0x68eb80	fn_0068eb80	bands/00680000.cpp	55327
+240	236	entities/client/Bitcasters/mode/WorldMode.pyc	WorldMode.handle_main	ResMgr.openSection	W0	320	method	0x68eb80	entry	0x68eb80	fn_0068eb80	bands/00680000.cpp	55327	entry	0x68eb80	fn_0068eb80	bands/00680000.cpp	55327
+241	118	entities/client/Bitcasters/mode/WorldMode.pyc	WorldMode.set_selection	BigWorld.player	W0	54	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+242	55	entities/client/Bitcasters/mode/WorldMode.pyc	WorldMode.context_menu	BigWorld.callback	W0	164	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+243	154	entities/client/Bitcasters/mode/WorldMode.pyc	WorldMode.context_menu	BigWorld.target	W0	184	provider	0x46a8b0	entry	0x46a8b0	fn_0046a8b0	bands/00460000.cpp	41884	entry	0x46a8b0	fn_0046a8b0	bands/00460000.cpp	41884
+244	118	entities/client/Bitcasters/mode/WorldMode.pyc	WorldMode.cleanup	BigWorld.player	W0	31	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+245	186	entities/client/Bitcasters/mode/cursor.pyc	_cursor_impl._mouse	GUI.mcursor	W0	6	method	0x6bb0e0	entry	0x6bb0e0	fn_006bb0e0	bands/006b0000.cpp	42149	entry	0x6bb0e0	fn_006bb0e0	bands/006b0000.cpp	42149
+246	143	entities/client/Bitcasters/mode/cursor.pyc	_cursor_impl._mouse	BigWorld.setCursor	W0	48	method	0x422360	entry	0x422360	fn_00422360	bands/00420000.cpp	8763	entry	0x422360	fn_00422360	bands/00420000.cpp	8763
+247	143	entities/client/Bitcasters/mode/cursor.pyc	_cursor_impl._none	BigWorld.setCursor	W0	9	method	0x422360	entry	0x422360	fn_00422360	bands/00420000.cpp	8763	entry	0x422360	fn_00422360	bands/00420000.cpp	8763
+248	143	entities/client/Bitcasters/mode/cursor.pyc	_cursor_impl._direction	BigWorld.setCursor	W0	15	method	0x422360	entry	0x422360	fn_00422360	bands/00420000.cpp	8763	entry	0x422360	fn_00422360	bands/00420000.cpp	8763
+249	76	entities/client/Bitcasters/mode/cursor.pyc	_cursor_impl._direction	BigWorld.dcursor	W0	12	method	0x81a310	entry	0x81a310	fn_0081a310	bands/00810000.cpp	40210	entry	0x81a310	fn_0081a310	bands/00810000.cpp	40212
+250	186	entities/client/Bitcasters/mode/cursor.pyc	_cursor_impl._direction	GUI.mcursor	W0	28	method	0x6bb0e0	entry	0x6bb0e0	fn_006bb0e0	bands/006b0000.cpp	42149	entry	0x6bb0e0	fn_006bb0e0	bands/006b0000.cpp	42149
+251	118	entities/client/Bitcasters/mode/cursor.pyc	_cursor_impl._direction	BigWorld.player	W0	43	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+252	118	entities/client/Bitcasters/mode/handlers.pyc	changeClothes.__call__	BigWorld.player	W0	6	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+253	118	entities/client/Bitcasters/mode/handlers.pyc	transformBike	BigWorld.player	W0	6	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+254	118	entities/client/Bitcasters/mode/handlers.pyc	crystalhandler.__call__	BigWorld.player	W0	46	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+255	154	entities/client/Bitcasters/mode/handlers.pyc	usehandler	BigWorld.target	W0	9	provider	0x46a8b0	entry	0x46a8b0	fn_0046a8b0	bands/00460000.cpp	41884	entry	0x46a8b0	fn_0046a8b0	bands/00460000.cpp	41884
+256	118	entities/client/Bitcasters/mode/handlers.pyc	usehandler	BigWorld.player	W0	21	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+257	56	entities/client/Bitcasters/mode/handlers.pyc	toggleFreeCamera	BigWorld.camera	W0	35	method	0x464780	entry	0x464780	fn_00464780	bands/00460000.cpp	18547	entry	0x464780	fn_00464780	bands/00460000.cpp	18547
+258	56	entities/client/Bitcasters/mode/handlers.pyc	toggleFreeCamera	BigWorld.camera	W0	52	method	0x464780	entry	0x464780	fn_00464780	bands/00460000.cpp	18547	entry	0x464780	fn_00464780	bands/00460000.cpp	18547
+259	56	entities/client/Bitcasters/mode/handlers.pyc	toggleFreeCamera	BigWorld.camera	W0	69	method	0x464780	entry	0x464780	fn_00464780	bands/00460000.cpp	18547	entry	0x464780	fn_00464780	bands/00460000.cpp	18547
+260	56	entities/client/Bitcasters/mode/handlers.pyc	toggleFreeCamera	BigWorld.camera	W0	89	method	0x464780	entry	0x464780	fn_00464780	bands/00460000.cpp	18547	entry	0x464780	fn_00464780	bands/00460000.cpp	18547
+261	16	entities/client/Bitcasters/mode/handlers.pyc	toggleFreeCamera	BigWorld.FreeCamera	W0	101	tp_new	0x827450	entry	0x827450	fn_00827450	bands/00820000.cpp	25672	entry	0x827450	fn_00827450	bands/00820000.cpp	25672
+261	16	entities/client/Bitcasters/mode/handlers.pyc	toggleFreeCamera	BigWorld.FreeCamera	W0	101	type	0xa53df8	data					data				
+262	56	entities/client/Bitcasters/mode/handlers.pyc	toggleFreeCamera	BigWorld.camera	W0	119	method	0x464780	entry	0x464780	fn_00464780	bands/00460000.cpp	18547	entry	0x464780	fn_00464780	bands/00460000.cpp	18547
+263	56	entities/client/Bitcasters/mode/handlers.pyc	toggleFreeCamera	BigWorld.camera	W0	138	method	0x464780	entry	0x464780	fn_00464780	bands/00460000.cpp	18547	entry	0x464780	fn_00464780	bands/00460000.cpp	18547
+264	118	entities/client/Bitcasters/mode/handlers.pyc	exitbikehandler	BigWorld.player	W0	24	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+265	118	entities/client/Bitcasters/mode/handlers.pyc	toggleTurboMode	BigWorld.player	W0	24	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+266	118	entities/client/Bitcasters/mode/handlers.pyc	toggleRideInstabike	BigWorld.player	W0	24	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+267	118	entities/client/Bitcasters/mode/handlers.pyc	teleportToSafeStartingPos	BigWorld.player	W0	34	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+268	118	entities/client/Bitcasters/mode/handlers.pyc	teleportToSafeStartingPos	BigWorld.player	W0	60	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+269	12	entities/client/Blank.pyc	<module>	BigWorld.Entity	W0		type	0xa0e808	data					data				
+270	12	entities/client/Blank.pyc	Blank.__init__	BigWorld.Entity	W0		type	0xa0e808	data					data				
+271	56	entities/client/Cameras.pyc	_setCamera	BigWorld.camera	W0	9	method	0x464780	entry	0x464780	fn_00464780	bands/00460000.cpp	18547	entry	0x464780	fn_00464780	bands/00460000.cpp	18547
+272	154	entities/client/Cameras.pyc	_setCamera	BigWorld.target	W0		provider	0x46a8b0	entry	0x46a8b0	fn_0046a8b0	bands/00460000.cpp	41884	entry	0x46a8b0	fn_0046a8b0	bands/00460000.cpp	41884
+273	121	entities/client/Cameras.pyc	AimCursorCameraTo	BigWorld.projection	W0	6	method	0x4627a0	entry	0x4627a0	fn_004627a0	bands/00460000.cpp	10767	entry	0x4627a0	fn_004627a0	bands/00460000.cpp	10767
+274	9	entities/client/Cameras.pyc	AimCursorCameraTo	BigWorld.CursorCamera	W0	28	tp_new	0x8259b0	entry	0x8259b0	fn_008259b0	bands/00820000.cpp	19648	entry	0x8259b0	fn_008259b0	bands/00820000.cpp	19648
+274	9	entities/client/Cameras.pyc	AimCursorCameraTo	BigWorld.CursorCamera	W0	28	type	0xa53d00	data					data				
+275	55	entities/client/Cameras.pyc	AimCursorCameraTo	BigWorld.callback	W0	199	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+276	121	entities/client/Cameras.pyc	AimCursorCameraAt	BigWorld.projection	W0	6	method	0x4627a0	entry	0x4627a0	fn_004627a0	bands/00460000.cpp	10767	entry	0x4627a0	fn_004627a0	bands/00460000.cpp	10767
+277	9	entities/client/Cameras.pyc	AimCursorCameraAt	BigWorld.CursorCamera	W0	28	tp_new	0x8259b0	entry	0x8259b0	fn_008259b0	bands/00820000.cpp	19648	entry	0x8259b0	fn_008259b0	bands/00820000.cpp	19648
+277	9	entities/client/Cameras.pyc	AimCursorCameraAt	BigWorld.CursorCamera	W0	28	type	0xa53d00	data					data				
+278	76	entities/client/Cameras.pyc	AimCursorCameraAt	BigWorld.dcursor	W0	40	method	0x81a310	entry	0x81a310	fn_0081a310	bands/00810000.cpp	40210	entry	0x81a310	fn_0081a310	bands/00810000.cpp	40212
+279	121	entities/client/Cameras.pyc	AimFlexiCamAt	BigWorld.projection	W0	6	method	0x4627a0	entry	0x4627a0	fn_004627a0	bands/00460000.cpp	10767	entry	0x4627a0	fn_004627a0	bands/00460000.cpp	10767
+280	14	entities/client/Cameras.pyc	AimFlexiCamAt	BigWorld.FlexiCam	W0	28	tp_new	0x822e00	entry	0x822e00	fn_00822e00	bands/00820000.cpp	10527	entry	0x822e00	fn_00822e00	bands/00820000.cpp	10527
+280	14	entities/client/Cameras.pyc	AimFlexiCamAt	BigWorld.FlexiCam	W0	28	type	0xa53c38	data					data				
+281	55	entities/client/Cameras.pyc	AimFlexiCamAt	BigWorld.callback	W0	70	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+282	121	entities/client/Cameras.pyc	AimInventoryCameraAt	BigWorld.projection	W0	82	method	0x4627a0	entry	0x4627a0	fn_004627a0	bands/00460000.cpp	10767	entry	0x4627a0	fn_004627a0	bands/00460000.cpp	10767
+283	9	entities/client/Cameras.pyc	AimInventoryCameraAt	BigWorld.CursorCamera	W0	104	tp_new	0x8259b0	entry	0x8259b0	fn_008259b0	bands/00820000.cpp	19648	entry	0x8259b0	fn_008259b0	bands/00820000.cpp	19648
+283	9	entities/client/Cameras.pyc	AimInventoryCameraAt	BigWorld.CursorCamera	W0	104	type	0xa53d00	data					data				
+284	118	entities/client/Cameras.pyc	AimInventoryCameraAt	BigWorld.player	W0	116	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+285	196	entities/client/Cameras.pyc	AimInventoryCameraAt	Vector3	from	153	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+285	196	entities/client/Cameras.pyc	AimInventoryCameraAt	Vector3	from	153	type	0xa135c8	data					data				
+286	118	entities/client/Cameras.pyc	AimInventoryCameraAt	BigWorld.player	W0	165	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+287	192	entities/client/Cameras.pyc	AimInventoryCameraAt	Math.Matrix	W0	192	tp_new	0x669320	entry	0x669320	fn_00669320	bands/00660000.cpp	33504	entry	0x669320	fn_00669320	bands/00660000.cpp	33504
+287	192	entities/client/Cameras.pyc	AimInventoryCameraAt	Math.Matrix	W0	192	type	0xa122e0	data					data				
+288	196	entities/client/Cameras.pyc	AimInventoryCameraAt	Vector3	from	224	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+288	196	entities/client/Cameras.pyc	AimInventoryCameraAt	Vector3	from	224	type	0xa135c8	data					data				
+289	71	entities/client/CharCreationScene.pyc	CharCreationScene.setViewer	BigWorld.controlEntity	W0	63	method	0x49a3d0	entry	0x49a3d0	fn_0049a3d0	bands/00490000.cpp	42074	entry	0x49a3d0	fn_0049a3d0	bands/00490000.cpp	42074
+290	196	entities/client/CharCreationScene.pyc	CharCreationScene.aim	Vector3	from	38	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+290	196	entities/client/CharCreationScene.pyc	CharCreationScene.aim	Vector3	from	38	type	0xa135c8	data					data				
+291	196	entities/client/CharCreationScene.pyc	CharCreationScene.aim	Vector3	from	66	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+291	196	entities/client/CharCreationScene.pyc	CharCreationScene.aim	Vector3	from	66	type	0xa135c8	data					data				
+292	196	entities/client/CharCreationScene.pyc	CharCreationScene.aim	Vector3	from	62	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+292	196	entities/client/CharCreationScene.pyc	CharCreationScene.aim	Vector3	from	62	type	0xa135c8	data					data				
+293	196	entities/client/CharCreationScene.pyc	CharCreationScene.aim	Vector3	from	84	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+293	196	entities/client/CharCreationScene.pyc	CharCreationScene.aim	Vector3	from	84	type	0xa135c8	data					data				
+294	73	entities/client/ConnectionManager.pyc	ConnectionManager.__init__	BigWorld.createSpace	W0	56	method	0x4512c0	entry	0x4512c0	fn_004512c0	bands/00450000.cpp	6142	entry	0x4512c0	fn_004512c0	bands/00450000.cpp	6142
+295	122	entities/client/ConnectionManager.pyc	ConnectionManager.handleConnectionResponse	BigWorld.quit	W0		method	0x4205e0	entry	0x4205e0	fn_004205e0	bands/00420000.cpp	2228	entry	0x4205e0	fn_004205e0	bands/00420000.cpp	2228
+296	122	entities/client/ConnectionManager.pyc	ConnectionManager.handleConnectionResponse	BigWorld.quit	W0		method	0x4205e0	entry	0x4205e0	fn_004205e0	bands/00420000.cpp	2228	entry	0x4205e0	fn_004205e0	bands/00420000.cpp	2228
+297	122	entities/client/ConnectionManager.pyc	ConnectionManager.handleConnectionResponse	BigWorld.quit	W0		method	0x4205e0	entry	0x4205e0	fn_004205e0	bands/00420000.cpp	2228	entry	0x4205e0	fn_004205e0	bands/00420000.cpp	2228
+298	87	entities/client/ConnectionManager.pyc	ConnectionManager.restartLogin	BigWorld.disconnect	W0	20	method	0x43f310	entry	0x43f310	fn_0043f310	bands/00430000.cpp	57780	entry	0x43f310	fn_0043f310	bands/00430000.cpp	57780
+299	56	entities/client/ConnectionManager.pyc	ConnectionManager.connectToBigWorld	BigWorld.camera	W0	30	method	0x464780	entry	0x464780	fn_00464780	bands/00460000.cpp	18547	entry	0x464780	fn_00464780	bands/00460000.cpp	18547
+300	55	entities/client/ConnectionManager.pyc	ConnectionManager.connectToBigWorld	BigWorld.callback	W0	72	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+301	69	entities/client/ConnectionManager.pyc	ConnectionManager.connectToBigWorld.<lambda>	BigWorld.connect	W0	21	method	0x43f0d0	entry	0x43f0d0	fn_0043f0d0	bands/00430000.cpp	57267	entry	0x43f0d0	fn_0043f0d0	bands/00430000.cpp	57267
+302	90	entities/client/ConnectionManager.pyc	ConnectionManager.makeScene	BigWorld.entities	W0		provider	0x48af10	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863
+303	118	entities/client/ConnectionManager.pyc	ConnectionManager.transmit	BigWorld.player	W0	39	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+304	12	entities/client/Console.pyc	<module>	BigWorld.Entity	W0		type	0xa0e808	data					data				
+305	12	entities/client/Console.pyc	Console.__init__	BigWorld.Entity	W0		type	0xa0e808	data					data				
+306	20	entities/client/Console.pyc	Console.set_itemType	BigWorld.Model	W0	60	tp_new	0x530d30	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769
+306	20	entities/client/Console.pyc	Console.set_itemType	BigWorld.Model	W0	60	type	0xa0f7b0	data					data				
+307	11	entities/client/Console.pyc	Console.set_itemType	BigWorld.DumbFilter	W0	138	tp_new	0x4a2130	entry	0x4a2130	fn_004a2130	bands/004a0000.cpp	8893	entry	0x4a2130	fn_004a2130	bands/004a0000.cpp	8893
+307	11	entities/client/Console.pyc	Console.set_itemType	BigWorld.DumbFilter	W0	138	type	0xa0eba0	data					data				
+308	4	entities/client/DummyPhysics.pyc	DummyPhysics	BigWorld.AvatarDropFilter	W0		tp_new	0x4a7db0	entry	0x4a7db0	fn_004a7db0	bands/004a0000.cpp	34254	entry	0x4a7db0	fn_004a7db0	bands/004a0000.cpp	34254
+308	4	entities/client/DummyPhysics.pyc	DummyPhysics	BigWorld.AvatarDropFilter	W0		type	0xa0ed30	data					data				
+309	20	entities/client/Guard.pyc	Guard.enterWorld	BigWorld.Model	W0	9	tp_new	0x530d30	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769
+309	20	entities/client/Guard.pyc	Guard.enterWorld	BigWorld.Model	W0	9	type	0xa0f7b0	data					data				
+310	5	entities/client/Guard.pyc	Guard.enterWorld	BigWorld.AvatarFilter	W0	58	tp_new	0x4a7da0	entry	0x4a7da0	fn_004a7da0	bands/004a0000.cpp	34233	entry	0x4a7da0	fn_004a7da0	bands/004a0000.cpp	34233
+310	5	entities/client/Guard.pyc	Guard.enterWorld	BigWorld.AvatarFilter	W0	58	type	0xa0ec60	data					data				
+311	108	entities/client/KeyHandler.pyc	KeyHandler.handleKeyEvent	BigWorld.keyToString	W0	83	method	0x652140	entry	0x652140	fn_00652140	bands/00650000.cpp	9265	entry	0x652140	fn_00652140	bands/00650000.cpp	9267
+312	108	entities/client/KeyHandler.pyc	KeyHandler.getdoc	BigWorld.keyToString	W0	87	method	0x652140	entry	0x652140	fn_00652140	bands/00650000.cpp	9265	entry	0x652140	fn_00652140	bands/00650000.cpp	9267
+313	108	entities/client/KeyHandler.pyc	KeyHandler.getdoc	BigWorld.keyToString	W0	435	method	0x652140	entry	0x652140	fn_00652140	bands/00650000.cpp	9265	entry	0x652140	fn_00652140	bands/00650000.cpp	9267
+314	150	entities/client/LoadScreenController.pyc	LoadScreenController.check	BigWorld.spaceLoadStatus	W0	9	method	0x44eaa0	entry	0x44eaa0	fn_0044eaa0	bands/00440000.cpp	63878	entry	0x44eaa0	fn_0044eaa0	bands/00440000.cpp	63878
+315	156	entities/client/NetInfo.pyc	showNetInfo	BigWorld.time	W0	9	method	0x44c450	entry	0x44c450	fn_0044c450	bands/00440000.cpp	54515	entry	0x44c450	fn_0044c450	bands/00440000.cpp	54515
+316	18	entities/client/NetInfo.pyc	showNetInfo	BigWorld.LatencyInfo	W0	27	tp_new	0x43e1b0	entry	0x43e1b0	fn_0043e1b0	bands/00430000.cpp	53667	entry	0x43e1b0	fn_0043e1b0	bands/00430000.cpp	53667
+316	18	entities/client/NetInfo.pyc	showNetInfo	BigWorld.LatencyInfo	W0	27	type	0xa0d4b0	data					data				
+317	142	entities/client/NetInfo.pyc	initShowNetInfo	BigWorld.serverTime	W0	30	method	0x44cb70	entry	0x44cb70	fn_0044cb70	bands/00440000.cpp	56168	entry	0x44cb70	fn_0044cb70	bands/00440000.cpp	56168
+318	156	entities/client/NetInfo.pyc	initShowNetInfo	BigWorld.time	W0	48	method	0x44c450	entry	0x44c450	fn_0044c450	bands/00440000.cpp	54515	entry	0x44c450	fn_0044c450	bands/00440000.cpp	54515
+319	55	entities/client/NetInfo.pyc	spawnShowNetInfo	BigWorld.callback	W0	31	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+320	118	entities/client/Physics.pyc	attach	BigWorld.player	W0	77	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+321	5	entities/client/Physics.pyc	attach	BigWorld.AvatarFilter	W0	112	tp_new	0x4a7da0	entry	0x4a7da0	fn_004a7da0	bands/004a0000.cpp	34233	entry	0x4a7da0	fn_004a7da0	bands/004a0000.cpp	34233
+321	5	entities/client/Physics.pyc	attach	BigWorld.AvatarFilter	W0	112	type	0xa0ec60	data					data				
+322	26	entities/client/PlanePhysics.pyc	PlanePhysics	BigWorld.PlayerAvatarFilter	W0		tp_new	0x4a1a20	entry	0x4a1a20	fn_004a1a20	bands/004a0000.cpp	7206	entry	0x4a1a20	fn_004a1a20	bands/004a0000.cpp	7206
+322	26	entities/client/PlanePhysics.pyc	PlanePhysics	BigWorld.PlayerAvatarFilter	W0		type	0xa0edf0	data					data				
+323	118	entities/client/RaceInfo.pyc	_debug_player_class	BigWorld.player	W0	9	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+324	73	entities/client/RaceInfo.pyc	_spawnAvatarInNewSpace	BigWorld.createSpace	W0	15	method	0x4512c0	entry	0x4512c0	fn_004512c0	bands/00450000.cpp	6142	entry	0x4512c0	fn_004512c0	bands/00450000.cpp	6142
+325	49	entities/client/RaceInfo.pyc	_spawnAvatarInNewSpace	BigWorld.addSpaceGeometryMapping	W0	52	method	0x44e510	entry	0x44e510	fn_0044e510	bands/00440000.cpp	62501	entry	0x44e510	fn_0044e510	bands/00440000.cpp	62501
+326	72	entities/client/RaceInfo.pyc	_spawnAvatarInNewSpace	BigWorld.createEntity	W0	228	method	0x44b560	entry	0x44b560	fn_0044b560	bands/00440000.cpp	50922	entry	0x44b560	fn_0044b560	bands/00440000.cpp	50922
+327	118	entities/client/RaceInfo.pyc	_spawnAvatarInNewSpace	BigWorld.player	W0	329	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+328	90	entities/client/RaceInfo.pyc	_spawnAvatarInNewSpace	BigWorld.entities	W0		provider	0x48af10	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863
+329	71	entities/client/RaceInfo.pyc	_spawnAvatarInNewSpace	BigWorld.controlEntity	W0	397	method	0x49a3d0	entry	0x49a3d0	fn_0049a3d0	bands/00490000.cpp	42074	entry	0x49a3d0	fn_0049a3d0	bands/00490000.cpp	42074
+330	118	entities/client/RaceInfo.pyc	_spawnAvatarInNewSpace	BigWorld.player	W0	391	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+331	118	entities/client/RaceInfo.pyc	_spawnAvatarInNewSpace	BigWorld.player	W0	449	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+332	196	entities/client/RaceInfo.pyc	RaceInfo._setup	Vector3	from	52	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+332	196	entities/client/RaceInfo.pyc	RaceInfo._setup	Vector3	from	52	type	0xa135c8	data					data				
+333	196	entities/client/RaceInfo.pyc	RaceInfo._setup	Vector3	from	73	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+333	196	entities/client/RaceInfo.pyc	RaceInfo._setup	Vector3	from	73	type	0xa135c8	data					data				
+334	196	entities/client/RaceInfo.pyc	RaceInfo._setup	Vector3	from	94	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+334	196	entities/client/RaceInfo.pyc	RaceInfo._setup	Vector3	from	94	type	0xa135c8	data					data				
+335	196	entities/client/RaceInfo.pyc	RaceInfo._setup	Vector3	from	109	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+335	196	entities/client/RaceInfo.pyc	RaceInfo._setup	Vector3	from	109	type	0xa135c8	data					data				
+336	196	entities/client/RaceInfo.pyc	RaceInfo._setup	Vector3	from	124	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+336	196	entities/client/RaceInfo.pyc	RaceInfo._setup	Vector3	from	124	type	0xa135c8	data					data				
+337	196	entities/client/RaceInfo.pyc	RaceInfo._setup	Vector3	from	161	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+337	196	entities/client/RaceInfo.pyc	RaceInfo._setup	Vector3	from	161	type	0xa135c8	data					data				
+338	196	entities/client/RaceInfo.pyc	RaceInfo._setup	Vector3	from	182	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+338	196	entities/client/RaceInfo.pyc	RaceInfo._setup	Vector3	from	182	type	0xa135c8	data					data				
+339	196	entities/client/RaceInfo.pyc	RaceInfo._setup	Vector3	from	203	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+339	196	entities/client/RaceInfo.pyc	RaceInfo._setup	Vector3	from	203	type	0xa135c8	data					data				
+340	196	entities/client/RaceInfo.pyc	RaceInfo._setup	Vector3	from	218	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+340	196	entities/client/RaceInfo.pyc	RaceInfo._setup	Vector3	from	218	type	0xa135c8	data					data				
+341	196	entities/client/RaceInfo.pyc	RaceInfo._setup	Vector3	from	233	tp_new	0x660ef0	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899	entry	0x660ef0	fn_00660ef0	bands/00660000.cpp	3899
+341	196	entities/client/RaceInfo.pyc	RaceInfo._setup	Vector3	from	233	type	0xa135c8	data					data				
+342	118	entities/client/RaceInfo.pyc	RaceInfo.beginHeadToHead	BigWorld.player	W0	26	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+343	118	entities/client/RaceInfo.pyc	RaceInfo.beginHeadToHead	BigWorld.player	W0	44	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+344	118	entities/client/RaceInfo.pyc	RaceInfo.beginSolo	BigWorld.player	W0	16	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+345	118	entities/client/RaceInfo.pyc	RaceInfo.beginSolo	BigWorld.player	W0	541	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+346	118	entities/client/RaceInfo.pyc	RaceInfo.acknowledge	BigWorld.player	W0	21	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+347	90	entities/client/RaceInfo.pyc	RaceInfo.acknowledge	BigWorld.entities	W0		provider	0x48af10	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863
+348	118	entities/client/RaceInfo.pyc	RaceInfo.prepare	BigWorld.player	W0	6	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+349	118	entities/client/RaceInfo.pyc	RaceInfo.begin	BigWorld.player	W0	16	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+350	76	entities/client/RaceInfo.pyc	RaceInfo.begin	BigWorld.dcursor	W0	37	method	0x81a310	entry	0x81a310	fn_0081a310	bands/00810000.cpp	40210	entry	0x81a310	fn_0081a310	bands/00810000.cpp	40212
+351	55	entities/client/RaceInfo.pyc	RaceInfo.begin	BigWorld.callback	W0	164	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+352	118	entities/client/RaceInfo.pyc	RaceInfo.showRace	BigWorld.player	W0	50	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+353	55	entities/client/RaceInfo.pyc	RaceInfo.showRace	BigWorld.callback	W0	99	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+354	156	entities/client/RaceInfo.pyc	RaceInfo.startCountdown	BigWorld.time	W0	11	method	0x44c450	entry	0x44c450	fn_0044c450	bands/00440000.cpp	54515	entry	0x44c450	fn_0044c450	bands/00440000.cpp	54515
+355	156	entities/client/RaceInfo.pyc	RaceInfo.countdown	BigWorld.time	W0	54	method	0x44c450	entry	0x44c450	fn_0044c450	bands/00440000.cpp	54515	entry	0x44c450	fn_0044c450	bands/00440000.cpp	54515
+356	90	entities/client/RaceInfo.pyc	RaceInfo.countdown	BigWorld.entities	W0		provider	0x48af10	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863	entry	0x48af10	fn_0048af10	bands/00480000.cpp	43863
+357	47	entities/client/RaceInfo.pyc	RaceInfo.countdown	BigWorld.addPot	W0	318	method	0x491a50	entry	0x491a50	fn_00491a50	bands/00490000.cpp	8030	entry	0x491a50	fn_00491a50	bands/00490000.cpp	8030
+358	118	entities/client/RaceInfo.pyc	RaceInfo.hitPot	BigWorld.player	W0	226	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+359	156	entities/client/RaceInfo.pyc	RaceInfo.doneRace	BigWorld.time	W0	190	method	0x44c450	entry	0x44c450	fn_0044c450	bands/00440000.cpp	54515	entry	0x44c450	fn_0044c450	bands/00440000.cpp	54515
+360	55	entities/client/RaceInfo.pyc	RaceInfo.doneRace	BigWorld.callback	W0	483	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+361	55	entities/client/RaceInfo.pyc	RaceInfo.doneRace	BigWorld.callback	W0	506	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+362	118	entities/client/RaceInfo.pyc	RaceInfo.showResultsScreen	BigWorld.player	W0	9	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+363	82	entities/client/RaceInfo.pyc	RaceInfo.showResultsScreen	BigWorld.delPot	W0	62	method	0x491260	entry	0x491260	fn_00491260	bands/00490000.cpp	5774	entry	0x491260	fn_00491260	bands/00490000.cpp	5774
+364	118	entities/client/RaceInfo.pyc	RaceInfo.showResultsScreen	BigWorld.player	W0	473	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+365	55	entities/client/RaceInfo.pyc	RaceInfo.showResultsScreen	BigWorld.callback	W0	532	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+366	118	entities/client/RaceInfo.pyc	RaceInfo.cleanup	BigWorld.player	W0	6	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+367	118	entities/client/RaceInfo.pyc	RaceInfo.cleanup	BigWorld.player	W0	25	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+368	82	entities/client/RaceInfo.pyc	RaceInfo.cleanup	BigWorld.delPot	W0	81	method	0x491260	entry	0x491260	fn_00491260	bands/00490000.cpp	5774	entry	0x491260	fn_00491260	bands/00490000.cpp	5774
+369	118	entities/client/RaceInfo.pyc	RaceInfo.postcleanup	BigWorld.player	W0	6	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+370	76	entities/client/RaceInfo.pyc	RaceInfo.postcleanup	BigWorld.dcursor	W0	30	method	0x81a310	entry	0x81a310	fn_0081a310	bands/00810000.cpp	40210	entry	0x81a310	fn_0081a310	bands/00810000.cpp	40212
+371	76	entities/client/RaceInfo.pyc	RaceInfo.postcleanup	BigWorld.dcursor	W0	52	method	0x81a310	entry	0x81a310	fn_0081a310	bands/00810000.cpp	40210	entry	0x81a310	fn_0081a310	bands/00810000.cpp	40212
+372	118	entities/client/RaceInfo.pyc	RaceInfo.postcleanup	BigWorld.player	W0	74	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+373	55	entities/client/RaceInfo.pyc	RaceInfo.postcleanup	BigWorld.callback	W0	111	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+374	118	entities/client/RaceInfo.pyc	RaceInfo.restorePlayerAndExit	BigWorld.player	W0	16	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+375	118	entities/client/RaceInfo.pyc	RaceInfo.restorePlayerAndExit	BigWorld.player	W0	269	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+376	12	entities/client/Race_Boost.pyc	<module>	BigWorld.Entity	W0		type	0xa0e808	data					data				
+377	12	entities/client/Race_Boost.pyc	Race_Boost.__init__	BigWorld.Entity	W0		type	0xa0e808	data					data				
+378	20	entities/client/Race_Boost.pyc	Race_Boost.set_boostType	BigWorld.Model	W0	60	tp_new	0x530d30	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769
+378	20	entities/client/Race_Boost.pyc	Race_Boost.set_boostType	BigWorld.Model	W0	60	type	0xa0f7b0	data					data				
+379	11	entities/client/Race_Boost.pyc	Race_Boost.set_boostType	BigWorld.DumbFilter	W0	252	tp_new	0x4a2130	entry	0x4a2130	fn_004a2130	bands/004a0000.cpp	8893	entry	0x4a2130	fn_004a2130	bands/004a0000.cpp	8893
+379	11	entities/client/Race_Boost.pyc	Race_Boost.set_boostType	BigWorld.DumbFilter	W0	252	type	0xa0eba0	data					data				
+380	20	entities/client/Race_Boost.pyc	Race_Boost.enterWorld	BigWorld.Model	W0	39	tp_new	0x530d30	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769
+380	20	entities/client/Race_Boost.pyc	Race_Boost.enterWorld	BigWorld.Model	W0	39	type	0xa0f7b0	data					data				
+381	47	entities/client/Race_Boost.pyc	Race_Boost.registerRaceItemTrigger	BigWorld.addPot	W0	58	method	0x491a50	entry	0x491a50	fn_00491a50	bands/00490000.cpp	8030	entry	0x491a50	fn_00491a50	bands/00490000.cpp	8030
+382	47	entities/client/Race_Boost.pyc	Race_Boost.registerRaceItemTrigger	BigWorld.addPot	W0	139	method	0x491a50	entry	0x491a50	fn_00491a50	bands/00490000.cpp	8030	entry	0x491a50	fn_00491a50	bands/00490000.cpp	8030
+383	82	entities/client/Race_Boost.pyc	Race_Boost.unregisterRaceItemTrigger	BigWorld.delPot	W0	12	method	0x491260	entry	0x491260	fn_00491260	bands/00490000.cpp	5774	entry	0x491260	fn_00491260	bands/00490000.cpp	5774
+384	118	entities/client/Race_Boost.pyc	Race_Boost.hitItemPot	BigWorld.player	W0	59	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+385	118	entities/client/Race_Boost.pyc	Race_Boost.hitItemPot	BigWorld.player	W0	228	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+386	118	entities/client/Race_Boost.pyc	Race_Boost.hitItemPot	BigWorld.player	W0	250	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+387	12	entities/client/Race_Crystal.pyc	<module>	BigWorld.Entity	W0		type	0xa0e808	data					data				
+388	12	entities/client/Race_Crystal.pyc	Race_Crystal.__init__	BigWorld.Entity	W0		type	0xa0e808	data					data				
+389	20	entities/client/Race_Crystal.pyc	Race_Crystal.set_itemType	BigWorld.Model	W0	60	tp_new	0x530d30	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769
+389	20	entities/client/Race_Crystal.pyc	Race_Crystal.set_itemType	BigWorld.Model	W0	60	type	0xa0f7b0	data					data				
+390	20	entities/client/Race_Crystal.pyc	Race_Crystal.set_itemType	BigWorld.Model	W0	223	tp_new	0x530d30	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769
+390	20	entities/client/Race_Crystal.pyc	Race_Crystal.set_itemType	BigWorld.Model	W0	223	type	0xa0f7b0	data					data				
+391	11	entities/client/Race_Crystal.pyc	Race_Crystal.set_itemType	BigWorld.DumbFilter	W0	384	tp_new	0x4a2130	entry	0x4a2130	fn_004a2130	bands/004a0000.cpp	8893	entry	0x4a2130	fn_004a2130	bands/004a0000.cpp	8893
+391	11	entities/client/Race_Crystal.pyc	Race_Crystal.set_itemType	BigWorld.DumbFilter	W0	384	type	0xa0eba0	data					data				
+392	47	entities/client/Race_Crystal.pyc	Race_Crystal.enterWorld	BigWorld.addPot	W0	34	method	0x491a50	entry	0x491a50	fn_00491a50	bands/00490000.cpp	8030	entry	0x491a50	fn_00491a50	bands/00490000.cpp	8030
+393	82	entities/client/Race_Crystal.pyc	Race_Crystal.leaveWorld	BigWorld.delPot	W0	21	method	0x491260	entry	0x491260	fn_00491260	bands/00490000.cpp	5774	entry	0x491260	fn_00491260	bands/00490000.cpp	5774
+394	118	entities/client/Race_Crystal.pyc	Race_Crystal.collectedBy	BigWorld.player	W0	9	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+395	118	entities/client/Race_Crystal.pyc	Race_Crystal.hitItemPot	BigWorld.player	W0	69	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+396	55	entities/client/Race_Crystal.pyc	Race_Crystal.hitItemPot	BigWorld.callback	W0	113	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+397	118	entities/client/Race_Crystal.pyc	Race_Crystal.hitItemPot	BigWorld.player	W0	153	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+398	20	entities/client/Race_Crystal.pyc	Race_Crystal.animateCollection	BigWorld.Model	W0	103	tp_new	0x530d30	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769
+398	20	entities/client/Race_Crystal.pyc	Race_Crystal.animateCollection	BigWorld.Model	W0	103	type	0xa0f7b0	data					data				
+399	231	entities/client/Race_Crystal.pyc	Race_Crystal.animateCollection	Pixie.create	W0	267	method	0x7d7e00	entry	0x7d7e00	fn_007d7e00	bands/007d0000.cpp	29202	entry	0x7d7e00	fn_007d7e00	bands/007d0000.cpp	29202
+400	55	entities/client/Race_Crystal.pyc	Race_Crystal.animateCollection	BigWorld.callback	W0	291	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+401	55	entities/client/Race_Crystal.pyc	Race_Crystal.animateCollection	BigWorld.callback	W0	317	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+402	236	entities/client/Sound.pyc	InitSound	ResMgr.openSection	W0	9	method	0x68eb80	entry	0x68eb80	fn_0068eb80	bands/00680000.cpp	55327	entry	0x68eb80	fn_0068eb80	bands/00680000.cpp	55327
+403	236	entities/client/Sound.pyc	TurnSound	ResMgr.openSection	W0	15	method	0x68eb80	entry	0x68eb80	fn_0068eb80	bands/00680000.cpp	55327	entry	0x68eb80	fn_0068eb80	bands/00680000.cpp	55327
+404	146	entities/client/Sound.pyc	TurnSound	BigWorld.setMasterVolume	W0	68	method	0x815110	unowned		orphan_00815110	bands/00810000.cpp	21843	entry	0x815110	fn_00815110	bands/00810000.cpp	21845
+405	146	entities/client/Sound.pyc	TurnSound	BigWorld.setMasterVolume	W0	95	method	0x815110	unowned		orphan_00815110	bands/00810000.cpp	21843	entry	0x815110	fn_00815110	bands/00810000.cpp	21845
+406	116	entities/client/Sound.pyc	PlayMusic	BigWorld.playSound	W0	89	method	0x814d30	entry	0x814d30	fn_00814d30	bands/00810000.cpp	20954	entry	0x814d30	fn_00814d30	bands/00810000.cpp	20954
+407	116	entities/client/Sound.pyc	PlayContinuousEffect	BigWorld.playSound	W0	100	method	0x814d30	entry	0x814d30	fn_00814d30	bands/00810000.cpp	20954	entry	0x814d30	fn_00814d30	bands/00810000.cpp	20954
+408	116	entities/client/Sound.pyc	PlayEffect	BigWorld.playSound	W0	79	method	0x814d30	entry	0x814d30	fn_00814d30	bands/00810000.cpp	20954	entry	0x814d30	fn_00814d30	bands/00810000.cpp	20954
+409	15	entities/client/Sound.pyc	AttachFootSound	BigWorld.FootTrigger	W0	31	tp_new	0x5322a0	entry	0x5322a0	fn_005322a0	bands/00530000.cpp	8733	entry	0x5322a0	fn_005322a0	bands/00530000.cpp	8733
+409	15	entities/client/Sound.pyc	AttachFootSound	BigWorld.FootTrigger	W0	31	type	0xa0f968	data					data				
+410	12	entities/client/SpaceViewer.pyc	<module>	BigWorld.Entity	W0		type	0xa0e808	data					data				
+411	168	entities/client/Startup.pyc	Console.__init__	GUI.Console	W0	6	tp_new	0x6d04a0	entry	0x6d04a0	fn_006d04a0	bands/006d0000.cpp	1929	entry	0x6d04a0	fn_006d04a0	bands/006d0000.cpp	1929
+411	168	entities/client/Startup.pyc	Console.__init__	GUI.Console	W0	6	type	0xa14e90	data					data				
+412	179	entities/client/Startup.pyc	Console.__init__	GUI.addRoot	W0	78	method	0x69dcf0	entry	0x69dcf0	fn_0069dcf0	bands/00690000.cpp	53209	entry	0x69dcf0	fn_0069dcf0	bands/00690000.cpp	53209
+413	187	entities/client/Startup.pyc	Console.__init__	GUI.reSort	W0	88	method	0x69dd10	entry	0x69dd10	fn_0069dd10	bands/00690000.cpp	53251	entry	0x69dd10	fn_0069dd10	bands/00690000.cpp	53251
+414	180	entities/client/Startup.pyc	Startup.fade	GUI.delRoot	W0	15	method	0x69dd00	entry	0x69dd00	fn_0069dd00	bands/00690000.cpp	53230	entry	0x69dd00	fn_0069dd00	bands/00690000.cpp	53230
+415	55	entities/client/Startup.pyc	Startup.fade	BigWorld.callback	W0	122	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+416	180	entities/client/Startup.pyc	Startup.fade.<lambda>	GUI.delRoot	W0	9	method	0x69dd00	entry	0x69dd00	fn_0069dd00	bands/00690000.cpp	53230	entry	0x69dd00	fn_0069dd00	bands/00690000.cpp	53230
+417	55	entities/client/User.pyc	User.startGesture	BigWorld.callback	W0	115	method	0x450750	entry	0x450750	fn_00450750	bands/00450000.cpp	2836	entry	0x450750	fn_00450750	bands/00450000.cpp	2836
+418	118	entities/client/User.pyc	User.ownClient	BigWorld.player	W0	12	method	0x43d430	unowned		orphan_0043d3b0	bands/00430000.cpp	50253	unowned		orphan_0043d3b0	bands/00430000.cpp	50253
+419	154	entities/client/User.pyc	User.setVehicle	BigWorld.target	W0		provider	0x46a8b0	entry	0x46a8b0	fn_0046a8b0	bands/00460000.cpp	41884	entry	0x46a8b0	fn_0046a8b0	bands/00460000.cpp	41884
+420	154	entities/client/User.pyc	User.setVehicle	BigWorld.target	W0		provider	0x46a8b0	entry	0x46a8b0	fn_0046a8b0	bands/00460000.cpp	41884	entry	0x46a8b0	fn_0046a8b0	bands/00460000.cpp	41884
+421	12	entities/client/Vendor.pyc	<module>	BigWorld.Entity	W0		type	0xa0e808	data					data				
+422	12	entities/client/Vendor.pyc	Vendor.__init__	BigWorld.Entity	W0		type	0xa0e808	data					data				
+423	20	entities/client/Vendor.pyc	Vendor.set_vendorType	BigWorld.Model	W0	111	tp_new	0x530d30	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769
+423	20	entities/client/Vendor.pyc	Vendor.set_vendorType	BigWorld.Model	W0	111	type	0xa0f7b0	data					data				
+424	20	entities/client/Vendor.pyc	Vendor.set_vendorType	BigWorld.Model	W0	219	tp_new	0x530d30	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769	entry	0x530d30	fn_00530d30	bands/00530000.cpp	3769
+424	20	entities/client/Vendor.pyc	Vendor.set_vendorType	BigWorld.Model	W0	219	type	0xa0f7b0	data					data				
+425	11	entities/client/Vendor.pyc	Vendor.set_vendorType	BigWorld.DumbFilter	W0	349	tp_new	0x4a2130	entry	0x4a2130	fn_004a2130	bands/004a0000.cpp	8893	entry	0x4a2130	fn_004a2130	bands/004a0000.cpp	8893
+425	11	entities/client/Vendor.pyc	Vendor.set_vendorType	BigWorld.DumbFilter	W0	349	type	0xa0eba0	data					data				
+426	108	entities/client/keys.pyc	printBindList	BigWorld.keyToString	W0	48	method	0x652140	entry	0x652140	fn_00652140	bands/00650000.cpp	9265	entry	0x652140	fn_00652140	bands/00650000.cpp	9267
+427	108	entities/client/keys.pyc	printBindList	BigWorld.keyToString	W0	103	method	0x652140	entry	0x652140	fn_00652140	bands/00650000.cpp	9265	entry	0x652140	fn_00652140	bands/00650000.cpp	9267

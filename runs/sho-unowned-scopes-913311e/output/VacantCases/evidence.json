@@ -1,0 +1,123 @@
+{
+  "adjacent_owner_subdivisions": 215,
+  "aliases": 926,
+  "artifacts": {
+    "cases.tsv": "fe2649dea4b2062ec2141407ae6b26fa20a188616a081dc3d15218b357a943ca",
+    "envelope-delta.tsv": "741f6d0437fff5983e764ca1f9cf3743f20821d7a9a0c18620c810cd190a8db3",
+    "fragments.tsv": "9703c0b46773dac19cd2452f3a9b9299209ffa93a92d9c3afeb8addcd82c55ca",
+    "historical.tsv": "955c6db0f1d91be537df6ea044d080fbb5297082a9105165979ffbb5dd8a8bdd",
+    "orphans.tsv": "fa03e7453f87930a878b8040dac8b38eaa20a1d20b2d30f4c240621828eb04db",
+    "role-vetoes.tsv": "267d33735fb1b343b885fdb745ed653bcab176dd2316dcb3bc9a31102aaa8436",
+    "roles.tsv": "02915a9b2ff3e3d9f09d4469c8cbd8986b0121c3236c7ca5a4838e2b460c22be"
+  },
+  "blocks": 45821,
+  "cases": {
+    "branch": 251,
+    "bytes": 19637,
+    "native": 4723,
+    "ops": 29490,
+    "ret": 697,
+    "rows": 6516,
+    "stop": 845
+  },
+  "changes": {
+    "larger": 1,
+    "smaller": 12
+  },
+  "cuts": {
+    "-/-": 1,
+    "-/end": 22,
+    "start/-": 34,
+    "start/end": 598
+  },
+  "distinct_roots": {
+    "getter": 390,
+    "method": 1,
+    "protocol": 21,
+    "setter": 173,
+    "setter_diagnostic": 67,
+    "slot": 1
+  },
+  "edges": 61464,
+  "fragments": 655,
+  "fragments_per_block": {
+    "1": 610,
+    "2": 21,
+    "3": 1
+  },
+  "historical_approved": 37,
+  "labels": {
+    "getter/anchor": 434,
+    "method/outside": 1,
+    "protocol/anchor": 18,
+    "protocol/veto": 3,
+    "setter/anchor": 173,
+    "setter_diagnostic/anchor": 284,
+    "setter_diagnostic/veto": 12,
+    "slot/outside": 1
+  },
+  "multiplicities": {
+    "1": 605,
+    "2": 31,
+    "3": 10,
+    "4": 2,
+    "5": 1,
+    "12": 1,
+    "20": 1,
+    "84": 1,
+    "100": 1
+  },
+  "name_statuses": {
+    "entry+unowned": 149,
+    "gap+unowned": 74,
+    "unowned": 303
+  },
+  "negatives": [
+    "dropped alias",
+    "duplicate alias",
+    "promoted diagnostic",
+    "veto also accepted",
+    "other witness borrowed",
+    "wrong witness byte",
+    "shared",
+    "entry in gap",
+    "unsorted",
+    "changed historic span",
+    "owner",
+    "straddle end",
+    "straddle start",
+    "interior edge",
+    "second span resume",
+    "site overlap",
+    "site straddle",
+    "site gap",
+    "authority",
+    "orphan edit",
+    "role edit"
+  ],
+  "owner_ranges": 35932,
+  "owners": 34277,
+  "physical_orphans": 9674,
+  "physical_unowned_bytes": 329299,
+  "previous": {
+    "clear/clear/held": 207,
+    "held/clear/held": 1,
+    "held/held/clear": 8,
+    "held/held/held": 435,
+    "outside": 2
+  },
+  "proof_only": [
+    "0x81e280"
+  ],
+  "ranges_only": [],
+  "refusals": {
+    "CALL/call-thunk": 11,
+    "CALL/call-unowned-resume": 718,
+    "CALL/not-near-direct-call": 20,
+    "JMP/out-of-body-branch": 96
+  },
+  "roots": 653,
+  "touched": 632,
+  "touched_bytes": 20043,
+  "typed_frames": 16
+}

@@ -1,0 +1,95 @@
+--- a/tools/lift/whole/check_local_services.py
++++ b/tools/lift/whole/check_local_services.py
+@@ -59,7 +59,10 @@
+     'resource_environment': (CRT, 'getenv', 1, True, True),
+ }
+ PATH_CALLS = {0x403739: ('canonicalize_path', 0x403570), 0x404204: ('resource_environment', 0x404190)}
+-RESTRICTED = LIBRARIES.keys() | PATH_ABI.keys()
++LDIV_ABI = {'long_divide': (CRT, 'ldiv', 2, True, True)}
++# SHA256 of the reviewed sorted little-endian (pc, owner, resume) dword triples.
++LDIV_BINDINGS = '1b297400d042d899e6a3f2bd5e66c1df4a1e6e620fc08e1f17e2956e08b5d8ba'
++RESTRICTED = LIBRARIES.keys() | PATH_ABI.keys() | LDIV_ABI.keys()
+ RUNTIME = ['whole/main.cpp', 'whole/program.cpp', 'whole/image.cpp', 'whole/loader.cpp', 'whole/local_input.cpp', 'whole/service.cpp']
+ HEADERS = {'guest_command.hpp', 'observed_header_fields.hpp', 'vfs_bootstrap_catalog.hpp'}
+ SITES = 'va\tsize\tops\towner\tmnemonic\tkind\ttarget\treason'
+@@ -189,14 +192,18 @@
+     body = re.findall(r'Signature signature\(u32 pc, Service service\) \{\s*switch \(service\) \{(.*?)default:', implementation, re.S)
+     need(len(body) == 1, 'declaration', 'no unique signature switch')
+     shape = {}
+-    for labels, words, cdecl, returns in re.findall(
+-            r'((?:case Service::\w+:\s*)+)return \{(\d+), (true|false), (true|false)\};', body[0]):
++    for labels, words, cdecl, returns, edx in re.findall(
++            r'((?:case Service::\w+:\s*)+)return \{(\d+), (true|false), (true|false)(, true)?\};', body[0]):
+         for name in re.findall(r'Service::(\w+)', labels):
+             need(name not in shape, 'declaration', f'{name} declared twice')
++            need(bool(edx) == (name in LDIV_ABI), 'declaration', f'{name} wrong EDX result')
+             shape[name] = int(words), cdecl == 'true', returns == 'true'
+     required = ABI | {k: v for k, v in OPTIONAL.items() if k in names}
+     if PATH_ABI.keys() & set(names):
+         required.update(PATH_ABI)
++    if LDIV_ABI.keys() & set(names):
++        need(re.search(r'bool returns_edx\s*=\s*false;', implementation), 'declaration', 'not single-word by default')
++        required.update(LDIV_ABI)
+     if RESTRICTED.intersection(names):
+         required.update(OPTIONAL | LIBRARIES)
+         # The direct entry must save pc+5 only for E8 calls. FF /2 register calls have a separate entry.
+@@ -444,6 +451,36 @@
+     return slots, refusals
+ 
+ 
++def ldiv_sites(base, text, functions, imports, denied, owner):
++    """Independently bind each two-word import site, not the IAT as a whole."""
++    name = 'long_divide'
++    key = LDIV_ABI[name][:2]
++    matches = [slot for slot, identity in imports.items() if identity == key]
++    need(matches == [0x8a45f0], 'ldiv', 'missing, moved or duplicate CRT ldiv slot')
++    slot, = matches
++    call = b'\xff\x15' + struct.pack('<I', slot)
++    # Two pushes, immediate EAX/EDX reads, then caller cleanup. In the second
++    # form the cleanup also covers four outstanding words of a prior call.
++    windows = {
++        bytes.fromhex('681df3010051') + call + bytes.fromhex('69d2a741000069c0140b000083c408'),
++        bytes.fromhex('681df3010050') + call + bytes.fromhex('69c0140b000069d2a741000083c418'),
++    }
++    approved = {}
++    seal = hashlib.sha256()
++    for hit in re.finditer(re.escape(call), text):
++        offset = hit.start()
++        pc = base + offset
++        need(offset >= 6 and text[offset-6:offset+21] in windows, 'ldiv', f'{pc:#x} invalid call window')
++        home = owner(pc)
++        need(home in functions and not functions[home][0] and
++             all(owner(va) == home and va not in denied for va in range(pc-6, pc+21)),
++             'ldiv', f'{pc:#x} crosses owner or policy')
++        seal.update(struct.pack('<III', pc, home, pc+6))
++        approved[pc] = name
++    need(seal.hexdigest() == LDIV_BINDINGS, 'ldiv', 'unreviewed caller set')
++    return {slot: (name, '!'.join(key))}, approved
++
++
+ def derive(pe, sites, functions, denied, imports, grants, ordinals):
+     """Expected services and call edges from client bytes plus instruction boundaries."""
+     names = {a[:2]: s for s, a in ABI.items()}
+@@ -492,6 +529,10 @@
+         path_imports, refusals = path_slots(pe, functions, imports, denied, home_at, base, text)
+         slots.update(path_imports)
+         approved.update((va, name) for va, (name, _) in PATH_CALLS.items())
++    if 'long_divide' in ordinals:
++        extra, reviewed = ldiv_sites(base, text, functions, imports, denied, home_at)
++        slots.update(extra)
++        approved.update(reviewed)
+     services, edges, frames, pending = {}, [], {}, None
+     lines = iter(sites)
+     need(next(lines).rstrip('\n') == SITES, 'sites', 'unexpected header')
+@@ -868,8 +909,9 @@
+         need(counts['memory_copy'] == 257 and counts['memory_set'] == 414 and
+              sum(counts[s] for s in ABI.keys() - STUBBED) == 58, 'coverage', 'W6 exact service totals differ')
+         if 'canonicalize_path' in counts:
+-            need(report['services'] == 737 and report['linked']['service_calls'] == 737 and
+-                 all(counts.get(name) == 1 for name in PATH_ABI), 'coverage', 'expected W10 plus two path calls')
++            expected = 737 + (167 if 'long_divide' in counts else 0)
++            need(report['services'] == expected and report['linked']['service_calls'] == expected and
++                 all(counts.get(name) == 1 for name in PATH_ABI), 'coverage', 'wrong site-restricted service totals')
+     except (Reject, OSError, ValueError, KeyError, IndexError, struct.error) as why:
+         report = dict(ok=False, error=f'{type(why).__name__}: {why}')
+     report['scope'] = 'Static identity and binding only; not runtime behavior or service semantics.'

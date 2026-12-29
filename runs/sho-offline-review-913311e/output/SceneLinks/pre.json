@@ -1,0 +1,389 @@
+{
+  "all_graphs": {
+    "causes": {
+      "emitted-stop": 7350,
+      "policy-gated": 5,
+      "wrong-parent": 2
+    },
+    "cut_addresses": 1161,
+    "cuts": 7357,
+    "limits": {
+      "depth": 1,
+      "states": 32759
+    },
+    "no_cuts": 58,
+    "report_map_sha256": "2d8a127c436f374ef8d20bd86a7f5dc38661f4b100c5e73b48e0e20c115fdbd1",
+    "roots": 997,
+    "states": 905001,
+    "truncated": 435
+  },
+  "anchored_uses": 380,
+  "call_records": 3287,
+  "checkpoint_count": 52,
+  "cited_exports": 67,
+  "cited_graphs": {
+    "causes": {
+      "emitted-stop": 659,
+      "policy-gated": 1
+    },
+    "cut_addresses": 81,
+    "cuts": 660,
+    "limits": {
+      "states": 3269
+    },
+    "no_cuts": 1,
+    "report_map_sha256": "23f7641c989f2d4ccddcbb669e08f379c60bf46561708ea8592875efde359cab",
+    "roots": 65,
+    "states": 85977,
+    "truncated": 42
+  },
+  "conditional_cold": {
+    "frontier": [
+      {
+        "import": "MSVCR80.dll!_encode_pointer",
+        "kind": "emitted-stop",
+        "owner": "0x694ec8",
+        "pending_resumes": [
+          "0x694d7d"
+        ],
+        "reason": "import:MSVCR80.dll!_encode_pointer",
+        "required_prior_sites": [
+          "0x694cf0",
+          "0x694d01",
+          "0x694d27",
+          "0x694d68",
+          "0x694d78",
+          "0x694ec8",
+          "0x694f2f",
+          "0x694faa",
+          "0x6955c0",
+          "0x695766",
+          "0x69579b",
+          "0x6957a7",
+          "0x6957af",
+          "0x6957b7",
+          "0x6957c3",
+          "0x6957f9"
+        ],
+        "va": "0x694f37"
+      }
+    ],
+    "premises": [
+      "cookie-fresh",
+      "header-view",
+      "lock-fresh",
+      "state-fresh"
+    ],
+    "states": 121
+  },
+  "controls": [
+    "two records same scope; no same-number member",
+    "no shared-target use leakage",
+    "VA preserves witnesses",
+    "no slot inheritance",
+    "no implicit constructor at data VA",
+    "misspelling remains unresolved",
+    "unknown exact scope",
+    "unknown exact spelling",
+    "duplicate registration",
+    "type witness replaced",
+    "registrar mistaken for witness",
+    "wrong constructor",
+    "unresolved grant",
+    "coalesced record identity",
+    "route call attached to different record",
+    "four independent exclusions",
+    "reject unowned graph",
+    "reject data graph",
+    "reject gap graph",
+    "reject unnamed graph",
+    "equal-distance first predecessor",
+    "bounded no-cut is incomplete",
+    "hold before any edge",
+    "interior root",
+    "missing root",
+    "zero depth",
+    "zero cap"
+  ],
+  "entry_states": 648,
+  "exclusions": {
+    "data": 25,
+    "unowned": 1
+  },
+  "export_roles": 338,
+  "exports": 242,
+  "fixture_count": 59,
+  "fixture_sha256": "85788cb5eea45ad0e817dfecc53926b8820f6996b5573ccd567c052ba0b28e51",
+  "frontier_bytes": 8745648,
+  "frontier_sha256": "8105b8435b88743375897c4f9fa9c427b789829cef2fab853e4bfd551a3a2d88",
+  "peer": {
+    "distinct_cut_sources": 49,
+    "entry_match": true,
+    "exact_reports": 65,
+    "matched_receipts": {
+      "checkpoints": 52,
+      "cited_roles": 91,
+      "conditional_cold": 1,
+      "contexts": 243,
+      "joined_calls": 380,
+      "phases": 9,
+      "refs": 426,
+      "route": 58,
+      "scene_call_rows": 141,
+      "scope_matrix": 233,
+      "uses": 426
+    },
+    "matched_selectors": 34
+  },
+  "phase_count": 9,
+  "records_with_uses": 243,
+  "references": 426,
+  "resolved": 425,
+  "role_rows": 91,
+  "role_status": {
+    "method/entry": 39,
+    "method/unowned": 1,
+    "provider/entry": 2,
+    "tp_new/entry": 24,
+    "type/data": 25
+  },
+  "role_targets": 91,
+  "route_calls": 170,
+  "route_cited_graphs": {
+    "causes": {
+      "emitted-stop": 297,
+      "policy-gated": 1
+    },
+    "cut_addresses": 68,
+    "cuts": 298,
+    "limits": {
+      "states": 1535
+    },
+    "no_cuts": 0,
+    "report_map_sha256": "17d24a190efbefb445784bb57e1a61d3325636c1fb7494afe3343c9f0366f78f",
+    "roots": 25,
+    "states": 40882,
+    "truncated": 20
+  },
+  "route_records": 52,
+  "route_records_with_uses": 28,
+  "route_rows": 58,
+  "route_uses": 77,
+  "scene_calls": 141,
+  "scene_records": [
+    {
+      "anchors": [
+        "42:BWPersonality.changeMode",
+        "69:LoadScreenController",
+        "79:BWPersonality.fixCamera",
+        "104:BigWorld.callback",
+        "117:Avatar.enterWorld",
+        "127:__import__",
+        "139:__import__().attach",
+        "173:target.caps",
+        "207:self.model.node",
+        "225:self.model.node",
+        "243:self.model.getSound",
+        "261:self.model.getSound",
+        "294:BigWorld.FootTrigger",
+        "318:BigWorld.FootTrigger",
+        "342:leftFoot.attach",
+        "355:rightFoot.attach",
+        "371:set",
+        "408:RepeatedTask",
+        "426:self.thread.start"
+      ],
+      "candidate_phases": "05_avatar",
+      "qualified_scope": "PlayerAvatar.enterWorld",
+      "record_file_offset": "0x38ad",
+      "script": "entities/client/Avatar.pyc"
+    },
+    {
+      "anchors": [
+        "45:BigWorld.createSpace",
+        "104:BigWorld.addSpaceGeometryMapping",
+        "183:BigWorld.addSpaceGeometryMapping",
+        "303:myconfig.readString",
+        "330:myconfig.readString",
+        "351:myconfig.readVector3",
+        "357:BigWorld.createEntity",
+        "400:BigWorld.player",
+        "416:BigWorld.player",
+        "422:BigWorld.controlEntity",
+        "440:BigWorld.player",
+        "458:data.get",
+        "470:data.get().get",
+        "473:_ensure_property",
+        "511:data.get",
+        "554:offline.get",
+        "557:deserialize",
+        "560:saved_inventory.update",
+        "622:offline.get",
+        "625:deserialize",
+        "628:saved_inventory.update",
+        "698:serialize",
+        "719:serialize",
+        "739:BigWorld.player",
+        "748:_ensure_property",
+        "761:BigWorld.player",
+        "788:BigWorld.player",
+        "803:_ensure_property",
+        "816:BigWorld.player",
+        "825:_ensure_property",
+        "838:BigWorld.player",
+        "847:_ensure_property",
+        "860:BigWorld.player",
+        "869:_ensure_property",
+        "882:BigWorld.player",
+        "891:_ensure_property",
+        "904:BigWorld.player",
+        "913:_ensure_property",
+        "931:BigWorld.player",
+        "937:BigWorld.player().enterWorld",
+        "993:traceback.print_exc",
+        "1008:fixCamera",
+        "1024:BigWorld.callback",
+        "1043:BigWorld.callback",
+        "1062:BigWorld.callback",
+        "1081:BigWorld.callback"
+      ],
+      "candidate_phases": "04_spawn",
+      "qualified_scope": "EnterOfflineWorld",
+      "record_file_offset": "0x3bcb",
+      "script": "entities/client/BWPersonality.pyc"
+    },
+    {
+      "anchors": [
+        "50:self._refresh_later",
+        "85:self.layer.scene._destroy",
+        "112:BWPersonality.EnterOnlineWorld",
+        "129:BWPersonality.EnterOfflineWorld"
+      ],
+      "candidate_phases": "03_select",
+      "qualified_scope": "CharSelection.click_done",
+      "record_file_offset": "0x148f",
+      "script": "entities/client/Bitcasters/mode/CharSelection.pyc"
+    },
+    {
+      "anchors": [
+        "15:BigWorld.createSpace",
+        "52:BigWorld.addSpaceGeometryMapping",
+        "190:_vector3_to_tuple",
+        "228:BigWorld.createEntity",
+        "329:BigWorld.player",
+        "391:BigWorld.player",
+        "397:BigWorld.controlEntity",
+        "449:BigWorld.player",
+        "455:BigWorld.player().enterWorld"
+      ],
+      "candidate_phases": "unassigned",
+      "qualified_scope": "_spawnAvatarInNewSpace",
+      "record_file_offset": "0x1320",
+      "script": "entities/client/RaceInfo.pyc"
+    },
+    {
+      "anchors": [
+        "9:hasattr",
+        "52:Vector3",
+        "73:Vector3",
+        "94:Vector3",
+        "109:Vector3",
+        "124:Vector3",
+        "161:Vector3",
+        "182:Vector3",
+        "203:Vector3",
+        "218:Vector3",
+        "233:Vector3",
+        "295:CameraMatrix",
+        "325:StopMusic",
+        "339:PlayMusic"
+      ],
+      "candidate_phases": "unassigned",
+      "qualified_scope": "RaceInfo._setup",
+      "record_file_offset": "0x1a9f",
+      "script": "entities/client/RaceInfo.pyc"
+    },
+    {
+      "anchors": [
+        "6:_debug_player_class",
+        "16:BigWorld.player",
+        "34:getattr",
+        "55:getattr",
+        "113:getattr",
+        "134:getattr",
+        "151:isOnline",
+        "181:trackName",
+        "184:old_player.base.startTimeTrial",
+        "216:self._setup",
+        "259:cp",
+        "272:cp",
+        "285:cp",
+        "298:cp",
+        "311:cp",
+        "324:cp",
+        "337:cp",
+        "350:cp",
+        "363:cp",
+        "376:cp",
+        "389:cp",
+        "402:cp",
+        "412:trackName",
+        "439:_spawnAvatarInNewSpace",
+        "486:_debug_player_class",
+        "525:self.acknowledge",
+        "541:BigWorld.player",
+        "553:self.prepare"
+      ],
+      "candidate_phases": "unassigned",
+      "qualified_scope": "RaceInfo.beginSolo",
+      "record_file_offset": "0x202c",
+      "script": "entities/client/RaceInfo.pyc"
+    },
+    {
+      "anchors": [
+        "6:BigWorld.player",
+        "30:hasattr",
+        "46:self._setup",
+        "105:user.setVehicle",
+        "141:user.teleport",
+        "173:self.spawncollectables",
+        "268:user.setVehicle",
+        "346:LoadScreenController"
+      ],
+      "candidate_phases": "unassigned",
+      "qualified_scope": "RaceInfo.prepare",
+      "record_file_offset": "0x2ce7",
+      "script": "entities/client/RaceInfo.pyc"
+    },
+    {
+      "anchors": [
+        "6:_debug_player_class",
+        "16:BigWorld.player",
+        "34:getattr",
+        "71:getattr",
+        "100:getattr",
+        "141:race_player.leaveWorld",
+        "210:orig_player.leaveWorld",
+        "269:BigWorld.player",
+        "318:_debug_player_class",
+        "357:_reload_character_data",
+        "423:BWPersonality.EnterOfflineWorld",
+        "438:_debug_player_class",
+        "460:hasattr"
+      ],
+      "candidate_phases": "unassigned",
+      "qualified_scope": "RaceInfo.restorePlayerAndExit",
+      "record_file_offset": "0x5624",
+      "script": "entities/client/RaceInfo.pyc"
+    }
+  ],
+  "scopes": 233,
+  "script_records": 1370,
+  "selector_counts": {
+    "name": 2000,
+    "scope": 233,
+    "va": 1845
+  },
+  "selector_sha256": "68641caba62ec048d18fb41c70dec180315a5beb2ecdc9bb81a968160ba5f04a",
+  "sho_policies": 46
+}

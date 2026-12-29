@@ -1,0 +1,30 @@
+{
+  "scope": "detached-source-only",
+  "name": "PyModel.delMotor",
+  "source": "runs/sho-detached-methods-913311e/sources/review.cpp",
+  "packets": {
+    "0x52bd20": {
+      "role": "method",
+      "line": 2919,
+      "end": "0x52bd43",
+      "kinds": {
+        "native": 8,
+        "branch": 1,
+        "stop": 2,
+        "ret": 2
+      },
+      "stops": [
+        {
+          "pc": "0x52bd30",
+          "target": "0x52b900",
+          "reason": "call-unresolved-entry"
+        },
+        {
+          "pc": "0x52bd3d",
+          "target": "0x52b900",
+          "reason": "call-unresolved-entry"
+        }
+      ]
+    }
+  }
+}

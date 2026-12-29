@@ -1,0 +1,1479 @@
+{
+  "alias_cuts": {
+    "0x620050": [
+      "0x62005d:stop"
+    ],
+    "0x620094": [
+      "0x6200a9:stop"
+    ],
+    "0x6200b2": [
+      "0x62008b:stop",
+      "0x6200e7:stop",
+      "0x620134:stop",
+      "0x62017a:ret"
+    ],
+    "0x620102": [
+      "0x62008b:stop",
+      "0x620134:stop",
+      "0x62017a:ret"
+    ],
+    "0x620156": [
+      "0x62008b:stop",
+      "0x62017a:ret"
+    ],
+    "0x620180": [
+      "0x62018d:stop"
+    ],
+    "0x6201f7": [
+      "0x6201a0:ret",
+      "0x620211:stop"
+    ],
+    "0x620221": [
+      "0x6201a0:ret",
+      "0x62024e:stop"
+    ],
+    "0x620278": [
+      "0x6201a0:ret",
+      "0x62029b:stop"
+    ],
+    "0x6202c5": [
+      "0x6201a0:ret",
+      "0x6202db:stop"
+    ],
+    "0x8974c0": [
+      "0x8974ca:ret"
+    ],
+    "0x8974d0": [
+      "0x8974da:stop"
+    ],
+    "0x8974f0": [
+      "0x8978b5:ret"
+    ]
+  },
+  "approval_sha": "d5c0ab8310f48504f308006d7c28360bfbf04b60d5f1665cada66ee3d7c85e0e",
+  "authority": false,
+  "baseline": "8da3aedcff244e4652aa0db7315cbc64e37cea3c9d36fff0afbaeed1202d9d7f",
+  "candidates": {
+    "0x401751": {
+      "full_defs": [],
+      "loads": [
+        "0x401756"
+      ],
+      "nodes": 9,
+      "owner": "0x401750",
+      "ptr_other": [],
+      "role": "probe",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x40176e:stop"
+      ]
+    },
+    "0x401774": {
+      "full_defs": [],
+      "loads": [
+        "0x40177c"
+      ],
+      "nodes": 9,
+      "owner": "0x401750",
+      "ptr_other": [],
+      "role": "behind-denied-call",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x401782:stop",
+        "0x4017a7:stop"
+      ]
+    },
+    "0x4017c1": {
+      "full_defs": [],
+      "loads": [
+        "0x4017c6"
+      ],
+      "nodes": 9,
+      "owner": "0x4017c0",
+      "ptr_other": [],
+      "role": "probe",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x4017de:stop"
+      ]
+    },
+    "0x4017e4": {
+      "full_defs": [],
+      "loads": [
+        "0x4017ea"
+      ],
+      "nodes": 13,
+      "owner": "0x4017c0",
+      "ptr_other": [],
+      "role": "behind-denied-call",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x4017fc:stop",
+        "0x40180f:stop"
+      ]
+    },
+    "0x401821": {
+      "full_defs": [],
+      "loads": [
+        "0x401826"
+      ],
+      "nodes": 8,
+      "owner": "0x401820",
+      "ptr_other": [],
+      "role": "probe",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x40183d:stop"
+      ]
+    },
+    "0x401843": {
+      "full_defs": [],
+      "loads": [
+        "0x401849"
+      ],
+      "nodes": 13,
+      "owner": "0x401820",
+      "ptr_other": [],
+      "role": "behind-denied-call",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x401858:stop",
+        "0x40186b:stop"
+      ]
+    },
+    "0x401951": {
+      "full_defs": [],
+      "loads": [
+        "0x401956"
+      ],
+      "nodes": 8,
+      "owner": "0x4018e0",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x401964:stop"
+      ]
+    },
+    "0x40329e": {
+      "full_defs": [],
+      "loads": [
+        "0x4032a3"
+      ],
+      "nodes": 5,
+      "owner": "0x403200",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x4032ad:stop"
+      ]
+    },
+    "0x4032f7": {
+      "full_defs": [],
+      "loads": [
+        "0x4032fc"
+      ],
+      "nodes": 5,
+      "owner": "0x403200",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x403308:stop"
+      ]
+    },
+    "0x40d00e": {
+      "full_defs": [
+        "0x40d017"
+      ],
+      "loads": [
+        "0x40d014"
+      ],
+      "nodes": 4,
+      "owner": "0x40cba0",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x40d01e:stop"
+      ]
+    },
+    "0x40d0ba": {
+      "full_defs": [],
+      "loads": [
+        "0x40d0bf"
+      ],
+      "nodes": 5,
+      "owner": "0x40cba0",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x40d0cb:stop"
+      ]
+    },
+    "0x40d141": {
+      "full_defs": [
+        "0x40d153"
+      ],
+      "loads": [
+        "0x40d147"
+      ],
+      "nodes": 8,
+      "owner": "0x40cba0",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x40d15a:stop"
+      ]
+    },
+    "0x40e8e0": {
+      "full_defs": [],
+      "loads": [
+        "0x40e8e5"
+      ],
+      "nodes": 8,
+      "owner": "0x40e780",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x40e8f3:stop"
+      ]
+    },
+    "0x40eb53": {
+      "full_defs": [],
+      "loads": [
+        "0x40eb59"
+      ],
+      "nodes": 7,
+      "owner": "0x40eab0",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x40eb64:stop"
+      ]
+    },
+    "0x40ff73": {
+      "full_defs": [],
+      "loads": [
+        "0x40ff78"
+      ],
+      "nodes": 7,
+      "owner": "0x40ff40",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x40ff8e:stop"
+      ]
+    },
+    "0x41002d": {
+      "full_defs": [],
+      "loads": [
+        "0x410032"
+      ],
+      "nodes": 8,
+      "owner": "0x40ff40",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x410040:stop"
+      ]
+    },
+    "0x410352": {
+      "full_defs": [
+        "0x410372"
+      ],
+      "loads": [
+        "0x410358"
+      ],
+      "nodes": 10,
+      "owner": "0x410320",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x41037c:stop"
+      ]
+    },
+    "0x41041e": {
+      "full_defs": [],
+      "loads": [
+        "0x410423"
+      ],
+      "nodes": 8,
+      "owner": "0x410320",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x410431:stop"
+      ]
+    },
+    "0x414fa9": {
+      "full_defs": [],
+      "loads": [
+        "0x414fae"
+      ],
+      "nodes": 8,
+      "owner": "0x414ec0",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x414fbc:stop"
+      ]
+    },
+    "0x41ec29": {
+      "full_defs": [
+        "0x41ec36",
+        "0x41ec60"
+      ],
+      "loads": [
+        "0x41ec2f"
+      ],
+      "nodes": 12,
+      "owner": "0x41eb90",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x41ec3a:stop",
+        "0x41ec62:stop"
+      ]
+    },
+    "0x41ec4d": {
+      "full_defs": [],
+      "loads": [
+        "0x41ec53"
+      ],
+      "nodes": 12,
+      "owner": "0x41eb90",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x41ec3a:stop",
+        "0x41ec62:stop"
+      ]
+    },
+    "0x420108": {
+      "full_defs": [],
+      "loads": [
+        "0x42010d"
+      ],
+      "nodes": 5,
+      "owner": "0x4200e0",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x420116:stop"
+      ]
+    },
+    "0x46ecc3": {
+      "full_defs": [
+        "0x46ecce"
+      ],
+      "loads": [
+        "0x46ecc9"
+      ],
+      "nodes": 7,
+      "owner": "0x46ec70",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x46ecd8:stop"
+      ]
+    },
+    "0x46edd3": {
+      "full_defs": [],
+      "loads": [
+        "0x46edd9"
+      ],
+      "nodes": 5,
+      "owner": "0x46ec70",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x46ede1:stop"
+      ]
+    },
+    "0x46ef6b": {
+      "full_defs": [
+        "0x46ef7d"
+      ],
+      "loads": [
+        "0x46ef71"
+      ],
+      "nodes": 8,
+      "owner": "0x46ef00",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x46ef81:stop"
+      ]
+    },
+    "0x472e02": {
+      "full_defs": [],
+      "loads": [
+        "0x472e11"
+      ],
+      "nodes": 10,
+      "owner": "0x472dd0",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x472e21:stop"
+      ]
+    },
+    "0x472ec2": {
+      "full_defs": [
+        "0x472ed4"
+      ],
+      "loads": [
+        "0x472ec8"
+      ],
+      "nodes": 8,
+      "owner": "0x472dd0",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x472ed6:stop"
+      ]
+    },
+    "0x47a5af": {
+      "full_defs": [
+        "0x47a5bc"
+      ],
+      "loads": [
+        "0x47a5b5"
+      ],
+      "nodes": 5,
+      "owner": "0x478fd0",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x47a5be:stop"
+      ]
+    },
+    "0x47aa49": {
+      "full_defs": [],
+      "loads": [
+        "0x47aa4e"
+      ],
+      "nodes": 5,
+      "owner": "0x478fd0",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x47aa57:stop"
+      ]
+    },
+    "0x47c31b": {
+      "full_defs": [],
+      "loads": [
+        "0x47c320"
+      ],
+      "nodes": 5,
+      "owner": "0x47c1d0",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x47c328:stop"
+      ]
+    },
+    "0x4856a6": {
+      "full_defs": [
+        "0x4856b8"
+      ],
+      "loads": [
+        "0x4856ac"
+      ],
+      "nodes": 8,
+      "owner": "0x485510",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x4856ba:stop"
+      ]
+    },
+    "0x4abaf0": {
+      "full_defs": [],
+      "loads": [
+        "0x4abaf5"
+      ],
+      "nodes": 6,
+      "owner": "0x4abac0",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x4abb00:stop"
+      ]
+    },
+    "0x4abb18": {
+      "full_defs": [],
+      "loads": [
+        "0x4abb1e"
+      ],
+      "nodes": 8,
+      "owner": "0x4abac0",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x4abb2c:stop"
+      ]
+    },
+    "0x4be771": {
+      "full_defs": [],
+      "loads": [
+        "0x4be776"
+      ],
+      "nodes": 5,
+      "owner": "0x4be740",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x4be77d:stop"
+      ]
+    },
+    "0x4c1ccc": {
+      "full_defs": [],
+      "loads": [
+        "0x4c1cd1"
+      ],
+      "nodes": 5,
+      "owner": "0x4c1b80",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x4c1cdb:stop"
+      ]
+    },
+    "0x4de6e0": {
+      "full_defs": [
+        "0x4de6ed",
+        "0x4de70b"
+      ],
+      "loads": [
+        "0x4de6e6"
+      ],
+      "nodes": 10,
+      "owner": "0x4de630",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a4258",
+      "terminals": [
+        "0x4de6f4:stop",
+        "0x4de712:stop"
+      ]
+    },
+    "0x4de6fa": {
+      "full_defs": [],
+      "loads": [
+        "0x4de700"
+      ],
+      "nodes": 19,
+      "owner": "0x4de630",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a4258",
+      "terminals": [
+        "0x4de712:stop",
+        "0x4dea47:stop",
+        "0x4decbe:stop"
+      ]
+    },
+    "0x4de72a": {
+      "full_defs": [
+        "0x4de730"
+      ],
+      "loads": [
+        "0x4de730"
+      ],
+      "nodes": 28,
+      "owner": "0x4de630",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a4258",
+      "terminals": [
+        "0x4de776:stop"
+      ]
+    },
+    "0x4dea85": {
+      "full_defs": [
+        "0x4dea94",
+        "0x4dead9",
+        "0x4dec80"
+      ],
+      "loads": [
+        "0x4dea8b"
+      ],
+      "nodes": 19,
+      "owner": "0x4de630",
+      "ptr_other": [
+        "0x4dead6:COPY"
+      ],
+      "role": "installer",
+      "slot": "0x8a4258",
+      "terminals": [
+        "0x4dea9b:stop",
+        "0x4deae6:stop",
+        "0x4dec8c:call"
+      ]
+    },
+    "0x4deaf8": {
+      "full_defs": [],
+      "loads": [
+        "0x4deafe"
+      ],
+      "nodes": 21,
+      "owner": "0x4de630",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a4258",
+      "terminals": [
+        "0x4deb12:stop",
+        "0x4deb84:stop",
+        "0x4dec8c:call"
+      ]
+    },
+    "0x4deb96": {
+      "full_defs": [
+        "0x4deba4",
+        "0x4debd5"
+      ],
+      "loads": [
+        "0x4deb9c"
+      ],
+      "nodes": 16,
+      "owner": "0x4de630",
+      "ptr_other": [
+        "0x4deba1:COPY",
+        "0x4debd2:COPY"
+      ],
+      "role": "installer",
+      "slot": "0x8a4258",
+      "terminals": [
+        "0x4debb1:stop",
+        "0x4debe2:stop"
+      ]
+    },
+    "0x4debc3": {
+      "full_defs": [
+        "0x4debd5",
+        "0x4dec80"
+      ],
+      "loads": [
+        "0x4debc9"
+      ],
+      "nodes": 13,
+      "owner": "0x4de630",
+      "ptr_other": [
+        "0x4debd2:COPY"
+      ],
+      "role": "installer",
+      "slot": "0x8a4258",
+      "terminals": [
+        "0x4debe2:stop",
+        "0x4dec8c:call"
+      ]
+    },
+    "0x4debf4": {
+      "full_defs": [
+        "0x4dec06",
+        "0x4dec24"
+      ],
+      "loads": [
+        "0x4debfa"
+      ],
+      "nodes": 12,
+      "owner": "0x4de630",
+      "ptr_other": [
+        "0x4dec21:COPY"
+      ],
+      "role": "installer",
+      "slot": "0x8a4258",
+      "terminals": [
+        "0x4dec0d:stop",
+        "0x4dec31:stop"
+      ]
+    },
+    "0x4ff5a6": {
+      "full_defs": [],
+      "loads": [
+        "0x4ff5ab"
+      ],
+      "nodes": 5,
+      "owner": "0x4fe770",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x4ff5b7:stop"
+      ]
+    },
+    "0x57a17e": {
+      "full_defs": [],
+      "loads": [
+        "0x57a184"
+      ],
+      "nodes": 12,
+      "owner": "0x579ff0",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x57a1a3:stop",
+        "0x57a1b2:stop"
+      ]
+    },
+    "0x57b9c5": {
+      "full_defs": [],
+      "loads": [
+        "0x57b9cb"
+      ],
+      "nodes": 6,
+      "owner": "0x57b770",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x57b9d3:stop"
+      ]
+    },
+    "0x58c47a": {
+      "full_defs": [
+        "0x58c485"
+      ],
+      "loads": [
+        "0x58c480"
+      ],
+      "nodes": 6,
+      "owner": "0x58c3d0",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x58c48f:stop"
+      ]
+    },
+    "0x58c497": {
+      "full_defs": [],
+      "loads": [
+        "0x58c49c"
+      ],
+      "nodes": 6,
+      "owner": "0x58c3d0",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x58c4a7:stop"
+      ]
+    },
+    "0x58c4bd": {
+      "full_defs": [
+        "0x58c4c5"
+      ],
+      "loads": [
+        "0x58c4c3"
+      ],
+      "nodes": 9,
+      "owner": "0x58c3d0",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x58c4d5:stop"
+      ]
+    },
+    "0x5bdfc1": {
+      "full_defs": [
+        "0x5bdfcb",
+        "0x5be00a"
+      ],
+      "loads": [
+        "0x5bdfc7",
+        "0x5bdfcb"
+      ],
+      "nodes": 13,
+      "owner": "0x5bdf40",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x5bdfd8:stop",
+        "0x5be00e:stop"
+      ]
+    },
+    "0x5be023": {
+      "full_defs": [],
+      "loads": [
+        "0x5be028"
+      ],
+      "nodes": 13,
+      "owner": "0x5bdf40",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x5be03f:stop",
+        "0x5be0ba:stop"
+      ]
+    },
+    "0x5be06c": {
+      "full_defs": [],
+      "loads": [
+        "0x5be072"
+      ],
+      "nodes": 8,
+      "owner": "0x5bdf40",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x5be082:stop"
+      ]
+    },
+    "0x5be0e5": {
+      "full_defs": [],
+      "loads": [
+        "0x5be0ea"
+      ],
+      "nodes": 5,
+      "owner": "0x5bdf40",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x5be0f9:stop"
+      ]
+    },
+    "0x5be0ff": {
+      "full_defs": [],
+      "loads": [
+        "0x5be105"
+      ],
+      "nodes": 16,
+      "owner": "0x5bdf40",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x5be12a:stop",
+        "0x5be1b9:stop"
+      ]
+    },
+    "0x5c08cd": {
+      "full_defs": [],
+      "loads": [
+        "0x5c08d2"
+      ],
+      "nodes": 5,
+      "owner": "0x5c0440",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x5c08de:stop"
+      ]
+    },
+    "0x5c091b": {
+      "full_defs": [],
+      "loads": [
+        "0x5c0921"
+      ],
+      "nodes": 9,
+      "owner": "0x5c0440",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x5c093f:stop"
+      ]
+    },
+    "0x5d3931": {
+      "full_defs": [],
+      "loads": [
+        "0x5d3939"
+      ],
+      "nodes": 5,
+      "owner": "0x0",
+      "ptr_other": [],
+      "role": "unowned",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x5d3940:ret"
+      ]
+    },
+    "0x5e5691": {
+      "full_defs": [
+        "0x5e569c"
+      ],
+      "loads": [
+        "0x5e5697"
+      ],
+      "nodes": 6,
+      "owner": "0x5e55b0",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x5e56a6:stop"
+      ]
+    },
+    "0x5e95b2": {
+      "full_defs": [
+        "0x5e9689"
+      ],
+      "loads": [
+        "0x5e95b8"
+      ],
+      "nodes": 9,
+      "owner": "0x5e9550",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x5e95c7:stop",
+        "0x5e968d:stop"
+      ]
+    },
+    "0x5ecd52": {
+      "full_defs": [],
+      "loads": [
+        "0x5ecd57"
+      ],
+      "nodes": 5,
+      "owner": "0x5ecc90",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x5ecd5e:stop"
+      ]
+    },
+    "0x5f4363": {
+      "full_defs": [
+        "0x5f43fd"
+      ],
+      "loads": [
+        "0x5f4369"
+      ],
+      "nodes": 10,
+      "owner": "0x5f4180",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x5f4380:stop",
+        "0x5f43ff:stop"
+      ]
+    },
+    "0x5f46d2": {
+      "full_defs": [
+        "0x5f49e2"
+      ],
+      "loads": [
+        "0x5f46d8"
+      ],
+      "nodes": 28,
+      "owner": "0x5f4180",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x5f46ef:stop",
+        "0x5f49ff:stop",
+        "0x5f4a1e:ret"
+      ]
+    },
+    "0x5f4887": {
+      "full_defs": [
+        "0x5f49e2"
+      ],
+      "loads": [
+        "0x5f488d"
+      ],
+      "nodes": 28,
+      "owner": "0x5f4180",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x5f48a4:stop",
+        "0x5f49ff:stop",
+        "0x5f4a1e:ret"
+      ]
+    },
+    "0x5f494a": {
+      "full_defs": [
+        "0x5f49fb"
+      ],
+      "loads": [
+        "0x5f4950"
+      ],
+      "nodes": 28,
+      "owner": "0x5f4180",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x5f4967:stop",
+        "0x5f49ff:stop",
+        "0x5f4a1e:ret"
+      ]
+    },
+    "0x603a65": {
+      "full_defs": [
+        "0x603a74"
+      ],
+      "loads": [
+        "0x603a6a"
+      ],
+      "nodes": 9,
+      "owner": "0x6039e0",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x603a7b:stop"
+      ]
+    },
+    "0x6133a0": {
+      "full_defs": [
+        "0x6133ae"
+      ],
+      "loads": [
+        "0x6133a6"
+      ],
+      "nodes": 6,
+      "owner": "0x613300",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x6133b5:stop"
+      ]
+    },
+    "0x61e14d": {
+      "full_defs": [],
+      "loads": [
+        "0x61e153"
+      ],
+      "nodes": 8,
+      "owner": "0x61e080",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x61e161:stop"
+      ]
+    },
+    "0x61f191": {
+      "full_defs": [],
+      "loads": [
+        "0x61f197"
+      ],
+      "nodes": 8,
+      "owner": "0x61f0d0",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x61f1a5:stop"
+      ]
+    },
+    "0x63f5a3": {
+      "full_defs": [],
+      "loads": [
+        "0x63f5a8"
+      ],
+      "nodes": 5,
+      "owner": "0x63f480",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x63f5b4:stop"
+      ]
+    },
+    "0x63f5ba": {
+      "full_defs": [],
+      "loads": [
+        "0x63f5c2"
+      ],
+      "nodes": 10,
+      "owner": "0x63f480",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x63f5ca:stop",
+        "0x63f5f5:stop"
+      ]
+    },
+    "0x64d017": {
+      "full_defs": [],
+      "loads": [
+        "0x64d01c"
+      ],
+      "nodes": 5,
+      "owner": "0x64cf20",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x64d028:stop"
+      ]
+    },
+    "0x64d02e": {
+      "full_defs": [],
+      "loads": [
+        "0x64d036"
+      ],
+      "nodes": 10,
+      "owner": "0x64cf20",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x64d03e:stop",
+        "0x64d09d:stop"
+      ]
+    },
+    "0x6b0124": {
+      "full_defs": [],
+      "loads": [
+        "0x6b0129"
+      ],
+      "nodes": 4,
+      "owner": "0x6af990",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x6b0133:stop"
+      ]
+    },
+    "0x7b30dc": {
+      "full_defs": [],
+      "loads": [
+        "0x7b30e2"
+      ],
+      "nodes": 8,
+      "owner": "0x7b3020",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x7b30f0:stop"
+      ]
+    },
+    "0x7d2e72": {
+      "full_defs": [
+        "0x7d2eb5"
+      ],
+      "loads": [
+        "0x7d2e78"
+      ],
+      "nodes": 14,
+      "owner": "0x7d2e10",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x7d2e8b:stop",
+        "0x7d2ebf:call"
+      ]
+    },
+    "0x7d320a": {
+      "full_defs": [],
+      "loads": [
+        "0x7d3210"
+      ],
+      "nodes": 12,
+      "owner": "0x7d30d0",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x7d321e:stop",
+        "0x7d3248:call"
+      ]
+    },
+    "0x813271": {
+      "full_defs": [],
+      "loads": [
+        "0x813277"
+      ],
+      "nodes": 16,
+      "owner": "0x813160",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x81329f:stop"
+      ]
+    },
+    "0x813413": {
+      "full_defs": [
+        "0x813424",
+        "0x813460"
+      ],
+      "loads": [
+        "0x81341b",
+        "0x813456"
+      ],
+      "nodes": 16,
+      "owner": "0x813160",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x813426:stop",
+        "0x813467:stop"
+      ]
+    },
+    "0x81346d": {
+      "full_defs": [
+        "0x81348f",
+        "0x81368b"
+      ],
+      "loads": [
+        "0x813473"
+      ],
+      "nodes": 28,
+      "owner": "0x813160",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x813491:stop",
+        "0x8136a4:call"
+      ]
+    },
+    "0x8134bc": {
+      "full_defs": [],
+      "loads": [
+        "0x8134c1"
+      ],
+      "nodes": 7,
+      "owner": "0x813160",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x8134cc:stop"
+      ]
+    },
+    "0x813741": {
+      "full_defs": [
+        "0x813746"
+      ],
+      "loads": [
+        "0x813746"
+      ],
+      "nodes": 6,
+      "owner": "0x813700",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x813752:stop"
+      ]
+    },
+    "0x814a81": {
+      "full_defs": [],
+      "loads": [
+        "0x814a87"
+      ],
+      "nodes": 6,
+      "owner": "0x8149a0",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x814a90:stop"
+      ]
+    },
+    "0x82a83d": {
+      "full_defs": [],
+      "loads": [
+        "0x82a842"
+      ],
+      "nodes": 4,
+      "owner": "0x82a7b0",
+      "ptr_other": [],
+      "role": "installer",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x82a849:stop"
+      ]
+    },
+    "0x8974b0": {
+      "full_defs": [],
+      "loads": [
+        "0x8974b5"
+      ],
+      "nodes": 3,
+      "owner": "0x8974b0",
+      "ptr_other": [],
+      "role": "probe",
+      "slot": "0x8a434c",
+      "terminals": [
+        "0x8974bd:ret"
+      ]
+    }
+  },
+  "cuts": {
+    "after_returns": 796242,
+    "before_returns": 796242,
+    "liberal": {
+      "entries": [],
+      "individual": {},
+      "nodes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_intersections": {}
+    },
+    "matched": {
+      "entries": [],
+      "individual": {},
+      "nodes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_intersections": {}
+    }
+  },
+  "nonkey_short": {
+    "0x401718": [
+      "0x401717",
+      "0x40177d"
+    ],
+    "0x40171d": [
+      "0x40171c",
+      "0x401772"
+    ],
+    "0x40175a": [
+      "0x401759",
+      "0x401780"
+    ],
+    "0x4017a2": [
+      "0x4017a1",
+      "0x4017c8"
+    ],
+    "0x4017cb": [
+      "0x4017ca",
+      "0x4017f1"
+    ],
+    "0x4017ef": [
+      "0x4017ee",
+      "0x401815"
+    ],
+    "0x40182a": [
+      "0x401829",
+      "0x401850"
+    ],
+    "0x40184f": [
+      "0x40184e",
+      "0x401875"
+    ],
+    "0x8974d1": [
+      "0x8974d0",
+      "0x897537"
+    ],
+    "0x897550": [
+      "0x89754f",
+      "0x897568"
+    ],
+    "0x897690": [
+      "0x89768f",
+      "0x8976aa"
+    ],
+    "0x897744": [
+      "0x897743",
+      "0x89775f"
+    ],
+    "0x897749": [
+      "0x897748",
+      "0x897764"
+    ],
+    "0x89774e": [
+      "0x89774d",
+      "0x897769"
+    ],
+    "0x897753": [
+      "0x897752",
+      "0x89776e"
+    ],
+    "0x8977d0": [
+      "0x8977cf",
+      "0x8977eb"
+    ],
+    "0x897884": [
+      "0x897883",
+      "0x8978a0"
+    ],
+    "0x897889": [
+      "0x897888",
+      "0x8978a5"
+    ],
+    "0x89788e": [
+      "0x89788d",
+      "0x8978aa"
+    ],
+    "0x897893": [
+      "0x897892",
+      "0x8978af"
+    ],
+    "0x8978f9": [
+      "0x8978a1",
+      "0x8978f7"
+    ]
+  },
+  "post_checked": true,
+  "projected": "8da3aedcff244e4652aa0db7315cbc64e37cea3c9d36fff0afbaeed1202d9d7f",
+  "raw_words": 215,
+  "roles": {
+    "SafeSEH": 6870,
+    "bind": 3,
+    "crt": 7,
+    "data": 1,
+    "entry": 1,
+    "exit": 1080,
+    "handler": 6869,
+    "installer": 6869,
+    "invoke": 5,
+    "ledger": 5358,
+    "named": 16231,
+    "policy": 178,
+    "registration": 2168,
+    "review": 10,
+    "roots": 1301,
+    "runtime": 2497,
+    "scope": 16,
+    "script": 2348,
+    "service": 1969,
+    "typed_frame": 36,
+    "unresolved": 20537
+  },
+  "selected": []
+}

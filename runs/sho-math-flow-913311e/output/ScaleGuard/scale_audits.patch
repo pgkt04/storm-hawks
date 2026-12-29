@@ -1,0 +1,69 @@
+--- a/tools/lift/audit_whole.py
++++ b/tools/lift/audit_whole.py
+@@ -31,4 +31,5 @@
+ NEW_SITES = {'0x401212': ('0x401080', '0x694b89', 'allocate_array'),
++             '0x7b2495': ('0x7b2480', '0x694fd8', 'allocate_new'),
+              '0x811b82': ('0x811b80', '0x694fd8', 'allocate_new'),
+              '0x62317e': ('0x623130', '0x694fd8', 'allocate_new'),
+              '0x41f14f': ('0x41f120', '0x694fd8', 'allocate_new')}
+--- a/tools/lift/whole/check_local_services.py
++++ b/tools/lift/whole/check_local_services.py
+@@ -464,6 +464,25 @@
+                  == int(r['size'], 16) > 0, 'storage', 'wrong size immediate')
+         approved[pc] = name
++    # This single variable request is not an immediate and has no StorageRule.
++    # The outer call has two caller-cleaned words, the inner E8 only one.
++    for start, home, last, thunk, window in (
++            (0x622116, 0x622070, 0x622224, False, '6a00 57 e862031900 8b4e04 83c408 8be8'),
++            (0x7b2480, 0x7b2480, 0x7b24da, False,
++             '8b4c2404 83ec0c 85c9 7716 33c9 8d148d00000000 52 e83e2beeff 83c404 83c40c c3 '
++             '83c8ff 33d2 f7f1 83f804 73e0 8d442410 50 8d4c2404 c744241400000000 ff15ac468a00 '
++             '68089d9900 8d4c2404 51 c744240818009900 e8f12aeeff'),
++            (0x694fd8, 0x694fd8, 0x694fdd, True, 'ff2590468a00')):
++        expected = bytes.fromhex(window)
++        need(functions.get(home) == (thunk, [(home, last)]) and
++             all(owner(v) == home and v not in denied for v in range(start, start + len(expected))) and
++             pe.raw(start - pe.base, len(expected)) == expected,
++             'capacity', f'{start:#x} wrong bytes, owner or policy')
++    need(near.get(0x622119) == 0x7b2480 and near.get(0x7b2495) == 0x694fd8 and
++         imports.get(0x8a4690) == LIBRARIES['allocate_new'][:2] and
++         stubs.get(0x694fd8) == ('allocate_new', '!'.join(imports[0x8a4690])) and 0x7b2495 not in approved,
++         'capacity', 'wrong parent, provider or duplicate storage grant')
++    approved[0x7b2495] = 'allocate_new'
+     return approved
+ 
+ 
+ def linked_storage(linked, ordinals):
+@@ -606,4 +625,5 @@
+     direct, framed = set(), set()
+     release_gaps = set()
++    capacity_entries = set()
+ 
+     def within(va, home):
+@@ -670,4 +690,6 @@
+         goal = int(target, 16) if target else None
++        if goal is not None and (0x7b2480 < goal < 0x7b24db or 0x622116 <= goal < 0x622124):
++            capacity_entries.add((va, owner, form, kind, goal))
+         if kind in ('call', 'initializer'):
+             need(form == 'CALL' and size == 5 and code[:1] == b'\xe8' and owner and
+                  (end + int.from_bytes(code[1:], 'little', signed=True)) & 0xffffffff == goal,
+@@ -712,4 +734,11 @@
+     excluded = set()
+     if 'release_new' in ordinals:
++        need(capacity_entries == {(0x622102, '0x622070', 'JNC', 'branch', 0x622116),
++                                  (0x7b2489, '0x7b2480', 'JA', 'branch', 0x7b24a1),
++                                  (0x7b24ab, '0x7b2480', 'JNC', 'branch', 0x7b248d)},
++             'capacity', 'unreviewed transfer into size setup')
++        # The ordinary parent edge must also survive source and linked-table verification.
++        need((0x622119, 0x7b2480, 0x62211e, '0x622070') in edges and 0x622119 not in framed,
++             'capacity', 'missing ordinary parent call')
+         need(release_gaps == RELEASE_GAPS.keys(), 'storage-gap', 'changed instruction boundaries')
+         for (lo, hi), (pin, addresses) in RELEASE_GAPS.items():
+@@ -1000,5 +1029,5 @@
+             if 'release_new' in counts:
+-                expected += 39
++                expected += 40
+                 need(tuple(counts[n] for n in ('allocate_new', 'allocate_array', 'release_new', 'release_array'))
+-                     == (37, 3, 2, 1), 'coverage', 'wrong allocation or release totals')
++                     == (38, 3, 2, 1), 'coverage', 'wrong allocation or release totals')
+             need(report['services'] == expected and report['linked']['service_calls'] == expected and

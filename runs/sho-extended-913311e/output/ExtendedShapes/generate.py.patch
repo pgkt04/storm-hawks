@@ -1,0 +1,17 @@
+--- a/tools/lift/whole/generate.py
++++ b/tools/lift/whole/generate.py
+@@ -24,2 +24,3 @@
+ import fp_register
++import fp_arithmetic
+ import vfs_descriptor
+@@ -341,2 +342,5 @@
+                 name, args = self.ops.intern(size, form, fp_register.lower(row, raw, widths))
++            elif form in fp_arithmetic.FORMS:
++                raw = self.image[va-integer.BASE:resume-integer.BASE]
++                name, args = self.ops.intern(size, form, fp_arithmetic.lower(row, raw, widths))
+             elif form in boot.X87:
+@@ -510,3 +514,3 @@
+     modules = [integer, image_data, abi, frame_rules, sse_lower, thread_view, return_frame, import_flow, carry_shapes,
+-               boot, x87_shapes, image_headers, repe_cmpsb, rep_string, boot.tls_shape, flag_pair, cpu_view, vfs_descriptor,
++               boot, x87_shapes, fp_arithmetic, image_headers, repe_cmpsb, rep_string, boot.tls_shape, flag_pair, cpu_view, vfs_descriptor,
+                module_flow, scalar_shape, fp_register, compare_shape]

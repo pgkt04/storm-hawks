@@ -1,0 +1,276 @@
+{
+  "activated": [],
+  "approved_sha": "72620b3e36768f735c41cbf772163c88fb5866272fe4e7a67da3a9ab5fa182f2",
+  "authority": "none",
+  "baseline_catalog_sha": "1d8b9ab9043f37119955c572fc0c9b3945f1a01fd31b491d112d6fb8a75bed95",
+  "baseline_sha": "11194156b916eaf8f0354bb54b6360bdbf521338f05b40befb2bbc854782ec51",
+  "crt_dispatch_stop": "0x694da1",
+  "cut": {
+    "external_direct_edges": 0,
+    "external_reads": {
+      "0x604960": [
+        "0xa67558",
+        "0x604969",
+        "import:KERNEL32.dll!WaitForSingleObject"
+      ],
+      "0x6049a4": [
+        "0xa6755c",
+        "0x6049b0",
+        "import:KERNEL32.dll!ReleaseSemaphore"
+      ],
+      "0x6049d0": [
+        "0xa67558",
+        "0x6049d9",
+        "import:KERNEL32.dll!ReleaseSemaphore"
+      ],
+      "0x6049f0": [
+        "0xa6755c",
+        "0x6049f9",
+        "not-near-direct-call"
+      ],
+      "0x604ace": [
+        "0xa67558",
+        "0x604ad8",
+        "import:KERNEL32.dll!ReleaseSemaphore"
+      ],
+      "0x7b4920": [
+        "0xa6ecd0",
+        "0x7b4937",
+        "import:KERNEL32.dll!WaitForSingleObject"
+      ],
+      "0x7b496a": [
+        "0xa6ecd0",
+        "0x7b4978",
+        "import:KERNEL32.dll!ReleaseMutex"
+      ],
+      "0x7b4990": [
+        "0xa6ecd0",
+        "0x7b4998",
+        "import:KERNEL32.dll!WaitForSingleObject"
+      ],
+      "0x7b49aa": [
+        "0xa6ecd0",
+        "0x7b49bd",
+        "import:KERNEL32.dll!ReleaseMutex"
+      ],
+      "0x7bdda9": [
+        "0xa6ecd0",
+        "0x7bddbb",
+        "import:KERNEL32.dll!WaitForSingleObject"
+      ],
+      "0x7bddee": [
+        "0xa6ecd0",
+        "0x7bddfb",
+        "import:KERNEL32.dll!ReleaseMutex"
+      ],
+      "0x7bf6a3": [
+        "0xa6ecd0",
+        "0x7bf6bc",
+        "import:KERNEL32.dll!WaitForSingleObject"
+      ],
+      "0x7bf6ee": [
+        "0xa6ecd0",
+        "0x7bf6fb",
+        "import:KERNEL32.dll!ReleaseMutex"
+      ],
+      "0x7c2aff": [
+        "0xa6ecd0",
+        "0x7c2b07",
+        "import:KERNEL32.dll!WaitForSingleObject"
+      ],
+      "0x7c2b15": [
+        "0xa6ecd0",
+        "0x7c2b29",
+        "import:KERNEL32.dll!ReleaseMutex"
+      ],
+      "0x7c51c0": [
+        "0xa6ed38",
+        "0x7c51c9",
+        "import:KERNEL32.dll!WaitForSingleObject"
+      ],
+      "0x7c5200": [
+        "0xa6ed38",
+        "0x7c520d",
+        "import:KERNEL32.dll!ReleaseMutex"
+      ],
+      "0x7c5220": [
+        "0xa6ed38",
+        "0x7c5228",
+        "import:KERNEL32.dll!WaitForSingleObject"
+      ],
+      "0x7c523a": [
+        "0xa6ed38",
+        "0x7c524d",
+        "import:KERNEL32.dll!ReleaseMutex"
+      ],
+      "0x7c5fec": [
+        "0xa6ed38",
+        "0x7c5ff4",
+        "import:KERNEL32.dll!WaitForSingleObject"
+      ],
+      "0x7c6002": [
+        "0xa6ed38",
+        "0x7c6015",
+        "import:KERNEL32.dll!ReleaseMutex"
+      ]
+    },
+    "held_before": {
+      "import-value:KERNEL32.dll!CloseHandle": 6,
+      "import-value:KERNEL32.dll!CreateMutexA": 2,
+      "import-value:KERNEL32.dll!ReleaseMutex": 10,
+      "import-value:KERNEL32.dll!ReleaseSemaphore": 1,
+      "import-value:KERNEL32.dll!WaitForSingleObject": 15,
+      "import:KERNEL32.dll!CloseHandle": 50,
+      "import:KERNEL32.dll!CreateMutexA": 20,
+      "import:KERNEL32.dll!CreateSemaphoreA": 8,
+      "import:KERNEL32.dll!ReleaseMutex": 156,
+      "import:KERNEL32.dll!ReleaseSemaphore": 11,
+      "import:KERNEL32.dll!WaitForSingleObject": 133
+    },
+    "local_exit_branches": {
+      "0x8a2b47": "0x8a2b67",
+      "0x8a2b64": "0x8a2b50",
+      "0x8a2b87": "0x8a2ba7",
+      "0x8a2ba4": "0x8a2b90"
+    },
+    "registration_literals": 1080,
+    "registrations": 1084,
+    "short_interiors": 4,
+    "switch_cuts": {
+      "0x72a846": 24,
+      "0x72aad2": 24
+    }
+  },
+  "decode_stop": "0x694bff",
+  "dormant_roots": 1301,
+  "mode": "post",
+  "ok": true,
+  "old_mutexes": 17,
+  "post_catalog_sha": "6c9d356ea94d056bbcd25f284c296b4ab91b3187f8d93c7441cd86be40993fec",
+  "projected": {
+    "functions.tsv": "7541b7cce63fbd6a8afafa93a98bd9cb9c5a23087adfa012b2331946a013dedc",
+    "services.tsv": "33a2fc3485dffeec896b6583dd715ef6f7571994274a62f5f298f743b0279e53",
+    "sites.tsv": "b938f55a8e543c2971b1b073c5537a696abc7610b454974d62eb0742d5becdca"
+  },
+  "projected_held": {
+    "import-value:KERNEL32.dll!CloseHandle": 6,
+    "import-value:KERNEL32.dll!CreateMutexA": 2,
+    "import-value:KERNEL32.dll!ReleaseMutex": 10,
+    "import-value:KERNEL32.dll!ReleaseSemaphore": 1,
+    "import-value:KERNEL32.dll!WaitForSingleObject": 15,
+    "import:KERNEL32.dll!CloseHandle": 50,
+    "import:KERNEL32.dll!CreateMutexA": 18,
+    "import:KERNEL32.dll!CreateSemaphoreA": 6,
+    "import:KERNEL32.dll!ReleaseMutex": 156,
+    "import:KERNEL32.dll!ReleaseSemaphore": 11,
+    "import:KERNEL32.dll!WaitForSingleObject": 133
+  },
+  "projected_kinds": {
+    "bind": 3,
+    "branch": 130985,
+    "call": 61384,
+    "data": 1,
+    "initializer": 1,
+    "invoke": 5,
+    "native": 1137408,
+    "ret": 31645,
+    "service": 1968,
+    "stop": 59295,
+    "switch": 2
+  },
+  "roles": {
+    "frozen_contracts": 169,
+    "fs_installers": 6869,
+    "historical_denials": 5593,
+    "named_unwind_catch": 16230,
+    "native_review": 9,
+    "prior_ledgers": 11,
+    "safe_seh": 6870,
+    "scope_destinations": 16,
+    "scope_tables": 9,
+    "script_tables": 6,
+    "typed_literals": {
+      "bound": 2,
+      "branch": 4,
+      "exit": 4,
+      "read": 25,
+      "resume": 14,
+      "save": 4
+    },
+    "undecoded_controls": 57
+  },
+  "rows": [
+    {
+      "cell": "0xa67558",
+      "exit": "0x8a1340",
+      "exit_stops": [
+        "0x8a1346"
+      ],
+      "ordinary_return": false,
+      "pc": "0x89725b",
+      "previous_conditional_veto": false,
+      "projected_first_stop": "0x694bff",
+      "registration": "0x89726b",
+      "root": "0x897250",
+      "save": "0x897266",
+      "selected": true,
+      "service": "semaphore_create",
+      "slot": 1224
+    },
+    {
+      "cell": "0xa6755c",
+      "exit": "0x8a1350",
+      "exit_stops": [
+        "0x8a1356"
+      ],
+      "ordinary_return": false,
+      "pc": "0x89728b",
+      "previous_conditional_veto": false,
+      "projected_first_stop": "0x694bff",
+      "registration": "0x89729b",
+      "root": "0x897280",
+      "save": "0x897296",
+      "selected": true,
+      "service": "semaphore_create",
+      "slot": 1225
+    },
+    {
+      "cell": "0xa6ecd0",
+      "exit": "0x8a2b40",
+      "exit_stops": [
+        "0x8a2b53",
+        "0x8a2b6d"
+      ],
+      "ordinary_return": false,
+      "pc": "0x89a356",
+      "previous_conditional_veto": true,
+      "projected_first_stop": "0x694bff",
+      "registration": "0x89a36d",
+      "root": "0x89a350",
+      "save": "0x89a361",
+      "selected": true,
+      "service": "mutex_create",
+      "slot": 1641
+    },
+    {
+      "cell": "0xa6ed38",
+      "exit": "0x8a2b80",
+      "exit_stops": [
+        "0x8a2b93",
+        "0x8a2bad"
+      ],
+      "ordinary_return": false,
+      "pc": "0x89a396",
+      "previous_conditional_veto": true,
+      "projected_first_stop": "0x694bff",
+      "registration": "0x89a3ad",
+      "root": "0x89a390",
+      "save": "0x89a3a1",
+      "selected": true,
+      "service": "mutex_create",
+      "slot": 1643
+    }
+  ],
+  "switches_sha": "f1f6d020467566f24c6891fee0a1233b23cdc22ac243a2029c091ce1a9ba6390",
+  "w35_effects": 3
+}

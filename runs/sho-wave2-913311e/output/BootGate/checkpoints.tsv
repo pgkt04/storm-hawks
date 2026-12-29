@@ -1,0 +1,53 @@
+id	phase	image	primary_va	if_presented	additional_evidence_vas	path_condition_and_scope
+crt.entry	startup	sho	694faa	reached	-	Preferred entry from PE header and W1; examining the entry instruction does not execute TLS, CRT, imports or initializers.
+crt.constructor_dispatch	startup	sho	694da1	unsupported	694d97 694d9c	CRT-state dependent initializer walk. A valid table span is not a model of constructor effects; do not dispatch callbacks.
+app.init	startup	sho	401611	reached	401585 401600	WinMain call-site marker after window and App construction on this path; does not enter the callee or imply successful initialization.
+app.root_init	startup	sho	42f2ce	unsupported	42f2c3	Root virtual task dispatch. Registration/order evidence does not prove every task runs or earlier tasks succeeded.
+device.init	startup	sho	426650	reached	426754 42675b	Device task entry is present; the input-device failure branch is before the Winsock wrapper. No device initialized by this gate.
+device.optional_module	startup	sho	45de41	gated	4266ac 4266ba 45de53	Conditional statistics getter on device setup and module-cache miss; can load PSAPI and resolve GetProcessMemoryInfo before Winsock. Not an inevitable first module load.
+device.direct_input	startup	sho	426754	gated	650aca 696ca0	Block native input device setup. Later Winsock and logger sites remain independently reviewable, not subsequent observations.
+winsock.start	startup	sho	42679c	gated	7bfbcd 82adbc	On the device path after input setup; the wrapper guards initialization. Block before entering wrapper; host ordinal #115 is not a successful WSAStartup.
+winsock.api_start	startup	sho	7bfbcd	gated	7bfbb4 7bfbbb 7bfbc1 7bfbc6 82adbc	Wrapper checks flag, stores one before calling WSAStartup(2.2); set flag is not evidence that the call succeeded.
+updater.construct	startup	sho	4267a1	reached	4771a8 4771f3 477232 47723f 47724a	First-use singleton call-site marker, not a resource scan. Absent updaterEnabled in pinned shipped config selects false default.
+updater.device_root	startup	sho	46ef30	gated	4267a8 46ef34	Default false bypasses the dyn/ search-root path. Never project a changed or unknown setting into permission to modify resource roots.
+connection.first_use	startup	sho	4267b3	gated	43efd5 43efdb 43eff0	ConnectionControl on first construction can open endpoints before script chooses offline. Block the boundary, not just login.
+network.mercury_socket	startup	sho	43ee2e	gated	457b74 7bdd7b 7bb28f 7bb3ac	Mercury constructor and normal socket/bind path; allocation, mode and socket return determine which lower sites are taken.
+network.own_host_lookup	startup	sho	7b36d1	gated	7bb45d 7bb47e 7b36db	Normal bound-address/interface branch calls own-host name and resolver. Resolver traffic is not implied by a call site.
+logger.socket	startup	sho	43ee9a	gated	43dfbe 6958ee	Distinct UDP logger endpoint. Normal socket branch leads to WS2_32 #23.
+logger.bind	startup	sho	43eea3	gated	43e02e 43e071 6958f4	Bind via endpoint wrapper; alternate socket mode differs. Neither wildcard nor loopback is permitted.
+logger.find	startup	sho	43ef3c	gated	7c24f8 7c2182 7c2193 7c05b7 7c05ec 7c05f8	First-use logger construction can issue message_logger with destination -1, without the ServerDiscovery searching setter.
+logger.broadcast	startup	sho	7cc05d	gated	7cbfa5 7cbfbb 7cbfd3 7cc03b 7cc049 7cc052 7cbd68	Selected transaction path: broadcast option, UDP port 20018, bounded retries; attempts and success must not be conflated.
+shared.sendto	transport	sho	7b39b8	gated	7b3906 7b390b 82ad9e	Shared sender on the ordinary endpoint branch. Not evidence of a specific caller, destination, packet or listener.
+shared.recvfrom	transport	sho	48c903	gated	48c841 48c8c9 695918	Common receive sink under normal mode; do not infer which caller supplied an endpoint or that data was received.
+logger.wait_reply	startup	sho	7cc0b9	gated	7cc0de 48c903 695918	Wait/select and possible receive after send. No reply, service or elapsed timeout established.
+logger.accept_destination	startup	sho	7c213c	gated	7c088d	Positive logger count from a reply may select a later log destination. Do not treat the first broadcast address as the only possible destination.
+script.jobs_dispatch	startup	sho	65a7bf	unsupported	42f8a6 44cc2c 65ab79	Job vtable dispatch; a stored provider is not authorization to invoke a script or plugin.
+discovery.provider	startup	sho	891920	reached	891934 48fb52 48f92e 48f981 48f99e	Provider registration and possible constructor are separate. Constructor clears searching before task registration. No search implied.
+discovery.tick_guard	frame	sho	490453	reached	490457 490472	Searching starts false: cmp/je skips receiving. This is a gate-condition marker only, not proof of a frame.
+discovery.enable	frame	sho	48fc6e	gated	48f9c7 48f9ca 48f9d3 48f9d6 48fa56 48fa60 48fa7e	Explicit setter after conversion; unchanged flag returns; changed true can open/bind/configure a socket. No enable action supplied.
+discovery.query	frame	sho	48faf7	gated	48c4a7 48c4ca 48c4cc 48c4df 7cbd68	With changed true and valid handle, search names LoginInterface and also targets UDP/20018. Not the startup logger.
+discovery.receive	frame	sho	4901d1	gated	490457 490472 48c841 48c8c9 48c903	Only with searching true; receive wrapper has alternate transports. Ordinary path leads to recvfrom.
+discovery.probe	frame	sho	4903c6	gated	49037c 490399	A matching, nonempty discovery reply can request further probe traffic. No reply or peer is assumed.
+watcher.receive	frame	sho	7b3a5b	gated	422f06 7b3dd5 7b39e1 48c903	Separate watcher path: disabled receive byte +0x20 in constructed state, plus handler and reentry checks before polling.
+updater.stocktake	startup	sho	47cd5f	gated	42fc99 47cd66	Disabled shipped config branches around scan; enabled or unknown state remains denied, no implicit file access.
+updater.traversal	connection	sho	47c67b	gated	43eb38 47c683	Ordinary logon/disconnect update traversal is config-gated. Does not guard server orders or direct script restart.
+updater.server_order	connection	sho	44296c	gated	45216b 45c4f6 47c0b6 47c188	Conditional server-dispatch routes can start download or install; version-tag connection guard is not updaterEnabled.
+updater.script_install	request	sho	477bca	gated	4765c3 4765f1	Install-and-relaunch binding does not use the ordinary stocktake guard.
+updater.pending_relaunch	frame	sho	47847f	gated	47bf06 478406	Pending-worker path to relaunch; worker completion does not prove download succeeded.
+updater.direct_restart	request	sho	44c429	gated	420438 420441 420454	Independent restart binding reaches host process creation. Never infer creation succeeded from WM_CLOSE.
+process.create	request	sho	420441	gated	4203f3 4203fb 42043f 496708 49670a	CreateProcessA sink, no application name. Separate quit-only caller passes zero; not every call to the relaunch helper creates a process.
+plugins.sound_init	startup	sho	4273ea	gated	813d16 817958	Device init may enter supplied audio middleware. Deny before factory, not after examining plugin exports.
+plugins.event_dispatch	startup	sho	813d2b	unsupported	813d16	Create success and returned event interface required for virtual init. No interface object or fabricated failure/success.
+plugins.default_path	startup	event	100132e4	reached	10002d87 100132e9	Factory's default plugin-path literal is the working directory. No path resolution, directory or loaded module evidenced.
+plugins.scan_dispatch	startup	event	10015e93	unsupported	10015eb0	On success, init calls the plugin scan vtable slot before core initialization. Effective implementation/CWD are not runtime observations.
+plugins.enumerate	startup	event	1001628e	gated	10016279 100162bf 100162ff	Non-null plugin path: _findfirst wildcard enumeration, filter for DLL names. Block before opening the directory.
+plugins.load	startup	event	10016320	gated	1001a2c0	Enumerated suffix match can call core loadPlugin through the imported thunk. Not proof any DLL is a plugin.
+plugins.os_loader	startup	core	10002efe	gated	1001d477 100708f9 100653bb 100653cd 10065404	Core wrapper can LoadLibraryA before plugin exports are queried. Per-image encoded slot, not a raw LE IAT VA; no dynamic load.
+watcher.exit_registration	lifetime	sho	7b401a	reached	7b4015 8a2ac9	Lazy singleton exit registration is a marker, not teardown execution; the cleanup tail jumps to the nub destructor.
+watcher.exit_control	teardown	sho	7b3e39	gated	7b3db1 8a2ac9 7b3e2c 7b3e33 7b3c58 7b3d04 7b3d28 7b3d30	Only when control flag +4 set and option succeeds: broadcast control to UDP/20017, not the logger lookup. Keep denial through destruction.
+watcher.exit_notify	teardown	sho	7b3e47	gated	7b3e40 7b380f 7b3822 7cc5a1 7cc5b6 7cc5d0	Only after control success: separate temporary endpoint for loopback notification via transaction (port 20018). Loopback is not exempt.
+watcher.close	teardown	sho	7b3ea4	gated	7b3e4c 7b3e53 7b3e58 7b3e75 695900	Later close call can receive -1 after previous close; it proves neither a live socket nor successful shutdown.
+discovery.finish	teardown	sho	490040	gated	490023 49002d 49006c	If searching/endpoint state requires cleanup, finish can close the endpoint. No prior search or acquired handle assumed.
+discovery.destroy	teardown	sho	48ff56	gated	48ff34 48ff92	Destructor conditionally closes and removes named task; deletion is not evidence of prior network traffic.
+plugins.event_release	teardown	sho	813acb	unsupported	-	Conditional project-release virtual call in SoundManager destructor. Do not invoke provider or invent a destructor result.
+plugins.winsock_cleanup	teardown	core	10002fd2	gated	10002f83 10002fb6 10002fbd 10074c6a	FMOD's separate WSOCK32 cleanup wrapper depends on its own startup flag. Not a WS2_32 cleanup import in sho.exe.

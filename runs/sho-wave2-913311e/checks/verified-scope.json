@@ -1,0 +1,115 @@
+{
+  "compiler_equivalence": "NOT_TESTED",
+  "coverage": {
+    "crt_nonzero_distinct": 1301,
+    "crt_outside_w0": 1168,
+    "crt_wrongly_covered_by_hull": 0,
+    "entries": 31886,
+    "entry_plus_size_union_extra": 18863,
+    "entry_plus_size_union_omitted": 32452,
+    "entry_plus_size_wrong_endpoints": 2616,
+    "fragments": 35585,
+    "gap_direct_call": [
+      "0x47847f",
+      "0x4203f0"
+    ],
+    "hull_extra_bytes": 21635,
+    "raw_excess": 2057,
+    "split_bodies": 2616,
+    "text_bytes": 4859895,
+    "text_half_open": [
+      "0x401000",
+      "0x8a37f7"
+    ],
+    "w0_bytes": 3957655,
+    "w0_unowned_bytes": 902240
+  },
+  "launch_clearance": false,
+  "revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+  "runtime": "NOT_RUN",
+  "scripts": {
+    "Avatar.unlock": [
+      {
+        "code_sha256": "02c7136f0a8dab09842033b1366d123ee2722aeb9671b3ebd48bc9e40ed6b8a8",
+        "const_path": [
+          9,
+          30
+        ],
+        "line": 258,
+        "offset": "0x2262"
+      },
+      {
+        "code_sha256": "482132449d46e48c360f799b91c4f52a5a0c9cf1ba9e39492386936871880ded",
+        "const_path": [
+          9,
+          45
+        ],
+        "line": 337,
+        "offset": "0x2fca"
+      }
+    ],
+    "Avatar_records": 107,
+    "Avatar_static": "CONSISTENT_WITH_LINES",
+    "derived_distance_zero_compile": "NOT_TESTED",
+    "drop_first_summary_name_join_equal": true,
+    "drop_first_summary_path_join_equal": false,
+    "selection_rows_not_tested": 106
+  },
+  "sha256": {
+    "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "Storm Hawks Sky Race/dev/res/entities/client/Avatar.pyc": "6d720f4049b176eb7fabf284ac300379c07e4b80f043646d63a4b36a4417ff45",
+    "runs/sho-wave0-913311e/output/client-functions.tsv": "fd7169dc8e9902630a3d7d3ed33da440c6f628df919a948af23188f9ee600247",
+    "runs/sho-wave0-913311e/output/source-selection.tsv": "fd4bfcdd09bd15237e55456b9eb99adf286f25f7155fcb522d120efd6fdef33e",
+    "runs/sho-wave1-913311e/checks/pristine-profiles.json": "2be6d76412f81450ee49d36f9610fa319f189cfc05c0a09d6b5c421eea4432c8",
+    "runs/sho-wave1-913311e/derived/script/comparison.json": "63715514a2195747ef13c9cffdcd530fe7fbe627a562182140bf29b414cbb176",
+    "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Avatar.py.txt": "8fbc8b2da391376da159b2beaa57b7072df4ba676064600702879184c7b7e44c"
+  },
+  "windows": {
+    "network_observation": "not_run",
+    "ordinal_references": [
+      {
+        "WS2_32_ordinal": 115,
+        "call": "0x7bfbcd",
+        "iat": "0x8a48f0",
+        "jump_thunk": "0x82adbc"
+      },
+      {
+        "WS2_32_ordinal": 20,
+        "call": "0x7b39b8",
+        "iat": "0x8a4904",
+        "jump_thunk": "0x82ad9e"
+      },
+      {
+        "WS2_32_ordinal": 3,
+        "call": "0x7b3ea4",
+        "iat": "0x8a4928",
+        "jump_thunk": "0x695900"
+      }
+    ],
+    "port_immediate": 20018,
+    "profile_status": "static_match",
+    "static_sites_not_execution_order": {
+      "0x42679c": "0x7bfba0",
+      "0x4267b3": "0x43efb0",
+      "0x43ef3c": "0x7c2410",
+      "0x43eff0": "0x43ede0",
+      "0x7c05f8": "0x7cbf60",
+      "0x7c2193": "0x7c0570",
+      "0x7c24f8": "0x7c2180",
+      "0x7cbd68": "0x7b3900",
+      "0x7cc05d": "0x7cbc90"
+    },
+    "synthetic_false_clears": {
+      "both_weak_claims": 3,
+      "no_attempt_seen_in_middle_phase": 8,
+      "no_successful_send": 7,
+      "zero_attempts_all_phases": 0
+    },
+    "synthetic_histories": 27,
+    "synthetic_phases": [
+      "startup",
+      "middle",
+      "teardown"
+    ]
+  }
+}

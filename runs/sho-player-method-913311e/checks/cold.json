@@ -1,0 +1,399 @@
+{
+  "scope": "Static instruction-start edges on a bounded PE-entry prefix, not execution, functional correctness or permission. Scope exits are not stops in the guest.",
+  "digests": {
+    "image": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "listing": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "owners": "662ed88b2f23a4bd029f3ca6bdf38c6ff73d803d1e8c41dbb8cec33de142f25c",
+    "policy": "9b0cd8fb2deb2e2ca2c9b75de64826c1306bded8fe12b07887fd9a8df99711dc",
+    "sites.tsv": "237e1e27739d36c1288f166431385734750bfc8f334f0e14bbfbedad79cf4915",
+    "services.tsv": "f4dfeb6ffa535d71024da6c038ec755d3c882444d2ae3b65745a63efb72492b9",
+    "program.cpp": "d5ee4566fe8fe3983f8595f5ae714fe94b5d178f536b8ef8126ea90c33157a14",
+    "bands/00690000.cpp": "a4763409b0ff45a5eacd8298d936bdc724cac33b99230a6fc0f995a0e1429a68",
+    "image_data.json": "a9d47ed1f6ba3c21ff24174dc4de3de5c4b16e15c80d85da29a4422d68f882f8",
+    "observed_header_fields.hpp": "e69e2542bbe887c8173b78ce6ac659a2a70984e1ae012628ea43510ea677c4d5"
+  },
+  "facts": {
+    "zero_words": [
+      {
+        "va": "0xa74b14",
+        "basis": "virtual zero-fill (no file bytes)",
+        "range": [
+          "0xa54000",
+          "0xa74b24"
+        ],
+        "initial_value": 0
+      },
+      {
+        "va": "0xa74b10",
+        "basis": "virtual zero-fill (no file bytes)",
+        "range": [
+          "0xa54000",
+          "0xa74b24"
+        ],
+        "initial_value": 0
+      }
+    ],
+    "security_file_word_matches_comparison": true,
+    "security_result": "unknown; neither sampled nor computed",
+    "atomic_arguments": [
+      "&0xa74b14",
+      "load32(load32(FS:0x18) + 4), the TIB StackBase",
+      "0"
+    ],
+    "c_table": {
+      "begin": "0x8a68d4",
+      "end_exclusive": "0x8a68e0",
+      "slots": [
+        "0x0",
+        "0x694ec8",
+        "0x6958aa"
+      ],
+      "outer_resume": "0x694d7d",
+      "callback_rets_not_reached": [
+        "0x694fa9",
+        "0x6958b6"
+      ]
+    },
+    "thunk_iat_slots": {
+      "0x694d78": "0x8a4534",
+      "0x694da1": "0x8a4538",
+      "0x694d57": "0x8a4554"
+    },
+    "header_read_sites": [
+      "0x694ec8",
+      "0x694ed7",
+      "0x694edc",
+      "0x694ee8",
+      "0x694f12",
+      "0x694f1d"
+    ],
+    "pe_tls": {
+      "directory": "0x992e68",
+      "array": "0x8a68e8",
+      "first_word": 0,
+      "scope": "No image-declared TLS callbacks; not a proof against loader or other writes."
+    },
+    "downstream_inventory_only": {
+      "va": "0x694f65",
+      "form": "MOV",
+      "import": "MSVCR80.dll!_adjust_fdiv",
+      "kind": "stop",
+      "reason": "import-value:MSVCR80.dll!_adjust_fdiv"
+    }
+  },
+  "premises": {
+    "cookie-fresh": "At the security initializer load the file-backed default has not been replaced.",
+    "lock-fresh": "Private, non-reentrant startup; no intervening or concurrent write to the initially zero lock. TIB.Self/StackBase readable, intact and stack disjoint; atomic service obeys its checked guest contract.",
+    "state-fresh": "The separate initially zero startup-state word is still zero at BOTH reads. No intervening writer, alias, concurrent or reentrant initializer.",
+    "header-view": "The six site/address/width-specific immutable PE32 header views are supplied, not an arbitrarily mapped header page."
+  },
+  "normal_edge_obligations": [
+    "Graph transfer checks do not establish the semantics of every generated native operation or an executable build. Correct lowering, budget, register/flag availability, mapping, stack and TIB guards are required.",
+    "Security initializer must be called and return normally through its own matched frame. Filetime, process ID, thread ID, tick and counter inputs and output buffers can fail earlier. No sample or derived value is supplied. Post-input branches remain unknown.",
+    "SEH opener must pass its typed frame contract. GetStartupInfoA needs its full writable frame-local output buffer. No exception transfer is assumed.",
+    "Every import labelled service still requires its ABI, arguments, guest memory, return-slot, service policy and result contracts. No service is executed here.",
+    "C-only table requires exact caller, owned return slot, depth, guest words, bounds and held frame. No callback RET is assumed; no C++ callback edge is added."
+  ],
+  "structural": {
+    "premises": [],
+    "states": 149,
+    "services_if_their_guards_pass": {
+      "0x69579b": "KERNEL32.dll!GetSystemTimeAsFileTime",
+      "0x6957a7": "KERNEL32.dll!GetCurrentProcessId",
+      "0x6957af": "KERNEL32.dll!GetCurrentThreadId",
+      "0x6957b7": "KERNEL32.dll!GetTickCount",
+      "0x6957c3": "KERNEL32.dll!QueryPerformanceCounter",
+      "0x694d01": "KERNEL32.dll!GetStartupInfoA",
+      "0x694d27": "KERNEL32.dll!InterlockedCompareExchange",
+      "0x694f2f": "MSVCR80.dll!__set_app_type"
+    },
+    "pruned": {},
+    "unpruned_branches": {
+      "0x695787": [
+        "0x695796",
+        "0x695789"
+      ],
+      "0x69578b": [
+        "0x695796",
+        "0x69578d"
+      ],
+      "0x6957d3": [
+        "0x6957dc",
+        "0x6957d5"
+      ],
+      "0x6957de": [
+        "0x6957e7",
+        "0x6957e0"
+      ],
+      "0x694d2f": [
+        "0x694d49",
+        "0x694d31"
+      ],
+      "0x694d33": [
+        "0x694d3c",
+        "0x694d35"
+      ],
+      "0x694d53": [
+        "0x694d5f",
+        "0x694d55"
+      ],
+      "0x694d66": [
+        "0x694d88",
+        "0x694d68"
+      ],
+      "0x694d95": [
+        "0x694db2",
+        "0x694d97"
+      ],
+      "0x694ed1": [
+        "0x694ed7",
+        "0x694ed3"
+      ],
+      "0x694ee6": [
+        "0x694ed3",
+        "0x694ee8"
+      ],
+      "0x694ef5": [
+        "0x694f12",
+        "0x694ef7"
+      ],
+      "0x694f19": [
+        "0x694ed3",
+        "0x694f1b"
+      ],
+      "0x694efd": [
+        "0x694ed3",
+        "0x694eff"
+      ]
+    },
+    "frontier": [
+      {
+        "va": "0x694d41",
+        "owner": "0x694ce9",
+        "kind": "emitted-stop",
+        "reason": "import:KERNEL32.dll!Sleep",
+        "import": "KERNEL32.dll!Sleep",
+        "pending_resumes": [],
+        "required_prior_sites": [
+          "0x694cf0",
+          "0x694d01",
+          "0x694d27",
+          "0x694faa",
+          "0x6955c0",
+          "0x695766",
+          "0x6957f9"
+        ]
+      },
+      {
+        "va": "0x694d57",
+        "owner": "0x694ce9",
+        "kind": "emitted-stop",
+        "reason": "call-thunk",
+        "import": "MSVCR80.dll!_amsg_exit",
+        "pending_resumes": [],
+        "required_prior_sites": [
+          "0x694cf0",
+          "0x694d01",
+          "0x694d27",
+          "0x694faa",
+          "0x6955c0",
+          "0x695766",
+          "0x6957f9"
+        ]
+      },
+      {
+        "va": "0x694da1",
+        "owner": "0x694ce9",
+        "kind": "policy-stop",
+        "reason": "offline:crt.constructor_dispatch",
+        "import": "MSVCR80.dll!_initterm",
+        "pending_resumes": [],
+        "required_prior_sites": [
+          "0x694cf0",
+          "0x694d01",
+          "0x694d27",
+          "0x694faa",
+          "0x6955c0",
+          "0x695766",
+          "0x6957f9"
+        ]
+      },
+      {
+        "va": "0x694db2",
+        "owner": "0x694ce9",
+        "kind": "scope-exit",
+        "reason": "later CRT on a structural state-skip arm; not a completed initializer",
+        "import": null,
+        "pending_resumes": [],
+        "required_prior_sites": [
+          "0x694cf0",
+          "0x694d01",
+          "0x694d27",
+          "0x694faa",
+          "0x6955c0",
+          "0x695766",
+          "0x6957f9"
+        ]
+      },
+      {
+        "va": "0x694eff",
+        "owner": "0x694ec8",
+        "kind": "unproven-header-read",
+        "reason": "PE32+ arm lacks site-specific header view; no general header mapping assumed",
+        "import": null,
+        "pending_resumes": [
+          "0x694d7d"
+        ],
+        "required_prior_sites": [
+          "0x694cf0",
+          "0x694d01",
+          "0x694d27",
+          "0x694d68",
+          "0x694d78",
+          "0x694ec8",
+          "0x694faa",
+          "0x6955c0",
+          "0x695766",
+          "0x6957f9"
+        ]
+      },
+      {
+        "va": "0x694f37",
+        "owner": "0x694ec8",
+        "kind": "emitted-stop",
+        "reason": "import:MSVCR80.dll!_encode_pointer",
+        "import": "MSVCR80.dll!_encode_pointer",
+        "pending_resumes": [
+          "0x694d7d"
+        ],
+        "required_prior_sites": [
+          "0x694cf0",
+          "0x694d01",
+          "0x694d27",
+          "0x694d68",
+          "0x694d78",
+          "0x694ec8",
+          "0x694f2f",
+          "0x694faa",
+          "0x6955c0",
+          "0x695766",
+          "0x6957f9"
+        ]
+      }
+    ],
+    "entered_first_callback_in_graph": true,
+    "entered_second_callback_in_graph": false
+  },
+  "conditional_cold": {
+    "premises": [
+      "cookie-fresh",
+      "header-view",
+      "lock-fresh",
+      "state-fresh"
+    ],
+    "states": 121,
+    "services_if_their_guards_pass": {
+      "0x69579b": "KERNEL32.dll!GetSystemTimeAsFileTime",
+      "0x6957a7": "KERNEL32.dll!GetCurrentProcessId",
+      "0x6957af": "KERNEL32.dll!GetCurrentThreadId",
+      "0x6957b7": "KERNEL32.dll!GetTickCount",
+      "0x6957c3": "KERNEL32.dll!QueryPerformanceCounter",
+      "0x694d01": "KERNEL32.dll!GetStartupInfoA",
+      "0x694d27": "KERNEL32.dll!InterlockedCompareExchange",
+      "0x694f2f": "MSVCR80.dll!__set_app_type"
+    },
+    "pruned": {
+      "0x695787": {
+        "premise": "cookie-fresh",
+        "kept": "0x695796",
+        "excluded": "0x695789",
+        "why": "Loaded file default equals comparison operand; intervening MOV does not write ZF."
+      },
+      "0x694d2f": {
+        "premise": "lock-fresh",
+        "kept": "0x694d49",
+        "excluded": "0x694d31",
+        "why": "CompareExchange returns the old dword, not a BOOL and not StackBase. Old=0 makes TEST/JZ taken."
+      },
+      "0x694d53": {
+        "premise": "state-fresh",
+        "kept": "0x694d5f",
+        "excluded": "0x694d55",
+        "why": "Both incoming blocks define ESI=1. First state read=0 is not 1; JNZ skips _amsg_exit."
+      },
+      "0x694d66": {
+        "premise": "state-fresh",
+        "kept": "0x694d68",
+        "excluded": "0x694d88",
+        "why": "Second state read=0; TEST/JNZ falls through to the store of ESI before the C bounds."
+      },
+      "0x694ed1": {
+        "premise": "header-view",
+        "kept": "0x694ed7",
+        "excluded": "0x694ed3",
+        "why": "Immutable DOS signature matches."
+      },
+      "0x694ee6": {
+        "premise": "header-view",
+        "kept": "0x694ee8",
+        "excluded": "0x694ed3",
+        "why": "Signature at immutable e_lfanew matches."
+      },
+      "0x694ef5": {
+        "premise": "header-view",
+        "kept": "0x694f12",
+        "excluded": "0x694ef7",
+        "why": "Immutable optional-header magic is PE32, not PE32+."
+      },
+      "0x694f19": {
+        "premise": "header-view",
+        "kept": "0x694f1b",
+        "excluded": "0x694ed3",
+        "why": "Directory count is greater than 14."
+      }
+    },
+    "unpruned_branches": {
+      "0x6957d3": [
+        "0x6957dc",
+        "0x6957d5"
+      ],
+      "0x6957de": [
+        "0x6957e7",
+        "0x6957e0"
+      ]
+    },
+    "frontier": [
+      {
+        "va": "0x694f37",
+        "owner": "0x694ec8",
+        "kind": "emitted-stop",
+        "reason": "import:MSVCR80.dll!_encode_pointer",
+        "import": "MSVCR80.dll!_encode_pointer",
+        "pending_resumes": [
+          "0x694d7d"
+        ],
+        "required_prior_sites": [
+          "0x694cf0",
+          "0x694d01",
+          "0x694d27",
+          "0x694d68",
+          "0x694d78",
+          "0x694ec8",
+          "0x694f2f",
+          "0x694faa",
+          "0x6955c0",
+          "0x695766",
+          "0x69579b",
+          "0x6957a7",
+          "0x6957af",
+          "0x6957b7",
+          "0x6957c3",
+          "0x6957f9"
+        ]
+      }
+    ],
+    "entered_first_callback_in_graph": true,
+    "entered_second_callback_in_graph": false
+  },
+  "limits": "Neither profile estimates the first runtime fault. Scope ends at denied imports/policy, unproved reads, or departure from the reviewed prefix. No code after an unresolved import is followed."
+}

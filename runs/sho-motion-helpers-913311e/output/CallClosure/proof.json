@@ -1,0 +1,83 @@
+{
+  "baseline_sites": 1423105,
+  "contacts": {
+    "42": {
+      "W43-held": 1
+    },
+    "43": {
+      "W42-entry": 247,
+      "W42-thunk": 12,
+      "W44-source": 45,
+      "indirect": 26
+    },
+    "44": {
+      "FF-indexed": 2,
+      "FF-register": 29,
+      "FF-slot": 1,
+      "W42-entry": 83,
+      "W42-thunk": 6,
+      "W44-source": 1,
+      "slot-value": 1
+    }
+  },
+  "distinct_direct": {
+    "43": {
+      "W42-entry": 46,
+      "W42-thunk": 12,
+      "W44-source": 26
+    },
+    "44": {
+      "W42-entry": 28,
+      "W42-thunk": 6,
+      "W44-source": 1
+    }
+  },
+  "helpers": 27,
+  "kinds": {
+    "branch": 127,
+    "native": 1140,
+    "ret": 50,
+    "stop": 123
+  },
+  "roles": {
+    "BRANCH": 14,
+    "CBRANCH": 112,
+    "E8": 90,
+    "FF-indexed": 2,
+    "FF-register": 29,
+    "FF-slot": 1,
+    "REP": 1,
+    "RETURN": 50,
+    "slot-value": 1
+  },
+  "sha256": {
+    "contacts.tsv": "81674e6dcb5bf2996f6176bdfccba63a52985c24de2c2c172a83aacbd35f9bdd",
+    "origins.tsv": "6fe69dad70bbb500ce450412ccf0292f947ba3d6eb511971c1858bea320cec61",
+    "roles.tsv": "791580963d91da4d3b90634a8d6bbde5ce3927af02efa94abbe8f883d564a68c",
+    "sites.tsv": "d6aa3b97c47e015c2d450050467cdea90c0b8cda07245fe4a80da8a42db2db65"
+  },
+  "stops": {
+    "call-thunk": 6,
+    "call-unowned-resume": 83,
+    "call-unresolved-entry": 1,
+    "import-value:MSVCR80.dll!memmove_s": 1,
+    "import:MSVCR80.dll!sprintf": 1,
+    "not-near-direct-call": 31
+  },
+  "synthetic_rejections": [
+    "interior endpoint",
+    "foreign entry",
+    "uncovered target",
+    "branch owner",
+    "branch target",
+    "branch resume",
+    "branch condition",
+    "live call",
+    "live service",
+    "lost comment",
+    "reason drift",
+    "altered evidence",
+    "owner insertion",
+    "extra transfer"
+  ]
+}

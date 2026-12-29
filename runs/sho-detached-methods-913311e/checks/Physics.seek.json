@@ -1,0 +1,30 @@
+{
+  "scope": "detached-source-only",
+  "name": "Physics.seek",
+  "source": "runs/sho-detached-methods-913311e/sources/review.cpp",
+  "packets": {
+    "0x432060": {
+      "role": "method",
+      "line": 301,
+      "end": "0x432083",
+      "kinds": {
+        "native": 8,
+        "branch": 1,
+        "stop": 2,
+        "ret": 2
+      },
+      "stops": [
+        {
+          "pc": "0x432070",
+          "target": "0x431530",
+          "reason": "call-unresolved-entry"
+        },
+        {
+          "pc": "0x43207d",
+          "target": "0x431530",
+          "reason": "call-unresolved-entry"
+        }
+      ]
+    }
+  }
+}

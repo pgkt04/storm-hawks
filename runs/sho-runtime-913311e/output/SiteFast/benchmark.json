@@ -1,0 +1,86 @@
+{
+  "python": "3.12.4",
+  "platform": "win32",
+  "scope": "One reused inspector; elapsed method calls incl I/O + validation, no CLI/JSON formatting. Five warm batches. Open measured separately; no OS cache eviction.",
+  "strict_open_ms": 149.68,
+  "sparse_pages": 22253,
+  "near_explain": {
+    "addresses": [
+      "0x401000",
+      "0x401001",
+      "0x401002",
+      "0x401003",
+      "0x401004",
+      "0x401005",
+      "0x401006",
+      "0x401007"
+    ],
+    "calls_per_batch": 256,
+    "us_per_call_batches": [
+      78.09,
+      81.94,
+      82.28,
+      81.67,
+      80.33
+    ],
+    "median_us_per_call": 81.67
+  },
+  "wide_explain": {
+    "addresses": [
+      "0x401000",
+      "0x44a80f",
+      "0x4955f0",
+      "0x4e0c70",
+      "0x52ca78",
+      "0x579114",
+      "0x5c4588",
+      "0x60adb4",
+      "0x651903",
+      "0x6a0dae",
+      "0x6ef5fb",
+      "0x738b68",
+      "0x79558e",
+      "0x7e6607",
+      "0x836939",
+      "0x8a37f6"
+    ],
+    "calls_per_batch": 128,
+    "us_per_call_batches": [
+      273.41,
+      273.01,
+      268.98,
+      265.34,
+      267.15
+    ],
+    "median_us_per_call": 268.98
+  },
+  "wide_preview_limit8": {
+    "addresses": [
+      "0x401000",
+      "0x44a80f",
+      "0x4955f0",
+      "0x4e0c70",
+      "0x52ca78",
+      "0x579114",
+      "0x5c4588",
+      "0x60adb4",
+      "0x651903",
+      "0x6a0dae",
+      "0x6ef5fb",
+      "0x738b68",
+      "0x79558e",
+      "0x7e6607",
+      "0x836939",
+      "0x8a37f6"
+    ],
+    "calls_per_batch": 64,
+    "us_per_call_batches": [
+      268.83,
+      284.08,
+      266.73,
+      278.17,
+      270.1
+    ],
+    "median_us_per_call": 270.1
+  }
+}

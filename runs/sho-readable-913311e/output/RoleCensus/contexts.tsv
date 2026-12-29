@@ -1,0 +1,427 @@
+source_line	export_line	label_lines	script	record_file_offset	qualified_scope	candidate_phases	line	load_offset	member_offset	origin	spelling	module	member	call_offset	W0_registrar_va	W0_role	W0_candidate_va	extended_kind	extended_target_va	tp_new	registration_va
+2	12	22	entities/client/Account.pyc	0x8	<module>	00_entities	7	43	46	W0	BigWorld.Entity	BigWorld	Entity			unknown		type	0xa0e808		0x44cc8f
+3	12	22	entities/client/Account.pyc	0x138	Account.__init__	unassigned	9	0	3	W0	BigWorld.Entity	BigWorld	Entity			unknown		type	0xa0e808		0x44cc8f
+4	118	158	entities/client/Account.pyc	0x506	Account.loaded	unassigned	62	188	191	W0	BigWorld.player	BigWorld	player	194	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+5	12	22	entities/client/AccountRequester.pyc	0x8	<module>	00_entities	3	39	42	W0	BigWorld.Entity	BigWorld	Entity			unknown		type	0xa0e808		0x44cc8f
+6	12	22	entities/client/AccountRequester.pyc	0xee	AccountRequester.__init__	unassigned	5	0	3	W0	BigWorld.Entity	BigWorld	Entity			unknown		type	0xa0e808		0x44cc8f
+7	236	332	entities/client/AccountRequester.pyc	0x255	AccountRequester.succeedCreate	unassigned	22	44	47	W0	ResMgr.openSection	ResMgr	openSection	53	0x65a6a0	method	0x68eb80	method	0x68eb80		0x898ab0
+8	55	95	entities/client/AnimationWrapper.pyc	0x791	TimedParticleEffect.__call__	unassigned	56	10	13	W0	BigWorld.callback	BigWorld	callback	31	0x65a6a0	method	0x450750	method	0x450750		0x890040
+9	55	95	entities/client/AnimationWrapper.pyc	0x791	TimedParticleEffect.__call__	unassigned	57	34	37	W0	BigWorld.callback	BigWorld	callback	62	0x65a6a0	method	0x450750	method	0x450750		0x890040
+10	59	99	entities/client/AnimationWrapper.pyc	0x896	TimedParticleEffect.stop	unassigned	63	29	32	W0	BigWorld.cancelCallback	BigWorld	cancelCallback	38	0x65a6a0	method	0x44ff10	method	0x44ff10		0x890070
+11	12	22	entities/client/Avatar.pyc	0x8	<module>	00_entities;00_import;01_init;02_local;03_select;04_spawn;05_avatar;06_world_ui;07_deferred;branch_edit_or_empty;branch_login_or_exit;shared_dispatch;shared_gui_candidates	16	175	178	W0	BigWorld.Entity	BigWorld	Entity			unknown		type	0xa0e808		0x44cc8f
+12	5	8,9	entities/client/Avatar.pyc	0x399	Avatar.enterWorld	05_avatar	20	12	15	W0	BigWorld.AvatarFilter	BigWorld	AvatarFilter	18		unknown		type	0xa0ec60	0x4a7da0	0x891ef0
+13	48	88	entities/client/Avatar.pyc	0x399	Avatar.enterWorld	05_avatar	94	695	698	W0	BigWorld.addShadowEntity	BigWorld	addShadowEntity	704	0x65a6a0	method	0x441880	method	0x441880		0x88f990
+14	118	158	entities/client/Avatar.pyc	0x399	Avatar.enterWorld	05_avatar	110	904	907	W0	BigWorld.player	BigWorld	player	910	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+15	83	123	entities/client/Avatar.pyc	0x14b1	Avatar.leaveWorld	unassigned	179	9	12	W0	BigWorld.delShadowEntity	BigWorld	delShadowEntity	18	0x65a6a0	method	0x441a20	method	0x441a20		0x88f9c0
+16	118	158	entities/client/Avatar.pyc	0x2981	Avatar.transform	unassigned	309	160	163	W0	BigWorld.player	BigWorld	player	166	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+17	55	95	entities/client/Avatar.pyc	0x2981	Avatar.transform	unassigned	318	243	246	W0	BigWorld.callback	BigWorld	callback	269	0x65a6a0	method	0x450750	method	0x450750		0x890040
+18	118	158	entities/client/Avatar.pyc	0x2981	Avatar.transform	unassigned	319	276	279	W0	BigWorld.player	BigWorld	player	282	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+19	118	158	entities/client/Avatar.pyc	0x2e58	Avatar.rank	unassigned	331	3	6	W0	BigWorld.player	BigWorld	player	9	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+20	38	73,74	entities/client/Avatar.pyc	0x2fca	Avatar.unlock	unassigned	339	22	25	W0	BigWorld.Servo	BigWorld	Servo	55		unknown		type	0xa10708	0x554d50	0x894ed0
+21	231	325	entities/client/Avatar.pyc	0x3187	Avatar.fxMaker	unassigned	359	147	150	W0	Pixie.create	Pixie	create	156	0x65a6a0	method	0x7d7e00	method	0x7d7e00		0x89a720
+22	55	95	entities/client/Avatar.pyc	0x38ad	PlayerAvatar.enterWorld	05_avatar	384	92	95	W0	BigWorld.callback	BigWorld	callback	104	0x65a6a0	method	0x450750	method	0x450750		0x890040
+23	154	194	entities/client/Avatar.pyc	0x38ad	PlayerAvatar.enterWorld	05_avatar	387	143	146	W0	BigWorld.target	BigWorld	target		0x65a6f0	provider	0x46a8b0	provider	0x46a8b0		0x891510
+24	15	27,28	entities/client/Avatar.pyc	0x38ad	PlayerAvatar.enterWorld	05_avatar	403	285	288	W0	BigWorld.FootTrigger	BigWorld	FootTrigger	294		unknown		type	0xa0f968	0x5322a0	0x8946b0
+25	15	27,28	entities/client/Avatar.pyc	0x38ad	PlayerAvatar.enterWorld	05_avatar	405	309	312	W0	BigWorld.FootTrigger	BigWorld	FootTrigger	318		unknown		type	0xa0f968	0x5322a0	0x8946b0
+26	121	161	entities/client/Avatar.pyc	0x3b69	PlayerAvatar.enterWorld.increaseDrawDistance	05_avatar	382	3	6	W0	BigWorld.projection	BigWorld	projection	9	0x65a6a0	method	0x4627a0	method	0x4627a0		0x891490
+27	90	130	entities/client/Avatar.pyc	0x42f1	PlayerAvatar.meetOtherPlayer	unassigned	437	0	3	W0	BigWorld.entities	BigWorld	entities		0x65a6f0	provider	0x48af10	provider	0x48af10		0x891850
+28	90	130	entities/client/Avatar.pyc	0x42f1	PlayerAvatar.meetOtherPlayer	unassigned	438	26	29	W0	BigWorld.entities	BigWorld	entities		0x65a6f0	provider	0x48af10	provider	0x48af10		0x891850
+29	90	130	entities/client/Avatar.pyc	0x4569	PlayerAvatar.notifyOfProposal	unassigned	451	50	53	W0	BigWorld.entities	BigWorld	entities		0x65a6f0	provider	0x48af10	provider	0x48af10		0x891850
+30	90	130	entities/client/Avatar.pyc	0x4928	PlayerAvatar.addFriendByID	unassigned	470	0	3	W0	BigWorld.entities	BigWorld	entities		0x65a6f0	provider	0x48af10	provider	0x48af10		0x891850
+31	90	130	entities/client/Avatar.pyc	0x4e35	PlayerAvatar.sendToAnyone	unassigned	505	47	50	W0	BigWorld.entities	BigWorld	entities		0x65a6f0	provider	0x48af10	provider	0x48af10		0x891850
+32	90	130	entities/client/Avatar.pyc	0x5893	PlayerAvatar.tradeStarted	unassigned	563	0	3	W0	BigWorld.entities	BigWorld	entities		0x65a6f0	provider	0x48af10	provider	0x48af10		0x891850
+33	55	95	entities/client/Avatar.pyc	0x5fb7	PlayerAvatar.boost	unassigned	613	70	73	W0	BigWorld.callback	BigWorld	callback	82	0x65a6a0	method	0x450750	method	0x450750		0x890040
+34	236	332	entities/client/BWPersonality.pyc	0x467	init	01_init	55	49	52	local_import	ResMgr.openSection	ResMgr	openSection	58	0x65a6a0	method	0x68eb80	method	0x68eb80		0x898ab0
+35	145	185	entities/client/BWPersonality.pyc	0x467	init	01_init	82	366	369	W0	BigWorld.setGraphicsSetting	BigWorld	setGraphicsSetting	378	0x65a6a0	method	0x688740	method	0x688740		0x8988c0
+36	56	96	entities/client/BWPersonality.pyc	0x467	init	01_init	97	486	489	W0	BigWorld.camera	BigWorld	camera	501	0x65a6a0	method	0x464780	method	0x464780		0x891460
+37	9	16,17	entities/client/BWPersonality.pyc	0x467	init	01_init	97	492	495	W0	BigWorld.CursorCamera	BigWorld	CursorCamera	498		unknown		type	0xa53d00	0x8259b0	0x89ca90
+38	55	95	entities/client/BWPersonality.pyc	0x7c7	init.onSpaceLoaded	01_init	90	0	3	W0	BigWorld.callback	BigWorld	callback	15	0x65a6a0	method	0x450750	method	0x450750		0x890040
+39	55	95	entities/client/BWPersonality.pyc	0x7c7	init.onSpaceLoaded	01_init	91	19	22	W0	BigWorld.callback	BigWorld	callback	31	0x65a6a0	method	0x450750	method	0x450750		0x890040
+40	107	147	entities/client/BWPersonality.pyc	0xbaa	checkAndFixGraphicsState	shared_dispatch	104	0	3	W0	BigWorld.isVideoWindowed	BigWorld	isVideoWindowed	6	0x65a6a0	method	0x44d430	method	0x44d430		0x88fed0
+41	128	168	entities/client/BWPersonality.pyc	0xbaa	checkAndFixGraphicsState	shared_dispatch	108	38	41	W0	BigWorld.resizeWindow	BigWorld	resizeWindow	50	0x65a6a0	method	0x44ca50	method	0x44ca50		0x88ff00
+42	62	102	entities/client/BWPersonality.pyc	0xbaa	checkAndFixGraphicsState	shared_dispatch	110	58	61	W0	BigWorld.changeVideoMode	BigWorld	changeVideoMode	78	0x65a6a0	method	0x44d1f0	method	0x44d1f0		0x88fe10
+43	109	149	entities/client/BWPersonality.pyc	0xd86	start	01_init	117	9	12	W0	BigWorld.listVideoModes	BigWorld	listVideoModes	15	0x65a6a0	method	0x44fdf0	method	0x44fdf0		0x88fde0
+44	62	102	entities/client/BWPersonality.pyc	0xd86	start	01_init	121	44	47	W0	BigWorld.changeVideoMode	BigWorld	changeVideoMode	64	0x65a6a0	method	0x44d1f0	method	0x44d1f0		0x88fe10
+45			entities/client/BWPersonality.pyc	0xd86	start	01_init	122	68	71	W0	BigWorld.FullScreenApsectRatio	BigWorld	FullScreenApsectRatio	81		unknown		unknown			
+46	62	102	entities/client/BWPersonality.pyc	0xd86	start	01_init	124	89	92	W0	BigWorld.changeVideoMode	BigWorld	changeVideoMode	109	0x65a6a0	method	0x44d1f0	method	0x44d1f0		0x88fe10
+47	128	168	entities/client/BWPersonality.pyc	0xd86	start	01_init	125	113	116	W0	BigWorld.resizeWindow	BigWorld	resizeWindow	125	0x65a6a0	method	0x44ca50	method	0x44ca50		0x88ff00
+48	62	102	entities/client/BWPersonality.pyc	0xd86	start	01_init	128	138	141	W0	BigWorld.changeVideoMode	BigWorld	changeVideoMode	150	0x65a6a0	method	0x44d1f0	method	0x44d1f0		0x88fe10
+49	128	168	entities/client/BWPersonality.pyc	0xd86	start	01_init	129	154	157	W0	BigWorld.resizeWindow	BigWorld	resizeWindow	166	0x65a6a0	method	0x44ca50	method	0x44ca50		0x88ff00
+50	236	332	entities/client/BWPersonality.pyc	0x1012	enterGame	02_local	136	21	24	local_import	ResMgr.openSection	ResMgr	openSection	30	0x65a6a0	method	0x68eb80	method	0x68eb80		0x898ab0
+51	196	256,257	entities/client/BWPersonality.pyc	0x1012	enterGame	02_local	143	134	134	from	Vector3	Math	Vector3	146		unknown		type	0xa135c8	0x660ef0	0x662d22
+52	196	256,257	entities/client/BWPersonality.pyc	0x1012	enterGame	02_local	143	152	152	from	Vector3	Math	Vector3	164		unknown		type	0xa135c8	0x660ef0	0x662d22
+53	55	95	entities/client/BWPersonality.pyc	0x1012	enterGame	02_local	153	281	284	W0	BigWorld.callback	BigWorld	callback	296	0x65a6a0	method	0x450750	method	0x450750		0x890040
+54	118	158	entities/client/BWPersonality.pyc	0x1426	fini	branch_login_or_exit	158	0	3	W0	BigWorld.player	BigWorld	player	6	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+55	118	158	entities/client/BWPersonality.pyc	0x1426	fini	branch_login_or_exit	160	22	25	W0	BigWorld.player	BigWorld	player	28	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+56	87	127	entities/client/BWPersonality.pyc	0x1426	fini	branch_login_or_exit	164	85	88	W0	BigWorld.disconnect	BigWorld	disconnect	91	0x65a6a0	method	0x43f310	method	0x43f310		0x88f850
+57	183	239	entities/client/BWPersonality.pyc	0x15f6	handleKeyEvent	shared_dispatch	175	18	21	W0	GUI.handleKeyEvent	GUI	handleKeyEvent	33	0x65a6a0	method	0x69dd40	method	0x69dd40		0x898e80
+58	184	240	entities/client/BWPersonality.pyc	0x16e8	handleMouseEvent	shared_dispatch	183	18	21	W0	GUI.handleMouseEvent	GUI	handleMouseEvent	33	0x65a6a0	method	0x69dd50	method	0x69dd50		0x898eb0
+59	182	238	entities/client/BWPersonality.pyc	0x17ba	handleAxisEvent	shared_dispatch	188	0	3	W0	GUI.handleAxisEvent	GUI	handleAxisEvent	15	0x65a6a0	method	0x69dd60	method	0x69dd60		0x898ee0
+60	118	158	entities/client/BWPersonality.pyc	0x1a4a	spawn_console	07_deferred	212	0	3	W0	BigWorld.player	BigWorld	player	6	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+61	196	256,257	entities/client/BWPersonality.pyc	0x1a4a	spawn_console	07_deferred	213	15	15	from	Vector3	Math	Vector3	27		unknown		type	0xa135c8	0x660ef0	0x662d22
+62	72	112	entities/client/BWPersonality.pyc	0x1a4a	spawn_console	07_deferred	216	54	57	W0	BigWorld.createEntity	BigWorld	createEntity	78	0x65a6a0	method	0x44b560	method	0x44b560		0x88fa20
+63	196	256,257	entities/client/BWPersonality.pyc	0x1bd9	spawn_vendor	07_deferred	223	0	3	W0	Math.Vector3	Math	Vector3	33		unknown		type	0xa135c8	0x660ef0	0x662d22
+64	118	158	entities/client/BWPersonality.pyc	0x1cbc	spawn_vendor._try	07_deferred	230	0	3	W0	BigWorld.player	BigWorld	player	6	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+65	72	112	entities/client/BWPersonality.pyc	0x1cbc	spawn_vendor._try	07_deferred	232	38	41	W0	BigWorld.createEntity	BigWorld	createEntity	65	0x65a6a0	method	0x44b560	method	0x44b560		0x88fa20
+66	55	95	entities/client/BWPersonality.pyc	0x1cbc	spawn_vendor._try	07_deferred	238	112	115	W0	BigWorld.callback	BigWorld	callback	136	0x65a6a0	method	0x450750	method	0x450750		0x890040
+67	196	256,257	entities/client/BWPersonality.pyc	0x1fd7	spawn_boost	unassigned	248	0	3	W0	Math.Vector3	Math	Vector3	33		unknown		type	0xa135c8	0x660ef0	0x662d22
+68	118	158	entities/client/BWPersonality.pyc	0x1fd7	spawn_boost	unassigned	252	60	63	W0	BigWorld.player	BigWorld	player	66	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+69	72	112	entities/client/BWPersonality.pyc	0x1fd7	spawn_boost	unassigned	254	98	101	W0	BigWorld.createEntity	BigWorld	createEntity	125	0x65a6a0	method	0x44b560	method	0x44b560		0x88fa20
+70	196	256,257	entities/client/BWPersonality.pyc	0x2220	spawn_crystal	unassigned	264	0	3	W0	Math.Vector3	Math	Vector3	33		unknown		type	0xa135c8	0x660ef0	0x662d22
+71	118	158	entities/client/BWPersonality.pyc	0x2220	spawn_crystal	unassigned	268	60	63	W0	BigWorld.player	BigWorld	player	66	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+72	72	112	entities/client/BWPersonality.pyc	0x2220	spawn_crystal	unassigned	270	98	101	W0	BigWorld.createEntity	BigWorld	createEntity	125	0x65a6a0	method	0x44b560	method	0x44b560		0x88fa20
+73	73	113	entities/client/BWPersonality.pyc	0x3bcb	EnterOfflineWorld	04_spawn	465	39	42	W0	BigWorld.createSpace	BigWorld	createSpace	45	0x65a6a0	method	0x4512c0	method	0x4512c0		0x88fc60
+74	49	89	entities/client/BWPersonality.pyc	0x3bcb	EnterOfflineWorld	04_spawn	470	85	88	W0	BigWorld.addSpaceGeometryMapping	BigWorld	addSpaceGeometryMapping	104	0x65a6a0	method	0x44e510	method	0x44e510		0x88fcc0
+75	49	89	entities/client/BWPersonality.pyc	0x3bcb	EnterOfflineWorld	04_spawn	475	164	167	W0	BigWorld.addSpaceGeometryMapping	BigWorld	addSpaceGeometryMapping	183	0x65a6a0	method	0x44e510	method	0x44e510		0x88fcc0
+76	72	112	entities/client/BWPersonality.pyc	0x3bcb	EnterOfflineWorld	04_spawn	507	315	318	W0	BigWorld.createEntity	BigWorld	createEntity	357	0x65a6a0	method	0x44b560	method	0x44b560		0x88fa20
+77	118	158	entities/client/BWPersonality.pyc	0x3bcb	EnterOfflineWorld	04_spawn	510	384	387	W0	BigWorld.player	BigWorld	player	400	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+78	90	130	entities/client/BWPersonality.pyc	0x3bcb	EnterOfflineWorld	04_spawn	510	390	393	W0	BigWorld.entities	BigWorld	entities		0x65a6f0	provider	0x48af10	provider	0x48af10		0x891850
+79	71	111	entities/client/BWPersonality.pyc	0x3bcb	EnterOfflineWorld	04_spawn	511	404	407	W0	BigWorld.controlEntity	BigWorld	controlEntity	422	0x65a6a0	method	0x49a3d0	method	0x49a3d0		0x891dc0
+80	118	158	entities/client/BWPersonality.pyc	0x3bcb	EnterOfflineWorld	04_spawn	511	410	413	W0	BigWorld.player	BigWorld	player	416	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+81	118	158	entities/client/BWPersonality.pyc	0x3bcb	EnterOfflineWorld	04_spawn	514	434	437	W0	BigWorld.player	BigWorld	player	440	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+82	118	158	entities/client/BWPersonality.pyc	0x3bcb	EnterOfflineWorld	04_spawn	552	733	736	W0	BigWorld.player	BigWorld	player	739	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+83	118	158	entities/client/BWPersonality.pyc	0x3bcb	EnterOfflineWorld	04_spawn	554	755	758	W0	BigWorld.player	BigWorld	player	761	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+84	118	158	entities/client/BWPersonality.pyc	0x3bcb	EnterOfflineWorld	04_spawn	557	782	785	W0	BigWorld.player	BigWorld	player	788	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+85	118	158	entities/client/BWPersonality.pyc	0x3bcb	EnterOfflineWorld	04_spawn	566	810	813	W0	BigWorld.player	BigWorld	player	816	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+86	118	158	entities/client/BWPersonality.pyc	0x3bcb	EnterOfflineWorld	04_spawn	567	832	835	W0	BigWorld.player	BigWorld	player	838	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+87	118	158	entities/client/BWPersonality.pyc	0x3bcb	EnterOfflineWorld	04_spawn	568	854	857	W0	BigWorld.player	BigWorld	player	860	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+88	118	158	entities/client/BWPersonality.pyc	0x3bcb	EnterOfflineWorld	04_spawn	569	876	879	W0	BigWorld.player	BigWorld	player	882	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+89	118	158	entities/client/BWPersonality.pyc	0x3bcb	EnterOfflineWorld	04_spawn	570	898	901	W0	BigWorld.player	BigWorld	player	904	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+90	118	158	entities/client/BWPersonality.pyc	0x3bcb	EnterOfflineWorld	04_spawn	574	925	928	W0	BigWorld.player	BigWorld	player	931	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+91	55	95	entities/client/BWPersonality.pyc	0x3bcb	EnterOfflineWorld	04_spawn	584	1012	1015	W0	BigWorld.callback	BigWorld	callback	1024	0x65a6a0	method	0x450750	method	0x450750		0x890040
+92	55	95	entities/client/BWPersonality.pyc	0x3bcb	EnterOfflineWorld	04_spawn	585	1028	1031	W0	BigWorld.callback	BigWorld	callback	1043	0x65a6a0	method	0x450750	method	0x450750		0x890040
+93	55	95	entities/client/BWPersonality.pyc	0x3bcb	EnterOfflineWorld	04_spawn	586	1047	1050	W0	BigWorld.callback	BigWorld	callback	1062	0x65a6a0	method	0x450750	method	0x450750		0x890040
+94	55	95	entities/client/BWPersonality.pyc	0x3bcb	EnterOfflineWorld	04_spawn	587	1066	1069	W0	BigWorld.callback	BigWorld	callback	1081	0x65a6a0	method	0x450750	method	0x450750		0x890040
+95	118	158	entities/client/BWPersonality.pyc	0x4cd0	fixCamera	04_spawn	607	19	22	W0	BigWorld.player	BigWorld	player	25	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+96	122	162	entities/client/BWPersonality.pyc	0x4d94	confirmQuit	branch_login_or_exit	613	47	50	W0	BigWorld.quit	BigWorld	quit		0x65a6a0	method	0x4205e0	method	0x4205e0		0x88f5a0
+97	26	49,50	entities/client/BikePhysics.pyc	0xaf	BikePhysics	05_avatar	16	28	31	W0	BigWorld.PlayerAvatarFilter	BigWorld	PlayerAvatarFilter			unknown		type	0xa0edf0	0x4a1a20	0x891fa0
+98	26	49,50	entities/client/BipedPhysics.pyc	0x9f	BipedPhysics	05_avatar	12	28	31	W0	BigWorld.PlayerAvatarFilter	BigWorld	PlayerAvatarFilter			unknown		type	0xa0edf0	0x4a1a20	0x891fa0
+99	20	37,38	entities/client/Bitcasters/CharacterModel.pyc	0x73a	make_hair	shared_model_candidates	36	24	27	W0	BigWorld.Model	BigWorld	Model	52		unknown		type	0xa0f7b0	0x530d30	0x894420
+100	20	37,38	entities/client/Bitcasters/CharacterModel.pyc	0x869	make_armour	shared_model_candidates	42	0	3	W0	BigWorld.Model	BigWorld	Model	24		unknown		type	0xa0f7b0	0x530d30	0x894420
+101	20	37,38	entities/client/Bitcasters/CharacterModel.pyc	0x935	make_vehicle	shared_model_candidates	46	0	3	W0	BigWorld.Model	BigWorld	Model	16		unknown		type	0xa0f7b0	0x530d30	0x894420
+102	20	37,38	entities/client/Bitcasters/CharacterModel.pyc	0xfed	Skyride.__init__	shared_model_candidates	90	81	84	W0	BigWorld.Model	BigWorld	Model	94		unknown		type	0xa0f7b0	0x530d30	0x894420
+103	59	99	entities/client/Bitcasters/CharacterModel.pyc	0x1c53	CharacterModel._fixModel	shared_model_candidates	153	13	16	W0	BigWorld.cancelCallback	BigWorld	cancelCallback	25	0x65a6a0	method	0x44ff10	method	0x44ff10		0x890070
+104	20	37,38	entities/client/Bitcasters/CharacterModel.pyc	0x1c53	CharacterModel._fixModel	shared_model_candidates	155	39	42	W0	BigWorld.Model	BigWorld	Model	101		unknown		type	0xa0f7b0	0x530d30	0x894420
+105	55	95	entities/client/Bitcasters/CharacterModel.pyc	0x2a7c	CharacterModel._fixClothes	shared_model_candidates	247	113	116	W0	BigWorld.callback	BigWorld	callback	134	0x65a6a0	method	0x450750	method	0x450750		0x890040
+106	59	99	entities/client/Bitcasters/CharacterModel.pyc	0x3305	CharacterModel.emote	shared_model_candidates	303	28	31	W0	BigWorld.cancelCallback	BigWorld	cancelCallback	40	0x65a6a0	method	0x44ff10	method	0x44ff10		0x890070
+107	55	95	entities/client/Bitcasters/CharacterModel.pyc	0x3305	CharacterModel.emote	shared_model_candidates	304	48	51	W0	BigWorld.callback	BigWorld	callback	60	0x65a6a0	method	0x450750	method	0x450750		0x890040
+108	49	89	entities/client/Bitcasters/Const.pyc	0x205	addGeometry	01_init	25	0	3	W0	BigWorld.addSpaceGeometryMapping	BigWorld	addSpaceGeometryMapping	19	0x65a6a0	method	0x44e510	method	0x44e510		0x88fcc0
+109	72	112	entities/client/Bitcasters/Const.pyc	0x2e8	addViewer	02_local	29	0	3	W0	BigWorld.createEntity	BigWorld	createEntity	24	0x65a6a0	method	0x44b560	method	0x44b560		0x88fa20
+110	73	113	entities/client/Bitcasters/Const.pyc	0x5a2	makeSpaceAndViewer	unassigned	48	0	3	W0	BigWorld.createSpace	BigWorld	createSpace	6	0x65a6a0	method	0x4512c0	method	0x4512c0		0x88fc60
+111	118	158	entities/client/Bitcasters/Const.pyc	0x772	isOnline	05_avatar	55	0	3	W0	BigWorld.player	BigWorld	player	6	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+112	137	177	entities/client/Bitcasters/GUI/Component.pyc	0x399	ScreenToGUISize	shared_gui_candidates	26	12	15	W0	BigWorld.screenSize	BigWorld	screenSize	18	0x65a6a0	method	0x44cfd0	method	0x44cfd0		0x8901f0
+113	137	177	entities/client/Bitcasters/GUI/Component.pyc	0x4a0	GUIToScreenSize	shared_gui_candidates	32	12	15	W0	BigWorld.screenSize	BigWorld	screenSize	18	0x65a6a0	method	0x44cfd0	method	0x44cfd0		0x8901f0
+114	179	235	entities/client/Bitcasters/GUI/Component.pyc	0xa15	ComponentBase.__init__	shared_gui_candidates	101	209	212	W0	GUI.addRoot	GUI	addRoot	221	0x65a6a0	method	0x69dcf0	method	0x69dcf0		0x898d60
+115	137	177	entities/client/Bitcasters/GUI/Component.pyc	0x2ac6	ComponentBase.fit	shared_gui_candidates	217	3	6	W0	BigWorld.screenSize	BigWorld	screenSize	9	0x65a6a0	method	0x44cfd0	method	0x44cfd0		0x8901f0
+116	128	168	entities/client/Bitcasters/GUI/Component.pyc	0x2ac6	ComponentBase.fit	shared_gui_candidates	224	130	133	W0	BigWorld.resizeWindow	BigWorld	resizeWindow	139	0x65a6a0	method	0x44ca50	method	0x44ca50		0x88ff00
+117	186	242	entities/client/Bitcasters/GUI/Component.pyc	0x3710	ComponentBase.mouse_position	shared_gui_candidates	281	6	9	W0	GUI.mcursor	GUI	mcursor	12	0x65a6a0	method	0x6bb0e0	method	0x6bb0e0		0x8996b0
+118	180	236	entities/client/Bitcasters/GUI/Component.pyc	0x3f73	ComponentBase.destroy	shared_gui_candidates	330	123	126	W0	GUI.delRoot	GUI	delRoot	135	0x65a6a0	method	0x69dd00	method	0x69dd00		0x898d90
+119	180	236	entities/client/Bitcasters/GUI/Component.pyc	0x42a5	ComponentBase.setParent	shared_gui_candidates	346	30	33	W0	GUI.delRoot	GUI	delRoot	42	0x65a6a0	method	0x69dd00	method	0x69dd00		0x898d90
+120	179	235	entities/client/Bitcasters/GUI/Component.pyc	0x42a5	ComponentBase.setParent	shared_gui_candidates	350	70	73	W0	GUI.addRoot	GUI	addRoot	82	0x65a6a0	method	0x69dcf0	method	0x69dcf0		0x898d60
+121	175	227,228	entities/client/Bitcasters/GUI/Component.pyc	0x606a	Component.__init__	shared_gui_candidates	546	89	92	W0	GUI.Simple	GUI	Simple	98		unknown		type	0xa14358	0x6b2250	0x899220
+122	176	229,230	entities/client/Bitcasters/GUI/Component.pyc	0x8909	make_tooltip_for	shared_gui_candidates	695	10	13	W0	GUI.Text	GUI	Text	19		unknown		type	0xa144a8	0x6b8870	0x899540
+123	166	209,210	entities/client/Bitcasters/GUI/Gauge.pyc	0x3a4	Gauge.__init__	shared_gui_candidates	40	130	133	W0	GUI.ClipShader	GUI	ClipShader	136		unknown		type	0xa14ce0	0x6cb690	0x899df0
+124	176	229,230	entities/client/Bitcasters/GUI/Label.pyc	0xa5	linewrap	shared_gui_candidates	8	32	32	from	Text	GUI	Text	38		unknown		type	0xa144a8	0x6b8870	0x899540
+125	177	231,232	entities/client/Bitcasters/GUI/Label.pyc	0x500	Label.__init__	shared_gui_candidates	81	228	231	W0	GUI.Window	GUI	Window	234		unknown		type	0xa149a8	0x6c2780	0x899ad0
+126	176	229,230	entities/client/Bitcasters/GUI/Label.pyc	0x1068	Label._makefield	shared_gui_candidates	99	0	3	W0	GUI.Text	GUI	Text	9		unknown		type	0xa144a8	0x6b8870	0x899540
+127	137	177	entities/client/Bitcasters/GUI/Label.pyc	0x13b9	Label.fit	shared_gui_candidates	127	58	61	W0	BigWorld.screenSize	BigWorld	screenSize	64	0x65a6a0	method	0x44cfd0	method	0x44cfd0		0x8901f0
+128	156	196	entities/client/Bitcasters/GUI/TextField.pyc	0xb31	Textfield.check_blink	shared_gui_candidates	63	0	3	W0	BigWorld.time	BigWorld	time	6	0x65a6a0	method	0x44c450	method	0x44c450		0x88ff90
+129	59	99	entities/client/Bitcasters/GUI/Tooltip.pyc	0x4d4	Tooltip.hide	shared_gui_candidates	39	0	3	W0	BigWorld.cancelCallback	BigWorld	cancelCallback	12	0x65a6a0	method	0x44ff10	method	0x44ff10		0x890070
+130	59	99	entities/client/Bitcasters/GUI/Tooltip.pyc	0x5a2	Tooltip.show	shared_gui_candidates	44	0	3	W0	BigWorld.cancelCallback	BigWorld	cancelCallback	12	0x65a6a0	method	0x44ff10	method	0x44ff10		0x890070
+131	55	95	entities/client/Bitcasters/GUI/Tooltip.pyc	0x5a2	Tooltip.show	shared_gui_candidates	47	41	44	W0	BigWorld.callback	BigWorld	callback	56	0x65a6a0	method	0x450750	method	0x450750		0x890040
+132	59	99	entities/client/Bitcasters/GUI/Tooltip.pyc	0x6a4	Tooltip.enter	shared_gui_candidates	51	0	3	W0	BigWorld.cancelCallback	BigWorld	cancelCallback	12	0x65a6a0	method	0x44ff10	method	0x44ff10		0x890070
+133	55	95	entities/client/Bitcasters/GUI/Tooltip.pyc	0x6a4	Tooltip.enter	shared_gui_candidates	52	16	19	W0	BigWorld.callback	BigWorld	callback	34	0x65a6a0	method	0x450750	method	0x450750		0x890040
+134	163	203,204	entities/client/Bitcasters/GUI/Viewport.pyc	0xea1	Viewport.__init__	shared_gui_candidates	110	141	144	W0	GUI.AlphaShader	GUI	AlphaShader	147		unknown		type	0xa14db8	0x6ce510	0x899f60
+135	167	211,212	entities/client/Bitcasters/GUI/Viewport.pyc	0xea1	Viewport.__init__	shared_gui_candidates	111	156	159	W0	GUI.ColourShader	GUI	ColourShader	162		unknown		type	0xa14c08	0x6c8ee0	0x899d00
+136	173	223,224	entities/client/Bitcasters/GUI/Viewport.pyc	0xea1	Viewport.__init__	shared_gui_candidates	112	171	174	W0	GUI.MatrixShader	GUI	MatrixShader	177		unknown		type	0xa14b30	0x6c4d50	0x899c10
+137	177	231,232	entities/client/Bitcasters/GUI/Viewport.pyc	0xea1	Viewport.__init__	shared_gui_candidates	123	258	261	W0	GUI.Window	GUI	Window	264		unknown		type	0xa149a8	0x6c2780	0x899ad0
+138	178	233,234	entities/client/Bitcasters/GUI/Viewport.pyc	0x215d	Viewport.anchorTo	shared_gui_candidates	201	13	16	W0	GUI.WorldToClipMP	GUI	WorldToClipMP	19		unknown		type	0xa14a70	0x6c47b0	0x899bc0
+139	186	242	entities/client/Bitcasters/GUI/Viewport.pyc	0x22dc	Viewport.anchorAtCursor	shared_gui_candidates	219	40	43	W0	GUI.mcursor	GUI	mcursor	46	0x65a6a0	method	0x6bb0e0	method	0x6bb0e0		0x8996b0
+140	198	260,261	entities/client/Bitcasters/GUI/Viewport.pyc	0x3509	Viewport._impl	shared_gui_candidates	323	117	117	from	ColourSequence	Math	Vector4Animation	120		unknown		type	0xa128e0	0x67b3e0	0x8983e0
+141	55	95	entities/client/Bitcasters/GUI/Viewport.pyc	0x3509	Viewport._impl	shared_gui_candidates	327	157	160	W0	BigWorld.callback	BigWorld	callback	180	0x65a6a0	method	0x450750	method	0x450750		0x890040
+142	137	177	entities/client/Bitcasters/GUI/Viewport.pyc	0x3729	Viewport.fit	shared_gui_candidates	350	36	39	W0	BigWorld.screenSize	BigWorld	screenSize	42	0x65a6a0	method	0x44cfd0	method	0x44cfd0		0x8901f0
+143	137	177	entities/client/Bitcasters/GUI/Viewport.pyc	0x38e0	Viewport._fixScrollRange	shared_gui_candidates	361	9	12	W0	BigWorld.screenSize	BigWorld	screenSize	15	0x65a6a0	method	0x44cfd0	method	0x44cfd0		0x8901f0
+144	137	177	entities/client/Bitcasters/GUI/Viewport.pyc	0x41bf	Viewport.GUIvsize	shared_gui_candidates	414	15	18	W0	BigWorld.screenSize	BigWorld	screenSize	21	0x65a6a0	method	0x44cfd0	method	0x44cfd0		0x8901f0
+145	187	243	entities/client/Bitcasters/GUI/Viewport.pyc	0x5018	Viewport._setz	shared_gui_candidates	517	99	102	W0	GUI.reSort	GUI	reSort	105	0x65a6a0	method	0x69dd10	method	0x69dd10		0x898dc0
+146	179	235	entities/client/Bitcasters/GUI/Viewport.pyc	0x52d7	Viewport.connectBackgroundToParent	shared_gui_candidates	530	0	3	W0	GUI.addRoot	GUI	addRoot	12	0x65a6a0	method	0x69dcf0	method	0x69dcf0		0x898d60
+147	180	236	entities/client/Bitcasters/GUI/Viewport.pyc	0x53a8	Viewport.removeBackgroundFromParent	shared_gui_candidates	535	0	3	W0	GUI.delRoot	GUI	delRoot	12	0x65a6a0	method	0x69dd00	method	0x69dd00		0x898d90
+148	194	252,253	entities/client/Bitcasters/Math.pyc	0x12c	MatrixProduct	shared_model_candidates	11	61	64	reexport	BWMath.MatrixProduct	Math	MatrixProduct	67		unknown		type	0xa123a0	0x664f50	0x898200
+149	192	248,249	entities/client/Bitcasters/Math.pyc	0x3ef	Matrix.__init__	shared_model_candidates	24	0	3	reexport	BWMath.Matrix	Math	Matrix	6		unknown		type	0xa122e0	0x669320	0x8981b0
+150	192	248,249	entities/client/Bitcasters/Math.pyc	0x823	Matrix.rotate	shared_model_candidates	51	0	3	reexport	BWMath.Matrix	Math	Matrix	6		unknown		type	0xa122e0	0x669320	0x8981b0
+151	196	256,257	entities/client/Bitcasters/Math.pyc	0x922	Matrix.translate	shared_model_candidates	57	9	12	reexport	BWMath.Vector3	Math	Vector3	24		unknown		type	0xa135c8	0x660ef0	0x662d22
+152	192	248,249	entities/client/Bitcasters/Math.pyc	0x9f9	Matrix.scale	shared_model_candidates	61	0	3	reexport	BWMath.Matrix	Math	Matrix	6		unknown		type	0xa122e0	0x669320	0x8981b0
+153	192	248,249	entities/client/Bitcasters/Math.pyc	0x10e6	CameraMatrix	shared_model_candidates	110	0	3	reexport	BWMath.Matrix	Math	Matrix	6		unknown		type	0xa122e0	0x669320	0x8981b0
+154	192	248,249	entities/client/Bitcasters/Math.pyc	0x11f1	OrthogonalProjectionMatrix	shared_model_candidates	120	0	3	reexport	BWMath.Matrix	Math	Matrix	6		unknown		type	0xa122e0	0x669320	0x8981b0
+155	192	248,249	entities/client/Bitcasters/Math.pyc	0x12eb	PerspectiveProjectionMatrix	shared_model_candidates	126	0	3	reexport	BWMath.Matrix	Math	Matrix	6		unknown		type	0xa122e0	0x669320	0x8981b0
+156	192	248,249	entities/client/Bitcasters/Math.pyc	0x13de	IdentityMatrix	shared_model_candidates	132	0	3	reexport	BWMath.Matrix	Math	Matrix	6		unknown		type	0xa122e0	0x669320	0x8981b0
+157	192	248,249	entities/client/Bitcasters/Math.pyc	0x1483	ZeroMatrix	shared_model_candidates	138	0	3	reexport	BWMath.Matrix	Math	Matrix	6		unknown		type	0xa122e0	0x669320	0x8981b0
+158	196	256,257	entities/client/Bitcasters/Math.pyc	0x152e	IVector	shared_model_candidates	143	0	3	reexport	BWMath.Vector3	Math	Vector3	15		unknown		type	0xa135c8	0x660ef0	0x662d22
+159	196	256,257	entities/client/Bitcasters/Math.pyc	0x15c2	JVector	shared_model_candidates	144	0	3	reexport	BWMath.Vector3	Math	Vector3	15		unknown		type	0xa135c8	0x660ef0	0x662d22
+160	196	256,257	entities/client/Bitcasters/Math.pyc	0x1656	KVector	shared_model_candidates	145	0	3	reexport	BWMath.Vector3	Math	Vector3	15		unknown		type	0xa135c8	0x660ef0	0x662d22
+161	196	256,257	entities/client/Bitcasters/Math.pyc	0x16ea	ZeroVector	shared_model_candidates	146	0	3	reexport	BWMath.Vector3	Math	Vector3	15		unknown		type	0xa135c8	0x660ef0	0x662d22
+162	231	325	entities/client/Bitcasters/ParticleEffect.pyc	0xbb	ParticleEffect.__init__	shared_model_candidates	5	0	3	W0	Pixie.create	Pixie	create	13	0x65a6a0	method	0x7d7e00	method	0x7d7e00		0x89a720
+163	156	196	entities/client/Bitcasters/RepeatedTask.pyc	0x87e	RepeatedTask._setActive	shared_dispatch	57	50	53	W0	BigWorld.time	BigWorld	time	56	0x65a6a0	method	0x44c450	method	0x44c450		0x88ff90
+164	156	196	entities/client/Bitcasters/RepeatedTask.pyc	0x997	RepeatedTask.run	shared_dispatch	65	22	25	W0	BigWorld.time	BigWorld	time	28	0x65a6a0	method	0x44c450	method	0x44c450		0x88ff90
+165	55	95	entities/client/Bitcasters/RepeatedTask.pyc	0x997	RepeatedTask.run	shared_dispatch	78	227	230	W0	BigWorld.callback	BigWorld	callback	242	0x65a6a0	method	0x450750	method	0x450750		0x890040
+166	118	158	entities/client/Bitcasters/layers/ChatConsole.pyc	0xb87	Layer.getFriendNames	06_world_ui	142	0	3	W0	BigWorld.player	BigWorld	player	6	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+167	90	130	entities/client/Bitcasters/layers/ChatConsole.pyc	0x1062	Layer._do_minimize	unassigned	188	109	112	W0	BigWorld.entities	BigWorld	entities		0x65a6f0	provider	0x48af10	provider	0x48af10		0x891850
+168	90	130	entities/client/Bitcasters/layers/ChatConsole.pyc	0x13c6	Layer.receiveMessage	unassigned	206	3	6	W0	BigWorld.entities	BigWorld	entities		0x65a6f0	provider	0x48af10	provider	0x48af10		0x891850
+169	118	158	entities/client/Bitcasters/layers/ChatConsole.pyc	0x13c6	Layer.receiveMessage	unassigned	209	34	37	W0	BigWorld.player	BigWorld	player	40	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+170	118	158	entities/client/Bitcasters/layers/ChatConsole.pyc	0x13c6	Layer.receiveMessage	unassigned	229	269	272	W0	BigWorld.player	BigWorld	player	275	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+171	187	243	entities/client/Bitcasters/layers/Factory.pyc	0x162e	Layer.__init__	shared_dispatch	221	263	266	local_import	GUI.reSort	GUI	reSort	269	0x65a6a0	method	0x69dd10	method	0x69dd10		0x898dc0
+172	118	158	entities/client/Bitcasters/layers/PlayerStatus.pyc	0xbd1	Layer.postinit	06_world_ui	110	92	95	W0	BigWorld.player	BigWorld	player	98	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+173	118	158	entities/client/Bitcasters/layers/PlayerStatus.pyc	0x1156	Layer.update	06_world_ui	144	0	3	W0	BigWorld.player	BigWorld	player	6	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+174	91	131	entities/client/Bitcasters/layers/PlayerStatus.pyc	0x144a	Layer.updateEntity	unassigned	175	6	9	W0	BigWorld.entity	BigWorld	entity	15	0x65a6a0	method	0x44b190	method	0x44b190		0x88f9f0
+175	118	158	entities/client/Bitcasters/layers/inventory.pyc	0x77e	Layer.postinit	unassigned	93	67	70	W0	BigWorld.player	BigWorld	player	73	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+176	55	95	entities/client/Bitcasters/mode/CharCreation.pyc	0x4a3	CharCreation.__init__	branch_edit_or_empty	46	0	3	W0	BigWorld.callback	BigWorld	callback	15	0x65a6a0	method	0x450750	method	0x450750		0x890040
+177	118	158	entities/client/Bitcasters/mode/CharCreation.pyc	0x7a6	CharCreation.click_cancel	branch_edit_or_empty	74	0	3	W0	BigWorld.player	BigWorld	player	6	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+178	118	158	entities/client/Bitcasters/mode/CharCreation.pyc	0x87d	CharCreation.click_done	branch_edit_or_empty	93	45	48	W0	BigWorld.player	BigWorld	player	51	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+179	55	95	entities/client/Bitcasters/mode/CharSelection.pyc	0x9e6	CharSelection.__init__	03_select	90	9	12	W0	BigWorld.callback	BigWorld	callback	30	0x65a6a0	method	0x450750	method	0x450750		0x890040
+180	55	95	entities/client/Bitcasters/mode/CharSelection.pyc	0x9e6	CharSelection.__init__	03_select	122	327	330	W0	BigWorld.callback	BigWorld	callback	348	0x65a6a0	method	0x450750	method	0x450750		0x890040
+181	55	95	entities/client/Bitcasters/mode/CharSelection.pyc	0x1160	CharSelection._refresh_later	03_select	158	3	6	W0	BigWorld.callback	BigWorld	callback	27	0x65a6a0	method	0x450750	method	0x450750		0x890040
+182	118	158	entities/client/Bitcasters/mode/CharSelection.pyc	0x174c	CharSelection.click_delete_character	branch_edit_or_empty	200	33	36	W0	BigWorld.player	BigWorld	player	39	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+183	118	158	entities/client/Bitcasters/mode/Inventory.pyc	0x223	Inventory.__init__	unassigned	32	158	161	W0	BigWorld.player	BigWorld	player	164	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+184	118	158	entities/client/Bitcasters/mode/Inventory.pyc	0x6cd	Inventory.click_icon	unassigned	45	36	39	W0	BigWorld.player	BigWorld	player	42	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+185	118	158	entities/client/Bitcasters/mode/Inventory.pyc	0xbb7	Inventory.click_shirt	unassigned	99	5	8	W0	BigWorld.player	BigWorld	player	11	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+186	118	158	entities/client/Bitcasters/mode/Inventory.pyc	0x1139	Inventory.click_exit	unassigned	140	21	24	W0	BigWorld.player	BigWorld	player	27	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+187	76	116	entities/client/Bitcasters/mode/Inventory.pyc	0x1139	Inventory.click_exit	unassigned	141	33	36	W0	BigWorld.dcursor	BigWorld	dcursor	39	0x65a6a0	method	0x81a310	method	0x81a310		0x89c8b0
+188	118	158	entities/client/Bitcasters/mode/Inventory.pyc	0x1383	Inventory.updateInventory	unassigned	148	0	3	W0	BigWorld.player	BigWorld	player	6	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+189	118	158	entities/client/Bitcasters/mode/Leaderboard.pyc	0x12e	Leaderboard.__init__	unassigned	29	100	103	W0	BigWorld.player	BigWorld	player	106	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+190	55	95	entities/client/Bitcasters/mode/Loading.pyc	0x3bf	Loading.setProgress	shared_dispatch	35	47	50	W0	BigWorld.callback	BigWorld	callback	59	0x65a6a0	method	0x450750	method	0x450750		0x890040
+191	236	332	entities/client/Bitcasters/mode/Login.pyc	0x177	Login.__init__	branch_login_or_exit	40	179	182	W0	ResMgr.openSection	ResMgr	openSection	188	0x65a6a0	method	0x68eb80	method	0x68eb80		0x898ab0
+192	236	332	entities/client/Bitcasters/mode/Login.pyc	0x5d6	Login.click_done	branch_login_or_exit	66	77	80	W0	ResMgr.openSection	ResMgr	openSection	86	0x65a6a0	method	0x68eb80	method	0x68eb80		0x898ab0
+193	118	158	entities/client/Bitcasters/mode/Mode.pyc	0x84	Mode.__init__	shared_dispatch	5	18	27	dynamic_import	__import__().player	BigWorld	player	30	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+194	55	95	entities/client/Bitcasters/mode/Prelogin.pyc	0xd20	Prelogin.click	unassigned	80	46	49	W0	BigWorld.callback	BigWorld	callback	61	0x65a6a0	method	0x450750	method	0x450750		0x890040
+195	118	158	entities/client/Bitcasters/mode/RaceMode.pyc	0x20a	RaceMode.__init__	unassigned	37	317	320	W0	BigWorld.player	BigWorld	player	323	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+196	90	130	entities/client/Bitcasters/mode/RaceMode.pyc	0x20a	RaceMode.__init__	unassigned	38	332	335	W0	BigWorld.entities	BigWorld	entities		0x65a6f0	provider	0x48af10	provider	0x48af10		0x891850
+197	118	158	entities/client/Bitcasters/mode/RaceMode.pyc	0x7f1	RaceMode.cleanup	unassigned	59	86	89	W0	BigWorld.player	BigWorld	player	92	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+198	118	158	entities/client/Bitcasters/mode/RaceMode.pyc	0x7f1	RaceMode.cleanup	unassigned	60	101	104	W0	BigWorld.player	BigWorld	player	107	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+199	118	158	entities/client/Bitcasters/mode/RaceMode.pyc	0x7f1	RaceMode.cleanup	unassigned	61	116	119	W0	BigWorld.player	BigWorld	player	122	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+200	118	158	entities/client/Bitcasters/mode/RaceMode.pyc	0x7f1	RaceMode.cleanup	unassigned	62	131	134	W0	BigWorld.player	BigWorld	player	137	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+201	236	332	entities/client/Bitcasters/mode/RaceMode.pyc	0xcde	RaceMode.handle_main	unassigned	86	15	18	W0	ResMgr.openSection	ResMgr	openSection	24	0x65a6a0	method	0x68eb80	method	0x68eb80		0x898ab0
+202	236	332	entities/client/Bitcasters/mode/RaceMode.pyc	0xcde	RaceMode.handle_main	unassigned	106	311	314	W0	ResMgr.openSection	ResMgr	openSection	320	0x65a6a0	method	0x68eb80	method	0x68eb80		0x898ab0
+203	118	158	entities/client/Bitcasters/mode/RaceMode.pyc	0x1466	RaceMode.give_up	unassigned	135	10	13	W0	BigWorld.player	BigWorld	player	16	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+204	90	130	entities/client/Bitcasters/mode/ShopMode.pyc	0x3942	ShopMode.__init__	unassigned	478	177	180	W0	BigWorld.entities	BigWorld	entities		0x65a6f0	provider	0x48af10	provider	0x48af10		0x891850
+205	90	130	entities/client/Bitcasters/mode/ShopMode.pyc	0x3942	ShopMode.__init__	unassigned	508	339	342	W0	BigWorld.entities	BigWorld	entities		0x65a6f0	provider	0x48af10	provider	0x48af10		0x891850
+206	90	130	entities/client/Bitcasters/mode/ShopMode.pyc	0x3942	ShopMode.__init__	unassigned	517	406	409	W0	BigWorld.entities	BigWorld	entities		0x65a6f0	provider	0x48af10	provider	0x48af10		0x891850
+207	118	158	entities/client/Bitcasters/mode/ShopMode.pyc	0x3de3	ShopMode.updateInventory	unassigned	533	0	3	W0	BigWorld.player	BigWorld	player	6	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+208	118	158	entities/client/Bitcasters/mode/ShopMode.pyc	0x4809	ShopMode.click_ok	unassigned	639	0	3	W0	BigWorld.player	BigWorld	player	6	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+209	118	158	entities/client/Bitcasters/mode/Trading.pyc	0x18d	Trading.__init__	unassigned	21	126	129	W0	BigWorld.player	BigWorld	player	132	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+210	118	158	entities/client/Bitcasters/mode/Trading.pyc	0x710	Trading.component_click_accept_refuse	unassigned	50	23	26	W0	BigWorld.player	BigWorld	player	29	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+211	118	158	entities/client/Bitcasters/mode/Trading.pyc	0x710	Trading.component_click_accept_refuse	unassigned	53	59	62	W0	BigWorld.player	BigWorld	player	65	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+212	118	158	entities/client/Bitcasters/mode/Trading.pyc	0x710	Trading.component_click_accept_refuse	unassigned	54	74	77	W0	BigWorld.player	BigWorld	player	80	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+213	118	158	entities/client/Bitcasters/mode/Trading.pyc	0x88b	Trading.click_exit	unassigned	62	26	29	W0	BigWorld.player	BigWorld	player	32	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+214	118	158	entities/client/Bitcasters/mode/Trading.pyc	0x99e	Trading.click_icon	unassigned	67	0	3	W0	BigWorld.player	BigWorld	player	6	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+215	118	158	entities/client/Bitcasters/mode/Trading.pyc	0xa7b	Trading.click_give	unassigned	71	0	3	W0	BigWorld.player	BigWorld	player	6	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+216	118	158	entities/client/Bitcasters/mode/Trading.pyc	0xb5d	Trading.click_get	unassigned	77	0	3	W0	BigWorld.player	BigWorld	player	6	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+217	55	95	entities/client/Bitcasters/mode/Trading.pyc	0xcda	Trading.endTrade	unassigned	92	42	45	W0	BigWorld.callback	BigWorld	callback	63	0x65a6a0	method	0x450750	method	0x450750		0x890040
+218	118	158	entities/client/Bitcasters/mode/Trading.pyc	0x11e2	Trading.updateInventory	unassigned	133	48	51	W0	BigWorld.player	BigWorld	player	54	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+219	118	158	entities/client/Bitcasters/mode/Trading.pyc	0x11e2	Trading.updateInventory	unassigned	135	72	75	W0	BigWorld.player	BigWorld	player	78	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+220	118	158	entities/client/Bitcasters/mode/WorldMode.pyc	0x35d	Target.send_message	unassigned	24	19	22	W0	BigWorld.player	BigWorld	player	25	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+221	118	158	entities/client/Bitcasters/mode/WorldMode.pyc	0x35d	Target.send_message	unassigned	25	62	65	W0	BigWorld.player	BigWorld	player	68	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+222	118	158	entities/client/Bitcasters/mode/WorldMode.pyc	0x35d	Target.send_message	unassigned	27	85	88	W0	BigWorld.player	BigWorld	player	91	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+223	118	158	entities/client/Bitcasters/mode/WorldMode.pyc	0x35d	Target.send_message	unassigned	28	116	119	W0	BigWorld.player	BigWorld	player	122	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+224	118	158	entities/client/Bitcasters/mode/WorldMode.pyc	0xa75	All_Friends.send_message	unassigned	54	0	3	W0	BigWorld.player	BigWorld	player	6	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+225	118	158	entities/client/Bitcasters/mode/WorldMode.pyc	0xa75	All_Friends.send_message	unassigned	55	28	31	W0	BigWorld.player	BigWorld	player	34	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+226	118	158	entities/client/Bitcasters/mode/WorldMode.pyc	0xf60	No_Target.send_message	unassigned	81	0	3	W0	BigWorld.player	BigWorld	player	6	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+227	118	158	entities/client/Bitcasters/mode/WorldMode.pyc	0xf60	No_Target.send_message	unassigned	82	31	34	W0	BigWorld.player	BigWorld	player	37	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+228	118	158	entities/client/Bitcasters/mode/WorldMode.pyc	0x1519	WorldMode.__init__	06_world_ui	115	177	180	W0	BigWorld.player	BigWorld	player	183	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+229	118	158	entities/client/Bitcasters/mode/WorldMode.pyc	0x1519	WorldMode.__init__	06_world_ui	115	189	192	W0	BigWorld.player	BigWorld	player	195	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+230	55	95	entities/client/Bitcasters/mode/WorldMode.pyc	0x1519	WorldMode.__init__	06_world_ui	149	396	399	W0	BigWorld.callback	BigWorld	callback	408	0x65a6a0	method	0x450750	method	0x450750		0x890040
+231	118	158	entities/client/Bitcasters/mode/WorldMode.pyc	0x1519	WorldMode.__init__	06_world_ui	150	412	415	W0	BigWorld.player	BigWorld	player	418	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+232	90	130	entities/client/Bitcasters/mode/WorldMode.pyc	0x1bce	WorldMode.line_text	unassigned	155	23	26	W0	BigWorld.entities	BigWorld	entities		0x65a6f0	provider	0x48af10	provider	0x48af10		0x891850
+233	118	158	entities/client/Bitcasters/mode/WorldMode.pyc	0x2302	WorldMode.click_gestures	unassigned	194	0	3	W0	BigWorld.player	BigWorld	player	6	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+234	118	158	entities/client/Bitcasters/mode/WorldMode.pyc	0x2925	WorldMode.click_menu_race	unassigned	229	9	12	W0	BigWorld.player	BigWorld	player	15	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+235	118	158	entities/client/Bitcasters/mode/WorldMode.pyc	0x2a09	WorldMode.click_menu_broadcast	unassigned	232	0	3	W0	BigWorld.player	BigWorld	player	6	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+236	118	158	entities/client/Bitcasters/mode/WorldMode.pyc	0x2b8f	WorldMode.click_menu_trade	unassigned	238	9	12	W0	BigWorld.player	BigWorld	player	15	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+237	118	158	entities/client/Bitcasters/mode/WorldMode.pyc	0x2c7e	WorldMode.click_menu_add_friend.<lambda>	unassigned	241	0	3	W0	BigWorld.player	BigWorld	player	6	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+238	118	158	entities/client/Bitcasters/mode/WorldMode.pyc	0x2ddc	WorldMode.click_menu_remove_friend.<lambda>	unassigned	244	0	3	W0	BigWorld.player	BigWorld	player	6	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+239	236	332	entities/client/Bitcasters/mode/WorldMode.pyc	0x37b7	WorldMode.handle_main	unassigned	287	15	18	W0	ResMgr.openSection	ResMgr	openSection	24	0x65a6a0	method	0x68eb80	method	0x68eb80		0x898ab0
+240	236	332	entities/client/Bitcasters/mode/WorldMode.pyc	0x37b7	WorldMode.handle_main	unassigned	307	311	314	W0	ResMgr.openSection	ResMgr	openSection	320	0x65a6a0	method	0x68eb80	method	0x68eb80		0x898ab0
+241	118	158	entities/client/Bitcasters/mode/WorldMode.pyc	0x435d	WorldMode.set_selection	06_world_ui	353	48	51	W0	BigWorld.player	BigWorld	player	54	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+242	55	95	entities/client/Bitcasters/mode/WorldMode.pyc	0x46f7	WorldMode.context_menu	unassigned	396	152	155	W0	BigWorld.callback	BigWorld	callback	164	0x65a6a0	method	0x450750	method	0x450750		0x890040
+243	154	194	entities/client/Bitcasters/mode/WorldMode.pyc	0x46f7	WorldMode.context_menu	unassigned	398	178	181	W0	BigWorld.target	BigWorld	target	184	0x65a6f0	provider	0x46a8b0	provider	0x46a8b0		0x891510
+244	118	158	entities/client/Bitcasters/mode/WorldMode.pyc	0x4e26	WorldMode.cleanup	unassigned	429	25	28	W0	BigWorld.player	BigWorld	player	31	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+245	186	242	entities/client/Bitcasters/mode/cursor.pyc	0x3c2	_cursor_impl._mouse	02_local	28	0	3	W0	GUI.mcursor	GUI	mcursor	6	0x65a6a0	method	0x6bb0e0	method	0x6bb0e0		0x8996b0
+246	143	183	entities/client/Bitcasters/mode/cursor.pyc	0x3c2	_cursor_impl._mouse	02_local	32	39	42	W0	BigWorld.setCursor	BigWorld	setCursor	48	0x65a6a0	method	0x422360	method	0x422360		0x88f050
+247	143	183	entities/client/Bitcasters/mode/cursor.pyc	0x4fc	_cursor_impl._none	unassigned	36	0	3	W0	BigWorld.setCursor	BigWorld	setCursor	9	0x65a6a0	method	0x422360	method	0x422360		0x88f050
+248	143	183	entities/client/Bitcasters/mode/cursor.pyc	0x599	_cursor_impl._direction	06_world_ui	40	0	3	W0	BigWorld.setCursor	BigWorld	setCursor	15	0x65a6a0	method	0x422360	method	0x422360		0x88f050
+249	76	116	entities/client/Bitcasters/mode/cursor.pyc	0x599	_cursor_impl._direction	06_world_ui	40	6	9	W0	BigWorld.dcursor	BigWorld	dcursor	12	0x65a6a0	method	0x81a310	method	0x81a310		0x89c8b0
+250	186	242	entities/client/Bitcasters/mode/cursor.pyc	0x599	_cursor_impl._direction	06_world_ui	41	22	25	W0	GUI.mcursor	GUI	mcursor	28	0x65a6a0	method	0x6bb0e0	method	0x6bb0e0		0x8996b0
+251	118	158	entities/client/Bitcasters/mode/cursor.pyc	0x599	_cursor_impl._direction	06_world_ui	42	37	40	W0	BigWorld.player	BigWorld	player	43	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+252	118	158	entities/client/Bitcasters/mode/handlers.pyc	0x265	changeClothes.__call__	unassigned	12	0	3	W0	BigWorld.player	BigWorld	player	6	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+253	118	158	entities/client/Bitcasters/mode/handlers.pyc	0x3ae	transformBike	unassigned	17	0	3	W0	BigWorld.player	BigWorld	player	6	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+254	118	158	entities/client/Bitcasters/mode/handlers.pyc	0x5a1	crystalhandler.__call__	unassigned	29	40	43	W0	BigWorld.player	BigWorld	player	46	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+255	154	194	entities/client/Bitcasters/mode/handlers.pyc	0xa4a	usehandler	unassigned	62	3	6	W0	BigWorld.target	BigWorld	target	9	0x65a6f0	provider	0x46a8b0	provider	0x46a8b0		0x891510
+256	118	158	entities/client/Bitcasters/mode/handlers.pyc	0xa4a	usehandler	unassigned	62	15	18	W0	BigWorld.player	BigWorld	player	21	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+257	56	96	entities/client/Bitcasters/mode/handlers.pyc	0xb32	toggleFreeCamera	unassigned	76	29	32	W0	BigWorld.camera	BigWorld	camera	35	0x65a6a0	method	0x464780	method	0x464780		0x891460
+258	56	96	entities/client/Bitcasters/mode/handlers.pyc	0xb32	toggleFreeCamera	unassigned	76	46	49	W0	BigWorld.camera	BigWorld	camera	52	0x65a6a0	method	0x464780	method	0x464780		0x891460
+259	56	96	entities/client/Bitcasters/mode/handlers.pyc	0xb32	toggleFreeCamera	unassigned	77	60	63	W0	BigWorld.camera	BigWorld	camera	69	0x65a6a0	method	0x464780	method	0x464780		0x891460
+260	56	96	entities/client/Bitcasters/mode/handlers.pyc	0xb32	toggleFreeCamera	unassigned	82	83	86	W0	BigWorld.camera	BigWorld	camera	89	0x65a6a0	method	0x464780	method	0x464780		0x891460
+261	16	29,30	entities/client/Bitcasters/mode/handlers.pyc	0xb32	toggleFreeCamera	unassigned	83	95	98	W0	BigWorld.FreeCamera	BigWorld	FreeCamera	101		unknown		type	0xa53df8	0x827450	0x89cae0
+262	56	96	entities/client/Bitcasters/mode/handlers.pyc	0xb32	toggleFreeCamera	unassigned	84	113	116	W0	BigWorld.camera	BigWorld	camera	119	0x65a6a0	method	0x464780	method	0x464780		0x891460
+263	56	96	entities/client/Bitcasters/mode/handlers.pyc	0xb32	toggleFreeCamera	unassigned	85	129	132	W0	BigWorld.camera	BigWorld	camera	138	0x65a6a0	method	0x464780	method	0x464780		0x891460
+264	118	158	entities/client/Bitcasters/mode/handlers.pyc	0xd46	exitbikehandler	unassigned	95	18	21	W0	BigWorld.player	BigWorld	player	24	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+265	118	158	entities/client/Bitcasters/mode/handlers.pyc	0xe3b	toggleTurboMode	unassigned	105	18	21	W0	BigWorld.player	BigWorld	player	24	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+266	118	158	entities/client/Bitcasters/mode/handlers.pyc	0xf15	toggleRideInstabike	unassigned	116	18	21	W0	BigWorld.player	BigWorld	player	24	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+267	118	158	entities/client/Bitcasters/mode/handlers.pyc	0x11c4	teleportToSafeStartingPos	unassigned	140	28	31	W0	BigWorld.player	BigWorld	player	34	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+268	118	158	entities/client/Bitcasters/mode/handlers.pyc	0x11c4	teleportToSafeStartingPos	unassigned	142	54	57	W0	BigWorld.player	BigWorld	player	60	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+269	12	22	entities/client/Blank.pyc	0x8	<module>	00_entities	4	15	18	W0	BigWorld.Entity	BigWorld	Entity			unknown		type	0xa0e808		0x44cc8f
+270	12	22	entities/client/Blank.pyc	0x91	Blank.__init__	unassigned	6	0	3	W0	BigWorld.Entity	BigWorld	Entity			unknown		type	0xa0e808		0x44cc8f
+271	56	96	entities/client/Cameras.pyc	0x72	_setCamera	02_local;04_spawn;05_avatar	5	0	3	W0	BigWorld.camera	BigWorld	camera	9	0x65a6a0	method	0x464780	method	0x464780		0x891460
+272	154	194	entities/client/Cameras.pyc	0x72	_setCamera	02_local;04_spawn;05_avatar	6	19	22	W0	BigWorld.target	BigWorld	target		0x65a6f0	provider	0x46a8b0	provider	0x46a8b0		0x891510
+273	121	161	entities/client/Cameras.pyc	0x146	AimCursorCameraTo	02_local	10	0	3	W0	BigWorld.projection	BigWorld	projection	6	0x65a6a0	method	0x4627a0	method	0x4627a0		0x891490
+274	9	16,17	entities/client/Cameras.pyc	0x146	AimCursorCameraTo	02_local	11	22	25	W0	BigWorld.CursorCamera	BigWorld	CursorCamera	28		unknown		type	0xa53d00	0x8259b0	0x89ca90
+275	55	95	entities/client/Cameras.pyc	0x146	AimCursorCameraTo	02_local	26	187	190	W0	BigWorld.callback	BigWorld	callback	199	0x65a6a0	method	0x450750	method	0x450750		0x890040
+276	121	161	entities/client/Cameras.pyc	0x483	AimCursorCameraAt	04_spawn;05_avatar	30	0	3	W0	BigWorld.projection	BigWorld	projection	6	0x65a6a0	method	0x4627a0	method	0x4627a0		0x891490
+277	9	16,17	entities/client/Cameras.pyc	0x483	AimCursorCameraAt	04_spawn;05_avatar	31	22	25	W0	BigWorld.CursorCamera	BigWorld	CursorCamera	28		unknown		type	0xa53d00	0x8259b0	0x89ca90
+278	76	116	entities/client/Cameras.pyc	0x483	AimCursorCameraAt	04_spawn;05_avatar	33	34	37	W0	BigWorld.dcursor	BigWorld	dcursor	40	0x65a6a0	method	0x81a310	method	0x81a310		0x89c8b0
+279	121	161	entities/client/Cameras.pyc	0x59e	AimFlexiCamAt	05_avatar	40	0	3	W0	BigWorld.projection	BigWorld	projection	6	0x65a6a0	method	0x4627a0	method	0x4627a0		0x891490
+280	14	25,26	entities/client/Cameras.pyc	0x59e	AimFlexiCamAt	05_avatar	41	22	25	W0	BigWorld.FlexiCam	BigWorld	FlexiCam	28		unknown		type	0xa53c38	0x822e00	0x89c9c0
+281	55	95	entities/client/Cameras.pyc	0x59e	AimFlexiCamAt	05_avatar	47	58	61	W0	BigWorld.callback	BigWorld	callback	70	0x65a6a0	method	0x450750	method	0x450750		0x890040
+282	121	161	entities/client/Cameras.pyc	0x804	AimInventoryCameraAt	unassigned	63	76	79	W0	BigWorld.projection	BigWorld	projection	82	0x65a6a0	method	0x4627a0	method	0x4627a0		0x891490
+283	9	16,17	entities/client/Cameras.pyc	0x804	AimInventoryCameraAt	unassigned	64	98	101	W0	BigWorld.CursorCamera	BigWorld	CursorCamera	104		unknown		type	0xa53d00	0x8259b0	0x89ca90
+284	118	158	entities/client/Cameras.pyc	0x804	AimInventoryCameraAt	unassigned	66	110	113	W0	BigWorld.player	BigWorld	player	116	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+285	196	256,257	entities/client/Cameras.pyc	0x804	AimInventoryCameraAt	unassigned	67	128	128	from	Vector3	Math	Vector3	153		unknown		type	0xa135c8	0x660ef0	0x662d22
+286	118	158	entities/client/Cameras.pyc	0x804	AimInventoryCameraAt	unassigned	68	159	162	W0	BigWorld.player	BigWorld	player	165	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+287	192	248,249	entities/client/Cameras.pyc	0x804	AimInventoryCameraAt	unassigned	70	186	189	W0	Math.Matrix	Math	Matrix	192		unknown		type	0xa122e0	0x669320	0x8981b0
+288	196	256,257	entities/client/Cameras.pyc	0x804	AimInventoryCameraAt	unassigned	71	204	204	from	Vector3	Math	Vector3	224		unknown		type	0xa135c8	0x660ef0	0x662d22
+289	71	111	entities/client/CharCreationScene.pyc	0x348	CharCreationScene.setViewer	02_local	28	51	54	W0	BigWorld.controlEntity	BigWorld	controlEntity	63	0x65a6a0	method	0x49a3d0	method	0x49a3d0		0x891dc0
+290	196	256,257	entities/client/CharCreationScene.pyc	0x60d	CharCreationScene.aim	02_local	51	0	0	from	Vector3	Math	Vector3	38		unknown		type	0xa135c8	0x660ef0	0x662d22
+291	196	256,257	entities/client/CharCreationScene.pyc	0x60d	CharCreationScene.aim	02_local	53	44	44	from	Vector3	Math	Vector3	66		unknown		type	0xa135c8	0x660ef0	0x662d22
+292	196	256,257	entities/client/CharCreationScene.pyc	0x60d	CharCreationScene.aim	02_local	53	50	50	from	Vector3	Math	Vector3	62		unknown		type	0xa135c8	0x660ef0	0x662d22
+293	196	256,257	entities/client/CharCreationScene.pyc	0x60d	CharCreationScene.aim	02_local	54	72	72	from	Vector3	Math	Vector3	84		unknown		type	0xa135c8	0x660ef0	0x662d22
+294	73	113	entities/client/ConnectionManager.pyc	0x183	ConnectionManager.__init__	01_init	25	50	53	W0	BigWorld.createSpace	BigWorld	createSpace	56	0x65a6a0	method	0x4512c0	method	0x4512c0		0x88fc60
+295	122	162	entities/client/ConnectionManager.pyc	0x333	ConnectionManager.handleConnectionResponse	branch_login_or_exit	47	120	123	W0	BigWorld.quit	BigWorld	quit		0x65a6a0	method	0x4205e0	method	0x4205e0		0x88f5a0
+296	122	162	entities/client/ConnectionManager.pyc	0x333	ConnectionManager.handleConnectionResponse	branch_login_or_exit	69	287	290	W0	BigWorld.quit	BigWorld	quit		0x65a6a0	method	0x4205e0	method	0x4205e0		0x88f5a0
+297	122	162	entities/client/ConnectionManager.pyc	0x333	ConnectionManager.handleConnectionResponse	branch_login_or_exit	92	417	420	W0	BigWorld.quit	BigWorld	quit		0x65a6a0	method	0x4205e0	method	0x4205e0		0x88f5a0
+298	87	127	entities/client/ConnectionManager.pyc	0xa27	ConnectionManager.restartLogin	branch_login_or_exit	99	14	17	W0	BigWorld.disconnect	BigWorld	disconnect	20	0x65a6a0	method	0x43f310	method	0x43f310		0x88f850
+299	56	96	entities/client/ConnectionManager.pyc	0xaf6	ConnectionManager.connectToBigWorld	branch_login_or_exit	106	24	27	W0	BigWorld.camera	BigWorld	camera	30	0x65a6a0	method	0x464780	method	0x464780		0x891460
+300	55	95	entities/client/ConnectionManager.pyc	0xaf6	ConnectionManager.connectToBigWorld	branch_login_or_exit	110	51	54	W0	BigWorld.callback	BigWorld	callback	72	0x65a6a0	method	0x450750	method	0x450750		0x890040
+301	69	109	entities/client/ConnectionManager.pyc	0xb77	ConnectionManager.connectToBigWorld.<lambda>	branch_login_or_exit	112	0	3	W0	BigWorld.connect	BigWorld	connect	21	0x65a6a0	method	0x43f0d0	method	0x43f0d0		0x88f820
+302	90	130	entities/client/ConnectionManager.pyc	0xce3	ConnectionManager.makeScene	02_local	123	35	38	W0	BigWorld.entities	BigWorld	entities		0x65a6f0	provider	0x48af10	provider	0x48af10		0x891850
+303	118	158	entities/client/ConnectionManager.pyc	0xe5a	ConnectionManager.transmit	branch_login_or_exit	131	33	36	W0	BigWorld.player	BigWorld	player	39	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+304	12	22	entities/client/Console.pyc	0x8	<module>	00_entities;07_deferred	4	15	18	W0	BigWorld.Entity	BigWorld	Entity			unknown		type	0xa0e808		0x44cc8f
+305	12	22	entities/client/Console.pyc	0x171	Console.__init__	unassigned	21	0	3	W0	BigWorld.Entity	BigWorld	Entity			unknown		type	0xa0e808		0x44cc8f
+306	20	37,38	entities/client/Console.pyc	0x2cd	Console.set_itemType	07_deferred	38	41	44	W0	BigWorld.Model	BigWorld	Model	60		unknown		type	0xa0f7b0	0x530d30	0x894420
+307	11	20,21	entities/client/Console.pyc	0x2cd	Console.set_itemType	07_deferred	47	132	135	W0	BigWorld.DumbFilter	BigWorld	DumbFilter	138		unknown		type	0xa0eba0	0x4a2130	0x891ea0
+308	4	6,7	entities/client/DummyPhysics.pyc	0x95	DummyPhysics	05_avatar	12	28	31	W0	BigWorld.AvatarDropFilter	BigWorld	AvatarDropFilter			unknown		type	0xa0ed30	0x4a7db0	0x891f50
+309	20	37,38	entities/client/Guard.pyc	0xdb	Guard.enterWorld	unassigned	12	0	3	W0	BigWorld.Model	BigWorld	Model	9		unknown		type	0xa0f7b0	0x530d30	0x894420
+310	5	8,9	entities/client/Guard.pyc	0xdb	Guard.enterWorld	unassigned	16	52	55	W0	BigWorld.AvatarFilter	BigWorld	AvatarFilter	58		unknown		type	0xa0ec60	0x4a7da0	0x891ef0
+311	108	148	entities/client/KeyHandler.pyc	0x755	KeyHandler.handleKeyEvent	shared_dispatch	51	74	77	W0	BigWorld.keyToString	BigWorld	keyToString	83	0x65a6a0	method	0x652140	method	0x652140		0x898090
+312	108	148	entities/client/KeyHandler.pyc	0xc43	KeyHandler.getdoc	unassigned	87	78	81	W0	BigWorld.keyToString	BigWorld	keyToString	87	0x65a6a0	method	0x652140	method	0x652140		0x898090
+313	108	148	entities/client/KeyHandler.pyc	0xc43	KeyHandler.getdoc	unassigned	104	426	429	W0	BigWorld.keyToString	BigWorld	keyToString	435	0x65a6a0	method	0x652140	method	0x652140		0x898090
+314	150	190	entities/client/LoadScreenController.pyc	0x485	LoadScreenController.check	shared_dispatch	26	0	3	W0	BigWorld.spaceLoadStatus	BigWorld	spaceLoadStatus	9	0x65a6a0	method	0x44eaa0	method	0x44eaa0		0x88fd50
+315	156	196	entities/client/NetInfo.pyc	0x60	showNetInfo	unassigned	10	3	6	W0	BigWorld.time	BigWorld	time	9	0x65a6a0	method	0x44c450	method	0x44c450		0x88ff90
+316	18	33,34	entities/client/NetInfo.pyc	0x60	showNetInfo	unassigned	11	21	24	W0	BigWorld.LatencyInfo	BigWorld	LatencyInfo	27		unknown		type	0xa0d4b0	0x43e1b0	0x88f900
+317	142	182	entities/client/NetInfo.pyc	0x1c8	initShowNetInfo	unassigned	21	24	27	W0	BigWorld.serverTime	BigWorld	serverTime	30	0x65a6a0	method	0x44cb70	method	0x44cb70		0x88fff0
+318	156	196	entities/client/NetInfo.pyc	0x1c8	initShowNetInfo	unassigned	22	42	45	W0	BigWorld.time	BigWorld	time	48	0x65a6a0	method	0x44c450	method	0x44c450		0x88ff90
+319	55	95	entities/client/NetInfo.pyc	0x319	spawnShowNetInfo	unassigned	31	19	22	W0	BigWorld.callback	BigWorld	callback	31	0x65a6a0	method	0x450750	method	0x450750		0x890040
+320	118	158	entities/client/Physics.pyc	0x42	attach	05_avatar	14	71	74	W0	BigWorld.player	BigWorld	player	77	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+321	5	8,9	entities/client/Physics.pyc	0x42	attach	05_avatar	17	106	109	W0	BigWorld.AvatarFilter	BigWorld	AvatarFilter	112		unknown		type	0xa0ec60	0x4a7da0	0x891ef0
+322	26	49,50	entities/client/PlanePhysics.pyc	0x9b	PlanePhysics	05_avatar	18	28	31	W0	BigWorld.PlayerAvatarFilter	BigWorld	PlayerAvatarFilter			unknown		type	0xa0edf0	0x4a1a20	0x891fa0
+323	118	158	entities/client/RaceInfo.pyc	0x108	_debug_player_class	unassigned	16	3	6	W0	BigWorld.player	BigWorld	player	9	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+324	73	113	entities/client/RaceInfo.pyc	0x1320	_spawnAvatarInNewSpace	unassigned	151	9	12	W0	BigWorld.createSpace	BigWorld	createSpace	15	0x65a6a0	method	0x4512c0	method	0x4512c0		0x88fc60
+325	49	89	entities/client/RaceInfo.pyc	0x1320	_spawnAvatarInNewSpace	unassigned	155	33	36	W0	BigWorld.addSpaceGeometryMapping	BigWorld	addSpaceGeometryMapping	52	0x65a6a0	method	0x44e510	method	0x44e510		0x88fcc0
+326	72	112	entities/client/RaceInfo.pyc	0x1320	_spawnAvatarInNewSpace	unassigned	172	204	207	W0	BigWorld.createEntity	BigWorld	createEntity	228	0x65a6a0	method	0x44b560	method	0x44b560		0x88fa20
+327	118	158	entities/client/RaceInfo.pyc	0x1320	_spawnAvatarInNewSpace	unassigned	189	313	316	W0	BigWorld.player	BigWorld	player	329	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+328	90	130	entities/client/RaceInfo.pyc	0x1320	_spawnAvatarInNewSpace	unassigned	189	319	322	W0	BigWorld.entities	BigWorld	entities		0x65a6f0	provider	0x48af10	provider	0x48af10		0x891850
+329	71	111	entities/client/RaceInfo.pyc	0x1320	_spawnAvatarInNewSpace	unassigned	195	379	382	W0	BigWorld.controlEntity	BigWorld	controlEntity	397	0x65a6a0	method	0x49a3d0	method	0x49a3d0		0x891dc0
+330	118	158	entities/client/RaceInfo.pyc	0x1320	_spawnAvatarInNewSpace	unassigned	195	385	388	W0	BigWorld.player	BigWorld	player	391	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+331	118	158	entities/client/RaceInfo.pyc	0x1320	_spawnAvatarInNewSpace	unassigned	201	443	446	W0	BigWorld.player	BigWorld	player	449	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+332	196	256,257	entities/client/RaceInfo.pyc	0x1a9f	RaceInfo._setup	unassigned	224	40	40	from	Vector3	Math	Vector3	52		unknown		type	0xa135c8	0x660ef0	0x662d22
+333	196	256,257	entities/client/RaceInfo.pyc	0x1a9f	RaceInfo._setup	unassigned	225	61	61	from	Vector3	Math	Vector3	73		unknown		type	0xa135c8	0x660ef0	0x662d22
+334	196	256,257	entities/client/RaceInfo.pyc	0x1a9f	RaceInfo._setup	unassigned	227	82	82	from	Vector3	Math	Vector3	94		unknown		type	0xa135c8	0x660ef0	0x662d22
+335	196	256,257	entities/client/RaceInfo.pyc	0x1a9f	RaceInfo._setup	unassigned	228	97	97	from	Vector3	Math	Vector3	109		unknown		type	0xa135c8	0x660ef0	0x662d22
+336	196	256,257	entities/client/RaceInfo.pyc	0x1a9f	RaceInfo._setup	unassigned	229	112	112	from	Vector3	Math	Vector3	124		unknown		type	0xa135c8	0x660ef0	0x662d22
+337	196	256,257	entities/client/RaceInfo.pyc	0x1a9f	RaceInfo._setup	unassigned	234	149	149	from	Vector3	Math	Vector3	161		unknown		type	0xa135c8	0x660ef0	0x662d22
+338	196	256,257	entities/client/RaceInfo.pyc	0x1a9f	RaceInfo._setup	unassigned	235	170	170	from	Vector3	Math	Vector3	182		unknown		type	0xa135c8	0x660ef0	0x662d22
+339	196	256,257	entities/client/RaceInfo.pyc	0x1a9f	RaceInfo._setup	unassigned	237	191	191	from	Vector3	Math	Vector3	203		unknown		type	0xa135c8	0x660ef0	0x662d22
+340	196	256,257	entities/client/RaceInfo.pyc	0x1a9f	RaceInfo._setup	unassigned	238	206	206	from	Vector3	Math	Vector3	218		unknown		type	0xa135c8	0x660ef0	0x662d22
+341	196	256,257	entities/client/RaceInfo.pyc	0x1a9f	RaceInfo._setup	unassigned	239	221	221	from	Vector3	Math	Vector3	233		unknown		type	0xa135c8	0x660ef0	0x662d22
+342	118	158	entities/client/RaceInfo.pyc	0x1ed2	RaceInfo.beginHeadToHead	unassigned	256	20	23	W0	BigWorld.player	BigWorld	player	26	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+343	118	158	entities/client/RaceInfo.pyc	0x1ed2	RaceInfo.beginHeadToHead	unassigned	257	38	41	W0	BigWorld.player	BigWorld	player	44	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+344	118	158	entities/client/RaceInfo.pyc	0x202c	RaceInfo.beginSolo	unassigned	268	10	13	W0	BigWorld.player	BigWorld	player	16	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+345	118	158	entities/client/RaceInfo.pyc	0x202c	RaceInfo.beginSolo	unassigned	329	535	538	W0	BigWorld.player	BigWorld	player	541	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+346	118	158	entities/client/RaceInfo.pyc	0x2763	RaceInfo.acknowledge	unassigned	336	15	18	W0	BigWorld.player	BigWorld	player	21	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+347	90	130	entities/client/RaceInfo.pyc	0x2763	RaceInfo.acknowledge	unassigned	343	71	74	W0	BigWorld.entities	BigWorld	entities		0x65a6f0	provider	0x48af10	provider	0x48af10		0x891850
+348	118	158	entities/client/RaceInfo.pyc	0x2ce7	RaceInfo.prepare	unassigned	377	0	3	W0	BigWorld.player	BigWorld	player	6	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+349	118	158	entities/client/RaceInfo.pyc	0x30b2	RaceInfo.begin	unassigned	420	10	13	W0	BigWorld.player	BigWorld	player	16	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+350	76	116	entities/client/RaceInfo.pyc	0x30b2	RaceInfo.begin	unassigned	423	31	34	W0	BigWorld.dcursor	BigWorld	dcursor	37	0x65a6a0	method	0x81a310	method	0x81a310		0x89c8b0
+351	55	95	entities/client/RaceInfo.pyc	0x30b2	RaceInfo.begin	unassigned	438	149	152	W0	BigWorld.callback	BigWorld	callback	164	0x65a6a0	method	0x450750	method	0x450750		0x890040
+352	118	158	entities/client/RaceInfo.pyc	0x333d	RaceInfo.showRace	unassigned	446	44	47	W0	BigWorld.player	BigWorld	player	50	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+353	55	95	entities/client/RaceInfo.pyc	0x333d	RaceInfo.showRace	unassigned	450	84	87	W0	BigWorld.callback	BigWorld	callback	99	0x65a6a0	method	0x450750	method	0x450750		0x890040
+354	156	196	entities/client/RaceInfo.pyc	0x3492	RaceInfo.startCountdown	unassigned	454	5	8	W0	BigWorld.time	BigWorld	time	11	0x65a6a0	method	0x44c450	method	0x44c450		0x88ff90
+355	156	196	entities/client/RaceInfo.pyc	0x3d15	RaceInfo.countdown	unassigned	522	48	51	W0	BigWorld.time	BigWorld	time	54	0x65a6a0	method	0x44c450	method	0x44c450		0x88ff90
+356	90	130	entities/client/RaceInfo.pyc	0x3d15	RaceInfo.countdown	unassigned	535	221	224	W0	BigWorld.entities	BigWorld	entities		0x65a6f0	provider	0x48af10	provider	0x48af10		0x891850
+357	47	87	entities/client/RaceInfo.pyc	0x3d15	RaceInfo.countdown	unassigned	542	294	297	W0	BigWorld.addPot	BigWorld	addPot	318	0x65a6a0	method	0x491a50	method	0x491a50		0x8919b0
+358	118	158	entities/client/RaceInfo.pyc	0x40fe	RaceInfo.hitPot	unassigned	582	220	223	W0	BigWorld.player	BigWorld	player	226	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+359	156	196	entities/client/RaceInfo.pyc	0x43e2	RaceInfo.doneRace	unassigned	615	184	187	W0	BigWorld.time	BigWorld	time	190	0x65a6a0	method	0x44c450	method	0x44c450		0x88ff90
+360	55	95	entities/client/RaceInfo.pyc	0x43e2	RaceInfo.doneRace	unassigned	639	468	471	W0	BigWorld.callback	BigWorld	callback	483	0x65a6a0	method	0x450750	method	0x450750		0x890040
+361	55	95	entities/client/RaceInfo.pyc	0x43e2	RaceInfo.doneRace	unassigned	641	491	494	W0	BigWorld.callback	BigWorld	callback	506	0x65a6a0	method	0x450750	method	0x450750		0x890040
+362	118	158	entities/client/RaceInfo.pyc	0x4982	RaceInfo.showResultsScreen	unassigned	647	3	6	W0	BigWorld.player	BigWorld	player	9	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+363	82	122	entities/client/RaceInfo.pyc	0x4982	RaceInfo.showResultsScreen	unassigned	650	53	56	W0	BigWorld.delPot	BigWorld	delPot	62	0x65a6a0	method	0x491260	method	0x491260		0x8919e0
+364	118	158	entities/client/RaceInfo.pyc	0x4982	RaceInfo.showResultsScreen	unassigned	691	467	470	W0	BigWorld.player	BigWorld	player	473	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+365	55	95	entities/client/RaceInfo.pyc	0x4982	RaceInfo.showResultsScreen	unassigned	697	517	520	W0	BigWorld.callback	BigWorld	callback	532	0x65a6a0	method	0x450750	method	0x450750		0x890040
+366	118	158	entities/client/RaceInfo.pyc	0x4f68	RaceInfo.cleanup	unassigned	701	0	3	W0	BigWorld.player	BigWorld	player	6	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+367	118	158	entities/client/RaceInfo.pyc	0x4f68	RaceInfo.cleanup	unassigned	702	19	22	W0	BigWorld.player	BigWorld	player	25	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+368	82	122	entities/client/RaceInfo.pyc	0x4f68	RaceInfo.cleanup	unassigned	706	72	75	W0	BigWorld.delPot	BigWorld	delPot	81	0x65a6a0	method	0x491260	method	0x491260		0x8919e0
+369	118	158	entities/client/RaceInfo.pyc	0x545c	RaceInfo.postcleanup	unassigned	742	0	3	W0	BigWorld.player	BigWorld	player	6	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+370	76	116	entities/client/RaceInfo.pyc	0x545c	RaceInfo.postcleanup	unassigned	744	24	27	W0	BigWorld.dcursor	BigWorld	dcursor	30	0x65a6a0	method	0x81a310	method	0x81a310		0x89c8b0
+371	76	116	entities/client/RaceInfo.pyc	0x545c	RaceInfo.postcleanup	unassigned	745	46	49	W0	BigWorld.dcursor	BigWorld	dcursor	52	0x65a6a0	method	0x81a310	method	0x81a310		0x89c8b0
+372	118	158	entities/client/RaceInfo.pyc	0x545c	RaceInfo.postcleanup	unassigned	748	68	71	W0	BigWorld.player	BigWorld	player	74	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+373	55	95	entities/client/RaceInfo.pyc	0x545c	RaceInfo.postcleanup	unassigned	751	96	99	W0	BigWorld.callback	BigWorld	callback	111	0x65a6a0	method	0x450750	method	0x450750		0x890040
+374	118	158	entities/client/RaceInfo.pyc	0x5624	RaceInfo.restorePlayerAndExit	unassigned	773	10	13	W0	BigWorld.player	BigWorld	player	16	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+375	118	158	entities/client/RaceInfo.pyc	0x5624	RaceInfo.restorePlayerAndExit	unassigned	813	260	263	W0	BigWorld.player	BigWorld	player	269	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+376	12	22	entities/client/Race_Boost.pyc	0x8	<module>	00_entities	10	47	50	W0	BigWorld.Entity	BigWorld	Entity			unknown		type	0xa0e808		0x44cc8f
+377	12	22	entities/client/Race_Boost.pyc	0x35d	Race_Boost.__init__	unassigned	33	0	3	W0	BigWorld.Entity	BigWorld	Entity			unknown		type	0xa0e808		0x44cc8f
+378	20	37,38	entities/client/Race_Boost.pyc	0x4b8	Race_Boost.set_boostType	unassigned	43	41	44	W0	BigWorld.Model	BigWorld	Model	60		unknown		type	0xa0f7b0	0x530d30	0x894420
+379	11	20,21	entities/client/Race_Boost.pyc	0x4b8	Race_Boost.set_boostType	unassigned	56	246	249	W0	BigWorld.DumbFilter	BigWorld	DumbFilter	252		unknown		type	0xa0eba0	0x4a2130	0x891ea0
+380	20	37,38	entities/client/Race_Boost.pyc	0x79b	Race_Boost.enterWorld	unassigned	61	20	23	W0	BigWorld.Model	BigWorld	Model	39		unknown		type	0xa0f7b0	0x530d30	0x894420
+381	47	87	entities/client/Race_Boost.pyc	0xc59	Race_Boost.registerRaceItemTrigger	unassigned	91	37	40	W0	BigWorld.addPot	BigWorld	addPot	58	0x65a6a0	method	0x491a50	method	0x491a50		0x8919b0
+382	47	87	entities/client/Race_Boost.pyc	0xc59	Race_Boost.registerRaceItemTrigger	unassigned	94	118	121	W0	BigWorld.addPot	BigWorld	addPot	139	0x65a6a0	method	0x491a50	method	0x491a50		0x8919b0
+383	82	122	entities/client/Race_Boost.pyc	0xe47	Race_Boost.unregisterRaceItemTrigger	unassigned	99	0	3	W0	BigWorld.delPot	BigWorld	delPot	12	0x65a6a0	method	0x491260	method	0x491260		0x8919e0
+384	118	158	entities/client/Race_Boost.pyc	0xedf	Race_Boost.hitItemPot	unassigned	107	53	56	W0	BigWorld.player	BigWorld	player	59	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+385	118	158	entities/client/Race_Boost.pyc	0xedf	Race_Boost.hitItemPot	unassigned	119	222	225	W0	BigWorld.player	BigWorld	player	228	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+386	118	158	entities/client/Race_Boost.pyc	0xedf	Race_Boost.hitItemPot	unassigned	120	244	247	W0	BigWorld.player	BigWorld	player	250	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+387	12	22	entities/client/Race_Crystal.pyc	0x8	<module>	00_entities	10	53	56	W0	BigWorld.Entity	BigWorld	Entity			unknown		type	0xa0e808		0x44cc8f
+388	12	22	entities/client/Race_Crystal.pyc	0x324	Race_Crystal.__init__	unassigned	35	0	3	W0	BigWorld.Entity	BigWorld	Entity			unknown		type	0xa0e808		0x44cc8f
+389	20	37,38	entities/client/Race_Crystal.pyc	0x481	Race_Crystal.set_itemType	unassigned	45	41	44	W0	BigWorld.Model	BigWorld	Model	60		unknown		type	0xa0f7b0	0x530d30	0x894420
+390	20	37,38	entities/client/Race_Crystal.pyc	0x481	Race_Crystal.set_itemType	unassigned	56	211	214	W0	BigWorld.Model	BigWorld	Model	223		unknown		type	0xa0f7b0	0x530d30	0x894420
+391	11	20,21	entities/client/Race_Crystal.pyc	0x481	Race_Crystal.set_itemType	unassigned	66	378	381	W0	BigWorld.DumbFilter	BigWorld	DumbFilter	384		unknown		type	0xa0eba0	0x4a2130	0x891ea0
+392	47	87	entities/client/Race_Crystal.pyc	0x8c2	Race_Crystal.enterWorld	unassigned	70	10	13	W0	BigWorld.addPot	BigWorld	addPot	34	0x65a6a0	method	0x491a50	method	0x491a50		0x8919b0
+393	82	122	entities/client/Race_Crystal.pyc	0x9b5	Race_Crystal.leaveWorld	unassigned	74	9	12	W0	BigWorld.delPot	BigWorld	delPot	21	0x65a6a0	method	0x491260	method	0x491260		0x8919e0
+394	118	158	entities/client/Race_Crystal.pyc	0xa74	Race_Crystal.collectedBy	unassigned	79	3	6	W0	BigWorld.player	BigWorld	player	9	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+395	118	158	entities/client/Race_Crystal.pyc	0xc2c	Race_Crystal.hitItemPot	unassigned	96	63	66	W0	BigWorld.player	BigWorld	player	69	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+396	55	95	entities/client/Race_Crystal.pyc	0xc2c	Race_Crystal.hitItemPot	unassigned	98	95	98	W0	BigWorld.callback	BigWorld	callback	113	0x65a6a0	method	0x450750	method	0x450750		0x890040
+397	118	158	entities/client/Race_Crystal.pyc	0xc2c	Race_Crystal.hitItemPot	unassigned	101	147	150	W0	BigWorld.player	BigWorld	player	153	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+398	20	37,38	entities/client/Race_Crystal.pyc	0xebf	Race_Crystal.animateCollection	unassigned	114	91	94	W0	BigWorld.Model	BigWorld	Model	103		unknown		type	0xa0f7b0	0x530d30	0x894420
+399	231	325	entities/client/Race_Crystal.pyc	0xebf	Race_Crystal.animateCollection	unassigned	131	255	258	W0	Pixie.create	Pixie	create	267	0x65a6a0	method	0x7d7e00	method	0x7d7e00		0x89a720
+400	55	95	entities/client/Race_Crystal.pyc	0xebf	Race_Crystal.animateCollection	unassigned	132	276	279	W0	BigWorld.callback	BigWorld	callback	291	0x65a6a0	method	0x450750	method	0x450750		0x890040
+401	55	95	entities/client/Race_Crystal.pyc	0xebf	Race_Crystal.animateCollection	unassigned	133	295	298	W0	BigWorld.callback	BigWorld	callback	317	0x65a6a0	method	0x450750	method	0x450750		0x890040
+402	236	332	entities/client/Sound.pyc	0xbc	InitSound	01_init	15	0	3	W0	ResMgr.openSection	ResMgr	openSection	9	0x65a6a0	method	0x68eb80	method	0x68eb80		0x898ab0
+403	236	332	entities/client/Sound.pyc	0x1b5	TurnSound	unassigned	22	6	9	W0	ResMgr.openSection	ResMgr	openSection	15	0x65a6a0	method	0x68eb80	method	0x68eb80		0x898ab0
+404	146	186	entities/client/Sound.pyc	0x1b5	TurnSound	unassigned	26	59	62	W0	BigWorld.setMasterVolume	BigWorld	setMasterVolume	68	0x65a6a0	method	0x815110	method	0x815110		0x89c810
+405	146	186	entities/client/Sound.pyc	0x1b5	TurnSound	unassigned	29	86	89	W0	BigWorld.setMasterVolume	BigWorld	setMasterVolume	95	0x65a6a0	method	0x815110	method	0x815110		0x89c810
+406	116	156	entities/client/Sound.pyc	0x346	PlayMusic	unassigned	43	76	79	W0	BigWorld.playSound	BigWorld	playSound	89	0x65a6a0	method	0x814d30	method	0x814d30		0x89c690
+407	116	156	entities/client/Sound.pyc	0x623	PlayContinuousEffect	unassigned	65	91	94	W0	BigWorld.playSound	BigWorld	playSound	100	0x65a6a0	method	0x814d30	method	0x814d30		0x89c690
+408	116	156	entities/client/Sound.pyc	0x83c	PlayEffect	unassigned	82	70	73	W0	BigWorld.playSound	BigWorld	playSound	79	0x65a6a0	method	0x814d30	method	0x814d30		0x89c690
+409	15	27,28	entities/client/Sound.pyc	0xa08	AttachFootSound	unassigned	95	19	22	W0	BigWorld.FootTrigger	BigWorld	FootTrigger	31		unknown		type	0xa0f968	0x5322a0	0x8946b0
+410	12	22	entities/client/SpaceViewer.pyc	0x8	<module>	00_entities;02_local	4	15	18	W0	BigWorld.Entity	BigWorld	Entity			unknown		type	0xa0e808		0x44cc8f
+411	168	213,214	entities/client/Startup.pyc	0xaf	Console.__init__	01_init	6	0	3	W0	GUI.Console	GUI	Console	6		unknown		type	0xa14e90	0x6d04a0	0x89a0d0
+412	179	235	entities/client/Startup.pyc	0xaf	Console.__init__	01_init	14	69	72	W0	GUI.addRoot	GUI	addRoot	78	0x65a6a0	method	0x69dcf0	method	0x69dcf0		0x898d60
+413	187	243	entities/client/Startup.pyc	0xaf	Console.__init__	01_init	15	82	85	W0	GUI.reSort	GUI	reSort	88	0x65a6a0	method	0x69dd10	method	0x69dd10		0x898dc0
+414	180	236	entities/client/Startup.pyc	0x6bd	Startup.fade	01_init	52	0	3	W0	GUI.delRoot	GUI	delRoot	15	0x65a6a0	method	0x69dd00	method	0x69dd00		0x898d90
+415	55	95	entities/client/Startup.pyc	0x6bd	Startup.fade	01_init	59	101	104	W0	BigWorld.callback	BigWorld	callback	122	0x65a6a0	method	0x450750	method	0x450750		0x890040
+416	180	236	entities/client/Startup.pyc	0x76d	Startup.fade.<lambda>	01_init	59	0	3	W0	GUI.delRoot	GUI	delRoot	9	0x65a6a0	method	0x69dd00	method	0x69dd00		0x898d90
+417	55	95	entities/client/User.pyc	0x567	User.startGesture	unassigned	48	91	94	W0	BigWorld.callback	BigWorld	callback	115	0x65a6a0	method	0x450750	method	0x450750		0x890040
+418	118	158	entities/client/User.pyc	0x752	User.ownClient	05_avatar	53	6	9	W0	BigWorld.player	BigWorld	player	12	0x65a6a0	method	0x43d430	method	0x43d430		0x88f750
+419	154	194	entities/client/User.pyc	0x9b6	User.setVehicle	05_avatar	82	118	121	W0	BigWorld.target	BigWorld	target		0x65a6f0	provider	0x46a8b0	provider	0x46a8b0		0x891510
+420	154	194	entities/client/User.pyc	0x9b6	User.setVehicle	05_avatar	88	187	190	W0	BigWorld.target	BigWorld	target		0x65a6f0	provider	0x46a8b0	provider	0x46a8b0		0x891510
+421	12	22	entities/client/Vendor.pyc	0x8	<module>	00_entities;00_import;01_init;02_local;03_select;04_spawn;05_avatar;06_world_ui;07_deferred;branch_edit_or_empty;branch_login_or_exit;shared_dispatch;shared_gui_candidates	8	15	18	W0	BigWorld.Entity	BigWorld	Entity			unknown		type	0xa0e808		0x44cc8f
+422	12	22	entities/client/Vendor.pyc	0x386	Vendor.__init__	unassigned	27	0	3	W0	BigWorld.Entity	BigWorld	Entity			unknown		type	0xa0e808		0x44cc8f
+423	20	37,38	entities/client/Vendor.pyc	0x4ca	Vendor.set_vendorType	07_deferred	38	92	95	W0	BigWorld.Model	BigWorld	Model	111		unknown		type	0xa0f7b0	0x530d30	0x894420
+424	20	37,38	entities/client/Vendor.pyc	0x4ca	Vendor.set_vendorType	07_deferred	42	196	199	W0	BigWorld.Model	BigWorld	Model	219		unknown		type	0xa0f7b0	0x530d30	0x894420
+425	11	20,21	entities/client/Vendor.pyc	0x4ca	Vendor.set_vendorType	07_deferred	49	343	346	W0	BigWorld.DumbFilter	BigWorld	DumbFilter	349		unknown		type	0xa0eba0	0x4a2130	0x891ea0
+426	108	148	entities/client/keys.pyc	0x1081	printBindList	unassigned	328	39	42	W0	BigWorld.keyToString	BigWorld	keyToString	48	0x65a6a0	method	0x652140	method	0x652140		0x898090
+427	108	148	entities/client/keys.pyc	0x1081	printBindList	unassigned	335	94	97	W0	BigWorld.keyToString	BigWorld	keyToString	103	0x65a6a0	method	0x652140	method	0x652140		0x898090

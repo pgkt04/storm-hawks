@@ -1,0 +1,2389 @@
+{
+ "schema": 1,
+ "scope": "static only; conditional on the C initializer dispatch having already been authorized",
+ "inputs": {
+  "client": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "w5_functions": "e802a8a0960dc9f8bfb683ed6e2d5f61decf08660b5b3050b47f6c4fd9d1222e",
+  "w5_listing": "f4fc3f8677684677b810f5429f6ecc7bbb9df4ddbd8a5c81eb20b76786fcb98d",
+  "checkout": {
+   "tools/ghidra_listing.py": "0b39b615ee42784de55d2e4db309f18992e3d7dd104ba82d6a0489a1a89a833f",
+   "tools/lift/whole/generate.py": "f9cfe94f0c618c8087a2697596d83f05977140d2d7a15c0d92dcd43a4983e7e2",
+   "tools/lift/integer/emit.py": "b6f863a47b599cd2a59e629e530daa0faa9b7d18aded23034c8c35ee21f77b60",
+   "tools/lift/whole/frame_rules.py": "a0cb5542e8fefdd54085744e9d79e0693ca91e3c4e5aff2b980ff7ca23b9ef90",
+   "tools/lift/whole/services.tsv": "2fefc7871db433350102be614c2cde9077ef450dcf0bc50aa3fe3676925386d5",
+   "tools/lift/whole/program.cpp": "134dee6052af701a77a8ba85cacafda20cfae490533c2df54e0c4e4a0c9d0b85",
+   "tools/lift/whole/main.cpp": "2c49c5dcb8569cc127f04c724ecf97f376dcd63b6ccb763718f992e6d6074519",
+   "tools/offline/checkpoints.tsv": "9b0cd8fb2deb2e2ca2c9b75de64826c1306bded8fe12b07887fd9a8df99711dc"
+  }
+ },
+ "order": {
+  "helper": "MSVCR80.dll!_initterm_e",
+  "call_site": "0x694d78",
+  "slots": [
+   "0x8a68d8",
+   "0x8a68dc"
+  ],
+  "rule": "0x6958aa follows only after 0x694ec8 returns zero",
+  "nonzero_result": "0x694eb6; neither initializer has a returning path with EAX != 0"
+ },
+ "first_unsupported": {
+  "0x694ec8": {
+   "address": "0x400000",
+   "bytes": 2,
+   "contract": "One read-only page at 0x400000 with the pinned first 0x1000 file bytes (SizeOfHeaders) covers all six reads.",
+   "evidence": "W4 image map and startup pages",
+   "function": "0x694ec8",
+   "instruction": "CMP",
+   "kind": "unmapped-memory",
+   "reason": "lowered as native, but no guest page is supplied",
+   "va": "0x694ec8"
+  },
+  "0x6958aa": {
+   "contract": "Must expose guest EFLAGS including ID. AF is architecturally undefined after XOR at 0x695850, so a known-flags-only model needs an explicit rule for that bit.",
+   "evidence": "static generator rule",
+   "function": "0x69584a",
+   "instruction": "PUSHFD",
+   "kind": "instruction",
+   "reason": "instruction:PUSHFD",
+   "va": "0x69585d"
+  }
+ },
+ "paths": {
+  "0x694ec8": [
+   {
+    "choices": [
+     {
+      "va": "0x695752",
+      "condition": "_controlfp_s returned 0",
+      "taken": true
+     }
+    ],
+    "end": "initializer returns EAX=0",
+    "barriers": [
+     {
+      "va": "0x694ec8",
+      "instruction": "CMP",
+      "function": "0x694ec8",
+      "kind": "unmapped-memory",
+      "address": "0x400000",
+      "bytes": 2,
+      "reason": "lowered as native, but no guest page is supplied",
+      "evidence": "W4 image map and startup pages",
+      "contract": "One read-only page at 0x400000 with the pinned first 0x1000 file bytes (SizeOfHeaders) covers all six reads."
+     },
+     {
+      "va": "0x694ed7",
+      "instruction": "MOV",
+      "function": "0x694ec8",
+      "kind": "unmapped-memory",
+      "address": "0x40003c",
+      "bytes": 4,
+      "reason": "lowered as native, but no guest page is supplied",
+      "evidence": "W4 image map and startup pages"
+     },
+     {
+      "va": "0x694edc",
+      "instruction": "CMP",
+      "function": "0x694ec8",
+      "kind": "unmapped-memory",
+      "address": "0x400108",
+      "bytes": 4,
+      "reason": "lowered as native, but no guest page is supplied",
+      "evidence": "W4 image map and startup pages"
+     },
+     {
+      "va": "0x694ee8",
+      "instruction": "MOVZX",
+      "function": "0x694ec8",
+      "kind": "unmapped-memory",
+      "address": "0x400120",
+      "bytes": 2,
+      "reason": "lowered as native, but no guest page is supplied",
+      "evidence": "W4 image map and startup pages"
+     },
+     {
+      "va": "0x694f12",
+      "instruction": "CMP",
+      "function": "0x694ec8",
+      "kind": "unmapped-memory",
+      "address": "0x40017c",
+      "bytes": 4,
+      "reason": "lowered as native, but no guest page is supplied",
+      "evidence": "W4 image map and startup pages"
+     },
+     {
+      "va": "0x694f1d",
+      "instruction": "CMP",
+      "function": "0x694ec8",
+      "kind": "unmapped-memory",
+      "address": "0x4001f0",
+      "bytes": 4,
+      "reason": "lowered as native, but no guest page is supplied",
+      "evidence": "W4 image map and startup pages"
+     },
+     {
+      "va": "0x694f2f",
+      "instruction": "CALL",
+      "function": "0x694ec8",
+      "kind": "import-call",
+      "reason": "import:MSVCR80.dll!__set_app_type",
+      "evidence": "static generator rule",
+      "contract": "cdecl(int app_type=2 /*GUI*/); caller pops. State only."
+     },
+     {
+      "va": "0x694f37",
+      "instruction": "CALL",
+      "function": "0x694ec8",
+      "kind": "import-call",
+      "reason": "import:MSVCR80.dll!_encode_pointer",
+      "evidence": "static generator rule",
+      "contract": "cdecl(void* =0xffffffff) -> EAX. decode(encode(x))==x is required: 0x694c0b compares the decoded value with -1 to select imported _onexit instead of __dllonexit."
+     },
+     {
+      "va": "0x694f49",
+      "instruction": "CALL",
+      "function": "0x694ec8",
+      "kind": "import-call",
+      "reason": "import:MSVCR80.dll!__p__fmode",
+      "evidence": "static generator rule",
+      "contract": "cdecl() -> EAX = guest address of a writable 4-byte _fmode cell; written at 0x694f55."
+     },
+     {
+      "va": "0x694f55",
+      "instruction": "MOV",
+      "function": "0x694ec8",
+      "kind": "import-owned-memory",
+      "reason": "EAX is the address supplied by the preceding import",
+      "evidence": "P-Code operand"
+     },
+     {
+      "va": "0x694f57",
+      "instruction": "CALL",
+      "function": "0x694ec8",
+      "kind": "import-call",
+      "reason": "import:MSVCR80.dll!__p__commode",
+      "evidence": "static generator rule",
+      "contract": "cdecl() -> EAX = guest address of a writable 4-byte _commode cell; written at 0x694f63."
+     },
+     {
+      "va": "0x694f63",
+      "instruction": "MOV",
+      "function": "0x694ec8",
+      "kind": "import-owned-memory",
+      "reason": "EAX is the address supplied by the preceding import",
+      "evidence": "P-Code operand"
+     },
+     {
+      "va": "0x694f65",
+      "instruction": "MOV",
+      "function": "0x694ec8",
+      "kind": "import-data",
+      "reason": "import-value:MSVCR80.dll!_adjust_fdiv",
+      "evidence": "static generator rule",
+      "contract": "DATA import, not a call. EAX = guest address of a readable 4-byte cell, dereferenced at 0x694f6a."
+     },
+     {
+      "va": "0x694f6a",
+      "instruction": "MOV",
+      "function": "0x694ec8",
+      "kind": "import-owned-memory",
+      "reason": "EAX is the address supplied by the preceding import",
+      "evidence": "P-Code operand"
+     },
+     {
+      "va": "0x694f71",
+      "instruction": "CALL",
+      "function": "0x694ec8",
+      "kind": "undecoded-callee",
+      "reason": "call-unresolved-entry",
+      "evidence": "static generator rule",
+      "target": "0x6955fe",
+      "contract": "Empty range on this file: no callback, no global effect; EAX, ESI and EDI are set then ESI/EDI restored."
+     },
+     {
+      "va": "0x694f76",
+      "instruction": "CALL",
+      "function": "0x694ec8",
+      "kind": "undecoded-callee",
+      "reason": "call-unresolved-entry",
+      "evidence": "static generator rule",
+      "target": "0x695763",
+      "contract": "EAX=0; no memory effect. Its address is also a data argument at 0x694f84."
+     },
+     {
+      "va": "0x694f90",
+      "instruction": "CALL",
+      "function": "0x694ec8",
+      "kind": "undecoded-callee",
+      "reason": "call-unresolved-entry",
+      "evidence": "static generator rule",
+      "target": "0x69573a",
+      "contract": "Calls _controlfp_s; nonzero EAX goes to _invoke_watson."
+     },
+     {
+      "va": "0x6958d6",
+      "instruction": "JMP [0x8a44fc]",
+      "function": "0x6958d6",
+      "kind": "import-call",
+      "reason": "import:MSVCR80.dll!_controlfp_s",
+      "evidence": "pinned bytes and import table",
+      "contract": "cdecl(NULL, 0x10000 /*PC_53*/, 0x30000 /*MCW_PC*/) -> EAX; must set the GUEST x87 precision control. Zero selects 0x695761."
+     }
+    ]
+   },
+   {
+    "choices": [
+     {
+      "va": "0x695752",
+      "condition": "_controlfp_s returned 0",
+      "taken": false
+     }
+    ],
+    "end": "noreturn:MSVCR80.dll!_invoke_watson",
+    "barriers": [
+     {
+      "va": "0x694ec8",
+      "instruction": "CMP",
+      "function": "0x694ec8",
+      "kind": "unmapped-memory",
+      "address": "0x400000",
+      "bytes": 2,
+      "reason": "lowered as native, but no guest page is supplied",
+      "evidence": "W4 image map and startup pages",
+      "contract": "One read-only page at 0x400000 with the pinned first 0x1000 file bytes (SizeOfHeaders) covers all six reads."
+     },
+     {
+      "va": "0x694ed7",
+      "instruction": "MOV",
+      "function": "0x694ec8",
+      "kind": "unmapped-memory",
+      "address": "0x40003c",
+      "bytes": 4,
+      "reason": "lowered as native, but no guest page is supplied",
+      "evidence": "W4 image map and startup pages"
+     },
+     {
+      "va": "0x694edc",
+      "instruction": "CMP",
+      "function": "0x694ec8",
+      "kind": "unmapped-memory",
+      "address": "0x400108",
+      "bytes": 4,
+      "reason": "lowered as native, but no guest page is supplied",
+      "evidence": "W4 image map and startup pages"
+     },
+     {
+      "va": "0x694ee8",
+      "instruction": "MOVZX",
+      "function": "0x694ec8",
+      "kind": "unmapped-memory",
+      "address": "0x400120",
+      "bytes": 2,
+      "reason": "lowered as native, but no guest page is supplied",
+      "evidence": "W4 image map and startup pages"
+     },
+     {
+      "va": "0x694f12",
+      "instruction": "CMP",
+      "function": "0x694ec8",
+      "kind": "unmapped-memory",
+      "address": "0x40017c",
+      "bytes": 4,
+      "reason": "lowered as native, but no guest page is supplied",
+      "evidence": "W4 image map and startup pages"
+     },
+     {
+      "va": "0x694f1d",
+      "instruction": "CMP",
+      "function": "0x694ec8",
+      "kind": "unmapped-memory",
+      "address": "0x4001f0",
+      "bytes": 4,
+      "reason": "lowered as native, but no guest page is supplied",
+      "evidence": "W4 image map and startup pages"
+     },
+     {
+      "va": "0x694f2f",
+      "instruction": "CALL",
+      "function": "0x694ec8",
+      "kind": "import-call",
+      "reason": "import:MSVCR80.dll!__set_app_type",
+      "evidence": "static generator rule",
+      "contract": "cdecl(int app_type=2 /*GUI*/); caller pops. State only."
+     },
+     {
+      "va": "0x694f37",
+      "instruction": "CALL",
+      "function": "0x694ec8",
+      "kind": "import-call",
+      "reason": "import:MSVCR80.dll!_encode_pointer",
+      "evidence": "static generator rule",
+      "contract": "cdecl(void* =0xffffffff) -> EAX. decode(encode(x))==x is required: 0x694c0b compares the decoded value with -1 to select imported _onexit instead of __dllonexit."
+     },
+     {
+      "va": "0x694f49",
+      "instruction": "CALL",
+      "function": "0x694ec8",
+      "kind": "import-call",
+      "reason": "import:MSVCR80.dll!__p__fmode",
+      "evidence": "static generator rule",
+      "contract": "cdecl() -> EAX = guest address of a writable 4-byte _fmode cell; written at 0x694f55."
+     },
+     {
+      "va": "0x694f55",
+      "instruction": "MOV",
+      "function": "0x694ec8",
+      "kind": "import-owned-memory",
+      "reason": "EAX is the address supplied by the preceding import",
+      "evidence": "P-Code operand"
+     },
+     {
+      "va": "0x694f57",
+      "instruction": "CALL",
+      "function": "0x694ec8",
+      "kind": "import-call",
+      "reason": "import:MSVCR80.dll!__p__commode",
+      "evidence": "static generator rule",
+      "contract": "cdecl() -> EAX = guest address of a writable 4-byte _commode cell; written at 0x694f63."
+     },
+     {
+      "va": "0x694f63",
+      "instruction": "MOV",
+      "function": "0x694ec8",
+      "kind": "import-owned-memory",
+      "reason": "EAX is the address supplied by the preceding import",
+      "evidence": "P-Code operand"
+     },
+     {
+      "va": "0x694f65",
+      "instruction": "MOV",
+      "function": "0x694ec8",
+      "kind": "import-data",
+      "reason": "import-value:MSVCR80.dll!_adjust_fdiv",
+      "evidence": "static generator rule",
+      "contract": "DATA import, not a call. EAX = guest address of a readable 4-byte cell, dereferenced at 0x694f6a."
+     },
+     {
+      "va": "0x694f6a",
+      "instruction": "MOV",
+      "function": "0x694ec8",
+      "kind": "import-owned-memory",
+      "reason": "EAX is the address supplied by the preceding import",
+      "evidence": "P-Code operand"
+     },
+     {
+      "va": "0x694f71",
+      "instruction": "CALL",
+      "function": "0x694ec8",
+      "kind": "undecoded-callee",
+      "reason": "call-unresolved-entry",
+      "evidence": "static generator rule",
+      "target": "0x6955fe",
+      "contract": "Empty range on this file: no callback, no global effect; EAX, ESI and EDI are set then ESI/EDI restored."
+     },
+     {
+      "va": "0x694f76",
+      "instruction": "CALL",
+      "function": "0x694ec8",
+      "kind": "undecoded-callee",
+      "reason": "call-unresolved-entry",
+      "evidence": "static generator rule",
+      "target": "0x695763",
+      "contract": "EAX=0; no memory effect. Its address is also a data argument at 0x694f84."
+     },
+     {
+      "va": "0x694f90",
+      "instruction": "CALL",
+      "function": "0x694ec8",
+      "kind": "undecoded-callee",
+      "reason": "call-unresolved-entry",
+      "evidence": "static generator rule",
+      "target": "0x69573a",
+      "contract": "Calls _controlfp_s; nonzero EAX goes to _invoke_watson."
+     },
+     {
+      "va": "0x6958d6",
+      "instruction": "JMP [0x8a44fc]",
+      "function": "0x6958d6",
+      "kind": "import-call",
+      "reason": "import:MSVCR80.dll!_controlfp_s",
+      "evidence": "pinned bytes and import table",
+      "contract": "cdecl(NULL, 0x10000 /*PC_53*/, 0x30000 /*MCW_PC*/) -> EAX; must set the GUEST x87 precision control. Zero selects 0x695761."
+     },
+     {
+      "va": "0x6958d0",
+      "instruction": "JMP [0x8a4500]",
+      "function": "0x6958d0",
+      "kind": "import-call",
+      "reason": "import:MSVCR80.dll!_invoke_watson",
+      "evidence": "pinned bytes and import table",
+      "contract": "cdecl(NULL,NULL,NULL,0,0); process-terminating failure path. Never resume."
+     }
+    ]
+   }
+  ],
+  "0x6958aa": [
+   {
+    "choices": [
+     {
+      "va": "0x69586c",
+      "condition": "EFLAGS.ID did not toggle",
+      "taken": true
+     },
+     {
+      "va": "0x695895",
+      "condition": "CPUID.1:EDX bit 26 clear (or CPUID skipped)",
+      "taken": true
+     }
+    ],
+    "end": "initializer returns EAX=0",
+    "barriers": [
+     {
+      "va": "0x69585d",
+      "instruction": "PUSHFD",
+      "function": "0x69584a",
+      "kind": "instruction",
+      "reason": "instruction:PUSHFD",
+      "evidence": "static generator rule",
+      "contract": "Must expose guest EFLAGS including ID. AF is architecturally undefined after XOR at 0x695850, so a known-flags-only model needs an explicit rule for that bit."
+     },
+     {
+      "va": "0x695867",
+      "instruction": "POPFD",
+      "function": "0x69584a",
+      "kind": "instruction",
+      "reason": "instruction:POPFD",
+      "evidence": "static generator rule",
+      "contract": "Loads EFLAGS with ID inverted. Whether ID holds the new value is a guest CPU profile choice."
+     },
+     {
+      "va": "0x695868",
+      "instruction": "PUSHFD",
+      "function": "0x69584a",
+      "kind": "instruction",
+      "reason": "instruction:PUSHFD",
+      "evidence": "static generator rule",
+      "contract": "Re-reads EFLAGS; EDX-ECX==0 means the bit did not toggle and CPUID is skipped."
+     }
+    ]
+   },
+   {
+    "choices": [
+     {
+      "va": "0x69586c",
+      "condition": "EFLAGS.ID did not toggle",
+      "taken": false
+     },
+     {
+      "va": "0x695895",
+      "condition": "CPUID.1:EDX bit 26 clear (or CPUID skipped)",
+      "taken": true
+     }
+    ],
+    "end": "initializer returns EAX=0",
+    "barriers": [
+     {
+      "va": "0x69585d",
+      "instruction": "PUSHFD",
+      "function": "0x69584a",
+      "kind": "instruction",
+      "reason": "instruction:PUSHFD",
+      "evidence": "static generator rule",
+      "contract": "Must expose guest EFLAGS including ID. AF is architecturally undefined after XOR at 0x695850, so a known-flags-only model needs an explicit rule for that bit."
+     },
+     {
+      "va": "0x695867",
+      "instruction": "POPFD",
+      "function": "0x69584a",
+      "kind": "instruction",
+      "reason": "instruction:POPFD",
+      "evidence": "static generator rule",
+      "contract": "Loads EFLAGS with ID inverted. Whether ID holds the new value is a guest CPU profile choice."
+     },
+     {
+      "va": "0x695868",
+      "instruction": "PUSHFD",
+      "function": "0x69584a",
+      "kind": "instruction",
+      "reason": "instruction:PUSHFD",
+      "evidence": "static generator rule",
+      "contract": "Re-reads EFLAGS; EDX-ECX==0 means the bit did not toggle and CPUID is skipped."
+     },
+     {
+      "va": "0x69586f",
+      "instruction": "POPFD",
+      "function": "0x69584a",
+      "kind": "instruction",
+      "reason": "instruction:POPFD",
+      "evidence": "static generator rule",
+      "contract": "Restores the original EFLAGS word."
+     },
+     {
+      "va": "0x695872",
+      "instruction": "CPUID",
+      "function": "0x69584a",
+      "kind": "instruction",
+      "reason": "instruction:CPUID",
+      "evidence": "static generator rule",
+      "contract": "Leaf 0. Results are stored but never tested here; clobbers EBX, restored at 0x69588d."
+     },
+     {
+      "va": "0x695885",
+      "instruction": "CPUID",
+      "function": "0x69584a",
+      "kind": "instruction",
+      "reason": "instruction:CPUID",
+      "evidence": "static generator rule",
+      "contract": "Leaf 1. EDX bit 26 selects the SSE2 probe and hence the flag at 0xa74b08 (read at 0x695040)."
+     }
+    ]
+   },
+   {
+    "choices": [
+     {
+      "va": "0x69586c",
+      "condition": "EFLAGS.ID did not toggle",
+      "taken": false
+     },
+     {
+      "va": "0x695895",
+      "condition": "CPUID.1:EDX bit 26 clear (or CPUID skipped)",
+      "taken": false
+     },
+     {
+      "va": "0x69589e",
+      "condition": "SSE2 probe returned 0",
+      "taken": false
+     }
+    ],
+    "end": "initializer returns EAX=0",
+    "barriers": [
+     {
+      "va": "0x69585d",
+      "instruction": "PUSHFD",
+      "function": "0x69584a",
+      "kind": "instruction",
+      "reason": "instruction:PUSHFD",
+      "evidence": "static generator rule",
+      "contract": "Must expose guest EFLAGS including ID. AF is architecturally undefined after XOR at 0x695850, so a known-flags-only model needs an explicit rule for that bit."
+     },
+     {
+      "va": "0x695867",
+      "instruction": "POPFD",
+      "function": "0x69584a",
+      "kind": "instruction",
+      "reason": "instruction:POPFD",
+      "evidence": "static generator rule",
+      "contract": "Loads EFLAGS with ID inverted. Whether ID holds the new value is a guest CPU profile choice."
+     },
+     {
+      "va": "0x695868",
+      "instruction": "PUSHFD",
+      "function": "0x69584a",
+      "kind": "instruction",
+      "reason": "instruction:PUSHFD",
+      "evidence": "static generator rule",
+      "contract": "Re-reads EFLAGS; EDX-ECX==0 means the bit did not toggle and CPUID is skipped."
+     },
+     {
+      "va": "0x69586f",
+      "instruction": "POPFD",
+      "function": "0x69584a",
+      "kind": "instruction",
+      "reason": "instruction:POPFD",
+      "evidence": "static generator rule",
+      "contract": "Restores the original EFLAGS word."
+     },
+     {
+      "va": "0x695872",
+      "instruction": "CPUID",
+      "function": "0x69584a",
+      "kind": "instruction",
+      "reason": "instruction:CPUID",
+      "evidence": "static generator rule",
+      "contract": "Leaf 0. Results are stored but never tested here; clobbers EBX, restored at 0x69588d."
+     },
+     {
+      "va": "0x695885",
+      "instruction": "CPUID",
+      "function": "0x69584a",
+      "kind": "instruction",
+      "reason": "instruction:CPUID",
+      "evidence": "static generator rule",
+      "contract": "Leaf 1. EDX bit 26 selects the SSE2 probe and hence the flag at 0xa74b08 (read at 0x695040)."
+     }
+    ]
+   }
+  ]
+ },
+ "functions": [
+  {
+   "entry": "0x694ec8",
+   "name": "FUN_00694ec8",
+   "coverage": "w5-listed",
+   "instructions": 56,
+   "ranges": [
+    [
+     "0x694ec8",
+     "0x694faa"
+    ]
+   ]
+  },
+  {
+   "entry": "0x6958aa",
+   "name": "FUN_006958aa",
+   "coverage": "w5-listed",
+   "instructions": 4,
+   "ranges": [
+    [
+     "0x6958aa",
+     "0x6958b7"
+    ]
+   ]
+  },
+  {
+   "entry": "0x69584a",
+   "name": "__get_sse2_info",
+   "coverage": "w5-listed",
+   "instructions": 44,
+   "ranges": [
+    [
+     "0x69584a",
+     "0x6958aa"
+    ]
+   ]
+  },
+  {
+   "entry": "0x6957fa",
+   "name": "FUN_006957fa",
+   "coverage": "w5-listed",
+   "instructions": 11,
+   "ranges": [
+    [
+     "0x6957fa",
+     "0x695817"
+    ],
+    [
+     "0x69583a",
+     "0x69584a"
+    ]
+   ]
+  },
+  {
+   "entry": "0x69557c",
+   "name": "__SEH_prolog4",
+   "coverage": "w5-listed",
+   "instructions": 21,
+   "ranges": [
+    [
+     "0x69557c",
+     "0x6955c1"
+    ]
+   ]
+  },
+  {
+   "entry": "0x6955c1",
+   "name": "__SEH_epilog4",
+   "coverage": "w5-listed",
+   "instructions": 11,
+   "ranges": [
+    [
+     "0x6955c1",
+     "0x6955d5"
+    ]
+   ]
+  },
+  {
+   "entry": "0x6955fe",
+   "name": "RTC-style function-pointer range walk",
+   "coverage": "bytes-only",
+   "instructions": 17,
+   "ranges": [
+    [
+     "0x6955fe",
+     "0x695622"
+    ]
+   ],
+   "sha256": "a92c044bb21b6c72ceb89137bb5ae3f3bd1deddd79c96e801de0fe2d4b5d22ac"
+  },
+  {
+   "entry": "0x69573a",
+   "name": "x87 precision setup",
+   "coverage": "bytes-only",
+   "instructions": 18,
+   "ranges": [
+    [
+     "0x69573a",
+     "0x695763"
+    ]
+   ],
+   "sha256": "05aabb36d9cb20551ba8b45aa59888d2422d758d5cd2c5c30a440fade19ed7ba"
+  },
+  {
+   "entry": "0x695763",
+   "name": "returns zero; also the address passed to __setusermatherr",
+   "coverage": "bytes-only",
+   "instructions": 2,
+   "ranges": [
+    [
+     "0x695763",
+     "0x695766"
+    ]
+   ],
+   "sha256": "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e"
+  },
+  {
+   "entry": "0x695817",
+   "name": "SEH filter of 0x6957fa",
+   "coverage": "bytes-only",
+   "instructions": 12,
+   "ranges": [
+    [
+     "0x695817",
+     "0x695833"
+    ]
+   ],
+   "sha256": "c0b55768c1f1af44f4564f265c1600937a009e299d73b40bdbc73d83318fcc71"
+  },
+  {
+   "entry": "0x695833",
+   "name": "SEH handler of 0x6957fa; falls into its listed fragment",
+   "coverage": "bytes-only",
+   "instructions": 2,
+   "ranges": [
+    [
+     "0x695833",
+     "0x69583a"
+    ]
+   ],
+   "sha256": "ae01156967d974957c3642fdd9178fd4eafe54f6ddfde65498d0e20f305ee48c"
+  },
+  {
+   "entry": "0x6958d0",
+   "name": "import thunk",
+   "coverage": "bytes-only",
+   "instructions": 1,
+   "ranges": [
+    [
+     "0x6958d0",
+     "0x6958d6"
+    ]
+   ],
+   "sha256": "35aaf69a3038ab589291c5aefbdc585a5bb89ff346d0413bf8a019cd4880b7bd"
+  },
+  {
+   "entry": "0x6958d6",
+   "name": "import thunk",
+   "coverage": "bytes-only",
+   "instructions": 1,
+   "ranges": [
+    [
+     "0x6958d6",
+     "0x6958dc"
+    ]
+   ],
+   "sha256": "f22e85a308b8a5527b8157d1146d7b205a0cc40af4ac34456842fa033f59292e"
+  }
+ ],
+ "blocks": [
+  {
+   "id": "0x694ec8",
+   "function": "0x694ec8",
+   "end_exclusive": "0x694ed3",
+   "effects": [
+    {
+     "va": "0x694ec8",
+     "instruction": "CMP",
+     "function": "0x694ec8",
+     "kind": "unmapped-memory",
+     "address": "0x400000",
+     "bytes": 2,
+     "reason": "lowered as native, but no guest page is supplied",
+     "evidence": "W4 image map and startup pages",
+     "contract": "One read-only page at 0x400000 with the pinned first 0x1000 file bytes (SizeOfHeaders) covers all six reads."
+    },
+    {
+     "va": "0x694ec8",
+     "kind": "image-read",
+     "address": "0x400000",
+     "bytes": 2
+    }
+   ],
+   "edges": [
+    {
+     "to": "0x694ed7",
+     "when": true,
+     "status": "selected"
+    },
+    {
+     "to": "0x694ed3",
+     "when": false,
+     "status": "not-selected"
+    }
+   ],
+   "decision": {
+    "va": "0x694ed1",
+    "condition": "u16[400000] == 0x5a4d",
+    "pinned": true,
+    "basis": "pinned file constant"
+   }
+  },
+  {
+   "id": "0x694ed3",
+   "function": "0x694ec8",
+   "end_exclusive": "0x694ed7",
+   "effects": [],
+   "edges": [
+    {
+     "to": "0x694f28",
+     "kind": "jump"
+    }
+   ]
+  },
+  {
+   "id": "0x694ed7",
+   "function": "0x694ec8",
+   "end_exclusive": "0x694ee8",
+   "effects": [
+    {
+     "va": "0x694ed7",
+     "instruction": "MOV",
+     "function": "0x694ec8",
+     "kind": "unmapped-memory",
+     "address": "0x40003c",
+     "bytes": 4,
+     "reason": "lowered as native, but no guest page is supplied",
+     "evidence": "W4 image map and startup pages"
+    },
+    {
+     "va": "0x694ed7",
+     "kind": "image-read",
+     "address": "0x40003c",
+     "bytes": 4
+    },
+    {
+     "va": "0x694edc",
+     "instruction": "CMP",
+     "function": "0x694ec8",
+     "kind": "unmapped-memory",
+     "address": "0x400108",
+     "bytes": 4,
+     "reason": "lowered as native, but no guest page is supplied",
+     "evidence": "W4 image map and startup pages"
+    },
+    {
+     "va": "0x694edc",
+     "kind": "image-read",
+     "address": "0x400108",
+     "bytes": 4
+    }
+   ],
+   "edges": [
+    {
+     "to": "0x694ed3",
+     "when": true,
+     "status": "not-selected"
+    },
+    {
+     "to": "0x694ee8",
+     "when": false,
+     "status": "selected"
+    }
+   ],
+   "decision": {
+    "va": "0x694ee6",
+    "condition": "u32[400000+e_lfanew] != 0x4550",
+    "pinned": false,
+    "basis": "pinned file constant"
+   }
+  },
+  {
+   "id": "0x694ee8",
+   "function": "0x694ec8",
+   "end_exclusive": "0x694ef7",
+   "effects": [
+    {
+     "va": "0x694ee8",
+     "instruction": "MOVZX",
+     "function": "0x694ec8",
+     "kind": "unmapped-memory",
+     "address": "0x400120",
+     "bytes": 2,
+     "reason": "lowered as native, but no guest page is supplied",
+     "evidence": "W4 image map and startup pages"
+    },
+    {
+     "va": "0x694ee8",
+     "kind": "image-read",
+     "address": "0x400120",
+     "bytes": 2
+    }
+   ],
+   "edges": [
+    {
+     "to": "0x694f12",
+     "when": true,
+     "status": "selected"
+    },
+    {
+     "to": "0x694ef7",
+     "when": false,
+     "status": "not-selected"
+    }
+   ],
+   "decision": {
+    "va": "0x694ef5",
+    "condition": "optional magic == 0x10b",
+    "pinned": true,
+    "basis": "pinned file constant"
+   }
+  },
+  {
+   "id": "0x694ef7",
+   "function": "0x694ec8",
+   "end_exclusive": "0x694eff",
+   "effects": [],
+   "edges": [
+    {
+     "to": "0x694ed3",
+     "when": true,
+     "status": "selected"
+    },
+    {
+     "to": "0x694eff",
+     "when": false,
+     "status": "not-selected"
+    }
+   ],
+   "decision": {
+    "va": "0x694efd",
+    "condition": "optional magic != 0x20b",
+    "pinned": true,
+    "basis": "pinned file constant"
+   }
+  },
+  {
+   "id": "0x694eff",
+   "function": "0x694ec8",
+   "end_exclusive": "0x694f08",
+   "effects": [
+    {
+     "va": "0x694eff",
+     "instruction": "CMP",
+     "function": "0x694ec8",
+     "kind": "unmapped-memory",
+     "address": "0x40018c",
+     "bytes": 4,
+     "reason": "lowered as native, but no guest page is supplied",
+     "evidence": "W4 image map and startup pages"
+    },
+    {
+     "va": "0x694eff",
+     "kind": "image-read",
+     "address": "0x40018c",
+     "bytes": 4
+    }
+   ],
+   "edges": [
+    {
+     "to": "0x694ed3",
+     "when": true,
+     "status": "unknown"
+    },
+    {
+     "to": "0x694f08",
+     "when": false,
+     "status": "unknown"
+    }
+   ],
+   "decision": {
+    "va": "0x694f06",
+    "condition": "PE32+ NumberOfRvaAndSizes <= 14",
+    "pinned": null,
+    "basis": "PE32+ only; not on this PE32 file"
+   }
+  },
+  {
+   "id": "0x694f08",
+   "function": "0x694ec8",
+   "end_exclusive": "0x694f12",
+   "effects": [
+    {
+     "va": "0x694f0a",
+     "instruction": "CMP",
+     "function": "0x694ec8",
+     "kind": "unmapped-memory",
+     "address": "0x400200",
+     "bytes": 4,
+     "reason": "lowered as native, but no guest page is supplied",
+     "evidence": "W4 image map and startup pages"
+    },
+    {
+     "va": "0x694f0a",
+     "kind": "image-read",
+     "address": "0x400200",
+     "bytes": 4
+    }
+   ],
+   "edges": [
+    {
+     "to": "0x694f23",
+     "kind": "jump"
+    }
+   ]
+  },
+  {
+   "id": "0x694f12",
+   "function": "0x694ec8",
+   "end_exclusive": "0x694f1b",
+   "effects": [
+    {
+     "va": "0x694f12",
+     "instruction": "CMP",
+     "function": "0x694ec8",
+     "kind": "unmapped-memory",
+     "address": "0x40017c",
+     "bytes": 4,
+     "reason": "lowered as native, but no guest page is supplied",
+     "evidence": "W4 image map and startup pages"
+    },
+    {
+     "va": "0x694f12",
+     "kind": "image-read",
+     "address": "0x40017c",
+     "bytes": 4
+    }
+   ],
+   "edges": [
+    {
+     "to": "0x694ed3",
+     "when": true,
+     "status": "not-selected"
+    },
+    {
+     "to": "0x694f1b",
+     "when": false,
+     "status": "selected"
+    }
+   ],
+   "decision": {
+    "va": "0x694f19",
+    "condition": "NumberOfRvaAndSizes <= 14",
+    "pinned": false,
+    "basis": "pinned file constant"
+   }
+  },
+  {
+   "id": "0x694f1b",
+   "function": "0x694ec8",
+   "end_exclusive": "0x694f23",
+   "effects": [
+    {
+     "va": "0x694f1d",
+     "instruction": "CMP",
+     "function": "0x694ec8",
+     "kind": "unmapped-memory",
+     "address": "0x4001f0",
+     "bytes": 4,
+     "reason": "lowered as native, but no guest page is supplied",
+     "evidence": "W4 image map and startup pages"
+    },
+    {
+     "va": "0x694f1d",
+     "kind": "image-read",
+     "address": "0x4001f0",
+     "bytes": 4
+    }
+   ],
+   "edges": [
+    {
+     "to": "0x694f23",
+     "kind": "fall"
+    }
+   ]
+  },
+  {
+   "id": "0x694f23",
+   "function": "0x694ec8",
+   "end_exclusive": "0x694f28",
+   "effects": [],
+   "edges": [
+    {
+     "to": "0x694f28",
+     "kind": "fall"
+    }
+   ]
+  },
+  {
+   "id": "0x694f28",
+   "function": "0x694ec8",
+   "end_exclusive": "0x694f35",
+   "effects": [
+    {
+     "va": "0x694f2a",
+     "kind": "global-write",
+     "address": "0xa6b0e0",
+     "bytes": 4
+    },
+    {
+     "va": "0x694f2f",
+     "instruction": "CALL",
+     "function": "0x694ec8",
+     "kind": "import-call",
+     "reason": "import:MSVCR80.dll!__set_app_type",
+     "evidence": "static generator rule",
+     "contract": "cdecl(int app_type=2 /*GUI*/); caller pops. State only."
+    }
+   ],
+   "edges": [
+    {
+     "to": "MSVCR80.dll!__set_app_type",
+     "kind": "call",
+     "resume": "0x694f35"
+    }
+   ]
+  },
+  {
+   "id": "0x694f35",
+   "function": "0x694ec8",
+   "end_exclusive": "0x694f3d",
+   "effects": [
+    {
+     "va": "0x694f37",
+     "instruction": "CALL",
+     "function": "0x694ec8",
+     "kind": "import-call",
+     "reason": "import:MSVCR80.dll!_encode_pointer",
+     "evidence": "static generator rule",
+     "contract": "cdecl(void* =0xffffffff) -> EAX. decode(encode(x))==x is required: 0x694c0b compares the decoded value with -1 to select imported _onexit instead of __dllonexit."
+    }
+   ],
+   "edges": [
+    {
+     "to": "MSVCR80.dll!_encode_pointer",
+     "kind": "call",
+     "resume": "0x694f3d"
+    }
+   ]
+  },
+  {
+   "id": "0x694f3d",
+   "function": "0x694ec8",
+   "end_exclusive": "0x694f4f",
+   "effects": [
+    {
+     "va": "0x694f3f",
+     "kind": "global-write",
+     "address": "0xa74b1c",
+     "bytes": 4
+    },
+    {
+     "va": "0x694f44",
+     "kind": "global-write",
+     "address": "0xa74b20",
+     "bytes": 4
+    },
+    {
+     "va": "0x694f49",
+     "instruction": "CALL",
+     "function": "0x694ec8",
+     "kind": "import-call",
+     "reason": "import:MSVCR80.dll!__p__fmode",
+     "evidence": "static generator rule",
+     "contract": "cdecl() -> EAX = guest address of a writable 4-byte _fmode cell; written at 0x694f55."
+    }
+   ],
+   "edges": [
+    {
+     "to": "MSVCR80.dll!__p__fmode",
+     "kind": "call",
+     "resume": "0x694f4f"
+    }
+   ]
+  },
+  {
+   "id": "0x694f4f",
+   "function": "0x694ec8",
+   "end_exclusive": "0x694f5d",
+   "effects": [
+    {
+     "va": "0x694f4f",
+     "kind": "image-read",
+     "address": "0xa6b430",
+     "bytes": 4
+    },
+    {
+     "va": "0x694f55",
+     "instruction": "MOV",
+     "function": "0x694ec8",
+     "kind": "import-owned-memory",
+     "reason": "EAX is the address supplied by the preceding import",
+     "evidence": "P-Code operand"
+    },
+    {
+     "va": "0x694f57",
+     "instruction": "CALL",
+     "function": "0x694ec8",
+     "kind": "import-call",
+     "reason": "import:MSVCR80.dll!__p__commode",
+     "evidence": "static generator rule",
+     "contract": "cdecl() -> EAX = guest address of a writable 4-byte _commode cell; written at 0x694f63."
+    }
+   ],
+   "edges": [
+    {
+     "to": "MSVCR80.dll!__p__commode",
+     "kind": "call",
+     "resume": "0x694f5d"
+    }
+   ]
+  },
+  {
+   "id": "0x694f5d",
+   "function": "0x694ec8",
+   "end_exclusive": "0x694f76",
+   "effects": [
+    {
+     "va": "0x694f5d",
+     "kind": "image-read",
+     "address": "0xa6b42c",
+     "bytes": 4
+    },
+    {
+     "va": "0x694f63",
+     "instruction": "MOV",
+     "function": "0x694ec8",
+     "kind": "import-owned-memory",
+     "reason": "EAX is the address supplied by the preceding import",
+     "evidence": "P-Code operand"
+    },
+    {
+     "va": "0x694f65",
+     "instruction": "MOV",
+     "function": "0x694ec8",
+     "kind": "import-data",
+     "reason": "import-value:MSVCR80.dll!_adjust_fdiv",
+     "evidence": "static generator rule",
+     "contract": "DATA import, not a call. EAX = guest address of a readable 4-byte cell, dereferenced at 0x694f6a."
+    },
+    {
+     "va": "0x694f6a",
+     "instruction": "MOV",
+     "function": "0x694ec8",
+     "kind": "import-owned-memory",
+     "reason": "EAX is the address supplied by the preceding import",
+     "evidence": "P-Code operand"
+    },
+    {
+     "va": "0x694f6c",
+     "kind": "global-write",
+     "address": "0xa74b0c",
+     "bytes": 4
+    },
+    {
+     "va": "0x694f71",
+     "instruction": "CALL",
+     "function": "0x694ec8",
+     "kind": "undecoded-callee",
+     "reason": "call-unresolved-entry",
+     "evidence": "static generator rule",
+     "target": "0x6955fe",
+     "contract": "Empty range on this file: no callback, no global effect; EAX, ESI and EDI are set then ESI/EDI restored."
+    }
+   ],
+   "edges": [
+    {
+     "to": "0x6955fe",
+     "kind": "call",
+     "resume": "0x694f76"
+    }
+   ]
+  },
+  {
+   "id": "0x694f76",
+   "function": "0x694ec8",
+   "end_exclusive": "0x694f7b",
+   "effects": [
+    {
+     "va": "0x694f76",
+     "instruction": "CALL",
+     "function": "0x694ec8",
+     "kind": "undecoded-callee",
+     "reason": "call-unresolved-entry",
+     "evidence": "static generator rule",
+     "target": "0x695763",
+     "contract": "EAX=0; no memory effect. Its address is also a data argument at 0x694f84."
+    }
+   ],
+   "edges": [
+    {
+     "to": "0x695763",
+     "kind": "call",
+     "resume": "0x694f7b"
+    }
+   ]
+  },
+  {
+   "id": "0x694f7b",
+   "function": "0x694ec8",
+   "end_exclusive": "0x694f84",
+   "effects": [
+    {
+     "va": "0x694f7b",
+     "kind": "image-read",
+     "address": "0xa141bc",
+     "bytes": 4
+    }
+   ],
+   "edges": [
+    {
+     "to": "0x694f90",
+     "when": true,
+     "status": "selected"
+    },
+    {
+     "to": "0x694f84",
+     "when": false,
+     "status": "not-selected"
+    }
+   ],
+   "decision": {
+    "va": "0x694f82",
+    "condition": "u32[a141bc] != 0",
+    "pinned": true,
+    "basis": "file-initial .data; assumes no earlier guest write"
+   }
+  },
+  {
+   "id": "0x694f84",
+   "function": "0x694ec8",
+   "end_exclusive": "0x694f8f",
+   "effects": [
+    {
+     "va": "0x694f89",
+     "instruction": "CALL",
+     "function": "0x694ec8",
+     "kind": "import-call",
+     "reason": "import:MSVCR80.dll!__setusermatherr",
+     "evidence": "static generator rule",
+     "contract": "cdecl(handler=0x695763). Off the pinned path."
+    }
+   ],
+   "edges": [
+    {
+     "to": "MSVCR80.dll!__setusermatherr",
+     "kind": "call",
+     "resume": "0x694f8f"
+    }
+   ]
+  },
+  {
+   "id": "0x694f8f",
+   "function": "0x694ec8",
+   "end_exclusive": "0x694f90",
+   "effects": [],
+   "edges": [
+    {
+     "to": "0x694f90",
+     "kind": "fall"
+    }
+   ]
+  },
+  {
+   "id": "0x694f90",
+   "function": "0x694ec8",
+   "end_exclusive": "0x694f95",
+   "effects": [
+    {
+     "va": "0x694f90",
+     "instruction": "CALL",
+     "function": "0x694ec8",
+     "kind": "undecoded-callee",
+     "reason": "call-unresolved-entry",
+     "evidence": "static generator rule",
+     "target": "0x69573a",
+     "contract": "Calls _controlfp_s; nonzero EAX goes to _invoke_watson."
+    }
+   ],
+   "edges": [
+    {
+     "to": "0x69573a",
+     "kind": "call",
+     "resume": "0x694f95"
+    }
+   ]
+  },
+  {
+   "id": "0x694f95",
+   "function": "0x694ec8",
+   "end_exclusive": "0x694f9e",
+   "effects": [
+    {
+     "va": "0x694f95",
+     "kind": "image-read",
+     "address": "0xa141b8",
+     "bytes": 4
+    }
+   ],
+   "edges": [
+    {
+     "to": "0x694fa7",
+     "when": true,
+     "status": "selected"
+    },
+    {
+     "to": "0x694f9e",
+     "when": false,
+     "status": "not-selected"
+    }
+   ],
+   "decision": {
+    "va": "0x694f9c",
+    "condition": "u32[a141b8] != 0xffffffff",
+    "pinned": true,
+    "basis": "file-initial .data; assumes no earlier guest write"
+   }
+  },
+  {
+   "id": "0x694f9e",
+   "function": "0x694ec8",
+   "end_exclusive": "0x694fa6",
+   "effects": [
+    {
+     "va": "0x694fa0",
+     "instruction": "CALL",
+     "function": "0x694ec8",
+     "kind": "import-call",
+     "reason": "import:MSVCR80.dll!_configthreadlocale",
+     "evidence": "static generator rule",
+     "contract": "cdecl(int=-1). Off the pinned path."
+    }
+   ],
+   "edges": [
+    {
+     "to": "MSVCR80.dll!_configthreadlocale",
+     "kind": "call",
+     "resume": "0x694fa6"
+    }
+   ]
+  },
+  {
+   "id": "0x694fa6",
+   "function": "0x694ec8",
+   "end_exclusive": "0x694fa7",
+   "effects": [],
+   "edges": [
+    {
+     "to": "0x694fa7",
+     "kind": "fall"
+    }
+   ]
+  },
+  {
+   "id": "0x694fa7",
+   "function": "0x694ec8",
+   "end_exclusive": "0x694faa",
+   "effects": [],
+   "edges": [
+    {
+     "kind": "return"
+    }
+   ]
+  },
+  {
+   "id": "0x69557c",
+   "function": "0x69557c",
+   "end_exclusive": "0x6955c1",
+   "effects": [
+    {
+     "va": "0x695599",
+     "kind": "image-read",
+     "address": "0xa14188",
+     "bytes": 4
+    }
+   ],
+   "edges": [
+    {
+     "kind": "return"
+    }
+   ]
+  },
+  {
+   "id": "0x6955c1",
+   "function": "0x6955c1",
+   "end_exclusive": "0x6955d5",
+   "effects": [],
+   "edges": [
+    {
+     "kind": "return"
+    }
+   ]
+  },
+  {
+   "id": "0x6955fe",
+   "function": "0x6955fe",
+   "end_exclusive": "0x695610",
+   "effects": [],
+   "edges": [
+    {
+     "to": "0x69561f",
+     "when": true,
+     "status": "selected"
+    },
+    {
+     "to": "0x695610",
+     "when": false,
+     "status": "not-selected"
+    }
+   ],
+   "decision": {
+    "va": "0x69560e",
+    "condition": "begin >= end (0x999b9c, 0x999b9c)",
+    "pinned": true,
+    "basis": "immediate operands"
+   },
+   "coverage": "bytes-only"
+  },
+  {
+   "id": "0x695610",
+   "function": "0x6955fe",
+   "end_exclusive": "0x695616",
+   "effects": [],
+   "edges": [
+    {
+     "to": "0x695618",
+     "when": true,
+     "status": "unknown"
+    },
+    {
+     "to": "0x695616",
+     "when": false,
+     "status": "unknown"
+    }
+   ],
+   "decision": {
+    "va": "0x695614",
+    "condition": "slot is null",
+    "pinned": null,
+    "basis": "loop body; not reached for an empty range"
+   },
+   "coverage": "bytes-only"
+  },
+  {
+   "id": "0x695616",
+   "function": "0x6955fe",
+   "end_exclusive": "0x695618",
+   "effects": [],
+   "edges": [
+    {
+     "to": "indirect",
+     "kind": "call",
+     "resume": "0x695618"
+    }
+   ],
+   "coverage": "bytes-only"
+  },
+  {
+   "id": "0x695618",
+   "function": "0x6955fe",
+   "end_exclusive": "0x69561f",
+   "effects": [],
+   "edges": [
+    {
+     "to": "0x695610",
+     "when": true,
+     "status": "unknown"
+    },
+    {
+     "to": "0x69561f",
+     "when": false,
+     "status": "unknown"
+    }
+   ],
+   "decision": {
+    "va": "0x69561d",
+    "condition": "cursor < end",
+    "pinned": null,
+    "basis": "loop body; not reached for an empty range"
+   },
+   "coverage": "bytes-only"
+  },
+  {
+   "id": "0x69561f",
+   "function": "0x6955fe",
+   "end_exclusive": "0x695622",
+   "effects": [],
+   "edges": [
+    {
+     "kind": "return"
+    }
+   ],
+   "coverage": "bytes-only"
+  },
+  {
+   "id": "0x69573a",
+   "function": "0x69573a",
+   "end_exclusive": "0x69574d",
+   "effects": [],
+   "edges": [
+    {
+     "to": "0x6958d6",
+     "kind": "call",
+     "resume": "0x69574d"
+    }
+   ],
+   "coverage": "bytes-only"
+  },
+  {
+   "id": "0x69574d",
+   "function": "0x69573a",
+   "end_exclusive": "0x695754",
+   "effects": [],
+   "edges": [
+    {
+     "to": "0x695761",
+     "when": true,
+     "status": "unknown"
+    },
+    {
+     "to": "0x695754",
+     "when": false,
+     "status": "unknown"
+    }
+   ],
+   "decision": {
+    "va": "0x695752",
+    "condition": "_controlfp_s returned 0",
+    "pinned": null,
+    "basis": "import result"
+   },
+   "coverage": "bytes-only"
+  },
+  {
+   "id": "0x695754",
+   "function": "0x69573a",
+   "end_exclusive": "0x69575e",
+   "effects": [],
+   "edges": [
+    {
+     "to": "0x6958d0",
+     "kind": "call",
+     "resume": "0x69575e"
+    }
+   ],
+   "coverage": "bytes-only"
+  },
+  {
+   "id": "0x69575e",
+   "function": "0x69573a",
+   "end_exclusive": "0x695761",
+   "effects": [],
+   "edges": [
+    {
+     "to": "0x695761",
+     "kind": "fall"
+    }
+   ],
+   "coverage": "bytes-only"
+  },
+  {
+   "id": "0x695761",
+   "function": "0x69573a",
+   "end_exclusive": "0x695763",
+   "effects": [],
+   "edges": [
+    {
+     "kind": "return"
+    }
+   ],
+   "coverage": "bytes-only"
+  },
+  {
+   "id": "0x695763",
+   "function": "0x695763",
+   "end_exclusive": "0x695766",
+   "effects": [],
+   "edges": [
+    {
+     "kind": "return"
+    }
+   ],
+   "coverage": "bytes-only"
+  },
+  {
+   "id": "0x6957fa",
+   "function": "0x6957fa",
+   "end_exclusive": "0x695806",
+   "effects": [],
+   "edges": [
+    {
+     "to": "0x69557c",
+     "kind": "call",
+     "resume": "0x695806"
+    }
+   ]
+  },
+  {
+   "id": "0x695806",
+   "function": "0x6957fa",
+   "end_exclusive": "0x695817",
+   "effects": [],
+   "edges": [
+    {
+     "to": "0x69583a",
+     "kind": "jump"
+    }
+   ]
+  },
+  {
+   "id": "0x695817",
+   "function": "0x695817",
+   "end_exclusive": "0x695825",
+   "effects": [],
+   "edges": [
+    {
+     "to": "0x69582f",
+     "when": true,
+     "status": "unknown"
+    },
+    {
+     "to": "0x695825",
+     "when": false,
+     "status": "unknown"
+    }
+   ],
+   "decision": {
+    "va": "0x695823",
+    "condition": "exception code == 0xc0000005",
+    "pinned": null,
+    "basis": "exception"
+   },
+   "coverage": "bytes-only"
+  },
+  {
+   "id": "0x695825",
+   "function": "0x695817",
+   "end_exclusive": "0x69582c",
+   "effects": [],
+   "edges": [
+    {
+     "to": "0x69582f",
+     "when": true,
+     "status": "unknown"
+    },
+    {
+     "to": "0x69582c",
+     "when": false,
+     "status": "unknown"
+    }
+   ],
+   "decision": {
+    "va": "0x69582a",
+    "condition": "exception code == 0xc000001d",
+    "pinned": null,
+    "basis": "exception"
+   },
+   "coverage": "bytes-only"
+  },
+  {
+   "id": "0x69582c",
+   "function": "0x695817",
+   "end_exclusive": "0x69582f",
+   "effects": [],
+   "edges": [
+    {
+     "kind": "return"
+    }
+   ],
+   "coverage": "bytes-only"
+  },
+  {
+   "id": "0x69582f",
+   "function": "0x695817",
+   "end_exclusive": "0x695833",
+   "effects": [],
+   "edges": [
+    {
+     "kind": "return"
+    }
+   ],
+   "coverage": "bytes-only"
+  },
+  {
+   "id": "0x695833",
+   "function": "0x695833",
+   "end_exclusive": "0x69583a",
+   "effects": [],
+   "edges": [
+    {
+     "to": "0x69583a",
+     "kind": "fall"
+    }
+   ],
+   "coverage": "bytes-only"
+  },
+  {
+   "id": "0x69583a",
+   "function": "0x6957fa",
+   "end_exclusive": "0x695849",
+   "effects": [],
+   "edges": [
+    {
+     "to": "0x6955c1",
+     "kind": "call",
+     "resume": "0x695849"
+    }
+   ]
+  },
+  {
+   "id": "0x695849",
+   "function": "0x6957fa",
+   "end_exclusive": "0x69584a",
+   "effects": [],
+   "edges": [
+    {
+     "kind": "return"
+    }
+   ]
+  },
+  {
+   "id": "0x69584a",
+   "function": "0x69584a",
+   "end_exclusive": "0x69586e",
+   "effects": [
+    {
+     "va": "0x69585d",
+     "instruction": "PUSHFD",
+     "function": "0x69584a",
+     "kind": "instruction",
+     "reason": "instruction:PUSHFD",
+     "evidence": "static generator rule",
+     "contract": "Must expose guest EFLAGS including ID. AF is architecturally undefined after XOR at 0x695850, so a known-flags-only model needs an explicit rule for that bit."
+    },
+    {
+     "va": "0x695867",
+     "instruction": "POPFD",
+     "function": "0x69584a",
+     "kind": "instruction",
+     "reason": "instruction:POPFD",
+     "evidence": "static generator rule",
+     "contract": "Loads EFLAGS with ID inverted. Whether ID holds the new value is a guest CPU profile choice."
+    },
+    {
+     "va": "0x695868",
+     "instruction": "PUSHFD",
+     "function": "0x69584a",
+     "kind": "instruction",
+     "reason": "instruction:PUSHFD",
+     "evidence": "static generator rule",
+     "contract": "Re-reads EFLAGS; EDX-ECX==0 means the bit did not toggle and CPUID is skipped."
+    }
+   ],
+   "edges": [
+    {
+     "to": "0x69588d",
+     "when": true,
+     "status": "unknown"
+    },
+    {
+     "to": "0x69586e",
+     "when": false,
+     "status": "unknown"
+    }
+   ],
+   "decision": {
+    "va": "0x69586c",
+    "condition": "EFLAGS.ID did not toggle",
+    "pinned": null,
+    "basis": "guest CPU profile"
+   }
+  },
+  {
+   "id": "0x69586e",
+   "function": "0x69584a",
+   "end_exclusive": "0x69588d",
+   "effects": [
+    {
+     "va": "0x69586f",
+     "instruction": "POPFD",
+     "function": "0x69584a",
+     "kind": "instruction",
+     "reason": "instruction:POPFD",
+     "evidence": "static generator rule",
+     "contract": "Restores the original EFLAGS word."
+    },
+    {
+     "va": "0x695872",
+     "instruction": "CPUID",
+     "function": "0x69584a",
+     "kind": "instruction",
+     "reason": "instruction:CPUID",
+     "evidence": "static generator rule",
+     "contract": "Leaf 0. Results are stored but never tested here; clobbers EBX, restored at 0x69588d."
+    },
+    {
+     "va": "0x695885",
+     "instruction": "CPUID",
+     "function": "0x69584a",
+     "kind": "instruction",
+     "reason": "instruction:CPUID",
+     "evidence": "static generator rule",
+     "contract": "Leaf 1. EDX bit 26 selects the SSE2 probe and hence the flag at 0xa74b08 (read at 0x695040)."
+    }
+   ],
+   "edges": [
+    {
+     "to": "0x69588d",
+     "kind": "fall"
+    }
+   ]
+  },
+  {
+   "id": "0x69588d",
+   "function": "0x69584a",
+   "end_exclusive": "0x695897",
+   "effects": [],
+   "edges": [
+    {
+     "to": "0x6958a5",
+     "when": true,
+     "status": "unknown"
+    },
+    {
+     "to": "0x695897",
+     "when": false,
+     "status": "unknown"
+    }
+   ],
+   "decision": {
+    "va": "0x695895",
+    "condition": "CPUID.1:EDX bit 26 clear (or CPUID skipped)",
+    "pinned": null,
+    "basis": "guest CPU profile"
+   }
+  },
+  {
+   "id": "0x695897",
+   "function": "0x69584a",
+   "end_exclusive": "0x69589c",
+   "effects": [],
+   "edges": [
+    {
+     "to": "0x6957fa",
+     "kind": "call",
+     "resume": "0x69589c"
+    }
+   ]
+  },
+  {
+   "id": "0x69589c",
+   "function": "0x69584a",
+   "end_exclusive": "0x6958a0",
+   "effects": [],
+   "edges": [
+    {
+     "to": "0x6958a5",
+     "when": true,
+     "status": "unknown"
+    },
+    {
+     "to": "0x6958a0",
+     "when": false,
+     "status": "unknown"
+    }
+   ],
+   "decision": {
+    "va": "0x69589e",
+    "condition": "SSE2 probe returned 0",
+    "pinned": null,
+    "basis": "probe result"
+   }
+  },
+  {
+   "id": "0x6958a0",
+   "function": "0x69584a",
+   "end_exclusive": "0x6958a5",
+   "effects": [],
+   "edges": [
+    {
+     "to": "0x6958a7",
+     "kind": "jump"
+    }
+   ]
+  },
+  {
+   "id": "0x6958a5",
+   "function": "0x69584a",
+   "end_exclusive": "0x6958a7",
+   "effects": [],
+   "edges": [
+    {
+     "to": "0x6958a7",
+     "kind": "fall"
+    }
+   ]
+  },
+  {
+   "id": "0x6958a7",
+   "function": "0x69584a",
+   "end_exclusive": "0x6958aa",
+   "effects": [],
+   "edges": [
+    {
+     "kind": "return"
+    }
+   ]
+  },
+  {
+   "id": "0x6958aa",
+   "function": "0x6958aa",
+   "end_exclusive": "0x6958af",
+   "effects": [],
+   "edges": [
+    {
+     "to": "0x69584a",
+     "kind": "call",
+     "resume": "0x6958af"
+    }
+   ]
+  },
+  {
+   "id": "0x6958af",
+   "function": "0x6958aa",
+   "end_exclusive": "0x6958b7",
+   "effects": [
+    {
+     "va": "0x6958af",
+     "kind": "global-write",
+     "address": "0xa74b08",
+     "bytes": 4
+    }
+   ],
+   "edges": [
+    {
+     "kind": "return"
+    }
+   ]
+  },
+  {
+   "id": "0x6958d0",
+   "function": "0x6958d0",
+   "end_exclusive": "0x6958d6",
+   "effects": [
+    {
+     "va": "0x6958d0",
+     "instruction": "JMP [0x8a4500]",
+     "function": "0x6958d0",
+     "kind": "import-call",
+     "reason": "import:MSVCR80.dll!_invoke_watson",
+     "evidence": "pinned bytes and import table",
+     "contract": "cdecl(NULL,NULL,NULL,0,0); process-terminating failure path. Never resume."
+    }
+   ],
+   "edges": [
+    {
+     "to": "MSVCR80.dll!_invoke_watson",
+     "kind": "tail",
+     "returns": false
+    }
+   ],
+   "coverage": "bytes-only"
+  },
+  {
+   "id": "0x6958d6",
+   "function": "0x6958d6",
+   "end_exclusive": "0x6958dc",
+   "effects": [
+    {
+     "va": "0x6958d6",
+     "instruction": "JMP [0x8a44fc]",
+     "function": "0x6958d6",
+     "kind": "import-call",
+     "reason": "import:MSVCR80.dll!_controlfp_s",
+     "evidence": "pinned bytes and import table",
+     "contract": "cdecl(NULL, 0x10000 /*PC_53*/, 0x30000 /*MCW_PC*/) -> EAX; must set the GUEST x87 precision control. Zero selects 0x695761."
+    }
+   ],
+   "edges": [
+    {
+     "to": "MSVCR80.dll!_controlfp_s",
+     "kind": "tail",
+     "returns": true
+    }
+   ],
+   "coverage": "bytes-only"
+  }
+ ],
+ "data": [
+  {
+   "va": "0x400000",
+   "bytes": 2,
+   "meaning": "e_magic",
+   "file_value": "0x5a4d",
+   "region": "headers",
+   "guest_page": "0x400000",
+   "mapped": false
+  },
+  {
+   "va": "0x40003c",
+   "bytes": 4,
+   "meaning": "e_lfanew",
+   "file_value": "0x108",
+   "region": "headers",
+   "guest_page": "0x400000",
+   "mapped": false
+  },
+  {
+   "va": "0x400108",
+   "bytes": 4,
+   "meaning": "PE signature",
+   "file_value": "0x4550",
+   "region": "headers",
+   "guest_page": "0x400000",
+   "mapped": false
+  },
+  {
+   "va": "0x400120",
+   "bytes": 2,
+   "meaning": "optional-header magic",
+   "file_value": "0x10b",
+   "region": "headers",
+   "guest_page": "0x400000",
+   "mapped": false
+  },
+  {
+   "va": "0x40017c",
+   "bytes": 4,
+   "meaning": "NumberOfRvaAndSizes (PE32)",
+   "file_value": "0x10",
+   "region": "headers",
+   "guest_page": "0x400000",
+   "mapped": false
+  },
+  {
+   "va": "0x4001f0",
+   "bytes": 4,
+   "meaning": "CLR directory RVA (PE32 data directory 14)",
+   "file_value": "0x0",
+   "region": "headers",
+   "guest_page": "0x400000",
+   "mapped": false
+  },
+  {
+   "va": "0x999b9c",
+   "bytes": 0,
+   "meaning": "RTC pointer range [begin,end): both bounds are this address, so it is empty and never read",
+   "region": ".rdata"
+  },
+  {
+   "va": "0x9ef150",
+   "bytes": 4,
+   "meaning": "SEH scope enclosing level",
+   "file_value": "0xfffffffe",
+   "region": ".rdata",
+   "guest_page": "0x9ef000",
+   "mapped": true
+  },
+  {
+   "va": "0x9ef154",
+   "bytes": 4,
+   "meaning": "SEH scope filter",
+   "file_value": "0x695817",
+   "region": ".rdata",
+   "guest_page": "0x9ef000",
+   "mapped": true
+  },
+  {
+   "va": "0x9ef158",
+   "bytes": 4,
+   "meaning": "SEH scope handler",
+   "file_value": "0x695833",
+   "region": ".rdata",
+   "guest_page": "0x9ef000",
+   "mapped": true
+  },
+  {
+   "va": "0xa14188",
+   "bytes": 4,
+   "meaning": "security cookie",
+   "file_value": "0xbb40e64e",
+   "region": ".data",
+   "guest_page": "0xa14000",
+   "mapped": true
+  },
+  {
+   "va": "0xa141b8",
+   "bytes": 4,
+   "meaning": "global-locale status",
+   "file_value": "0xfffffffe",
+   "region": ".data",
+   "guest_page": "0xa14000",
+   "mapped": true
+  },
+  {
+   "va": "0xa141bc",
+   "bytes": 4,
+   "meaning": "default-matherr flag",
+   "file_value": "0x1",
+   "region": ".data",
+   "guest_page": "0xa14000",
+   "mapped": true
+  },
+  {
+   "va": "0xa6b0e0",
+   "bytes": 4,
+   "meaning": "managed-app flag",
+   "file_value": "0x0",
+   "region": ".data",
+   "guest_page": "0xa6b000",
+   "mapped": true
+  },
+  {
+   "va": "0xa6b42c",
+   "bytes": 4,
+   "meaning": "_commode source",
+   "file_value": "0x0",
+   "region": ".data",
+   "guest_page": "0xa6b000",
+   "mapped": true
+  },
+  {
+   "va": "0xa6b430",
+   "bytes": 4,
+   "meaning": "_fmode source",
+   "file_value": "0x0",
+   "region": ".data",
+   "guest_page": "0xa6b000",
+   "mapped": true
+  },
+  {
+   "va": "0xa74b08",
+   "bytes": 4,
+   "meaning": "SSE2-available flag",
+   "file_value": "0x0",
+   "region": ".data",
+   "guest_page": "0xa74000",
+   "mapped": true
+  },
+  {
+   "va": "0xa74b0c",
+   "bytes": 4,
+   "meaning": "cached _adjust_fdiv",
+   "file_value": "0x0",
+   "region": ".data",
+   "guest_page": "0xa74000",
+   "mapped": true
+  },
+  {
+   "va": "0xa74b1c",
+   "bytes": 4,
+   "meaning": "encoded onexit begin",
+   "file_value": "0x0",
+   "region": ".data",
+   "guest_page": "0xa74000",
+   "mapped": true
+  },
+  {
+   "va": "0xa74b20",
+   "bytes": 4,
+   "meaning": "encoded onexit end",
+   "file_value": "0x0",
+   "region": ".data",
+   "guest_page": "0xa74000",
+   "mapped": true
+  }
+ ],
+ "imports": [
+  {
+   "name": "MSVCR80.dll!__set_app_type",
+   "slot": "0x8a451c",
+   "site": "0x694f2f",
+   "use": "call",
+   "on_a_considered_path": true,
+   "in_service_ledger": false
+  },
+  {
+   "name": "MSVCR80.dll!_encode_pointer",
+   "slot": "0x8a4574",
+   "site": "0x694f37",
+   "use": "call",
+   "on_a_considered_path": true,
+   "in_service_ledger": false
+  },
+  {
+   "name": "MSVCR80.dll!__p__fmode",
+   "slot": "0x8a4520",
+   "site": "0x694f49",
+   "use": "call",
+   "on_a_considered_path": true,
+   "in_service_ledger": false
+  },
+  {
+   "name": "MSVCR80.dll!__p__commode",
+   "slot": "0x8a4524",
+   "site": "0x694f57",
+   "use": "call",
+   "on_a_considered_path": true,
+   "in_service_ledger": false
+  },
+  {
+   "name": "MSVCR80.dll!_adjust_fdiv",
+   "slot": "0x8a4528",
+   "site": "0x694f65",
+   "use": "data",
+   "on_a_considered_path": true,
+   "in_service_ledger": false
+  },
+  {
+   "name": "MSVCR80.dll!__setusermatherr",
+   "slot": "0x8a452c",
+   "site": "0x694f89",
+   "use": "call",
+   "on_a_considered_path": false,
+   "in_service_ledger": false
+  },
+  {
+   "name": "MSVCR80.dll!_configthreadlocale",
+   "slot": "0x8a4530",
+   "site": "0x694fa0",
+   "use": "call",
+   "on_a_considered_path": false,
+   "in_service_ledger": false
+  },
+  {
+   "name": "MSVCR80.dll!_invoke_watson",
+   "slot": "0x8a4500",
+   "site": "0x6958d0",
+   "use": "call",
+   "on_a_considered_path": true,
+   "in_service_ledger": false
+  },
+  {
+   "name": "MSVCR80.dll!_controlfp_s",
+   "slot": "0x8a44fc",
+   "site": "0x6958d6",
+   "use": "call",
+   "on_a_considered_path": true,
+   "in_service_ledger": false
+  }
+ ],
+ "exception_edge": {
+  "site": "0x69580a",
+  "scope": "0x9ef150",
+  "filter": "0x695817",
+  "handler": "0x695833",
+  "resume": "0x69583a",
+  "accepts": [
+   "0xc0000005",
+   "0xc000001d"
+  ],
+  "accepted_result": "probe returns 0; 0xa74b08 = 0",
+  "otherwise": "EXCEPTION_CONTINUE_SEARCH",
+  "support": "no guest exception dispatch; not in paths"
+ },
+ "derived": {
+  "managed_app": 0,
+  "header_page": "0x400000",
+  "header_page_mapped": false
+ }
+}

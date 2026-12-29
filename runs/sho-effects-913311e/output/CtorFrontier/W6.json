@@ -1,0 +1,911 @@
+{
+ "authorized": false,
+ "dispatch_gate": {
+  "site": "0x694da1",
+  "reason": "offline:crt.constructor_dispatch"
+ },
+ "image": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+ "sites_sha256": "be33506f6d394e3ffdaecf958d3ffe174bc66e99c4ae833b3432c3c345191c20",
+ "roots": 1301,
+ "classes": {
+  "closed": 27,
+  "open-path": 122,
+  "blocked-certain": 835,
+  "blocked-unless-error": 0,
+  "blocked-after-optional": 317,
+  "blocked-alternatives": 0,
+  "never-returns": 0
+ },
+ "functions_in_original_closure": 3567,
+ "visited_sites_matching_bytes": 209039,
+ "first_not_closed_slot": {
+  "index": 1,
+  "root": "0x694c9e",
+  "label": "blocked-certain"
+ },
+ "first_blocked_slot": {
+  "index": 1,
+  "root": "0x694c9e",
+  "effect": "import-value:MSVCR80.dll!_decode_pointer",
+  "site": "0x694bff"
+ },
+ "first_required_effects": {
+  "import-value:MSVCR80.dll!_decode_pointer": 400,
+  "import:MSVCR80.dll!??2@YAPAXI@Z": 215,
+  "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z": 182,
+  "instruction:DIVSS": 142,
+  "instruction:MULSS": 142,
+  "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ": 20,
+  "import:KERNEL32.dll!CreateMutexA": 19,
+  "import-value:MSVCR80.dll!strchr": 11,
+  "not-near-direct-call": 5,
+  "instruction:SBB": 3,
+  "instruction:FST": 2,
+  "instruction:FMUL": 2,
+  "import:KERNEL32.dll!WaitForSingleObject": 2,
+  "import:KERNEL32.dll!CreateSemaphoreA": 2,
+  "instruction:FADD": 1,
+  "import:MSVCR80.dll!_snprintf": 1,
+  "import-value:MSVCP80.dll!?npos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2IB": 1,
+  "import:MSVCP80.dll!?max@?$numeric_limits@M@std@@SAMXZ": 1,
+  "import:MSVCR80.dll!_aligned_malloc": 1
+ },
+ "first_required_effects_distinct": 19,
+ "shared_first_sites": [
+  {
+   "site": "0x694bff",
+   "effect": "import-value:MSVCR80.dll!_decode_pointer",
+   "roots": 400
+  },
+  {
+   "site": "0x6bd6d2",
+   "effect": "import:MSVCR80.dll!??2@YAPAXI@Z",
+   "roots": 126
+  },
+  {
+   "site": "0x6264f2",
+   "effect": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+   "roots": 22
+  },
+  {
+   "site": "0x6903b2",
+   "effect": "import:MSVCR80.dll!??2@YAPAXI@Z",
+   "roots": 20
+  },
+  {
+   "site": "0x663ed2",
+   "effect": "import:MSVCR80.dll!??2@YAPAXI@Z",
+   "roots": 16
+  },
+  {
+   "site": "0x623e3e",
+   "effect": "import-value:MSVCR80.dll!strchr",
+   "roots": 11
+  },
+  {
+   "site": "0x811b82",
+   "effect": "import:MSVCR80.dll!??2@YAPAXI@Z",
+   "roots": 10
+  },
+  {
+   "site": "0x4e8722",
+   "effect": "import:MSVCR80.dll!??2@YAPAXI@Z",
+   "roots": 7
+  },
+  {
+   "site": "0x62ebed",
+   "effect": "not-near-direct-call",
+   "roots": 5
+  },
+  {
+   "site": "0x7c92b2",
+   "effect": "import:MSVCR80.dll!??2@YAPAXI@Z",
+   "roots": 3
+  },
+  {
+   "site": "0x5b63b5",
+   "effect": "import:KERNEL32.dll!WaitForSingleObject",
+   "roots": 2
+  },
+  {
+   "site": "0x4c8822",
+   "effect": "import:MSVCR80.dll!??2@YAPAXI@Z",
+   "roots": 2
+  },
+  {
+   "site": "0x88e82a",
+   "effect": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+   "roots": 1
+  },
+  {
+   "site": "0x88e845",
+   "effect": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ",
+   "roots": 1
+  },
+  {
+   "site": "0x88e866",
+   "effect": "import:KERNEL32.dll!CreateMutexA",
+   "roots": 1
+  }
+ ],
+ "roots_requiring_family": {
+  "import-value:MSVCR80.dll!_decode_pointer": 855,
+  "instruction:SBB": 855,
+  "not-near-direct-call": 855,
+  "import:msvcp-string": 356,
+  "sse": 284,
+  "import:MSVCR80.dll!??2@YAPAXI@Z": 218,
+  "import:MSVCR80.dll!ldiv": 178,
+  "import:KERNEL32.dll!CreateMutexA": 19,
+  "import-value:MSVCR80.dll!strchr": 16,
+  "x87": 6,
+  "import:KERNEL32.dll!ReleaseMutex": 2,
+  "import:KERNEL32.dll!WaitForSingleObject": 2,
+  "import:KERNEL32.dll!CreateSemaphoreA": 2,
+  "import:MSVCR80.dll!__getmainargs": 1,
+  "instruction:MUL": 1,
+  "call-thunk": 1,
+  "out-of-body-branch": 1,
+  "import:MSVCR80.dll!_snprintf": 1,
+  "import-value:msvcp-string": 1,
+  "import:msvcp-other": 1,
+  "import:MSVCR80.dll!_aligned_malloc": 1
+ },
+ "only_required_family": {
+  "sse": 284,
+  "import:MSVCR80.dll!??2@YAPAXI@Z": 4,
+  "x87": 2,
+  "import:msvcp-string": 1,
+  "import-value:msvcp-string": 1,
+  "import:msvcp-other": 1
+ },
+ "sufficient_family_sets": [
+  {
+   "families": [
+    "import-value:MSVCR80.dll!_decode_pointer",
+    "import:MSVCR80.dll!_onexit",
+    "instruction:SBB",
+    "not-near-direct-call"
+   ],
+   "roots": 402
+  },
+  {
+   "families": [
+    "sse"
+   ],
+   "roots": 284
+  },
+  {
+   "families": [
+    "import-value:MSVCR80.dll!_decode_pointer",
+    "import:MSVCR80.dll!_onexit",
+    "import:msvcp-string",
+    "instruction:SBB",
+    "not-near-direct-call"
+   ],
+   "roots": 174
+  },
+  {
+   "families": [
+    "import-value:MSVCR80.dll!_decode_pointer",
+    "import:MSVCR80.dll!??2@YAPAXI@Z",
+    "import:MSVCR80.dll!_onexit",
+    "import:MSVCR80.dll!ldiv",
+    "import:msvcp-string",
+    "instruction:SBB",
+    "not-near-direct-call"
+   ],
+   "roots": 147
+  },
+  {
+   "families": [
+    "import-value:MSVCR80.dll!_decode_pointer",
+    "import:MSVCR80.dll!??2@YAPAXI@Z",
+    "import:MSVCR80.dll!_onexit",
+    "instruction:SBB",
+    "not-near-direct-call"
+   ],
+   "roots": 62
+  },
+  {
+   "families": [
+    "import-value:MSVCR80.dll!_decode_pointer",
+    "import:MSVCR80.dll!_onexit",
+    "import:MSVCR80.dll!ldiv",
+    "import:msvcp-string",
+    "instruction:SBB",
+    "not-near-direct-call"
+   ],
+   "roots": 29
+  },
+  {
+   "families": [
+    "import-value:MSVCR80.dll!_decode_pointer",
+    "import:KERNEL32.dll!CreateMutexA",
+    "import:MSVCR80.dll!_onexit",
+    "instruction:SBB",
+    "not-near-direct-call"
+   ],
+   "roots": 19
+  },
+  {
+   "families": [
+    "import-value:MSVCR80.dll!_decode_pointer",
+    "import-value:MSVCR80.dll!strchr",
+    "import:MSVCR80.dll!_onexit",
+    "instruction:SBB",
+    "not-near-direct-call",
+    "return-encoding"
+   ],
+   "roots": 11
+  },
+  {
+   "families": [
+    "import:MSVCR80.dll!??2@YAPAXI@Z"
+   ],
+   "roots": 4
+  },
+  {
+   "families": [
+    "x87"
+   ],
+   "roots": 2
+  },
+  {
+   "families": [
+    "import:MSVCR80.dll!??2@YAPAXI@Z",
+    "import:msvcp-string"
+   ],
+   "roots": 2
+  },
+  {
+   "families": [
+    "import:MSVCR80.dll!ldiv",
+    "import:msvcp-string"
+   ],
+   "roots": 2
+  },
+  {
+   "families": [
+    "import-value:MSVCR80.dll!_decode_pointer",
+    "import:KERNEL32.dll!CreateSemaphoreA",
+    "import:MSVCR80.dll!_onexit",
+    "instruction:SBB",
+    "not-near-direct-call"
+   ],
+   "roots": 2
+  },
+  {
+   "families": [
+    "import-value:MSVCR80.dll!_decode_pointer",
+    "import:MSVCR80.dll!__getmainargs",
+    "import:MSVCR80.dll!_onexit",
+    "instruction:SBB",
+    "not-near-direct-call"
+   ],
+   "roots": 1
+  },
+  {
+   "families": [
+    "import-value:MSVCR80.dll!_decode_pointer",
+    "import-value:MSVCR80.dll!strchr",
+    "import:MSVCR80.dll!_onexit",
+    "import:msvcp-string",
+    "instruction:SBB",
+    "not-near-direct-call",
+    "return-encoding",
+    "x87"
+   ],
+   "roots": 1
+  },
+  {
+   "families": [
+    "call-thunk",
+    "import-value:MSVCR80.dll!_decode_pointer",
+    "import-value:MSVCR80.dll!strchr",
+    "import:MSVCR80.dll!??2@YAPAXI@Z",
+    "import:MSVCR80.dll!_onexit",
+    "instruction:MUL",
+    "instruction:SBB",
+    "not-near-direct-call",
+    "out-of-body-branch",
+    "return-encoding",
+    "x87"
+   ],
+   "roots": 1
+  },
+  {
+   "families": [
+    "import-value:MSVCR80.dll!_decode_pointer",
+    "import:MSVCR80.dll!_onexit",
+    "instruction:SBB",
+    "not-near-direct-call",
+    "x87"
+   ],
+   "roots": 1
+  },
+  {
+   "families": [
+    "import-value:MSVCR80.dll!_decode_pointer",
+    "import-value:MSVCR80.dll!strchr",
+    "import:MSVCR80.dll!??2@YAPAXI@Z",
+    "import:MSVCR80.dll!_onexit",
+    "instruction:SBB",
+    "not-near-direct-call",
+    "return-encoding"
+   ],
+   "roots": 1
+  },
+  {
+   "families": [
+    "import-value:MSVCR80.dll!_decode_pointer",
+    "import-value:MSVCR80.dll!strchr",
+    "import:MSVCR80.dll!_onexit",
+    "instruction:SBB",
+    "not-near-direct-call",
+    "return-encoding",
+    "x87"
+   ],
+   "roots": 1
+  },
+  {
+   "families": [
+    "import-value:MSVCR80.dll!_decode_pointer",
+    "import:KERNEL32.dll!ReleaseMutex",
+    "import:KERNEL32.dll!WaitForSingleObject",
+    "import:MSVCR80.dll!??2@YAPAXI@Z",
+    "import:MSVCR80.dll!_onexit",
+    "instruction:SBB",
+    "not-near-direct-call"
+   ],
+   "roots": 1
+  }
+ ],
+ "blocked_roots_where_sufficient_equals_required": 295,
+ "families_added_in_slot_order": [
+  {
+   "index": 1,
+   "root": "0x694c9e",
+   "adds": [
+    "import-value:MSVCR80.dll!_decode_pointer",
+    "import:MSVCR80.dll!__getmainargs",
+    "import:MSVCR80.dll!_onexit",
+    "instruction:SBB",
+    "not-near-direct-call"
+   ]
+  },
+  {
+   "index": 2,
+   "root": "0x88e820",
+   "adds": [
+    "import:msvcp-string"
+   ]
+  },
+  {
+   "index": 4,
+   "root": "0x88e860",
+   "adds": [
+    "import:KERNEL32.dll!CreateMutexA"
+   ]
+  },
+  {
+   "index": 44,
+   "root": "0x88f100",
+   "adds": [
+    "import-value:MSVCR80.dll!strchr",
+    "return-encoding"
+   ]
+  },
+  {
+   "index": 46,
+   "root": "0x88f140",
+   "adds": [
+    "x87"
+   ]
+  },
+  {
+   "index": 51,
+   "root": "0x88f200",
+   "adds": [
+    "call-thunk",
+    "import:MSVCR80.dll!??2@YAPAXI@Z",
+    "instruction:MUL",
+    "out-of-body-branch"
+   ]
+  },
+  {
+   "index": 290,
+   "root": "0x88f720",
+   "adds": [
+    "import:MSVCR80.dll!ldiv"
+   ]
+  },
+  {
+   "index": 779,
+   "root": "0x892060",
+   "adds": [
+    "sse"
+   ]
+  },
+  {
+   "index": 789,
+   "root": "0x8921d0",
+   "adds": [
+    "import:KERNEL32.dll!ReleaseMutex",
+    "import:KERNEL32.dll!WaitForSingleObject"
+   ]
+  },
+  {
+   "index": 1224,
+   "root": "0x897250",
+   "adds": [
+    "import:KERNEL32.dll!CreateSemaphoreA"
+   ]
+  },
+  {
+   "index": 1240,
+   "root": "0x8974a0",
+   "adds": [
+    "import:MSVCR80.dll!_snprintf"
+   ]
+  },
+  {
+   "index": 1241,
+   "root": "0x8974b0",
+   "adds": [
+    "import-value:msvcp-string"
+   ]
+  },
+  {
+   "index": 1552,
+   "root": "0x898cb0",
+   "adds": [
+    "import:msvcp-other"
+   ]
+  },
+  {
+   "index": 1798,
+   "root": "0x89b560",
+   "adds": [
+    "import:MSVCR80.dll!_aligned_malloc"
+   ]
+  }
+ ],
+ "greedy_clean_path_bound": [
+  {
+   "add": [
+    "sse"
+   ],
+   "roots_with_clean_path": 433,
+   "gain": 284
+  },
+  {
+   "add": [
+    "import-value:MSVCR80.dll!_decode_pointer",
+    "import:MSVCR80.dll!??2@YAPAXI@Z",
+    "import:MSVCR80.dll!_onexit",
+    "import:MSVCR80.dll!ldiv",
+    "import:msvcp-string",
+    "instruction:SBB",
+    "not-near-direct-call"
+   ],
+   "roots_with_clean_path": 1255,
+   "gain": 822
+  },
+  {
+   "add": [
+    "import:KERNEL32.dll!CreateMutexA"
+   ],
+   "roots_with_clean_path": 1274,
+   "gain": 19
+  },
+  {
+   "add": [
+    "import-value:MSVCR80.dll!strchr",
+    "return-encoding"
+   ],
+   "roots_with_clean_path": 1286,
+   "gain": 12
+  },
+  {
+   "add": [
+    "x87"
+   ],
+   "roots_with_clean_path": 1291,
+   "gain": 5
+  },
+  {
+   "add": [
+    "import:KERNEL32.dll!CreateSemaphoreA"
+   ],
+   "roots_with_clean_path": 1293,
+   "gain": 2
+  },
+  {
+   "add": [
+    "import-value:msvcp-string"
+   ],
+   "roots_with_clean_path": 1294,
+   "gain": 1
+  },
+  {
+   "add": [
+    "import:KERNEL32.dll!ReleaseMutex",
+    "import:KERNEL32.dll!WaitForSingleObject"
+   ],
+   "roots_with_clean_path": 1296,
+   "gain": 2
+  }
+ ],
+ "closed_roots": [
+  "0x88ea50",
+  "0x88eaa0",
+  "0x88eac0",
+  "0x88eae0",
+  "0x88eb00",
+  "0x88eb10",
+  "0x88eb90",
+  "0x88eba0",
+  "0x88ebc0",
+  "0x88ebd0",
+  "0x8900a0",
+  "0x8900c0",
+  "0x8900e0",
+  "0x8900f0",
+  "0x892ea0",
+  "0x8957c0",
+  "0x8973b0",
+  "0x897450",
+  "0x8974c0",
+  "0x8974f0",
+  "0x8982b0",
+  "0x898b40",
+  "0x898f70",
+  "0x89a2b0",
+  "0x89a2d0",
+  "0x89a2f0",
+  "0x89aa40"
+ ],
+ "open_path_roots": [
+  "0x88e950",
+  "0x88e970",
+  "0x88e990",
+  "0x88e9b0",
+  "0x88f160",
+  "0x88f2e0",
+  "0x88f360",
+  "0x88f380",
+  "0x88f3a0",
+  "0x88f480",
+  "0x88f6f0",
+  "0x8903b0",
+  "0x8903d0",
+  "0x890450",
+  "0x890470",
+  "0x890490",
+  "0x8904b0",
+  "0x8904d0",
+  "0x8904f0",
+  "0x890510",
+  "0x890530",
+  "0x890550",
+  "0x890570",
+  "0x890590",
+  "0x8905b0",
+  "0x8905d0",
+  "0x8905f0",
+  "0x890610",
+  "0x890630",
+  "0x890650",
+  "0x890670",
+  "0x890700",
+  "0x890730",
+  "0x890760",
+  "0x890790",
+  "0x8907c0",
+  "0x8907f0",
+  "0x890820",
+  "0x890850",
+  "0x890880",
+  "0x8908b0",
+  "0x8908e0",
+  "0x890910",
+  "0x890940",
+  "0x890970",
+  "0x8909a0",
+  "0x8909d0",
+  "0x890a00",
+  "0x890a30",
+  "0x890a60",
+  "0x890a90",
+  "0x890ac0",
+  "0x890af0",
+  "0x890b20",
+  "0x890b50",
+  "0x890b80",
+  "0x890bb0",
+  "0x890be0",
+  "0x890c10",
+  "0x890c40",
+  "0x890c70",
+  "0x890ca0",
+  "0x890cd0",
+  "0x890d00",
+  "0x890d30",
+  "0x890d60",
+  "0x890d90",
+  "0x890dc0",
+  "0x890df0",
+  "0x890e20",
+  "0x890e50",
+  "0x890e80",
+  "0x890eb0",
+  "0x890ee0",
+  "0x890f10",
+  "0x890f40",
+  "0x890f70",
+  "0x890fa0",
+  "0x890fd0",
+  "0x891000",
+  "0x891030",
+  "0x891060",
+  "0x891090",
+  "0x8910c0",
+  "0x8910f0",
+  "0x891120",
+  "0x891150",
+  "0x891180",
+  "0x8911b0",
+  "0x8911e0",
+  "0x891210",
+  "0x891240",
+  "0x891270",
+  "0x8912a0",
+  "0x8912c0",
+  "0x8916f0",
+  "0x8917c0",
+  "0x891f20",
+  "0x892760",
+  "0x894760",
+  "0x894770",
+  "0x894b20",
+  "0x894b40",
+  "0x894b50",
+  "0x895890",
+  "0x895cd0",
+  "0x895df0",
+  "0x896230",
+  "0x896520",
+  "0x896850",
+  "0x896860",
+  "0x896870",
+  "0x896e90",
+  "0x8971c0",
+  "0x8971e0",
+  "0x897200",
+  "0x8972b0",
+  "0x897390",
+  "0x8973d0",
+  "0x897420",
+  "0x89a380",
+  "0x89cb10"
+ ],
+ "closed_inputs": [
+  {
+   "index": 17,
+   "root": "0x88ea50",
+   "absolute_reads": 12,
+   "earlier_writers": []
+  },
+  {
+   "index": 18,
+   "root": "0x88eaa0",
+   "absolute_reads": 2,
+   "earlier_writers": []
+  },
+  {
+   "index": 19,
+   "root": "0x88eac0",
+   "absolute_reads": 2,
+   "earlier_writers": []
+  },
+  {
+   "index": 20,
+   "root": "0x88eae0",
+   "absolute_reads": 2,
+   "earlier_writers": []
+  },
+  {
+   "index": 21,
+   "root": "0x88eb00",
+   "absolute_reads": 1,
+   "earlier_writers": []
+  },
+  {
+   "index": 22,
+   "root": "0x88eb10",
+   "absolute_reads": 19,
+   "earlier_writers": []
+  },
+  {
+   "index": 23,
+   "root": "0x88eb90",
+   "absolute_reads": 1,
+   "earlier_writers": []
+  },
+  {
+   "index": 24,
+   "root": "0x88eba0",
+   "absolute_reads": 3,
+   "earlier_writers": []
+  },
+  {
+   "index": 25,
+   "root": "0x88ebc0",
+   "absolute_reads": 1,
+   "earlier_writers": []
+  },
+  {
+   "index": 26,
+   "root": "0x88ebd0",
+   "absolute_reads": 1,
+   "earlier_writers": []
+  },
+  {
+   "index": 373,
+   "root": "0x8900a0",
+   "absolute_reads": 2,
+   "earlier_writers": []
+  },
+  {
+   "index": 374,
+   "root": "0x8900c0",
+   "absolute_reads": 3,
+   "earlier_writers": []
+  },
+  {
+   "index": 375,
+   "root": "0x8900e0",
+   "absolute_reads": 1,
+   "earlier_writers": []
+  },
+  {
+   "index": 376,
+   "root": "0x8900f0",
+   "absolute_reads": 8,
+   "earlier_writers": [
+    {
+     "cell": "0xa561b4",
+     "slot": 373,
+     "root": "0x8900a0",
+     "writer_has_clean_path": true
+    },
+    {
+     "cell": "0xa561b8",
+     "slot": 374,
+     "root": "0x8900c0",
+     "writer_has_clean_path": true
+    },
+    {
+     "cell": "0xa561bc",
+     "slot": 375,
+     "root": "0x8900e0",
+     "writer_has_clean_path": true
+    }
+   ]
+  },
+  {
+   "index": 843,
+   "root": "0x892ea0",
+   "absolute_reads": 0,
+   "earlier_writers": []
+  },
+  {
+   "index": 1092,
+   "root": "0x8957c0",
+   "absolute_reads": 1,
+   "earlier_writers": []
+  },
+  {
+   "index": 1232,
+   "root": "0x8973b0",
+   "absolute_reads": 2,
+   "earlier_writers": []
+  },
+  {
+   "index": 1237,
+   "root": "0x897450",
+   "absolute_reads": 1,
+   "earlier_writers": []
+  },
+  {
+   "index": 1242,
+   "root": "0x8974c0",
+   "absolute_reads": 1,
+   "earlier_writers": [
+    {
+     "cell": "0xa67b80",
+     "slot": 1241,
+     "root": "0x8974b0",
+     "writer_has_clean_path": false
+    }
+   ]
+  },
+  {
+   "index": 1244,
+   "root": "0x8974f0",
+   "absolute_reads": 1,
+   "earlier_writers": [
+    {
+     "cell": "0xa67b80",
+     "slot": 1241,
+     "root": "0x8974b0",
+     "writer_has_clean_path": false
+    }
+   ]
+  },
+  {
+   "index": 1304,
+   "root": "0x8982b0",
+   "absolute_reads": 1,
+   "earlier_writers": []
+  },
+  {
+   "index": 1542,
+   "root": "0x898b40",
+   "absolute_reads": 2,
+   "earlier_writers": []
+  },
+  {
+   "index": 1566,
+   "root": "0x898f70",
+   "absolute_reads": 14,
+   "earlier_writers": []
+  },
+  {
+   "index": 1637,
+   "root": "0x89a2b0",
+   "absolute_reads": 1,
+   "earlier_writers": []
+  },
+  {
+   "index": 1638,
+   "root": "0x89a2d0",
+   "absolute_reads": 1,
+   "earlier_writers": []
+  },
+  {
+   "index": 1639,
+   "root": "0x89a2f0",
+   "absolute_reads": 2,
+   "earlier_writers": [
+    {
+     "cell": "0xa6ebec",
+     "slot": 1637,
+     "root": "0x89a2b0",
+     "writer_has_clean_path": true
+    },
+    {
+     "cell": "0xa6ebf0",
+     "slot": 1638,
+     "root": "0x89a2d0",
+     "writer_has_clean_path": true
+    }
+   ]
+  },
+  {
+   "index": 1704,
+   "root": "0x89aa40",
+   "absolute_reads": 7,
+   "earlier_writers": []
+  }
+ ],
+ "supplied_clean_path_bound": {
+  "instruction:DIVSS": 291,
+  "import-value:MSVCR80.dll!_decode_pointer;not-near-direct-call;import:MSVCR80.dll!_onexit;instruction:SBB": 551,
+  "instruction:DIVSS;import-value:MSVCR80.dll!_decode_pointer;not-near-direct-call;import:MSVCR80.dll!_onexit;instruction:SBB": 693,
+  "instruction:DIVSS;import-value:MSVCR80.dll!_decode_pointer;not-near-direct-call;import:MSVCR80.dll!_onexit;instruction:SBB;import:msvcp-string": 868,
+  "instruction:DIVSS;import-value:MSVCR80.dll!_decode_pointer;not-near-direct-call;import:MSVCR80.dll!_onexit;instruction:SBB;import:msvcp-string;import:MSVCR80.dll!??2@YAPAXI@Z": 935,
+  "instruction:DIVSS;import-value:MSVCR80.dll!_decode_pointer;not-near-direct-call;import:MSVCR80.dll!_onexit;instruction:SBB;import:msvcp-string;import:MSVCR80.dll!??2@YAPAXI@Z;import:MSVCR80.dll!ldiv": 1113
+ }
+}

@@ -1,0 +1,118 @@
+{
+  "approved_sha256": "8d773db8b6b820ed370499874f21198b3769116254d7bb235dd88d9ff059ff25",
+  "authority": "none; arrival evidence only",
+  "contacts_sha256": "5e8b1b99a63c78bf5862944d178b77a18724326e8b6611774ed8893d939d464e",
+  "diagnostic": false,
+  "dispatch": {
+    "bands": 75,
+    "cases": {
+      "bind": 3,
+      "branch": 130985,
+      "call": 61384,
+      "data": 1,
+      "initializer": 1,
+      "invoke": 5,
+      "native": 1137256,
+      "ret": 31645,
+      "service": 1902,
+      "stop": 59515
+    },
+    "edges": 61385,
+    "partitions": 45790
+  },
+  "events": {
+    "emitted.branch-next/adjacent": 7,
+    "emitted.branch/hold": 22,
+    "emitted.branch/paired-local-bypass": 7,
+    "emitted.next/adjacent": 183,
+    "emitted.next/source-start": 7,
+    "emitted.resume/source-start": 23,
+    "ledger.physical/adjacent": 220,
+    "ledger.physical/source-start": 30,
+    "ledger.resume/own-return": 30,
+    "ledger.resume/source-start": 23,
+    "ledger.target/hold": 22,
+    "ledger.target/paired-local-bypass": 7,
+    "pe.le32-file-offset/hold": 1,
+    "program.resume/source-start": 23,
+    "raw.e8-resume/own-return": 30,
+    "raw.e8-resume/source-start": 23,
+    "raw.embedded-target/embedded-not-dispatchable": 8,
+    "raw.listed-target/hold": 22,
+    "raw.listed-target/paired-local-bypass": 7,
+    "typed.CBRANCH/hold": 22,
+    "typed.CBRANCH/paired-local-bypass": 7,
+    "typed.operand/source-start": 23,
+    "typed.own-store/own-return": 30,
+    "typed.resume/own-return": 30,
+    "typed.resume/source-start": 23
+  },
+  "held": 22,
+  "holds_sha256": "cdd06f403af3dd10495519f578c5c6d7256f04f35fa21787c72fbf72b6d82570",
+  "listing": {
+    "disputed_rows": 1006,
+    "ledger_targets": 215057,
+    "listed_bytes": 4409493,
+    "operations": 6214283,
+    "rows": 1422697,
+    "selectors": 920218,
+    "typed_direct": 216063
+  },
+  "manifest_sha256": "02c9356181ad9506ddf2bf921d24245d79d853f557b603e53d5e94164b87fb08",
+  "owners": {
+    "entries": 34243,
+    "ranges": 35892,
+    "thunks": 158
+  },
+  "paired_candidates": 7,
+  "paired_inputs": {
+    "AfterDrop/after.tsv": "b350a78d2eed96ea8cbd46c72abc9c65e700b14c290cb676f32ba97709f26770",
+    "AfterDrop/definitions.tsv": "9950bdb5a02ba79e089e3e31679f737db83d3d1c9aae3ca3327572a6c17376fa",
+    "AfterDrop/joins.tsv": "7c4dbe1c84bde65cac61d264f235ab9ee96c99f2d9982abdfdb1b234331f7e1a",
+    "DropSource/guards.tsv": "1b891ebd5947e7919cdcde9006529cbc4261f97cb2fb444e52019e44cb34540a",
+    "DropSource/windows.tsv": "33021ecef172afcf71e5fee9df4f8d851f5db49504d45c358d13b84d38e44196",
+    "DropVolatile/after.tsv": "2f3e837a6b3389f676079b9796fc00bfe8ce97f7ed08f27bc21069553ab2f35f",
+    "DropVolatile/definitions.tsv": "819d79e8ad536a59a9e6d3a4ddc5bfe250beb397178bf6d19f456dded4b4d190",
+    "DropVolatile/joins.tsv": "7c4dbe1c84bde65cac61d264f235ab9ee96c99f2d9982abdfdb1b234331f7e1a",
+    "DropWindows/guards.tsv": "ebd953dc8cb0567b3d8262ed5d221e10f42f0820b70fedd986f1f8a0f72d2582",
+    "DropWindows/windows.tsv": "98b15803929493d1b46845296f81fae2b6bc77ad1e8f508e468762387cbbe572"
+  },
+  "paired_local_bypass": [
+    "0x4294a3",
+    "0x4cbf33",
+    "0x50bac3",
+    "0x50bda3",
+    "0x5fab13",
+    "0x61d1c3",
+    "0x828263"
+  ],
+  "paired_spans": 30,
+  "pe": {
+    "callbacks": 0,
+    "entry": "0x694faa",
+    "handlers": 6870
+  },
+  "pins": {
+    "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "runs/sho-allocation-sites-913311e/INDEX.json": "f685de12bcea06f61f4ac4a25112f11057b59accd98239a25b07878400e6758c",
+    "runs/sho-allocation-sites-913311e/approved.tsv": "c55a97a12591c753a7f10f009bb14d0368f3d22ef15300eaa53189521048a2f2",
+    "runs/sho-lifetime-913311e/approved.tsv": "94b761f5ec86df41a4bf26b8ca7be780141e554d0b74f607420091f54eceab25",
+    "runs/sho-script-owners-913311e/export/functions.tsv": "42998fd3f741f6bf46bfbaa357699abaa569f3b851b399992d660914f93b9226",
+    "runs/sho-script-owners-913311e/export/indexed/sho.text.jsonl.gz": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "runs/sho-script-owners-913311e/export/indexed/sho.text.jsonl.gz.widths": "dad95aeb16bec34ec919b5b23b73a62ea5be541dd79b3cf023ffd3239ba4ac6f"
+  },
+  "raw": {
+    "embedded-target": 8,
+    "executable-bytes": 4861952,
+    "le32-matches": 1,
+    "le32-offsets": 6651901,
+    "listed-return": 53,
+    "listed-target": 29,
+    "relative-patterns": 358206
+  },
+  "scope": 30,
+  "sites_sha256": "ce00c25a3f64b917cbce040a4770b99fe5ebd826b4d27338aeb01958a92442c5",
+  "subset": 7,
+  "tiles_sha256": "73bf4e1d1d448eeb0ae7c3a17eaeed64b88068bd099762bb18a40d315ca905fc",
+  "windows_sha256": "208d1d54831be20c4425be673464a643b949a9e99ae35d30940be97ab46fbcfa"
+}

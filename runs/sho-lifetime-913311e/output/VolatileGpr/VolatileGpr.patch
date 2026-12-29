@@ -1,0 +1,49 @@
+--- a/tools/lift/integer/machine.hpp
++++ b/tools/lift/integer/machine.hpp
+@@ -37,9 +37,12 @@
+     std::array<u8, 32> gpr{};
+     std::array<u8, flags_end - flags_base> flags{};
+     FlagState known;
++    // One bit per byte. Startup bytes are known; a separate import tag
++    // forbids numeric access even to otherwise known backing storage.
++    u32 gpr_known = UINT32_MAX;
+ };
+ 
+-enum class Stop { exhausted, memory, undefined_flag, unknown_pc, bad_call, bad_return, unsupported };
++enum class Stop { exhausted, memory, undefined_flag, unknown_pc, bad_call, bad_return, unsupported, undefined_gpr };
+ struct Fault {
+     Stop reason;
+     u32 pc;
+@@ -83,6 +86,10 @@
+     Word value = 0;
+     unsigned width = 0;
+     bool clears_opaque = false;
+ 
++    static constexpr u32 gpr_mask(unsigned off, unsigned size) noexcept {
++        return ((u32{1} << size) - 1u) << off;
++    }
++
+     template<class T>
+     Word read(u32 where) {
+@@ -101,6 +108,8 @@
+     Word reg(unsigned off, unsigned size) const {
+         if (!size || size > 4 || off > next.gpr.size() - size) throw Fault{Stop::unsupported, site.va};
+         if (!clears_opaque && machine.opaque.overlaps(off, size)) throw Fault{Stop::unsupported, site.va};
++        const u32 required = gpr_mask(off, size);
++        if ((next.gpr_known & required) != required) throw Fault{Stop::undefined_gpr, site.va};
+         Word word = 0;
+         for (unsigned i = 0; i < size; ++i) word |= Word(next.gpr[off + i]) << (8 * i);
+         return word;
+@@ -115,6 +124,12 @@
+             clears_opaque = true;
+         }
+         for (unsigned i = 0; i < size; ++i) next.gpr[off + i] = u8(word >> (8 * i));
++        next.gpr_known |= gpr_mask(off, size);
++    }
++
++    void invalidate_volatile() noexcept {
++        // EAX, ECX and EDX occupy the first twelve register bytes.
++        next.gpr_known &= ~gpr_mask(0, 12);
+     }
+ 
+     void retire_import(ImportDefinition def) {

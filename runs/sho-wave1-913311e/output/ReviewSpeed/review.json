@@ -1,0 +1,189 @@
+{
+  "body_bytes": 3957655,
+  "discontiguous": 2616,
+  "entries": 31886,
+  "fixed_va_buckets": {
+    "16384": {
+      "members_for_uniform_entry_edit": {
+        "max": 698,
+        "p50": 108,
+        "p95": 673
+      },
+      "nonempty": 297,
+      "pilot_leaf_bucket_members": 74,
+      "seed_projection": {
+        "buckets_touched_including_new": 6,
+        "existing_members_in_touched_buckets": 974
+      }
+    },
+    "4096": {
+      "members_for_uniform_entry_edit": {
+        "max": 233,
+        "p50": 37,
+        "p95": 197
+      },
+      "nonempty": 1171,
+      "pilot_leaf_bucket_members": 13,
+      "seed_projection": {
+        "buckets_touched_including_new": 16,
+        "existing_members_in_touched_buckets": 255
+      }
+    },
+    "65536": {
+      "members_for_uniform_entry_edit": {
+        "max": 2519,
+        "p50": 343,
+        "p95": 2519
+      },
+      "nonempty": 75,
+      "pilot_leaf_bucket_members": 331,
+      "seed_projection": {
+        "buckets_touched_including_new": 3,
+        "existing_members_in_touched_buckets": 2985
+      }
+    }
+  },
+  "fragments": 35585,
+  "inputs_sha256": {
+    "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "runs/sho-wave0-913311e/output/client-census.json": "3f5455a5e60974ccea2f75044dda2bb40ae40c315ed7e8f3348a60b598ea2d08",
+    "runs/sho-wave0-913311e/output/client-functions.tsv": "fd7169dc8e9902630a3d7d3ed33da440c6f628df919a948af23188f9ee600247",
+    "runs/sho-wave0-913311e/output/startup-roots.tsv": "ef6cca9a29c0e4361fc21a7ddfb5283f772872ec36d864b40a2101ef94c14889",
+    "runs/sho-wave0-913311e/output/x87-registers.json": "dedcd8a3d57c1ebf113ab720e9732c030702b08ac12332d7f1d2e2e71375261c",
+    "runs/sho-wave0-913311e/output/x87-static-pilot.json": "5d6165061336a39a21f9cdc94fd652b8a06ac41dc5d9055811c4ae472a8b6f8c",
+    "runs/sho-wave0-913311e/pseudocode/manifest.json": "ce7a77092af25f56a78dc97f7f7aa254add8a63d7de01997655857fb48d96769"
+  },
+  "owned_bytes_wrong_if_preceding_entry": 92414,
+  "pilot": {
+    "direct_call_edges_in_slices_only": [
+      {
+        "site": "0x6634d9",
+        "target": "0x6027a0",
+        "unit": "0x6634d2"
+      }
+    ],
+    "opcode_consumers": {
+      "CALL": [
+        "0x6634d2"
+      ],
+      "COPY": [
+        "0x6027a0",
+        "0x6634d2"
+      ],
+      "FLOAT2FLOAT": [
+        "0x6027a0",
+        "0x6634d2"
+      ],
+      "FLOAT_ADD": [
+        "0x6027a0"
+      ],
+      "FLOAT_MULT": [
+        "0x6027a0"
+      ],
+      "INT_ADD": [
+        "0x6027a0",
+        "0x6634d2"
+      ],
+      "INT_AND": [
+        "0x6634d2"
+      ],
+      "INT_CARRY": [
+        "0x6634d2"
+      ],
+      "INT_EQUAL": [
+        "0x6634d2"
+      ],
+      "INT_SCARRY": [
+        "0x6634d2"
+      ],
+      "INT_SLESS": [
+        "0x6634d2"
+      ],
+      "INT_SUB": [
+        "0x6634d2"
+      ],
+      "LOAD": [
+        "0x6027a0",
+        "0x6634d2"
+      ],
+      "POPCOUNT": [
+        "0x6634d2"
+      ],
+      "RETURN": [
+        "0x6027a0",
+        "0x6634d2"
+      ],
+      "STORE": [
+        "0x6634d2"
+      ]
+    },
+    "units": {
+      "0x6027a0": {
+        "canonical_unit_json_sha256": "4ecbb880803b58907b9176ff6ae821acee62150c985edc4f119b3aa0dc1177a3",
+        "end_exclusive": "0x6027c3",
+        "entry": "0x6027a0",
+        "extent_sha256": "1b8976a3094256813fb8510c91d651e4eef5ca93bc095c4e4210271b1dac3d1a",
+        "instructions": 13,
+        "op_counts": {
+          "COPY": 69,
+          "FLOAT2FLOAT": 8,
+          "FLOAT_ADD": 3,
+          "FLOAT_MULT": 4,
+          "INT_ADD": 9,
+          "LOAD": 10,
+          "RETURN": 1
+        },
+        "ops": 104
+      },
+      "0x6634d2": {
+        "canonical_unit_json_sha256": "83921ded778c5238407a74f93be342b65f43dbf0e6d630793a68f15848bc4673",
+        "end_exclusive": "0x6634f1",
+        "entry": "0x663370",
+        "extent_sha256": "189eda8bf02754e2f1dbadbee4bc381838db3965ec20f546f7b4456c902bb7fa",
+        "instructions": 12,
+        "op_counts": {
+          "CALL": 1,
+          "COPY": 18,
+          "FLOAT2FLOAT": 4,
+          "INT_ADD": 9,
+          "INT_AND": 2,
+          "INT_CARRY": 1,
+          "INT_EQUAL": 2,
+          "INT_SCARRY": 1,
+          "INT_SLESS": 1,
+          "INT_SUB": 2,
+          "LOAD": 3,
+          "POPCOUNT": 1,
+          "RETURN": 1,
+          "STORE": 6
+        },
+        "ops": 52
+      }
+    }
+  },
+  "pseudo_files_hashed": 12,
+  "pseudo_missing_from_ranges": [
+    "0x44c410",
+    "0x477bb0"
+  ],
+  "revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+  "roots": {
+    "absent_high_words": {
+      "0x69": 1,
+      "0x88": 121,
+      "0x89": 1046
+    },
+    "absent_max": "0x89cb70",
+    "absent_min": "0x694c9e",
+    "absent_unique": 1168,
+    "null_slots": 652,
+    "targets": 1301,
+    "unique": 1301
+  },
+  "seed_projection_rank32_existing_entries_changing_bucket": 1469,
+  "text_half_open_va": [
+    "0x401000",
+    "0x8a37f7"
+  ],
+  "unowned_text_bytes": 902240
+}

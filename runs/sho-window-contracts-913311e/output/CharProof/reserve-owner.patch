@@ -1,0 +1,58 @@
+--- a/tools/lift/whole/text_calls.hpp
++++ b/tools/lift/whole/text_calls.hpp
+@@ -27,3 +27,4 @@
+ inline void bind(Client& m, u32 owner, u32 pc, const Definition& def) {
+-    if (!owner || owner != def.owner || pc != def.load_pc)
++    if (!owner || owner != def.owner || pc != def.load_pc ||
++        ((owner == slash.owner || pc == slash.load_pc) && def != slash))
+         throw Blocked{pc, "MOV", "mismatched string import definition"};
+--- a/tools/lift/whole/check_seals.py
++++ b/tools/lift/whole/check_seals.py
+@@ -58,3 +58,4 @@
+ inline void bind(Client& m, u32 owner, u32 pc, const Definition& def) {
+-    if (!owner || owner != def.owner || pc != def.load_pc)
++    if (!owner || owner != def.owner || pc != def.load_pc ||
++        ((owner == slash.owner || pc == slash.load_pc) && def != slash))
+         throw Blocked{pc, "MOV", "mismatched string import definition"};
+@@ -73,5 +74,6 @@
+     if (!pc || pc > UINT32_MAX - length || pc != use.call_pc || owner != def.owner ||
++        (pc >= 0x623e00 && pc < 0x624125 && !(def == slash && pc == 0x623e4f)) ||
+         !step.holds_import(def))
+         throw Blocked{pc, "CALL", "missing or mismatched string import definition"};
+     const auto service = def == slash && pc == 0x623e4f ? Service::string_search : approved_service(def.slot, pc);
+     local_call_body(m, step, {pc, length, Site::whole_instruction}, service);
+--- a/tools/lift/whole/service.cpp
++++ b/tools/lift/whole/service.cpp
+@@ -155,5 +155,6 @@
+     if (!pc || pc > UINT32_MAX - length || pc != use.call_pc || owner != def.owner ||
++        (pc >= 0x623e00 && pc < 0x624125 && !(def == slash && pc == 0x623e4f)) ||
+         !step.holds_import(def))
+         throw Blocked{pc, "CALL", "missing or mismatched string import definition"};
+     const auto service = def == slash && pc == 0x623e4f ? Service::string_search : approved_service(def.slot, pc);
+     local_call_body(m, step, {pc, length, Site::whole_instruction}, service);
+--- a/tests/lift/whole/test_AppStrchr.cpp
++++ b/tests/lift/whole/test_AppStrchr.cpp
+@@ -95,2 +95,12 @@
+ void bind_failures() {
++    for (unsigned alias = 0; alias != 3; ++alias) {
++        Fixture f;
++        auto forged = tc::slash;
++        forged.slot = 0x8a4590; // reviewed W10 slot, never a substitute here
++        if (alias == 1) ++forged.owner;
++        if (alias == 2) ++forged.load_pc;
++        f.refused(forged.load_pc, [&]{
++            tc::bind(f.m, forged.owner, forged.load_pc, forged);
++        });
++    }
+     for (const auto source : {Source::writable, Source::truncated, Source::changed, Source::missing}) {
+@@ -123,2 +133,10 @@
+ void use_failures() {
++    for (u32 pc : {0x623e4fu, 0x623f00u}) {
++        Fixture f;
++        constexpr tc::Definition foreign{0x1000, 0x1006, 0x8a4590, 12};
++        tc::bind(f.m, foreign.owner, foreign.load_pc, foreign);
++        f.args();
++        f.refused(pc, [&]{ tc::invoke(f.m, foreign.owner, pc, {foreign, pc}); });
++    }
++
+     for (unsigned which = 0; which < 10; ++which) {

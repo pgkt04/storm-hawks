@@ -1,0 +1,74 @@
+{
+  "address_only": {
+    "ctor-this": 47,
+    "exit-this": 47,
+    "push-address": 79,
+    "result-address": 12,
+    "this-address": 30
+  },
+  "by_slot": {
+    "0x8a4334": 40,
+    "0x8a43b0": 7
+  },
+  "closed_lifetimes": 0,
+  "conditional_only": true,
+  "direct_absolute_field_count": 3,
+  "empty_interior_table_slots": 652,
+  "evidence_sha256": {
+    "address_uses.tsv": "cb02cfbcd5b7369130bc6e5c2f663ac6ea492c25d7620660979ae290e77639b0",
+    "excluded_direct_calls.tsv": "d899b2edab69bfb16009f45632870f53c5097a0600cea08537d19551bc7e5e19",
+    "exclusions.tsv": "7b66e0a17c762888db46194c886d548b3ba3dc16c0b45450ee9608f208c39172",
+    "field_accesses.tsv": "10915343887c0d3203cd7384a42c5c8592e2b6e6d89109b65c32350403174647",
+    "globals.tsv": "997e8f372f68f9c4d909e1803cf54fa4d2307c89b9fab8fc89da06a701c5c58a",
+    "lifetimes.tsv": "e3c99221e233908f36aeeb88c52346746cdd63be1c89f2195231b7ba59a0b576",
+    "pairs.tsv": "fb7ec3013b78cce80dfd85eefd4323acdebeae34a3575bfda942eaebdfa95f9c",
+    "return_aliases.tsv": "2b9e3a60fe48dc181ee7545f585882ab798b23de820db4aef98eabed820c8ea4"
+  },
+  "exact": 47,
+  "excluded": {
+    "callee-first-not-root-direct": 204,
+    "different-first-effect-or-closed": 951,
+    "same-owner-not-exact": 99
+  },
+  "excluded_direct_ctor_owners": 101,
+  "excluded_direct_ctor_pcs": 108,
+  "explicit_transfer_into_pair_interiors": 0,
+  "extent": 28,
+  "first_lexical_barriers": {
+    "call:CALL": 15,
+    "ret:RET": 12,
+    "stop:CALL": 141,
+    "stop:JMP": 47
+  },
+  "getter_literal_refs": 12,
+  "global_data_grants": 0,
+  "import_bindings": {
+    "0x8a4334": "MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+    "0x8a4338": "MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ",
+    "0x8a4354": "MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ",
+    "0x8a43b0": "MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+  },
+  "intervening_ecx_touch_pcs": [],
+  "pair_does_not_prove": "initializer dispatch, normal ctor return, registrar return, callback invocation, representation, field values, termination in the object, or alias exclusivity",
+  "pins": {
+    "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "baseline/generated.json": "029c81860c0fd788566b340f67b2407ef1aa8b8536059db3a0f64402e61c1fb6",
+    "baseline/sites.tsv": "d053e327ba28f74669b5f51dfae9dae737e50b19aed8de820e90d3eb7e3180e1",
+    "runs/sho-mutex-issuance-913311e/INDEX.json": "0c194ceeb50928dd90d82fbbd665d01ba089f5ef8702a2ec912d8cf1e94aad10",
+    "runs/sho-mutex-issuance-913311e/checks/constructors.json": "f978b306a9b9a011670940d35da2b7ac232a9b5ded8c1dabd9326f17d5c0b684",
+    "runs/sho-mutex-issuance-913311e/checks/constructors.tsv": "6464581b25f65b0f1bc26eb34f8963e7b7b2e4160ac04b43574930c2386d0f16",
+    "runs/sho-script-owners-913311e/export/functions.tsv": "42998fd3f741f6bf46bfbaa357699abaa569f3b851b399992d660914f93b9226",
+    "runs/sho-script-owners-913311e/export/indexed/sho.text.jsonl.gz": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "runs/sho-script-owners-913311e/export/indexed/sho.text.jsonl.gz.widths": "dad95aeb16bec34ec919b5b23b73a62ea5be541dd79b3cf023ffd3239ba4ac6f"
+  },
+  "roots": 1301,
+  "schema": 1,
+  "static_address_getters": 12,
+  "stride_witnesses": {
+    "0x44c87c": "8b0d38438a008b15b0438a005152558d78046a1c578928e898892400",
+    "0x695247": "8b45e43b45107d138b75088bceff551403750c897508",
+    "0x8a32a0": "a138438a00506a046a1c680004a700e8951edfffc3",
+    "0x8a32c0": "a138438a00506a036a1c687004a700e8751edfffc3"
+  },
+  "unowned_reference_pcs": 28
+}

@@ -1,0 +1,170 @@
+[
+  {
+    "query": "0x72a846",
+    "check": "all-inputs-at-open+consulted-blocks",
+    "evidence": "static-source-only",
+    "mapping": "start",
+    "offset": 0,
+    "site": {
+      "va": "0x72a846",
+      "size": 7,
+      "ops": 4,
+      "owner": "0x72a740",
+      "mnemonic": "JMP",
+      "kind": "switch",
+      "target": "",
+      "reason": "",
+      "band": "bands/00720000.cpp",
+      "sites_offset": 38639207,
+      "case_offset": 1631397,
+      "statement": "return table_branch<0x72a86f,0x72a88c,0x72a87d,0x72a84d,0x72a85e>(m,0x72a846,0x72a740,0x0);",
+      "table": "0x72a91c",
+      "targets": [
+        "0x72a86f",
+        "0x72a88c",
+        "0x72a87d",
+        "0x72a84d",
+        "0x72a85e"
+      ],
+      "default": "0x72a891"
+    },
+    "explanation": "Names an ordered same-owner case table; no index or destination is inferred."
+  },
+  {
+    "query": "0x72a847",
+    "check": "all-inputs-at-open+consulted-blocks",
+    "evidence": "static-source-only",
+    "mapping": "interior",
+    "offset": 1,
+    "site": {
+      "va": "0x72a846",
+      "size": 7,
+      "ops": 4,
+      "owner": "0x72a740",
+      "mnemonic": "JMP",
+      "kind": "switch",
+      "target": "",
+      "reason": "",
+      "band": "bands/00720000.cpp",
+      "sites_offset": 38639207,
+      "case_offset": 1631397,
+      "statement": "return table_branch<0x72a86f,0x72a88c,0x72a87d,0x72a84d,0x72a85e>(m,0x72a846,0x72a740,0x0);",
+      "table": "0x72a91c",
+      "targets": [
+        "0x72a86f",
+        "0x72a88c",
+        "0x72a87d",
+        "0x72a84d",
+        "0x72a85e"
+      ],
+      "default": "0x72a891"
+    },
+    "explanation": "Interior byte, not an instruction start; the enclosing row is context only."
+  },
+  {
+    "query": "0x72a91c",
+    "check": "all-inputs-at-open+consulted-blocks",
+    "evidence": "static-source-only",
+    "mapping": "unlisted",
+    "previous_start": "0x72a91a",
+    "next_start": "0x72a940",
+    "explanation": "No listed instruction covers this VA; no source or successor inferred."
+  },
+  {
+    "query": "0x72a891",
+    "check": "all-inputs-at-open+consulted-blocks",
+    "evidence": "static-source-only",
+    "mapping": "start",
+    "offset": 0,
+    "site": {
+      "va": "0x72a891",
+      "size": 7,
+      "ops": 4,
+      "owner": "0x72a740",
+      "mnemonic": "JMP",
+      "kind": "stop",
+      "target": "",
+      "reason": "indirect-or-local-branch",
+      "band": "bands/00720000.cpp",
+      "sites_offset": 38640098,
+      "case_offset": 1634130,
+      "statement": "return stop(0x72a891,\"JMP\",\"indirect-or-local-branch\"); // [[\"INT_MULT\",[\"unique\",27904,4],[[\"register\",28,4],[\"const\",4,4]]],[\"INT_ADD\",[\"unique\",28416,4],[[\"const\",7514416,4],[\"unique\",27904,4]]],[\"LOAD\",[\"unique\",94720,4],[[\"space\",\"ram\",0],[\"unique\",28416,4]]],[\"BRANCHIND\",null,[[\"unique\",94720,4]]]]"
+    },
+    "explanation": "Emits a stop: indirect-or-local-branch. No successor inferred."
+  },
+  {
+    "query": "0x72aad2",
+    "check": "all-inputs-at-open+consulted-blocks",
+    "evidence": "static-source-only",
+    "mapping": "start",
+    "offset": 0,
+    "site": {
+      "va": "0x72aad2",
+      "size": 7,
+      "ops": 4,
+      "owner": "0x72a940",
+      "mnemonic": "JMP",
+      "kind": "switch",
+      "target": "",
+      "reason": "",
+      "band": "bands/00720000.cpp",
+      "sites_offset": 38647192,
+      "case_offset": 1658049,
+      "statement": "return table_branch<0x72aafb,0x72ab1b,0x72ab0a,0x72aad9,0x72aaea>(m,0x72aad2,0x72a940,0x0);",
+      "table": "0x72abf8",
+      "targets": [
+        "0x72aafb",
+        "0x72ab1b",
+        "0x72ab0a",
+        "0x72aad9",
+        "0x72aaea"
+      ],
+      "default": "0x72ab20"
+    },
+    "explanation": "Names an ordered same-owner case table; no index or destination is inferred."
+  },
+  {
+    "query": "0x72ab20",
+    "check": "all-inputs-at-open+consulted-blocks",
+    "evidence": "static-source-only",
+    "mapping": "start",
+    "offset": 0,
+    "site": {
+      "va": "0x72ab20",
+      "size": 7,
+      "ops": 4,
+      "owner": "0x72a940",
+      "mnemonic": "JMP",
+      "kind": "stop",
+      "target": "",
+      "reason": "indirect-or-local-branch",
+      "band": "bands/00720000.cpp",
+      "sites_offset": 38648083,
+      "case_offset": 1660784,
+      "statement": "return stop(0x72ab20,\"JMP\",\"indirect-or-local-branch\"); // [[\"INT_MULT\",[\"unique\",27904,4],[[\"register\",28,4],[\"const\",4,4]]],[\"INT_ADD\",[\"unique\",28416,4],[[\"const\",7515148,4],[\"unique\",27904,4]]],[\"LOAD\",[\"unique\",94720,4],[[\"space\",\"ram\",0],[\"unique\",28416,4]]],[\"BRANCHIND\",null,[[\"unique\",94720,4]]]]"
+    },
+    "explanation": "Emits a stop: indirect-or-local-branch. No successor inferred."
+  },
+  {
+    "query": "0x4012e2",
+    "check": "all-inputs-at-open+consulted-blocks",
+    "evidence": "static-source-only",
+    "mapping": "start",
+    "offset": 0,
+    "site": {
+      "va": "0x4012e2",
+      "size": 7,
+      "ops": 4,
+      "owner": "0x4012b0",
+      "mnemonic": "JMP",
+      "kind": "stop",
+      "target": "",
+      "reason": "indirect-or-local-branch",
+      "band": "bands/00400000.cpp",
+      "sites_offset": 9073,
+      "case_offset": 78036,
+      "statement": "return stop(0x4012e2,\"JMP\",\"indirect-or-local-branch\"); // [[\"INT_MULT\",[\"unique\",27904,4],[[\"register\",0,4],[\"const\",4,4]]],[\"INT_ADD\",[\"unique\",28416,4],[[\"const\",4199576,4],[\"unique\",27904,4]]],[\"LOAD\",[\"unique\",94720,4],[[\"space\",\"ram\",0],[\"unique\",28416,4]]],[\"BRANCHIND\",null,[[\"unique\",94720,4]]]]"
+    },
+    "explanation": "Emits a stop: indirect-or-local-branch. No successor inferred."
+  }
+]

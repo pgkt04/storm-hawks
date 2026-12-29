@@ -1,0 +1,141 @@
+va	size	ops	owner	mnemonic	kind	target	reason	service	frame
+0x40111e	6	1	0x401080	MOV	bind				
+0x40112e	2	4	0x401080	CALL	invoke				
+0x4011aa	2	4	0x401080	CALL	invoke				
+0x401212	5	3	0x401080	CALL	service	0x694b89		allocate_array	
+0x4014fb	6	4	0x4014b0	CALL	service			load_cursor	
+0x401531	6	4	0x4014b0	CALL	service			register_class	
+0x4015e8	6	4	0x4014b0	CALL	service			period_begin	
+0x4016c4	6	4	0x4014b0	CALL	service			period_end	
+0x403739	6	4	0x403570	CALL	service			canonicalize_path	
+0x403b0a	5	3	0x403950	CALL	service	0x694fc6		release_new	
+0x403e86	5	3	0x403e60	CALL	stop	0x694fd8	call-thunk		
+0x404204	6	4	0x404190	CALL	service			resource_environment	
+0x406cd4	5	3	0x406c90	CALL	stop	0x694fd8	call-thunk		
+0x420441	6	4	0x4203f0	CALL	stop		offline:process.create		
+0x42652c	5	3	0x426500	CALL	stop	0x694fd8	call-thunk		
+0x426754	5	3	0x426650	CALL	stop	0x650ab0	offline:device.direct_input		
+0x42679c	5	3	0x426650	CALL	stop	0x7bfba0	offline:winsock.start		
+0x4267b3	5	3	0x426650	CALL	stop	0x43efb0	offline:connection.first_use		
+0x42703c	5	3	0x426650	CALL	stop	0x694fd8	call-thunk		
+0x427061	5	3	0x426650	CALL	stop	0x694fd8	call-thunk		
+0x4273ea	5	3	0x426650	CALL	stop	0x813bc0	offline:plugins.sound_init		
+0x42b3c5	6	4	0x42b310	CALL	service			period_begin	
+0x42b3cb	6	4	0x42b310	CALL	service			time_get	
+0x42f2ce	2	4	0x42f170	CALL	stop		offline:app.root_init		
+0x42f910	5	3	0x42f830	CALL	stop	0x694fd8	call-thunk		
+0x43ee18	5	3	0x43ede0	CALL	stop	0x694fd8	call-thunk		
+0x43ee2e	5	3	0x43ede0	CALL	stop	0x457a80	offline:network.mercury_socket		
+0x43ee9a	5	3	0x43ede0	CALL	stop	0x43dfb0	offline:logger.socket		
+0x43eea3	5	3	0x43ede0	CALL	stop	0x43e020	offline:logger.bind		
+0x43eead	5	3	0x43ede0	CALL	stop	0x694fd8	call-thunk		
+0x43ef3c	5	3	0x43ede0	CALL	stop	0x7c2410	offline:logger.find		
+0x44296c	5	3		CALL	stop	0x47bfd0	offline:updater.server_order		
+0x44c429	5	3	0x44c410	CALL	stop	0x4203f0	offline:updater.direct_restart		
+0x45de41	6	4	0x45de30	CALL	stop		offline:device.optional_module		
+0x46ef30	4	12	0x46ef00	CMP	stop		offline:updater.device_root		
+0x4706b2	5	3	0x4706b0	CALL	stop	0x694fd8	call-thunk		
+0x477bca	5	3	0x477bb0	CALL	stop	0x476550	offline:updater.script_install		
+0x47847f	5	3	0x4783d0	CALL	stop	0x4203f0	offline:updater.pending_relaunch		
+0x47c67b	4	12	0x47c640	CMP	stop		offline:updater.traversal		
+0x47cd5f	3	12	0x47cd20	CMP	stop		offline:updater.stocktake		
+0x47d389	5	3	0x47cd20	CALL	stop	0x694fd8	call-thunk		
+0x48c903	5	3	0x48c840	CALL	stop	0x695918	offline:shared.recvfrom		
+0x48faf7	5	3	0x48f9c0	CALL	stop	0x48c460	offline:discovery.query		
+0x48fc6e	5	3		CALL	stop	0x48f9c0	offline:discovery.enable		
+0x48ff56	5	3	0x48ff00	CALL	stop	0x695900	offline:discovery.destroy		
+0x490040	5	3		CALL	stop	0x695900	offline:discovery.finish		
+0x4901d1	5	3	0x490170	CALL	stop	0x48c840	offline:discovery.receive		
+0x4902cb	5	3	0x490170	CALL	stop	0x694fd8	call-thunk		
+0x490364	5	3	0x490170	CALL	stop	0x694fd8	call-thunk		
+0x4903c6	5	3	0x490170	CALL	stop	0x7be380	offline:discovery.probe		
+0x497001	5	3	0x496f90	CALL	stop	0x694fd8	call-thunk		
+0x497230	5	3	0x4970a0	CALL	stop	0x694fd8	call-thunk		
+0x4986c6	5	3	0x4986a0	CALL	stop	0x694fd8	call-thunk		
+0x4f298c	5	3	0x4f2960	CALL	stop	0x694fd8	call-thunk		
+0x50aac3	6	4	0x50aaa0	CALL	stop		import:MSVCR80.dll!memmove_s		
+0x52a677	5	3	0x52a650	CALL	stop	0x694fd8	call-thunk		
+0x544c67	5	3	0x544c40	CALL	stop	0x694fd8	call-thunk		
+0x5495ca	5	3	0x5495a0	CALL	stop	0x694fd8	call-thunk		
+0x56b523	5	3	0x56b4d0	CALL	stop	0x694fd8	call-thunk		
+0x56b555	5	3	0x56b4d0	CALL	stop	0x694fd8	call-thunk		
+0x56bf3c	5	3	0x56bec0	CALL	stop	0x694fd8	call-thunk		
+0x56bf76	5	3	0x56bec0	CALL	stop	0x694fd8	call-thunk		
+0x586a95	5	3	0x586a93	CALL	stop	0x694fd8	call-thunk		
+0x5a744b	5	3	0x5a6dd0	CALL	stop	0x694fc6	call-thunk		
+0x5b62e3	5	3	0x5b62a0	CALL	stop	0x694fd8	call-thunk		
+0x5c0b89	5	3	0x5c0440	CALL	stop	0x694fd8	call-thunk		
+0x5c6636	5	3	0x5c5440	CALL	stop	0x694fd8	call-thunk		
+0x5df29f	5	3	0x5df220	CALL	stop	0x694fd8	call-thunk		
+0x604d7e	6	1	0x604d60	MOV	stop		import-value:KERNEL32.dll!WaitForSingleObject		
+0x605e10	5	3	0x605c90	CALL	stop	0x694b89	call-thunk		
+0x605e31	2	2	0x605c90	JNC	branch	0x605e78			
+0x605e65	5	3	0x605c90	CALL	call	0x604d60			
+0x605e7b	5	3	0x605c90	CALL	service	0x69501a		release_array	
+0x621368	5	3		CALL	stop	0x694fc6	call-thunk		
+0x62216d	5	3	0x622070	CALL	stop	0x694fc6	call-thunk		
+0x62236c	5	3	0x622230	CALL	service	0x694fc6		release_new	
+0x62310a	5	3	0x623010	CALL	stop	0x694fc6	call-thunk		
+0x62350f	5	3	0x6234c0	CALL	service	0x694fd8		allocate_new	
+0x623e3e	6	1	0x623e00	MOV	bind				
+0x623e4f	2	4	0x623e00	CALL	invoke				
+0x623ea7	5	3	0x623e00	CALL	stop	0x694fd8	call-thunk		
+0x62405c	5	3	0x623e00	CALL	stop	0x694fd8	call-thunk		
+0x658095	5	3	0x658070	CALL	stop	0x694fd8	call-thunk		
+0x658115	5	3	0x6580f0	CALL	stop	0x694fd8	call-thunk		
+0x65a235	5	3	0x65a190	CALL	stop	0x694fc6	call-thunk		
+0x65a7bf	2	4	0x65a770	CALL	stop		offline:script.jobs_dispatch		
+0x65a99f	5	3	0x65a950	CALL	stop	0x694fd8	call-thunk		
+0x68aa7c	5	1	0x68aa70	JMP	stop	0x694fc6	out-of-body-branch		
+0x68b59c	5	3	0x68b550	CALL	service	0x694fd8		allocate_new	
+0x68b5d2	5	3	0x68b550	CALL	service	0x694fd8		allocate_new	
+0x694b89	5	1	0x694b89	JMP	stop	0x694fd8	out-of-body-branch		
+0x694bf4	5	3	0x694bed	CALL	call	0x69557c			FrameAction::open,20,0x6955c0,0x694c7d
+0x694bff	6	1	0x694bed	MOV	stop		import-value:MSVCR80.dll!_decode_pointer		
+0x694c7d	5	3	0x694bed	CALL	call	0x6955c1			FrameAction::close,20,0x6955d4,0x694bf4
+0x694cf0	5	3	0x694ce9	CALL	call	0x69557c			FrameAction::open,88,0x6955c0,0x694ec2
+0x694d78	5	3	0x694ce9	CALL	initializer	0x695734			
+0x694da1	5	3	0x694ce9	CALL	stop	0x69572e	offline:crt.constructor_dispatch		
+0x694de2	5	1	0x694ce9	MOV	data				
+0x694ec2	5	3	0x694ce9	CALL	call	0x6955c1			FrameAction::close,88,0x6955d4,0x694cf0
+0x694fc6	6	1	0x694fc6	JMP	stop		indirect-or-local-branch		
+0x694fd8	6	1	0x694fd8	JMP	stop		indirect-or-local-branch		
+0x69501a	6	1	0x69501a	JMP	stop		indirect-or-local-branch		
+0x6950f2	5	3	0x6950eb	CALL	call	0x69557c			FrameAction::open,20,0x6955c0,0x695141
+0x695141	5	3	0x6950eb	CALL	call	0x6955c1			FrameAction::close,20,0x6955d4,0x6950f2
+0x695150	5	3	0x695149	CALL	call	0x69557c			FrameAction::open,12,0x6955c0,0x69518c
+0x69518c	5	3	0x695149	CALL	call	0x6955c1			FrameAction::close,12,0x6955d4,0x695150
+0x695237	5	3	0x695230	CALL	call	0x69557c			FrameAction::open,16,0x6955c0,0x695275
+0x695275	5	3	0x695230	CALL	call	0x6955c1			FrameAction::close,16,0x6955d4,0x695237
+0x6952d9	5	3	0x6952d2	CALL	call	0x69557c			FrameAction::open,16,0x6955c0,0x69531b
+0x69531b	5	3	0x6952d2	CALL	call	0x6955c1			FrameAction::close,16,0x6955d4,0x6952d9
+0x6956c9	5	3	0x6956c2	CALL	call	0x69557c			FrameAction::open,8,0x6955c0,0x695728
+0x695728	5	3	0x6956c2	CALL	call	0x6955c1			FrameAction::close,8,0x6955d4,0x6956c9
+0x695801	5	3	0x6957fa	CALL	call	0x69557c			FrameAction::open,12,0x6955c0,0x695844
+0x695844	5	3	0x6957fa	CALL	call	0x6955c1			FrameAction::close,12,0x6955d4,0x695801
+0x6a3f34	5	3	0x6a3f00	CALL	stop	0x69501a	call-thunk		
+0x6a3f3f	2	9	0x6a3f00	XOR	native				
+0x6bb08c	5	3	0x6bb060	CALL	stop	0x694fd8	call-thunk		
+0x72fe60	6	1	0x72fe10	MOV	bind				
+0x72fe70	2	4	0x72fe10	CALL	invoke				
+0x72fe9c	2	4	0x72fe10	CALL	invoke				
+0x7b2495	5	3	0x7b2480	CALL	service	0x694fd8		allocate_new	
+0x7b2822	6	4	0x7b2800	CALL	service			move_secure	
+0x7b36d1	5	3	0x7b3690	CALL	stop	0x6958dc	offline:network.own_host_lookup		
+0x7b39b8	5	3	0x7b3900	CALL	stop	0x82ad9e	offline:shared.sendto		
+0x7b3a5b	5	3	0x7b39d0	CALL	stop	0x48c840	offline:watcher.receive		
+0x7b3e39	5	3	0x7b3e00	CALL	stop	0x7b3c20	offline:watcher.exit_control		
+0x7b3e47	5	3	0x7b3e00	CALL	stop	0x7b3730	offline:watcher.exit_notify		
+0x7b3ea4	5	3	0x7b3e00	CALL	stop	0x695900	offline:watcher.close		
+0x7b81c3	5	3	0x7b81c0	CALL	stop	0x694fd8	call-thunk		
+0x7bfbcd	5	3	0x7bfba0	CALL	stop	0x82adbc	offline:winsock.api_start		
+0x7c213c	5	3		CALL	stop	0x7c1f30	offline:logger.accept_destination		
+0x7c45d8	5	3	0x7c4520	CALL	stop	0x694fd8	call-thunk		
+0x7cc05d	5	3	0x7cbf60	CALL	stop	0x7cbc90	offline:logger.broadcast		
+0x7cc0b9	5	3	0x7cbf60	CALL	stop	0x82adb0	offline:logger.wait_reply		
+0x8119c2	5	3	0x8119c0	CALL	stop	0x694fd8	call-thunk		
+0x813acb	2	4	0x813a80	CALL	stop		offline:plugins.event_release		
+0x813d2b	2	4	0x813bc0	CALL	stop		offline:plugins.event_dispatch		
+0x81afbf	5	3	0x81af90	CALL	stop	0x694fd8	call-thunk		
+0x895424	5	3	0x895400	CALL	stop	0x694fd8	call-thunk		
+0x897a23	5	3	0x897a00	CALL	stop	0x694fd8	call-thunk		

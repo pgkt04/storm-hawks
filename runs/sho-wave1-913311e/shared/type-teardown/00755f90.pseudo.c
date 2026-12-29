@@ -1,0 +1,18 @@
+
+void FUN_00755f90(int param_1)
+
+{
+  int *piVar1;
+  
+  FUN_006fee80(param_1);
+  if (*(int *)(param_1 + 0xc) != 0) {
+    **(int **)(param_1 + 0xc) = **(int **)(param_1 + 0xc) + -1;
+    piVar1 = *(int **)(param_1 + 0xc);
+    if (*piVar1 == 0) {
+      (**(code **)(piVar1[1] + 0x18))(piVar1);
+    }
+  }
+  (**(code **)(*(int *)(param_1 + 4) + 0xa0))(param_1);
+  return;
+}
+

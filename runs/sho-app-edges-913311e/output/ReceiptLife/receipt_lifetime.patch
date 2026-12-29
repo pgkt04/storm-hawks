@@ -1,0 +1,47 @@
+--- a/tools/lift/whole/program.cpp
++++ b/tools/lift/whole/program.cpp
+@@ -137,4 +137,7 @@
+         const auto result = u32(step.reg(0, 4));
+         const auto next = step.ret(cleanup);
+-        m.window->command = WindowState::CommandReturn{slot, result, m.policy.remaining()};
++        // Never refresh an old cursor or field receipt. A subsequent RET
++        // still retires normally, leaving the original shadow stamp stale.
++        if (!m.window->command && m.window->cursors.bound_to(m.ram))
++            m.window->command = WindowState::CommandReturn{slot, result, m.policy.remaining()};
+         return next;
+--- a/tools/lift/whole/window_services.hpp
++++ b/tools/lift/whole/window_services.hpp
+@@ -24,4 +24,5 @@
+     auto& w = m.window;
+     if (!w || !w->command || !w->cursor || !w->field_stored || w->registered ||
++        !w->cursors.bound_to(m.ram) ||
+         w->command->stamp != m.policy.remaining() || Word{w->command->slot} + 4 != f.stack_pointer() ||
+         window_caller::mismatch<window_caller::Boundary::register_class>(m, f, 0x4014b0))
+--- a/tools/lift/whole/class_window.hpp
++++ b/tools/lift/whole/class_window.hpp
+@@ -70,3 +70,9 @@
+     using Candidate = std::variant<Refusal, Status, Definition>;
+ 
++    // A copied definition still borrows its cursor. A replacement RAM
++    // snapshot invalidates that borrow even if every guest word is equal.
++    [[nodiscard]] bool live(const Definition& d) const noexcept {
++        return cursors_.owns(d.cursor, d.module, d.cursor.word());
++    }
++
+     [[nodiscard]] Candidate read_definition(GuestMemory& ram, Site site, u32 address,
+@@ -121,3 +127,3 @@
+     [[nodiscard]] const Definition* inspect(const Atom& receipt) const noexcept {
+-        return slot_ && receipt.issuer_ == this && receipt.word_ == slot_atom ? &*slot_ : nullptr;
++        return slot_ && receipt.issuer_ == this && receipt.word_ == slot_atom && live(*slot_) ? &*slot_ : nullptr;
+     }
+@@ -127,3 +133,3 @@
+     [[nodiscard]] bool contains_exact(u32 instance, std::span<const u8> spelling) const noexcept {
+-        if (!slot_ || slot_->module != instance || spelling.size() != slot_->name.size()) return false;
++        if (!slot_ || slot_->module != instance || spelling.size() != slot_->name.size() || !live(*slot_)) return false;
+         for (std::size_t i = 0; i != spelling.size(); ++i)
+@@ -147,4 +153,5 @@
+     [[nodiscard]] Commit commit(Pending&& token) noexcept {
+         if (token.issuer_ != this) return Refusal::invalid_pending;
++        if (!live(token.data_)) return Refusal::foreign_universe;
+         slot_.emplace(token.data_);
+         token.issuer_ = nullptr;

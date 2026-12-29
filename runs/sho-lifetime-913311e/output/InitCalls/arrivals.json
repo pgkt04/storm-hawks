@@ -1,0 +1,354 @@
+{
+  "scope": "Raw address literals and ALL W16-listed CALL fallthroughs strictly after size PUSH start through ADD ESP,4 inclusive. No indirect, callback or provenance grant.",
+  "protected_bytes": 108,
+  "literal_file_matches": [
+    {
+      "caller": "0x895424",
+      "referenced_byte": "0x895424",
+      "raw_file_offset": "0x79398",
+      "section": ".text",
+      "va": "0x479398",
+      "overlapping_rows": [
+        "0x479396",
+        "0x47939a"
+      ]
+    },
+    {
+      "caller": "0x895424",
+      "referenced_byte": "0x895424",
+      "raw_file_offset": "0x7aeb5",
+      "section": ".text",
+      "va": "0x47aeb5",
+      "overlapping_rows": [
+        "0x47aeb3",
+        "0x47aeb7"
+      ]
+    }
+  ],
+  "overlapping_evidence": {
+    "0x479396": {
+      "owner": "0x478fd0",
+      "kind": "native",
+      "bytes": "8b442454",
+      "ir": [
+        4690838,
+        4,
+        "MOV",
+        [
+          [
+            "INT_ADD",
+            [
+              "unique",
+              30208,
+              4
+            ],
+            [
+              [
+                "const",
+                84,
+                4
+              ],
+              [
+                "register",
+                16,
+                4
+              ]
+            ]
+          ],
+          [
+            "LOAD",
+            [
+              "unique",
+              94720,
+              4
+            ],
+            [
+              [
+                "space",
+                "ram",
+                0
+              ],
+              [
+                "unique",
+                30208,
+                4
+              ]
+            ]
+          ],
+          [
+            "COPY",
+            [
+              "register",
+              0,
+              4
+            ],
+            [
+              [
+                "unique",
+                94720,
+                4
+              ]
+            ]
+          ]
+        ]
+      ],
+      "selector_widths": [
+        4
+      ]
+    },
+    "0x47939a": {
+      "owner": "0x478fd0",
+      "kind": "native",
+      "bytes": "8900",
+      "ir": [
+        4690842,
+        2,
+        "MOV",
+        [
+          [
+            "COPY",
+            [
+              "unique",
+              41728,
+              4
+            ],
+            [
+              [
+                "register",
+                0,
+                4
+              ]
+            ]
+          ],
+          [
+            "STORE",
+            null,
+            [
+              [
+                "space",
+                "ram",
+                0
+              ],
+              [
+                "register",
+                0,
+                4
+              ],
+              [
+                "unique",
+                41728,
+                4
+              ]
+            ]
+          ]
+        ]
+      ],
+      "selector_widths": [
+        4
+      ]
+    },
+    "0x47aeb3": {
+      "owner": "0x47adf0",
+      "kind": "native",
+      "bytes": "8b442454",
+      "ir": [
+        4697779,
+        4,
+        "MOV",
+        [
+          [
+            "INT_ADD",
+            [
+              "unique",
+              30208,
+              4
+            ],
+            [
+              [
+                "const",
+                84,
+                4
+              ],
+              [
+                "register",
+                16,
+                4
+              ]
+            ]
+          ],
+          [
+            "LOAD",
+            [
+              "unique",
+              94720,
+              4
+            ],
+            [
+              [
+                "space",
+                "ram",
+                0
+              ],
+              [
+                "unique",
+                30208,
+                4
+              ]
+            ]
+          ],
+          [
+            "COPY",
+            [
+              "register",
+              0,
+              4
+            ],
+            [
+              [
+                "unique",
+                94720,
+                4
+              ]
+            ]
+          ]
+        ]
+      ],
+      "selector_widths": [
+        4
+      ]
+    },
+    "0x47aeb7": {
+      "owner": "0x47adf0",
+      "kind": "native",
+      "bytes": "8900",
+      "ir": [
+        4697783,
+        2,
+        "MOV",
+        [
+          [
+            "COPY",
+            [
+              "unique",
+              41728,
+              4
+            ],
+            [
+              [
+                "register",
+                0,
+                4
+              ]
+            ]
+          ],
+          [
+            "STORE",
+            null,
+            [
+              [
+                "space",
+                "ram",
+                0
+              ],
+              [
+                "register",
+                0,
+                4
+              ],
+              [
+                "unique",
+                41728,
+                4
+              ]
+            ]
+          ]
+        ]
+      ],
+      "selector_widths": [
+        4
+      ]
+    }
+  },
+  "listed_implied_call_resumes": [
+    {
+      "caller": "0x891d14",
+      "source": "0x891d14",
+      "return_word": "0x891d19",
+      "target": "0x694fd8",
+      "kind": "stop",
+      "reason": "call-thunk"
+    },
+    {
+      "caller": "0x893d7d",
+      "source": "0x893d7d",
+      "return_word": "0x893d82",
+      "target": "0x694fd8",
+      "kind": "stop",
+      "reason": "call-thunk"
+    },
+    {
+      "caller": "0x8951a3",
+      "source": "0x8951a3",
+      "return_word": "0x8951a8",
+      "target": "0x694fd8",
+      "kind": "stop",
+      "reason": "call-thunk"
+    },
+    {
+      "caller": "0x895424",
+      "source": "0x895424",
+      "return_word": "0x895429",
+      "target": "0x694fd8",
+      "kind": "stop",
+      "reason": "call-thunk"
+    },
+    {
+      "caller": "0x896a6d",
+      "source": "0x896a6d",
+      "return_word": "0x896a72",
+      "target": "0x694fd8",
+      "kind": "stop",
+      "reason": "call-thunk"
+    },
+    {
+      "caller": "0x896fa5",
+      "source": "0x896fa5",
+      "return_word": "0x896faa",
+      "target": "0x694fd8",
+      "kind": "stop",
+      "reason": "call-thunk"
+    },
+    {
+      "caller": "0x897a23",
+      "source": "0x897a23",
+      "return_word": "0x897a28",
+      "target": "0x694fd8",
+      "kind": "stop",
+      "reason": "call-thunk"
+    },
+    {
+      "caller": "0x898ce2",
+      "source": "0x898ce2",
+      "return_word": "0x898ce7",
+      "target": "0x694fd8",
+      "kind": "stop",
+      "reason": "call-thunk"
+    },
+    {
+      "caller": "0x898d22",
+      "source": "0x898d22",
+      "return_word": "0x898d27",
+      "target": "0x694fd8",
+      "kind": "stop",
+      "reason": "call-thunk"
+    },
+    {
+      "caller": "0x89b292",
+      "source": "0x89b292",
+      "return_word": "0x89b297",
+      "target": "0x694fd8",
+      "kind": "stop",
+      "reason": "call-thunk"
+    }
+  ]
+}

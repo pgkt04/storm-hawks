@@ -1,0 +1,2522 @@
+{
+  "cached_fmod": {
+    "flat_import_modules": [
+      "ADVAPI32.dll",
+      "KERNEL32.DLL",
+      "MSACM32.dll",
+      "MSVCRT.dll",
+      "USER32.dll",
+      "WINMM.dll",
+      "WSOCK32.dll",
+      "ole32.dll"
+    ],
+    "path": "runs/inspection/fmodex/image.bin",
+    "sha256": "c159b46f7bee75594f6a8c2980c79c866103815f4e59a2475b117ebf8da04a15",
+    "umbra_substring_hits": []
+  },
+  "client_token": {
+    "file_offset": "0x4c358c",
+    "next_import": [
+      "MSVCP80.dll",
+      "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+    ],
+    "next_import_call_va": "0x5b5b93",
+    "preferred_va": "0x8c358c",
+    "push_sites": [
+      "0x5b5b86"
+    ],
+    "token": "PenumbraSize"
+  },
+  "packaged_images": [
+    {
+      "delay_descriptors": [],
+      "descriptors": [
+        {
+          "descriptor_rva": "0x1bdb0",
+          "dll": "WINMM.dll",
+          "iat_rva": "0x1b0ac",
+          "lookup_rva": "0x1bec0"
+        },
+        {
+          "descriptor_rva": "0x1bdc4",
+          "dll": "fmodex.dll",
+          "iat_rva": "0x1b0b4",
+          "lookup_rva": "0x1bec8"
+        },
+        {
+          "descriptor_rva": "0x1bdd8",
+          "dll": "MSVCRT.dll",
+          "iat_rva": "0x1b060",
+          "lookup_rva": "0x1be74"
+        },
+        {
+          "descriptor_rva": "0x1bdec",
+          "dll": "KERNEL32.dll",
+          "iat_rva": "0x1b000",
+          "lookup_rva": "0x1be14"
+        }
+      ],
+      "path": "Storm Hawks Sky Race/dev/game/fmod_event.dll",
+      "sha256": "8ce7f1ed5a0dfadbfabeff7827210a6200e597dc41672456a5c0246bba95c1c5",
+      "umbra_substring_hits": []
+    },
+    {
+      "delay_descriptors": [],
+      "descriptors": [
+        {
+          "descriptor_rva": "0x1933c8",
+          "dll": "KERNEL32.DLL",
+          "iat_rva": "0x19347c",
+          "lookup_rva": "0x19347c"
+        },
+        {
+          "descriptor_rva": "0x1933dc",
+          "dll": "ADVAPI32.dll",
+          "iat_rva": "0x19348c",
+          "lookup_rva": "0x19348c"
+        },
+        {
+          "descriptor_rva": "0x1933f0",
+          "dll": "MSACM32.dll",
+          "iat_rva": "0x193494",
+          "lookup_rva": "0x193494"
+        },
+        {
+          "descriptor_rva": "0x193404",
+          "dll": "MSVCRT.dll",
+          "iat_rva": "0x19349c",
+          "lookup_rva": "0x19349c"
+        },
+        {
+          "descriptor_rva": "0x193418",
+          "dll": "ole32.dll",
+          "iat_rva": "0x1934a4",
+          "lookup_rva": "0x1934a4"
+        },
+        {
+          "descriptor_rva": "0x19342c",
+          "dll": "USER32.dll",
+          "iat_rva": "0x1934ac",
+          "lookup_rva": "0x1934ac"
+        },
+        {
+          "descriptor_rva": "0x193440",
+          "dll": "WINMM.dll",
+          "iat_rva": "0x1934b4",
+          "lookup_rva": "0x1934b4"
+        },
+        {
+          "descriptor_rva": "0x193454",
+          "dll": "WSOCK32.dll",
+          "iat_rva": "0x1934bc",
+          "lookup_rva": "0x1934bc"
+        }
+      ],
+      "path": "Storm Hawks Sky Race/dev/game/fmodex.dll",
+      "sha256": "a63a5d0351bdd626b4c5d4951de39a8d91020b4bef75003d75b412c972c2da53",
+      "umbra_substring_hits": []
+    },
+    {
+      "delay_descriptors": [],
+      "descriptors": [
+        {
+          "descriptor_rva": "0xc97ac",
+          "dll": "WSOCK32.dll",
+          "iat_rva": "0xa4208",
+          "lookup_rva": "0xc9a40"
+        },
+        {
+          "descriptor_rva": "0xc97c0",
+          "dll": "GDI32.dll",
+          "iat_rva": "0xa4010",
+          "lookup_rva": "0xc9848"
+        },
+        {
+          "descriptor_rva": "0xc97d4",
+          "dll": "ADVAPI32.dll",
+          "iat_rva": "0xa4000",
+          "lookup_rva": "0xc9838"
+        },
+        {
+          "descriptor_rva": "0xc97e8",
+          "dll": "USER32.dll",
+          "iat_rva": "0xa41f4",
+          "lookup_rva": "0xc9a2c"
+        },
+        {
+          "descriptor_rva": "0xc97fc",
+          "dll": "MSVCR80.dll",
+          "iat_rva": "0xa40c0",
+          "lookup_rva": "0xc98f8"
+        },
+        {
+          "descriptor_rva": "0xc9810",
+          "dll": "KERNEL32.dll",
+          "iat_rva": "0xa403c",
+          "lookup_rva": "0xc9874"
+        }
+      ],
+      "path": "Storm Hawks Sky Race/dev/game/libeay32.dll",
+      "sha256": "ec2f01cf600849e6519bf25756e5aa5370ee720a4849374193cc631583a50dba",
+      "umbra_substring_hits": []
+    },
+    {
+      "delay_descriptors": [],
+      "descriptors": [
+        {
+          "descriptor_rva": "0x606d08",
+          "dll": "WINMM.dll",
+          "iat_rva": "0x4a48d8",
+          "lookup_rva": "0x607720"
+        },
+        {
+          "descriptor_rva": "0x606d1c",
+          "dll": "USER32.dll",
+          "iat_rva": "0x4a4844",
+          "lookup_rva": "0x60768c"
+        },
+        {
+          "descriptor_rva": "0x606d30",
+          "dll": "MSVCP80.dll",
+          "iat_rva": "0x4a423c",
+          "lookup_rva": "0x607084"
+        },
+        {
+          "descriptor_rva": "0x606d44",
+          "dll": "MSVCR80.dll",
+          "iat_rva": "0x4a44c4",
+          "lookup_rva": "0x60730c"
+        },
+        {
+          "descriptor_rva": "0x606d58",
+          "dll": "WS2_32.dll",
+          "iat_rva": "0x4a48e8",
+          "lookup_rva": "0x607730"
+        },
+        {
+          "descriptor_rva": "0x606d6c",
+          "dll": "ole32.dll",
+          "iat_rva": "0x4a4a40",
+          "lookup_rva": "0x607888"
+        },
+        {
+          "descriptor_rva": "0x606d80",
+          "dll": "DINPUT8.dll",
+          "iat_rva": "0x4a4044",
+          "lookup_rva": "0x606e8c"
+        },
+        {
+          "descriptor_rva": "0x606d94",
+          "dll": "d3dx9_36.dll",
+          "iat_rva": "0x4a4954",
+          "lookup_rva": "0x60779c"
+        },
+        {
+          "descriptor_rva": "0x606da8",
+          "dll": "d3d9.dll",
+          "iat_rva": "0x4a494c",
+          "lookup_rva": "0x607794"
+        },
+        {
+          "descriptor_rva": "0x606dbc",
+          "dll": "SHLWAPI.dll",
+          "iat_rva": "0x4a4838",
+          "lookup_rva": "0x607680"
+        },
+        {
+          "descriptor_rva": "0x606dd0",
+          "dll": "LIBEAY32.dll",
+          "iat_rva": "0x4a41f4",
+          "lookup_rva": "0x60703c"
+        },
+        {
+          "descriptor_rva": "0x606de4",
+          "dll": "KERNEL32.dll",
+          "iat_rva": "0x4a404c",
+          "lookup_rva": "0x606e94"
+        },
+        {
+          "descriptor_rva": "0x606df8",
+          "dll": "fmod_event.dll",
+          "iat_rva": "0x4a49f4",
+          "lookup_rva": "0x60783c"
+        },
+        {
+          "descriptor_rva": "0x606e0c",
+          "dll": "ADVAPI32.dll",
+          "iat_rva": "0x4a4000",
+          "lookup_rva": "0x606e48"
+        },
+        {
+          "descriptor_rva": "0x606e20",
+          "dll": "SHELL32.dll",
+          "iat_rva": "0x4a482c",
+          "lookup_rva": "0x607674"
+        }
+      ],
+      "path": "Storm Hawks Sky Race/dev/game/sho.exe",
+      "sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+      "umbra_substring_hits": [
+        {
+          "encoding": "ascii",
+          "match_offset": "0x4c358f",
+          "token": "PenumbraSize",
+          "token_offset": "0x4c358c",
+          "token_va": "0x8c358c"
+        }
+      ]
+    },
+    {
+      "delay_descriptors": [],
+      "descriptors": [
+        {
+          "descriptor_rva": "0x2884c",
+          "dll": "LIBEAY32.dll",
+          "iat_rva": "0x23044",
+          "lookup_rva": "0x288e0"
+        },
+        {
+          "descriptor_rva": "0x28860",
+          "dll": "MSVCR80.dll",
+          "iat_rva": "0x23434",
+          "lookup_rva": "0x28cd0"
+        },
+        {
+          "descriptor_rva": "0x28874",
+          "dll": "KERNEL32.dll",
+          "iat_rva": "0x23000",
+          "lookup_rva": "0x2889c"
+        }
+      ],
+      "path": "Storm Hawks Sky Race/dev/game/ssleay32.dll",
+      "sha256": "f93b383ae5009f42203a89d4f50065f492c512e5db92672896c1565846f8f7fa",
+      "umbra_substring_hits": []
+    },
+    {
+      "delay_descriptors": [],
+      "descriptors": [
+        {
+          "descriptor_rva": "0xd6428",
+          "dll": "KERNEL32.DLL",
+          "iat_rva": "0xd6450",
+          "lookup_rva": "0xd6450"
+        }
+      ],
+      "literal_scope": "self excluded",
+      "path": "Storm Hawks Sky Race/dev/game/umbra.dll",
+      "sha256": "346de4fb3a50ca53c496a912c31593097c62da181d79f25fd7daa93a1ad73937"
+    },
+    {
+      "delay_descriptors": [],
+      "descriptors": [
+        {
+          "descriptor_rva": "0xc750",
+          "dll": "KERNEL32.dll",
+          "iat_rva": "0xc048",
+          "lookup_rva": "0xc838"
+        },
+        {
+          "descriptor_rva": "0xc764",
+          "dll": "USER32.dll",
+          "iat_rva": "0xc18c",
+          "lookup_rva": "0xc97c"
+        },
+        {
+          "descriptor_rva": "0xc778",
+          "dll": "GDI32.dll",
+          "iat_rva": "0xc030",
+          "lookup_rva": "0xc820"
+        },
+        {
+          "descriptor_rva": "0xc78c",
+          "dll": "ADVAPI32.dll",
+          "iat_rva": "0xc000",
+          "lookup_rva": "0xc7f0"
+        },
+        {
+          "descriptor_rva": "0xc7a0",
+          "dll": "SHELL32.dll",
+          "iat_rva": "0xc178",
+          "lookup_rva": "0xc968"
+        },
+        {
+          "descriptor_rva": "0xc7b4",
+          "dll": "ole32.dll",
+          "iat_rva": "0xc1f4",
+          "lookup_rva": "0xc9e4"
+        },
+        {
+          "descriptor_rva": "0xc7c8",
+          "dll": "COMCTL32.dll",
+          "iat_rva": "0xc028",
+          "lookup_rva": "0xc818"
+        }
+      ],
+      "path": "Storm Hawks Sky Race/Uninstal.exe",
+      "sha256": "f20c5f83053197db7e8cac57f6730f5e85ee812f04587afb1a3252bb79ff4f49",
+      "umbra_substring_hits": [
+        {
+          "encoding": "ascii",
+          "match_offset": "0x29508",
+          "token": "umbra.dll",
+          "token_offset": "0x29508",
+          "token_va": null
+        }
+      ]
+    },
+    {
+      "delay_descriptors": [],
+      "descriptors": [
+        {
+          "descriptor_rva": "0xc588",
+          "dll": "KERNEL32.dll",
+          "iat_rva": "0xc000",
+          "lookup_rva": "0xc5b0"
+        }
+      ],
+      "path": "Storm Hawks Sky Race/updater/tools/CHGSTR.EXE",
+      "sha256": "3f204fab6caf575247aa2c6ee9760674fa058c720bcbdba5f4a9027f70dc97c6",
+      "umbra_substring_hits": []
+    },
+    {
+      "delay_descriptors": [],
+      "descriptors": [
+        {
+          "descriptor_rva": "0xf000",
+          "dll": "libintl3.dll",
+          "iat_rva": "0xf250",
+          "lookup_rva": "0xf07c"
+        },
+        {
+          "descriptor_rva": "0xf014",
+          "dll": "KERNEL32.dll",
+          "iat_rva": "0xf270",
+          "lookup_rva": "0xf09c"
+        },
+        {
+          "descriptor_rva": "0xf028",
+          "dll": "msvcrt.dll",
+          "iat_rva": "0xf300",
+          "lookup_rva": "0xf12c"
+        },
+        {
+          "descriptor_rva": "0xf03c",
+          "dll": "msvcrt.dll",
+          "iat_rva": "0xf32c",
+          "lookup_rva": "0xf158"
+        },
+        {
+          "descriptor_rva": "0xf050",
+          "dll": "OLE32.dll",
+          "iat_rva": "0xf410",
+          "lookup_rva": "0xf23c"
+        }
+      ],
+      "path": "Storm Hawks Sky Race/updater/tools/cmp.exe",
+      "sha256": "ae1e0741de0f463bfaf8c4aaaa7e39af6ca9ba7a24678fb71db9c7dd8941e909",
+      "umbra_substring_hits": []
+    },
+    {
+      "delay_descriptors": [],
+      "descriptors": [
+        {
+          "descriptor_rva": "0x26000",
+          "dll": "libintl3.dll",
+          "iat_rva": "0x262ec",
+          "lookup_rva": "0x26090"
+        },
+        {
+          "descriptor_rva": "0x26014",
+          "dll": "KERNEL32.dll",
+          "iat_rva": "0x26310",
+          "lookup_rva": "0x260b4"
+        },
+        {
+          "descriptor_rva": "0x26028",
+          "dll": "msvcrt.dll",
+          "iat_rva": "0x263ac",
+          "lookup_rva": "0x26150"
+        },
+        {
+          "descriptor_rva": "0x2603c",
+          "dll": "MSVCP60.DLL",
+          "iat_rva": "0x263e4",
+          "lookup_rva": "0x26188"
+        },
+        {
+          "descriptor_rva": "0x26050",
+          "dll": "msvcrt.dll",
+          "iat_rva": "0x263fc",
+          "lookup_rva": "0x261a0"
+        },
+        {
+          "descriptor_rva": "0x26064",
+          "dll": "OLE32.dll",
+          "iat_rva": "0x26534",
+          "lookup_rva": "0x262d8"
+        }
+      ],
+      "path": "Storm Hawks Sky Race/updater/tools/diff.exe",
+      "sha256": "f449ce40db50dd35c45c3dfa54bc79b6a3a4d9dc5ab0ff4d0fe91a4c9fefa310",
+      "umbra_substring_hits": []
+    },
+    {
+      "delay_descriptors": [],
+      "descriptors": [
+        {
+          "descriptor_rva": "0x10000",
+          "dll": "libintl3.dll",
+          "iat_rva": "0x10248",
+          "lookup_rva": "0x1007c"
+        },
+        {
+          "descriptor_rva": "0x10014",
+          "dll": "KERNEL32.dll",
+          "iat_rva": "0x10268",
+          "lookup_rva": "0x1009c"
+        },
+        {
+          "descriptor_rva": "0x10028",
+          "dll": "msvcrt.dll",
+          "iat_rva": "0x102fc",
+          "lookup_rva": "0x10130"
+        },
+        {
+          "descriptor_rva": "0x1003c",
+          "dll": "msvcrt.dll",
+          "iat_rva": "0x10320",
+          "lookup_rva": "0x10154"
+        },
+        {
+          "descriptor_rva": "0x10050",
+          "dll": "OLE32.dll",
+          "iat_rva": "0x10400",
+          "lookup_rva": "0x10234"
+        }
+      ],
+      "path": "Storm Hawks Sky Race/updater/tools/diff3.exe",
+      "sha256": "d770ac96fa4fabc42a2da04f897febf07c6794e4a6d5e4c1b64f23b039916cf8",
+      "umbra_substring_hits": []
+    },
+    {
+      "delay_descriptors": [],
+      "descriptors": [
+        {
+          "descriptor_rva": "0xdd000",
+          "dll": "KERNEL32.dll",
+          "iat_rva": "0xdd0bc",
+          "lookup_rva": "0xdd054"
+        },
+        {
+          "descriptor_rva": "0xdd014",
+          "dll": "msvcrt.dll",
+          "iat_rva": "0xdd0d8",
+          "lookup_rva": "0xdd070"
+        },
+        {
+          "descriptor_rva": "0xdd028",
+          "dll": "msvcrt.dll",
+          "iat_rva": "0xdd0e4",
+          "lookup_rva": "0xdd07c"
+        }
+      ],
+      "path": "Storm Hawks Sky Race/updater/tools/libiconv2.dll",
+      "sha256": "3ec2d1a924ef6f19f2db45e48b9cf4b74a904af5720100e3da02182eee3bcf02",
+      "umbra_substring_hits": []
+    },
+    {
+      "delay_descriptors": [],
+      "descriptors": [
+        {
+          "descriptor_rva": "0x1a000",
+          "dll": "libiconv2.dll",
+          "iat_rva": "0x1a2a0",
+          "lookup_rva": "0x1a090"
+        },
+        {
+          "descriptor_rva": "0x1a014",
+          "dll": "ADVAPI32.DLL",
+          "iat_rva": "0x1a2b8",
+          "lookup_rva": "0x1a0a8"
+        },
+        {
+          "descriptor_rva": "0x1a028",
+          "dll": "KERNEL32.dll",
+          "iat_rva": "0x1a2cc",
+          "lookup_rva": "0x1a0bc"
+        },
+        {
+          "descriptor_rva": "0x1a03c",
+          "dll": "msvcrt.dll",
+          "iat_rva": "0x1a388",
+          "lookup_rva": "0x1a178"
+        },
+        {
+          "descriptor_rva": "0x1a050",
+          "dll": "msvcrt.dll",
+          "iat_rva": "0x1a3ac",
+          "lookup_rva": "0x1a19c"
+        },
+        {
+          "descriptor_rva": "0x1a064",
+          "dll": "OLE32.dll",
+          "iat_rva": "0x1a49c",
+          "lookup_rva": "0x1a28c"
+        }
+      ],
+      "path": "Storm Hawks Sky Race/updater/tools/libintl3.dll",
+      "sha256": "f48ce1866602b114e653c876334b771107559acf1c685373d2305034613958f0",
+      "umbra_substring_hits": []
+    },
+    {
+      "delay_descriptors": [],
+      "descriptors": [
+        {
+          "descriptor_rva": "0x1d000",
+          "dll": "KERNEL32.dll",
+          "iat_rva": "0x1d1f8",
+          "lookup_rva": "0x1d068"
+        },
+        {
+          "descriptor_rva": "0x1d014",
+          "dll": "msvcrt.dll",
+          "iat_rva": "0x1d210",
+          "lookup_rva": "0x1d080"
+        },
+        {
+          "descriptor_rva": "0x1d028",
+          "dll": "MSVCP60.DLL",
+          "iat_rva": "0x1d258",
+          "lookup_rva": "0x1d0c8"
+        },
+        {
+          "descriptor_rva": "0x1d03c",
+          "dll": "msvcrt.dll",
+          "iat_rva": "0x1d264",
+          "lookup_rva": "0x1d0d4"
+        }
+      ],
+      "path": "Storm Hawks Sky Race/updater/tools/patch.exe",
+      "sha256": "efc277fe48cadd8f5014d499f2b9484f668bd917db47a699baace407f0a52f13",
+      "umbra_substring_hits": []
+    },
+    {
+      "delay_descriptors": [],
+      "descriptors": [
+        {
+          "descriptor_rva": "0x3870",
+          "dll": "WINMM.dll",
+          "iat_rva": "0x328c",
+          "lookup_rva": "0x3bb0"
+        },
+        {
+          "descriptor_rva": "0x3884",
+          "dll": "MFC42.DLL",
+          "iat_rva": "0x303c",
+          "lookup_rva": "0x3960"
+        },
+        {
+          "descriptor_rva": "0x3898",
+          "dll": "MSVCRT.dll",
+          "iat_rva": "0x31ec",
+          "lookup_rva": "0x3b10"
+        },
+        {
+          "descriptor_rva": "0x38ac",
+          "dll": "KERNEL32.dll",
+          "iat_rva": "0x3000",
+          "lookup_rva": "0x3924"
+        },
+        {
+          "descriptor_rva": "0x38c0",
+          "dll": "USER32.dll",
+          "iat_rva": "0x3258",
+          "lookup_rva": "0x3b7c"
+        },
+        {
+          "descriptor_rva": "0x38d4",
+          "dll": "ole32.dll",
+          "iat_rva": "0x3294",
+          "lookup_rva": "0x3bb8"
+        },
+        {
+          "descriptor_rva": "0x38e8",
+          "dll": "OLEPRO32.DLL",
+          "iat_rva": "0x3250",
+          "lookup_rva": "0x3b74"
+        },
+        {
+          "descriptor_rva": "0x38fc",
+          "dll": "MSVCIRT.dll",
+          "iat_rva": "0x31a8",
+          "lookup_rva": "0x3acc"
+        }
+      ],
+      "path": "Storm Hawks Sky Race/updater/tools/ShoUpdater.exe",
+      "sha256": "66bd4f46445f3f1595d4c86ef24d02227f471e1c6de4b69ab174f672cfe4e770",
+      "umbra_substring_hits": []
+    },
+    {
+      "delay_descriptors": [],
+      "descriptors": [
+        {
+          "descriptor_rva": "0x3a000",
+          "dll": "ADVAPI32.DLL",
+          "iat_rva": "0x3a360",
+          "lookup_rva": "0x3a090"
+        },
+        {
+          "descriptor_rva": "0x3a014",
+          "dll": "KERNEL32.dll",
+          "iat_rva": "0x3a3ac",
+          "lookup_rva": "0x3a0dc"
+        },
+        {
+          "descriptor_rva": "0x3a028",
+          "dll": "msvcrt.dll",
+          "iat_rva": "0x3a4c8",
+          "lookup_rva": "0x3a1f8"
+        },
+        {
+          "descriptor_rva": "0x3a03c",
+          "dll": "msvcrt.dll",
+          "iat_rva": "0x3a504",
+          "lookup_rva": "0x3a234"
+        },
+        {
+          "descriptor_rva": "0x3a050",
+          "dll": "OLE32.dll",
+          "iat_rva": "0x3a60c",
+          "lookup_rva": "0x3a33c"
+        },
+        {
+          "descriptor_rva": "0x3a064",
+          "dll": "USER32.dll",
+          "iat_rva": "0x3a620",
+          "lookup_rva": "0x3a350"
+        }
+      ],
+      "path": "Storm Hawks Sky Race/updater/tools/unzip.exe",
+      "sha256": "81046f943d26501561612a629d8be95af254bc161011ba8a62d25c34c16d6d2a",
+      "umbra_substring_hits": []
+    },
+    {
+      "delay_descriptors": [],
+      "descriptors": [
+        {
+          "descriptor_rva": "0x28000",
+          "dll": "ADVAPI32.DLL",
+          "iat_rva": "0x2832c",
+          "lookup_rva": "0x28090"
+        },
+        {
+          "descriptor_rva": "0x28014",
+          "dll": "KERNEL32.dll",
+          "iat_rva": "0x28378",
+          "lookup_rva": "0x280dc"
+        },
+        {
+          "descriptor_rva": "0x28028",
+          "dll": "msvcrt.dll",
+          "iat_rva": "0x28488",
+          "lookup_rva": "0x281ec"
+        },
+        {
+          "descriptor_rva": "0x2803c",
+          "dll": "msvcrt.dll",
+          "iat_rva": "0x284c4",
+          "lookup_rva": "0x28228"
+        },
+        {
+          "descriptor_rva": "0x28050",
+          "dll": "OLE32.dll",
+          "iat_rva": "0x285a4",
+          "lookup_rva": "0x28308"
+        },
+        {
+          "descriptor_rva": "0x28064",
+          "dll": "USER32.dll",
+          "iat_rva": "0x285b8",
+          "lookup_rva": "0x2831c"
+        }
+      ],
+      "path": "Storm Hawks Sky Race/updater/tools/unzip32.dll",
+      "sha256": "6e6054d81bafc806c5b4eafe38d7d767a64097c1ff25b92515d0c55f01f6ef7e",
+      "umbra_substring_hits": []
+    },
+    {
+      "delay_descriptors": [],
+      "descriptors": [
+        {
+          "descriptor_rva": "0x49000",
+          "dll": "libintl3.dll",
+          "iat_rva": "0x493dc",
+          "lookup_rva": "0x490a4"
+        },
+        {
+          "descriptor_rva": "0x49014",
+          "dll": "ADVAPI32.DLL",
+          "iat_rva": "0x49400",
+          "lookup_rva": "0x490c8"
+        },
+        {
+          "descriptor_rva": "0x49028",
+          "dll": "KERNEL32.dll",
+          "iat_rva": "0x49414",
+          "lookup_rva": "0x490dc"
+        },
+        {
+          "descriptor_rva": "0x4903c",
+          "dll": "msvcrt.dll",
+          "iat_rva": "0x49530",
+          "lookup_rva": "0x491f8"
+        },
+        {
+          "descriptor_rva": "0x49050",
+          "dll": "msvcrt.dll",
+          "iat_rva": "0x4955c",
+          "lookup_rva": "0x49224"
+        },
+        {
+          "descriptor_rva": "0x49064",
+          "dll": "OLE32.dll",
+          "iat_rva": "0x496a4",
+          "lookup_rva": "0x4936c"
+        },
+        {
+          "descriptor_rva": "0x49078",
+          "dll": "WSOCK32.DLL",
+          "iat_rva": "0x496b8",
+          "lookup_rva": "0x49380"
+        }
+      ],
+      "path": "Storm Hawks Sky Race/updater/tools/wget.exe",
+      "sha256": "c0d3db1f02072539ae66425693004bd263769b1348682f85ddf788adc0ff7b79",
+      "umbra_substring_hits": []
+    },
+    {
+      "delay_descriptors": [],
+      "descriptors": [
+        {
+          "descriptor_rva": "0x6c000",
+          "dll": "ADVAPI32.DLL",
+          "iat_rva": "0x6c314",
+          "lookup_rva": "0x6c07c"
+        },
+        {
+          "descriptor_rva": "0x6c014",
+          "dll": "KERNEL32.dll",
+          "iat_rva": "0x6c33c",
+          "lookup_rva": "0x6c0a4"
+        },
+        {
+          "descriptor_rva": "0x6c028",
+          "dll": "msvcrt.dll",
+          "iat_rva": "0x6c444",
+          "lookup_rva": "0x6c1ac"
+        },
+        {
+          "descriptor_rva": "0x6c03c",
+          "dll": "msvcrt.dll",
+          "iat_rva": "0x6c47c",
+          "lookup_rva": "0x6c1e4"
+        },
+        {
+          "descriptor_rva": "0x6c050",
+          "dll": "OLE32.dll",
+          "iat_rva": "0x6c598",
+          "lookup_rva": "0x6c300"
+        }
+      ],
+      "path": "Storm Hawks Sky Race/updater/tools/zip.exe",
+      "sha256": "6db90f68eeef2f10af54fc7da82d18473aa526397489052278d9fd491d167e5c",
+      "umbra_substring_hits": []
+    },
+    {
+      "delay_descriptors": [],
+      "descriptors": [
+        {
+          "descriptor_rva": "0x6f000",
+          "dll": "ADVAPI32.DLL",
+          "iat_rva": "0x6f31c",
+          "lookup_rva": "0x6f090"
+        },
+        {
+          "descriptor_rva": "0x6f014",
+          "dll": "KERNEL32.dll",
+          "iat_rva": "0x6f344",
+          "lookup_rva": "0x6f0b8"
+        },
+        {
+          "descriptor_rva": "0x6f028",
+          "dll": "msvcrt.dll",
+          "iat_rva": "0x6f454",
+          "lookup_rva": "0x6f1c8"
+        },
+        {
+          "descriptor_rva": "0x6f03c",
+          "dll": "msvcrt.dll",
+          "iat_rva": "0x6f48c",
+          "lookup_rva": "0x6f200"
+        },
+        {
+          "descriptor_rva": "0x6f050",
+          "dll": "OLE32.dll",
+          "iat_rva": "0x6f584",
+          "lookup_rva": "0x6f2f8"
+        },
+        {
+          "descriptor_rva": "0x6f064",
+          "dll": "USER32.dll",
+          "iat_rva": "0x6f598",
+          "lookup_rva": "0x6f30c"
+        }
+      ],
+      "path": "Storm Hawks Sky Race/updater/tools/zip32.dll",
+      "sha256": "f3eb055a843e5ae1000a951c9c0a3f0204437a64eaf12fc69acac5830345db4a",
+      "umbra_substring_hits": []
+    }
+  ],
+  "revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+  "runtime_local_edges": {
+    "fmod_event.dll": [
+      "fmodex.dll"
+    ],
+    "fmodex.dll": [],
+    "libeay32.dll": [],
+    "sho.exe": [
+      "fmod_event.dll",
+      "libeay32.dll"
+    ],
+    "ssleay32.dll": [
+      "libeay32.dll"
+    ],
+    "umbra.dll": []
+  },
+  "runtime_static_closure": [
+    "fmod_event.dll",
+    "fmodex.dll",
+    "libeay32.dll",
+    "sho.exe"
+  ],
+  "umbra": {
+    "base": "0x10001000",
+    "entry_preferred_va": "0x100d56b0",
+    "exports": [
+      {
+        "forwarder": null,
+        "names": [
+          "??0Commander@Umbra@@IAE@XZ"
+        ],
+        "ordinal": 1,
+        "preferred_va": "0x1003b020"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "??0Frustum@Umbra@@QAE@XZ"
+        ],
+        "ordinal": 2,
+        "preferred_va": "0x10039d30"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "??0Services@LibraryDefs@Umbra@@QAE@XZ"
+        ],
+        "ordinal": 3,
+        "preferred_va": "0x1001aed0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "??0Tile@Umbra@@QAE@HHHH@Z"
+        ],
+        "ordinal": 4,
+        "preferred_va": "0x10001000"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "??0Tile@Umbra@@QAE@XZ"
+        ],
+        "ordinal": 5,
+        "preferred_va": "0x10039d50"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "??1Camera@Umbra@@MAE@XZ"
+        ],
+        "ordinal": 6,
+        "preferred_va": "0x1003d8a0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "??1Commander@Umbra@@UAE@XZ"
+        ],
+        "ordinal": 7,
+        "preferred_va": "0x1003b880"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "??1Services@LibraryDefs@Umbra@@UAE@XZ"
+        ],
+        "ordinal": 8,
+        "preferred_va": "0x1001aee0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?addReference@ReferenceCount@Umbra@@QAEXXZ"
+        ],
+        "ordinal": 9,
+        "preferred_va": "0x1003c460"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?allocateMemory@Services@LibraryDefs@Umbra@@UAEPAXI@Z"
+        ],
+        "ordinal": 10,
+        "preferred_va": "0x1001af10"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?allocateQueryObject@Services@LibraryDefs@Umbra@@UAE_NH@Z"
+        ],
+        "ordinal": 11,
+        "preferred_va": "0x1001af30"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?autoRelease@ReferenceCount@Umbra@@QAEXXZ"
+        ],
+        "ordinal": 12,
+        "preferred_va": "0x1003c4d0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?checkConsistency@Library@Umbra@@SAXXZ"
+        ],
+        "ordinal": 13,
+        "preferred_va": "0x10038890"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?clearFlags@Library@Umbra@@SAXW4FlagType@LibraryDefs@2@I@Z"
+        ],
+        "ordinal": 14,
+        "preferred_va": "0x10038e60"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?command@Commander@Umbra@@UAEXW4Command@12@@Z"
+        ],
+        "ordinal": 15,
+        "preferred_va": "0x10039a80"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?create@Camera@Umbra@@SAPAV12@XZ"
+        ],
+        "ordinal": 16,
+        "preferred_va": "0x1003c8d0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?create@Cell@Umbra@@SAPAV12@XZ"
+        ],
+        "ordinal": 17,
+        "preferred_va": "0x1003ca00"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?create@MeshModel@Umbra@@SAPAV12@PBVVector3@2@PBVVector3i@2@HH_N@Z"
+        ],
+        "ordinal": 18,
+        "preferred_va": "0x1003cc20"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?create@OBBModel@Umbra@@SAPAV12@ABVMatrix4x4@2@@Z"
+        ],
+        "ordinal": 19,
+        "preferred_va": "0x1003cd90"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?create@OBBModel@Umbra@@SAPAV12@ABVVector3@2@0@Z"
+        ],
+        "ordinal": 20,
+        "preferred_va": "0x1003cf70"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?create@OBBModel@Umbra@@SAPAV12@PBVVector3@2@H@Z"
+        ],
+        "ordinal": 21,
+        "preferred_va": "0x1003ce70"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?create@Object@Umbra@@SAPAV12@PAVModel@2@@Z"
+        ],
+        "ordinal": 22,
+        "preferred_va": "0x1003d2f0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?create@PhysicalPortal@Umbra@@SAPAV12@PAVModel@2@PAVCell@2@@Z"
+        ],
+        "ordinal": 23,
+        "preferred_va": "0x1003d5d0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?create@RegionOfInfluence@Umbra@@SAPAV12@PAVModel@2@@Z"
+        ],
+        "ordinal": 24,
+        "preferred_va": "0x1003d4a0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?create@SphereModel@Umbra@@SAPAV12@ABVVector3@2@M@Z"
+        ],
+        "ordinal": 25,
+        "preferred_va": "0x1003d0f0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?create@SphereModel@Umbra@@SAPAV12@PBVVector3@2@H@Z"
+        ],
+        "ordinal": 26,
+        "preferred_va": "0x1003d1c0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?create@VirtualPortal@Umbra@@SAPAV12@PAVModel@2@PAVPhysicalPortal@2@@Z"
+        ],
+        "ordinal": 27,
+        "preferred_va": "0x1003d700"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?debugIsValidPointer@ReferenceCount@Umbra@@SA_NPBV12@@Z"
+        ],
+        "ordinal": 28,
+        "preferred_va": "0x1003c370"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?enterMutex@Services@LibraryDefs@Umbra@@UAEXXZ"
+        ],
+        "ordinal": 29,
+        "preferred_va": "0x1001afd0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?error@Services@LibraryDefs@Umbra@@UAEXPBD@Z"
+        ],
+        "ordinal": 30,
+        "preferred_va": "0x1001aef0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?exit@Library@Umbra@@SAXXZ"
+        ],
+        "ordinal": 31,
+        "preferred_va": "0x1003ae60"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getAABB@Model@Umbra@@QBEXAAVVector3@2@0@Z"
+        ],
+        "ordinal": 32,
+        "preferred_va": "0x10039650"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getAABB@Object@Umbra@@QBEXAAVVector3@2@0@Z"
+        ],
+        "ordinal": 33,
+        "preferred_va": "0x1003b730"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getBuffer@Commander@Umbra@@IBE?AW4BufferType@LibraryDefs@2@AAPBEAAH1@Z"
+        ],
+        "ordinal": 34,
+        "preferred_va": "0x10039c90"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getCameraToCellMatrix@Camera@Umbra@@QBEXAAVMatrix4x4@2@@Z"
+        ],
+        "ordinal": 35,
+        "preferred_va": "0x10039ec0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getCameraToCellMatrix@Camera@Umbra@@QBEXAAVMatrix4x4d@2@@Z"
+        ],
+        "ordinal": 36,
+        "preferred_va": "0x10039f60"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getCameraToWorldMatrix@Camera@Umbra@@QBEXAAVMatrix4x4@2@@Z"
+        ],
+        "ordinal": 37,
+        "preferred_va": "0x1003b150"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getCameraToWorldMatrix@Camera@Umbra@@QBEXAAVMatrix4x4d@2@@Z"
+        ],
+        "ordinal": 38,
+        "preferred_va": "0x1003b2f0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getCameraToWorldMatrix@Viewer@Commander@Umbra@@QBEXAAVMatrix4x4@3@@Z"
+        ],
+        "ordinal": 39,
+        "preferred_va": "0x1003ab30"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getCameraToWorldMatrix@Viewer@Commander@Umbra@@QBEXAAVMatrix4x4d@3@@Z"
+        ],
+        "ordinal": 40,
+        "preferred_va": "0x1003ac70"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getCell@Camera@Umbra@@QBEPAVCell@2@XZ"
+        ],
+        "ordinal": 41,
+        "preferred_va": "0x10038070"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getCell@Commander@Umbra@@IBEPAVCell@2@XZ"
+        ],
+        "ordinal": 42,
+        "preferred_va": "0x10039ce0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getCell@Object@Umbra@@QBEPAVCell@2@XZ"
+        ],
+        "ordinal": 43,
+        "preferred_va": "0x100390b0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getCellToCameraMatrix@Viewer@Commander@Umbra@@QBEXAAVMatrix4x4@3@@Z"
+        ],
+        "ordinal": 44,
+        "preferred_va": "0x1003a7e0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getCellToWorldMatrix@Cell@Umbra@@QBEXAAVMatrix4x4@2@@Z"
+        ],
+        "ordinal": 45,
+        "preferred_va": "0x1003a160"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getCellToWorldMatrix@Cell@Umbra@@QBEXAAVMatrix4x4d@2@@Z"
+        ],
+        "ordinal": 46,
+        "preferred_va": "0x1003a200"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getClipMask@Instance@Commander@Umbra@@QBEIXZ"
+        ],
+        "ordinal": 47,
+        "preferred_va": "0x1003baf0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getFlags@Library@Umbra@@SAIW4FlagType@LibraryDefs@2@@Z"
+        ],
+        "ordinal": 48,
+        "preferred_va": "0x10038d40"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getFrustum@Camera@Umbra@@QBEXAAUFrustum@2@@Z"
+        ],
+        "ordinal": 49,
+        "preferred_va": "0x10037f70"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getFrustum@Viewer@Commander@Umbra@@QBEXAAUFrustum@3@@Z"
+        ],
+        "ordinal": 50,
+        "preferred_va": "0x10038320"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getFrustumPlane@Viewer@Commander@Umbra@@QBEXHAAVVector4@3@@Z"
+        ],
+        "ordinal": 51,
+        "preferred_va": "0x10038440"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getFrustumPlaneCount@Viewer@Commander@Umbra@@QBEHXZ"
+        ],
+        "ordinal": 52,
+        "preferred_va": "0x10038410"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getHeight@Camera@Umbra@@QBEHXZ"
+        ],
+        "ordinal": 53,
+        "preferred_va": "0x10037b70"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getImportance@Instance@Commander@Umbra@@QBEMXZ"
+        ],
+        "ordinal": 54,
+        "preferred_va": "0x1003a880"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getImportanceDecay@PhysicalPortal@Umbra@@QBEMXZ"
+        ],
+        "ordinal": 55,
+        "preferred_va": "0x10039190"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getIndex@OcclusionQuery@Commander@Umbra@@QBEHXZ"
+        ],
+        "ordinal": 56,
+        "preferred_va": "0x10039ad0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getInfoString@Library@Umbra@@SAPBDW4InfoString@LibraryDefs@2@@Z"
+        ],
+        "ordinal": 57,
+        "preferred_va": "0x10038940"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getInstance@Commander@Umbra@@IBEPBVInstance@12@XZ"
+        ],
+        "ordinal": 58,
+        "preferred_va": "0x10039b80"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getLine2D@Commander@Umbra@@IBE?AW4LineType@LibraryDefs@2@AAVVector2@2@0AAVVector4@2@@Z"
+        ],
+        "ordinal": 59,
+        "preferred_va": "0x10039bd0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getLine3D@Commander@Umbra@@IBE?AW4LineType@LibraryDefs@2@AAVVector3@2@0AAVVector4@2@@Z"
+        ],
+        "ordinal": 60,
+        "preferred_va": "0x10039c30"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getName@ReferenceCount@Umbra@@QBEPBDXZ"
+        ],
+        "ordinal": 61,
+        "preferred_va": "0x1003c6d0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getOBB@Model@Umbra@@QBEXAAVMatrix4x4@2@@Z"
+        ],
+        "ordinal": 62,
+        "preferred_va": "0x10039740"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getOBB@Object@Umbra@@QBEXAAVMatrix4x4@2@@Z"
+        ],
+        "ordinal": 63,
+        "preferred_va": "0x1003be40"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getObject@Instance@Commander@Umbra@@QBEPAVObject@3@XZ"
+        ],
+        "ordinal": 64,
+        "preferred_va": "0x1003b960"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getObjectMinimumCoverage@Camera@Umbra@@QBEXAAM00@Z"
+        ],
+        "ordinal": 65,
+        "preferred_va": "0x10037ef0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getObjectToCameraMatrix@Instance@Commander@Umbra@@QBEXAAVMatrix4x4@3@@Z"
+        ],
+        "ordinal": 66,
+        "preferred_va": "0x1003c070"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getObjectToCameraMatrix@Instance@Commander@Umbra@@QBEXAAVMatrix4x4d@3@@Z"
+        ],
+        "ordinal": 67,
+        "preferred_va": "0x1003ba40"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getObjectToCellMatrix@Object@Umbra@@QBEXAAVMatrix4x4@2@@Z"
+        ],
+        "ordinal": 68,
+        "preferred_va": "0x1003b990"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getObjectToCellMatrix@Object@Umbra@@QBEXAAVMatrix4x4d@2@@Z"
+        ],
+        "ordinal": 69,
+        "preferred_va": "0x1003bfc0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getOcclusionQuery@Commander@Umbra@@IBEPAVOcclusionQuery@12@XZ"
+        ],
+        "ordinal": 70,
+        "preferred_va": "0x10039ab0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getPixelCenter@Camera@Umbra@@QBEXAAM0@Z"
+        ],
+        "ordinal": 71,
+        "preferred_va": "0x100377f0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getProjectionMatrix@Viewer@Commander@Umbra@@QBEXAAVMatrix4x4@3@W4Handedness@123@@Z"
+        ],
+        "ordinal": 72,
+        "preferred_va": "0x100380b0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getProjectionMatrix@Viewer@Commander@Umbra@@QBEXAAVMatrix4x4d@3@W4Handedness@123@@Z"
+        ],
+        "ordinal": 73,
+        "preferred_va": "0x100381f0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getProjectionSize@Instance@Commander@Umbra@@QBE_NAAUProjection@123@@Z"
+        ],
+        "ordinal": 74,
+        "preferred_va": "0x1003c140"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getProperties@Camera@Umbra@@QBEIXZ"
+        ],
+        "ordinal": 75,
+        "preferred_va": "0x10037c90"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getReferenceCount@ReferenceCount@Umbra@@QBEHXZ"
+        ],
+        "ordinal": 76,
+        "preferred_va": "0x1003c4b0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getScissor@Camera@Umbra@@QBEXAAH000@Z"
+        ],
+        "ordinal": 77,
+        "preferred_va": "0x10037a80"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getScissor@Viewer@Commander@Umbra@@QBEXAAH000@Z"
+        ],
+        "ordinal": 78,
+        "preferred_va": "0x10038650"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getSphere@Model@Umbra@@QBEXAAVVector3@2@AAM@Z"
+        ],
+        "ordinal": 79,
+        "preferred_va": "0x100397e0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getSphere@Object@Umbra@@QBEXAAVVector3@2@AAM@Z"
+        ],
+        "ordinal": 80,
+        "preferred_va": "0x10039870"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getStatistic@Library@Umbra@@SAMW4Statistic@LibraryDefs@2@@Z"
+        ],
+        "ordinal": 81,
+        "preferred_va": "0x10038ca0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getStatisticName@Library@Umbra@@SAPBDW4Statistic@LibraryDefs@2@@Z"
+        ],
+        "ordinal": 82,
+        "preferred_va": "0x10038c40"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getStencilModel@PhysicalPortal@Umbra@@QBEPAVModel@2@XZ"
+        ],
+        "ordinal": 83,
+        "preferred_va": "0x1003afe0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getStencilValues@Commander@Umbra@@IBEXAAH0@Z"
+        ],
+        "ordinal": 84,
+        "preferred_va": "0x10039d00"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getTargetCell@PhysicalPortal@Umbra@@QBEPAVCell@2@XZ"
+        ],
+        "ordinal": 85,
+        "preferred_va": "0x10039240"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getTargetPortal@VirtualPortal@Umbra@@QBEPAVPhysicalPortal@2@XZ"
+        ],
+        "ordinal": 86,
+        "preferred_va": "0x10039610"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getTestModel@Object@Umbra@@QBEPAVModel@2@XZ"
+        ],
+        "ordinal": 87,
+        "preferred_va": "0x10039280"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getTextMessage@Commander@Umbra@@IBEPBDXZ"
+        ],
+        "ordinal": 88,
+        "preferred_va": "0x10039bb0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getTile@Viewer@Commander@Umbra@@QBEHAAUTile@3@@Z"
+        ],
+        "ordinal": 89,
+        "preferred_va": "0x1003b490"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getTime@Services@LibraryDefs@Umbra@@UAEMXZ"
+        ],
+        "ordinal": 90,
+        "preferred_va": "0x1001af70"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getToCameraMatrix@OcclusionQuery@Commander@Umbra@@QBEXAAVMatrix4x4@3@@Z"
+        ],
+        "ordinal": 91,
+        "preferred_va": "0x10039ae0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getTriangleCount@OcclusionQuery@Commander@Umbra@@QBEHXZ"
+        ],
+        "ordinal": 92,
+        "preferred_va": "0x10039b30"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getTriangles@OcclusionQuery@Commander@Umbra@@QBEPBVVector3i@3@XZ"
+        ],
+        "ordinal": 93,
+        "preferred_va": "0x10039b40"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getUserPointer@Instance@Commander@Umbra@@QBEPAXXZ"
+        ],
+        "ordinal": 94,
+        "preferred_va": "0x1003bb10"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getUserPointer@ReferenceCount@Umbra@@QBEPAXXZ"
+        ],
+        "ordinal": 95,
+        "preferred_va": "0x1003c330"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getVertexCount@OcclusionQuery@Commander@Umbra@@QBEHXZ"
+        ],
+        "ordinal": 96,
+        "preferred_va": "0x10039b20"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getVertices@OcclusionQuery@Commander@Umbra@@QBEPBVVector3@3@XZ"
+        ],
+        "ordinal": 97,
+        "preferred_va": "0x10039b10"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getViewer@Commander@Umbra@@IBEPBVViewer@12@XZ"
+        ],
+        "ordinal": 98,
+        "preferred_va": "0x10039a90"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getVisibilityParent@Object@Umbra@@QBEPAV12@XZ"
+        ],
+        "ordinal": 99,
+        "preferred_va": "0x10039430"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getWaitForResult@OcclusionQuery@Commander@Umbra@@QBE_NXZ"
+        ],
+        "ordinal": 100,
+        "preferred_va": "0x10039b50"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getWarpMatrix@VirtualPortal@Umbra@@QBEXAAVMatrix4x4@2@@Z"
+        ],
+        "ordinal": 101,
+        "preferred_va": "0x1003a6a0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getWarpMatrix@VirtualPortal@Umbra@@QBEXAAVMatrix4x4d@2@@Z"
+        ],
+        "ordinal": 102,
+        "preferred_va": "0x1003a740"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getWidth@Camera@Umbra@@QBEHXZ"
+        ],
+        "ordinal": 103,
+        "preferred_va": "0x10037c00"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getWorldToCellMatrix@Cell@Umbra@@QBEXAAVMatrix4x4@2@@Z"
+        ],
+        "ordinal": 104,
+        "preferred_va": "0x1003a2a0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getWorldToCellMatrix@Cell@Umbra@@QBEXAAVMatrix4x4d@2@@Z"
+        ],
+        "ordinal": 105,
+        "preferred_va": "0x1003a340"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?getWriteModel@Object@Umbra@@QBEPAVModel@2@XZ"
+        ],
+        "ordinal": 106,
+        "preferred_va": "0x100392c0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?init@Library@Umbra@@SAXW4MatrixFormat@LibraryDefs@2@W4Configuration@42@PAVServices@42@@Z"
+        ],
+        "ordinal": 107,
+        "preferred_va": "0x1003ad70"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?isMirrored@Viewer@Commander@Umbra@@QBE_NXZ"
+        ],
+        "ordinal": 108,
+        "preferred_va": "0x10038480"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?leaveMutex@Services@LibraryDefs@Umbra@@UAEXXZ"
+        ],
+        "ordinal": 109,
+        "preferred_va": "0x1001afe0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?minimizeMemoryUsage@Library@Umbra@@SAXXZ"
+        ],
+        "ordinal": 110,
+        "preferred_va": "0x100388a0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?release@ReferenceCount@Umbra@@QBE_NXZ"
+        ],
+        "ordinal": 111,
+        "preferred_va": "0x1003c570"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?releaseMemory@Services@LibraryDefs@Umbra@@UAEXPAX@Z"
+        ],
+        "ordinal": 112,
+        "preferred_va": "0x1001af20"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?releaseQueryObject@Services@LibraryDefs@Umbra@@UAEXH@Z"
+        ],
+        "ordinal": 113,
+        "preferred_va": "0x1001af40"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?resetStatistics@Library@Umbra@@SAXXZ"
+        ],
+        "ordinal": 114,
+        "preferred_va": "0x10038bb0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?resolveVisibility@Camera@Umbra@@QBEXPAVCommander@2@HM@Z"
+        ],
+        "ordinal": 115,
+        "preferred_va": "0x1003aa20"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?set@Cell@Umbra@@QAEXW4Property@12@_N@Z"
+        ],
+        "ordinal": 116,
+        "preferred_va": "0x10038750"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?set@Model@Umbra@@QAEXW4Property@12@_N@Z"
+        ],
+        "ordinal": 117,
+        "preferred_va": "0x10039940"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?set@Object@Umbra@@QAEXW4Property@12@_N@Z"
+        ],
+        "ordinal": 118,
+        "preferred_va": "0x1003b5a0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setCameraToCellMatrix@Camera@Umbra@@QAEXABVMatrix4x4@2@@Z"
+        ],
+        "ordinal": 119,
+        "preferred_va": "0x10039d60"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setCameraToCellMatrix@Camera@Umbra@@QAEXABVMatrix4x4d@2@@Z"
+        ],
+        "ordinal": 120,
+        "preferred_va": "0x10039e10"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setCell@Camera@Umbra@@QAEXPAVCell@2@@Z"
+        ],
+        "ordinal": 121,
+        "preferred_va": "0x10037fd0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setCell@Object@Umbra@@QAEXPAVCell@2@@Z"
+        ],
+        "ordinal": 122,
+        "preferred_va": "0x10039010"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setCellToWorldMatrix@Cell@Umbra@@QAEXABVMatrix4x4@2@@Z"
+        ],
+        "ordinal": 123,
+        "preferred_va": "0x1003a000"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setCellToWorldMatrix@Cell@Umbra@@QAEXABVMatrix4x4d@2@@Z"
+        ],
+        "ordinal": 124,
+        "preferred_va": "0x1003a0b0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setCost@Object@Umbra@@QAEXHHM@Z"
+        ],
+        "ordinal": 125,
+        "preferred_va": "0x10039490"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setFlags@Library@Umbra@@SAXW4FlagType@LibraryDefs@2@I@Z"
+        ],
+        "ordinal": 126,
+        "preferred_va": "0x10038e10"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setFrustum@Camera@Umbra@@QAEXABUFrustum@2@@Z"
+        ],
+        "ordinal": 127,
+        "preferred_va": "0x10037cd0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setImportanceDecay@PhysicalPortal@Umbra@@QAEXM@Z"
+        ],
+        "ordinal": 128,
+        "preferred_va": "0x100391d0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setName@ReferenceCount@Umbra@@QAEXPBD@Z"
+        ],
+        "ordinal": 129,
+        "preferred_va": "0x1003c770"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setObjectMinimumCoverage@Camera@Umbra@@QAEXMMM@Z"
+        ],
+        "ordinal": 130,
+        "preferred_va": "0x10037e00"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setObjectToCellMatrix@Object@Umbra@@QAEXABVMatrix4x4@2@@Z"
+        ],
+        "ordinal": 131,
+        "preferred_va": "0x1003a3e0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setObjectToCellMatrix@Object@Umbra@@QAEXABVMatrix4x4d@2@@Z"
+        ],
+        "ordinal": 132,
+        "preferred_va": "0x1003a490"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setParameters@Camera@Umbra@@QAEXHHIMM@Z"
+        ],
+        "ordinal": 133,
+        "preferred_va": "0x10037860"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setPixelCenter@Camera@Umbra@@QAEXMM@Z"
+        ],
+        "ordinal": 134,
+        "preferred_va": "0x100376e0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setResult@OcclusionQuery@Commander@Umbra@@QAEX_NH@Z"
+        ],
+        "ordinal": 135,
+        "preferred_va": "0x10039b60"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setScissor@Camera@Umbra@@QAEXHHHH@Z"
+        ],
+        "ordinal": 136,
+        "preferred_va": "0x100379c0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setStencilModel@PhysicalPortal@Umbra@@QAEXPAVModel@2@@Z"
+        ],
+        "ordinal": 137,
+        "preferred_va": "0x1003af30"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setTargetCell@PhysicalPortal@Umbra@@QAEXPAVCell@2@@Z"
+        ],
+        "ordinal": 138,
+        "preferred_va": "0x1003bbd0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setTargetPortal@VirtualPortal@Umbra@@QAEXPAVPhysicalPortal@2@@Z"
+        ],
+        "ordinal": 139,
+        "preferred_va": "0x10039560"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setTestModel@Object@Umbra@@QAEXPAVModel@2@@Z"
+        ],
+        "ordinal": 140,
+        "preferred_va": "0x100390f0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setTilingScenario@Camera@Umbra@@QAEXPBUTile@2@H@Z"
+        ],
+        "ordinal": 141,
+        "preferred_va": "0x10037fc0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setUserPointer@ReferenceCount@Umbra@@QAEXPAX@Z"
+        ],
+        "ordinal": 142,
+        "preferred_va": "0x1003d820"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setVisibilityParent@Object@Umbra@@QAEXPAV12@@Z"
+        ],
+        "ordinal": 143,
+        "preferred_va": "0x10039390"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setWarpMatrix@VirtualPortal@Umbra@@QAEXABVMatrix4x4@2@@Z"
+        ],
+        "ordinal": 144,
+        "preferred_va": "0x1003a540"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setWarpMatrix@VirtualPortal@Umbra@@QAEXABVMatrix4x4d@2@@Z"
+        ],
+        "ordinal": 145,
+        "preferred_va": "0x1003a5f0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?setWriteModel@Object@Umbra@@QAEXPAVModel@2@@Z"
+        ],
+        "ordinal": 146,
+        "preferred_va": "0x100392f0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?suggestGarbageCollect@Library@Umbra@@SAXPAVCommander@2@M@Z"
+        ],
+        "ordinal": 147,
+        "preferred_va": "0x10038eb0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?test@Cell@Umbra@@QBE_NW4Property@12@@Z"
+        ],
+        "ordinal": 148,
+        "preferred_va": "0x100387f0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?test@Model@Umbra@@QBE_NW4Property@12@@Z"
+        ],
+        "ordinal": 149,
+        "preferred_va": "0x100399c0"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?test@Object@Umbra@@QBE_NW4Property@12@@Z"
+        ],
+        "ordinal": 150,
+        "preferred_va": "0x1003bc80"
+      },
+      {
+        "forwarder": null,
+        "names": [
+          "?textCommand@Library@Umbra@@SAHPAVCommander@2@PBD@Z"
+        ],
+        "ordinal": 151,
+        "preferred_va": "0x10038f70"
+      }
+    ],
+    "flat_sha256": "38f29dcdbe74036e008db1a97a307ff8137a62a55f36141e41c6898a87532884",
+    "import_module_names": [
+      "KERNEL32.DLL"
+    ],
+    "import_slots": 89,
+    "lookup_groups": [
+      {
+        "handle_api": "GetModuleHandleA",
+        "handle_call_va": "0x1008081a",
+        "lookups": [
+          {
+            "argument_va": "0x10080824",
+            "name": "IsProcessorFeaturePresent",
+            "resolver_call_va": "0x1008082a",
+            "string_va": "0x100ac1b0"
+          }
+        ],
+        "module": {
+          "argument_va": "0x10080815",
+          "name": "KERNEL32",
+          "string_va": "0x100ac1cc"
+        },
+        "resolver_access_va": "0x1008082a"
+      },
+      {
+        "handle_api": "GetModuleHandleA",
+        "handle_call_va": "0x100815f7",
+        "lookups": [
+          {
+            "argument_va": "0x1008160c",
+            "name": "EncodePointer",
+            "resolver_call_va": "0x10081612",
+            "string_va": "0x100ac7ec"
+          }
+        ],
+        "module": {
+          "argument_va": "0x100815f2",
+          "name": "KERNEL32.DLL",
+          "string_va": "0x100ac7fc"
+        },
+        "resolver_access_va": "0x10081612"
+      },
+      {
+        "handle_api": "GetModuleHandleA",
+        "handle_call_va": "0x1008166e",
+        "lookups": [
+          {
+            "argument_va": "0x10081683",
+            "name": "DecodePointer",
+            "resolver_call_va": "0x10081689",
+            "string_va": "0x100ac80c"
+          }
+        ],
+        "module": {
+          "argument_va": "0x10081669",
+          "name": "KERNEL32.DLL",
+          "string_va": "0x100ac7fc"
+        },
+        "resolver_access_va": "0x10081689"
+      },
+      {
+        "handle_api": "GetModuleHandleA",
+        "handle_call_va": "0x10081760",
+        "lookups": [
+          {
+            "argument_va": "0x10081786",
+            "name": "EncodePointer",
+            "resolver_call_va": "0x10081794",
+            "string_va": "0x100ac7ec"
+          },
+          {
+            "argument_va": "0x1008179c",
+            "name": "DecodePointer",
+            "resolver_call_va": "0x100817a4",
+            "string_va": "0x100ac80c"
+          }
+        ],
+        "module": {
+          "argument_va": "0x1008175b",
+          "name": "KERNEL32.DLL",
+          "string_va": "0x100ac7fc"
+        },
+        "resolver_access_va": "0x1008178e"
+      },
+      {
+        "handle_api": "GetModuleHandleA",
+        "handle_call_va": "0x10081a39",
+        "lookups": [
+          {
+            "argument_va": "0x10081a55",
+            "name": "FlsAlloc",
+            "resolver_call_va": "0x10081a5b",
+            "string_va": "0x100ac83c"
+          },
+          {
+            "argument_va": "0x10081a5d",
+            "name": "FlsGetValue",
+            "resolver_call_va": "0x10081a68",
+            "string_va": "0x100ac830"
+          },
+          {
+            "argument_va": "0x10081a6a",
+            "name": "FlsSetValue",
+            "resolver_call_va": "0x10081a75",
+            "string_va": "0x100ac824"
+          },
+          {
+            "argument_va": "0x10081a77",
+            "name": "FlsFree",
+            "resolver_call_va": "0x10081a82",
+            "string_va": "0x100ac81c"
+          }
+        ],
+        "module": {
+          "argument_va": "0x10081a34",
+          "name": "KERNEL32.DLL",
+          "string_va": "0x100ac7fc"
+        },
+        "resolver_access_va": "0x10081a4f"
+      },
+      {
+        "handle_api": "GetModuleHandleA",
+        "handle_call_va": "0x10083351",
+        "lookups": [
+          {
+            "argument_va": "0x1008335b",
+            "name": "CorExitProcess",
+            "resolver_call_va": "0x10083361",
+            "string_va": "0x100ac870"
+          }
+        ],
+        "module": {
+          "argument_va": "0x1008334c",
+          "name": "mscoree.dll",
+          "string_va": "0x100ac880"
+        },
+        "resolver_access_va": "0x10083361"
+      },
+      {
+        "handle_api": "LoadLibraryA",
+        "handle_call_va": "0x10091e52",
+        "lookups": [
+          {
+            "argument_va": "0x10091e68",
+            "name": "MessageBoxA",
+            "resolver_call_va": "0x10091e6e",
+            "string_va": "0x100b1fe8"
+          },
+          {
+            "argument_va": "0x10091e7e",
+            "name": "GetActiveWindow",
+            "resolver_call_va": "0x10091e8b",
+            "string_va": "0x100b1fd8"
+          },
+          {
+            "argument_va": "0x10091e93",
+            "name": "GetLastActivePopup",
+            "resolver_call_va": "0x10091ea0",
+            "string_va": "0x100b1fc4"
+          },
+          {
+            "argument_va": "0x10091ecf",
+            "name": "GetUserObjectInformationA",
+            "resolver_call_va": "0x10091ed5",
+            "string_va": "0x100b1fa8"
+          },
+          {
+            "argument_va": "0x10091ee7",
+            "name": "GetProcessWindowStation",
+            "resolver_call_va": "0x10091eed",
+            "string_va": "0x100b1f90"
+          }
+        ],
+        "module": {
+          "argument_va": "0x10091e4d",
+          "name": "USER32.DLL",
+          "string_va": "0x100b1ff4"
+        },
+        "resolver_access_va": "0x10091e62"
+      },
+      {
+        "handle_api": "LoadLibraryA",
+        "handle_call_va": "0x10092df4",
+        "lookups": [
+          {
+            "argument_va": "0x10092e1e",
+            "name": "SystemFunction036",
+            "resolver_call_va": "0x10092e24",
+            "string_va": "0x100b2064"
+          }
+        ],
+        "module": {
+          "argument_va": "0x10092def",
+          "name": "ADVAPI32.DLL",
+          "string_va": "0x100b2078"
+        },
+        "resolver_access_va": "0x10092e24"
+      },
+      {
+        "handle_api": "GetModuleHandleA",
+        "handle_call_va": "0x10092f11",
+        "lookups": [
+          {
+            "argument_va": "0x10092f1b",
+            "name": "InitializeCriticalSectionAndSpinCount",
+            "resolver_call_va": "0x10092f21",
+            "string_va": "0x100b2088"
+          }
+        ],
+        "module": {
+          "argument_va": "0x10092f0c",
+          "name": "kernel32.dll",
+          "string_va": "0x100b20b0"
+        },
+        "resolver_access_va": "0x10092f21"
+      }
+    ],
+    "packed_imports": [
+      {
+        "dll": "KERNEL32.DLL",
+        "iat_va": "0x100d6450",
+        "symbol": "LoadLibraryA"
+      },
+      {
+        "dll": "KERNEL32.DLL",
+        "iat_va": "0x100d6454",
+        "symbol": "GetProcAddress"
+      },
+      {
+        "dll": "KERNEL32.DLL",
+        "iat_va": "0x100d6458",
+        "symbol": "VirtualProtect"
+      }
+    ],
+    "sections": [
+      {
+        "raw_size": "692224",
+        "rva": "0x1000",
+        "section": ".text",
+        "virtual_size": "690164"
+      },
+      {
+        "raw_size": "73728",
+        "rva": "0xaa000",
+        "section": ".rdata",
+        "virtual_size": "71999"
+      },
+      {
+        "raw_size": "12288",
+        "rva": "0xbc000",
+        "section": ".data",
+        "virtual_size": "57252"
+      },
+      {
+        "raw_size": "4096",
+        "rva": "0xca000",
+        "section": ".rsrc",
+        "virtual_size": "1056"
+      },
+      {
+        "raw_size": "24576",
+        "rva": "0xcb000",
+        "section": ".reloc",
+        "virtual_size": "21460"
+      }
+    ],
+    "slots": [
+      {
+        "be_offset_matches": [
+          {
+            "preceding_two_bytes": "ff15",
+            "va": "0x1008082a"
+          },
+          {
+            "preceding_two_bytes": "ff15",
+            "va": "0x10081612"
+          },
+          {
+            "preceding_two_bytes": "ff15",
+            "va": "0x10081689"
+          },
+          {
+            "preceding_two_bytes": "8b1d",
+            "va": "0x1008178e"
+          },
+          {
+            "preceding_two_bytes": "8b35",
+            "va": "0x10081a4f"
+          },
+          {
+            "preceding_two_bytes": "ff15",
+            "va": "0x10083361"
+          },
+          {
+            "preceding_two_bytes": "8b35",
+            "va": "0x10091e62"
+          },
+          {
+            "preceding_two_bytes": "ff15",
+            "va": "0x10092e24"
+          },
+          {
+            "preceding_two_bytes": "ff15",
+            "va": "0x10092f21"
+          },
+          {
+            "preceding_two_bytes": "ff25",
+            "va": "0x100a5274"
+          }
+        ],
+        "flat_offset": "0xa902c",
+        "iat_va": "0x100aa02c",
+        "le_preferred_va_matches": 0,
+        "slot_bytes": "00000000",
+        "symbol": "GetProcAddress"
+      },
+      {
+        "be_offset_matches": [
+          {
+            "preceding_two_bytes": "ff15",
+            "va": "0x1008081a"
+          },
+          {
+            "preceding_two_bytes": "ff15",
+            "va": "0x1008157a"
+          },
+          {
+            "preceding_two_bytes": "ff15",
+            "va": "0x100815f7"
+          },
+          {
+            "preceding_two_bytes": "ff15",
+            "va": "0x1008166e"
+          },
+          {
+            "preceding_two_bytes": "ff15",
+            "va": "0x10081760"
+          },
+          {
+            "preceding_two_bytes": "ff15",
+            "va": "0x10081a39"
+          },
+          {
+            "preceding_two_bytes": "ff15",
+            "va": "0x10083351"
+          },
+          {
+            "preceding_two_bytes": "ff15",
+            "va": "0x10092f11"
+          },
+          {
+            "preceding_two_bytes": "ff25",
+            "va": "0x100a527a"
+          }
+        ],
+        "flat_offset": "0xa9030",
+        "iat_va": "0x100aa030",
+        "le_preferred_va_matches": 0,
+        "slot_bytes": "00000000",
+        "symbol": "GetModuleHandleA"
+      },
+      {
+        "be_offset_matches": [
+          {
+            "preceding_two_bytes": "ff15",
+            "va": "0x10091e52"
+          },
+          {
+            "preceding_two_bytes": "ff15",
+            "va": "0x10092df4"
+          },
+          {
+            "preceding_two_bytes": "ff25",
+            "va": "0x100a5388"
+          }
+        ],
+        "flat_offset": "0xa90e4",
+        "iat_va": "0x100aa0e4",
+        "le_preferred_va_matches": 0,
+        "slot_bytes": "00000000",
+        "symbol": "LoadLibraryA"
+      },
+      {
+        "be_offset_matches": [
+          {
+            "preceding_two_bytes": "ff15",
+            "va": "0x10092e84"
+          },
+          {
+            "preceding_two_bytes": "ff25",
+            "va": "0x100a53a6"
+          }
+        ],
+        "flat_offset": "0xa90f8",
+        "iat_va": "0x100aa0f8",
+        "le_preferred_va_matches": 0,
+        "slot_bytes": "00000000",
+        "symbol": "FreeLibrary"
+      }
+    ],
+    "unnamed_handle_calls": [
+      {
+        "argument": "0 (EBX); process image handle, .mixcrt section probe, not a module load",
+        "va": "0x1008157a"
+      }
+    ]
+  }
+}

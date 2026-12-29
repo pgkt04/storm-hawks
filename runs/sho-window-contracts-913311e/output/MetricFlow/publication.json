@@ -1,0 +1,398 @@
+{
+  "activation": false,
+  "block": {
+    "bytes": 75,
+    "create_pre_call": [
+      {
+        "argument": "dwExStyle",
+        "esp_offset": 0,
+        "push": "0x401583",
+        "source": "0x0"
+      },
+      {
+        "argument": "lpClassName",
+        "esp_offset": 4,
+        "push": "0x40157e",
+        "source": "0x8a694c"
+      },
+      {
+        "argument": "lpWindowName",
+        "esp_offset": 8,
+        "push": "0x40157d",
+        "source": "EAX"
+      },
+      {
+        "argument": "dwStyle",
+        "esp_offset": 12,
+        "push": "0x401578",
+        "source": "0xcf0000"
+      },
+      {
+        "argument": "X",
+        "esp_offset": 16,
+        "push": "0x401573",
+        "source": "0x80000000"
+      },
+      {
+        "argument": "Y",
+        "esp_offset": 20,
+        "push": "0x40156e",
+        "source": "0x80000000"
+      },
+      {
+        "argument": "nWidth",
+        "esp_offset": 24,
+        "push": "0x40156d",
+        "source": "EDX"
+      },
+      {
+        "argument": "nHeight",
+        "esp_offset": 28,
+        "push": "0x401560",
+        "source": "EAX"
+      },
+      {
+        "argument": "hWndParent",
+        "esp_offset": 32,
+        "push": "0x401559",
+        "source": "0x0"
+      },
+      {
+        "argument": "hMenu",
+        "esp_offset": 36,
+        "push": "0x401557",
+        "source": "0x0"
+      },
+      {
+        "argument": "hInstance",
+        "esp_offset": 40,
+        "push": "0x401556",
+        "source": "EBX"
+      },
+      {
+        "argument": "lpParam",
+        "esp_offset": 44,
+        "push": "0x401554",
+        "source": "0x0"
+      }
+    ],
+    "end_exclusive": "0x40158b",
+    "flow": {
+      "ESI": "0x401540 nonnumeric import live through 0x401585; overwrite at 0x40158e only after real return",
+      "hInstance": "0x4014f2:EBX <- [EBP+8] from real WinMain frame; preserved through five calls",
+      "lpClassName": "same literal as 0x40152a, not the atom",
+      "lpWindowName": "0x401561:EAX <- dword at writable 0xa0d00c, not a pinned string",
+      "nHeight": "0x401552:EAX -> 0x40155b:EAX = 480 + caption (dword)",
+      "nWidth": "0x401548:EAX -> 0x40154c:EDI -> 0x401566:EDX = 640 + 2*frame_x (dword)",
+      "unused_result": "0x40154e:EAX has no read before 0x401552; query still required"
+    },
+    "owner": "0x4014b0",
+    "query_order": [
+      {
+        "index": 32,
+        "label": "SM_CXFRAME",
+        "push": "0x401546",
+        "return_word": "0x40154a",
+        "site": "0x401548"
+      },
+      {
+        "index": 33,
+        "label": "SM_CYFRAME",
+        "push": "0x40154a",
+        "return_word": "0x401550",
+        "site": "0x40154e"
+      },
+      {
+        "index": 4,
+        "label": "SM_CYCAPTION",
+        "push": "0x401550",
+        "return_word": "0x401554",
+        "site": "0x401552"
+      }
+    ],
+    "selector_offsets": [
+      [
+        "0x401546",
+        252,
+        8
+      ],
+      [
+        "0x401548",
+        253,
+        8
+      ],
+      [
+        "0x40154a",
+        254,
+        8
+      ],
+      [
+        "0x40154e",
+        255,
+        8
+      ],
+      [
+        "0x401550",
+        256,
+        8
+      ],
+      [
+        "0x401552",
+        257,
+        8
+      ],
+      [
+        "0x401554",
+        258,
+        8
+      ],
+      [
+        "0x401556",
+        259,
+        8
+      ],
+      [
+        "0x401557",
+        260,
+        8
+      ],
+      [
+        "0x401559",
+        261,
+        8
+      ],
+      [
+        "0x401560",
+        262,
+        8
+      ],
+      [
+        "0x40156d",
+        263,
+        8
+      ],
+      [
+        "0x40156e",
+        264,
+        8
+      ],
+      [
+        "0x401573",
+        265,
+        8
+      ],
+      [
+        "0x401578",
+        266,
+        8
+      ],
+      [
+        "0x40157d",
+        267,
+        8
+      ],
+      [
+        "0x40157e",
+        268,
+        8
+      ],
+      [
+        "0x401583",
+        269,
+        8
+      ],
+      [
+        "0x401585",
+        270,
+        8
+      ]
+    ],
+    "sha256": "6322ed0144cecfebecf14fdcdf5b80430ed864560861f439528c82d4ede43be0",
+    "start": "0x401540",
+    "stop_sites": {
+      "0x4014fb": "import:USER32.dll!LoadCursorA",
+      "0x401531": "import:USER32.dll!RegisterClassA",
+      "0x401540": "import-value:USER32.dll!GetSystemMetrics",
+      "0x401548": "not-near-direct-call",
+      "0x40154e": "not-near-direct-call",
+      "0x401552": "not-near-direct-call",
+      "0x401585": "import:USER32.dll!CreateWindowExA",
+      "0x401595": "import:USER32.dll!ShowWindow",
+      "0x40159c": "import:USER32.dll!UpdateWindow"
+    }
+  },
+  "constraints": [
+    "No supplied client metric profile; no grant at the import load or any indirect call.",
+    "No bypass of CRT, constructors, startup check, cursor, class registration or AX gate.",
+    "Only an explicit per-client immutable snapshot could source all three ordered queries.",
+    "No direct/indirect transfer or callback while the nonnumeric ESI import is live.",
+    "CreateWindowExA remains stopped before any return-store, HWND, callback or activation."
+  ],
+  "gaps": {
+    "bytes": 450402,
+    "relative_arrivals": []
+  },
+  "guest_iat": {
+    "bytes": 2632,
+    "policy": "zeroed, read-only",
+    "va": "0x8a4000"
+  },
+  "imports": {
+    "0x8a4844": {
+      "descriptor": "0xa06d1c",
+      "hint_name_rva": "0x6079ae",
+      "ilt": "0xa0768c",
+      "symbol": "USER32.dll!LoadCursorA"
+    },
+    "0x8a4848": {
+      "descriptor": "0xa06d1c",
+      "hint_name_rva": "0x607976",
+      "ilt": "0xa07690",
+      "symbol": "USER32.dll!CreateWindowExA"
+    },
+    "0x8a484c": {
+      "descriptor": "0xa06d1c",
+      "hint_name_rva": "0x60799c",
+      "ilt": "0xa07694",
+      "symbol": "USER32.dll!RegisterClassA"
+    },
+    "0x8a4850": {
+      "descriptor": "0xa06d1c",
+      "hint_name_rva": "0x607988",
+      "ilt": "0xa07698",
+      "symbol": "USER32.dll!GetSystemMetrics"
+    },
+    "0x8a4854": {
+      "descriptor": "0xa06d1c",
+      "hint_name_rva": "0x607968",
+      "ilt": "0xa0769c",
+      "symbol": "USER32.dll!ShowWindow"
+    },
+    "0x8a4890": {
+      "descriptor": "0xa06d1c",
+      "hint_name_rva": "0x607958",
+      "ilt": "0xa076d8",
+      "symbol": "USER32.dll!UpdateWindow"
+    }
+  },
+  "inputs": {
+    "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "runs/sho-init-913311e/export/indexed/index.json": "f4b1e4c2841d2c0109da733a18b7af217058ae1225cc90df31ba1d2d2139d4db",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz.registers.tsv": "f55ddf30dea0278e2e7f678ef31e6e69b61ff152bd1d186a15e299e3696ce489",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz.tsv": "5dd31e51dc43e13489598e831ee34329de9d257ef026e813966211cc1b34f665",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz.widths": "dad95aeb16bec34ec919b5b23b73a62ea5be541dd79b3cf023ffd3239ba4ac6f",
+    "runs/sho-lifetime-913311e/INDEX.json": "87f60946008f9ad6e9f2fcc251bdaae28dd8958ad84f3611c629726fb3ca257e",
+    "runs/sho-lifetime-913311e/generated/gaps.tsv": "2a2a6b047ccc9b3c2fd4cea52257c0690393c09d92de3f1a981b073511b02b87",
+    "runs/sho-lifetime-913311e/generated/image_data.json": "a9d47ed1f6ba3c21ff24174dc4de3de5c4b16e15c80d85da29a4422d68f882f8",
+    "runs/sho-lifetime-913311e/generated/services.tsv": "cf6e21a6ba3e3e200bd248949078d8f307b85642f58e714f5d1bc0d7609551ae",
+    "runs/sho-lifetime-913311e/generated/sites.tsv": "3f725c0ea07e78d91d9de0040440913798b6ce2b4fe3305061aa0457c0b09806",
+    "runs/sho-shutdown-913311e/export/functions.tsv": "77a2c180559b306e4f9a2ab7d7868cfa2be2a86d53078974cef1fb019e21d9bc"
+  },
+  "outside_owner_operands": [
+    [
+      "0x4016ed",
+      "COPY",
+      "input",
+      "const",
+      "0x401630",
+      4
+    ],
+    [
+      "0x4299ba",
+      "COPY",
+      "input",
+      "ram",
+      "0xa0d00c",
+      4
+    ],
+    [
+      "0x694e24",
+      "CALL",
+      "input",
+      "ram",
+      "0x4014b0",
+      4
+    ]
+  ],
+  "permits": [],
+  "profile": {
+    "authority": false,
+    "missing": "Stop before binding ESI at 0x401540. Do not publish a number or partial results.",
+    "policy": "Complete ordered signed 32-bit pixel declarations, positive and within signed output bounds; not a guest test or a grant.",
+    "present": false,
+    "schema_only": "metric_contract.hpp"
+  },
+  "section_absolute_dwords": [
+    [
+      "0x4014fd",
+      "0x8a4844"
+    ],
+    [
+      "0x40152d",
+      "0x8a694c"
+    ],
+    [
+      "0x401533",
+      "0x8a484c"
+    ],
+    [
+      "0x401542",
+      "0x8a4850"
+    ],
+    [
+      "0x401562",
+      "0xa0d00c"
+    ],
+    [
+      "0x40157f",
+      "0x8a694c"
+    ],
+    [
+      "0x401587",
+      "0x8a4848"
+    ],
+    [
+      "0x4016ee",
+      "0x401630"
+    ],
+    [
+      "0x4299bc",
+      "0xa0d00c"
+    ],
+    [
+      "0x8a6950",
+      "0x8a694c"
+    ],
+    [
+      "0x8df57d",
+      "0x401600"
+    ],
+    [
+      "0xa0d00c",
+      "0x8a6930"
+    ]
+  ],
+  "status": "HOLD",
+  "strings": {
+    "0x8a6930": {
+      "bytes_including_nul": 26,
+      "sha256": "15007f37f3902c8697a69a0d65e2988101f8506c0bae258e232bd88cfbe89ad6"
+    },
+    "0x8a694c": {
+      "bytes_including_nul": 4,
+      "sha256": "e57b15fc05bce56ec9e856af8f480b46e772cfc9cbac757e372f6e00584f92a2"
+    }
+  },
+  "title_pointer": {
+    "immutable": false,
+    "initial": "0x8a6930",
+    "rights": "read_write",
+    "va": "0xa0d00c"
+  },
+  "window": {
+    "activation": "Unresolved: WS_VISIBLE absent, no WS_EX_NOACTIVATE request, ShowWindow independently stopped.",
+    "held_at": "0x401585",
+    "proposed_continuation": "0x40158b"
+  }
+}

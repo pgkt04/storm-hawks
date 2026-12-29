@@ -1,0 +1,209 @@
+--- a/tools/lift/whole/x87_shapes.py
++++ b/tools/lift/whole/x87_shapes.py
+@@ -50,31 +50,40 @@
+ class Candidate:
+     va: int
+     size: int
+-    form: str              # fldz, fld1, fld_m32, fld_m64, fstp_m32, fstp_m64
++    form: str              # literal or <mnemonic>_m<bits>
+     width: int             # bytes transferred; 0 for a literal
+     ea: Address | None
+     fip_op: int
+     convert_op: int
+-    memory_op: int | None  # inline RAM: same position as the FLOAT2FLOAT
+-    implemented: ClassVar[bool] = False   # No whole-machine host for these plans.
++    memory_op: int | None  # inline RAM: same position as the conversion
++    implemented: ClassVar[bool] = False   # A structural candidate is not a host/retirement receipt.
+ 
+     @property
+     def delta(self):
++        if self.form.startswith('fst_'):
++            return 0
+         return -1 if self.form.startswith('fstp_') else 1
+ 
+     @property
+     def st_read(self):
+-        return int(self.delta < 0)   # logical pre-TOP; shifts are not numeric reads
++        return int(self.delta <= 0)  # logical pre-TOP; shifts are not numeric reads
+ 
+ 
+ def _decode(data):
+     if data in (b'\xd9\xee', b'\xd9\xe8'):
+         return ('FLDZ' if data[1] == 0xee else 'FLD1'), 0, None, False, False
+-    need(len(data) >= 2 and data[0] in (0xd9, 0xdd), 'not an unprefixed literal or real-memory encoding')
+-    modrm = data[1]
++    need(len(data) >= 2, 'missing opcode/ModR/M')
++    opcode, modrm = data[0], data[1]
+     mod, group, rm = modrm >> 6, (modrm >> 3) & 7, modrm & 7
+-    need(mod != 3 and group in (0, 3), 'not FLD/FSTP memory')
+-    width = 4 if data[0] == 0xd9 else 8
++    need(mod != 3, 'not x87 memory')
++    if opcode in (0xd9, 0xdd) and group in (0, 2, 3):
++        name = 'FLD' if group == 0 else ('FST' if group == 2 else 'FSTP')
++        width = 4 if opcode == 0xd9 else 8
++    elif (opcode, group) in ((0xdf, 0), (0xdb, 0), (0xdf, 5)):
++        name = 'FILD'
++        width = 4 if opcode == 0xdb else (2 if group == 0 else 8)
++    else:
++        raise Rejected('unsupported x87 memory encoding')
+     sib = rm == 4
+     pos, base, index, scale = 2, rm, None, 1
+     if sib:
+@@ -93,10 +102,10 @@
+     disp = int.from_bytes(data[pos:], 'little', signed=True) & U32
+     ea = Address(None if no_base else base * 4, index, scale, disp)
+     need(not ea.absolute or disp + width <= U32 + 1, 'absolute transfer wraps')
+-    return ('FLD' if group == 0 else 'FSTP'), width, ea, sib, n != 0
+-
+-
+-def _node(n, widths):
++    return name, width, ea, sib, n != 0
++
++
++def _node(n, widths=(4, 8, 10)):
+     need(vector(n, 3), 'malformed varnode')
+     s, off, w = n
+     need(type(s) is str and s in ('register', 'unique', 'const', 'ram') and
+@@ -123,7 +132,7 @@
+                 inputs = (imm(RAM_ID), *inputs[1:])
+                 count += 1
+             self.ops.append((code, None if out is None else _node(out, node_widths),
+-                             tuple(_node(v, node_widths) for v in inputs)))
++                             tuple(_node(n, node_widths) for n in inputs)))
+         need(widths is None or count == len(widths), 'unused selector width')
+ 
+     def peek(self):
+@@ -178,7 +187,10 @@
+     need(type(encoding) is bytes and len(encoding) == size, 'missing exact instruction bytes')
+     name, width, ea, sib, has_disp = _decode(encoding)
+     need(type(mnemonic) is str and mnemonic == name, 'mnemonic/encoding mismatch')
+-    cur = _Cursor(ops, selector_widths)
++    if name in ('FST', 'FILD'):
++        need(type(selector_widths) is bytes, 'missing exact selector-width slice')
++    cur = (_Cursor(ops, selector_widths, node_widths=(2, 4, 8, 10)) if width == 2
++           else _Cursor(ops, selector_widths))
+     pointer = _pointer(cur, ea, sib, has_disp)
+     fip = cur.i
+     cur.eat('COPY', FIP, imm(va))
+@@ -188,14 +200,14 @@
+         literal = cur.temp('INT2FLOAT', 10, imm(int(name == 'FLD1')))
+         cur.push_moves()
+         cur.eat('COPY', ST[0], literal)
+-    elif name == 'FLD':
++    elif name in ('FLD', 'FILD'):
+         old7 = cur.temp('COPY', 10, ST[7])
+         cur.push_moves()
+         cur.eat('COPY', ST[0], old7)
+         mem = cur.i
+         src = ('ram', ea.disp, width) if ea.absolute else cur.temp('LOAD', width, imm(ram_id), pointer)
+         cvt = cur.i
+-        cur.eat('FLOAT2FLOAT', ST[0], src)
++        cur.eat('INT2FLOAT' if name == 'FILD' else 'FLOAT2FLOAT', ST[0], src)
+     else:
+         cvt = cur.i
+         if ea.absolute:
+@@ -205,8 +217,9 @@
+             value = cur.temp('FLOAT2FLOAT', width, ST[0])
+             mem = cur.i
+             cur.eat('STORE', None, imm(ram_id), pointer, value)
+-        for i in range(7):
+-            cur.eat('COPY', ST[i], ST[i + 1])
++        if name == 'FSTP':
++            for i in range(7):
++                cur.eat('COPY', ST[i], ST[i + 1])
+     need(cur.i == len(cur.ops), 'trailing effects')
+     form = name.lower() if ea is None else f'{name.lower()}_m{width * 8}'
+     return Candidate(va, size, form, width, ea, fip, cvt, mem)
+@@ -256,11 +269,11 @@
+     if plan.delta > 0:
+         need(not (before.occupied & 1 << ((before.top - 1) & 7)), 'push into occupied physical lane')
+     else:
+-        need(before.occupied & 1 << before.top, 'pop from empty physical lane')
++        need(before.occupied & 1 << before.top, 'read from empty physical lane')
+ 
+ 
+ def _push_value(plan, source_bits):
+-    """Independent lane witness for literals and signed zero/finite normal loads only."""
++    """Independent lane witness for literals, signed integers and zero/finite normal reals."""
+     if plan.width == 0:
+         need(source_bits is None, 'literal has no RAM operand')
+         source_bits = 0 if plan.form == 'fldz' else 0x3f800000
+@@ -268,6 +281,14 @@
+     else:
+         w = plan.width
+         need(uint(source_bits, 8 * w), 'missing source bits of exact input width')
++    if plan.form.startswith('fild_'):
++        # Exact integer magnitudes up to 2^63 fit the explicit 64-bit F80 significand.
++        sign = source_bits >> (8 * w - 1)
++        mag = (1 << (8 * w)) - source_bits if sign else source_bits
++        k = mag.bit_length()
++        sig = mag << (64 - k)
++        se = (sign << 15) | (16382 + k if k else 0)
++        return sig.to_bytes(8, 'little') + se.to_bytes(2, 'little')
+     frac_bits, exp_bits, bias = (23, 8, 127) if w == 4 else (52, 11, 1023)
+     exp_mask = (1 << exp_bits) - 1
+     exp = (source_bits >> frac_bits) & exp_mask
+@@ -295,9 +316,13 @@
+         tags = before.occupied | (1 << top)
+     else:
+         need(source_bits is None, 'unexpected store input bits')
+-        expected = (*before.lanes[1:], before.lanes[0])
+-        raw = (*before.lanes[1:], before.lanes[7])
+-        tags = before.occupied & ~(1 << before.top)
++        if plan.delta < 0:
++            expected = (*before.lanes[1:], before.lanes[0])
++            raw = (*before.lanes[1:], before.lanes[7])
++            tags = before.occupied & ~(1 << before.top)
++        else:
++            expected = raw = tuple(before.lanes)
++            tags = before.occupied
+     need((after.top, after.occupied) == (top, tags), 'wrong committed TOP/tags')
+     need(tuple(after.lanes) == expected, 'wrong committed ST lane(s)')
+     if raw_lanes is not None:
+@@ -306,10 +331,10 @@
+ 
+ 
+ def emit_candidate(record, encoding, *, ram_id, selector_widths=None):
+-    """Synthetic C++ helper body only; no dispatcher, host implementation or fallback.
+-
+-    The enclosing helper returns pcode::Status. `host` is a concrete future
+-    transactional host; `s.reg(offset,4)` reads only the current integer Step.
++    """Synthetic helper body only; no dispatcher or fallback.
++
++    The enclosing helper returns pcode::Status. `host` is the transactional
++    x87 host; `s.reg(offset,4)` reads only the current integer Step.
+     """
+     p = validate(record, encoding, ram_id=ram_id, selector_widths=selector_widths)
+     rows = [f'constexpr pcode::Insn insn{{0x{p.va:08x}u, {p.size}u}};']
+--- a/tools/lift/whole/boot.py
++++ b/tools/lift/whole/boot.py
+@@ -8,7 +8,7 @@
+ import thread_view
+ import tls_shape
+ import x87_shapes
+-from emit import BASE, Refuse, constant, require
++from emit import BASE, TEXT, Refuse, constant, require
+ 
+ 
+ COMMANDS = Path(__file__).resolve().parents[3] / 'runs/sho-bringup-913311e/output/CommandLine'
+@@ -18,7 +18,7 @@
+     'cave_track': '405ef4c2bb2ddc249515283bb89df394c1dab908edd2fd687aa256e28fb41eda',
+ }
+ WIDTH_SHA = 'dad95aeb16bec34ec919b5b23b73a62ea5be541dd79b3cf023ffd3239ba4ac6f'
+-X87 = frozenset({'FLDZ', 'FLD1', 'FLD', 'FSTP'})
++X87 = frozenset({'FLDZ', 'FLD1', 'FLD', 'FSTP', 'FST', 'FILD'})
+ 
+ 
+ def command_header(space):
+@@ -75,7 +75,10 @@
+ 
+ 
+ def scalar_ops(row, image, widths):
+-    va, size, _, _ = row
++    va, size, form, _ = row
++    if form in ('FST', 'FILD'):
++        require(type(va) is int and type(size) is int and 2 <= size <= 15 and
++                TEXT[0] <= va and va + size <= TEXT[1] and type(image) is bytes, 'x87-memory-extent')
+     try:
+         plan = x87_shapes.validate(row, image[va-BASE:va-BASE+size], ram_id=x87_shapes.RAM_ID,
+                                    selector_widths=widths)

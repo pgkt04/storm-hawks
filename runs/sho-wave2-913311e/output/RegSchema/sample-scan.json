@@ -1,0 +1,272 @@
+{
+ "format": "sho-register-scan-1",
+ "status": "complete",
+ "instructions": 29,
+ "ops": 184,
+ "first_va": 6301600,
+ "end_va": 6698225,
+ "totals": {
+  "exact": {
+   "extents": 20,
+   "sites": 247
+  },
+  "part": {
+   "extents": 0,
+   "sites": 0
+  },
+  "spans": {
+   "extents": 0,
+   "sites": 0
+  },
+  "unmapped": {
+   "extents": 0,
+   "sites": 0
+  }
+ },
+ "extents": [
+  {
+   "offset": 0,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "EAX"
+   ],
+   "cpp_type": "u32",
+   "reads": 12,
+   "writes": 4,
+   "first_va": 6301600
+  },
+  {
+   "offset": 4,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "ECX"
+   ],
+   "cpp_type": "u32",
+   "reads": 6,
+   "writes": 2,
+   "first_va": 6301607
+  },
+  {
+   "offset": 16,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "ESP"
+   ],
+   "cpp_type": "u32",
+   "reads": 26,
+   "writes": 11,
+   "first_va": 6301600
+  },
+  {
+   "offset": 24,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "ESI"
+   ],
+   "cpp_type": "u32",
+   "reads": 5,
+   "writes": 1,
+   "first_va": 6698199
+  },
+  {
+   "offset": 28,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "EDI"
+   ],
+   "cpp_type": "u32",
+   "reads": 0,
+   "writes": 1,
+   "first_va": 6698218
+  },
+  {
+   "offset": 512,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "CF"
+   ],
+   "cpp_type": "u8",
+   "reads": 1,
+   "writes": 3,
+   "first_va": 6483349
+  },
+  {
+   "offset": 514,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "PF"
+   ],
+   "cpp_type": "u8",
+   "reads": 0,
+   "writes": 2,
+   "first_va": 6483355
+  },
+  {
+   "offset": 518,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "ZF"
+   ],
+   "cpp_type": "u8",
+   "reads": 0,
+   "writes": 2,
+   "first_va": 6483355
+  },
+  {
+   "offset": 519,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "SF"
+   ],
+   "cpp_type": "u8",
+   "reads": 0,
+   "writes": 2,
+   "first_va": 6483355
+  },
+  {
+   "offset": 523,
+   "size": 1,
+   "resolution": "exact",
+   "registers": [
+    "OF"
+   ],
+   "cpp_type": "u8",
+   "reads": 0,
+   "writes": 3,
+   "first_va": 6483349
+  },
+  {
+   "offset": 644,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "EIP"
+   ],
+   "cpp_type": "u32",
+   "reads": 3,
+   "writes": 3,
+   "first_va": 6301632
+  },
+  {
+   "offset": 4268,
+   "size": 4,
+   "resolution": "exact",
+   "registers": [
+    "FPUInstructionPointer"
+   ],
+   "cpp_type": "u32",
+   "reads": 0,
+   "writes": 15,
+   "first_va": 6301604
+  },
+  {
+   "offset": 4352,
+   "size": 10,
+   "resolution": "exact",
+   "registers": [
+    "ST0"
+   ],
+   "cpp_type": "F80",
+   "reads": 15,
+   "writes": 16,
+   "first_va": 6301604
+  },
+  {
+   "offset": 4368,
+   "size": 10,
+   "resolution": "exact",
+   "registers": [
+    "ST1"
+   ],
+   "cpp_type": "F80",
+   "reads": 11,
+   "writes": 11,
+   "first_va": 6301604
+  },
+  {
+   "offset": 4384,
+   "size": 10,
+   "resolution": "exact",
+   "registers": [
+    "ST2"
+   ],
+   "cpp_type": "F80",
+   "reads": 8,
+   "writes": 8,
+   "first_va": 6301604
+  },
+  {
+   "offset": 4400,
+   "size": 10,
+   "resolution": "exact",
+   "registers": [
+    "ST3"
+   ],
+   "cpp_type": "F80",
+   "reads": 8,
+   "writes": 8,
+   "first_va": 6301604
+  },
+  {
+   "offset": 4416,
+   "size": 10,
+   "resolution": "exact",
+   "registers": [
+    "ST4"
+   ],
+   "cpp_type": "F80",
+   "reads": 8,
+   "writes": 8,
+   "first_va": 6301604
+  },
+  {
+   "offset": 4432,
+   "size": 10,
+   "resolution": "exact",
+   "registers": [
+    "ST5"
+   ],
+   "cpp_type": "F80",
+   "reads": 8,
+   "writes": 8,
+   "first_va": 6301604
+  },
+  {
+   "offset": 4448,
+   "size": 10,
+   "resolution": "exact",
+   "registers": [
+    "ST6"
+   ],
+   "cpp_type": "F80",
+   "reads": 8,
+   "writes": 8,
+   "first_va": 6301604
+  },
+  {
+   "offset": 4464,
+   "size": 10,
+   "resolution": "exact",
+   "registers": [
+    "ST7"
+   ],
+   "cpp_type": "F80",
+   "reads": 8,
+   "writes": 4,
+   "first_va": 6301604
+  }
+ ],
+ "registers_without_exact_sites": [],
+ "schema_sha256": "4c59d2802f40f1f5d45b04ad6a990ad0d4a5d9a76f808b1428cbbed45b60f7ea",
+ "stream_sha256": "9ecaf76a1526d117ed3beef7c3fdccae47d9ebb984c94fd2f3362d27fd078ffb",
+ "pilot_instructions_matched": 29
+}

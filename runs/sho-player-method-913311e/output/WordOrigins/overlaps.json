@@ -1,0 +1,157 @@
+{
+  "LOAD_STORE_pointer_space_counts": {
+    "LOAD:register": 164857,
+    "LOAD:unique": 259228,
+    "STORE:register": 358796,
+    "STORE:unique": 137337
+  },
+  "RAM_width_counts": {
+    "1": 1067,
+    "2": 67,
+    "4": 268693,
+    "8": 392
+  },
+  "actual_memory_overlaps": 0,
+  "authority": false,
+  "input_primary": "w40-proposed.json",
+  "literal_LOAD_STORE_overlaps": [],
+  "overlaps": [
+    {
+      "actual_target_site": [
+        "0x490063",
+        "1",
+        "3",
+        "",
+        "PUSH",
+        "native",
+        "",
+        ""
+      ],
+      "area": "cancelCallback.registration.prepad",
+      "boundary_numeral": "0x490065",
+      "input_or_minus1_for_output": 0,
+      "interpretation": "hypothetical RVA numeral",
+      "mnemonic": "JNZ",
+      "numeral": "0x490063",
+      "op": "CBRANCH",
+      "op_index": 1,
+      "role": "typed transfer destination; no memory extent",
+      "size": 4,
+      "source": "0x490047",
+      "source_site": [
+        "0x490047",
+        "2",
+        "2",
+        "",
+        "JNZ",
+        "branch",
+        "0x490063",
+        ""
+      ],
+      "watched_VA_start": "0x890065"
+    },
+    {
+      "actual_target_site": [
+        "0x5956a6",
+        "2",
+        "2",
+        "0x595620",
+        "MOV",
+        "native",
+        "",
+        ""
+      ],
+      "area": "cell.0x9956a8",
+      "boundary_numeral": "0x5956a8",
+      "input_or_minus1_for_output": 0,
+      "interpretation": "hypothetical RVA numeral",
+      "mnemonic": "JNZ",
+      "numeral": "0x5956a6",
+      "op": "CBRANCH",
+      "op_index": 1,
+      "role": "typed transfer destination; no memory extent",
+      "size": 4,
+      "source": "0x595687",
+      "source_site": [
+        "0x595687",
+        "2",
+        "2",
+        "0x595620",
+        "JNZ",
+        "branch",
+        "0x5956a6",
+        ""
+      ],
+      "watched_VA_start": "0x9956a8"
+    },
+    {
+      "actual_target_site": [
+        "0x5956a6",
+        "2",
+        "2",
+        "0x595620",
+        "MOV",
+        "native",
+        "",
+        ""
+      ],
+      "area": "cell.0x9956a8",
+      "boundary_numeral": "0x5956a8",
+      "input_or_minus1_for_output": 0,
+      "interpretation": "hypothetical RVA numeral",
+      "mnemonic": "JZ",
+      "numeral": "0x5956a6",
+      "op": "CBRANCH",
+      "op_index": 0,
+      "role": "typed transfer destination; no memory extent",
+      "size": 4,
+      "source": "0x5956c8",
+      "source_site": [
+        "0x5956c8",
+        "2",
+        "1",
+        "0x595620",
+        "JZ",
+        "branch",
+        "0x5956a6",
+        ""
+      ],
+      "watched_VA_start": "0x9956a8"
+    },
+    {
+      "actual_target_site": [
+        "0x5956a6",
+        "2",
+        "2",
+        "0x595620",
+        "MOV",
+        "native",
+        "",
+        ""
+      ],
+      "area": "cell.0x9956a8",
+      "boundary_numeral": "0x5956a8",
+      "input_or_minus1_for_output": 0,
+      "interpretation": "hypothetical RVA numeral",
+      "mnemonic": "JZ",
+      "numeral": "0x5956a6",
+      "op": "CBRANCH",
+      "op_index": 0,
+      "role": "typed transfer destination; no memory extent",
+      "size": 4,
+      "source": "0x5956dd",
+      "source_site": [
+        "0x5956dd",
+        "2",
+        "1",
+        "0x595620",
+        "JZ",
+        "branch",
+        "0x5956a6",
+        ""
+      ],
+      "watched_VA_start": "0x9956a8"
+    }
+  ],
+  "rows": 1422697
+}

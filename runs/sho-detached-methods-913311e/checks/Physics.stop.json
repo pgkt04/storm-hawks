@@ -1,0 +1,45 @@
+{
+  "scope": "detached-source-only",
+  "name": "Physics.stop",
+  "source": "runs/sho-detached-methods-913311e/sources/review.cpp",
+  "packets": {
+    "0x432120": {
+      "role": "method",
+      "line": 389,
+      "end": "0x4321a5",
+      "kinds": {
+        "native": 37,
+        "branch": 5,
+        "stop": 5,
+        "ret": 3
+      },
+      "stops": [
+        {
+          "pc": "0x432136",
+          "target": "0x6dfe20",
+          "reason": "call-unowned-resume"
+        },
+        {
+          "pc": "0x432157",
+          "target": "0x6dfe60",
+          "reason": "call-unowned-resume"
+        },
+        {
+          "pc": "0x432160",
+          "target": "0x656570",
+          "reason": "call-unowned-resume"
+        },
+        {
+          "pc": "0x432178",
+          "target": "0x431390",
+          "reason": "call-unowned-resume"
+        },
+        {
+          "pc": "0x43219a",
+          "target": "0x656d60",
+          "reason": "call-unowned-resume"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "distinct_statement_lists": 293,
+  "evidence": {
+    "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz.widths": "dad95aeb16bec34ec919b5b23b73a62ea5be541dd79b3cf023ffd3239ba4ac6f",
+    "runs/sho-init-913311e/generated/sites.tsv": "be33506f6d394e3ffdaecf958d3ffe174bc66e99c4ae833b3432c3c345191c20",
+    "runs/sho-precision-913311e/generated/sites.tsv": "6f6c986db0c7b4bdf11b35db8a252070791fe011e0a70ec79895a06b1ccffacd"
+  },
+  "forms": {
+    "ADC": 642,
+    "SBB": 412
+  },
+  "generated_native_sites_checked": false,
+  "orphan_sites": 23,
+  "owners": 269,
+  "prior_stops": 1054,
+  "raw_ops": 17781,
+  "selector_bytes": 1584,
+  "selector_counts": {
+    "0": 666,
+    "3": 283,
+    "7": 105
+  },
+  "sites_sha256": "0e94b31fe3fa3e0903b79aa8111aabab0d3ec1a7bab3ad8401945aec2a2320b7",
+  "templates": {
+    "ADC 10 unique8,register8": 1,
+    "ADC 11 ram32,register32": 2,
+    "ADC 11 unique32,register32": 103,
+    "ADC 13 register32,ram32": 1,
+    "ADC 13 register32,register32": 195,
+    "ADC 13 register32,unique32": 253,
+    "ADC 81 register32,const32": 80,
+    "ADC 83 ram32,const32": 1,
+    "ADC 83 register32,const32": 5,
+    "ADC 83 unique32,const32": 1,
+    "SBB 1a register8,register8": 54,
+    "SBB 1b register32,ram32": 1,
+    "SBB 1b register32,register32": 288,
+    "SBB 1b register32,unique32": 30,
+    "SBB 83 register32,const32": 39
+  },
+  "witness": {
+    "encoding": "1bc0",
+    "ops": 15,
+    "owner": "0x694c8c",
+    "pc": "0x694c97",
+    "statements": [
+      "carry_reg<Carry::subtract,4>(s,0,s.reg(0,4));",
+      "s.retire();"
+    ]
+  }
+}

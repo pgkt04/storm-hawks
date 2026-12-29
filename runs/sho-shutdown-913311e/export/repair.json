@@ -1,0 +1,57 @@
+{
+  "sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "helper_sha256": "679a56dc47d6dc83463e47019a9e5b17e46574f847c446d956f0318cd64433ac",
+  "functions_sha256": "77a2c180559b306e4f9a2ab7d7868cfa2be2a86d53078974cef1fb019e21d9bc",
+  "internal_entries": 34206,
+  "export": {
+    "instructions": 1422697,
+    "decoded_bytes": 4409493,
+    "ops": 6214283,
+    "empty_ops": 714,
+    "bands": 75
+  },
+  "sites": 4082,
+  "callers": 3400,
+  "decoded_resume": 4172,
+  "additional_calls": 90,
+  "instruction_sha256": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+  "local_correction": "ASCII log at 0x987034, not a code pointer to 0x676f6c",
+  "other_noreturn": [
+    "_CxxThrowException",
+    "__CxxFrameHandler3",
+    "_exit",
+    "_invoke_watson",
+    "abort",
+    "exit",
+    "terminate"
+  ],
+  "additional_entries": {
+    "initializer_defined": 1170,
+    "initializer_existing": 133,
+    "supplement_defined": 686,
+    "direct_defined": 25,
+    "method_defined": 64,
+    "method_held": 2,
+    "shutdown_defined": 88
+  },
+  "method_proposals_sha256": "01e2e89e5fa53140d91c05e735727f63cd324fa6e1d892e65b498779528ab1e1",
+  "method_review": {
+    "trial_map": "6ad64025814a80a6416749c2a557eb5bca113faadf3cdc3f86beab4ae132e759",
+    "held": {
+      "0x417800": [
+        "aligned data word names interior 0x417845"
+      ],
+      "0x41fe50": [
+        "unresolved indirect jump"
+      ]
+    },
+    "geometry": "434925f402dab1f2d5e56561f6dfac4e67657ae4aef99c939c4375e733ab2c11",
+    "dispatch_authorized": false
+  },
+  "shutdown_review": {
+    "prior_map": "c09f51c817ecc91df5a06f6199f1b19700f0ddcf1c6512be8c2cbde896ca868b",
+    "proposed_sha256": "18580b42148458a571888a0d1fe38304741e72552b3be8d4136ab6e421811839",
+    "held": {},
+    "dispatch_authorized": false
+  }
+}

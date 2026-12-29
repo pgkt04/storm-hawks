@@ -1,0 +1,594 @@
+--- a/tools/lift/whole/check_link.py
++++ b/tools/lift/whole/check_link.py
+@@ -1,78 +1,28 @@
+-"""Verify that a linked Clang/MinGW client contains the generated blocks. Never run the target."""
++"""Verify the linked Clang/MinGW client against generated and reviewed metadata. Never run the target."""
+ import argparse
+-import csv
+ import hashlib
+ import json
+ from pathlib import Path
+-import re
+ import subprocess
++import sys
+ 
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++from strict_link_metadata import inspect_link
+ 
+-SYMBOL = re.compile(r'^([0-9a-f]+)\s+\S+\s+\d+\s+whole::((?:fn|orphan|part)_[a-f0-9]{8}|op_\w+)\(')
+-FORBIDDEN = re.compile(r'^(?:CreateProcess|ShellExecute|WinExec|LoadLibrary|GetProcAddress|LdrLoadDll|WSA|socket$|'
+-                       r'connect$|Internet|WinHttp|URLDownload|system$|_wsystem|_popen|_w?exec|_w?spawn)', re.I)
+ 
+-
+-def inspect_imports(text):
+-    if 'Arch: x86_64' not in text or not re.search(r'DelayImportDescriptorRVA: 0x0\s', text):
+-        raise ValueError('unexpected image architecture or delay imports')
+-    if not re.search(r'BoundImportRVA: 0x0\s', text):
+-        raise ValueError('unexpected bound imports')
+-    for section in text.split('Section {')[1:]:
+-        flags = section.partition('}')[0]
+-        if 'IMAGE_SCN_MEM_WRITE' in flags and 'IMAGE_SCN_MEM_EXECUTE' in flags:
+-            raise ValueError('writable executable section')
+-    imports = {}
+-    for table in re.findall(r'^Import \{([^}]+)\}', text, re.M):
+-        dll = re.search(r'Name: (\S+)', table)
+-        if not dll or not re.fullmatch(r'KERNEL32\.dll|api-ms-win-crt-[\w-]+\.dll', dll[1], re.I):
+-            raise ValueError('unexpected host library')
+-        symbols = re.findall(r'Symbol: (\S+) \(\d+\)', table)
+-        if not symbols or len(symbols) != table.count('Symbol:') or any(FORBIDDEN.match(s) for s in symbols):
+-            raise ValueError('unknown, nonlocal or forwarding import')
+-        imports[dll[1]] = symbols
+-    if not imports:
+-        raise ValueError('missing import evidence')
+-    return imports
+-
+-
+-def inspect_map(output, link_map):
+-    stats = json.loads((output / 'program.json').read_bytes())
+-    with (output / 'functions.tsv').open(encoding='utf-8') as f:
+-        wanted = {'fn_' + r['entry_va'] for r in csv.DictReader(f, delimiter='\t')}
+-    if len(wanted) != stats['functions']:
+-        raise ValueError('inconsistent function manifest')
+-    linked = {}
+-    unit_names = set()
+-    with link_map.open(encoding='utf-8') as stream:
+-        for line in stream:
+-            match = SYMBOL.match(line)
+-            if match:
+-                if linked.setdefault(match[2], match[1]) != match[1]:
+-                    raise ValueError('ambiguous function symbol')
+-            if '.cpp.obj:(.text)' in line:
+-                unit_names.add(line.split(':(.text)')[0].replace('\\', '/').split('/')[-1])
+-    functions = {s for s in linked if s.startswith('fn_')}
+-    ops = sum(s.startswith('op_') for s in linked)
+-    if functions != wanted or stats['blocks'] != len(linked) - ops or ops != stats['instruction_bodies']:
+-        raise ValueError('missing or stale function, fragment or operation in linker map')
+-    if not all(Path(path).name + '.obj' in unit_names for path in stats['sources']):
+-        raise ValueError('missing translation unit in linker map')
+-    return {'functions': len(functions), 'blocks': len(linked) - ops, 'operation_bodies': ops,
+-            'entry': stats['entry'], 'entry_symbol_rva': '0x' + linked[f"fn_{int(stats['entry'], 16):08x}"]}
+-
+-
+ def main():
+     cli = argparse.ArgumentParser(description=__doc__)
+     cli.add_argument('generated', type=Path)
+     cli.add_argument('build', type=Path)
+     cli.add_argument('--readobj', type=Path, required=True, help='trusted llvm-readobj from the build toolchain')
++    cli.add_argument('--reviewed-imports', type=Path, required=True,
++                     help='independently reviewed JSON object mapping host DLL names to allowed named symbols')
+     args = cli.parse_args()
+-    image = args.build / 'skyrace-offline.exe'
+-    result = inspect_map(args.generated, image.with_suffix('.map'))
++    image = (args.build / 'skyrace-offline.exe').resolve(strict=True)
++    approved = json.loads(args.reviewed_imports.read_bytes())
+     headers = subprocess.run([args.readobj.resolve(strict=True), '--file-headers', '--sections', '--coff-imports',
+-                              image.resolve(strict=True)], check=True, timeout=20, capture_output=True, text=True)
+-    result['imports'] = inspect_imports(headers.stdout)
++                              image], check=True, timeout=20, capture_output=True, text=True)
++    result = inspect_link(args.generated, image.with_suffix('.map'), headers.stdout, approved)
+     with image.open('rb') as file:
+         result['sha256'] = hashlib.file_digest(file, 'sha256').hexdigest()
+     result['bytes'] = image.stat().st_size
+--- a/tools/lift/whole/generate.py
++++ b/tools/lift/whole/generate.py
+@@ -353,7 +353,7 @@
+     if not isinstance(receipt, dict) or receipt.get('inputs') != inputs:
+         return False
+     files = receipt.get('files')
+-    if not isinstance(files, dict) or not {'program.json', 'sources.cmake', 'image_data.cpp'} <= files.keys():
++    if not isinstance(files, dict) or not {'program.json', 'sources.cmake', 'image_data.cpp', 'link_symbols.txt'} <= files.keys():
+         return False
+     for name, expected in files.items():
+         path = destination / name
+@@ -412,6 +412,10 @@
+         put(f'bands/{band:08x}.cpp', compiler.end_band())
+     put('sites.tsv', compiler.sites.getvalue().encode('ascii'))
+     put('functions.tsv', compiler.functions())
++    with io.StringIO() as names:
++        names.writelines(f'{block[3]}\n' for block in compiler.blocks)
++        names.writelines(f'{name}\n' for name in sorted(compiler.used))
++        put('link_symbols.txt', names.getvalue().encode('ascii'))
+     put('program.cpp', compiler.program(ENTRY))
+     metadata = image_data.generate(image, destination)
+     hashes['image_data.cpp'] = metadata['source_sha256']
+--- a/tests/test_whole_program.py
++++ b/tests/test_whole_program.py
+@@ -5,8 +5,10 @@
+ import unittest
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools/lift/whole'))
+-import check_link
++sys.path.insert(0, str(Path(__file__).resolve().parent))
+ import generate
++import link_regressions
++import strict_link_metadata
+ 
+ 
+ A = 0x401000
+@@ -102,7 +104,7 @@
+         with tempfile.TemporaryDirectory() as tmp:
+             dest = Path(tmp)
+             inputs = {'client': 'original', 'compiler': {'lower': 'sha'}}
+-            outputs = {'program.json', 'sources.cmake', 'image_data.cpp', 'bands/00400000.cpp'}
++            outputs = {'program.json', 'sources.cmake', 'image_data.cpp', 'bands/00400000.cpp', 'link_symbols.txt'}
+             files = {}
+             for name in outputs:
+                 generate.commit_output(dest / name, name.encode())
+@@ -117,15 +119,11 @@
+             path.unlink()
+             self.assertFalse(generate.current(dest, inputs))
+ 
+-    def test_import_audit_rejects_dynamic_loader_network_and_writable_code(self):
+-        header = ('Arch: x86_64\nDelayImportDescriptorRVA: 0x0\nBoundImportRVA: 0x0\n'
+-                  'Section { IMAGE_SCN_MEM_EXECUTE }\nImport {\n  Name: KERNEL32.dll\n  Symbol: Sleep (0)\n}\n')
+-        self.assertEqual(check_link.inspect_imports(header), {'KERNEL32.dll': ['Sleep']})
+-        for old, new in [('KERNEL32.dll', 'WS2_32.dll'), ('Sleep', 'LoadLibraryW'), ('Sleep', 'GetProcAddress'),
+-                         ('Sleep', 'CreateProcessA'), ('EXECUTE', 'EXECUTE IMAGE_SCN_MEM_WRITE'),
+-                         ('DelayImportDescriptorRVA: 0x0', 'DelayImportDescriptorRVA: 0x2000')]:
+-            with self.assertRaises(ValueError):
+-                check_link.inspect_imports(header.replace(old, new))
++    def test_static_link_metadata_contracts(self):
++        with tempfile.TemporaryDirectory() as scratch:
++            for case in link_regressions.run(strict_link_metadata, Path(scratch), True):
++                with self.subTest(case=case['case']):
++                    self.assertTrue(case['pass'], case)
+ 
+ 
+ if __name__ == '__main__':
+--- /dev/null
++++ b/tools/lift/whole/strict_link_metadata.py
+@@ -0,0 +1,218 @@
++"""Proposed W4 verifier for LLVM COFF readobj text and LLD map text. No execution or PE loading."""
++import csv
++import json
++import re
++
++
++LIBRARY = re.compile(r'(?:KERNEL32\.dll|api-ms-win-crt-[a-z0-9-]+\.dll)', re.ASCII | re.I)
++FORBIDDEN = re.compile(r'^(?:CreateProcess|ShellExecute|WinExec|LoadLibrary|GetProcAddress|LdrLoadDll|WSA|socket$|'
++                       r'connect$|Internet|WinHttp|URLDownload|system$|_wsystem|_popen|_w?exec|_w?spawn)', re.I)
++# The pinned build profile expects exactly one executable section: non-writable .text.
++CODE, EXEC, READ, WRITE = 0x20, 0x20000000, 0x40000000, 0x80000000
++CHARACTERISTICS = ((CODE, 'IMAGE_SCN_CNT_CODE'), (EXEC, 'IMAGE_SCN_MEM_EXECUTE'),
++                   (READ, 'IMAGE_SCN_MEM_READ'), (WRITE, 'IMAGE_SCN_MEM_WRITE'))
++SYMBOL_NAME = re.compile(r'(?:(?:fn|part|orphan)_[0-9a-f]{8}|op_[A-Za-z0-9_]+_[0-9a-f]{16})')
++SYMBOL_ROW = re.compile(r'whole::((?:fn|part|orphan|op)_[^\s(]+)\(')
++MAP_ROW = re.compile(r'^([0-9a-fA-F]+)\s+([0-9a-fA-F]+)\s+\d+\s+(\S.*)$')
++SECTION_ROW = re.compile(r'\.[\w$.-]+')
++OBJECT_TEXT = '.cpp.obj:(.text)'
++
++
++def values(lines, label):
++    prefix = label + ':'
++    for line in lines:
++        stripped = line.lstrip()
++        if stripped.startswith(prefix):
++            yield stripped[len(prefix):].strip()
++
++
++def one(lines, label):
++    matches = list(values(lines, label))
++    if len(matches) != 1:
++        raise ValueError(f'expected exactly one {label} field')
++    return matches[0]
++
++
++def number(lines, label):
++    value = one(lines, label)
++    if not re.fullmatch(r'(?:0x[0-9A-Fa-f]+|[0-9]+)', value):
++        raise ValueError(f'invalid {label}')
++    return int(value, 16 if value.startswith('0x') else 10)
++
++
++def records(lines, label):
++    opening = label + ' {'
++    start = None
++    close = None
++    for i, line in enumerate(lines):
++        if line.strip() == opening:
++            if start is not None:
++                raise ValueError(f'nested {label} record')
++            start = i + 1
++            close = line[:len(line) - len(line.lstrip())] + '}'
++        elif start is not None and line.rstrip() == close:
++            yield lines[start:i]
++            start = None
++    if start is not None:
++        raise ValueError(f'unterminated {label} record')
++
++
++def executable_section(lines):
++    count, text = 0, None
++    for section in records(lines, 'Section'):
++        count += 1
++        name = one(section, 'Name').split(maxsplit=1)
++        if not name:
++            raise ValueError('missing section name')
++        flags = [m[1] for line in section if (m := re.fullmatch(r'Characteristics \[ \((0x[0-9A-Fa-f]+)\)', line.strip()))]
++        if len(flags) != 1:
++            raise ValueError('missing or duplicate section characteristics')
++        mask = int(flags[0], 16)
++        for bit, label in CHARACTERISTICS:
++            listed = any(line.lstrip().startswith(label + ' (') for line in section)
++            if listed != bool(mask & bit):
++                raise ValueError('inconsistent section characteristics')
++        if name[0] == '.text' or mask & EXEC:
++            if (text is not None or name[0] != '.text' or
++                    mask & (CODE | EXEC | READ | WRITE) != (CODE | EXEC | READ)):
++                raise ValueError('expected only read-execute .text')
++            lo = number(section, 'VirtualAddress')
++            size = min(number(section, 'VirtualSize'), number(section, 'RawDataSize'))
++            if not size or lo + size > 1 << 32:
++                raise ValueError('invalid executable extent')
++            text = lo, lo + size
++    if count != number(lines, 'SectionCount') or text is None:
++        raise ValueError('missing section evidence')
++    if not text[0] <= number(lines, 'AddressOfEntryPoint') < text[1]:
++        raise ValueError('PE entry outside file-backed executable section')
++    return text
++
++
++def _image_metadata(text, approved):
++    """approved: a separately reviewed {DLL: [case-sensitive names]} upper bound, never candidate metadata."""
++    lines = text.splitlines()
++    if one(lines, 'Arch') != 'x86_64' or one(lines, 'Format') != 'COFF-x86-64':
++        raise ValueError('unexpected file architecture or format')
++    for directory in ('BoundImport', 'DelayImportDescriptor'):
++        if number(lines, directory + 'RVA') != 0 or number(lines, directory + 'Size') != 0:
++            raise ValueError('unexpected bound or delay import directory')
++    blocked_records = {'BoundImport {', 'BoundImportDescriptor {', 'DelayImport {', 'DelayImportDescriptor {'}
++    if any(line.strip() in blocked_records for line in lines):
++        raise ValueError('unexpected bound or delay import records')
++    if not number(lines, 'ImportTableRVA') or not number(lines, 'ImportTableSize'):
++        raise ValueError('missing direct import directory')
++    text_extent = executable_section(lines)
++
++    if not isinstance(approved, dict):
++        raise ValueError('reviewed imports must be a mapping')
++    allowed = {}
++    for dll, names in approved.items():
++        if (not isinstance(dll, str) or not LIBRARY.fullmatch(dll) or dll.lower() in allowed or
++                not isinstance(names, (tuple, list, set, frozenset)) or not names or
++                not all(isinstance(s, str) and s for s in names)):
++            raise ValueError('invalid reviewed import inventory')
++        allowed[dll.lower()] = frozenset(names)
++    imports, seen = {}, set()
++    for descriptor in records(lines, 'Import'):
++        dll = one(descriptor, 'Name')
++        key = dll.lower()
++        if key not in allowed or key in seen:
++            raise ValueError('unexpected or repeated direct import module')
++        seen.add(key)
++        symbols = []
++        for raw in values(descriptor, 'Symbol'):
++            m = re.fullmatch(r'([^()#\s]+) \([0-9]+\)', raw)
++            if not m or m[1] not in allowed[key] or FORBIDDEN.match(m[1]):
++                raise ValueError(f'unapproved named import for {dll}')
++            symbols.append(m[1])
++        if not symbols:
++            raise ValueError('missing named imports')
++        imports[dll] = symbols
++    if not imports:
++        raise ValueError('missing direct import records')
++    return imports, text_extent
++
++
++def inspect_imports(text, approved):
++    return _image_metadata(text, approved)[0]
++
++
++def manifest(directory, stats):
++    # Independent of the linker map: written from compiler.blocks and compiler.used during generation.
++    symbols = {}
++    with (directory / 'link_symbols.txt').open(encoding='ascii') as file:
++        for line in file:
++            name = line.rstrip('\n')
++            if not SYMBOL_NAME.fullmatch(name) or name in symbols:
++                raise ValueError('invalid or duplicate generated symbol')
++            symbols[name] = None
++    with (directory / 'functions.tsv').open(encoding='utf-8') as file:
++        entries = set()
++        for row in csv.DictReader(file, delimiter='\t'):
++            name = 'fn_' + row['entry_va']
++            if name not in symbols or name in entries:
++                raise ValueError('unknown or repeated function manifest entry')
++            entries.add(name)
++    functions = sum(n.startswith('fn_') for n in symbols)
++    ops = sum(n.startswith('op_') for n in symbols)
++    if (len(entries) != functions or functions != stats['functions'] or ops != stats['instruction_bodies'] or
++            len(symbols) - ops != stats['blocks']):
++        raise ValueError('inconsistent generated inventory counts')
++    return symbols
++
++
++def inspect_map(directory, link_map, *, expected_text=None):
++    stats = json.loads((directory / 'program.json').read_bytes())
++    symbols = manifest(directory, stats)
++    text = None
++    in_text = False
++    linked = 0
++    missing_units = {p + '.obj' for p in stats['sources']}
++    generated_dir = '/' + directory.name + '/'
++    with link_map.open(encoding='utf-8') as file:
++        for line in file:
++            row = MAP_ROW.match(line)
++            if not row:
++                continue
++            payload = row[3]
++            if payload.startswith('.') and SECTION_ROW.fullmatch(payload):
++                in_text = payload == '.text'
++                if in_text:
++                    if text is not None:
++                        raise ValueError('duplicate .text map output section')
++                    lo, size = int(row[1], 16), int(row[2], 16)
++                    text = lo, lo + size
++            elif in_text and payload.endswith(OBJECT_TEXT):
++                # CMake emits the output directory's path before generated/<source>.cpp.obj.
++                path = payload.removesuffix(':(.text)').replace('\\', '/')
++                _, sep, rel = ('/' + path).rpartition(generated_dir)
++                if sep:
++                    missing_units.discard(rel)
++            elif payload.startswith('whole::') and (m := SYMBOL_ROW.match(payload)):
++                name, rva = m[1], int(row[1], 16)
++                if name not in symbols:
++                    raise ValueError(f'unexpected generated symbol: {name}')
++                if not in_text or not text[0] <= rva < text[1]:
++                    raise ValueError(f'generated symbol outside map .text: {name}')
++                if symbols[name] is None:
++                    symbols[name] = rva
++                    linked += 1
++                elif symbols[name] != rva:
++                    raise ValueError(f'ambiguous generated symbol: {name}')
++    if expected_text is not None and text != expected_text:
++        raise ValueError('map .text extent differs from PE file-backed .text')
++    if linked != len(symbols):
++        missing = next(s for s, rva in symbols.items() if rva is None)
++        raise ValueError(f'missing generated symbol: {missing}')
++    if missing_units:
++        raise ValueError(f'missing generated input unit: {min(missing_units)}')
++    entry = f"fn_{int(stats['entry'], 16):08x}"
++    if entry not in symbols:
++        raise ValueError('unknown guest entry')
++    return {'functions': stats['functions'], 'blocks': stats['blocks'], 'operation_bodies': stats['instruction_bodies'],
++            'entry': stats['entry'], 'entry_symbol_rva': f'0x{symbols[entry]:08x}'}
++
++
++def inspect_link(directory, link_map, readobj_text, approved):
++    imports, extent = _image_metadata(readobj_text, approved)
++    return {**inspect_map(directory, link_map, expected_text=extent), 'imports': imports}
+--- /dev/null
++++ b/tests/link_regressions.py
+@@ -0,0 +1,213 @@
++"""Exercise trusted check_link-compatible parsers with tiny, synthetic metadata only."""
++import argparse
++from collections import Counter
++import importlib.util
++import json
++from pathlib import Path
++import tempfile
++
++
++KERNEL = 'KERNEL32.dll'
++HEAP = 'api-ms-win-crt-heap-l1-1-0.dll'
++# Test policy, not a policy for any executable. Never discover this from the candidate.
++DIRECT = ((KERNEL, ('Sleep', 'CloseHandle')), (HEAP, ('malloc',)))
++APPROVED = dict(DIRECT)
++CODE, INIT, EXEC, READ, WRITE = 0x20, 0x40, 0x20000000, 0x40000000, 0x80000000
++BITS = ((CODE, 'IMAGE_SCN_CNT_CODE'), (INIT, 'IMAGE_SCN_CNT_INITIALIZED_DATA'),
++        (EXEC, 'IMAGE_SCN_MEM_EXECUTE'), (READ, 'IMAGE_SCN_MEM_READ'), (WRITE, 'IMAGE_SCN_MEM_WRITE'))
++TEXT = ('.text', 0x1000, 0x600, CODE | READ | EXEC)
++RDATA = ('.rdata', 0x3000, 0x600, INIT | READ)
++DATA = ('.data', 0x4000, 0x200, INIT | READ | WRITE)
++SECTIONS = (TEXT, RDATA, DATA)
++ENTRY = 'fn_00401000'
++FUNCTION = 'fn_00402000'
++PART = 'part_00401020'
++ORPHAN = 'orphan_00401100'
++OP1, OP2 = 'op_NOP_a000000000000001', 'op_ADD_a000000000000002'
++NAMES = (ENTRY, PART, ORPHAN, FUNCTION, OP1, OP2)
++BAND, OPS, PROGRAM = 'bands/00400000.cpp', 'operations/a.cpp', 'program.cpp'
++SOURCES = (BAND, OPS, PROGRAM)
++DELAY_TABLE = ('DelayImport {\n  Name: KERNEL32.dll\n  Attributes: 0x1\n'
++               '  Import {\n    Symbol: Sleep (0)\n    Address: 0x3420\n  }\n}\n')
++
++
++def section(i, name, va, size, flags):
++    named_flags = ''.join(f'      {label} (0x{bit:X})\n' for bit, label in BITS if flags & bit)
++    return (f'  Section {{\n    Number: {i}\n    Name: {name} ({name.encode().ljust(8, bytes(1)).hex(" ").upper()})\n'
++            f'    VirtualSize: 0x{size:X}\n    VirtualAddress: 0x{va:X}\n    RawDataSize: {size}\n'
++            f'    Characteristics [ (0x{flags:X})\n{named_flags}    ]\n  }}\n')
++
++
++def headers(direct=DIRECT, sections=SECTIONS, entry=0x1000, delay=(0, 0), bound=(0, 0), extra='',
++            declared=None, directory=None):
++    count = len(sections) if declared is None else declared
++    import_rva, import_size = directory if directory is not None else (0x3000, 20 * (len(direct) + 1))
++    tables = []
++    for i, (dll, syms) in enumerate(direct):
++        symbols = ''.join(f'  Symbol: {s} ({n})\n' for n, s in enumerate(syms))
++        tables.append(f'Import {{\n  Name: {dll}\n  ImportLookupTableRVA: 0x{0x3100 + 0x40 * i:X}\n'
++                      f'  ImportAddressTableRVA: 0x{0x3200 + 0x40 * i:X}\n{symbols}}}\n')
++    return ('\nFile: synthetic.exe\nFormat: COFF-x86-64\nArch: x86_64\nAddressSize: 64bit\n'
++            f'ImageFileHeader {{\n  Machine: IMAGE_FILE_MACHINE_AMD64 (0x8664)\n  SectionCount: {count}\n}}\n'
++            f'ImageOptionalHeader {{\n  Magic: 0x20B\n  AddressOfEntryPoint: 0x{entry:X}\n  DataDirectory {{\n'
++            f'    ImportTableRVA: 0x{import_rva:X}\n    ImportTableSize: 0x{import_size:X}\n'
++            f'    BoundImportRVA: 0x{bound[0]:X}\n    BoundImportSize: 0x{bound[1]:X}\n'
++            f'    DelayImportDescriptorRVA: 0x{delay[0]:X}\n    DelayImportDescriptorSize: 0x{delay[1]:X}\n'
++            '  }\n}\nSections [\n' + ''.join(section(i, *s) for i, s in enumerate(sections, 1)) + ']\n'
++            + ''.join(tables) + extra)
++
++
++def pair_counts(result):
++    return Counter((dll.casefold(), s) for dll, symbols in result.items() for s in symbols)
++
++
++def image_cases():
++    baseline = headers()
++    yield 'direct-reviewed-pairs-and-rx-text-rw-data', baseline, APPROVED
++    yield 'dll-case-insensitive-symbol-case-sensitive', headers(direct=((KERNEL.lower(), DIRECT[0][1]), DIRECT[1])), APPROVED
++    yield 'descriptor-order-does-not-change-imports', headers(direct=tuple(reversed(DIRECT))), APPROVED
++    yield 'text-entry-last-byte', headers(entry=0x15ff), APPROVED
++    yield 'unknown-library', baseline.replace(KERNEL, 'WS2_32.dll'), None
++    yield 'unknown-api-set-minor-version', baseline.replace('heap-l1-1-0', 'heap-l1-1-9'), None
++    for forbidden in ('LoadLibraryW', 'GetProcAddress', 'CreateProcessA'):
++        yield 'known-forbidden-' + forbidden, baseline.replace('Sleep (0)', forbidden + ' (0)'), None
++    yield 'ordinary-symbol-misspelling-same-hint', baseline.replace('CloseHandle (1)', 'CloseHandel (1)'), None
++    yield 'ordinary-symbol-wrong-case', baseline.replace('Sleep (0)', 'sleep (0)'), None
++    yield 'reviewed-symbols-swapped-between-dlls', headers(direct=((KERNEL, ('malloc', 'CloseHandle')), (HEAP, ('Sleep',)))), None
++    yield 'ordinal-only-among-named-imports', baseline.replace('CloseHandle (1)', '(17)'), None
++    yield 'duplicate-descriptor-no-silent-overwrite', headers(direct=((KERNEL, ('Sleep',)), (KERNEL, ('CloseHandle',)), DIRECT[1])), None
++    yield 'direct-record-without-directory', headers(directory=(0, 0)), None
++    yield 'direct-directory-without-records', headers(direct=(), directory=(0x3000, 0x28)), None
++    yield 'delay-directory-present', headers(delay=(0x3400, 0x40), extra=DELAY_TABLE), None
++    yield 'delay-rva-only', headers(delay=(0x3400, 0)), None
++    yield 'delay-size-only', headers(delay=(0, 0x40)), None
++    yield 'delay-descriptor-contradicts-zero-directory', headers(extra=DELAY_TABLE), None
++    yield 'delay-field-missing', baseline.replace('    DelayImportDescriptorSize: 0x0\n', ''), None
++    yield 'contradictory-delay-fields', baseline.replace('    DelayImportDescriptorRVA: 0x0\n',
++          '    DelayImportDescriptorRVA: 0x0\n    DelayImportDescriptorRVA: 0x3400\n'), None
++    yield 'bound-directory-present', headers(bound=(0x3400, 0x28)), None
++    yield 'bound-size-only', headers(bound=(0, 0x28)), None
++    yield 'writable-executable-text', headers(sections=((*TEXT[:3], TEXT[3] | WRITE), RDATA, DATA)), None
++    yield 'writable-executable-later-section', headers(sections=(TEXT, RDATA, (*DATA[:3], DATA[3] | EXEC))), None
++    yield 'additional-rx-section', headers(sections=(*SECTIONS, ('.extra', 0x5000, 0x200, TEXT[3]))), None
++    yield 'text-not-executable', headers(sections=((*TEXT[:3], TEXT[3] & ~EXEC), RDATA, DATA)), None
++    yield 'omitted-section-record', headers(sections=(TEXT, DATA), declared=3), None
++    yield 'entry-at-exclusive-text-end', headers(entry=0x1600), None
++    yield 'entry-in-read-only-data', headers(entry=RDATA[1]), None
++    yield 'wrong-architecture', baseline.replace('Arch: x86_64', 'Arch: i386'), None
++
++
++def map_row(rva, size, alignment, payload):
++    return f'{rva:08x} {size:08x} {alignment:5d} {payload}\n'
++
++
++def symbol_row(rva, name):
++    return map_row(rva, 0, 0, f'                whole::{name}(pcode::integer::Machine&, unsigned int)')
++
++
++def link_map():
++    def unit(addr, size, path):
++        return map_row(addr, size, 16, '        CMakeFiles/skyrace-offline.dir/generated/' + path + '.obj:(.text)')
++    return ('Address  Size     Align Out     In      Symbol\n' + map_row(0x1000, 0x600, 4096, '.text')
++            + unit(0x1000, 0x80, BAND)
++            + ''.join(symbol_row(0x1010 + i * 16, n) for i, n in enumerate(NAMES[:4]))
++            + unit(0x1080, 0x40, OPS) + symbol_row(0x1080, OP1) + symbol_row(0x1090, OP2)
++            + unit(0x10c0, 0x20, PROGRAM) + map_row(0x3000, 0x600, 4096, '.rdata'))
++
++
++def map_cases():
++    original = link_map()
++    yield 'complete-generations-and-entry', original, True
++    yield 'repeated-same-address-symbol', original.replace(symbol_row(0x1010, ENTRY), symbol_row(0x1010, ENTRY) * 2), True
++    for name, addr in ((ENTRY, 0x1010), (PART, 0x1020), (ORPHAN, 0x1030), (FUNCTION, 0x1040), (OP2, 0x1090)):
++        yield 'missing-' + name.split('_')[0] + f'-{addr:x}', original.replace(symbol_row(addr, name), ''), False
++    for description, old, new in (
++        ('wrong-fn-same-count', FUNCTION, 'fn_00402001'),
++        ('wrong-part-address-same-count', PART, 'part_00401021'),
++        ('wrong-orphan-role-same-count-and-address', ORPHAN, 'part_00401100'),
++        ('wrong-op-body-name-same-count', OP2, 'op_ADD_a000000000000003'),
++        ('wrong-op-mnemonic-same-body-suffix', OP2, 'op_SUB_a000000000000002'),
++        ('ordinary-nongenerated-symbol-replaces-part', PART, 'ordinary_helper'),
++        ('missing-translation-unit', 'generated/' + BAND, 'generated/bands/00410000.cpp'),
++        ('host-unit-shares-generated-basename', 'generated/' + PROGRAM, 'whole/program.cpp'),
++    ):
++        yield description, original.replace(old, new), False
++    yield 'same-symbol-two-rvas', original.replace(symbol_row(0x1010, ENTRY), symbol_row(0x1010, ENTRY) + symbol_row(0x1018, ENTRY)), False
++    yield 'generated-symbol-landed-in-rdata', original.replace(symbol_row(0x1080, OP1), '') + symbol_row(0x3000, OP1), False
++    yield 'generated-symbol-rva-outside-text', original.replace(symbol_row(0x1080, OP1), symbol_row(0x1600, OP1)), False
++
++
++def write_manifest(directory):
++    directory.mkdir()
++    stats = {'entry': '0x401000', 'functions': 2, 'blocks': 4, 'instruction_bodies': 2, 'sources': SOURCES}
++    (directory / 'program.json').write_text(json.dumps(stats), encoding='ascii')
++    (directory / 'functions.tsv').write_text('entry_va\tname\n00401000\tfirst\n00402000\tsecond\n', encoding='ascii')
++    (directory / 'link_symbols.txt').write_text('\n'.join(NAMES) + '\n', encoding='ascii')
++
++
++def run(checker, scratch, pass_policy):
++    observations = []
++
++    def exercise(group, name, inspect, accepts, equivalent):
++        try:
++            actual = inspect()
++        except ValueError as exc:
++            outcome = 'rejected'
++            ok = not accepts
++            detail = str(exc)
++        else:
++            outcome = 'accepted'
++            ok = accepts and equivalent(actual)
++            detail = '' if ok or not accepts else 'wrong result fields'
++        observations.append({'group': group, 'case': name, 'expected': 'accept' if accepts else 'reject',
++                             'observed': outcome, 'pass': ok, 'detail': detail})
++
++    for name, text, expected in image_cases():
++        args = (text, APPROVED) if pass_policy else (text,)
++        exercise('image', name, lambda: checker.inspect_imports(*args), expected is not None,
++                 lambda result: pair_counts(result) == pair_counts(expected))
++
++    with tempfile.TemporaryDirectory(dir=scratch) as tmp:
++        directory, link = Path(tmp) / 'generated', Path(tmp) / 'synthetic.map'
++        write_manifest(directory)
++        for name, text, expected in map_cases():
++            link.write_text(text, encoding='ascii')
++            exercise('map', name, lambda: checker.inspect_map(directory, link), expected,
++                     lambda r: (r['functions'], r['blocks'], r['operation_bodies'], int(r['entry'], 16),
++                                int(r['entry_symbol_rva'], 16)) == (2, 4, 2, 0x401000, 0x1010))
++        link.write_text(link_map(), encoding='ascii')
++        for name, text, valid in (
++            ('matching-map-and-pe-text-extents', headers(), True),
++            ('valid-separate-extents-but-map-and-pe-disagree', headers(sections=((TEXT[0], TEXT[1], 0x800, TEXT[3]), RDATA, DATA)), False),
++        ):
++            def inspect():
++                if pass_policy:
++                    return checker.inspect_link(directory, link, text, APPROVED)
++                # Same composition as W4 main, using only metadata and no subprocess or binary.
++                return {**checker.inspect_map(directory, link), 'imports': checker.inspect_imports(text)}
++            exercise('joint', name, inspect, valid,
++                     lambda result: int(result['entry_symbol_rva'], 16) == 0x1010 and
++                     pair_counts(result['imports']) == pair_counts(APPROVED))
++    return observations
++
++
++def main():
++    cli = argparse.ArgumentParser(description=__doc__)
++    cli.add_argument('--checker', type=Path, required=True, help='trusted local parser .py (not a binary)')
++    cli.add_argument('--scratch', type=Path, required=True, help='existing scratch directory for synthetic text files')
++    cli.add_argument('--pass-policy', action='store_true', help='use explicit policy and the joint inspect_link API')
++    cli.add_argument('--report', type=Path, help='write a JSON observation for each case')
++    args = cli.parse_args()
++    spec = importlib.util.spec_from_file_location('candidate_checker', args.checker.resolve(strict=True))
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)  # Load user-selected trusted parser source; metadata is always data.
++    observations = run(module, args.scratch, args.pass_policy)
++    if args.report:
++        args.report.write_text(json.dumps(observations, indent=2) + '\n', encoding='utf-8')
++    failed = [r['case'] for r in observations if not r['pass']]
++    print(json.dumps({'cases': len(observations), 'passed': len(observations) - len(failed), 'failed': failed}))
++    return int(bool(failed))
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())

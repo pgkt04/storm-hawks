@@ -1,0 +1,395 @@
+{
+ "client_sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+ "anchors": [
+  {
+   "va": "0x42b43d",
+   "expected": "call 0x402a20",
+   "role": "startup opens the engine config named by resources.xml",
+   "ok": true
+  },
+  {
+   "va": "0x42b4a7",
+   "expected": "call 0x46e280",
+   "role": "installs it as AppConfig",
+   "ok": true
+  },
+  {
+   "va": "0x4267a1",
+   "expected": "call 0x4772c0",
+   "role": "DeviceApp::init: first static singleton use",
+   "ok": true
+  },
+  {
+   "va": "0x4267a8",
+   "expected": "call 0x46ef00",
+   "role": "prepends dyn/ resource root (gated)",
+   "ok": true
+  },
+  {
+   "va": "0x42fc99",
+   "expected": "call 0x47cd20",
+   "role": "ScriptApp::init: resource stocktake (gated)",
+   "ok": true
+  },
+  {
+   "va": "0x4771f3",
+   "expected": "push 0x8b0338",
+   "role": "config key updaterEnabled",
+   "ok": true
+  },
+  {
+   "va": "0x477232",
+   "expected": "push ebx",
+   "role": "default argument; ebx=0 since 0x4771a8",
+   "ok": true
+  },
+  {
+   "va": "0x47723f",
+   "expected": "call 0x40eea0",
+   "role": "read boolean with default",
+   "ok": true
+  },
+  {
+   "va": "0x47724a",
+   "expected": "mov byte ptr [esi + 0x1c], al",
+   "role": "enabled byte",
+   "ok": true
+  },
+  {
+   "va": "0x46ef30",
+   "expected": "cmp byte ptr [ecx + 0x1c], 0",
+   "role": "gate: dyn/ root",
+   "ok": true
+  },
+  {
+   "va": "0x46ef34",
+   "expected": "je 0x46f024",
+   "role": "disabled: return",
+   "ok": true
+  },
+  {
+   "va": "0x47cd5f",
+   "expected": "cmp byte ptr [edi + 0x1c], bl",
+   "role": "gate: stocktake",
+   "ok": true
+  },
+  {
+   "va": "0x47cd66",
+   "expected": "je 0x47d678",
+   "role": "disabled: return",
+   "ok": true
+  },
+  {
+   "va": "0x47c67b",
+   "expected": "cmp byte ptr [ecx + 0x1c], 0",
+   "role": "gate: login/disconnect traversal",
+   "ok": true
+  },
+  {
+   "va": "0x47c683",
+   "expected": "je 0x47cc06",
+   "role": "disabled: return",
+   "ok": true
+  },
+  {
+   "va": "0x43eb38",
+   "expected": "call 0x47c640",
+   "role": "after successful logon",
+   "ok": true
+  },
+  {
+   "va": "0x43eb5c",
+   "expected": "call 0x45c9c0",
+   "role": "enableEntities; independent of config",
+   "ok": true
+  },
+  {
+   "va": "0x45ca15",
+   "expected": "mov byte ptr [esi + 0x6a2], 1",
+   "role": "connection accepts version tags",
+   "ok": true
+  },
+  {
+   "va": "0x45c4f6",
+   "expected": "cmp byte ptr [esi + 0x6a2], 0",
+   "role": "version-tag gate, not updaterEnabled",
+   "ok": true
+  },
+  {
+   "va": "0x45216b",
+   "expected": "mov edx, dword ptr [eax + 0x44]",
+   "role": "server status -> handler slot 0x44",
+   "ok": true
+  },
+  {
+   "va": "0x44296c",
+   "expected": "call 0x47bfd0",
+   "role": "handler slot body",
+   "ok": true
+  },
+  {
+   "va": "0x47c0b6",
+   "expected": "call 0x470130",
+   "role": "server order 0: starts download thread",
+   "ok": true
+  },
+  {
+   "va": "0x47c188",
+   "expected": "call 0x475cc0",
+   "role": "server order 2: install",
+   "ok": true
+  },
+  {
+   "va": "0x479058",
+   "expected": "push esi",
+   "role": "download path, before table lookup",
+   "ok": true
+  },
+  {
+   "va": "0x47905e",
+   "expected": "call 0x4716c0",
+   "role": "table lookup, this=[handler+0xc]",
+   "ok": true
+  },
+  {
+   "va": "0x475d3a",
+   "expected": "mov ecx, dword ptr [ebx + 0xc]",
+   "role": "install: table pointer",
+   "ok": true
+  },
+  {
+   "va": "0x475d46",
+   "expected": "call 0x4716c0",
+   "role": "install: table lookup",
+   "ok": true
+  },
+  {
+   "va": "0x46ffe0",
+   "expected": "mov eax, dword ptr [ecx + 4]",
+   "role": "lookup dereferences table pointer",
+   "ok": true
+  },
+  {
+   "va": "0x47d3d8",
+   "expected": "mov dword ptr [edx + 0xc], esi",
+   "role": "table set only in gated stocktake",
+   "ok": true
+  },
+  {
+   "va": "0x479433",
+   "expected": "call 0x45d3d0",
+   "role": "server version-point summary request",
+   "ok": true
+  },
+  {
+   "va": "0x47c400",
+   "expected": "call 0x45d220",
+   "role": "server version-point identity request",
+   "ok": true
+  },
+  {
+   "va": "0x470eaa",
+   "expected": "call 0x45cb50",
+   "role": "server file transfer",
+   "ok": true
+  },
+  {
+   "va": "0x45cd54",
+   "expected": "call dword ptr [0x8a4648]",
+   "role": "fwrite of received data",
+   "ok": true
+  },
+  {
+   "va": "0x47bf06",
+   "expected": "mov dword ptr [edi + 0x20], eax",
+   "role": "worker finished -> relaunch pending",
+   "ok": true
+  },
+  {
+   "va": "0x478406",
+   "expected": "je 0x478486",
+   "role": "tick: no pending worker, no relaunch",
+   "ok": true
+  },
+  {
+   "va": "0x47847f",
+   "expected": "call 0x4203f0",
+   "role": "tick relaunch",
+   "ok": true
+  },
+  {
+   "va": "0x47c4bd",
+   "expected": "call 0x476550",
+   "role": "clear-dyn relaunch",
+   "ok": true
+  },
+  {
+   "va": "0x477bca",
+   "expected": "call 0x476550",
+   "role": "script binding",
+   "ok": true
+  },
+  {
+   "va": "0x4765c3",
+   "expected": "call 0x475cc0",
+   "role": "install before script relaunch",
+   "ok": true
+  },
+  {
+   "va": "0x4765f1",
+   "expected": "call 0x4203f0",
+   "role": "relaunch",
+   "ok": true
+  },
+  {
+   "va": "0x44c429",
+   "expected": "call 0x4203f0",
+   "role": "restartGame binding, no updater gate",
+   "ok": true
+  },
+  {
+   "va": "0x496708",
+   "expected": "push 0",
+   "role": "quit-only caller",
+   "ok": true
+  },
+  {
+   "va": "0x49670a",
+   "expected": "call 0x4203f0",
+   "role": "quit-only caller",
+   "ok": true
+  },
+  {
+   "va": "0x420438",
+   "expected": "call dword ptr [0x8a40bc]",
+   "role": "GetCommandLineA",
+   "ok": true
+  },
+  {
+   "va": "0x42043f",
+   "expected": "push 0",
+   "role": "no application name",
+   "ok": true
+  },
+  {
+   "va": "0x420441",
+   "expected": "call dword ptr [0x8a40c0]",
+   "role": "CreateProcessA",
+   "ok": true
+  },
+  {
+   "va": "0x420454",
+   "expected": "call dword ptr [0x8a4860]",
+   "role": "PostMessageA WM_CLOSE",
+   "ok": true
+  }
+ ],
+ "direct_callers": {
+  "0x4203f0": {
+   "found": [
+    "0x44c429",
+    "0x4765f1",
+    "0x47847f",
+    "0x49670a"
+   ],
+   "ok": true
+  },
+  "0x476550": {
+   "found": [
+    "0x477bca",
+    "0x47c4bd"
+   ],
+   "ok": true
+  },
+  "0x47c1d0": {
+   "found": [
+    "0x47cb70",
+    "0x47cc3e"
+   ],
+   "ok": true
+  },
+  "0x47c640": {
+   "found": [
+    "0x43e460",
+    "0x43eb38"
+   ],
+   "ok": true
+  },
+  "0x47cd20": {
+   "found": [
+    "0x42fc99"
+   ],
+   "ok": true
+  },
+  "0x46ef00": {
+   "found": [
+    "0x4267a8"
+   ],
+   "ok": true
+  },
+  "0x4783d0": {
+   "found": [
+    "0x43ebfc"
+   ],
+   "ok": true
+  },
+  "0x475cc0": {
+   "found": [
+    "0x4765c3",
+    "0x47beeb",
+    "0x47c188",
+    "0x47c393",
+    "0x47c5d6"
+   ],
+   "ok": true
+  }
+ },
+ "config": {
+  "resource_roots": [
+   "../res",
+   "../big_res_packed"
+  ],
+  "engine_config": "engine_config.xml",
+  "found_in": [
+   "../res"
+  ],
+  "sha256": "0bef5bedd2fdb5f630ad3135498f2f699bb839017fc50b8cba7dfd9e9cb06822",
+  "key_present": false,
+  "effective_enabled": false
+ },
+ "key_occurrences_in_client": 1,
+ "key_pointer_file_offsets": [
+  "0x771f4"
+ ],
+ "package_files_scanned": 5042,
+ "name_hits": {
+  "resUpdateInstallAndRelaunch": [
+   "game/sho.exe"
+  ],
+  "restartGame": [
+   "game/sho.exe"
+  ],
+  "onResUpdateDownloadBegin": [
+   "game/sho.exe"
+  ],
+  "onResUpdateDownloadEnd": [
+   "game/sho.exe"
+  ],
+  "onResUpdateAutoRelaunch": [
+   "game/sho.exe"
+  ],
+  "onResUpdateLoadin": [
+   "game/sho.exe"
+  ],
+  "updaterEnabled": [
+   "game/sho.exe"
+  ]
+ },
+ "cache_traces": [],
+ "controls": {
+  "removed_gate_detected": true,
+  "enabled_config_detected": true,
+  "explicit_false_read": true
+ },
+ "ok": true
+}

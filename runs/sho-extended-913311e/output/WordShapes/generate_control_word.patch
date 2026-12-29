@@ -1,0 +1,23 @@
+--- a/tools/lift/whole/generate.py
++++ b/tools/lift/whole/generate.py
+@@ -19,6 +19,7 @@
+ import image_data
+ import abi
+ import boot
++import control_word
+ import cpu_view
+ import flag_pair
+ import fp_register
+@@ -317,6 +318,9 @@
+                 except flag_pair.Refuse as error:
+                     raise Refuse(str(error)) from error
+                 name, args = self.ops.intern(size, form, [stmt], owns_step=True)
++            elif form in control_word.FORMS:
++                raw = self.image[va-integer.BASE:resume-integer.BASE]
++                name, args = self.ops.intern(size, form, control_word.lower(row, raw, widths))
+             elif form == cpu_view.FORM:
+                 require(cpu_view.match(row, self.image, integer.BASE, widths), 'cpu-signature')
+                 stmt = 'guest_cpuid(m,pc,m.flag_profile && m.flag_profile->id_writable);'
+@@ -504,1 +508,1 @@
+-    modules = [integer, image_data, abi, frame_rules, sse_lower, thread_view, return_frame, import_flow, carry_shapes,
++    modules = [integer, control_word, image_data, abi, frame_rules, sse_lower, thread_view, return_frame, import_flow, carry_shapes,

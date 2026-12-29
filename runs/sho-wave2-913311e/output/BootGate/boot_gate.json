@@ -1,0 +1,3029 @@
+{
+  "schema": "sho.boot-gate/1",
+  "basis": "pinned static checkpoints, not runtime events or sequential trace",
+  "runtime_reached": null,
+  "launch_authorized": false,
+  "host_dispatch_allowed": false,
+  "scope": "Selected markers only. Absence is unsupported, never permission. No caller context implied at shared sinks.",
+  "inputs": {
+    "sho": {
+      "path": "Storm Hawks Sky Race/dev/game/sho.exe",
+      "sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd"
+    },
+    "event": {
+      "path": "Storm Hawks Sky Race/dev/game/fmod_event.dll",
+      "sha256": "8ce7f1ed5a0dfadbfabeff7827210a6200e597dc41672456a5c0246bba95c1c5"
+    },
+    "core": {
+      "path": "runs/inspection/fmodex/image.bin",
+      "sha256": "c159b46f7bee75594f6a8c2980c79c866103815f4e59a2475b117ebf8da04a15"
+    },
+    "slots": {
+      "path": "runs/inspection/fmodex/imports.tsv",
+      "sha256": "560b2fbec9411beaa55bd5301216e4c61728030da2f84f3af65d174b41380055"
+    },
+    "sections": {
+      "path": "runs/inspection/fmodex/sections.tsv",
+      "sha256": "171cd63928d0858a98b87875fc16cfe381256f99b2b4dfc8fa09c0a0cd91787a"
+    },
+    "config": {
+      "path": "Storm Hawks Sky Race/dev/res/engine_config.xml",
+      "sha256": "0bef5bedd2fdb5f630ad3135498f2f699bb839017fc50b8cba7dfd9e9cb06822"
+    },
+    "w0": {
+      "path": "runs/sho-wave0-913311e/output/network-paths.json",
+      "sha256": "47af0ef86236e5dc1e8d8b39c5cfd26101d483d7ebf004ee26bc2419b03653a0"
+    },
+    "cold": {
+      "path": "runs/sho-wave1-913311e/output/ColdStart/startup-order.json",
+      "sha256": "420dbee9f9facf68617be5ad27d88ee50234c66aafa4020fee752018e2d8ce7a"
+    },
+    "login": {
+      "path": "runs/sho-wave1-913311e/output/LoginPath/graph.json",
+      "sha256": "85002a077001c64f3ddc888f98239e1aebfb1faa4afb282afdf884d2b07e6671"
+    },
+    "discovery": {
+      "path": "runs/sho-wave1-913311e/output/DiscoveryNet/evidence.json",
+      "sha256": "5551927f3ef89f09f2455b7c8373ddb488796c65f69bb5e9b5a1b4762f81fb00"
+    },
+    "watcher": {
+      "path": "runs/sho-wave1-913311e/output/WatcherNet/watcher.json",
+      "sha256": "341eec28c76b70912aea99a287007609c1fdde4e85a0b3534af4eba392c84ee0"
+    },
+    "updater": {
+      "path": "runs/sho-wave1-913311e/output/ResourceUpdate/resource_update.json",
+      "sha256": "abe805ccc5e87f82c4e0d16fba418a986765458b53299cfad0141d055db0d3f9"
+    },
+    "process": {
+      "path": "runs/sho-wave1-913311e/output/ProcessBoundary/boundaries.json",
+      "sha256": "f727bfa9703d2102b2d67367a093c9a231013d6bb60d0fbe2bf677e5c01ed50a"
+    },
+    "dll": {
+      "path": "runs/sho-wave1-913311e/output/DllBoundary/evidence.json",
+      "sha256": "3b430b0b1ab043c15a69f8511e0ffc60e957c7cecf22de0d0d76ab0365afc478"
+    },
+    "dll_report": {
+      "path": "runs/sho-wave1-913311e/output/DllBoundary/result.md",
+      "sha256": "c3eea19160178c9b80ac417c9686fd00042717c322b3c2c059cf1c225202f7db"
+    },
+    "sound_api": {
+      "path": "runs/sho-wave1-913311e/output/FmodImports/sho_to_event.tsv",
+      "sha256": "0263151d88ce070fbb50b9347bbb8b41f8d36d1a89fe818c9a7c023394e37595"
+    },
+    "sound_net": {
+      "path": "runs/sho-wave1-913311e/output/FmodSockets/sockets.json",
+      "sha256": "fb003ba4ac72de824e5464ca8f6fdd17ec5a04de87eb592936d1e8cc7b808488"
+    }
+  },
+  "policy_sha256": "9b0cd8fb2deb2e2ca2c9b75de64826c1306bded8fe12b07887fd9a8df99711dc",
+  "decoder": "capstone 6.0.0 x86-32 Intel",
+  "event_static_vtable_cells": [
+    {
+      "image": "event",
+      "data_va": "0x1001b8a0",
+      "file_offset": "0x1b8a0",
+      "value_va": "0x10015e60",
+      "source": "dll:plugin_path.event_vtable_targets.0x0"
+    },
+    {
+      "image": "event",
+      "data_va": "0x1001b934",
+      "file_offset": "0x1b934",
+      "value_va": "0x10016250",
+      "source": "dll:plugin_path.event_vtable_targets.0x94"
+    }
+  ],
+  "selected_local_order": [
+    {
+      "before": "sho:0x401585",
+      "after": "sho:0x401600",
+      "before_dominates_after": true,
+      "source": "cold:order[3]",
+      "basis": "W1 within-function CFG; not a runtime observation"
+    },
+    {
+      "before": "sho:0x401600",
+      "after": "sho:0x401611",
+      "before_dominates_after": true,
+      "source": "cold:order[4]",
+      "basis": "W1 within-function CFG; not a runtime observation"
+    },
+    {
+      "before": "sho:0x42f2c3",
+      "after": "sho:0x42f2ce",
+      "before_dominates_after": true,
+      "source": "cold:order[12]",
+      "basis": "W1 within-function CFG; not a runtime observation"
+    },
+    {
+      "before": "sho:0x426754",
+      "after": "sho:0x42679c",
+      "before_dominates_after": true,
+      "source": "cold:order[14]",
+      "basis": "W1 within-function CFG; not a runtime observation"
+    },
+    {
+      "before": "sho:0x42679c",
+      "after": "sho:0x4267a1",
+      "before_dominates_after": true,
+      "source": "cold:order[15]",
+      "basis": "W1 within-function CFG; not a runtime observation"
+    },
+    {
+      "before": "sho:0x4267a1",
+      "after": "sho:0x4267a8",
+      "before_dominates_after": true,
+      "source": "cold:order[16]",
+      "basis": "W1 within-function CFG; not a runtime observation"
+    },
+    {
+      "before": "sho:0x4267a8",
+      "after": "sho:0x4267b3",
+      "before_dominates_after": true,
+      "source": "cold:order[17]",
+      "basis": "W1 within-function CFG; not a runtime observation"
+    },
+    {
+      "before": "sho:0x43ee2e",
+      "after": "sho:0x43ee9a",
+      "before_dominates_after": false,
+      "source": "cold:order[19]",
+      "basis": "W1 within-function CFG; not a runtime observation"
+    },
+    {
+      "before": "sho:0x43ee9a",
+      "after": "sho:0x43eea3",
+      "before_dominates_after": true,
+      "source": "cold:order[20]",
+      "basis": "W1 within-function CFG; not a runtime observation"
+    },
+    {
+      "before": "sho:0x43eea3",
+      "after": "sho:0x43ef3c",
+      "before_dominates_after": true,
+      "source": "cold:order[21]",
+      "basis": "W1 within-function CFG; not a runtime observation"
+    },
+    {
+      "before": "sho:0x7cc05d",
+      "after": "sho:0x7cc0b9",
+      "before_dominates_after": true,
+      "source": "cold:order[23]",
+      "basis": "W1 within-function CFG; not a runtime observation"
+    },
+    {
+      "before": "sho:0x7cc0b9",
+      "after": "sho:0x7cc0de",
+      "before_dominates_after": true,
+      "source": "cold:order[24]",
+      "basis": "W1 within-function CFG; not a runtime observation"
+    }
+  ],
+  "normal_imports_cross_check": {
+    "sho_descriptors": 15,
+    "ws2_32": [
+      "WS2_32.dll!#1",
+      "WS2_32.dll!#16",
+      "WS2_32.dll!#115",
+      "WS2_32.dll!#11",
+      "WS2_32.dll!#18",
+      "WS2_32.dll!#151",
+      "WS2_32.dll!#12",
+      "WS2_32.dll!#20",
+      "WS2_32.dll!#52",
+      "WS2_32.dll!#6",
+      "WS2_32.dll!#57",
+      "WS2_32.dll!#19",
+      "WS2_32.dll!#111",
+      "WS2_32.dll!#23",
+      "WS2_32.dll!#2",
+      "WS2_32.dll!#8",
+      "WS2_32.dll!#3",
+      "WS2_32.dll!#9",
+      "WS2_32.dll!#10",
+      "WS2_32.dll!#21",
+      "WS2_32.dll!#17",
+      "WS2_32.dll!#112",
+      "WS2_32.dll!#15",
+      "WS2_32.dll!#14"
+    ]
+  },
+  "shipped_config": {
+    "updaterEnabled_present": false,
+    "default_false_evidence": "updater.construct"
+  },
+  "counts": {
+    "reached": 8,
+    "unsupported": 6,
+    "gated": 38
+  },
+  "unique_instruction_sites": 199,
+  "checkpoints": {
+    "sho:0x694faa": {
+      "id": "crt.entry",
+      "phase": "startup",
+      "if_presented": "reached",
+      "path_condition": "Preferred entry from PE header and W1; examining the entry instruction does not execute TLS, CRT, imports or initializers.",
+      "instruction_evidence": [
+        "sho:0x694faa"
+      ]
+    },
+    "sho:0x694da1": {
+      "id": "crt.constructor_dispatch",
+      "phase": "startup",
+      "if_presented": "unsupported",
+      "path_condition": "CRT-state dependent initializer walk. A valid table span is not a model of constructor effects; do not dispatch callbacks.",
+      "instruction_evidence": [
+        "sho:0x694da1",
+        "sho:0x694d97",
+        "sho:0x694d9c"
+      ]
+    },
+    "sho:0x401611": {
+      "id": "app.init",
+      "phase": "startup",
+      "if_presented": "reached",
+      "path_condition": "WinMain call-site marker after window and App construction on this path; does not enter the callee or imply successful initialization.",
+      "instruction_evidence": [
+        "sho:0x401611",
+        "sho:0x401585",
+        "sho:0x401600"
+      ]
+    },
+    "sho:0x42f2ce": {
+      "id": "app.root_init",
+      "phase": "startup",
+      "if_presented": "unsupported",
+      "path_condition": "Root virtual task dispatch. Registration/order evidence does not prove every task runs or earlier tasks succeeded.",
+      "instruction_evidence": [
+        "sho:0x42f2ce",
+        "sho:0x42f2c3"
+      ]
+    },
+    "sho:0x426650": {
+      "id": "device.init",
+      "phase": "startup",
+      "if_presented": "reached",
+      "path_condition": "Device task entry is present; the input-device failure branch is before the Winsock wrapper. No device initialized by this gate.",
+      "instruction_evidence": [
+        "sho:0x426650",
+        "sho:0x426754",
+        "sho:0x42675b"
+      ]
+    },
+    "sho:0x45de41": {
+      "id": "device.optional_module",
+      "phase": "startup",
+      "if_presented": "gated",
+      "path_condition": "Conditional statistics getter on device setup and module-cache miss; can load PSAPI and resolve GetProcessMemoryInfo before Winsock. Not an inevitable first module load.",
+      "instruction_evidence": [
+        "sho:0x45de41",
+        "sho:0x4266ac",
+        "sho:0x4266ba",
+        "sho:0x45de53"
+      ]
+    },
+    "sho:0x426754": {
+      "id": "device.direct_input",
+      "phase": "startup",
+      "if_presented": "gated",
+      "path_condition": "Block native input device setup. Later Winsock and logger sites remain independently reviewable, not subsequent observations.",
+      "instruction_evidence": [
+        "sho:0x426754",
+        "sho:0x650aca",
+        "sho:0x696ca0"
+      ]
+    },
+    "sho:0x42679c": {
+      "id": "winsock.start",
+      "phase": "startup",
+      "if_presented": "gated",
+      "path_condition": "On the device path after input setup; the wrapper guards initialization. Block before entering wrapper; host ordinal #115 is not a successful WSAStartup.",
+      "instruction_evidence": [
+        "sho:0x42679c",
+        "sho:0x7bfbcd",
+        "sho:0x82adbc"
+      ]
+    },
+    "sho:0x7bfbcd": {
+      "id": "winsock.api_start",
+      "phase": "startup",
+      "if_presented": "gated",
+      "path_condition": "Wrapper checks flag, stores one before calling WSAStartup(2.2); set flag is not evidence that the call succeeded.",
+      "instruction_evidence": [
+        "sho:0x7bfbcd",
+        "sho:0x7bfbb4",
+        "sho:0x7bfbbb",
+        "sho:0x7bfbc1",
+        "sho:0x7bfbc6",
+        "sho:0x82adbc"
+      ]
+    },
+    "sho:0x4267a1": {
+      "id": "updater.construct",
+      "phase": "startup",
+      "if_presented": "reached",
+      "path_condition": "First-use singleton call-site marker, not a resource scan. Absent updaterEnabled in pinned shipped config selects false default.",
+      "instruction_evidence": [
+        "sho:0x4267a1",
+        "sho:0x4771a8",
+        "sho:0x4771f3",
+        "sho:0x477232",
+        "sho:0x47723f",
+        "sho:0x47724a"
+      ]
+    },
+    "sho:0x46ef30": {
+      "id": "updater.device_root",
+      "phase": "startup",
+      "if_presented": "gated",
+      "path_condition": "Default false bypasses the dyn/ search-root path. Never project a changed or unknown setting into permission to modify resource roots.",
+      "instruction_evidence": [
+        "sho:0x46ef30",
+        "sho:0x4267a8",
+        "sho:0x46ef34"
+      ]
+    },
+    "sho:0x4267b3": {
+      "id": "connection.first_use",
+      "phase": "startup",
+      "if_presented": "gated",
+      "path_condition": "ConnectionControl on first construction can open endpoints before script chooses offline. Block the boundary, not just login.",
+      "instruction_evidence": [
+        "sho:0x4267b3",
+        "sho:0x43efd5",
+        "sho:0x43efdb",
+        "sho:0x43eff0"
+      ]
+    },
+    "sho:0x43ee2e": {
+      "id": "network.mercury_socket",
+      "phase": "startup",
+      "if_presented": "gated",
+      "path_condition": "Mercury constructor and normal socket/bind path; allocation, mode and socket return determine which lower sites are taken.",
+      "instruction_evidence": [
+        "sho:0x43ee2e",
+        "sho:0x457b74",
+        "sho:0x7bdd7b",
+        "sho:0x7bb28f",
+        "sho:0x7bb3ac"
+      ]
+    },
+    "sho:0x7b36d1": {
+      "id": "network.own_host_lookup",
+      "phase": "startup",
+      "if_presented": "gated",
+      "path_condition": "Normal bound-address/interface branch calls own-host name and resolver. Resolver traffic is not implied by a call site.",
+      "instruction_evidence": [
+        "sho:0x7b36d1",
+        "sho:0x7bb45d",
+        "sho:0x7bb47e",
+        "sho:0x7b36db"
+      ]
+    },
+    "sho:0x43ee9a": {
+      "id": "logger.socket",
+      "phase": "startup",
+      "if_presented": "gated",
+      "path_condition": "Distinct UDP logger endpoint. Normal socket branch leads to WS2_32 #23.",
+      "instruction_evidence": [
+        "sho:0x43ee9a",
+        "sho:0x43dfbe",
+        "sho:0x6958ee"
+      ]
+    },
+    "sho:0x43eea3": {
+      "id": "logger.bind",
+      "phase": "startup",
+      "if_presented": "gated",
+      "path_condition": "Bind via endpoint wrapper; alternate socket mode differs. Neither wildcard nor loopback is permitted.",
+      "instruction_evidence": [
+        "sho:0x43eea3",
+        "sho:0x43e02e",
+        "sho:0x43e071",
+        "sho:0x6958f4"
+      ]
+    },
+    "sho:0x43ef3c": {
+      "id": "logger.find",
+      "phase": "startup",
+      "if_presented": "gated",
+      "path_condition": "First-use logger construction can issue message_logger with destination -1, without the ServerDiscovery searching setter.",
+      "instruction_evidence": [
+        "sho:0x43ef3c",
+        "sho:0x7c24f8",
+        "sho:0x7c2182",
+        "sho:0x7c2193",
+        "sho:0x7c05b7",
+        "sho:0x7c05ec",
+        "sho:0x7c05f8"
+      ]
+    },
+    "sho:0x7cc05d": {
+      "id": "logger.broadcast",
+      "phase": "startup",
+      "if_presented": "gated",
+      "path_condition": "Selected transaction path: broadcast option, UDP port 20018, bounded retries; attempts and success must not be conflated.",
+      "instruction_evidence": [
+        "sho:0x7cc05d",
+        "sho:0x7cbfa5",
+        "sho:0x7cbfbb",
+        "sho:0x7cbfd3",
+        "sho:0x7cc03b",
+        "sho:0x7cc049",
+        "sho:0x7cc052",
+        "sho:0x7cbd68"
+      ]
+    },
+    "sho:0x7b39b8": {
+      "id": "shared.sendto",
+      "phase": "transport",
+      "if_presented": "gated",
+      "path_condition": "Shared sender on the ordinary endpoint branch. Not evidence of a specific caller, destination, packet or listener.",
+      "instruction_evidence": [
+        "sho:0x7b39b8",
+        "sho:0x7b3906",
+        "sho:0x7b390b",
+        "sho:0x82ad9e"
+      ]
+    },
+    "sho:0x48c903": {
+      "id": "shared.recvfrom",
+      "phase": "transport",
+      "if_presented": "gated",
+      "path_condition": "Common receive sink under normal mode; do not infer which caller supplied an endpoint or that data was received.",
+      "instruction_evidence": [
+        "sho:0x48c903",
+        "sho:0x48c841",
+        "sho:0x48c8c9",
+        "sho:0x695918"
+      ]
+    },
+    "sho:0x7cc0b9": {
+      "id": "logger.wait_reply",
+      "phase": "startup",
+      "if_presented": "gated",
+      "path_condition": "Wait/select and possible receive after send. No reply, service or elapsed timeout established.",
+      "instruction_evidence": [
+        "sho:0x7cc0b9",
+        "sho:0x7cc0de",
+        "sho:0x48c903",
+        "sho:0x695918"
+      ]
+    },
+    "sho:0x7c213c": {
+      "id": "logger.accept_destination",
+      "phase": "startup",
+      "if_presented": "gated",
+      "path_condition": "Positive logger count from a reply may select a later log destination. Do not treat the first broadcast address as the only possible destination.",
+      "instruction_evidence": [
+        "sho:0x7c213c",
+        "sho:0x7c088d"
+      ]
+    },
+    "sho:0x65a7bf": {
+      "id": "script.jobs_dispatch",
+      "phase": "startup",
+      "if_presented": "unsupported",
+      "path_condition": "Job vtable dispatch; a stored provider is not authorization to invoke a script or plugin.",
+      "instruction_evidence": [
+        "sho:0x65a7bf",
+        "sho:0x42f8a6",
+        "sho:0x44cc2c",
+        "sho:0x65ab79"
+      ]
+    },
+    "sho:0x891920": {
+      "id": "discovery.provider",
+      "phase": "startup",
+      "if_presented": "reached",
+      "path_condition": "Provider registration and possible constructor are separate. Constructor clears searching before task registration. No search implied.",
+      "instruction_evidence": [
+        "sho:0x891920",
+        "sho:0x891934",
+        "sho:0x48fb52",
+        "sho:0x48f92e",
+        "sho:0x48f981",
+        "sho:0x48f99e"
+      ]
+    },
+    "sho:0x490453": {
+      "id": "discovery.tick_guard",
+      "phase": "frame",
+      "if_presented": "reached",
+      "path_condition": "Searching starts false: cmp/je skips receiving. This is a gate-condition marker only, not proof of a frame.",
+      "instruction_evidence": [
+        "sho:0x490453",
+        "sho:0x490457",
+        "sho:0x490472"
+      ]
+    },
+    "sho:0x48fc6e": {
+      "id": "discovery.enable",
+      "phase": "frame",
+      "if_presented": "gated",
+      "path_condition": "Explicit setter after conversion; unchanged flag returns; changed true can open/bind/configure a socket. No enable action supplied.",
+      "instruction_evidence": [
+        "sho:0x48fc6e",
+        "sho:0x48f9c7",
+        "sho:0x48f9ca",
+        "sho:0x48f9d3",
+        "sho:0x48f9d6",
+        "sho:0x48fa56",
+        "sho:0x48fa60",
+        "sho:0x48fa7e"
+      ]
+    },
+    "sho:0x48faf7": {
+      "id": "discovery.query",
+      "phase": "frame",
+      "if_presented": "gated",
+      "path_condition": "With changed true and valid handle, search names LoginInterface and also targets UDP/20018. Not the startup logger.",
+      "instruction_evidence": [
+        "sho:0x48faf7",
+        "sho:0x48c4a7",
+        "sho:0x48c4ca",
+        "sho:0x48c4cc",
+        "sho:0x48c4df",
+        "sho:0x7cbd68"
+      ]
+    },
+    "sho:0x4901d1": {
+      "id": "discovery.receive",
+      "phase": "frame",
+      "if_presented": "gated",
+      "path_condition": "Only with searching true; receive wrapper has alternate transports. Ordinary path leads to recvfrom.",
+      "instruction_evidence": [
+        "sho:0x4901d1",
+        "sho:0x490457",
+        "sho:0x490472",
+        "sho:0x48c841",
+        "sho:0x48c8c9",
+        "sho:0x48c903"
+      ]
+    },
+    "sho:0x4903c6": {
+      "id": "discovery.probe",
+      "phase": "frame",
+      "if_presented": "gated",
+      "path_condition": "A matching, nonempty discovery reply can request further probe traffic. No reply or peer is assumed.",
+      "instruction_evidence": [
+        "sho:0x4903c6",
+        "sho:0x49037c",
+        "sho:0x490399"
+      ]
+    },
+    "sho:0x7b3a5b": {
+      "id": "watcher.receive",
+      "phase": "frame",
+      "if_presented": "gated",
+      "path_condition": "Separate watcher path: disabled receive byte +0x20 in constructed state, plus handler and reentry checks before polling.",
+      "instruction_evidence": [
+        "sho:0x7b3a5b",
+        "sho:0x422f06",
+        "sho:0x7b3dd5",
+        "sho:0x7b39e1",
+        "sho:0x48c903"
+      ]
+    },
+    "sho:0x47cd5f": {
+      "id": "updater.stocktake",
+      "phase": "startup",
+      "if_presented": "gated",
+      "path_condition": "Disabled shipped config branches around scan; enabled or unknown state remains denied, no implicit file access.",
+      "instruction_evidence": [
+        "sho:0x47cd5f",
+        "sho:0x42fc99",
+        "sho:0x47cd66"
+      ]
+    },
+    "sho:0x47c67b": {
+      "id": "updater.traversal",
+      "phase": "connection",
+      "if_presented": "gated",
+      "path_condition": "Ordinary logon/disconnect update traversal is config-gated. Does not guard server orders or direct script restart.",
+      "instruction_evidence": [
+        "sho:0x47c67b",
+        "sho:0x43eb38",
+        "sho:0x47c683"
+      ]
+    },
+    "sho:0x44296c": {
+      "id": "updater.server_order",
+      "phase": "connection",
+      "if_presented": "gated",
+      "path_condition": "Conditional server-dispatch routes can start download or install; version-tag connection guard is not updaterEnabled.",
+      "instruction_evidence": [
+        "sho:0x44296c",
+        "sho:0x45216b",
+        "sho:0x45c4f6",
+        "sho:0x47c0b6",
+        "sho:0x47c188"
+      ]
+    },
+    "sho:0x477bca": {
+      "id": "updater.script_install",
+      "phase": "request",
+      "if_presented": "gated",
+      "path_condition": "Install-and-relaunch binding does not use the ordinary stocktake guard.",
+      "instruction_evidence": [
+        "sho:0x477bca",
+        "sho:0x4765c3",
+        "sho:0x4765f1"
+      ]
+    },
+    "sho:0x47847f": {
+      "id": "updater.pending_relaunch",
+      "phase": "frame",
+      "if_presented": "gated",
+      "path_condition": "Pending-worker path to relaunch; worker completion does not prove download succeeded.",
+      "instruction_evidence": [
+        "sho:0x47847f",
+        "sho:0x47bf06",
+        "sho:0x478406"
+      ]
+    },
+    "sho:0x44c429": {
+      "id": "updater.direct_restart",
+      "phase": "request",
+      "if_presented": "gated",
+      "path_condition": "Independent restart binding reaches host process creation. Never infer creation succeeded from WM_CLOSE.",
+      "instruction_evidence": [
+        "sho:0x44c429",
+        "sho:0x420438",
+        "sho:0x420441",
+        "sho:0x420454"
+      ]
+    },
+    "sho:0x420441": {
+      "id": "process.create",
+      "phase": "request",
+      "if_presented": "gated",
+      "path_condition": "CreateProcessA sink, no application name. Separate quit-only caller passes zero; not every call to the relaunch helper creates a process.",
+      "instruction_evidence": [
+        "sho:0x420441",
+        "sho:0x4203f3",
+        "sho:0x4203fb",
+        "sho:0x42043f",
+        "sho:0x496708",
+        "sho:0x49670a"
+      ]
+    },
+    "sho:0x4273ea": {
+      "id": "plugins.sound_init",
+      "phase": "startup",
+      "if_presented": "gated",
+      "path_condition": "Device init may enter supplied audio middleware. Deny before factory, not after examining plugin exports.",
+      "instruction_evidence": [
+        "sho:0x4273ea",
+        "sho:0x813d16",
+        "sho:0x817958"
+      ]
+    },
+    "sho:0x813d2b": {
+      "id": "plugins.event_dispatch",
+      "phase": "startup",
+      "if_presented": "unsupported",
+      "path_condition": "Create success and returned event interface required for virtual init. No interface object or fabricated failure/success.",
+      "instruction_evidence": [
+        "sho:0x813d2b",
+        "sho:0x813d16"
+      ]
+    },
+    "event:0x100132e4": {
+      "id": "plugins.default_path",
+      "phase": "startup",
+      "if_presented": "reached",
+      "path_condition": "Factory's default plugin-path literal is the working directory. No path resolution, directory or loaded module evidenced.",
+      "instruction_evidence": [
+        "event:0x100132e4",
+        "event:0x10002d87",
+        "event:0x100132e9"
+      ]
+    },
+    "event:0x10015e93": {
+      "id": "plugins.scan_dispatch",
+      "phase": "startup",
+      "if_presented": "unsupported",
+      "path_condition": "On success, init calls the plugin scan vtable slot before core initialization. Effective implementation/CWD are not runtime observations.",
+      "instruction_evidence": [
+        "event:0x10015e93",
+        "event:0x10015eb0"
+      ]
+    },
+    "event:0x1001628e": {
+      "id": "plugins.enumerate",
+      "phase": "startup",
+      "if_presented": "gated",
+      "path_condition": "Non-null plugin path: _findfirst wildcard enumeration, filter for DLL names. Block before opening the directory.",
+      "instruction_evidence": [
+        "event:0x1001628e",
+        "event:0x10016279",
+        "event:0x100162bf",
+        "event:0x100162ff"
+      ]
+    },
+    "event:0x10016320": {
+      "id": "plugins.load",
+      "phase": "startup",
+      "if_presented": "gated",
+      "path_condition": "Enumerated suffix match can call core loadPlugin through the imported thunk. Not proof any DLL is a plugin.",
+      "instruction_evidence": [
+        "event:0x10016320",
+        "event:0x1001a2c0"
+      ]
+    },
+    "core:0x10002efe": {
+      "id": "plugins.os_loader",
+      "phase": "startup",
+      "if_presented": "gated",
+      "path_condition": "Core wrapper can LoadLibraryA before plugin exports are queried. Per-image encoded slot, not a raw LE IAT VA; no dynamic load.",
+      "instruction_evidence": [
+        "core:0x10002efe",
+        "core:0x1001d477",
+        "core:0x100708f9",
+        "core:0x100653bb",
+        "core:0x100653cd",
+        "core:0x10065404"
+      ]
+    },
+    "sho:0x7b401a": {
+      "id": "watcher.exit_registration",
+      "phase": "lifetime",
+      "if_presented": "reached",
+      "path_condition": "Lazy singleton exit registration is a marker, not teardown execution; the cleanup tail jumps to the nub destructor.",
+      "instruction_evidence": [
+        "sho:0x7b401a",
+        "sho:0x7b4015",
+        "sho:0x8a2ac9"
+      ]
+    },
+    "sho:0x7b3e39": {
+      "id": "watcher.exit_control",
+      "phase": "teardown",
+      "if_presented": "gated",
+      "path_condition": "Only when control flag +4 set and option succeeds: broadcast control to UDP/20017, not the logger lookup. Keep denial through destruction.",
+      "instruction_evidence": [
+        "sho:0x7b3e39",
+        "sho:0x7b3db1",
+        "sho:0x8a2ac9",
+        "sho:0x7b3e2c",
+        "sho:0x7b3e33",
+        "sho:0x7b3c58",
+        "sho:0x7b3d04",
+        "sho:0x7b3d28",
+        "sho:0x7b3d30"
+      ]
+    },
+    "sho:0x7b3e47": {
+      "id": "watcher.exit_notify",
+      "phase": "teardown",
+      "if_presented": "gated",
+      "path_condition": "Only after control success: separate temporary endpoint for loopback notification via transaction (port 20018). Loopback is not exempt.",
+      "instruction_evidence": [
+        "sho:0x7b3e47",
+        "sho:0x7b3e40",
+        "sho:0x7b380f",
+        "sho:0x7b3822",
+        "sho:0x7cc5a1",
+        "sho:0x7cc5b6",
+        "sho:0x7cc5d0"
+      ]
+    },
+    "sho:0x7b3ea4": {
+      "id": "watcher.close",
+      "phase": "teardown",
+      "if_presented": "gated",
+      "path_condition": "Later close call can receive -1 after previous close; it proves neither a live socket nor successful shutdown.",
+      "instruction_evidence": [
+        "sho:0x7b3ea4",
+        "sho:0x7b3e4c",
+        "sho:0x7b3e53",
+        "sho:0x7b3e58",
+        "sho:0x7b3e75",
+        "sho:0x695900"
+      ]
+    },
+    "sho:0x490040": {
+      "id": "discovery.finish",
+      "phase": "teardown",
+      "if_presented": "gated",
+      "path_condition": "If searching/endpoint state requires cleanup, finish can close the endpoint. No prior search or acquired handle assumed.",
+      "instruction_evidence": [
+        "sho:0x490040",
+        "sho:0x490023",
+        "sho:0x49002d",
+        "sho:0x49006c"
+      ]
+    },
+    "sho:0x48ff56": {
+      "id": "discovery.destroy",
+      "phase": "teardown",
+      "if_presented": "gated",
+      "path_condition": "Destructor conditionally closes and removes named task; deletion is not evidence of prior network traffic.",
+      "instruction_evidence": [
+        "sho:0x48ff56",
+        "sho:0x48ff34",
+        "sho:0x48ff92"
+      ]
+    },
+    "sho:0x813acb": {
+      "id": "plugins.event_release",
+      "phase": "teardown",
+      "if_presented": "unsupported",
+      "path_condition": "Conditional project-release virtual call in SoundManager destructor. Do not invoke provider or invent a destructor result.",
+      "instruction_evidence": [
+        "sho:0x813acb"
+      ]
+    },
+    "core:0x10002fd2": {
+      "id": "plugins.winsock_cleanup",
+      "phase": "teardown",
+      "if_presented": "gated",
+      "path_condition": "FMOD's separate WSOCK32 cleanup wrapper depends on its own startup flag. Not a WS2_32 cleanup import in sho.exe.",
+      "instruction_evidence": [
+        "core:0x10002fd2",
+        "core:0x10002f83",
+        "core:0x10002fb6",
+        "core:0x10002fbd",
+        "core:0x10074c6a"
+      ]
+    }
+  },
+  "instructions": {
+    "sho:0x694faa": {
+      "file_offset": "0x294faa",
+      "bytes": "e8b7070000",
+      "instruction": "call 0x695766",
+      "sources": [
+        "cold:entry"
+      ],
+      "direct_target_va": "0x695766"
+    },
+    "sho:0x694da1": {
+      "file_offset": "0x294da1",
+      "bytes": "e888090000",
+      "instruction": "call 0x69572e",
+      "sources": [
+        "cold:order[0].after",
+        "cold:order[1].before",
+        "discovery:pe.sites.crt_and_property_map"
+      ],
+      "direct_target_va": "0x69572e",
+      "import_via_thunk": {
+        "thunk_va": "0x69572e",
+        "file_offset": "0x29572e",
+        "bytes": "ff2538458a00",
+        "instruction": "jmp dword ptr [0x8a4538]",
+        "slot_va": "0x8a4538",
+        "identity": "MSVCR80.dll!_initterm"
+      }
+    },
+    "sho:0x694d97": {
+      "file_offset": "0x294d97",
+      "bytes": "68d0688a00",
+      "instruction": "push 0x8a68d0",
+      "sources": [
+        "discovery:pe.sites.crt_and_property_map"
+      ]
+    },
+    "sho:0x694d9c": {
+      "file_offset": "0x294d9c",
+      "bytes": "68484a8a00",
+      "instruction": "push 0x8a4a48",
+      "sources": [
+        "discovery:pe.sites.crt_and_property_map"
+      ]
+    },
+    "sho:0x401611": {
+      "file_offset": "0x1611",
+      "bytes": "e85adb0200",
+      "instruction": "call 0x42f170",
+      "sources": [
+        "cold:order[4].after",
+        "cold:order[5].before"
+      ],
+      "direct_target_va": "0x42f170"
+    },
+    "sho:0x401585": {
+      "file_offset": "0x1585",
+      "bytes": "ff1548488a00",
+      "instruction": "call dword ptr [0x8a4848]",
+      "sources": [
+        "cold:order[2].after",
+        "cold:order[3].before"
+      ],
+      "slot_va": "0x8a4848",
+      "import_identity": "USER32.dll!CreateWindowExA"
+    },
+    "sho:0x401600": {
+      "file_offset": "0x1600",
+      "bytes": "e80b9d0200",
+      "instruction": "call 0x42b310",
+      "sources": [
+        "cold:order[3].after",
+        "cold:order[4].before"
+      ],
+      "direct_target_va": "0x42b310"
+    },
+    "sho:0x42f2ce": {
+      "file_offset": "0x2f2ce",
+      "bytes": "ffd0",
+      "instruction": "call eax",
+      "sources": [
+        "cold:order[12].after",
+        "cold:order[13].before"
+      ]
+    },
+    "sho:0x42f2c3": {
+      "file_offset": "0x2f2c3",
+      "bytes": "e8e8401f00",
+      "instruction": "call 0x6233b0",
+      "sources": [
+        "cold:order[11].after",
+        "cold:order[12].before"
+      ],
+      "direct_target_va": "0x6233b0"
+    },
+    "sho:0x426650": {
+      "file_offset": "0x26650",
+      "bytes": "55",
+      "instruction": "push ebp",
+      "sources": [
+        "cold:tasks.Device/App.init"
+      ]
+    },
+    "sho:0x426754": {
+      "file_offset": "0x26754",
+      "bytes": "e857a32200",
+      "instruction": "call 0x650ab0",
+      "sources": [
+        "cold:Device/App.init_host_sinks.DINPUT8.dll!DirectInput8Create",
+        "cold:order[14].before"
+      ],
+      "direct_target_va": "0x650ab0"
+    },
+    "sho:0x42675b": {
+      "file_offset": "0x2675b",
+      "bytes": "7538",
+      "instruction": "jne 0x426795",
+      "sources": [
+        "login:edges[0]:device_init->conn_ctor"
+      ]
+    },
+    "sho:0x45de41": {
+      "file_offset": "0x5de41",
+      "bytes": "ff1590408a00",
+      "instruction": "call dword ptr [0x8a4090]",
+      "sources": [
+        "process:instruction_landmarks.debug_state"
+      ],
+      "slot_va": "0x8a4090",
+      "import_identity": "KERNEL32.dll!LoadLibraryA"
+    },
+    "sho:0x4266ac": {
+      "file_offset": "0x266ac",
+      "bytes": "8b0d7843a500",
+      "instruction": "mov ecx, dword ptr [0xa54378]",
+      "sources": [
+        "process:instruction_landmarks.debug_state"
+      ]
+    },
+    "sho:0x4266ba": {
+      "file_offset": "0x266ba",
+      "bytes": "e851790300",
+      "instruction": "call 0x45e010",
+      "sources": [
+        "process:instruction_landmarks.debug_state"
+      ],
+      "direct_target_va": "0x45e010"
+    },
+    "sho:0x45de53": {
+      "file_offset": "0x5de53",
+      "bytes": "ff1594408a00",
+      "instruction": "call dword ptr [0x8a4094]",
+      "sources": [
+        "process:instruction_landmarks.debug_state"
+      ],
+      "slot_va": "0x8a4094",
+      "import_identity": "KERNEL32.dll!GetProcAddress"
+    },
+    "sho:0x650aca": {
+      "file_offset": "0x250aca",
+      "bytes": "e8d1610400",
+      "instruction": "call 0x696ca0",
+      "sources": [
+        "cold:Device/App.init_host_sinks.DINPUT8.dll!DirectInput8Create"
+      ],
+      "direct_target_va": "0x696ca0",
+      "import_via_thunk": {
+        "thunk_va": "0x696ca0",
+        "file_offset": "0x296ca0",
+        "bytes": "ff2544408a00",
+        "instruction": "jmp dword ptr [0x8a4044]",
+        "slot_va": "0x8a4044",
+        "identity": "DINPUT8.dll!DirectInput8Create"
+      }
+    },
+    "sho:0x696ca0": {
+      "file_offset": "0x296ca0",
+      "bytes": "ff2544408a00",
+      "instruction": "jmp dword ptr [0x8a4044]",
+      "sources": [
+        "cold:Device/App.init_host_sinks.DINPUT8.dll!DirectInput8Create.endpoint"
+      ],
+      "slot_va": "0x8a4044",
+      "import_identity": "DINPUT8.dll!DirectInput8Create"
+    },
+    "sho:0x42679c": {
+      "file_offset": "0x2679c",
+      "bytes": "e8ff933900",
+      "instruction": "call 0x7bfba0",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#115 WSAStartup",
+        "cold:order[14].after",
+        "cold:order[15].before",
+        "w0:xrefs->0x7bfba0"
+      ],
+      "direct_target_va": "0x7bfba0"
+    },
+    "sho:0x7bfbcd": {
+      "file_offset": "0x3bfbcd",
+      "bytes": "e8eab10600",
+      "instruction": "call 0x82adbc",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#115 WSAStartup",
+        "discovery:pe.sites.endpoint"
+      ],
+      "direct_target_va": "0x82adbc",
+      "import_via_thunk": {
+        "thunk_va": "0x82adbc",
+        "file_offset": "0x42adbc",
+        "bytes": "ff25f0488a00",
+        "instruction": "jmp dword ptr [0x8a48f0]",
+        "slot_va": "0x8a48f0",
+        "identity": "WS2_32.dll!#115"
+      }
+    },
+    "sho:0x82adbc": {
+      "file_offset": "0x42adbc",
+      "bytes": "ff25f0488a00",
+      "instruction": "jmp dword ptr [0x8a48f0]",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#115 WSAStartup.endpoint",
+        "discovery:pe.imports.WSAStartup"
+      ],
+      "slot_va": "0x8a48f0",
+      "import_identity": "WS2_32.dll!#115"
+    },
+    "sho:0x7bfbb4": {
+      "file_offset": "0x3bfbb4",
+      "bytes": "803db0eca60000",
+      "instruction": "cmp byte ptr [0xa6ecb0], 0",
+      "sources": [
+        "w0:excerpts.0x7bfba0 + 0x14 (derived instruction boundary)"
+      ],
+      "boundary_from_static_entry": "0x7bfba0"
+    },
+    "sho:0x7bfbbb": {
+      "file_offset": "0x3bfbbb",
+      "bytes": "7515",
+      "instruction": "jne 0x7bfbd2",
+      "sources": [
+        "w0:excerpts.0x7bfba0 + 0x1b (derived instruction boundary)"
+      ],
+      "boundary_from_static_entry": "0x7bfba0"
+    },
+    "sho:0x7bfbc1": {
+      "file_offset": "0x3bfbc1",
+      "bytes": "6802020000",
+      "instruction": "push 0x202",
+      "sources": [
+        "w0:excerpts.0x7bfba0 + 0x21 (derived instruction boundary)"
+      ],
+      "boundary_from_static_entry": "0x7bfba0"
+    },
+    "sho:0x7bfbc6": {
+      "file_offset": "0x3bfbc6",
+      "bytes": "c605b0eca60001",
+      "instruction": "mov byte ptr [0xa6ecb0], 1",
+      "sources": [
+        "w0:excerpts.0x7bfba0 + 0x26 (derived instruction boundary)"
+      ],
+      "boundary_from_static_entry": "0x7bfba0"
+    },
+    "sho:0x4267a1": {
+      "file_offset": "0x267a1",
+      "bytes": "e81a0b0500",
+      "instruction": "call 0x4772c0",
+      "sources": [
+        "cold:order[15].after",
+        "cold:order[16].before",
+        "updater:anchors[2]:DeviceApp::init: first static singleton use"
+      ],
+      "direct_target_va": "0x4772c0"
+    },
+    "sho:0x4771a8": {
+      "file_offset": "0x771a8",
+      "bytes": "33db",
+      "instruction": "xor ebx, ebx",
+      "sources": [
+        "updater:anchors[6].role: default originates at"
+      ]
+    },
+    "sho:0x4771f3": {
+      "file_offset": "0x771f3",
+      "bytes": "6838038b00",
+      "instruction": "push 0x8b0338",
+      "sources": [
+        "updater:anchors[5]:config key updaterEnabled"
+      ]
+    },
+    "sho:0x477232": {
+      "file_offset": "0x77232",
+      "bytes": "53",
+      "instruction": "push ebx",
+      "sources": [
+        "updater:anchors[6]:default argument; ebx=0 since 0x4771a8"
+      ]
+    },
+    "sho:0x47723f": {
+      "file_offset": "0x7723f",
+      "bytes": "e85c7cf9ff",
+      "instruction": "call 0x40eea0",
+      "sources": [
+        "updater:anchors[7]:read boolean with default"
+      ],
+      "direct_target_va": "0x40eea0"
+    },
+    "sho:0x47724a": {
+      "file_offset": "0x7724a",
+      "bytes": "88461c",
+      "instruction": "mov byte ptr [esi + 0x1c], al",
+      "sources": [
+        "updater:anchors[8]:enabled byte"
+      ]
+    },
+    "sho:0x46ef30": {
+      "file_offset": "0x6ef30",
+      "bytes": "80791c00",
+      "instruction": "cmp byte ptr [ecx + 0x1c], 0",
+      "sources": [
+        "updater:anchors[9]:gate: dyn/ root"
+      ]
+    },
+    "sho:0x4267a8": {
+      "file_offset": "0x267a8",
+      "bytes": "e853870400",
+      "instruction": "call 0x46ef00",
+      "sources": [
+        "cold:order[16].after",
+        "cold:order[17].before",
+        "updater:anchors[3]:prepends dyn/ resource root (gated)"
+      ],
+      "direct_target_va": "0x46ef00"
+    },
+    "sho:0x46ef34": {
+      "file_offset": "0x6ef34",
+      "bytes": "0f84ea000000",
+      "instruction": "je 0x46f024",
+      "sources": [
+        "updater:anchors[10]:disabled: return"
+      ]
+    },
+    "sho:0x4267b3": {
+      "file_offset": "0x267b3",
+      "bytes": "e8f8870100",
+      "instruction": "call 0x43efb0",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#10 ioctlsocket",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#11 inet_addr",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#111 WSAGetLastError",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#112 WSASetLastError",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#12 inet_ntoa",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#14 ntohl",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#15 ntohs",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#151 __WSAFDIsSet",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#16 recv",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#17 recvfrom",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#18 select",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#19 send",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#2 bind",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#20 sendto",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#21 setsockopt",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#23 socket",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#3 closesocket",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#52 gethostbyname",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#57 gethostname",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#6 getsockname",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#8 htonl",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#9 htons",
+        "cold:order[17].after",
+        "cold:order[18].before",
+        "discovery:pe.sites.different_startup_logger_same_sinks",
+        "login:edges[0]:device_init->conn_ctor"
+      ],
+      "direct_target_va": "0x43efb0"
+    },
+    "sho:0x43efd5": {
+      "file_offset": "0x3efd5",
+      "bytes": "84053459a500",
+      "instruction": "test byte ptr [0xa55934], al",
+      "sources": [
+        "discovery:pe.sites.different_startup_logger_same_sinks",
+        "login:edges[0]:device_init->conn_ctor"
+      ]
+    },
+    "sho:0x43efdb": {
+      "file_offset": "0x3efdb",
+      "bytes": "7525",
+      "instruction": "jne 0x43f002",
+      "sources": [
+        "discovery:pe.sites.different_startup_logger_same_sinks"
+      ]
+    },
+    "sho:0x43eff0": {
+      "file_offset": "0x3eff0",
+      "bytes": "e8ebfdffff",
+      "instruction": "call 0x43ede0",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#10 ioctlsocket",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#11 inet_addr",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#111 WSAGetLastError",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#112 WSASetLastError",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#12 inet_ntoa",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#14 ntohl",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#15 ntohs",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#151 __WSAFDIsSet",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#16 recv",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#17 recvfrom",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#18 select",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#19 send",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#2 bind",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#20 sendto",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#21 setsockopt",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#23 socket",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#3 closesocket",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#52 gethostbyname",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#57 gethostname",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#6 getsockname",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#8 htonl",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#9 htons",
+        "discovery:pe.sites.different_startup_logger_same_sinks",
+        "login:edges[0]:device_init->conn_ctor"
+      ],
+      "direct_target_va": "0x43ede0"
+    },
+    "sho:0x43ee2e": {
+      "file_offset": "0x3ee2e",
+      "bytes": "e84d8c0100",
+      "instruction": "call 0x457a80",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#10 ioctlsocket",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#11 inet_addr",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#14 ntohl",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#15 ntohs",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#151 __WSAFDIsSet",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#3 closesocket",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#52 gethostbyname",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#57 gethostname",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#6 getsockname",
+        "cold:order[19].before",
+        "login:edges[1]:conn_ctor->nub_open"
+      ],
+      "direct_target_va": "0x457a80"
+    },
+    "sho:0x457b74": {
+      "file_offset": "0x57b74",
+      "bytes": "e8e75b3600",
+      "instruction": "call 0x7bd760",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#10 ioctlsocket",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#11 inet_addr",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#14 ntohl",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#15 ntohs",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#151 __WSAFDIsSet",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#3 closesocket",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#52 gethostbyname",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#57 gethostname",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#6 getsockname",
+        "login:edges[1]:conn_ctor->nub_open"
+      ],
+      "direct_target_va": "0x7bd760"
+    },
+    "sho:0x7bdd7b": {
+      "file_offset": "0x3bdd7b",
+      "bytes": "e870d4ffff",
+      "instruction": "call 0x7bb1f0",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#10 ioctlsocket",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#11 inet_addr",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#14 ntohl",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#15 ntohs",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#151 __WSAFDIsSet",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#3 closesocket",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#52 gethostbyname",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#57 gethostname",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#6 getsockname",
+        "login:edges[1]:conn_ctor->nub_open"
+      ],
+      "direct_target_va": "0x7bb1f0"
+    },
+    "sho:0x7bb28f": {
+      "file_offset": "0x3bb28f",
+      "bytes": "e81c2dc8ff",
+      "instruction": "call 0x43dfb0",
+      "sources": [
+        "login:edges[4]:nub_open->S_udp_bind"
+      ],
+      "direct_target_va": "0x43dfb0"
+    },
+    "sho:0x7bb3ac": {
+      "file_offset": "0x3bb3ac",
+      "bytes": "e86f2cc8ff",
+      "instruction": "call 0x43e020",
+      "sources": [
+        "login:edges[4]:nub_open->S_udp_bind"
+      ],
+      "direct_target_va": "0x43e020"
+    },
+    "sho:0x7b36d1": {
+      "file_offset": "0x3b36d1",
+      "bytes": "e80622eeff",
+      "instruction": "call 0x6958dc",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#57 gethostname",
+        "login:edges[5]:nub_open->S_own_dns"
+      ],
+      "direct_target_va": "0x6958dc",
+      "import_via_thunk": {
+        "thunk_va": "0x6958dc",
+        "file_offset": "0x2958dc",
+        "bytes": "ff2510498a00",
+        "instruction": "jmp dword ptr [0x8a4910]",
+        "slot_va": "0x8a4910",
+        "identity": "WS2_32.dll!#57"
+      }
+    },
+    "sho:0x7bb45d": {
+      "file_offset": "0x3bb45d",
+      "bytes": "833b00",
+      "instruction": "cmp dword ptr [ebx], 0",
+      "sources": [
+        "login:edges[5]:nub_open->S_own_dns"
+      ]
+    },
+    "sho:0x7bb47e": {
+      "file_offset": "0x3bb47e",
+      "bytes": "e80d82ffff",
+      "instruction": "call 0x7b3690",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#52 gethostbyname",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#57 gethostname",
+        "login:edges[5]:nub_open->S_own_dns"
+      ],
+      "direct_target_va": "0x7b3690"
+    },
+    "sho:0x7b36db": {
+      "file_offset": "0x3b36db",
+      "bytes": "e8b8760700",
+      "instruction": "call 0x82ad98",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#52 gethostbyname",
+        "login:edges[5]:nub_open->S_own_dns"
+      ],
+      "direct_target_va": "0x82ad98",
+      "import_via_thunk": {
+        "thunk_va": "0x82ad98",
+        "file_offset": "0x42ad98",
+        "bytes": "ff2508498a00",
+        "instruction": "jmp dword ptr [0x8a4908]",
+        "slot_va": "0x8a4908",
+        "identity": "WS2_32.dll!#52"
+      }
+    },
+    "sho:0x43ee9a": {
+      "file_offset": "0x3ee9a",
+      "bytes": "e811f1ffff",
+      "instruction": "call 0x43dfb0",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#111 WSAGetLastError",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#19 send",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#23 socket",
+        "cold:order[19].after",
+        "cold:order[20].before",
+        "discovery:pe.sites.different_startup_logger_same_sinks",
+        "login:edges[2]:conn_ctor->S_udp_bind",
+        "watcher:sites.separate_logger"
+      ],
+      "direct_target_va": "0x43dfb0"
+    },
+    "sho:0x43dfbe": {
+      "file_offset": "0x3dfbe",
+      "bytes": "e82b792500",
+      "instruction": "call 0x6958ee",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#23 socket",
+        "discovery:pe.sites.endpoint"
+      ],
+      "direct_target_va": "0x6958ee",
+      "import_via_thunk": {
+        "thunk_va": "0x6958ee",
+        "file_offset": "0x2958ee",
+        "bytes": "ff251c498a00",
+        "instruction": "jmp dword ptr [0x8a491c]",
+        "slot_va": "0x8a491c",
+        "identity": "WS2_32.dll!#23"
+      }
+    },
+    "sho:0x6958ee": {
+      "file_offset": "0x2958ee",
+      "bytes": "ff251c498a00",
+      "instruction": "jmp dword ptr [0x8a491c]",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#23 socket.endpoint",
+        "discovery:pe.imports.socket"
+      ],
+      "slot_va": "0x8a491c",
+      "import_identity": "WS2_32.dll!#23"
+    },
+    "sho:0x43eea3": {
+      "file_offset": "0x3eea3",
+      "bytes": "e878f1ffff",
+      "instruction": "call 0x43e020",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#16 recv",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#2 bind",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#8 htonl",
+        "cold:order[20].after",
+        "cold:order[21].before",
+        "discovery:pe.sites.different_startup_logger_same_sinks",
+        "login:edges[2]:conn_ctor->S_udp_bind",
+        "watcher:sites.separate_logger"
+      ],
+      "direct_target_va": "0x43e020"
+    },
+    "sho:0x43e02e": {
+      "file_offset": "0x3e02e",
+      "bytes": "833da8eca60000",
+      "instruction": "cmp dword ptr [0xa6eca8], 0",
+      "sources": [
+        "discovery:pe.sites.endpoint",
+        "watcher:sites.temporary"
+      ]
+    },
+    "sho:0x43e071": {
+      "file_offset": "0x3e071",
+      "bytes": "e87e782500",
+      "instruction": "call 0x6958f4",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#2 bind",
+        "discovery:pe.sites.endpoint",
+        "watcher:sites.temporary"
+      ],
+      "direct_target_va": "0x6958f4",
+      "import_via_thunk": {
+        "thunk_va": "0x6958f4",
+        "file_offset": "0x2958f4",
+        "bytes": "ff2520498a00",
+        "instruction": "jmp dword ptr [0x8a4920]",
+        "slot_va": "0x8a4920",
+        "identity": "WS2_32.dll!#2"
+      }
+    },
+    "sho:0x6958f4": {
+      "file_offset": "0x2958f4",
+      "bytes": "ff2520498a00",
+      "instruction": "jmp dword ptr [0x8a4920]",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#2 bind.endpoint",
+        "discovery:pe.imports.bind"
+      ],
+      "slot_va": "0x8a4920",
+      "import_identity": "WS2_32.dll!#2"
+    },
+    "sho:0x43ef3c": {
+      "file_offset": "0x3ef3c",
+      "bytes": "e8cf343800",
+      "instruction": "call 0x7c2410",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#112 WSASetLastError",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#12 inet_ntoa",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#17 recvfrom",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#18 select",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#20 sendto",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#21 setsockopt",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#9 htons",
+        "cold:order[21].after",
+        "discovery:pe.sites.different_startup_logger_same_sinks",
+        "login:edges[3]:conn_ctor->logger_find",
+        "watcher:sites.separate_logger"
+      ],
+      "direct_target_va": "0x7c2410"
+    },
+    "sho:0x7c24f8": {
+      "file_offset": "0x3c24f8",
+      "bytes": "e883fcffff",
+      "instruction": "call 0x7c2180",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#112 WSASetLastError",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#12 inet_ntoa",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#17 recvfrom",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#18 select",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#20 sendto",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#21 setsockopt",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#9 htons",
+        "discovery:pe.sites.different_startup_logger_same_sinks",
+        "login:edges[3]:conn_ctor->logger_find",
+        "watcher:sites.separate_logger"
+      ],
+      "direct_target_va": "0x7c2180"
+    },
+    "sho:0x7c2182": {
+      "file_offset": "0x3c2182",
+      "bytes": "6808b79800",
+      "instruction": "push 0x98b708",
+      "sources": [
+        "discovery:pe.selected_strings_by_va.0x98b708",
+        "discovery:pe.sites.different_startup_logger_same_sinks"
+      ],
+      "pushed_literal": {
+        "data_va": "0x98b708",
+        "value": "Finding loggers ...\n"
+      }
+    },
+    "sho:0x7c2193": {
+      "file_offset": "0x3c2193",
+      "bytes": "e8d8e3ffff",
+      "instruction": "call 0x7c0570",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#112 WSASetLastError",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#12 inet_ntoa",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#17 recvfrom",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#18 select",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#20 sendto",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#21 setsockopt",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#9 htons",
+        "cold:order[22].before",
+        "discovery:pe.sites.different_startup_logger_same_sinks",
+        "login:edges[3]:conn_ctor->logger_find",
+        "watcher:sites.separate_logger"
+      ],
+      "direct_target_va": "0x7c0570"
+    },
+    "sho:0x7c05b7": {
+      "file_offset": "0x3c05b7",
+      "bytes": "68f8b19800",
+      "instruction": "push 0x98b1f8",
+      "sources": [
+        "discovery:pe.selected_strings_by_va.0x98b1f8",
+        "discovery:pe.sites.different_startup_logger_same_sinks"
+      ],
+      "pushed_literal": {
+        "data_va": "0x98b1f8",
+        "value": "message_logger"
+      }
+    },
+    "sho:0x7c05ec": {
+      "file_offset": "0x3c05ec",
+      "bytes": "6aff",
+      "instruction": "push -1",
+      "sources": [
+        "discovery:pe.sites.different_startup_logger_same_sinks",
+        "login:edges[6]:logger_find->S_broadcast",
+        "watcher:sites.separate_logger"
+      ]
+    },
+    "sho:0x7c05f8": {
+      "file_offset": "0x3c05f8",
+      "bytes": "e863b90000",
+      "instruction": "call 0x7cbf60",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#112 WSASetLastError",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#12 inet_ntoa",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#17 recvfrom",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#18 select",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#20 sendto",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#21 setsockopt",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#9 htons",
+        "discovery:pe.sites.different_startup_logger_same_sinks",
+        "watcher:sites.separate_logger"
+      ],
+      "direct_target_va": "0x7cbf60"
+    },
+    "sho:0x7cc05d": {
+      "file_offset": "0x3cc05d",
+      "bytes": "e82efcffff",
+      "instruction": "call 0x7cbc90",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#20 sendto",
+        "cold:order[23].before",
+        "discovery:pe.sites.different_startup_logger_same_sinks",
+        "login:edges[6]:logger_find->S_broadcast",
+        "watcher:sites.separate_logger"
+      ],
+      "direct_target_va": "0x7cbc90"
+    },
+    "sho:0x7cbfa5": {
+      "file_offset": "0x3cbfa5",
+      "bytes": "837d0cff",
+      "instruction": "cmp dword ptr [ebp + 0xc], -1",
+      "sources": [
+        "discovery:pe.sites.different_startup_logger_same_sinks",
+        "login:edges[6]:logger_find->S_broadcast",
+        "watcher:sites.separate_logger"
+      ]
+    },
+    "sho:0x7cbfbb": {
+      "file_offset": "0x3cbfbb",
+      "bytes": "751b",
+      "instruction": "jne 0x7cbfd8",
+      "sources": [
+        "discovery:pe.sites.different_startup_logger_same_sinks",
+        "watcher:sites.separate_logger"
+      ]
+    },
+    "sho:0x7cbfd3": {
+      "file_offset": "0x3cbfd3",
+      "bytes": "e83a99ecff",
+      "instruction": "call 0x695912",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#21 setsockopt",
+        "discovery:pe.sites.different_startup_logger_same_sinks",
+        "login:edges[6]:logger_find->S_broadcast",
+        "watcher:sites.separate_logger"
+      ],
+      "direct_target_va": "0x695912",
+      "import_via_thunk": {
+        "thunk_va": "0x695912",
+        "file_offset": "0x295912",
+        "bytes": "ff2534498a00",
+        "instruction": "jmp dword ptr [0x8a4934]",
+        "slot_va": "0x8a4934",
+        "identity": "WS2_32.dll!#21"
+      }
+    },
+    "sho:0x7cc03b": {
+      "file_offset": "0x3cc03b",
+      "bytes": "bf03000000",
+      "instruction": "mov edi, 3",
+      "sources": [
+        "login:edges[6]:logger_find->S_broadcast"
+      ]
+    },
+    "sho:0x7cc049": {
+      "file_offset": "0x3cc049",
+      "bytes": "68324e0000",
+      "instruction": "push 0x4e32",
+      "sources": [
+        "discovery:pe.sites.different_startup_logger_same_sinks",
+        "login:edges[6]:logger_find->S_broadcast",
+        "watcher:sites.separate_logger"
+      ]
+    },
+    "sho:0x7cc052": {
+      "file_offset": "0x3cc052",
+      "bytes": "e8af98ecff",
+      "instruction": "call 0x695906",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#9 htons",
+        "discovery:pe.sites.different_startup_logger_same_sinks",
+        "watcher:sites.separate_logger"
+      ],
+      "direct_target_va": "0x695906",
+      "import_via_thunk": {
+        "thunk_va": "0x695906",
+        "file_offset": "0x295906",
+        "bytes": "ff252c498a00",
+        "instruction": "jmp dword ptr [0x8a492c]",
+        "slot_va": "0x8a492c",
+        "identity": "WS2_32.dll!#9"
+      }
+    },
+    "sho:0x7cbd68": {
+      "file_offset": "0x3cbd68",
+      "bytes": "e8937bfeff",
+      "instruction": "call 0x7b3900",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#20 sendto",
+        "discovery:pe.sites.initial_broadcast",
+        "login:edges[6]:logger_find->S_broadcast",
+        "w0:xrefs->0x7b3900",
+        "watcher:sites.separate_logger"
+      ],
+      "direct_target_va": "0x7b3900"
+    },
+    "sho:0x7b39b8": {
+      "file_offset": "0x3b39b8",
+      "bytes": "e8e1730700",
+      "instruction": "call 0x82ad9e",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#20 sendto",
+        "discovery:pe.sites.initial_broadcast",
+        "login:edges[6]:logger_find->S_broadcast",
+        "watcher:sites.control"
+      ],
+      "direct_target_va": "0x82ad9e",
+      "import_via_thunk": {
+        "thunk_va": "0x82ad9e",
+        "file_offset": "0x42ad9e",
+        "bytes": "ff2504498a00",
+        "instruction": "jmp dword ptr [0x8a4904]",
+        "slot_va": "0x8a4904",
+        "identity": "WS2_32.dll!#20"
+      }
+    },
+    "sho:0x7b3906": {
+      "file_offset": "0x3b3906",
+      "bytes": "8b460c",
+      "instruction": "mov eax, dword ptr [esi + 0xc]",
+      "sources": [
+        "discovery:pe.sites.initial_broadcast",
+        "watcher:sites.control"
+      ]
+    },
+    "sho:0x7b390b": {
+      "file_offset": "0x3b390b",
+      "bytes": "0f8491000000",
+      "instruction": "je 0x7b39a2",
+      "sources": [
+        "discovery:pe.sites.initial_broadcast",
+        "login:edges[6]:logger_find->S_broadcast",
+        "watcher:sites.control"
+      ]
+    },
+    "sho:0x82ad9e": {
+      "file_offset": "0x42ad9e",
+      "bytes": "ff2504498a00",
+      "instruction": "jmp dword ptr [0x8a4904]",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#20 sendto.endpoint",
+        "discovery:pe.imports.sendto"
+      ],
+      "slot_va": "0x8a4904",
+      "import_identity": "WS2_32.dll!#20"
+    },
+    "sho:0x48c903": {
+      "file_offset": "0x8c903",
+      "bytes": "e810902000",
+      "instruction": "call 0x695918",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#17 recvfrom",
+        "discovery:pe.sites.tick_receive",
+        "watcher:sites.receive"
+      ],
+      "direct_target_va": "0x695918",
+      "import_via_thunk": {
+        "thunk_va": "0x695918",
+        "file_offset": "0x295918",
+        "bytes": "ff2538498a00",
+        "instruction": "jmp dword ptr [0x8a4938]",
+        "slot_va": "0x8a4938",
+        "identity": "WS2_32.dll!#17"
+      }
+    },
+    "sho:0x48c841": {
+      "file_offset": "0x8c841",
+      "bytes": "a1aceca600",
+      "instruction": "mov eax, dword ptr [0xa6ecac]",
+      "sources": [
+        "discovery:pe.sites.tick_receive",
+        "watcher:sites.receive"
+      ]
+    },
+    "sho:0x48c8c9": {
+      "file_offset": "0x8c8c9",
+      "bytes": "833da4eca60000",
+      "instruction": "cmp dword ptr [0xa6eca4], 0",
+      "sources": [
+        "discovery:pe.sites.tick_receive",
+        "watcher:sites.receive"
+      ]
+    },
+    "sho:0x695918": {
+      "file_offset": "0x295918",
+      "bytes": "ff2538498a00",
+      "instruction": "jmp dword ptr [0x8a4938]",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#17 recvfrom.endpoint",
+        "discovery:pe.imports.recvfrom"
+      ],
+      "slot_va": "0x8a4938",
+      "import_identity": "WS2_32.dll!#17"
+    },
+    "sho:0x7cc0b9": {
+      "file_offset": "0x3cc0b9",
+      "bytes": "e8f2ec0500",
+      "instruction": "call 0x82adb0",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#18 select",
+        "cold:order[23].after",
+        "cold:order[24].before"
+      ],
+      "direct_target_va": "0x82adb0",
+      "import_via_thunk": {
+        "thunk_va": "0x82adb0",
+        "file_offset": "0x42adb0",
+        "bytes": "ff25f8488a00",
+        "instruction": "jmp dword ptr [0x8a48f8]",
+        "slot_va": "0x8a48f8",
+        "identity": "WS2_32.dll!#18"
+      }
+    },
+    "sho:0x7cc0de": {
+      "file_offset": "0x3cc0de",
+      "bytes": "e85d07ccff",
+      "instruction": "call 0x48c840",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#112 WSASetLastError",
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#17 recvfrom",
+        "cold:order[24].after",
+        "discovery:pe.sites.different_startup_logger_same_sinks",
+        "watcher:sites.separate_logger"
+      ],
+      "direct_target_va": "0x48c840"
+    },
+    "sho:0x7c213c": {
+      "file_offset": "0x3c213c",
+      "bytes": "e8effdffff",
+      "instruction": "call 0x7c1f30",
+      "sources": [
+        "login:edges[7]:S_broadcast->S_logger_send"
+      ],
+      "direct_target_va": "0x7c1f30"
+    },
+    "sho:0x7c088d": {
+      "file_offset": "0x3c088d",
+      "bytes": "e86e30ffff",
+      "instruction": "call 0x7b3900",
+      "sources": [
+        "login:edges[7]:S_broadcast->S_logger_send",
+        "w0:xrefs->0x7b3900"
+      ],
+      "direct_target_va": "0x7b3900"
+    },
+    "sho:0x65a7bf": {
+      "file_offset": "0x25a7bf",
+      "bytes": "ffd2",
+      "instruction": "call edx",
+      "sources": [
+        "discovery:pe.sites.script_init_job"
+      ]
+    },
+    "sho:0x42f8a6": {
+      "file_offset": "0x2f8a6",
+      "bytes": "e8e5d20100",
+      "instruction": "call 0x44cb90",
+      "sources": [
+        "cold:order[25].before",
+        "discovery:pe.sites.script_init_job"
+      ],
+      "direct_target_va": "0x44cb90"
+    },
+    "sho:0x44cc2c": {
+      "file_offset": "0x4cc2c",
+      "bytes": "e81fdd2000",
+      "instruction": "call 0x65a950",
+      "sources": [
+        "cold:order[27].before",
+        "discovery:pe.sites.script_init_job"
+      ],
+      "direct_target_va": "0x65a950"
+    },
+    "sho:0x65ab79": {
+      "file_offset": "0x25ab79",
+      "bytes": "e8f2fbffff",
+      "instruction": "call 0x65a770",
+      "sources": [
+        "cold:order[34].after",
+        "cold:order[35].before",
+        "discovery:pe.sites.script_init_job"
+      ],
+      "direct_target_va": "0x65a770"
+    },
+    "sho:0x891920": {
+      "file_offset": "0x491920",
+      "bytes": "6810fb4800",
+      "instruction": "push 0x48fb10",
+      "sources": [
+        "discovery:pe.sites.script_init_job",
+        "watcher:sites.peer_discovery"
+      ]
+    },
+    "sho:0x891934": {
+      "file_offset": "0x491934",
+      "bytes": "e8b78ddcff",
+      "instruction": "call 0x65a6f0",
+      "sources": [
+        "discovery:pe.sites.script_init_job",
+        "watcher:sites.peer_discovery"
+      ],
+      "direct_target_va": "0x65a6f0"
+    },
+    "sho:0x48fb52": {
+      "file_offset": "0x8fb52",
+      "bytes": "e8a9fdffff",
+      "instruction": "call 0x48f900",
+      "sources": [
+        "discovery:pe.sites.construction_inert_default"
+      ],
+      "direct_target_va": "0x48f900"
+    },
+    "sho:0x48f92e": {
+      "file_offset": "0x8f92e",
+      "bytes": "33db",
+      "instruction": "xor ebx, ebx",
+      "sources": [
+        "discovery:pe.sites.construction_inert_default"
+      ]
+    },
+    "sho:0x48f981": {
+      "file_offset": "0x8f981",
+      "bytes": "885e4c",
+      "instruction": "mov byte ptr [esi + 0x4c], bl",
+      "sources": [
+        "discovery:pe.sites.construction_inert_default"
+      ]
+    },
+    "sho:0x48f99e": {
+      "file_offset": "0x8f99e",
+      "bytes": "e85d441900",
+      "instruction": "call 0x623e00",
+      "sources": [
+        "discovery:pe.sites.construction_inert_default"
+      ],
+      "direct_target_va": "0x623e00"
+    },
+    "sho:0x490453": {
+      "file_offset": "0x90453",
+      "bytes": "807e4c00",
+      "instruction": "cmp byte ptr [esi + 0x4c], 0",
+      "sources": [
+        "discovery:pe.sites.tick_receive"
+      ]
+    },
+    "sho:0x490457": {
+      "file_offset": "0x90457",
+      "bytes": "7460",
+      "instruction": "je 0x4904b9",
+      "sources": [
+        "discovery:pe.sites.tick_receive"
+      ]
+    },
+    "sho:0x490472": {
+      "file_offset": "0x90472",
+      "bytes": "e8f9fcffff",
+      "instruction": "call 0x490170",
+      "sources": [
+        "discovery:pe.sites.tick_receive"
+      ],
+      "direct_target_va": "0x490170"
+    },
+    "sho:0x48fc6e": {
+      "file_offset": "0x8fc6e",
+      "bytes": "e84dfdffff",
+      "instruction": "call 0x48f9c0",
+      "sources": [
+        "discovery:pe.sites.attribute_dispatch_and_gate"
+      ],
+      "direct_target_va": "0x48f9c0"
+    },
+    "sho:0x48f9c7": {
+      "file_offset": "0x8f9c7",
+      "bytes": "38464c",
+      "instruction": "cmp byte ptr [esi + 0x4c], al",
+      "sources": [
+        "discovery:pe.sites.attribute_dispatch_and_gate"
+      ]
+    },
+    "sho:0x48f9ca": {
+      "file_offset": "0x8f9ca",
+      "bytes": "0f842e010000",
+      "instruction": "je 0x48fafe",
+      "sources": [
+        "discovery:pe.sites.attribute_dispatch_and_gate"
+      ]
+    },
+    "sho:0x48f9d3": {
+      "file_offset": "0x8f9d3",
+      "bytes": "88464c",
+      "instruction": "mov byte ptr [esi + 0x4c], al",
+      "sources": [
+        "discovery:pe.sites.attribute_dispatch_and_gate"
+      ]
+    },
+    "sho:0x48f9d6": {
+      "file_offset": "0x8f9d6",
+      "bytes": "754a",
+      "instruction": "jne 0x48fa22",
+      "sources": [
+        "discovery:pe.sites.attribute_dispatch_and_gate"
+      ]
+    },
+    "sho:0x48fa56": {
+      "file_offset": "0x8fa56",
+      "bytes": "e855e5faff",
+      "instruction": "call 0x43dfb0",
+      "sources": [
+        "discovery:pe.sites.endpoint"
+      ],
+      "direct_target_va": "0x43dfb0"
+    },
+    "sho:0x48fa60": {
+      "file_offset": "0x8fa60",
+      "bytes": "e8bbe5faff",
+      "instruction": "call 0x43e020",
+      "sources": [
+        "discovery:pe.sites.endpoint"
+      ],
+      "direct_target_va": "0x43e020"
+    },
+    "sho:0x48fa7e": {
+      "file_offset": "0x8fa7e",
+      "bytes": "e88f5e2000",
+      "instruction": "call 0x695912",
+      "sources": [
+        "discovery:pe.sites.endpoint"
+      ],
+      "direct_target_va": "0x695912",
+      "import_via_thunk": {
+        "thunk_va": "0x695912",
+        "file_offset": "0x295912",
+        "bytes": "ff2534498a00",
+        "instruction": "jmp dword ptr [0x8a4934]",
+        "slot_va": "0x8a4934",
+        "identity": "WS2_32.dll!#21"
+      }
+    },
+    "sho:0x48faf7": {
+      "file_offset": "0x8faf7",
+      "bytes": "e864c9ffff",
+      "instruction": "call 0x48c460",
+      "sources": [
+        "discovery:pe.sites.endpoint"
+      ],
+      "direct_target_va": "0x48c460"
+    },
+    "sho:0x48c4a7": {
+      "file_offset": "0x8c4a7",
+      "bytes": "68a4e28a00",
+      "instruction": "push 0x8ae2a4",
+      "sources": [
+        "discovery:pe.selected_strings_by_va.0x8ae2a4",
+        "discovery:pe.sites.initial_broadcast"
+      ],
+      "pushed_literal": {
+        "data_va": "0x8ae2a4",
+        "value": "LoginInterface"
+      }
+    },
+    "sho:0x48c4ca": {
+      "file_offset": "0x8c4ca",
+      "bytes": "6aff",
+      "instruction": "push -1",
+      "sources": [
+        "discovery:pe.sites.initial_broadcast"
+      ]
+    },
+    "sho:0x48c4cc": {
+      "file_offset": "0x8c4cc",
+      "bytes": "68324e0000",
+      "instruction": "push 0x4e32",
+      "sources": [
+        "discovery:pe.sites.initial_broadcast"
+      ]
+    },
+    "sho:0x48c4df": {
+      "file_offset": "0x8c4df",
+      "bytes": "e8acf73300",
+      "instruction": "call 0x7cbc90",
+      "sources": [
+        "discovery:pe.sites.initial_broadcast"
+      ],
+      "direct_target_va": "0x7cbc90"
+    },
+    "sho:0x4901d1": {
+      "file_offset": "0x901d1",
+      "bytes": "e86ac6ffff",
+      "instruction": "call 0x48c840",
+      "sources": [
+        "discovery:pe.sites.tick_receive"
+      ],
+      "direct_target_va": "0x48c840"
+    },
+    "sho:0x4903c6": {
+      "file_offset": "0x903c6",
+      "bytes": "e8b5df3200",
+      "instruction": "call 0x7be380",
+      "sources": [
+        "discovery:pe.sites.details_and_probe"
+      ],
+      "direct_target_va": "0x7be380"
+    },
+    "sho:0x49037c": {
+      "file_offset": "0x9037c",
+      "bytes": "e8cfcdffff",
+      "instruction": "call 0x48d150",
+      "sources": [
+        "discovery:pe.sites.details_and_probe"
+      ],
+      "direct_target_va": "0x48d150"
+    },
+    "sho:0x490399": {
+      "file_offset": "0x90399",
+      "bytes": "8b159c63a500",
+      "instruction": "mov edx, dword ptr [0xa5639c]",
+      "sources": [
+        "discovery:pe.sites.probe_registration"
+      ]
+    },
+    "sho:0x7b3a5b": {
+      "file_offset": "0x3b3a5b",
+      "bytes": "e8e08dcdff",
+      "instruction": "call 0x48c840",
+      "sources": [
+        "watcher:sites.receive"
+      ],
+      "direct_target_va": "0x48c840"
+    },
+    "sho:0x422f06": {
+      "file_offset": "0x22f06",
+      "bytes": "e8c50a3900",
+      "instruction": "call 0x7b39d0",
+      "sources": [
+        "watcher:sites.frame"
+      ],
+      "direct_target_va": "0x7b39d0"
+    },
+    "sho:0x7b3dd5": {
+      "file_offset": "0x3b3dd5",
+      "bytes": "885e20",
+      "instruction": "mov byte ptr [esi + 0x20], bl",
+      "sources": [
+        "watcher:sites.lifetime"
+      ]
+    },
+    "sho:0x7b39e1": {
+      "file_offset": "0x3b39e1",
+      "bytes": "807e2000",
+      "instruction": "cmp byte ptr [esi + 0x20], 0",
+      "sources": [
+        "watcher:sites.receive"
+      ]
+    },
+    "sho:0x47cd5f": {
+      "file_offset": "0x7cd5f",
+      "bytes": "385f1c",
+      "instruction": "cmp byte ptr [edi + 0x1c], bl",
+      "sources": [
+        "updater:anchors[11]:gate: stocktake"
+      ]
+    },
+    "sho:0x42fc99": {
+      "file_offset": "0x2fc99",
+      "bytes": "e882d00400",
+      "instruction": "call 0x47cd20",
+      "sources": [
+        "cold:order[26].after",
+        "updater:anchors[4]:ScriptApp::init: resource stocktake (gated)"
+      ],
+      "direct_target_va": "0x47cd20"
+    },
+    "sho:0x47cd66": {
+      "file_offset": "0x7cd66",
+      "bytes": "0f840c090000",
+      "instruction": "je 0x47d678",
+      "sources": [
+        "updater:anchors[12]:disabled: return"
+      ]
+    },
+    "sho:0x47c67b": {
+      "file_offset": "0x7c67b",
+      "bytes": "80791c00",
+      "instruction": "cmp byte ptr [ecx + 0x1c], 0",
+      "sources": [
+        "updater:anchors[13]:gate: login/disconnect traversal"
+      ]
+    },
+    "sho:0x43eb38": {
+      "file_offset": "0x3eb38",
+      "bytes": "e803db0300",
+      "instruction": "call 0x47c640",
+      "sources": [
+        "updater:anchors[15]:after successful logon"
+      ],
+      "direct_target_va": "0x47c640"
+    },
+    "sho:0x47c683": {
+      "file_offset": "0x7c683",
+      "bytes": "0f847d050000",
+      "instruction": "je 0x47cc06",
+      "sources": [
+        "updater:anchors[14]:disabled: return"
+      ]
+    },
+    "sho:0x44296c": {
+      "file_offset": "0x4296c",
+      "bytes": "e85f960300",
+      "instruction": "call 0x47bfd0",
+      "sources": [
+        "updater:anchors[20]:handler slot body"
+      ],
+      "direct_target_va": "0x47bfd0"
+    },
+    "sho:0x45216b": {
+      "file_offset": "0x5216b",
+      "bytes": "8b5044",
+      "instruction": "mov edx, dword ptr [eax + 0x44]",
+      "sources": [
+        "updater:anchors[19]:server status -> handler slot 0x44"
+      ]
+    },
+    "sho:0x45c4f6": {
+      "file_offset": "0x5c4f6",
+      "bytes": "80bea206000000",
+      "instruction": "cmp byte ptr [esi + 0x6a2], 0",
+      "sources": [
+        "updater:anchors[18]:version-tag gate, not updaterEnabled"
+      ]
+    },
+    "sho:0x47c0b6": {
+      "file_offset": "0x7c0b6",
+      "bytes": "e87540ffff",
+      "instruction": "call 0x470130",
+      "sources": [
+        "updater:anchors[21]:server order 0: starts download thread"
+      ],
+      "direct_target_va": "0x470130"
+    },
+    "sho:0x47c188": {
+      "file_offset": "0x7c188",
+      "bytes": "e8339bffff",
+      "instruction": "call 0x475cc0",
+      "sources": [
+        "updater:anchors[22]:server order 2: install"
+      ],
+      "direct_target_va": "0x475cc0"
+    },
+    "sho:0x477bca": {
+      "file_offset": "0x77bca",
+      "bytes": "e881e9ffff",
+      "instruction": "call 0x476550",
+      "sources": [
+        "updater:anchors[37]:script binding",
+        "w0:xrefs->0x476550"
+      ],
+      "direct_target_va": "0x476550"
+    },
+    "sho:0x4765c3": {
+      "file_offset": "0x765c3",
+      "bytes": "e8f8f6ffff",
+      "instruction": "call 0x475cc0",
+      "sources": [
+        "updater:anchors[38]:install before script relaunch"
+      ],
+      "direct_target_va": "0x475cc0"
+    },
+    "sho:0x4765f1": {
+      "file_offset": "0x765f1",
+      "bytes": "e8fa9dfaff",
+      "instruction": "call 0x4203f0",
+      "sources": [
+        "process:instruction_landmarks.relaunch_or_close",
+        "updater:anchors[39]:relaunch"
+      ],
+      "direct_target_va": "0x4203f0"
+    },
+    "sho:0x47847f": {
+      "file_offset": "0x7847f",
+      "bytes": "e86c7ffaff",
+      "instruction": "call 0x4203f0",
+      "sources": [
+        "process:instruction_landmarks.relaunch_or_close",
+        "updater:anchors[35]:tick relaunch"
+      ],
+      "direct_target_va": "0x4203f0"
+    },
+    "sho:0x47bf06": {
+      "file_offset": "0x7bf06",
+      "bytes": "894720",
+      "instruction": "mov dword ptr [edi + 0x20], eax",
+      "sources": [
+        "updater:anchors[33]:worker finished -> relaunch pending"
+      ]
+    },
+    "sho:0x478406": {
+      "file_offset": "0x78406",
+      "bytes": "747e",
+      "instruction": "je 0x478486",
+      "sources": [
+        "process:instruction_landmarks.relaunch_or_close",
+        "updater:anchors[34]:tick: no pending worker, no relaunch"
+      ]
+    },
+    "sho:0x44c429": {
+      "file_offset": "0x4c429",
+      "bytes": "e8c23ffdff",
+      "instruction": "call 0x4203f0",
+      "sources": [
+        "process:instruction_landmarks.relaunch_or_close",
+        "updater:anchors[40]:restartGame binding, no updater gate"
+      ],
+      "direct_target_va": "0x4203f0"
+    },
+    "sho:0x420438": {
+      "file_offset": "0x20438",
+      "bytes": "ff15bc408a00",
+      "instruction": "call dword ptr [0x8a40bc]",
+      "sources": [
+        "process:instruction_landmarks.relaunch_or_close",
+        "updater:anchors[43]:GetCommandLineA"
+      ],
+      "slot_va": "0x8a40bc",
+      "import_identity": "KERNEL32.dll!GetCommandLineA"
+    },
+    "sho:0x420441": {
+      "file_offset": "0x20441",
+      "bytes": "ff15c0408a00",
+      "instruction": "call dword ptr [0x8a40c0]",
+      "sources": [
+        "process:instruction_landmarks.relaunch_or_close",
+        "updater:anchors[45]:CreateProcessA"
+      ],
+      "slot_va": "0x8a40c0",
+      "import_identity": "KERNEL32.dll!CreateProcessA"
+    },
+    "sho:0x420454": {
+      "file_offset": "0x20454",
+      "bytes": "ff1560488a00",
+      "instruction": "call dword ptr [0x8a4860]",
+      "sources": [
+        "process:instruction_landmarks.relaunch_or_close",
+        "updater:anchors[46]:PostMessageA WM_CLOSE"
+      ],
+      "slot_va": "0x8a4860",
+      "import_identity": "USER32.dll!PostMessageA"
+    },
+    "sho:0x4203f3": {
+      "file_offset": "0x203f3",
+      "bytes": "807c245800",
+      "instruction": "cmp byte ptr [esp + 0x58], 0",
+      "sources": [
+        "process:instruction_landmarks.relaunch_or_close"
+      ]
+    },
+    "sho:0x4203fb": {
+      "file_offset": "0x203fb",
+      "bytes": "744a",
+      "instruction": "je 0x420447",
+      "sources": [
+        "process:instruction_landmarks.relaunch_or_close"
+      ]
+    },
+    "sho:0x42043f": {
+      "file_offset": "0x2043f",
+      "bytes": "6a00",
+      "instruction": "push 0",
+      "sources": [
+        "process:instruction_landmarks.relaunch_or_close",
+        "updater:anchors[44]:no application name"
+      ]
+    },
+    "sho:0x496708": {
+      "file_offset": "0x96708",
+      "bytes": "6a00",
+      "instruction": "push 0",
+      "sources": [
+        "process:instruction_landmarks.relaunch_or_close",
+        "updater:anchors[41]:quit-only caller"
+      ]
+    },
+    "sho:0x49670a": {
+      "file_offset": "0x9670a",
+      "bytes": "e8e19cf8ff",
+      "instruction": "call 0x4203f0",
+      "sources": [
+        "process:instruction_landmarks.relaunch_or_close",
+        "updater:anchors[42]:quit-only caller"
+      ],
+      "direct_target_va": "0x4203f0"
+    },
+    "sho:0x4273ea": {
+      "file_offset": "0x273ea",
+      "bytes": "e8d1c73e00",
+      "instruction": "call 0x813bc0",
+      "sources": [
+        "cold:Device/App.init_host_sinks.fmod_event.dll!_FMOD_EventSystem_Create@4",
+        "process:instruction_landmarks.middleware_handoff"
+      ],
+      "direct_target_va": "0x813bc0"
+    },
+    "sho:0x813d16": {
+      "file_offset": "0x413d16",
+      "bytes": "e83d3c0000",
+      "instruction": "call 0x817958",
+      "sources": [
+        "cold:Device/App.init_host_sinks.fmod_event.dll!_FMOD_EventSystem_Create@4",
+        "dll:plugin_path.call_rel32",
+        "dll:plugin_path.joins.site",
+        "process:instruction_landmarks.middleware_handoff",
+        "sound_api:line 2:_FMOD_EventSystem_Create@4"
+      ],
+      "direct_target_va": "0x817958",
+      "import_via_thunk": {
+        "thunk_va": "0x817958",
+        "file_offset": "0x417958",
+        "bytes": "ff25f4498a00",
+        "instruction": "jmp dword ptr [0x8a49f4]",
+        "slot_va": "0x8a49f4",
+        "identity": "fmod_event.dll!_FMOD_EventSystem_Create@4"
+      }
+    },
+    "sho:0x817958": {
+      "file_offset": "0x417958",
+      "bytes": "ff25f4498a00",
+      "instruction": "jmp dword ptr [0x8a49f4]",
+      "sources": [
+        "cold:Device/App.init_host_sinks.fmod_event.dll!_FMOD_EventSystem_Create@4.endpoint",
+        "dll:plugin_path.joins.thunk",
+        "process:instruction_landmarks.middleware_handoff"
+      ],
+      "slot_va": "0x8a49f4",
+      "import_identity": "fmod_event.dll!_FMOD_EventSystem_Create@4"
+    },
+    "sho:0x813d2b": {
+      "file_offset": "0x413d2b",
+      "bytes": "ffd2",
+      "instruction": "call edx",
+      "sources": [
+        "process:instruction_landmarks.middleware_handoff",
+        "sound_api:line 3:init@EventSystem"
+      ]
+    },
+    "event:0x100132e4": {
+      "file_offset": "0x132e4",
+      "bytes": "6890360210",
+      "instruction": "push 0x10023690",
+      "sources": [
+        "dll:plugin_path.event_literals"
+      ],
+      "pushed_literal": {
+        "data_va": "0x10023690",
+        "value": ".\\"
+      }
+    },
+    "event:0x10002d87": {
+      "file_offset": "0x2d87",
+      "bytes": "e8a4040100",
+      "instruction": "call 0x10013230",
+      "sources": [
+        "dll:plugin_path.call_rel32"
+      ],
+      "direct_target_va": "0x10013230"
+    },
+    "event:0x100132e9": {
+      "file_offset": "0x132e9",
+      "bytes": "e8e2f8feff",
+      "instruction": "call 0x10002bd0",
+      "sources": [
+        "dll:plugin_path.call_rel32"
+      ],
+      "direct_target_va": "0x10002bd0"
+    },
+    "event:0x10015e93": {
+      "file_offset": "0x15e93",
+      "bytes": "ff9294000000",
+      "instruction": "call dword ptr [edx + 0x94]",
+      "sources": [
+        "dll_report:line 10"
+      ]
+    },
+    "event:0x10015eb0": {
+      "file_offset": "0x15eb0",
+      "bytes": "e8ed430000",
+      "instruction": "call 0x1001a2a2",
+      "sources": [
+        "dll_report:line 10"
+      ],
+      "direct_target_va": "0x1001a2a2",
+      "import_via_thunk": {
+        "thunk_va": "0x1001a2a2",
+        "file_offset": "0x1a2a2",
+        "bytes": "ff2514b10110",
+        "instruction": "jmp dword ptr [0x1001b114]",
+        "slot_va": "0x1001b114",
+        "identity": "fmodex.dll!?init@System@FMOD@@QAG?AW4FMOD_RESULT@@HIPAX@Z"
+      }
+    },
+    "event:0x1001628e": {
+      "file_offset": "0x1628e",
+      "bytes": "ff156cb00110",
+      "instruction": "call dword ptr [0x1001b06c]",
+      "sources": [
+        "dll:plugin_path.event_import_uses"
+      ],
+      "slot_va": "0x1001b06c",
+      "import_identity": "MSVCRT.dll!_findfirst"
+    },
+    "event:0x10016279": {
+      "file_offset": "0x16279",
+      "bytes": "68b0370210",
+      "instruction": "push 0x100237b0",
+      "sources": [
+        "dll:plugin_path.event_literals"
+      ],
+      "pushed_literal": {
+        "data_va": "0x100237b0",
+        "value": "%s%s*.*"
+      }
+    },
+    "event:0x100162bf": {
+      "file_offset": "0x162bf",
+      "bytes": "68a8370210",
+      "instruction": "push 0x100237a8",
+      "sources": [
+        "dll:plugin_path.event_literals"
+      ],
+      "pushed_literal": {
+        "data_va": "0x100237a8",
+        "value": ".dll"
+      }
+    },
+    "event:0x100162ff": {
+      "file_offset": "0x162ff",
+      "bytes": "68a0370210",
+      "instruction": "push 0x100237a0",
+      "sources": [
+        "dll:plugin_path.event_literals"
+      ],
+      "pushed_literal": {
+        "data_va": "0x100237a0",
+        "value": "%s%s%s"
+      }
+    },
+    "event:0x10016320": {
+      "file_offset": "0x16320",
+      "bytes": "e89b3f0000",
+      "instruction": "call 0x1001a2c0",
+      "sources": [
+        "dll:plugin_path.call_rel32",
+        "dll:plugin_path.joins.site"
+      ],
+      "direct_target_va": "0x1001a2c0",
+      "import_via_thunk": {
+        "thunk_va": "0x1001a2c0",
+        "file_offset": "0x1a2c0",
+        "bytes": "ff2528b10110",
+        "instruction": "jmp dword ptr [0x1001b128]",
+        "slot_va": "0x1001b128",
+        "identity": "fmodex.dll!?loadPlugin@System@FMOD@@QAG?AW4FMOD_RESULT@@PBDPAW4FMOD_PLUGINTYPE@@PAH@Z"
+      }
+    },
+    "event:0x1001a2c0": {
+      "file_offset": "0x1a2c0",
+      "bytes": "ff2528b10110",
+      "instruction": "jmp dword ptr [0x1001b128]",
+      "sources": [
+        "dll:plugin_path.joins.thunk"
+      ],
+      "slot_va": "0x1001b128",
+      "import_identity": "fmodex.dll!?loadPlugin@System@FMOD@@QAG?AW4FMOD_RESULT@@PBDPAW4FMOD_PLUGINTYPE@@PAH@Z"
+    },
+    "core:0x10002efe": {
+      "file_offset": "0x1efe",
+      "bytes": "ff15000840a0",
+      "instruction": "call dword ptr [0xa0400800]",
+      "sources": [
+        "dll:flat.fmodex.reviewed_loader_calls"
+      ],
+      "slot_va": "0x100850a0",
+      "import_identity": "KERNEL32.DLL!LoadLibraryA",
+      "slot_interpretation": "For this known IAT match only: operand bytes encode a big-endian offset from flat image start; displayed Capstone absolute operand is the raw LE decode."
+    },
+    "core:0x1001d477": {
+      "file_offset": "0x1c477",
+      "bytes": "e857340500",
+      "instruction": "call 0x100708d3",
+      "sources": [
+        "dll:plugin_path.call_rel32"
+      ],
+      "direct_target_va": "0x100708d3"
+    },
+    "core:0x100708f9": {
+      "file_offset": "0x6f8f9",
+      "bytes": "e8c549ffff",
+      "instruction": "call 0x100652c3",
+      "sources": [
+        "dll:plugin_path.call_rel32"
+      ],
+      "direct_target_va": "0x100652c3"
+    },
+    "core:0x100653bb": {
+      "file_offset": "0x643bb",
+      "bytes": "e82adbf9ff",
+      "instruction": "call 0x10002eea",
+      "sources": [
+        "dll:plugin_path.call_rel32"
+      ],
+      "direct_target_va": "0x10002eea"
+    },
+    "core:0x100653cd": {
+      "file_offset": "0x643cd",
+      "bytes": "e818dbf9ff",
+      "instruction": "call 0x10002eea",
+      "sources": [
+        "dll:plugin_path.call_rel32"
+      ],
+      "direct_target_va": "0x10002eea"
+    },
+    "core:0x10065404": {
+      "file_offset": "0x64404",
+      "bytes": "e814dbf9ff",
+      "instruction": "call 0x10002f1d",
+      "sources": [
+        "dll:plugin_path.call_rel32"
+      ],
+      "direct_target_va": "0x10002f1d"
+    },
+    "sho:0x7b401a": {
+      "file_offset": "0x3b401a",
+      "bytes": "e86d0ceeff",
+      "instruction": "call 0x694c8c",
+      "sources": [
+        "watcher:sites.lifetime"
+      ],
+      "direct_target_va": "0x694c8c"
+    },
+    "sho:0x7b4015": {
+      "file_offset": "0x3b4015",
+      "bytes": "68b02a8a00",
+      "instruction": "push 0x8a2ab0",
+      "sources": [
+        "watcher:sites.lifetime"
+      ]
+    },
+    "sho:0x8a2ac9": {
+      "file_offset": "0x4a2ac9",
+      "bytes": "e93213f1ff",
+      "instruction": "jmp 0x7b3e00",
+      "sources": [
+        "watcher:sites.teardown"
+      ],
+      "direct_target_va": "0x7b3e00"
+    },
+    "sho:0x7b3e39": {
+      "file_offset": "0x3b3e39",
+      "bytes": "e8e2fdffff",
+      "instruction": "call 0x7b3c20",
+      "sources": [
+        "watcher:sites.teardown"
+      ],
+      "direct_target_va": "0x7b3c20"
+    },
+    "sho:0x7b3db1": {
+      "file_offset": "0x3b3db1",
+      "bytes": "885e04",
+      "instruction": "mov byte ptr [esi + 4], bl",
+      "sources": [
+        "watcher:sites.lifetime"
+      ]
+    },
+    "sho:0x7b3e2c": {
+      "file_offset": "0x3b3e2c",
+      "bytes": "385e04",
+      "instruction": "cmp byte ptr [esi + 4], bl",
+      "sources": [
+        "watcher:sites.teardown"
+      ]
+    },
+    "sho:0x7b3e33": {
+      "file_offset": "0x3b3e33",
+      "bytes": "7417",
+      "instruction": "je 0x7b3e4c",
+      "sources": [
+        "watcher:sites.teardown"
+      ]
+    },
+    "sho:0x7b3c58": {
+      "file_offset": "0x3b3c58",
+      "bytes": "e8b51ceeff",
+      "instruction": "call 0x695912",
+      "sources": [
+        "watcher:sites.control"
+      ],
+      "direct_target_va": "0x695912",
+      "import_via_thunk": {
+        "thunk_va": "0x695912",
+        "file_offset": "0x295912",
+        "bytes": "ff2534498a00",
+        "instruction": "jmp dword ptr [0x8a4934]",
+        "slot_va": "0x8a4934",
+        "identity": "WS2_32.dll!#21"
+      }
+    },
+    "sho:0x7b3d04": {
+      "file_offset": "0x3b3d04",
+      "bytes": "68314e0000",
+      "instruction": "push 0x4e31",
+      "sources": [
+        "watcher:sites.control"
+      ]
+    },
+    "sho:0x7b3d28": {
+      "file_offset": "0x3b3d28",
+      "bytes": "c7442424ffffffff",
+      "instruction": "mov dword ptr [esp + 0x24], 0xffffffff",
+      "sources": [
+        "watcher:sites.control"
+      ]
+    },
+    "sho:0x7b3d30": {
+      "file_offset": "0x3b3d30",
+      "bytes": "e8cbfbffff",
+      "instruction": "call 0x7b3900",
+      "sources": [
+        "discovery:pe.sites.watcher_peer_check",
+        "w0:xrefs->0x7b3900",
+        "watcher:sites.control"
+      ],
+      "direct_target_va": "0x7b3900"
+    },
+    "sho:0x7b3e47": {
+      "file_offset": "0x3b3e47",
+      "bytes": "e8e4f8ffff",
+      "instruction": "call 0x7b3730",
+      "sources": [
+        "watcher:sites.teardown"
+      ],
+      "direct_target_va": "0x7b3730"
+    },
+    "sho:0x7b3e40": {
+      "file_offset": "0x3b3e40",
+      "bytes": "750a",
+      "instruction": "jne 0x7b3e4c",
+      "sources": [
+        "watcher:sites.teardown"
+      ]
+    },
+    "sho:0x7b380f": {
+      "file_offset": "0x3b380f",
+      "bytes": "680100007f",
+      "instruction": "push 0x7f000001",
+      "sources": [
+        "watcher:sites.temporary"
+      ]
+    },
+    "sho:0x7b3822": {
+      "file_offset": "0x3b3822",
+      "bytes": "e8298d0100",
+      "instruction": "call 0x7cc550",
+      "sources": [
+        "watcher:sites.temporary"
+      ],
+      "direct_target_va": "0x7cc550"
+    },
+    "sho:0x7cc5a1": {
+      "file_offset": "0x3cc5a1",
+      "bytes": "e80a1ac7ff",
+      "instruction": "call 0x43dfb0",
+      "sources": [
+        "watcher:sites.temporary"
+      ],
+      "direct_target_va": "0x43dfb0"
+    },
+    "sho:0x7cc5b6": {
+      "file_offset": "0x3cc5b6",
+      "bytes": "e8651ac7ff",
+      "instruction": "call 0x43e020",
+      "sources": [
+        "watcher:sites.temporary"
+      ],
+      "direct_target_va": "0x43e020"
+    },
+    "sho:0x7cc5d0": {
+      "file_offset": "0x3cc5d0",
+      "bytes": "e88bf9ffff",
+      "instruction": "call 0x7cbf60",
+      "sources": [
+        "watcher:sites.temporary"
+      ],
+      "direct_target_va": "0x7cbf60"
+    },
+    "sho:0x7b3ea4": {
+      "file_offset": "0x3b3ea4",
+      "bytes": "e8571aeeff",
+      "instruction": "call 0x695900",
+      "sources": [
+        "watcher:sites.teardown"
+      ],
+      "direct_target_va": "0x695900",
+      "import_via_thunk": {
+        "thunk_va": "0x695900",
+        "file_offset": "0x295900",
+        "bytes": "ff2528498a00",
+        "instruction": "jmp dword ptr [0x8a4928]",
+        "slot_va": "0x8a4928",
+        "identity": "WS2_32.dll!#3"
+      }
+    },
+    "sho:0x7b3e4c": {
+      "file_offset": "0x3b3e4c",
+      "bytes": "837e24ff",
+      "instruction": "cmp dword ptr [esi + 0x24], -1",
+      "sources": [
+        "watcher:sites.teardown"
+      ]
+    },
+    "sho:0x7b3e53": {
+      "file_offset": "0x3b3e53",
+      "bytes": "7426",
+      "instruction": "je 0x7b3e7b",
+      "sources": [
+        "watcher:sites.teardown"
+      ]
+    },
+    "sho:0x7b3e58": {
+      "file_offset": "0x3b3e58",
+      "bytes": "e8a31aeeff",
+      "instruction": "call 0x695900",
+      "sources": [
+        "watcher:sites.teardown"
+      ],
+      "direct_target_va": "0x695900",
+      "import_via_thunk": {
+        "thunk_va": "0x695900",
+        "file_offset": "0x295900",
+        "bytes": "ff2528498a00",
+        "instruction": "jmp dword ptr [0x8a4928]",
+        "slot_va": "0x8a4928",
+        "identity": "WS2_32.dll!#3"
+      }
+    },
+    "sho:0x7b3e75": {
+      "file_offset": "0x3b3e75",
+      "bytes": "c707ffffffff",
+      "instruction": "mov dword ptr [edi], 0xffffffff",
+      "sources": [
+        "watcher:sites.teardown"
+      ]
+    },
+    "sho:0x695900": {
+      "file_offset": "0x295900",
+      "bytes": "ff2528498a00",
+      "instruction": "jmp dword ptr [0x8a4928]",
+      "sources": [
+        "cold:Device/App.init_host_sinks.WS2_32.dll!#3 closesocket.endpoint",
+        "discovery:pe.imports.closesocket"
+      ],
+      "slot_va": "0x8a4928",
+      "import_identity": "WS2_32.dll!#3"
+    },
+    "sho:0x490040": {
+      "file_offset": "0x90040",
+      "bytes": "e8bb582000",
+      "instruction": "call 0x695900",
+      "sources": [
+        "discovery:pe.sites.disable_cleanup"
+      ],
+      "direct_target_va": "0x695900",
+      "import_via_thunk": {
+        "thunk_va": "0x695900",
+        "file_offset": "0x295900",
+        "bytes": "ff2528498a00",
+        "instruction": "jmp dword ptr [0x8a4928]",
+        "slot_va": "0x8a4928",
+        "identity": "WS2_32.dll!#3"
+      }
+    },
+    "sho:0x490023": {
+      "file_offset": "0x90023",
+      "bytes": "807f4c00",
+      "instruction": "cmp byte ptr [edi + 0x4c], 0",
+      "sources": [
+        "discovery:pe.sites.disable_cleanup"
+      ]
+    },
+    "sho:0x49002d": {
+      "file_offset": "0x9002d",
+      "bytes": "c6474c00",
+      "instruction": "mov byte ptr [edi + 0x4c], 0",
+      "sources": [
+        "discovery:pe.sites.disable_cleanup"
+      ]
+    },
+    "sho:0x49006c": {
+      "file_offset": "0x9006c",
+      "bytes": "c7471000000000",
+      "instruction": "mov dword ptr [edi + 0x10], 0",
+      "sources": [
+        "discovery:pe.sites.disable_cleanup"
+      ]
+    },
+    "sho:0x48ff56": {
+      "file_offset": "0x8ff56",
+      "bytes": "e8a5592000",
+      "instruction": "call 0x695900",
+      "sources": [
+        "discovery:pe.sites.disable_cleanup"
+      ],
+      "direct_target_va": "0x695900",
+      "import_via_thunk": {
+        "thunk_va": "0x695900",
+        "file_offset": "0x295900",
+        "bytes": "ff2528498a00",
+        "instruction": "jmp dword ptr [0x8a4928]",
+        "slot_va": "0x8a4928",
+        "identity": "WS2_32.dll!#3"
+      }
+    },
+    "sho:0x48ff34": {
+      "file_offset": "0x8ff34",
+      "bytes": "385e4c",
+      "instruction": "cmp byte ptr [esi + 0x4c], bl",
+      "sources": [
+        "discovery:pe.sites.disable_cleanup"
+      ]
+    },
+    "sho:0x48ff92": {
+      "file_offset": "0x8ff92",
+      "bytes": "e899411900",
+      "instruction": "call 0x624130",
+      "sources": [
+        "discovery:pe.sites.disable_cleanup"
+      ],
+      "direct_target_va": "0x624130"
+    },
+    "sho:0x813acb": {
+      "file_offset": "0x413acb",
+      "bytes": "ffd2",
+      "instruction": "call edx",
+      "sources": [
+        "sound_api:line 32:release@EventProject"
+      ]
+    },
+    "core:0x10002fd2": {
+      "file_offset": "0x1fd2",
+      "bytes": "e8931c0700",
+      "instruction": "call 0x10074c6a",
+      "sources": [
+        "sound_net:decoded_transfers"
+      ],
+      "direct_target_va": "0x10074c6a",
+      "import_via_thunk": {
+        "thunk_va": "0x10074c6a",
+        "file_offset": "0x73c6a",
+        "bytes": "ff2500084240",
+        "instruction": "jmp dword ptr [0x40420800]",
+        "slot_va": "0x10085240",
+        "identity": "WSOCK32.dll!#116"
+      },
+      "slot_interpretation": "For this known IAT match only: operand bytes encode a big-endian offset from flat image start; displayed Capstone absolute operand is the raw LE decode."
+    },
+    "core:0x10002f83": {
+      "file_offset": "0x1f83",
+      "bytes": "e8e81c0700",
+      "instruction": "call 0x10074c70",
+      "sources": [
+        "sound_net:decoded_transfers"
+      ],
+      "direct_target_va": "0x10074c70",
+      "import_via_thunk": {
+        "thunk_va": "0x10074c70",
+        "file_offset": "0x73c70",
+        "bytes": "ff2500084220",
+        "instruction": "jmp dword ptr [0x20420800]",
+        "slot_va": "0x10085220",
+        "identity": "WSOCK32.dll!#115"
+      },
+      "slot_interpretation": "For this known IAT match only: operand bytes encode a big-endian offset from flat image start; displayed Capstone absolute operand is the raw LE decode."
+    },
+    "core:0x10002fb6": {
+      "file_offset": "0x1fb6",
+      "bytes": "803d000a2e9c00",
+      "instruction": "cmp byte ptr [0x9c2e0a00], 0",
+      "sources": [
+        "sound_net:bounded_decode_windows.0x10002fb6"
+      ]
+    },
+    "core:0x10002fbd": {
+      "file_offset": "0x1fbd",
+      "bytes": "741f",
+      "instruction": "je 0x10002fde",
+      "sources": [
+        "sound_net:bounded_decode_windows.0x10002fb6 + 7 (derived instruction boundary)"
+      ],
+      "boundary_from_static_entry": "0x10002fb6"
+    },
+    "core:0x10074c6a": {
+      "file_offset": "0x73c6a",
+      "bytes": "ff2500084240",
+      "instruction": "jmp dword ptr [0x40420800]",
+      "sources": [
+        "sound_net:decoded_transfers.thunk"
+      ],
+      "slot_va": "0x10085240",
+      "import_identity": "WSOCK32.dll!#116",
+      "slot_interpretation": "For this known IAT match only: operand bytes encode a big-endian offset from flat image start; displayed Capstone absolute operand is the raw LE decode."
+    }
+  }
+}

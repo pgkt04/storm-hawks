@@ -1,0 +1,214 @@
+{
+  "aliases_per_root": {
+    "1": 605,
+    "2": 31,
+    "3": 10,
+    "4": 2,
+    "5": 1,
+    "12": 1,
+    "20": 1,
+    "84": 1,
+    "100": 1
+  },
+  "bytes": 19637,
+  "case_kinds": {
+    "branch": 251,
+    "native": 4723,
+    "ret": 697,
+    "stop": 845
+  },
+  "cuts": {
+    "inside": 1,
+    "prefix": 34,
+    "same": 598,
+    "suffix": 22
+  },
+  "detached_case_overlaps": {
+    "helpers": 0,
+    "methods": 0,
+    "mixed": 0
+  },
+  "file_sha256": {
+    "cuts.tsv": "e9c5ebe8060f90b8ed3488c47c032b68a9d9d5b0cc070881e2dee1d0efc8f71f",
+    "orphans.tsv": "fa03e7453f87930a878b8040dac8b38eaa20a1d20b2d30f4c240621828eb04db",
+    "previous.tsv": "5a6a018ea30f76626ab98c035c2e86e5fedee1cef6cd14082296a54cf8af8d56",
+    "roles.tsv": "bdfc760758495bf8686d9eecafee14de933ca1fa5f943e09c898bbde25fae808"
+  },
+  "fragments": 655,
+  "labels": 926,
+  "named_roots_per_touched_physical_block": {
+    "1": 610,
+    "2": 21,
+    "3": 1
+  },
+  "ops": 29490,
+  "owner_subdivision": {
+    "entries": 34277,
+    "original_ranges": 35932,
+    "physical_owned_blocks": 36147,
+    "same_owner_internal_cuts": 215
+  },
+  "physical_blocks": 632,
+  "role_distinct": {
+    "getter": 390,
+    "method": 1,
+    "protocol": 21,
+    "setter": 173,
+    "setter_diagnostic": 67,
+    "slot": 1
+  },
+  "role_rows": {
+    "getter": 434,
+    "method": 1,
+    "protocol": 21,
+    "setter": 173,
+    "setter_diagnostic": 296,
+    "slot": 1
+  },
+  "roots": 653,
+  "runtime_authority": false,
+  "special": {
+    "0x44ff10": {
+      "bytes": 249,
+      "first_line": 69220,
+      "first_pc": "0x44fe20",
+      "fragment_rows": [
+        83
+      ],
+      "ops": 452,
+      "prelabel_bytes": 240,
+      "prelabel_ops": 448,
+      "prelabel_rows": 81,
+      "ranges": "0044fe20-0044ff18",
+      "root_line": "69463",
+      "rows": 83
+    },
+    "0x529110": {
+      "bytes": 147,
+      "first_line": 36857,
+      "first_pc": "0x529110",
+      "fragment_rows": [
+        18,
+        38
+      ],
+      "ops": 336,
+      "prelabel_bytes": 0,
+      "prelabel_ops": 0,
+      "prelabel_rows": 0,
+      "ranges": "00529110-0052913c;00529140-005291a5",
+      "root_line": "36857",
+      "rows": 56
+    },
+    "0x6f5130": {
+      "bytes": 63,
+      "first_line": 21615,
+      "first_pc": "0x6f5130",
+      "fragment_rows": [
+        11,
+        19
+      ],
+      "ops": 126,
+      "prelabel_bytes": 0,
+      "prelabel_ops": 0,
+      "prelabel_rows": 0,
+      "ranges": "006f5130-006f5149;006f5150-006f5174",
+      "root_line": "21615",
+      "rows": 30
+    }
+  },
+  "stops": {
+    "CALL call-thunk": 11,
+    "CALL call-unowned-resume": 718,
+    "CALL not-near-direct-call": 20,
+    "JMP out-of-body-branch": 96
+  },
+  "unowned_names_by_status_set": {
+    "entry+unowned": 149,
+    "gap+unowned": 74,
+    "unowned": 303
+  },
+  "w1_distinct_targets": 1843,
+  "w1_source_rows": 2735,
+  "w22_disagreements": [
+    "0x81e280"
+  ],
+  "w22_existing_not_unowned": {
+    "getter": 37
+  },
+  "w22_geometry_exposure": {
+    "geometry-only / geometry-only / exposure-hold": 207,
+    "hold / geometry-only / exposure-hold": 1,
+    "hold / hold / exposure-hold": 435,
+    "hold / hold / no-exposure-row": 8,
+    "not-reviewed / not-reviewed / no-exposure-row": 2
+  },
+  "w22_roles": {
+    "getter anchor-only": 434,
+    "method outside-W22-role": 1,
+    "protocol anchor-only": 18,
+    "protocol role-hold": 3,
+    "setter anchor-only": 173,
+    "setter_diagnostic anchor-only": 284,
+    "setter_diagnostic role-hold": 12,
+    "slot outside-W22-role": 1
+  },
+  "w22_vetoes": {
+    "BodyProof": {
+      "backward-or-self-transfer": 1,
+      "entry-padding": 68,
+      "excluded-call-destination": 75,
+      "exit-padding": 15,
+      "held-call-boundary": 9,
+      "indirect-call": 15,
+      "previous-jump-neighbor-not-ordinary": 1,
+      "previous-not-return-or-direct-jump": 11,
+      "raw-pe-literal-to-fence": 13,
+      "raw-pe-literal-to-interior": 45,
+      "unclosed-or-unverified-branch": 91,
+      "uncorroborated-typed-literal": 80,
+      "unexpected-raw-entry-alias": 7,
+      "unqualified-site-form": 1,
+      "unseparated-next-orphan": 11
+    },
+    "BodyRanges": {
+      "eh-parent-callee": 78,
+      "entry-operand": 61,
+      "entry-word": 7,
+      "indirect-control": 15,
+      "interior-operand": 15,
+      "interior-word": 44,
+      "nonforward-branch": 1,
+      "other-call-stop": 9,
+      "padding-word": 16,
+      "prior-jump-unproved": 2,
+      "prior-not-closed": 14,
+      "tail": 91,
+      "unclassified-control": 1,
+      "unproved-padding": 79,
+      "unseparated-successor": 11
+    },
+    "ExposureGate": {
+      "existing-owner-route:handler": 603,
+      "existing-owner-route:installer": 623,
+      "existing-owner-route:registration": 603,
+      "existing-owner-route:service": 603,
+      "existing-owner-route:stopped-transfer": 629,
+      "existing-owner-route:typed-frame": 603,
+      "extra-address-word": 120,
+      "open-boundary": 97,
+      "residual-stop-or-transfer": 20,
+      "unreviewed-transfer": 106
+    }
+  },
+  "w39_previously_unowned_not_w47": [
+    "0x41fe40",
+    "0x43d430",
+    "0x652000",
+    "0x6521a0",
+    "0x815110"
+  ],
+  "w39_to_w47": {
+    "gap to entry": 29,
+    "unowned to entry": 5
+  }
+}

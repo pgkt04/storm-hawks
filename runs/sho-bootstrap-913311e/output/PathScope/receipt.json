@@ -1,0 +1,194 @@
+{
+  "inputs": {
+    "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "runs/sho-init-913311e/export/functions.tsv": "d60d2f5078df36870fa1a2d9294481a1f49fd261d4bc41744ba7a2001b9c81b3",
+    "runs/sho-init-913311e/generated/sites.tsv": "be33506f6d394e3ffdaecf958d3ffe174bc66e99c4ae833b3432c3c345191c20",
+    "tools/offline/checkpoints.tsv": "9b0cd8fb2deb2e2ca2c9b75de64826c1306bded8fe12b07887fd9a8df99711dc"
+  },
+  "bodies": {
+    "0x403570": {
+      "instructions": 248,
+      "rows_sha256": "2fa2405265b6c82ff04b64e66328a8740b848e9e411349fa18544760ef222e72"
+    },
+    "0x403f70": {
+      "instructions": 158,
+      "rows_sha256": "5599df3b831ba578971db2db8d65b4c29598c01b48b581f68cb4c67d609846f3"
+    },
+    "0x404190": {
+      "instructions": 356,
+      "rows_sha256": "57856941fc86f74f20b9477b6dad4e511f33e0f62e0315c606edeef4efc3f8a7"
+    },
+    "0x4046d0": {
+      "instructions": 128,
+      "rows_sha256": "a58875a82a35aae9916850110c00c21e3af15ac7ecaa6cb4d3cad102460b8759"
+    },
+    "0x404e00": {
+      "instructions": 96,
+      "rows_sha256": "7c8b5456a475da49c073b06768a358decda30fe50edf5f552cb306212d8df69c"
+    }
+  },
+  "incoming": [
+    {
+      "owner": "0x403f70",
+      "call": "0x404085",
+      "target": "0x403570",
+      "resume": "0x40408a"
+    },
+    {
+      "owner": "0x404e00",
+      "call": "0x404e56",
+      "target": "0x403570",
+      "resume": "0x404e5b"
+    },
+    {
+      "owner": "0x4046d0",
+      "call": "0x404880",
+      "target": "0x404190",
+      "resume": "0x404885"
+    }
+  ],
+  "references": [
+    {
+      "pc": "0x402796",
+      "slot": "0x8a4688",
+      "symbol": "MSVCR80.dll!getenv",
+      "owner": "0x4023a0",
+      "form": "CALL",
+      "service": null,
+      "key_va": "0x8a69dc",
+      "key": "BW_CACHE_SIZE"
+    },
+    {
+      "pc": "0x403739",
+      "slot": "0x8a4838",
+      "symbol": "SHLWAPI.dll!PathCanonicalizeA",
+      "owner": "0x403570",
+      "form": "CALL",
+      "service": "path_canonicalize"
+    },
+    {
+      "pc": "0x4037b7",
+      "slot": "0x8a4100",
+      "symbol": "KERNEL32.dll!GetFullPathNameA",
+      "owner": "0x403570",
+      "form": "CALL",
+      "service": null
+    },
+    {
+      "pc": "0x404204",
+      "slot": "0x8a4688",
+      "symbol": "MSVCR80.dll!getenv",
+      "owner": "0x404190",
+      "form": "CALL",
+      "service": "getenv_res_path",
+      "key_va": "0x8a6cb4",
+      "key": "BW_RES_PATH"
+    },
+    {
+      "pc": "0x6e7d86",
+      "slot": "0x8a4688",
+      "symbol": "MSVCR80.dll!getenv",
+      "owner": "0x6e7d70",
+      "form": "CALL",
+      "service": null,
+      "key_va": "0x8d3ee0",
+      "key": "PYTHONHOME"
+    },
+    {
+      "pc": "0x6e9377",
+      "slot": "0x8a4688",
+      "symbol": "MSVCR80.dll!getenv",
+      "owner": "0x6e9350",
+      "form": "MOV",
+      "service": null
+    },
+    {
+      "pc": "0x7234fc",
+      "slot": "0x8a4100",
+      "symbol": "KERNEL32.dll!GetFullPathNameA",
+      "owner": "0x7234d0",
+      "form": "CALL",
+      "service": null
+    },
+    {
+      "pc": "0x749e9b",
+      "slot": "0x8a4688",
+      "symbol": "MSVCR80.dll!getenv",
+      "owner": "0x749e90",
+      "form": "CALL",
+      "service": null,
+      "key_va": "0x8dddb0",
+      "key": "PATH"
+    },
+    {
+      "pc": "0x74a029",
+      "slot": "0x8a4688",
+      "symbol": "MSVCR80.dll!getenv",
+      "owner": "0x749ff0",
+      "form": "CALL",
+      "service": null,
+      "key_va": "0x8dde50",
+      "key": "PYTHONPATH"
+    },
+    {
+      "pc": "0x78ee47",
+      "slot": "0x8a4688",
+      "symbol": "MSVCR80.dll!getenv",
+      "owner": "",
+      "form": "CALL",
+      "service": null,
+      "key_va": "0x984e98",
+      "key": "PYTHONY2K"
+    },
+    {
+      "pc": "0x79f91c",
+      "slot": "0x8a4100",
+      "symbol": "KERNEL32.dll!GetFullPathNameA",
+      "owner": null,
+      "form": "gap",
+      "service": null
+    },
+    {
+      "pc": "0x7b37b4",
+      "slot": "0x8a4688",
+      "symbol": "MSVCR80.dll!getenv",
+      "owner": "0x7b3730",
+      "form": "CALL",
+      "service": null,
+      "key_va": "0x989454",
+      "key": "UID"
+    },
+    {
+      "pc": "0x7b3c8f",
+      "slot": "0x8a4688",
+      "symbol": "MSVCR80.dll!getenv",
+      "owner": "0x7b3c20",
+      "form": "CALL",
+      "service": null,
+      "key_va": "0x989454",
+      "key": "UID"
+    },
+    {
+      "pc": "0x7b4c85",
+      "slot": "0x8a4688",
+      "symbol": "MSVCR80.dll!getenv",
+      "owner": "0x7b4c00",
+      "form": "CALL",
+      "service": null,
+      "key_va": "0x989454",
+      "key": "UID"
+    },
+    {
+      "pc": "0x7c2017",
+      "slot": "0x8a4688",
+      "symbol": "MSVCR80.dll!getenv",
+      "owner": "0x7c1f30",
+      "form": "CALL",
+      "service": null,
+      "key_va": "0x989454",
+      "key": "UID"
+    }
+  ],
+  "baseline": "W6: all listed scope references are stops; service fields are conditional static results only"
+}

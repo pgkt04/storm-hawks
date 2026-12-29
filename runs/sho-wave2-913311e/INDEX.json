@@ -1,0 +1,665 @@
+{
+  "input_revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+  "input_sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "scope": {
+    "images_unchanged": 20,
+    "returned_workers": 30,
+    "review_status": "A named cross-model check corroborates one claim, not all work. Raw reports with no matching check are leads only. Main integrated and tested selected work independently.",
+    "all_original_or_derived_game_code": "NOT_RUN",
+    "game_launch_clearance": false,
+    "network_observation": "NOT_RUN",
+    "linked_client": false,
+    "jit_used": false
+  },
+  "workers": [
+    {
+      "id": "IntEmit",
+      "group": "integer",
+      "model": "Opus 5.6",
+      "report": "output/IntEmit/result.md",
+      "sha256": "469b4de6fa708966a053c365147f3c4b407b319715c5e3e8f98c739368f21cf5",
+      "explicit_cross_model_checks_on_claims": [
+        "FlagSem",
+        "GuestRam",
+        "IntAudit",
+        "IntOps",
+        "Iteration",
+        "RegionGate",
+        "ReviewInt"
+      ]
+    },
+    {
+      "id": "IntOps",
+      "group": "integer",
+      "model": "GPT-6.2 Astra",
+      "report": "output/IntOps/result.md",
+      "sha256": "a97d7c049d4ac5f50e6acc7243023ef8156fd1a4247221c930aab5bfcf43d8b0",
+      "explicit_cross_model_checks_on_claims": [
+        "IntAudit"
+      ]
+    },
+    {
+      "id": "GuestRam",
+      "group": "integer",
+      "model": "GPT-6.3 Astra",
+      "report": "output/GuestRam/result.md",
+      "sha256": "7b85747ea3fa9cf614a0a9dd5e9fd2b4f6ddf140f7ca09d135ae0f66e655bfa3",
+      "explicit_cross_model_checks_on_claims": [
+        "IntEmit",
+        "LoadProof"
+      ]
+    },
+    {
+      "id": "LoadProof",
+      "group": "integer",
+      "model": "Opus 5.6",
+      "report": "output/LoadProof/result.md",
+      "sha256": "a318d89b5b4561dc80269feec745cd05c89fc2435a33ec1f4a8d3a0e3aa93991",
+      "explicit_cross_model_checks_on_claims": []
+    },
+    {
+      "id": "FlagSem",
+      "group": "integer",
+      "model": "GPT-6.2 Astra",
+      "report": "output/FlagSem/result.md",
+      "sha256": "c571aaf7b56190bdaf7f9960541e291878089815a1151ab7dff8cd6dd8070d75",
+      "explicit_cross_model_checks_on_claims": [
+        "RegSchema"
+      ]
+    },
+    {
+      "id": "IntAudit",
+      "group": "integer",
+      "model": "GPT-6.3 Astra",
+      "report": "output/IntAudit/result.md",
+      "sha256": "1de6b098d401947bb172d0513f8c12b85b21d22941f8228b5bd50eb4de32fc7c",
+      "explicit_cross_model_checks_on_claims": [
+        "DiffCases",
+        "FlagSem",
+        "LoadProof"
+      ]
+    },
+    {
+      "id": "RegSchema",
+      "group": "integer",
+      "model": "Opus 5.6",
+      "report": "output/RegSchema/result.md",
+      "sha256": "8b6968c10836c34e1116d24e607f5bdcf7d77f5acbff3aa9e671cf3143ca2703",
+      "explicit_cross_model_checks_on_claims": []
+    },
+    {
+      "id": "FpCodec",
+      "group": "x87",
+      "model": "GPT-6.2 Astra",
+      "report": "output/FpCodec/result.md",
+      "sha256": "abbe951f082d7f6fa76fd43e20f8b0dab179415e4e534872a1506782d5894f4b",
+      "explicit_cross_model_checks_on_claims": [
+        "FpArith",
+        "FpStack",
+        "FpVerify"
+      ]
+    },
+    {
+      "id": "FpArith",
+      "group": "x87",
+      "model": "GPT-6.3 Astra",
+      "report": "output/FpArith/result.md",
+      "sha256": "7ed912410d67b528c3a31f14fc5d6bcfd9d088f0f5c269cb40ac0fa38cd57655",
+      "explicit_cross_model_checks_on_claims": [
+        "FpCodec",
+        "ReviewInt"
+      ]
+    },
+    {
+      "id": "FpStack",
+      "group": "x87",
+      "model": "Opus 5.6",
+      "report": "output/FpStack/result.md",
+      "sha256": "5e156a1a0401fed5f52705bc68ea71bffa77f7232548dc9baf3a4bb0e407acad",
+      "explicit_cross_model_checks_on_claims": [
+        "FpCodec",
+        "FpStatus",
+        "ReviewInt"
+      ]
+    },
+    {
+      "id": "FpStatus",
+      "group": "x87",
+      "model": "GPT-6.2 Astra",
+      "report": "output/FpStatus/result.md",
+      "sha256": "1cdd014159954268fef2072aeddea1e6a4ef238c2a8bc33b726b56d866380d88",
+      "explicit_cross_model_checks_on_claims": [
+        "FpStack"
+      ]
+    },
+    {
+      "id": "FpVerify",
+      "group": "x87",
+      "model": "GPT-6.3 Astra",
+      "report": "output/FpVerify/result.md",
+      "sha256": "0bbcb247075b275f595530c3a624e4370ac2542de7cd35054339defbe2d173c5",
+      "explicit_cross_model_checks_on_claims": [
+        "FpCodec",
+        "FpStatus"
+      ]
+    },
+    {
+      "id": "PyInventory",
+      "group": "python",
+      "model": "Opus 5.6",
+      "report": "output/PyInventory/result.md",
+      "sha256": "e775055f62b066ca01006a4140285cdb6cfc4112cc35d075a4366f39e5119370",
+      "explicit_cross_model_checks_on_claims": [
+        "PyCompare",
+        "PyDrift"
+      ]
+    },
+    {
+      "id": "PyCompare",
+      "group": "python",
+      "model": "GPT-6.2 Astra",
+      "report": "output/PyCompare/result.md",
+      "sha256": "755e5f3916d46f11fb2100f67bc0f60a6fe8b85d1230b125b6d1c8a9d497adb6",
+      "explicit_cross_model_checks_on_claims": [
+        "PyBuild",
+        "PyDrift",
+        "PyInventory",
+        "ReviewScope"
+      ]
+    },
+    {
+      "id": "PyDrift",
+      "group": "python",
+      "model": "GPT-6.3 Astra",
+      "report": "output/PyDrift/result.md",
+      "sha256": "3b8740f0771feaf657814c55f82170eabd80cb3531083f8cdeb679c4d0f6e7c7",
+      "explicit_cross_model_checks_on_claims": [
+        "PyInventory",
+        "ScriptPolicy"
+      ]
+    },
+    {
+      "id": "PyBuild",
+      "group": "python",
+      "model": "Opus 5.6",
+      "report": "output/PyBuild/result.md",
+      "sha256": "4789de045a27e781c65db75799efdbc9e8faa1019ea5812c3f156636504907c7",
+      "explicit_cross_model_checks_on_claims": []
+    },
+    {
+      "id": "ImageMap",
+      "group": "export",
+      "model": "GPT-6.2 Astra",
+      "report": "output/ImageMap/result.md",
+      "sha256": "82d254ed4354112b9be55035ee221959b0264818310e94a8ef908beb45401198",
+      "explicit_cross_model_checks_on_claims": [
+        "CoverageMap",
+        "ExportAudit",
+        "ReviewScope"
+      ]
+    },
+    {
+      "id": "ExportAudit",
+      "group": "export",
+      "model": "GPT-6.3 Astra",
+      "report": "output/ExportAudit/result.md",
+      "sha256": "c9e1fea5147ee02e7518bac25a9cb6ea556e9ad9fe4d7d8de4d843f61fd4fece",
+      "explicit_cross_model_checks_on_claims": [
+        "CoverageMap"
+      ]
+    },
+    {
+      "id": "CoverageMap",
+      "group": "export",
+      "model": "Opus 5.6",
+      "report": "output/CoverageMap/result.md",
+      "sha256": "20b09c99b9d1874236377632ce4c55a260ada440d8e7c470eaf891a11d34cbcf",
+      "explicit_cross_model_checks_on_claims": [
+        "ImageMap",
+        "ReviewScope"
+      ]
+    },
+    {
+      "id": "FlowGraph",
+      "group": "export",
+      "model": "GPT-6.2 Astra",
+      "report": "output/FlowGraph/result.md",
+      "sha256": "be71fe43823142b0225122eb760f159cb65057476ee39388e706a1cf92bedc24",
+      "explicit_cross_model_checks_on_claims": [
+        "RegionGate"
+      ]
+    },
+    {
+      "id": "RegionGate",
+      "group": "export",
+      "model": "GPT-6.3 Astra",
+      "report": "output/RegionGate/result.md",
+      "sha256": "923da5ebac6b3e1188cbf834f747ed02977219bfff05e7303f183c5e926aee41",
+      "explicit_cross_model_checks_on_claims": [
+        "FlowGraph"
+      ]
+    },
+    {
+      "id": "ImportPolicy",
+      "group": "offline",
+      "model": "Opus 5.6",
+      "report": "output/ImportPolicy/result.md",
+      "sha256": "6f8d3850112544f266d21ae635f32412544e22ecc7ea506f302f22cddc5d2056",
+      "explicit_cross_model_checks_on_claims": [
+        "BootGate",
+        "PlatformGate"
+      ]
+    },
+    {
+      "id": "BootGate",
+      "group": "offline",
+      "model": "GPT-6.2 Astra",
+      "report": "output/BootGate/result.md",
+      "sha256": "0f6c9ebbd609763c0f6f9cf028dcd097a6c2ce76b66e57e6650b6f95c9d9cfd7",
+      "explicit_cross_model_checks_on_claims": [
+        "PlatformGate",
+        "ReviewScope",
+        "TraceReplay"
+      ]
+    },
+    {
+      "id": "PlatformGate",
+      "group": "offline",
+      "model": "GPT-6.3 Astra",
+      "report": "output/PlatformGate/result.md",
+      "sha256": "b4a9a8d5dce808c376a96a7dffd71ada29ec30c8da2472174ebbc233b417bc09",
+      "explicit_cross_model_checks_on_claims": [
+        "ImportPolicy"
+      ]
+    },
+    {
+      "id": "ScriptPolicy",
+      "group": "offline",
+      "model": "Opus 5.6",
+      "report": "output/ScriptPolicy/result.md",
+      "sha256": "2ebb0249dee65595ebbe99b830c4b912ba6864d88d6d6ef82f263ca01fce56bd",
+      "explicit_cross_model_checks_on_claims": []
+    },
+    {
+      "id": "DiffCases",
+      "group": "harness",
+      "model": "GPT-6.2 Astra",
+      "report": "output/DiffCases/result.md",
+      "sha256": "1311d41b68a1fd5723dfc0742e633648147183d92f662215469067e6c6751265",
+      "explicit_cross_model_checks_on_claims": []
+    },
+    {
+      "id": "Iteration",
+      "group": "harness",
+      "model": "GPT-6.3 Astra",
+      "report": "output/Iteration/result.md",
+      "sha256": "2bf72a8d7724e1e7d0090bc3a34c3ff583d3496a415674729b984805e358dd4b",
+      "explicit_cross_model_checks_on_claims": []
+    },
+    {
+      "id": "TraceReplay",
+      "group": "harness",
+      "model": "Opus 5.6",
+      "report": "output/TraceReplay/result.md",
+      "sha256": "88db4fae834cc90e897b06224201c97068feadb4088b16c8fd5724f84f27068d",
+      "explicit_cross_model_checks_on_claims": []
+    },
+    {
+      "id": "ReviewInt",
+      "group": "review",
+      "model": "GPT-6.2 Astra",
+      "report": "output/ReviewInt/result.md",
+      "sha256": "a17f1558d845005cafb7f561a8fd72875aaa89f9958d5e5fdf93b7708fde249a",
+      "explicit_cross_model_checks_on_claims": []
+    },
+    {
+      "id": "ReviewScope",
+      "group": "review",
+      "model": "GPT-6.3 Astra",
+      "report": "output/ReviewScope/result.md",
+      "sha256": "6ea7e5a957b87aa4b96ba37d48f4bc7f79f18f9171ba3b119de963dffb405168",
+      "explicit_cross_model_checks_on_claims": []
+    }
+  ],
+  "checkpoints": {
+    "request": {
+      "exit": 0,
+      "expected": 0,
+      "duration_ms": 217.78,
+      "sha256": "3230360d7ff47ccf2aa75863b14833636a64332afefe830473592baf8d3df95d"
+    },
+    "py25-request": {
+      "exit": 0,
+      "expected": 0,
+      "duration_ms": 79.22,
+      "sha256": "0d81977659df91e16830f82ac19a29a1b60aa26234973a615a23ec5c19bc2cd9"
+    },
+    "py25-wrong-hash": {
+      "exit": 2,
+      "expected": 2,
+      "duration_ms": 64.32,
+      "sha256": "d17dc689384f94bf59287a4cf757c4ecabdb76b8a18dd3c1700dfdb78c877172"
+    },
+    "script-check": {
+      "exit": 0,
+      "expected": 0,
+      "duration_ms": 359.54,
+      "sha256": "1d96d097556fb702530fec6e455f4ed2cea1655cf48634e36a2a08bfbfcbdcad"
+    },
+    "ambiguous": {
+      "exit": 2,
+      "expected": 2,
+      "duration_ms": 347.39,
+      "sha256": "80520c979e214e8061ec5b81d1728461ff59cce006cc9ff9fdd2b5d2fdbd9e6b"
+    },
+    "no-host": {
+      "exit": 1,
+      "expected": 1,
+      "duration_ms": 600.75,
+      "sha256": "5cc25daad070b9383920672ba3012d7c1d81a7c6527c650d036941e0c9ee7f20"
+    },
+    "boot": {
+      "exit": 0,
+      "expected": 0,
+      "duration_ms": 131.1,
+      "sha256": "1b13bf4c6e0fb3b748a53216b8f1cfebab3e8a1715d45d2d59002d36ff1ab024"
+    },
+    "checkpoints": {
+      "exit": 0,
+      "expected": 0,
+      "duration_ms": 133.57,
+      "sha256": "6585c20990c1c224c06c89621ff6d78a1808b8bbf652361d57ac65657a8ab95c"
+    }
+  },
+  "listing": {
+    "summary": {
+      "instructions": 1393472,
+      "decoded_bytes": 4332198,
+      "ops": 6076754,
+      "empty_ops": 710,
+      "bands": 75
+    },
+    "logical_text_bytes": 4859895,
+    "unlisted": 527697,
+    "registers": {
+      "exact": {
+        "extents": 101,
+        "sites": 5850305
+      },
+      "part": {
+        "extents": 0,
+        "sites": 0
+      },
+      "spans": {
+        "extents": 0,
+        "sites": 0
+      },
+      "unmapped": {
+        "extents": 0,
+        "sites": 0
+      }
+    },
+    "flow": {
+      "BRANCH": 36409,
+      "BRANCHIND": 5816,
+      "CALL": 79757,
+      "CALLIND": 31781,
+      "CALLOTHER": 275,
+      "CBRANCH": 95817,
+      "RETURN": 29235
+    },
+    "regions": {
+      "blocked": 31774,
+      "bytes": 3957655,
+      "call_boundary": 81,
+      "complete_whole_row_tilings": 31886,
+      "covered_bytes": 3957655,
+      "fragments": 35585,
+      "hole_bytes": 0,
+      "hole_intervals": 0,
+      "leaf_candidate": 31,
+      "total": 31886,
+      "unseen": 0
+    },
+    "transport_hash": "0c49d45d7390f0e7cb23a27847d9bd357ef7356431198942fcc2793d4ab67e25",
+    "repeated_pass_same_files": {
+      "flow_sites.tsv": "c4f0da79a1814197a2224a348fd77029eadcf0bdf5f93788acbf1d8205b4d9fa",
+      "flow_summary.json": "2034f388ac50d95c70b5a5e4d74b3f7da2633c5135da8c83df5e7f136523424a",
+      "regions.tsv": "d89d4c8898eba078d1c92eb199e1d54c0b465111c0e79a1035e967b29ced265e",
+      "registers.json": "110bb7693a6b27339631c6e7bf877513f4d2ec39bc105bd39f9bd2b5e891edc0",
+      "summary.json": "c9ff6104e31836fc79fd8a2ef7245ff9370d01cf623fd64a466ac57cce6d5bda",
+      "transport.json": "1d385cfacf4fa4348fb6e4eecf669f90013e1c120d69467758407d6a756fd8fe",
+      "unowned.tsv": "c10c3fc3e1b3440b5ea035db30e07f11ce0c20e30738c75f0a173ede7b1cd518"
+    }
+  },
+  "generated": {
+    "integer": {
+      "regions": 1,
+      "instructions": 4,
+      "ops": 28,
+      "by_category": {
+        "emitted_exact": 22,
+        "host_memory": 3,
+        "coalesced_load": 2,
+        "transfer": 1
+      },
+      "x87_instructions": 0,
+      "instructions_with_omitted_effects": 1,
+      "writes": 0,
+      "sha256": "46675080324cff3470330391043c5613a1441e527b6bfe6ef6e9ade9f86f9611"
+    },
+    "x87": {
+      "regions": 2,
+      "instructions": 25,
+      "ops": 156,
+      "by_category": {
+        "emitted_exact": 115,
+        "host_memory": 19,
+        "host_float": 19,
+        "transfer": 3
+      },
+      "x87_instructions": 15,
+      "instructions_with_omitted_effects": 16,
+      "writes": 0,
+      "sha256": "27685c6e9f9fae0c424ad86273b3eecd462929a725a0b2394f03f6230097b893"
+    },
+    "selected": {
+      "regions": 112,
+      "instructions": 690,
+      "ops": 2334,
+      "by_category": {
+        "host_memory": 586,
+        "emitted_exact": 1517,
+        "transfer": 210,
+        "host_float": 19,
+        "coalesced_load": 2
+      },
+      "x87_instructions": 15,
+      "instructions_with_omitted_effects": 49,
+      "writes": 0,
+      "sha256": "2157ba13f58908194d121b41e3c98edd8486bfd257dda8c9e8b4e6ca098f7077"
+    }
+  },
+  "feedback_ms": {
+    "integer": 95.14,
+    "x87": 100.5,
+    "all": 1716.35,
+    "warm_build": 39.09
+  },
+  "source_recovery": {
+    "modules": 106,
+    "compiled": 0,
+    "bytecode_equivalence": "NOT_TESTED",
+    "docstrings_fixed": 83,
+    "changed_candidates": 22,
+    "unresolved_literal_alerts": 1
+  },
+  "no_return_investigation": {
+    "va": "0x694fc6",
+    "status": "temporary hypothesis only, restored baseline confirmed",
+    "call_return_overrides": 4082,
+    "affected_records": 3400,
+    "scoped_sites": 3954,
+    "consistent_sites": 3905,
+    "incomplete": 46,
+    "unproven": 3,
+    "bytes_in_confirmed_trial_extensions": 31473
+  },
+  "security": {
+    "checkpoints": {
+      "reached": 8,
+      "unsupported": 6,
+      "gated": 38
+    },
+    "confirmed_instruction_sites": 199,
+    "import_gate": "BLOCKED",
+    "forwarding_grants": 0
+  },
+  "artifacts": {
+    "checks/ambiguous.json": "80520c979e214e8061ec5b81d1728461ff59cce006cc9ff9fdd2b5d2fdbd9e6b",
+    "checks/boot.json": "1b13bf4c6e0fb3b748a53216b8f1cfebab3e8a1715d45d2d59002d36ff1ab024",
+    "checks/checkpoints.json": "6585c20990c1c224c06c89621ff6d78a1808b8bbf652361d57ac65657a8ab95c",
+    "checks/coverage-summary.txt": "4b73f76a86c7652187b402d3f25e97bc837e79fc4b664515cb06fb1fcbdf43e1",
+    "checks/differential.json": "79ede7bff25bd38ffe8195c84ebf439e5e1ebbf721a85e48eab52b1556b8e552",
+    "checks/history.json": "44d87dccc7122cd32e5c585d0207d274ea2120b70990ecfdefb08669f3dca720",
+    "checks/int-audit.json": "59a2e5b0a8416099fe798f2b3a4d939c2f5f94b4962e4c8341e7dcf324244838",
+    "checks/int-emit.json": "c9a5e33d77a071025c427615f3b1e58b7db0ad09c7f9addeb6651ccfbc412ede",
+    "checks/inventory-repeat.json": "25cae16518363c9a3d460d64b100391c9a104c40fa23e9d3f561f0f299540898",
+    "checks/loads.json": "ba1c40656f7fe6f308fb6b83b3ba5bb66e01b01ee809906a6c914521d2cf1464",
+    "checks/no-host.json": "5cc25daad070b9383920672ba3012d7c1d81a7c6527c650d036941e0c9ee7f20",
+    "checks/py25-request.json": "0d81977659df91e16830f82ac19a29a1b60aa26234973a615a23ec5c19bc2cd9",
+    "checks/repeat-build.json": "47a3d9a5b6ad4d4be6e7e93f5a102d3727e852c775c35309bc1962d771e5a1d6",
+    "checks/request.json": "3230360d7ff47ccf2aa75863b14833636a64332afefe830473592baf8d3df95d",
+    "checks/return-hypothesis.tsv": "98f15e1c896e742b6644f4ec8e2766d2f95fc384d86c0a80bbbe9a2417160210",
+    "checks/script-check.json": "1d96d097556fb702530fec6e455f4ed2cea1655cf48634e36a2a08bfbfcbdcad",
+    "checks/synthetic-cpp.log": "5087016b53f94111890be8b7510ee437e27155ce6c8091ba299f6ebaaf90f46a",
+    "checks/transport-controls.json": "ea109b4452e8b1b469587b576c5d5d89ee10b7a75681c544e47ecc434f8eec2d",
+    "checks/verified-abi.json": "da8a63d8f445174b0eed827cd0e44d3f6548956709ba71fd1d2f6cf3650ab6b7",
+    "checks/verified-scope.json": "051f5199eddce8a52ca264ba51926fd0e0a81e260ab79ae5b97f6bb131418f68",
+    "checks/x87-roundtrip.json": "6012bc9b72f2049aa5ac91abf79a54e99993e180c871c6b600e63a5e91e93c38",
+    "checks/emit-int/coverage.json": "236a0400bc0b9bf47f742a870c5e18488e099468a1abbb094649fcac4f12e693",
+    "checks/emit-int/integer_pilot.hpp": "46675080324cff3470330391043c5613a1441e527b6bfe6ef6e9ade9f86f9611",
+    "checks/emit-int/integer_pilot_probe.cpp": "12dbbf5ad9b2b931db8b6ea7842e6a81e60a1da43c6d9a4200e59c17465d8e6c",
+    "export/indexed/index.json": "f9aec5b35762ab570e15903fab4ac58375fca4e2dbf4ed4363b6c91bde09ecf9",
+    "export/indexed/sho.text.jsonl.gz": "0c49d45d7390f0e7cb23a27847d9bd357ef7356431198942fcc2793d4ab67e25",
+    "export/indexed/sho.text.jsonl.gz.registers.tsv": "f55ddf30dea0278e2e7f678ef31e6e69b61ff152bd1d186a15e299e3696ce489",
+    "export/indexed/sho.text.jsonl.gz.tsv": "e67ed05ebcf10401947f182d124742ed2eea35f354efc675187170f2c75f98e2",
+    "export/indexed/sho.text.jsonl.gz.widths": "3f33d6bdbef116e0f3e7275c9097b9b0debb08c34fd1be0149a2f489e0a42a78",
+    "derived/coverage/coverage.json": "a159d7b3f072ff9bdb61694cea4d70effb7d8cd23ad1c316f34c66159a587d82",
+    "derived/coverage/cut_ranges.tsv": "9b77a6d38e37c6da3a35ef78872590da17073ef361ac37c815a724be16fd8274",
+    "derived/coverage/eh_stubs.tsv": "1cda4a539f3d6bb9eb8eca1ec2de4f3a55c95ed4005848865ee0d94e2beb31c8",
+    "derived/coverage/funclets.tsv": "9bc6a86729ef9dce977a1faf3b790a354549dd5a792420bce4bee6086b6bbfd6",
+    "derived/coverage/intervals.tsv": "010bec3980d1cb3edcb82ef3956c5daa810c8db6409f4ef8110b2d789376bfd9",
+    "derived/coverage/seeds.tsv": "8a9cf16af0b4cf90f8099cfc6e174ede3cd4c9c02d031c752fa35143c4149b17",
+    "derived/coverage/unowned.tsv": "7e947c9e1c1acc01515bad1e011dd62e2be8b47df3db47cb59f1c402186e2e6e",
+    "derived/denial/inventory.json": "6d282de8c0f58096f13b5c572fa1e067af8f787af02d573a28e47251b0af74ab",
+    "derived/denial/sites.tsv": "95fcd62539f1e6bcf51b8edd17527e022d4dfec4c95a639463503ff78d000d63",
+    "derived/docstrings/ledger.json": "a99dd7c8d27195edb22120775cfb7e2f379b553312040a2bae4bba38c2f7225d",
+    "derived/inventory/flow_sites.tsv": "c4f0da79a1814197a2224a348fd77029eadcf0bdf5f93788acbf1d8205b4d9fa",
+    "derived/inventory/flow_summary.json": "2034f388ac50d95c70b5a5e4d74b3f7da2633c5135da8c83df5e7f136523424a",
+    "derived/inventory/regions.tsv": "d89d4c8898eba078d1c92eb199e1d54c0b465111c0e79a1035e967b29ced265e",
+    "derived/inventory/registers.json": "110bb7693a6b27339631c6e7bf877513f4d2ec39bc105bd39f9bd2b5e891edc0",
+    "derived/inventory/summary.json": "c9ff6104e31836fc79fd8a2ef7245ff9370d01cf623fd64a466ac57cce6d5bda",
+    "derived/inventory/transport.json": "1d385cfacf4fa4348fb6e4eecf669f90013e1c120d69467758407d6a756fd8fe",
+    "derived/inventory/unowned.tsv": "c10c3fc3e1b3440b5ea035db30e07f11ce0c20e30738c75f0a173ede7b1cd518",
+    "derived/docstrings/reconstructed/candidates/entities/client/keys.py.txt": "d16d376eddbd59f256bd531a13e8c84e9a46bac839ce69e42950325b0bc71215",
+    "derived/docstrings/reconstructed/candidates/entities/client/LoadScreenController.py.txt": "1786ae766cf71ce4690155f3552e2248ba517c1f9ff296965e4b6fbfb59e15f5",
+    "derived/docstrings/reconstructed/candidates/entities/client/Startup.py.txt": "c96a699f3c04ee4198374f85c1b70b93359838f791550a0556dece5b7e471bc6",
+    "derived/docstrings/reconstructed/candidates/entities/common/InventoryItem.py.txt": "4a7daf6585035819dcd0206802d6c0017ffed00554de658fa48d113d4431f543",
+    "derived/docstrings/reconstructed/candidates/entities/common/prettyprint.py.txt": "da24f21f6e238874d440c7a786ef30e732f54fb2a097c778c69197283b386a6c",
+    "derived/docstrings/reconstructed/candidates/entities/client/Bitcasters/RepeatedTask.py.txt": "cbcf3ec87c185849a5184f543238dcc18581fe17a1606257e1b2076d2ab5ef00",
+    "derived/docstrings/reconstructed/candidates/entities/client/Bitcasters/GUI/Button.py.txt": "0e52ef1c6dd60802992158d8888f46aefe3e9cdc087e1c0159f9e8f7e2c6a4b5",
+    "derived/docstrings/reconstructed/candidates/entities/client/Bitcasters/GUI/Checkbox.py.txt": "9656322eb88452b28e5482b2d5834410a3bb442232e4c0b98b8471b303429fc7",
+    "derived/docstrings/reconstructed/candidates/entities/client/Bitcasters/GUI/Clickable.py.txt": "ae6761529bd55185dd3f5a6bdfa5f10afcc25d2f23b6e6489aaf53d6599cc1f4",
+    "derived/docstrings/reconstructed/candidates/entities/client/Bitcasters/GUI/Draggable.py.txt": "6840c1abaead8e3125aa60470bfa838f47ea802b6fa8207e1e6f537e91f0b02c",
+    "derived/docstrings/reconstructed/candidates/entities/client/Bitcasters/GUI/Gauge.py.txt": "7eeb7b113c1f4848c343f48d278f799088b27f2b5420b584dfa341b45a8d6fd7",
+    "derived/docstrings/reconstructed/candidates/entities/client/Bitcasters/GUI/Label.py.txt": "d150627f796c906e99823cdc3b1a2b68c6b6a63e26e50e7f845f50bc56be31b1",
+    "derived/docstrings/reconstructed/candidates/entities/client/Bitcasters/GUI/MouseEventHandler.py.txt": "fec66ac6279d7203176dc7f16d6c0cfae5204c425bf7e2050254de45b4716a73",
+    "derived/docstrings/reconstructed/candidates/entities/client/Bitcasters/GUI/Slider.py.txt": "c8390c49a6acf8a642698ffd0e5972915b6a0db121dc99534bafe8715552c7f8",
+    "derived/docstrings/reconstructed/candidates/entities/client/Bitcasters/GUI/TextField.py.txt": "e6f3dcc3dfabad3c47f36869c9cc4fcbf0d878ff54ab042e11a11501e8c6431f",
+    "derived/docstrings/reconstructed/candidates/entities/client/Bitcasters/GUI/Tooltip.py.txt": "dc1795202bc5393556121ac0e488c03162ae89ad7cb1fa2527fb05cbec345310",
+    "derived/docstrings/reconstructed/candidates/entities/client/Bitcasters/GUI/Viewport.py.txt": "6c6b5cfab1c2c72f1433a98254ced923b24c4fd7f1ac5e66173977447f420560",
+    "derived/docstrings/reconstructed/candidates/entities/client/Bitcasters/layers/circle_menu.py.txt": "e9a9ab9144aee819b863d0c042c7d38f5fc08672205ff2a87cd660bbbe0990e7",
+    "derived/docstrings/reconstructed/candidates/entities/client/Bitcasters/layers/Factory.py.txt": "61a751730e21328fffff3bc39e90626a505377200199f3571481113614fd2386",
+    "derived/docstrings/reconstructed/candidates/entities/client/Bitcasters/layers/inventory.py.txt": "956e8043a728da3595f72c19a5e109526d9170587623b9a72c95373ca667923a",
+    "derived/docstrings/reconstructed/candidates/entities/client/Bitcasters/layers/PlayerStatus.py.txt": "cb00cd986072fb7417973448b67990ad216e1bd0f88cfe4a7ff74fe99ff2baac",
+    "derived/docstrings/reconstructed/candidates/entities/client/Bitcasters/layers/rectangle_menu.py.txt": "207552cc888e1cc13d79588c7e2d3d0851e43e42fba81291c2a4355983c610f9",
+    "derived/regions/integer/checked_probe.cpp": "c6fbc5d5590686190801854e867a5998b1dd80355e4327578ce3ca37e4ce3532",
+    "derived/regions/integer/coverage.json": "236a0400bc0b9bf47f742a870c5e18488e099468a1abbb094649fcac4f12e693",
+    "derived/regions/integer/integer_pilot.hpp": "46675080324cff3470330391043c5613a1441e527b6bfe6ef6e9ade9f86f9611",
+    "derived/regions/selected/checked_probe.cpp": "23a5b382a458606cde37736d34d492612cea51542e98e88a14e6afba68c6a034",
+    "derived/regions/selected/coverage.json": "525fbc1e81bfd78058da7c409d9b2000208f8e9b52fc3594b046305a9fb3d3ed",
+    "derived/regions/selected/units.json": "2e015b465ed1ba74f635f2a310b17b22dab3567e4d66bdfb9f57a61a1d3aa5e1",
+    "derived/regions/selected/x87_pilot.hpp": "2157ba13f58908194d121b41e3c98edd8486bfd257dda8c9e8b4e6ca098f7077",
+    "derived/regions/x87/checked_probe.cpp": "23a5b382a458606cde37736d34d492612cea51542e98e88a14e6afba68c6a034",
+    "derived/regions/x87/coverage.json": "0f0f0aaa96a558b497c1ce08bd7a9ddb60d8f0eaa28aa10f4485bde839770b2c",
+    "derived/regions/x87/x87_pilot.hpp": "27685c6e9f9fae0c424ad86273b3eecd462929a725a0b2394f03f6230097b893",
+    "request.json": "8c78ae0e887210acd89869657fa3f0bcd3b4cb9ab20bb875ea86a87adf2148fb"
+  },
+  "source_files": {
+    "tests/test_evidence_replay.py": "e144101abe1a9987d3197ae27f053bfc190bca9b2ee40a2815a61fed8880ae54",
+    "tests/test_input_gate.py": "23861510a901d6eb9c75ed72641a1e560527c3dc5eb3e2b0f1f371483786fe3c",
+    "tests/test_listing.py": "c856cea7bf8b983f96f20540e90cdf797225d597be1dde3e41463efaf2ce2c0a",
+    "tests/test_profile_gate.py": "2ec9fd18a770640730d6b7f2de977f9891699dc38358ea5f5d6a59c50e1bfa88",
+    "tests/test_skyrace.py": "31ffbe0e2930e03f1488b464ce5c06cd591939c9076d892c0b669d31ae318d3c",
+    "tests/lift/fp_vectors.inc": "63ee9810bf2c7efc7c255ece8a22491f61b4c238d4bac1ea6ffa80e77e86d119",
+    "tests/lift/generate.py": "44630747713d1b32ad9c06e6f0cb4691827b55462628d25555c82ab35f866247",
+    "tests/lift/test_CheckedHost.cpp": "3afcdeeeb053e599869647ae8a8ca932b37316bfcd55350c50592b2d41a0437d",
+    "tests/lift/test_FlagSem.cpp": "4c33e388971b539d7f34782800fb9c4c2e26f84fd527f5c5e0dae75ec9766eda",
+    "tests/lift/test_FpArith.cpp": "145c79b8e264e034ad0634b802623e1927e7ecf75c8fc34f9b294c38a41347df",
+    "tests/lift/test_FpCodec.cpp": "2a6ae5a169962203ab3fbda00e2650d581b5678607c70ba6124c4bdba19dc1fb",
+    "tests/lift/test_FpStack.cpp": "f31a93907d0baacdcbb572a452ef1e399467fe94cda3634dbbe7d6d9fd10489c",
+    "tests/lift/test_FpStatus.cpp": "0312a698934426b8484a5ae5d68591e63a6d5cd32a917296ca14aeab2cb17172",
+    "tests/lift/test_FpVerify.cpp": "5e7c3ff56b9c6fcd6ee44712b087f707b1cccef8bb971e7caa0bf5d36d0c779b",
+    "tests/lift/test_GuestRam.cpp": "69033a5ddb6575e0044aca583e4f6de43317951bc2195e460c9d42668422ba0f",
+    "tests/lift/test_IntOps.cpp": "132f6c157b397083c598e9212efee4f90787f3ead5c7e178e6f016436f955a7b",
+    "tests/lift/test_PlatformGate.cpp": "adc067b983dd42e00c0967e2ac299744b3845bc23ed0851500a90a3f9a588192",
+    "tests/lift/test_ReviewInt.cpp": "72f72b19e1cdf0ce1b5c169919ec0ca3e2cb8a41e593c3e5b2ca8454e87b396d",
+    "tests/offline/test_boot_gate.py": "1cbf73291bbb1d49c68038c04cb9b3034b627559a6d712cd4df218caf845d9b5",
+    "tests/offline/test_import_policy.py": "c6bfa9f33ef8dbb50a2706399f94d979fa6ee7a417cc3f26628cefafc20b8ffb",
+    "tests/offline/test_script_policy.py": "48e8312111fe0c887cd76b764b479b5de9038ffb52dd7e4dc1d27cf0f3c45aa6",
+    "tests/py25/test_inventory.py": "87a10e57b0287981423f79f821f3cb4e7d5c0ac85850c84664e8d2f679deb847",
+    "tests/py25/test_py25_compile.py": "6cb3474c84798763a56daf02b07d4f873c9ed641e44e1233d92ef5c779cf0700",
+    "tests/py25/test_pyc_compare.py": "305f51289034e34d2dc196266c90af767df77cb3f69f500d88fa5d4d3fdb2717",
+    "tools/evidence_replay.py": "613c763e62bfcea0d270a41b20f009d8612a2b944260e6b6facd22c30ac5400b",
+    "tools/GhidraListing.java": "c33de82405d766bce2f494b13c175a4ca18203b7b44597e5772b5f45822409cf",
+    "tools/ghidra_listing.py": "0b39b615ee42784de55d2e4db309f18992e3d7dd104ba82d6a0489a1a89a833f",
+    "tools/profile_gate.py": "cb215310fd04904ae5d14649acdb359ce796cf6884b45696a1a23082b2e9af6d",
+    "tools/skyrace.py": "a980b1ed4ecbed442b02bd8ee40c4d530d31a135ffe4fedd270e83b1fb64b16e",
+    "tools/lift/audit_int.py": "d9a87fb948117dd802775dc7f62bb274e606dbed63eea902f93a29068f7e1acb",
+    "tools/lift/build_regions.py": "8c4939b752adebaa9ef6654f03d8dd4e29e20eba70c3fb9d590f1e0c89f61121",
+    "tools/lift/checked_host.hpp": "1df6f06167260b5f1477a33504e9103163d5a3f1870050ad10381d75fab20c54",
+    "tools/lift/check_int_emit.py": "b957c278bea04d7495ff87a849c9f140671ce746b90febb593a8d9fa0239847d",
+    "tools/lift/check_lift.py": "fc1a44f8be98b32e065c48cd1452e240168bf4d4a9eb576ebb5b1eae6e71ae90",
+    "tools/lift/CMakeLists.txt": "71220377b1ec7885449bdf7a6e2f9e3d7c72581e1d3ee49576cb76e08972874a",
+    "tools/lift/flags.hpp": "6aa5c221169aec1dabcb2083fdba0336e25186b7b7c88763bf8ecd7eed979804",
+    "tools/lift/fp_arith.hpp": "e37a5d39fed479f3275a83fb1e1253105bbaadd2588bfe992a5bc01f7507ae14",
+    "tools/lift/fp_codec.hpp": "09c0b23be3e0e7376c3ab91887fec8f405e3445f6419a24ed98d19304b8c46f3",
+    "tools/lift/fp_stack.hpp": "5f5308e4550727e2acd5c418228a503c3f12ed9415709eb80801254e2f5a7dfd",
+    "tools/lift/fp_status.hpp": "cb397d8b8daba066afed112c7f195a4413b8e4280501ac8cdee4ec065fc2f464",
+    "tools/lift/guest_memory.hpp": "a0372d870c36a7b9343f6d7f9635e661eb58d287d9e60ea31b4c2c9056149a38",
+    "tools/lift/int_ops.hpp": "23461e1674d92187aa8796fee8df673537d3a7e4f8595518604986a2f7d58d65",
+    "tools/lift/lift_emit.py": "c08f681ebd58669333fe4effbaeb3d431843e12579489b6896d1d7fbea2d99d3",
+    "tools/lift/pcode_runtime.hpp": "08f510157e9f968e0a6884cd42510c228cbb87969f8ac899c65812ea8a2a372a",
+    "tools/lift/platform_gate.hpp": "2298c1628170ad76aab53f6799de284fcf236d8920c3aae200112ff61d592ed6",
+    "tools/listing/export_audit.py": "cf849191babfae930abf96e7c3b6041bcb1290a2f90dd7df1026c9ed928ecf90",
+    "tools/listing/flow_graph.py": "d79d5acb3def6c76b7367d032e845bd12210783b11858b9c074ec984d3346368",
+    "tools/listing/inventory.py": "dc567159bfd9a73999e368b2b7cd76fe52f9ac0795db7576b9745e8696554c7b",
+    "tools/listing/region_gate.py": "574d35f526305af332fcc641c33edc7197544536b51a1e0bbc907249aed31eb5",
+    "tools/listing/register_schema.py": "999243ad15912d8ca4b856a2e06422617acea42851454f28addadd9d9d1fe7c3",
+    "tools/offline/boot_gate.py": "9d605f0cc7320008d63cfd25fbc722f8ab67c1a0800777ab0660bc91ae43307c",
+    "tools/offline/checkpoints.tsv": "9b0cd8fb2deb2e2ca2c9b75de64826c1306bded8fe12b07887fd9a8df99711dc",
+    "tools/offline/import_policy.py": "5ca2e01866302f740b84f2d906ad369faf33b53fb16e94bd9c9de41921e70dbb",
+    "tools/offline/pe_imports.py": "300757127d7df84f661ce319df4380f709c19ec723e86a4734f5515d19b5a393",
+    "tools/offline/policy.json": "2928e896513b01ace793950e0bd7ab41bdee833b35f6b8e9ad96e983fcc0bce4",
+    "tools/offline/script_policy.json": "ef4e802d3485c93f22b5bdab5e18adedc963de48e0bf4fe9b918fa2b728ebb17",
+    "tools/offline/script_policy.py": "1f75b35a2e9b2789c6598bc1180a694c7c2598c8add0df16dd492584c4493736",
+    "tools/py25/denied_images.json": "c4c13a110db5ac9c0bf23b82830cd633a38da38816bffb082983e13cf6626235",
+    "tools/py25/inventory.py": "301e7c99a3d716e3063b25c21f2253a8311e028792504ca45e865def681b2161",
+    "tools/py25/prepare.py": "015d6db9d7909c83a2dbd746f5fe59f51e669e751373edd0df74213ffde6bf50",
+    "tools/py25/py25_compile.py": "f403e4f6e8c2a0b0d0c500de1b08f0aa6856ff240282a527e349e5b337fbe634",
+    "tools/py25/py25_worker.py": "58608c5d35171b5f4c5d04d1cd506740090207e9c2bee720fcd269ade0cf9f12",
+    "tools/py25/pyc_compare.py": "779ac6204ea0ddfcb6c1a64aef304da705ed93d570a1724614193d1a7046da2d",
+    "tools/py25/py_drift.py": "e18ac216bd3e0f9ca332e5d3187e4ebe4ea95b93bc65ab0f47f9b0700265fb0b"
+  }
+}

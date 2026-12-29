@@ -1,0 +1,22 @@
+--- a/tools/lift/whole/x87_unit.hpp
++++ b/tools/lift/whole/x87_unit.hpp
+@@ -64,8 +64,8 @@
+ 
+     class Host {
+     public:
+-        // Indices name pre-instruction ST registers. Reverse subtraction
+-        // computes src - dst, without changing the destination or pop order.
++        // Indices name pre-instruction ST registers. Reverse computes src - dst
++        // or src / dst, without changing the destination or pop order.
+         [[nodiscard]] Status binary(Insn insn, u16 fip, u16 calc, pcode::FpOp op,
+                                     unsigned dst, unsigned src, bool reverse, bool pop) noexcept {
+             const Site where = insn.at(Site::whole_instruction);
+@@ -228,7 +228,7 @@
+ 
+         [[nodiscard]] static bool binary_form(u16 fip, u16 calc, pcode::FpOp op, bool reverse) noexcept {
+             return fip != Site::whole_instruction && calc != Site::whole_instruction &&
+-                   (op == pcode::FpOp::subtract ||
++                   (op == pcode::FpOp::subtract || op == pcode::FpOp::divide ||
+                     (!reverse && (op == pcode::FpOp::add || op == pcode::FpOp::multiply)));
+         }
+         [[nodiscard]] Status calculate(Insn insn, u16 fip, u16 calc, Ledger& next, pcode::FpOp op,

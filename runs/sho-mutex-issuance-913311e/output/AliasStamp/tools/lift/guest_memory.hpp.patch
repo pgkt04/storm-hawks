@@ -1,0 +1,93 @@
+--- a/tools/lift/guest_memory.hpp
++++ b/tools/lift/guest_memory.hpp
+@@ -91,4 +91,28 @@
+     }
+ 
++    // Trusted issuance preflight. Alignment means a dword lies in one page.
++    // A revoked registration remains spent for this snapshot.
++    [[nodiscard]] bool can_watch_word(u32 cell) const noexcept {
++        if (cell % sizeof(u32) || watches_.used == watches_.entries.size() || find_watch(cell))
++            return false;
++        const auto it = pages_.find(cell / page_size);
++        if (it == pages_.end()) return false;
++        const auto& page = it->second;
++        const auto offset = cell % page_size;
++        return !page.origin && page.rights == Rights::read_write && offset >= page.first &&
++               offset + sizeof(u32) <= page.limit && page.readable_prefix(offset, sizeof(u32)) == sizeof(u32);
++    }
++
++    // Requires a successful can_watch_word on this unchanged, single-owner RAM.
++    void watch_word(u32 cell, u32 expected_store_pc, u32 word) noexcept {
++        watches_.entries[watches_.used++] = {cell, expected_store_pc, word, WatchPhase::armed};
++    }
++
++    [[nodiscard]] bool witnessed_word(u32 cell, u32 expected_store_pc, u32 word) const noexcept {
++        const auto* watch = find_watch(cell);
++        return watch && watch->phase == WatchPhase::witnessed && watch->pc == expected_store_pc &&
++               watch->word == word;
++    }
++
+     // Caller supplies non-aliasing bytes. Validate every page first: a fault
+     // on the last byte must not leave a partial guest ABI record behind.
+@@ -116,4 +140,5 @@
+             }
+         }
++        if (watches_.used && !bytes.empty()) observe_write(address, bytes.size());
+         return Status::ok;
+     }
+@@ -171,4 +196,5 @@
+             page.mark_known(part.offset + part.defined, part.count - part.defined, false);
+         }
++        if (watches_.used) observe_write(address, extent); // includes withdrawn definitions
+         return Status::ok;
+     }
+@@ -190,5 +216,9 @@
+     template <GuestMemoryWord T>
+     [[nodiscard]] Status store(Site site, u32 address, T value) noexcept {
+-        return transfer<Access::store>(site, address, value);
++        const auto status = transfer<Access::store>(site, address, value);
++        if (watches_.used && status == Status::ok)
++            observe_write(address, sizeof(T), std::same_as<T, u32> && site.length == 5 &&
++                          site.op == Site::whole_instruction, site.va, static_cast<u32>(value));
++        return status;
+     }
+ 
+@@ -201,4 +231,32 @@
+     std::vector<HeapBlock> heap_blocks_; // per-RAM, ordered by origin
+ 
++    enum class WatchPhase : u8 { armed, witnessed, revoked };
++    struct Watch { u32 cell, pc, word; WatchPhase phase; };
++    struct WordWatches {
++        std::array<Watch, 32> entries;
++        unsigned used{};
++        WordWatches() = default;
++        WordWatches(const WordWatches&) noexcept {} // copy the RAM contents, never its authority
++    } watches_;
++
++    const Watch* find_watch(u32 cell) const noexcept {
++        for (unsigned i = 0; i < watches_.used; ++i)
++            if (watches_.entries[i].cell == cell) return &watches_.entries[i];
++        return nullptr;
++    }
++
++    // Called only after a nonempty write commits. Byte/record writes cannot
++    // witness a scalar store, even if all four bytes and the site match.
++    void observe_write(u32 address, std::size_t size, bool exact_word = false,
++                       u32 pc = 0, u32 word = 0) noexcept {
++        const auto end = std::uint64_t{address} + size;
++        for (unsigned i = 0; i < watches_.used; ++i) {
++            auto& w = watches_.entries[i];
++            if (w.cell < end && address < std::uint64_t{w.cell} + sizeof(u32))
++                w.phase = w.phase == WatchPhase::armed && exact_word && w.cell == address &&
++                          w.pc == pc && w.word == word ? WatchPhase::witnessed : WatchPhase::revoked;
++        }
++    }
++
+     struct Page {
+         Rights rights;
+@@ -247,4 +305,5 @@
+ 
+     void swap(GuestMemory& other) noexcept {
++        watches_.used = other.watches_.used = 0;
+         ++epoch_;
+         ++other.epoch_;

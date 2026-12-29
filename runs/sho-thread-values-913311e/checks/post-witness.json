@@ -1,0 +1,289 @@
+{
+  "approval": "055598f71787be3d9fe4c4b2e5b77a2ebbeb02a5494f32028f8925b9f65c6d91",
+  "baseline": "sho-sync-roots-913311e",
+  "baseline_catalog": "6c9d356ea94d056bbcd25f284c296b4ab91b3187f8d93c7441cd86be40993fec",
+  "baseline_sites": "b938f55a8e543c2971b1b073c5537a696abc7610b454974d62eb0742d5becdca",
+  "bytes": {
+    "0x6269e1": "8b3578408a00",
+    "0x626a30": "83ec28535556576a01ff1578408a0050ff157c408a00",
+    "0x626b20": "b8010000008405b87ca60075170905b87ca600e8f8feffff",
+    "0x626b50": "b80100000083ec088405c87ca60075610905c87ca6008405b87ca60075160905b87ca600e8b7feffff"
+  },
+  "expected": {
+    "functions.tsv": "db5ecc865683adbb8a18f0f22626b2c8c9c21d1ab766ce8ca7a404220da8cb92",
+    "gaps.tsv": "2a2a6b047ccc9b3c2fd4cea52257c0690393c09d92de3f1a981b073511b02b87",
+    "link_symbols.txt": "65a338d8a41e05009fa09e90befe63a8cd1becf8a0912230461e21347a58e0fa",
+    "services.tsv": "f4dfeb6ffa535d71024da6c038ec755d3c882444d2ae3b65745a63efb72492b9",
+    "sites.tsv": "8da3aedcff244e4652aa0db7315cbc64e37cea3c9d36fff0afbaeed1202d9d7f",
+    "switches.tsv": "f1f6d020467566f24c6891fee0a1233b23cdc22ac243a2029c091ce1a9ba6390",
+    "unlisted.bin": "f13f15fa58ed1a4f5091bd2f3730efa70e12616b1b8baa41fb95ec0d67d1c884"
+  },
+  "frame": {
+    "S_minus_P": 60,
+    "argument_bytes": 0,
+    "cleanup_bytes": 0,
+    "local_interval": [
+      20,
+      60
+    ],
+    "mask": "dword [P] = 1; not a current_thread argument",
+    "necessary_history": "EAX=1, low bit of dword [a67cb8] set; [a67cc8] also set for 626b74. Necessary, never proof the branch ran.",
+    "notation": "P=ESP before FF15; S=protected direct-parent return slot",
+    "parent_return": "[S,S+4)",
+    "pending_return": "[P-4,P)",
+    "required_relative_span": [
+      -4,
+      64
+    ],
+    "result": "EAX=0xfffffffe only under defined NT x86 guest profile; not ID, memory, host token or capability",
+    "saved_at_P_plus": {
+      "EBP": 12,
+      "EBX": 16,
+      "EDI": 4,
+      "ESI": 8
+    }
+  },
+  "main_loop": {
+    "conditional": [
+      {
+        "pc": "0x62139c",
+        "pending": [
+          "0x42ad1e",
+          "0x41f16e"
+        ],
+        "reason": "guest timestamp counter absent",
+        "steps": 55
+      },
+      {
+        "pc": "0x42ad2e",
+        "pending": [],
+        "reason": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+        "steps": 60
+      },
+      {
+        "pc": "0x626a40",
+        "pending": [
+          "0x42ad1e",
+          "0x41f16e",
+          "0x621393",
+          "0x626b79"
+        ],
+        "reason": "import:KERNEL32.dll!SetThreadAffinityMask",
+        "steps": 63
+      },
+      {
+        "pc": "0x620fe1",
+        "pending": [
+          "0x42ad25",
+          "0x621313"
+        ],
+        "reason": "import-value:MSVCR80.dll!fprintf",
+        "steps": 66
+      }
+    ],
+    "conditional_only": true,
+    "conditional_prior_resumes": {
+      "0x41f14f": "allocate_new",
+      "0x621386": "thread_id"
+    },
+    "conditional_states": 206,
+    "no_live_reachability": true,
+    "ordinary_and_detached_reviews": {
+      "0x626a30": {
+        "conditional": [
+          {
+            "pc": "0x626a39",
+            "pending": [],
+            "reason": "missing-ordinary-parent",
+            "steps": 6
+          }
+        ],
+        "pre": [
+          {
+            "pc": "0x626a39",
+            "pending": [],
+            "reason": "import:KERNEL32.dll!GetCurrentThread",
+            "steps": 6
+          }
+        ]
+      },
+      "0x626a39": {
+        "conditional": [
+          {
+            "pc": "0x626a39",
+            "pending": [],
+            "reason": "missing-ordinary-parent",
+            "steps": 0
+          }
+        ],
+        "pre": [
+          {
+            "pc": "0x626a39",
+            "pending": [],
+            "reason": "import:KERNEL32.dll!GetCurrentThread",
+            "steps": 0
+          }
+        ]
+      },
+      "0x626b20": {
+        "conditional": [
+          {
+            "pc": "0x626a40",
+            "pending": [
+              "0x626b38"
+            ],
+            "reason": "import:KERNEL32.dll!SetThreadAffinityMask",
+            "steps": 13
+          }
+        ],
+        "conditional_states": 17,
+        "pre": [
+          {
+            "pc": "0x626a39",
+            "pending": [
+              "0x626b38"
+            ],
+            "reason": "import:KERNEL32.dll!GetCurrentThread",
+            "steps": 11
+          }
+        ],
+        "pre_states": 15
+      },
+      "0x626b50": {
+        "conditional": [
+          {
+            "pc": "0x626a40",
+            "pending": [
+              "0x626b79"
+            ],
+            "reason": "import:KERNEL32.dll!SetThreadAffinityMask",
+            "steps": 17
+          }
+        ],
+        "conditional_states": 37,
+        "pre": [
+          {
+            "pc": "0x626a39",
+            "pending": [
+              "0x626b79"
+            ],
+            "reason": "import:KERNEL32.dll!GetCurrentThread",
+            "steps": 15
+          }
+        ],
+        "pre_states": 35
+      }
+    },
+    "pre": [
+      {
+        "pc": "0x62139c",
+        "pending": [
+          "0x42ad1e",
+          "0x41f16e"
+        ],
+        "reason": "guest timestamp counter absent",
+        "steps": 55
+      },
+      {
+        "pc": "0x42ad2e",
+        "pending": [],
+        "reason": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+        "steps": 60
+      },
+      {
+        "pc": "0x626a39",
+        "pending": [
+          "0x42ad1e",
+          "0x41f16e",
+          "0x621393",
+          "0x626b79"
+        ],
+        "reason": "import:KERNEL32.dll!GetCurrentThread",
+        "steps": 61
+      },
+      {
+        "pc": "0x620fe1",
+        "pending": [
+          "0x42ad25",
+          "0x621313"
+        ],
+        "reason": "import-value:MSVCR80.dll!fprintf",
+        "steps": 66
+      }
+    ],
+    "pre_states": 204,
+    "remaining_runtime_refusal_at_site": true,
+    "root": "0x42acf0"
+  },
+  "mode": "post static ledgers",
+  "parents": {
+    "0x626b33": {
+      "caller_local_bytes": 0,
+      "owner": "0x626b20",
+      "resume": "0x626b38"
+    },
+    "0x626b74": {
+      "caller_local_bytes": 8,
+      "owner": "0x626b50",
+      "resume": "0x626b79"
+    }
+  },
+  "physical_verified": false,
+  "raw_near_contacts": {
+    "held": {
+      "0x451e1f": "0x626b50",
+      "0x4bab3e": "0x626b20"
+    },
+    "interior_targets": 0,
+    "near_jumps": 0,
+    "ordinary_counts": {
+      "0x626a30": 2,
+      "0x626b20": 29,
+      "0x626b50": 22
+    }
+  },
+  "same_owner_switch_arcs": {
+    "0x72a846": [
+      "0x72a86f",
+      "0x72a88c",
+      "0x72a87d",
+      "0x72a84d",
+      "0x72a85e"
+    ],
+    "0x72aad2": [
+      "0x72aafb",
+      "0x72ab1b",
+      "0x72ab0a",
+      "0x72aad9",
+      "0x72aaea"
+    ]
+  },
+  "scope": "static candidate only; no call made, no host or guest history inferred, no callback/return/calibration/authority. Physical post checked separately.",
+  "selected": true,
+  "windows": {
+    "0x6269e1": {
+      "count": 1,
+      "end": "0x6269e7",
+      "selectors_hex": "",
+      "typed_sha256": "71d769a3ea75c8cbce25e0140a4c95f851fae0eb4050342edcb7626a0ba46b9b"
+    },
+    "0x626a30": {
+      "count": 9,
+      "end": "0x626a46",
+      "selectors_hex": "0808080808080808",
+      "typed_sha256": "5f8b86707f81a2fd537f234f7534d0511dd44a6fea1d8bfd990790ae7cf9440d"
+    },
+    "0x626b20": {
+      "count": 5,
+      "end": "0x626b38",
+      "selectors_hex": "08",
+      "typed_sha256": "519c94f9c4397e9674f5f838e0602831281f385f9efacba5de8ef3c1e2c4ffe2"
+    },
+    "0x626b50": {
+      "count": 9,
+      "end": "0x626b79",
+      "selectors_hex": "08",
+      "typed_sha256": "f6acd9541d14a02db9467c958710456ec4f450e5bb71d38926d303a122f7772f"
+    }
+  }
+}

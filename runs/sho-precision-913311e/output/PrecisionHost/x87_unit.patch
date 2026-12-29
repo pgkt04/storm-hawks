@@ -1,0 +1,20 @@
+--- a/tools/lift/whole/x87_unit.hpp
++++ b/tools/lift/whole/x87_unit.hpp
+@@ -39,6 +39,17 @@
+         fault_site_.reset();
+         return Status::ok;
+     }
++
++    // Precision control only; this is not FLDCW, a reset, or a snapshot
++    // restore. Do not claim a waiting control operation completed with an
++    // unmasked exception pending. Unchanged exception masks imply unchanged
++    // summary bits in an admitted snapshot; preserve FIP/fault provenance.
++    [[nodiscard]] Status select_precision53() noexcept {
++        if (!fp_.initialized() || fp_.active()) return Ledger::bad_phase;
++        if (fp_.pending()) return Ledger::pending_exception;
++        return fp_.set_control(static_cast<u16>((fp_.control() & ~0x0300u) | 0x0200u));
++    }
++
+     [[nodiscard]] bool initialized() const noexcept { return fp_.initialized(); }
+     // An uninitialized unit's storage is not an initialized guest snapshot.
+     [[nodiscard]] Image snapshot() const noexcept {

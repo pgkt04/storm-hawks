@@ -1,0 +1,118 @@
+{
+  "mode": "pre",
+  "approved_sha256": "43347ebff667c64209a56a5e1ba1bbd4bd7f43f3870c628a9837e13d97484235",
+  "baseline_index": "33c9b150f3cf0bb2c68cb4b6af9a40d6635750dea912327788038e51d9adcd23",
+  "baseline_map": "03cc2734a94e5f4a658573c395ca46db2d8e199ef023feef78fbe3749744c795",
+  "baseline_exe": "d27ed7b6721fbf033d7e2782738fffc73a81fa9d800d83a55496e2cb82ef4f6a",
+  "permission": false,
+  "blocks": 45821,
+  "edges": 61464,
+  "frame_edges": 16,
+  "host_imports": 93,
+  "guest_pages": {
+    "pages": 469,
+    "nonempty": 436,
+    "literal_bytes": 1775648,
+    "readonly_zero_iat_bytes": 2632
+  },
+  "gate_sha256": "99e341fb3f2825aa40d30ce35a3936aa7c61ab678a9d6cf757203a3d3032bde4",
+  "operations": 7853,
+  "selected": {
+    "0x5e9760": [
+      "index",
+      "op_MOV_befc6a1cce19c2f5"
+    ],
+    "0x5e9769": [
+      "vector",
+      "op_MOV_e39e715636a997a1"
+    ],
+    "0x5e9770": [
+      "block",
+      "op_MOV_63d1d4bb1f42ebaf"
+    ],
+    "0x7fa999": [
+      "aligned",
+      "op_MOVAPS_b17f6cbbe47b290b"
+    ],
+    "0x7fa99c": [
+      "aligned",
+      "op_MOVAPS_3b57723b8ba774c7"
+    ],
+    "0x7fa9a0": [
+      "aligned",
+      "op_MOVAPS_9e814f20a4a8f96a"
+    ],
+    "0x7fa9a4": [
+      "aligned",
+      "op_MOVAPS_2bdcc6362a784e2a"
+    ],
+    "0x7faa30": [
+      "aligned",
+      "op_MOVAPS_8a0446b0d2af7a25"
+    ]
+  },
+  "new_operations": [
+    "op_MOVAPS_2bdcc6362a784e2a",
+    "op_MOVAPS_3b57723b8ba774c7",
+    "op_MOVAPS_8a0446b0d2af7a25",
+    "op_MOVAPS_9e814f20a4a8f96a",
+    "op_MOVAPS_b17f6cbbe47b290b"
+  ],
+  "changed_members": [
+    "fn_005e9760",
+    "orphan_007fa550"
+  ],
+  "changed_files": {
+    "bands/005e0000.cpp": "075e2f2d0dda479a3699035e079910403b7325a363366ff7a44f98268b5b9759",
+    "bands/007f0000.cpp": "3d2b69ad5d3ed715c7db98c33c0edbb27422f8067b29dacdddf91dbfe6e1d99e",
+    "functions.tsv": "b4309cb84bc3e5775d801a802a2bdd99469e5049544911f42c9b805c5038627f",
+    "link_symbols.txt": "b24f1cce22fa9a530fef0a03459e2ae9a53c54b2d0a2e6d0f90bc577720b9528",
+    "operations/2.cpp": "e45cebc286a6cdf523a4483003caf612e51394d5b8963f3066fcb69dd0aa53ac",
+    "operations/3.cpp": "0b456a5f06d9e176befead8f6052ca2b8f61a44f609a1992b488351c72d22d6c",
+    "operations/8.cpp": "e948c50c93cb86bf484ca123736fcc0b4087c2e3794bf492f7afd6a25d6b6ac4",
+    "operations/9.cpp": "c417b2e1eeb79df133d5886efd84735dcc8e868fe8cea4695cbb4b15872b717b",
+    "operations/b.cpp": "7fbb1c198362d299ed530591eedb11f34e7e5b1495e27729be606b258bcd225f",
+    "program.json": "30eb3b4e2d5db2c97811bb2c77f1df1973daa15fed98779b990d6ca5ee49f3f3",
+    "sites.tsv": "50afa59df0828cb3e28829b9f4a0720a8f43682e48beec0584f023c84229320d"
+  },
+  "projected_calls": {
+    "0x5e9760": "op_MOV_befc6a1cce19c2f5(m,0x5e9760);",
+    "0x5e9769": "op_MOV_e39e715636a997a1(m,0x5e9769);",
+    "0x5e9770": "op_MOV_63d1d4bb1f42ebaf(m,0x5e9770);",
+    "0x7fa999": "op_MOVAPS_b17f6cbbe47b290b(m,0x7fa999,0x0u);",
+    "0x7fa99c": "op_MOVAPS_3b57723b8ba774c7(m,0x7fa99c,0x20u);",
+    "0x7fa9a0": "op_MOVAPS_9e814f20a4a8f96a(m,0x7fa9a0,0x40u);",
+    "0x7fa9a4": "op_MOVAPS_2bdcc6362a784e2a(m,0x7fa9a4,0x60u);",
+    "0x7faa30": "op_MOVAPS_8a0446b0d2af7a25(m,0x7faa30,0x0u);"
+  },
+  "held_thread_fields": [
+    "0x418a35",
+    "0x41e4a5",
+    "0x41e6b9",
+    "0x4265b1",
+    "0x45d857",
+    "0x479340",
+    "0x5a8465",
+    "0x5a8ab8",
+    "0x5de418",
+    "0x5e8769",
+    "0x5e9849",
+    "0x5eb3fb",
+    "0x6563c5",
+    "0x6563f5"
+  ],
+  "functions_with_stops": 19156,
+  "kinds": {
+    "native": 1137689,
+    "stop": 59259,
+    "branch": 131013,
+    "ret": 31696,
+    "service": 1969,
+    "bind": 3,
+    "invoke": 5,
+    "call": 61463,
+    "data": 5,
+    "initializer": 1,
+    "switch": 2
+  }
+}

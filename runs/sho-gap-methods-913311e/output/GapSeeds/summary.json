@@ -1,0 +1,170 @@
+{
+  "baseline": "W41",
+  "body_bytes": 10758,
+  "calls": {
+    "BRANCH-installer-owning-target": 8,
+    "BRANCH-not-prior-entry": 7,
+    "BRANCH-ordinary-entry-shape": 1,
+    "BRANCHIND-denied-indirect": 3,
+    "CALL-installer-owning-target": 52,
+    "CALL-not-prior-entry": 46,
+    "CALL-ordinary-entry-shape": 247,
+    "CALL-thunk": 12,
+    "CALLIND-denied-indirect": 24,
+    "CBRANCH-not-prior-entry": 5
+  },
+  "entries": 125,
+  "handlers": 23116,
+  "held_reasons": {
+    "external-branch": 16,
+    "external-text-data": 6,
+    "extra-body-word": 19,
+    "indirect": 25,
+    "installer-owning-target": 49,
+    "metadata-alias": 3,
+    "not-prior-entry": 35,
+    "old-adjacency": 1,
+    "old-listing-overlap": 1,
+    "old-site-target": 1,
+    "old-typed-inbound": 2,
+    "outside-seed": 1,
+    "outside-trial": 1,
+    "rel-foreign-trial": 10,
+    "rel-gap-unknown": 2,
+    "rel-old-start": 1,
+    "rel-old-untrusted": 14,
+    "rel-outside-packet": 1,
+    "thunk": 12,
+    "trial-outside-packet": 1
+  },
+  "inputs": {
+    "catalog": [
+      "runs/sho-player-method-913311e/generated/generated.json",
+      "3ce58333612445f60d97e7669cd93460340bbccbfcbd595a68393218dc2aa068"
+    ],
+    "gaps": [
+      "runs/sho-player-method-913311e/generated/gaps.tsv",
+      "2a2a6b047ccc9b3c2fd4cea52257c0690393c09d92de3f1a981b073511b02b87"
+    ],
+    "index": [
+      "runs/sho-player-method-913311e/INDEX.json",
+      "6280b351087533c3bf25f81feefdc81b4d2fd01d1a1fb07799f3fa65c729d4cb"
+    ],
+    "labels": [
+      "runs/sho-source-labels-913311e/labels.tsv",
+      "18d5680012ec984fce3bee8ea6e88056d14af619cc3fbbce7a43d1d520a48e27"
+    ],
+    "listing": [
+      "runs/sho-player-method-913311e/export/indexed/sho.text.jsonl.gz",
+      "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a"
+    ],
+    "locations": [
+      "runs/sho-source-labels-913311e/checks/locations38.tsv",
+      "185ca3c937f6293521ec198af12a0c037d0f008f45e6aef4518cb1950187586a"
+    ],
+    "owners": [
+      "runs/sho-player-method-913311e/export/functions.tsv",
+      "662ed88b2f23a4bd029f3ca6bdf38c6ff73d803d1e8c41dbb8cec33de142f25c"
+    ],
+    "packets": [
+      "runs/sho-gap-methods-913311e/trial/packets.jsonl",
+      "6a599ebc6b562b6c35652bf8fa9233874650b5c42b3c0dab1767cde54456f1ed"
+    ],
+    "pe": [
+      "Storm Hawks Sky Race/dev/game/sho.exe",
+      "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd"
+    ],
+    "program": [
+      "runs/sho-player-method-913311e/generated/program.cpp",
+      "d5ee4566fe8fe3983f8595f5ae714fe94b5d178f536b8ef8126ea90c33157a14"
+    ],
+    "protocols": [
+      "runs/sho-wave1-913311e/output/EngineTypes/protocols.tsv",
+      "d8d81e537d9ecb8e067f9ffd91f24beb300e906b88d87ecdbc5042e2d3af9c6c"
+    ],
+    "regs": [
+      "runs/sho-player-method-913311e/export/indexed/sho.text.jsonl.gz.registers.tsv",
+      "f55ddf30dea0278e2e7f678ef31e6e69b61ff152bd1d186a15e299e3696ce489"
+    ],
+    "seeds": [
+      "runs/sho-gap-methods-913311e/seeds.tsv",
+      "77b4dcdec2d24f6ce6af7f0ea3e14d5faf2c14579158f0778c26548f0bd2460f"
+    ],
+    "sites": [
+      "runs/sho-player-method-913311e/generated/sites.tsv",
+      "237e1e27739d36c1288f166431385734750bfc8f334f0e14bbfbedad79cf4915"
+    ],
+    "switches": [
+      "runs/sho-player-method-913311e/generated/switches.tsv",
+      "f1f6d020467566f24c6891fee0a1233b23cdc22ac243a2029c091ce1a9ba6390"
+    ],
+    "trial": [
+      "runs/sho-gap-methods-913311e/trial/index.json",
+      "91634d9bc56176f075aa144647e80cca162e040d4ce44cc3210d34a16bf1ff3a"
+    ]
+  },
+  "installer_owners": 6866,
+  "installers": 6870,
+  "old": {
+    "adjacent": 11,
+    "site": 1,
+    "typed-body": 2,
+    "typed-metadata": 179
+  },
+  "operands": {
+    ".data": 302,
+    ".rdata": 170,
+    ".text": 6
+  },
+  "outputs": {
+    "calls.tsv": "d29792ca04c69fdc3d8c09aac18b91cb4d2975791e4e0b8739e1d04fb87a2d99",
+    "held.tsv": "9ca7c1c519bdd097032f907ec40bef29e204225884faa9a66af34ac526048e46",
+    "old.tsv": "9ad1a684dcaee7deda0c2c1c7ec983584b65367a16cf4e8f573c18bc3222351b",
+    "operands.tsv": "9b3694bc746420e6eb7692025759c26cd8e828c36c40a11ac44e106cf7053209",
+    "proposed.tsv": "70b600111846cff7e3b1849e49d911413c8178750607f093513853b24e471b38",
+    "relative.tsv": "cf190cbc10ef2bdbdb3d777a05d4bac07187fdf22b4694d0462225c9b2e25836",
+    "typed.tsv": "73f22a2514884807bc6f2b4ed0cf7079111b91f4d31dd444623eefb0bebc906f",
+    "words.tsv": "03b6441ca5c3057ad17f6cf4db43a410cfa912515bc0153a8e195d6dce41b6d3"
+  },
+  "owners": 34248,
+  "packet_bytes": 10747,
+  "proposal_count": 29,
+  "proposal_sha": "70b600111846cff7e3b1849e49d911413c8178750607f093513853b24e471b38",
+  "raw": {
+    "cell": 183,
+    "numeric-rva": 154,
+    "va": 199
+  },
+  "raw_offsets": 6651901,
+  "rel": {
+    "foreign-trial": 11,
+    "gap-unknown": 2,
+    "internal-control": 316,
+    "old-start": 1,
+    "old-untrusted": 22,
+    "outside-packet": 1,
+    "owned-interior": 8,
+    "self-interior": 178
+  },
+  "sites": {
+    "bind": 3,
+    "branch": 130985,
+    "call": 61409,
+    "data": 5,
+    "initializer": 1,
+    "invoke": 5,
+    "native": 1137408,
+    "ret": 31645,
+    "service": 1969,
+    "stop": 59265,
+    "switch": 2
+  },
+  "structural_rva_fields": 8143,
+  "typed": {
+    "internal-control": 318,
+    "outside-packet": 1,
+    "resume-CALL": 357,
+    "resume-CALLIND": 24,
+    "self-fip": 66
+  }
+}

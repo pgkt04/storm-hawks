@@ -1,0 +1,92 @@
+--- a/tools/lift/whole/fp_arithmetic.py
++++ b/tools/lift/whole/fp_arithmetic.py
+@@ -1,4 +1,4 @@
+-"""Lower x87 real FADD/FMUL/FSUB/FSUBR and their pop forms after checking bytes and all P-Code."""
++"""Lower real x87 addition, multiplication, subtraction and division after matching bytes and typed P-Code."""
+ from dataclasses import dataclass
+ 
+ import scalar_shape as scalar
+@@ -6,20 +6,35 @@
+ from emit import TEXT, Refuse, require
+ 
+ 
+-# ModRM.reg selects the operation. DC and DE register forms exchange /4 and /5:
+-# DC E0+i is FSUBR ST(i),ST(0) and DC E8+i is FSUB ST(i),ST(0).
+-_TO_ST0 = {0: 'FADD', 1: 'FMUL', 4: 'FSUB', 5: 'FSUBR'}
+-_TO_STI = {0: 'FADD', 1: 'FMUL', 4: 'FSUBR', 5: 'FSUB'}
++# DC/DE register encodings reverse the sense of /4 vs /5 and /6 vs /7:
++# DE F0+i is FDIVRP ST(i),ST(0); DE F8+i is FDIVP ST(i),ST(0).
++_TO_ST0 = {0: 'FADD', 1: 'FMUL', 4: 'FSUB', 5: 'FSUBR', 6: 'FDIV', 7: 'FDIVR'}
++_TO_STI = {0: 'FADD', 1: 'FMUL', 4: 'FSUBR', 5: 'FSUB', 6: 'FDIVR', 7: 'FDIV'}
+ _REGISTER = {0xd8: _TO_ST0, 0xdc: _TO_STI, 0xde: {n: name + 'P' for n, name in _TO_STI.items()}}
+ _WIDTH = {0xd8: 4, 0xdc: 8}      # memory operand; DE memory is the integer FIxxx group
+-_CALC = {'FADD': ('FLOAT_ADD', 'add'), 'FMUL': ('FLOAT_MULT', 'multiply'), 'FSUB': ('FLOAT_SUB', 'subtract')}
++_CALC = {'FADD': ('FLOAT_ADD', 'add'), 'FMUL': ('FLOAT_MULT', 'multiply'),
++         'FSUB': ('FLOAT_SUB', 'subtract'), 'FDIV': ('FLOAT_DIV', 'divide')}
+ FORMS = frozenset(name for group in _REGISTER.values() for name in group.values())
++
++# Exact opcode/ModR/M pairs in the pinned divide census (D8/DC memory or
++# register; DE register only). In particular no ST(0) self-alias, no DC /6
++# register form, and no indexed SIB. Displacements bind to typed IR below.
++_DIV_MODRM = {
++    0xd8: bytes.fromhex('31 35 70 71 72 73 74 75 76 77 b0 b4 b6 b7 3c 3d 7b 7c 7e 7f be f1 f2 f9 fd'),
++    0xdc: bytes.fromhex('35 74 76 b6 38 3c 3d 7c bc f9'),
++    0xde: bytes.fromhex('f1 f2 f3 f4 f6 f9 fa fb'),
++}
++# The pinned exporter uses these unique-space identities, in addition to the
++# width and def-use checks below. Do not grant an unknown exporter signature.
++_DIV_EA_TEMP = {(1, False): 0x6600, (1, True): 0x7600, (2, False): 0x6800, (2, True): 0x7f00}
++_DIV_TEMPS = {(4, False): (0xa900, 0xabb00), (4, True): (0xa900, 0xac700),
++              (8, False): (0xaa00, 0xabd00), (8, True): (0xaa00, 0xac900)}
+ 
+ 
+ @dataclass(frozen=True)
+ class Arithmetic:
+     op: str                   # pcode::FpOp enumerator
+-    reverse: bool             # src - dst instead of dst - src; subtraction only
++    reverse: bool             # exchange arithmetic inputs, never change the destination
+     pop: bool
+     dst: int                  # ST(i) as numbered BEFORE the instruction
+     src: int | ir.Address     # ST(i) likewise, or guest memory
+@@ -48,7 +63,11 @@
+     # A pop into ST(0) would discard its own result. No site has it and X87Unit::Host refuses it.
+     require(not pop or modrm & 7, 'x87-arith:pop-into-st0')
+     code, op = _CALC[name[:4]]
+-    reverse = name.startswith('FSUBR')
++    reverse = name.startswith(('FSUBR', 'FDIVR'))
++    if op == 'divide':
++        require(modrm in _DIV_MODRM[opcode], 'x87-arith:unwitnessed-divide')
++        if not register and modrm & 7 == 4:
++            require(size >= 3 and encoding[2] == 0x24, 'x87-arith:divide-sib')
+ 
+     convert = memory = None
+     # FMUL m64 alone writes FIP after the product. Every other form writes it
+@@ -57,6 +76,13 @@
+     try:
+         cur = ir._Cursor(ops, widths)
+         _, src, pointer = scalar.operands(encoding, 1, cur)
++        if op == 'divide' and not register:
++            # Every disp8/disp32+base uses one explicit typed ADD; neither
++            # [base] nor inline absolute RAM has an address operation.
++            mode = modrm >> 6
++            require(cur.i == int(mode != 0), 'x87-arith:divide-address-ops')
++            if mode:
++                require(pointer == ('unique', _DIV_EA_TEMP[mode, modrm & 7 == 4], 4), 'x87-arith:divide-address-temp')
+         dst = 0
+         if register and opcode != 0xd8:
+             dst, src = src, 0
+@@ -74,9 +100,13 @@
+                 raw = cur.temp('LOAD', width, ir.imm(ir.RAM_ID), pointer)
+             convert = cur.i
+             value = cur.temp('FLOAT2FLOAT', 10, raw)
++            if op == 'divide':
++                load_temp, wide_temp = _DIV_TEMPS[width, reverse]
++                require((src.absolute or raw == ('unique', load_temp, width)) and value == ('unique', wide_temp, 10),
++                        'x87-arith:divide-source-temps')
+         # Operand order is evidence even where the operation is commutative:
+         # the listing puts ST(0) first in FADDP and FMULP.
+-        inputs = (value, ir.ST[dst]) if reverse or (pop and op != 'subtract') else (ir.ST[dst], value)
++        inputs = (value, ir.ST[dst]) if reverse or (pop and op in ('add', 'multiply')) else (ir.ST[dst], value)
+         calc = cur.i
+         cur.eat(code, ir.ST[dst], *inputs)
+         if late:

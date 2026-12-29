@@ -1,0 +1,62 @@
+{
+  "ms": {
+    "integer": 95.14,
+    "x87": 100.5,
+    "all": 1716.35,
+    "warm_build": 39.09
+  },
+  "units": {
+    "integer": {
+      "regions": 1,
+      "instructions": 4,
+      "ops": 28,
+      "by_category": {
+        "emitted_exact": 22,
+        "host_memory": 3,
+        "coalesced_load": 2,
+        "transfer": 1
+      },
+      "x87_instructions": 0,
+      "instructions_with_omitted_effects": 1,
+      "writes": 0,
+      "sha256": "46675080324cff3470330391043c5613a1441e527b6bfe6ef6e9ade9f86f9611"
+    },
+    "x87": {
+      "regions": 2,
+      "instructions": 25,
+      "ops": 156,
+      "by_category": {
+        "emitted_exact": 115,
+        "host_memory": 19,
+        "host_float": 19,
+        "transfer": 3
+      },
+      "x87_instructions": 15,
+      "instructions_with_omitted_effects": 16,
+      "writes": 0,
+      "sha256": "27685c6e9f9fae0c424ad86273b3eecd462929a725a0b2394f03f6230097b893"
+    },
+    "selected": {
+      "regions": 112,
+      "instructions": 690,
+      "ops": 2334,
+      "by_category": {
+        "host_memory": 586,
+        "emitted_exact": 1517,
+        "transfer": 210,
+        "host_float": 19,
+        "coalesced_load": 2
+      },
+      "x87_instructions": 15,
+      "instructions_with_omitted_effects": 49,
+      "writes": 0,
+      "sha256": "2157ba13f58908194d121b41e3c98edd8486bfd257dda8c9e8b4e6ca098f7077"
+    }
+  },
+  "objects": {
+    "CMakeFiles/integer_probe.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave2-913311e/derived/regions/integer/checked_probe.cpp.obj": "41d25123f72f2582f83d5fcc4b9a7786bb955167dfc0fa7c03c12c49d908460a",
+    "CMakeFiles/selected_probe.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave2-913311e/derived/regions/selected/checked_probe.cpp.obj": "c2e30ef2ebdb755e57bc2ef8fade375d78c48707265c447f0d9a011e38a2a203",
+    "CMakeFiles/x87_probe.dir/C_/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-wave2-913311e/derived/regions/x87/checked_probe.cpp.obj": "ab756c993f1fed30653008276856dde49df127a4b9540133e64adde9591a3e7a"
+  },
+  "status": "compiled_not_linked_not_executed"
+}

@@ -1,0 +1,2390 @@
+{
+  "approved_rows": 0,
+  "approved_sha256": "0530918b48002c11317d2624b2eec3a9da27300a258aa2fa81e2c37467ea9b97",
+  "baseline_catalog_sites": [
+    "029c81860c0fd788566b340f67b2407ef1aa8b8536059db3a0f64402e61c1fb6",
+    "d053e327ba28f74669b5f51dfae9dae737e50b19aed8de820e90d3eb7e3180e1"
+  ],
+  "decision": "HOLD_ALL",
+  "frozen_W32_matrix_only_pcs": null,
+  "getter_stops": 801,
+  "getter_stops_without_owner": 7,
+  "literals": {
+    "0x8a6be0": ";",
+    "0x991d00": ".fev",
+    "0x991d38": "SoundManager::loadSoundBank: Soundbanks must have standard FMOD project .fev extension: %s\n",
+    "0x991dd0": "SoundManager::loadUnload: parsePath() failed for %s, see debug output for more info",
+    "0x991e24": "SoundManager::get: parsePath() failed for %s",
+    "0x992060": "SoundManager::initialise: Unrecognised value for soundMgr/errorLevel: %s\n"
+  },
+  "narrow_slots": {
+    "0x8a42d4": "MSVCP80.dll!?find@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z",
+    "0x8a42dc": "MSVCP80.dll!?rfind@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z",
+    "0x8a4338": "MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ",
+    "0x8a433c": "MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z",
+    "0x8a4344": "MSVCP80.dll!?length@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ",
+    "0x8a434c": "MSVCP80.dll!?npos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2IB",
+    "0x8a4354": "MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ",
+    "0x8a4358": "MSVCP80.dll!??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z",
+    "0x8a43b0": "MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ",
+    "0x8a43b4": "MSVCP80.dll!??$?8DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z",
+    "0x8a43d4": "MSVCP80.dll!??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z",
+    "0x8a45dc": "MSVCR80.dll!strncpy",
+    "0x8a46b0": "MSVCR80.dll!strchr",
+    "0x8a46bc": "MSVCR80.dll!strtok"
+  },
+  "not_proved": [
+    "numeric c_str result equals selected address",
+    "callee never writes, throws or clobbers other state",
+    "NUL at logical length for every representation",
+    "capacity or growth",
+    "valid live object from a 28-byte pattern",
+    "any original-site permission"
+  ],
+  "operand_chains_checked": true,
+  "pins": {
+    "W31_catalog": "029c81860c0fd788566b340f67b2407ef1aa8b8536059db3a0f64402e61c1fb6",
+    "W31_index": "0c194ceeb50928dd90d82fbbd665d01ba089f5ef8702a2ec912d8cf1e94aad10",
+    "W31_services": "fa5fa2fb9f50e94c9f7336bc418c41306da3d0739b8585a32422f03e6f26cb88",
+    "W31_sites": "d053e327ba28f74669b5f51dfae9dae737e50b19aed8de820e90d3eb7e3180e1",
+    "W32_approved": "77979a6cfa862ec8c6a88ece727e24ae5cec34678508c8e29980dd7871096230",
+    "W32_catalog": "4043bf3f03948a8d96c15e45e658a9b506e950857ff73c87f7182c445ee25bf1",
+    "W32_deltas": "2370cf743967fdbe41f9054cf240d0d6c1717302c638fb3bb8472f42fb727860",
+    "W32_sites": "0ebbd74db5b9326d58977b69ea75f5b1e0f713a5b8e874b1f10477d54951fb9e",
+    "bands": "5dd31e51dc43e13489598e831ee34329de9d257ef026e813966211cc1b34f665",
+    "graph": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "image": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "owners": "42998fd3f741f6bf46bfbaa357699abaa569f3b851b399992d660914f93b9226",
+    "side": "dad95aeb16bec34ec919b5b23b73a62ea5be541dd79b3cf023ffd3239ba4ac6f"
+  },
+  "post_catalog_sites": null,
+  "receiver_continuity": [
+    {
+      "end_exclusive": "0x405465",
+      "esi_writes": [
+        "0x4053a5"
+      ],
+      "esp_prefix": [
+        "6aff",
+        "68b5b98200",
+        "50",
+        "83ec58",
+        "53",
+        "56",
+        "57",
+        "50"
+      ],
+      "first_arg_load": "0x4053a5",
+      "frame_depth": "0x74",
+      "owner": "0x405370",
+      "qualification": "explicit client ESI definitions only, normal ABI returns from calls not assumed successful",
+      "rows": 73
+    },
+    {
+      "end_exclusive": "0x8131b0",
+      "esi_writes": [
+        "0x8131a9"
+      ],
+      "esp_prefix": [
+        "6aff",
+        "68a6c28800",
+        "50",
+        "81ecb4000000",
+        "53",
+        "55",
+        "56",
+        "57",
+        "50"
+      ],
+      "first_arg_load": "0x8131a9",
+      "frame_depth": "0xd4",
+      "owner": "0x813160",
+      "qualification": "explicit client ESI definitions only, normal ABI returns from calls not assumed successful",
+      "rows": 20
+    }
+  ],
+  "unchanged_post_manifest_files_verified": null,
+  "witnesses": [
+    {
+      "end": "0x44c898",
+      "graph_sha256": "fac8e597f3d7d5ed61d971ad273ab31237dd47edb8f9321570b932c4815ecbdb",
+      "id": "stride.arguments",
+      "owner": "0x44c810",
+      "rows": [
+        [
+          "0x44c87c",
+          "8b0d38438a00",
+          "MOV",
+          "stop",
+          "",
+          "import-value:MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+        ],
+        [
+          "0x44c882",
+          "8b15b0438a00",
+          "MOV",
+          "stop",
+          "",
+          "import-value:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+        ],
+        [
+          "0x44c888",
+          "51",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x44c889",
+          "52",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x44c88a",
+          "55",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x44c88b",
+          "8d7804",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x44c88e",
+          "6a1c",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x44c890",
+          "57",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x44c891",
+          "8928",
+          "MOV",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x44c893",
+          "e898892400",
+          "CALL",
+          "call",
+          "STORE4",
+          "0x695230",
+          ""
+        ]
+      ],
+      "selector_bytes_sha256": "59ec7dd54b147fce26c278e429b7a306f8efe8c40c453bc9d48c147bf0a20861",
+      "start": "0x44c87c"
+    },
+    {
+      "end": "0x69525d",
+      "graph_sha256": "1ac81c276f50d93f1700b3a60bb419b06912a964e77bb0490477a590c626f59b",
+      "id": "stride.iterator",
+      "owner": "0x695230",
+      "rows": [
+        [
+          "0x69524f",
+          "8b7508",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x695252",
+          "8bce",
+          "MOV",
+          "native"
+        ],
+        [
+          "0x695254",
+          "ff5514",
+          "CALL",
+          "stop",
+          "LOAD4,STORE4",
+          "",
+          "not-near-direct-call"
+        ],
+        [
+          "0x695257",
+          "03750c",
+          "ADD",
+          "native",
+          "LOAD4,LOAD4,LOAD4"
+        ],
+        [
+          "0x69525a",
+          "897508",
+          "MOV",
+          "native",
+          "STORE4"
+        ]
+      ],
+      "selector_bytes_sha256": "2bcd7f2608451288af2d9d91105104c684b4bda0a201c8a7dfed4b4888aaaa00",
+      "start": "0x69524f"
+    },
+    {
+      "end": "0x8114ad",
+      "graph_sha256": "317a3904acd0e4d285764f3b26064c5dfbc3f4e4252aa9123f6182da3d18210a",
+      "id": "caller.buffer-and-select",
+      "owner": "0x811410",
+      "rows": [
+        [
+          "0x81147c",
+          "50",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x81147d",
+          "8d542420",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x811481",
+          "52",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x811482",
+          "e8e93ebfff",
+          "CALL",
+          "call",
+          "STORE4",
+          "0x405370",
+          ""
+        ],
+        [
+          "0x811487",
+          "83c408",
+          "ADD",
+          "native"
+        ],
+        [
+          "0x81148a",
+          "837c243410",
+          "CMP",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x81148f",
+          "8b4c2420",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x811493",
+          "c744244400000000",
+          "MOV",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x81149b",
+          "7304",
+          "JNC",
+          "branch",
+          "0x8114a1",
+          ""
+        ],
+        [
+          "0x81149d",
+          "8d4c2420",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x8114a1",
+          "8b4620",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x8114a4",
+          "8b10",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x8114a6",
+          "51",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x8114a7",
+          "50",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x8114a8",
+          "8b420c",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x8114ab",
+          "ffd0",
+          "CALL",
+          "stop",
+          "STORE4",
+          "",
+          "not-near-direct-call"
+        ]
+      ],
+      "selector_bytes_sha256": "c69d919167aa849fc22385687c40ac7348a61c87bcecc8a8fe79ec07a6d9a652",
+      "start": "0x81147c"
+    },
+    {
+      "end": "0x8114c2",
+      "graph_sha256": "be297304eaae23e810de8fb3edd7b572680c003663efc083a2ccc5061a801c0e",
+      "id": "caller.select-again",
+      "owner": "0x811410",
+      "rows": [
+        [
+          "0x8114b3",
+          "837c243410",
+          "CMP",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x8114b8",
+          "8b4c2420",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x8114bc",
+          "7304",
+          "JNC",
+          "branch",
+          "0x8114c2",
+          ""
+        ],
+        [
+          "0x8114be",
+          "8d4c2420",
+          "LEA",
+          "native"
+        ]
+      ],
+      "selector_bytes_sha256": "b4cc09a903fa62a167ff8ad0e48085c54509806d3d259a89c43d2d3d16da6eb0",
+      "start": "0x8114b3"
+    },
+    {
+      "end": "0x811506",
+      "graph_sha256": "4bd9668bf84728deb0fa82b0b701546617803438576851ff0e1fc86851a36f52",
+      "id": "caller.typed-destruction",
+      "owner": "0x811410",
+      "rows": [
+        [
+          "0x8114f1",
+          "8d4c241c",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x8114f5",
+          "0f94c3",
+          "SETZ",
+          "native"
+        ],
+        [
+          "0x8114f8",
+          "c7442444ffffffff",
+          "MOV",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x811500",
+          "ff1538438a00",
+          "CALL",
+          "stop",
+          "STORE4",
+          "",
+          "import:MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+        ]
+      ],
+      "selector_bytes_sha256": "d6eb61185349af5834ca3f40c31b06cd74bcb64cb16feece4cc369b7c31245ec",
+      "start": "0x8114f1"
+    },
+    {
+      "end": "0x4053ae",
+      "graph_sha256": "2cf882cc5c2973478f2c9a060e53f83f5bf0ae0d3d87f4b9561a7b1ad13f5bbb",
+      "id": "producer.arg-addresses",
+      "owner": "0x405370",
+      "rows": [
+        [
+          "0x4053a1",
+          "8b44247c",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x4053a5",
+          "8b742478",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x4053a9",
+          "50",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x4053aa",
+          "8d4c244c",
+          "LEA",
+          "native"
+        ]
+      ],
+      "selector_bytes_sha256": "08a99ca004640e00be39cedc612367a45f684f3145f1f31d7c58c9258642f711",
+      "start": "0x4053a1"
+    },
+    {
+      "end": "0x405428",
+      "graph_sha256": "d12246f0f8bf702adfbb53c31a11ba025514f0919cbca43fc86e5d0fd8b1376a",
+      "id": "producer.copy-to-first-arg",
+      "owner": "0x405370",
+      "rows": [
+        [
+          "0x40541b",
+          "8d4c2448",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x40541f",
+          "51",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x405420",
+          "8bce",
+          "MOV",
+          "native"
+        ],
+        [
+          "0x405422",
+          "ff153c438a00",
+          "CALL",
+          "stop",
+          "STORE4",
+          "",
+          "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z"
+        ]
+      ],
+      "selector_bytes_sha256": "0b57459772db2f3f6986a135824545af8690c536a865454c3c664767dc2b73f0",
+      "start": "0x40541b"
+    },
+    {
+      "end": "0x40544c",
+      "graph_sha256": "d6034505091e0571f914ec0078434959cd10a61ac5b66498cd28181908fde1b3",
+      "id": "producer.assign-to-first-arg",
+      "owner": "0x405370",
+      "rows": [
+        [
+          "0x40543e",
+          "50",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x40543f",
+          "8bce",
+          "MOV",
+          "native"
+        ],
+        [
+          "0x405441",
+          "c644247402",
+          "MOV",
+          "native",
+          "STORE1"
+        ],
+        [
+          "0x405446",
+          "ff1558438a00",
+          "CALL",
+          "stop",
+          "STORE4",
+          "",
+          "import:MSVCP80.dll!??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z"
+        ]
+      ],
+      "selector_bytes_sha256": "d07bec2ad7fff62bc4f4374026e73e91044e3b23627656c605048f24727d96c6",
+      "start": "0x40543e"
+    },
+    {
+      "end": "0x405472",
+      "graph_sha256": "b73f5d4cabb13f3ae347cfc40cdf8758af25d3ceb78bed6bf752f8cba083c8e4",
+      "id": "producer.getter-and-strchr",
+      "owner": "0x405370",
+      "rows": [
+        [
+          "0x40545a",
+          "6a3a",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x40545c",
+          "8bce",
+          "MOV",
+          "native"
+        ],
+        [
+          "0x40545e",
+          "ff1554438a00",
+          "CALL",
+          "stop",
+          "STORE4",
+          "",
+          "import:MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ"
+        ],
+        [
+          "0x405464",
+          "50",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x405465",
+          "ff15b0468a00",
+          "CALL",
+          "stop",
+          "STORE4",
+          "",
+          "import:MSVCR80.dll!strchr"
+        ],
+        [
+          "0x40546b",
+          "83c408",
+          "ADD",
+          "native"
+        ],
+        [
+          "0x40546e",
+          "85c0",
+          "TEST",
+          "native"
+        ],
+        [
+          "0x405470",
+          "7564",
+          "JNZ",
+          "branch",
+          "0x4054d6",
+          ""
+        ]
+      ],
+      "selector_bytes_sha256": "918bd027f59087bef8e055f9b587b25486d58c606d8658d4ce7b1199274f6744",
+      "start": "0x40545a"
+    },
+    {
+      "end": "0x4054e7",
+      "graph_sha256": "4963c377a6c992fbefb50f2b156b1a0270c39d77ca2dcedf9f3676f8ea269f8c",
+      "id": "producer.normal-result-register",
+      "owner": "0x405370",
+      "rows": [
+        [
+          "0x4054df",
+          "ff1538438a00",
+          "CALL",
+          "stop",
+          "STORE4",
+          "",
+          "import:MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+        ],
+        [
+          "0x4054e5",
+          "8bc6",
+          "MOV",
+          "native"
+        ]
+      ],
+      "selector_bytes_sha256": "beead77994cf573341ec17b58bbf7eb34d2711c993c1d976b128b3188dc1829a",
+      "start": "0x4054df"
+    },
+    {
+      "end": "0x8131b0",
+      "graph_sha256": "c6f212764b5ebf642a9c353b45aec5b0fea400318139286433ff94f6447d03d3",
+      "id": "typed-first-argument",
+      "owner": "0x813160",
+      "rows": [
+        [
+          "0x8131a9",
+          "8bb424d8000000",
+          "MOV",
+          "native",
+          "LOAD4"
+        ]
+      ],
+      "selector_bytes_sha256": "e52d9c508c502347344d8c07ad91cbd6068afc75ff6292f062a09ca381c89e71",
+      "start": "0x8131a9"
+    },
+    {
+      "end": "0x813271",
+      "graph_sha256": "274fff67e9d9283bf4084e5a7c61eda70725536cd01eee5b8af212b7b6b70479",
+      "id": "selected-byte-and-find",
+      "owner": "0x813160",
+      "rows": [
+        [
+          "0x813235",
+          "8b5618",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x813238",
+          "83fa10",
+          "CMP",
+          "native"
+        ],
+        [
+          "0x81323b",
+          "720c",
+          "JC",
+          "branch",
+          "0x813249",
+          ""
+        ],
+        [
+          "0x81323d",
+          "8b4604",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x813240",
+          "8d4e04",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x813243",
+          "894c2420",
+          "MOV",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813247",
+          "eb09",
+          "JMP",
+          "branch",
+          "0x813252",
+          ""
+        ],
+        [
+          "0x813249",
+          "8d4604",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x81324c",
+          "89442420",
+          "MOV",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813250",
+          "8bc8",
+          "MOV",
+          "native"
+        ],
+        [
+          "0x813252",
+          "80382f",
+          "CMP",
+          "native",
+          "LOAD1"
+        ],
+        [
+          "0x813255",
+          "0f857f010000",
+          "JNZ",
+          "branch",
+          "0x8133da",
+          ""
+        ],
+        [
+          "0x81325b",
+          "6a01",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x81325d",
+          "6a01",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x81325f",
+          "8d4c241c",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x813263",
+          "51",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813264",
+          "8bce",
+          "MOV",
+          "native"
+        ],
+        [
+          "0x813266",
+          "c64424202f",
+          "MOV",
+          "native",
+          "STORE1"
+        ],
+        [
+          "0x81326b",
+          "ff15d4428a00",
+          "CALL",
+          "stop",
+          "STORE4",
+          "",
+          "import:MSVCP80.dll!?find@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z"
+        ]
+      ],
+      "selector_bytes_sha256": "c96d5fe73649b039f7aa0df1c9e3826fc7aba4340fdc3d86a72dabfce2f724ac",
+      "start": "0x813235"
+    },
+    {
+      "end": "0x813298",
+      "graph_sha256": "69acd8de666d316ced4d4addfbd52037ea63380f7ba993ed74ccbc75fa9ee0f2",
+      "id": "npos-end-fallback",
+      "owner": "0x813160",
+      "rows": [
+        [
+          "0x813271",
+          "8b154c438a00",
+          "MOV",
+          "stop",
+          "",
+          "import-value:MSVCP80.dll!?npos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2IB"
+        ],
+        [
+          "0x813277",
+          "3b02",
+          "CMP",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x813279",
+          "8d6801",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x81327c",
+          "0f95c1",
+          "SETNZ",
+          "native"
+        ],
+        [
+          "0x81327f",
+          "84c9",
+          "TEST",
+          "native"
+        ],
+        [
+          "0x813281",
+          "7503",
+          "JNZ",
+          "branch",
+          "0x813286",
+          ""
+        ],
+        [
+          "0x813283",
+          "8b6e14",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x813286",
+          "84c9",
+          "TEST",
+          "native"
+        ],
+        [
+          "0x813288",
+          "896c241c",
+          "MOV",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x81328c",
+          "7503",
+          "JNZ",
+          "branch",
+          "0x813291",
+          ""
+        ],
+        [
+          "0x81328e",
+          "8b4614",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x813291",
+          "83c0ff",
+          "ADD",
+          "native"
+        ],
+        [
+          "0x813294",
+          "50",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813295",
+          "6a01",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813297",
+          "56",
+          "PUSH",
+          "native",
+          "STORE4"
+        ]
+      ],
+      "selector_bytes_sha256": "af1ffaaf121ee790e724391a1d73e94719cf5e873a2a353677a886f6f76c42a0",
+      "start": "0x813271"
+    },
+    {
+      "end": "0x813304",
+      "graph_sha256": "63bc3d520fc3082653b784fac0a0bc77c95b85404739740b908b82a37ef467cc",
+      "id": "typed-plus-result-selector",
+      "owner": "0x813160",
+      "rows": [
+        [
+          "0x8132d3",
+          "68001d9900",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x8132d8",
+          "8d94248c000000",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x8132df",
+          "52",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x8132e0",
+          "8d44243c",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x8132e4",
+          "50",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x8132e5",
+          "ff15d4438a00",
+          "CALL",
+          "stop",
+          "STORE4",
+          "",
+          "import:MSVCP80.dll!??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z"
+        ],
+        [
+          "0x8132eb",
+          "83c40c",
+          "ADD",
+          "native"
+        ],
+        [
+          "0x8132ee",
+          "83781810",
+          "CMP",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x8132f2",
+          "c68424d000000003",
+          "MOV",
+          "native",
+          "STORE1"
+        ],
+        [
+          "0x8132fa",
+          "7205",
+          "JC",
+          "branch",
+          "0x813301",
+          ""
+        ],
+        [
+          "0x8132fc",
+          "8b4804",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x8132ff",
+          "eb03",
+          "JMP",
+          "branch",
+          "0x813304",
+          ""
+        ],
+        [
+          "0x813301",
+          "8d4804",
+          "LEA",
+          "native"
+        ]
+      ],
+      "selector_bytes_sha256": "b67e06a31e7be2a3e00bb74d2b2f35c2d2c7a3aaab222c3a0edf8969b6483627",
+      "start": "0x8132d3"
+    },
+    {
+      "end": "0x813762",
+      "graph_sha256": "28a89f3b76f70b076c82a2b9be92b385314a745f3b49e6d8041b4fee0db846a6",
+      "id": "rfind-and-end",
+      "owner": "0x813700",
+      "rows": [
+        [
+          "0x813731",
+          "8b742468",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x813735",
+          "837e1403",
+          "CMP",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x813739",
+          "8bf9",
+          "MOV",
+          "native"
+        ],
+        [
+          "0x81373b",
+          "0f8694000000",
+          "JBE",
+          "branch",
+          "0x8137d5",
+          ""
+        ],
+        [
+          "0x813741",
+          "a14c438a00",
+          "MOV",
+          "stop",
+          "",
+          "import-value:MSVCP80.dll!?npos@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2IB"
+        ],
+        [
+          "0x813746",
+          "8b00",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x813748",
+          "6a04",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x81374a",
+          "50",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x81374b",
+          "68001d9900",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813750",
+          "8bce",
+          "MOV",
+          "native"
+        ],
+        [
+          "0x813752",
+          "ff15dc428a00",
+          "CALL",
+          "stop",
+          "STORE4",
+          "",
+          "import:MSVCP80.dll!?rfind@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z"
+        ],
+        [
+          "0x813758",
+          "8b4e14",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x81375b",
+          "83c1fc",
+          "ADD",
+          "native"
+        ],
+        [
+          "0x81375e",
+          "3bc1",
+          "CMP",
+          "native"
+        ],
+        [
+          "0x813760",
+          "7573",
+          "JNZ",
+          "branch",
+          "0x8137d5",
+          ""
+        ]
+      ],
+      "selector_bytes_sha256": "7b14993c3d88fa089b9fb5509908aca746051866cbbee05efd6fdb3e899c5ee5",
+      "start": "0x813731"
+    },
+    {
+      "end": "0x813805",
+      "graph_sha256": "bb794916208e3433fa2adcb80af845498de16ab7334fd6f42d02286adbb76a3f",
+      "id": "suffix-failure-selector",
+      "owner": "0x813700",
+      "rows": [
+        [
+          "0x8137d5",
+          "837e1810",
+          "CMP",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x8137d9",
+          "7205",
+          "JC",
+          "branch",
+          "0x8137e0",
+          ""
+        ],
+        [
+          "0x8137db",
+          "8b7604",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x8137de",
+          "eb03",
+          "JMP",
+          "branch",
+          "0x8137e3",
+          ""
+        ],
+        [
+          "0x8137e0",
+          "83c604",
+          "ADD",
+          "native"
+        ],
+        [
+          "0x8137e3",
+          "8b0d400ca700",
+          "MOV",
+          "native"
+        ],
+        [
+          "0x8137e9",
+          "56",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x8137ea",
+          "8d542414",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x8137ee",
+          "68381d9900",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x8137f3",
+          "52",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x8137f4",
+          "894c241c",
+          "MOV",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x8137f8",
+          "c744242005000000",
+          "MOV",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813800",
+          "e8bbc2e0ff",
+          "CALL",
+          "call",
+          "STORE4",
+          "0x61fac0",
+          ""
+        ]
+      ],
+      "selector_bytes_sha256": "d7cad4f33d7c1dc85f032d5c826926f270f8d46bc2e99cde0d32cb5dcd424b53",
+      "start": "0x8137d5"
+    },
+    {
+      "end": "0x81386b",
+      "graph_sha256": "d8d6f940efc6ea9a41b990fa7fdcf1b15a683aeaf347d0874fce70e29ae7ad7d",
+      "id": "forward-argument-and-select1",
+      "owner": "0x813830",
+      "rows": [
+        [
+          "0x813830",
+          "51",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813831",
+          "56",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813832",
+          "8b74240c",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x813836",
+          "6a00",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813838",
+          "8d442410",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x81383c",
+          "50",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x81383d",
+          "8d54240c",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x813841",
+          "52",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813842",
+          "56",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813843",
+          "e818f9ffff",
+          "CALL",
+          "call",
+          "STORE4",
+          "0x813160",
+          ""
+        ],
+        [
+          "0x813848",
+          "84c0",
+          "TEST",
+          "native"
+        ],
+        [
+          "0x81384a",
+          "7529",
+          "JNZ",
+          "branch",
+          "0x813875",
+          ""
+        ],
+        [
+          "0x81384c",
+          "837e1810",
+          "CMP",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x813850",
+          "7205",
+          "JC",
+          "branch",
+          "0x813857",
+          ""
+        ],
+        [
+          "0x813852",
+          "8b7604",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x813855",
+          "eb03",
+          "JMP",
+          "branch",
+          "0x81385a",
+          ""
+        ],
+        [
+          "0x813857",
+          "83c604",
+          "ADD",
+          "native"
+        ],
+        [
+          "0x81385a",
+          "a1e075a100",
+          "MOV",
+          "native"
+        ],
+        [
+          "0x81385f",
+          "56",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813860",
+          "68d01d9900",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813865",
+          "50",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813866",
+          "e865ddecff",
+          "CALL",
+          "call",
+          "STORE4",
+          "0x6e15d0",
+          ""
+        ]
+      ],
+      "selector_bytes_sha256": "6f51b8d8d3da48db09575c1d1f27beaea466d64ac874a05e7baf530aaf386488",
+      "start": "0x813830"
+    },
+    {
+      "end": "0x81392c",
+      "graph_sha256": "e6ab308b32db0ee775fcb3c5003e348bb519d370a8b2dff38ea1b83a82dc8dd5",
+      "id": "forward-argument-and-select2",
+      "owner": "0x8138e0",
+      "rows": [
+        [
+          "0x8138e0",
+          "83ec08",
+          "SUB",
+          "native"
+        ],
+        [
+          "0x8138e3",
+          "56",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x8138e4",
+          "8b742410",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x8138e8",
+          "8d442410",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x8138ec",
+          "50",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x8138ed",
+          "8d542408",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x8138f1",
+          "52",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x8138f2",
+          "8d442410",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x8138f6",
+          "50",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x8138f7",
+          "56",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x8138f8",
+          "e863f8ffff",
+          "CALL",
+          "call",
+          "STORE4",
+          "0x813160",
+          ""
+        ],
+        [
+          "0x8138fd",
+          "84c0",
+          "TEST",
+          "native"
+        ],
+        [
+          "0x8138ff",
+          "740b",
+          "JZ",
+          "branch",
+          "0x81390c",
+          ""
+        ],
+        [
+          "0x813901",
+          "8b442410",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x813905",
+          "5e",
+          "POP",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x813906",
+          "83c408",
+          "ADD",
+          "native"
+        ],
+        [
+          "0x813909",
+          "c20400",
+          "RET",
+          "ret",
+          "LOAD4"
+        ],
+        [
+          "0x81390c",
+          "837e1810",
+          "CMP",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x813910",
+          "7205",
+          "JC",
+          "branch",
+          "0x813917",
+          ""
+        ],
+        [
+          "0x813912",
+          "8b7604",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x813915",
+          "eb03",
+          "JMP",
+          "branch",
+          "0x81391a",
+          ""
+        ],
+        [
+          "0x813917",
+          "83c604",
+          "ADD",
+          "native"
+        ],
+        [
+          "0x81391a",
+          "8b0da07ca100",
+          "MOV",
+          "native"
+        ],
+        [
+          "0x813920",
+          "56",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813921",
+          "68241e9900",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813926",
+          "51",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813927",
+          "e8a4dcecff",
+          "CALL",
+          "call",
+          "STORE4",
+          "0x6e15d0",
+          ""
+        ]
+      ],
+      "selector_bytes_sha256": "5b236e1a7b623c94beabdeba4d5ca5f0d988167da6e1887a3bbf998d3b236ed8",
+      "start": "0x8138e0"
+    },
+    {
+      "end": "0x813c8d",
+      "graph_sha256": "f30c2820e97e2ba4ce0ed8828f8f2a8119de327f90e078e3725f507d776ead1f",
+      "id": "stack-local-comparison-type",
+      "owner": "0x813bc0",
+      "rows": [
+        [
+          "0x813c78",
+          "8b35b4438a00",
+          "MOV",
+          "stop",
+          "",
+          "import-value:MSVCP80.dll!??$?8DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z"
+        ],
+        [
+          "0x813c7e",
+          "8d44246c",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x813c82",
+          "68ac209900",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813c87",
+          "50",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813c88",
+          "ffd6",
+          "CALL",
+          "stop",
+          "STORE4",
+          "",
+          "not-near-direct-call"
+        ],
+        [
+          "0x813c8a",
+          "83c408",
+          "ADD",
+          "native"
+        ]
+      ],
+      "selector_bytes_sha256": "79d95b7f2e0c9f6bd91827e6a281f67e21e07fa4a025c7ccf9c93025f3156c04",
+      "start": "0x813c78"
+    },
+    {
+      "end": "0x813d12",
+      "graph_sha256": "834844b33d347186862b0412acdc986d1ba5fa04100c31632170b6d25a18ddb4",
+      "id": "stack-local-selector-and-format",
+      "owner": "0x813bc0",
+      "rows": [
+        [
+          "0x813cc3",
+          "83bc248400000010",
+          "CMP",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x813ccb",
+          "8b442470",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x813ccf",
+          "7304",
+          "JNC",
+          "branch",
+          "0x813cd5",
+          ""
+        ],
+        [
+          "0x813cd1",
+          "8d442470",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x813cd5",
+          "8b0d400ca700",
+          "MOV",
+          "native"
+        ],
+        [
+          "0x813cdb",
+          "50",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813cdc",
+          "8d542418",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x813ce0",
+          "6860209900",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813ce5",
+          "52",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813ce6",
+          "894c2420",
+          "MOV",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813cea",
+          "c744242405000000",
+          "MOV",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813cf2",
+          "e8c9bde0ff",
+          "CALL",
+          "call",
+          "STORE4",
+          "0x61fac0",
+          ""
+        ],
+        [
+          "0x813cf7",
+          "83c40c",
+          "ADD",
+          "native"
+        ],
+        [
+          "0x813cfa",
+          "c70701000000",
+          "MOV",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x813d00",
+          "8d4c246c",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x813d04",
+          "c684249400000000",
+          "MOV",
+          "native",
+          "STORE1"
+        ],
+        [
+          "0x813d0c",
+          "ff1538438a00",
+          "CALL",
+          "stop",
+          "STORE4",
+          "",
+          "import:MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+        ]
+      ],
+      "selector_bytes_sha256": "71eefae34cd36bcf305cd82d519cbf74a02e73e0679d3e7f71e8daa6f81b7484",
+      "start": "0x813cc3"
+    },
+    {
+      "end": "0x4018b7",
+      "graph_sha256": "d82cf02c7f5f1ed079c772297bfc3d611704241702fe7226c0cd8c77a7a60840",
+      "id": "imported-byte-observer",
+      "owner": "0x401880",
+      "rows": [
+        [
+          "0x4018aa",
+          "8bce",
+          "MOV",
+          "native"
+        ],
+        [
+          "0x4018ac",
+          "ff1554438a00",
+          "CALL",
+          "stop",
+          "STORE4",
+          "",
+          "import:MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ"
+        ],
+        [
+          "0x4018b2",
+          "80382f",
+          "CMP",
+          "native",
+          "LOAD1"
+        ],
+        [
+          "0x4018b5",
+          "7421",
+          "JZ",
+          "branch",
+          "0x4018d8",
+          ""
+        ]
+      ],
+      "selector_bytes_sha256": "0c5490ca2f6d61c2d410e7907be97b3bc36b3e4de614e1f5431278dbccad4c79",
+      "start": "0x4018aa"
+    },
+    {
+      "end": "0x40a4c2",
+      "graph_sha256": "d9ebf29f6afb55be46d61c34a26e302a369ab9f3a4eb26070a56ee0b9c912439",
+      "id": "typed-length-and-nul-copy",
+      "owner": "0x40a480",
+      "rows": [
+        [
+          "0x40a48c",
+          "8bce",
+          "MOV",
+          "native"
+        ],
+        [
+          "0x40a48e",
+          "c744240c00000000",
+          "MOV",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x40a496",
+          "ff1544438a00",
+          "CALL",
+          "stop",
+          "STORE4",
+          "",
+          "import:MSVCP80.dll!?length@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ"
+        ],
+        [
+          "0x40a49c",
+          "83c001",
+          "ADD",
+          "native"
+        ],
+        [
+          "0x40a49f",
+          "50",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x40a4a0",
+          "e8e4a62800",
+          "CALL",
+          "stop",
+          "STORE4",
+          "0x694b89",
+          "call-thunk"
+        ],
+        [
+          "0x40a4a5",
+          "83c404",
+          "ADD",
+          "native"
+        ],
+        [
+          "0x40a4a8",
+          "8bce",
+          "MOV",
+          "native"
+        ],
+        [
+          "0x40a4aa",
+          "8bf8",
+          "MOV",
+          "native"
+        ],
+        [
+          "0x40a4ac",
+          "ff1554438a00",
+          "CALL",
+          "stop",
+          "STORE4",
+          "",
+          "import:MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ"
+        ],
+        [
+          "0x40a4b2",
+          "8bd7",
+          "MOV",
+          "native"
+        ],
+        [
+          "0x40a4b4",
+          "8a08",
+          "MOV",
+          "native",
+          "LOAD1"
+        ],
+        [
+          "0x40a4b6",
+          "880a",
+          "MOV",
+          "native",
+          "STORE1"
+        ],
+        [
+          "0x40a4b8",
+          "83c001",
+          "ADD",
+          "native"
+        ],
+        [
+          "0x40a4bb",
+          "83c201",
+          "ADD",
+          "native"
+        ],
+        [
+          "0x40a4be",
+          "84c9",
+          "TEST",
+          "native"
+        ],
+        [
+          "0x40a4c0",
+          "75f2",
+          "JNZ",
+          "branch",
+          "0x40a4b4",
+          ""
+        ]
+      ],
+      "selector_bytes_sha256": "be2ab13dcb90e369520741805a3b7260d51065090d537fd65f6383b67ded4f3d",
+      "start": "0x40a48c"
+    },
+    {
+      "end": "0x7bfd52",
+      "graph_sha256": "7366e118cf4a123ae71e3802efde3c359bb280ba88691b844d5e7546fd90e532",
+      "id": "independent-nul-copy",
+      "owner": "0x7bfcb0",
+      "rows": [
+        [
+          "0x7bfd37",
+          "8d4e0c",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x7bfd3a",
+          "ff1554438a00",
+          "CALL",
+          "stop",
+          "STORE4",
+          "",
+          "import:MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ"
+        ],
+        [
+          "0x7bfd40",
+          "8b54240c",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x7bfd44",
+          "8a08",
+          "MOV",
+          "native",
+          "LOAD1"
+        ],
+        [
+          "0x7bfd46",
+          "880a",
+          "MOV",
+          "native",
+          "STORE1"
+        ],
+        [
+          "0x7bfd48",
+          "83c001",
+          "ADD",
+          "native"
+        ],
+        [
+          "0x7bfd4b",
+          "83c201",
+          "ADD",
+          "native"
+        ],
+        [
+          "0x7bfd4e",
+          "84c9",
+          "TEST",
+          "native"
+        ],
+        [
+          "0x7bfd50",
+          "75f2",
+          "JNZ",
+          "branch",
+          "0x7bfd44",
+          ""
+        ]
+      ],
+      "selector_bytes_sha256": "1e9d1aa0a1d9fbab8fa2daf768d10409970d96c8cc085f5ddd7cbbbb952c5893",
+      "start": "0x7bfd37"
+    },
+    {
+      "end": "0x4bde8e",
+      "graph_sha256": "4d7ff0dcb0347d7751737ecf525384caac8a3b1eadf9588f3829fdf71dc98e28",
+      "id": "other-destination-zero",
+      "owner": "0x4bdcf0",
+      "rows": [
+        [
+          "0x4bde5b",
+          "8bcd",
+          "MOV",
+          "native"
+        ],
+        [
+          "0x4bde5d",
+          "895c2424",
+          "MOV",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x4bde61",
+          "ff1544438a00",
+          "CALL",
+          "stop",
+          "STORE4",
+          "",
+          "import:MSVCP80.dll!?length@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ"
+        ],
+        [
+          "0x4bde67",
+          "89442420",
+          "MOV",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x4bde6b",
+          "3bc7",
+          "CMP",
+          "native"
+        ],
+        [
+          "0x4bde6d",
+          "8d442420",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x4bde71",
+          "7c04",
+          "JL",
+          "branch",
+          "0x4bde77",
+          ""
+        ],
+        [
+          "0x4bde73",
+          "8d44241c",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x4bde77",
+          "8b38",
+          "MOV",
+          "native",
+          "LOAD4"
+        ],
+        [
+          "0x4bde79",
+          "57",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x4bde7a",
+          "8bcd",
+          "MOV",
+          "native"
+        ],
+        [
+          "0x4bde7c",
+          "ff1554438a00",
+          "CALL",
+          "stop",
+          "STORE4",
+          "",
+          "import:MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ"
+        ],
+        [
+          "0x4bde82",
+          "50",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x4bde83",
+          "53",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x4bde84",
+          "ff15dc458a00",
+          "CALL",
+          "stop",
+          "STORE4",
+          "",
+          "import:MSVCR80.dll!strncpy"
+        ],
+        [
+          "0x4bde8a",
+          "c6041f00",
+          "MOV",
+          "native",
+          "STORE1"
+        ]
+      ],
+      "selector_bytes_sha256": "513607bceb4200fe5e91a3020a099d68d701643b98bc802cfaa3a18825068ac6",
+      "start": "0x4bde5b"
+    },
+    {
+      "end": "0x43892e",
+      "graph_sha256": "50976e6707e398fb9520bb6c3d3b5675cbc388f9d0d680ade343c7b1b0036fcb",
+      "id": "nearby-fifteen-not-at-selector",
+      "owner": "0x4381b0",
+      "rows": [
+        [
+          "0x4388fe",
+          "8d442424",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x438902",
+          "50",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x438903",
+          "8d4c2418",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x438907",
+          "51",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x438908",
+          "b98857a500",
+          "MOV",
+          "native"
+        ],
+        [
+          "0x43890d",
+          "c78424980000000f000000",
+          "MOV",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x438918",
+          "e8d3f0ffff",
+          "CALL",
+          "call",
+          "STORE4",
+          "0x4379f0",
+          ""
+        ],
+        [
+          "0x43891d",
+          "8d4c2424",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x438921",
+          "89b42490000000",
+          "MOV",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x438928",
+          "ff1538438a00",
+          "CALL",
+          "stop",
+          "STORE4",
+          "",
+          "import:MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+        ]
+      ],
+      "selector_bytes_sha256": "5c7fa9717284452bceabd429e4d88b4d5b51695689295011fb350ddbea281698",
+      "start": "0x4388fe"
+    },
+    {
+      "end": "0x403ff6",
+      "graph_sha256": "19ed48b4956be1e0e8c8de03a62f7391ec3a03050d640a6f9fffc9f4794f564c",
+      "id": "different-consumer-token",
+      "owner": "0x403f70",
+      "rows": [
+        [
+          "0x403fca",
+          "33db",
+          "XOR",
+          "native"
+        ],
+        [
+          "0x403fcc",
+          "68e06b8a00",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x403fd1",
+          "8d4c2460",
+          "LEA",
+          "native"
+        ],
+        [
+          "0x403fd5",
+          "899c2488000000",
+          "MOV",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x403fdc",
+          "ff1554438a00",
+          "CALL",
+          "stop",
+          "STORE4",
+          "",
+          "import:MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ"
+        ],
+        [
+          "0x403fe2",
+          "50",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x403fe3",
+          "ff15bc468a00",
+          "CALL",
+          "service",
+          "STORE4"
+        ],
+        [
+          "0x403fe9",
+          "8bf0",
+          "MOV",
+          "native"
+        ],
+        [
+          "0x403feb",
+          "83c408",
+          "ADD",
+          "native"
+        ],
+        [
+          "0x403fee",
+          "3bf3",
+          "CMP",
+          "native"
+        ],
+        [
+          "0x403ff0",
+          "0f8448010000",
+          "JZ",
+          "branch",
+          "0x40413e",
+          ""
+        ]
+      ],
+      "selector_bytes_sha256": "268435bdab20fac563dd0384ad79a017616188e3b90495fa8e34506fda24adf2",
+      "start": "0x403fca"
+    },
+    {
+      "end": "0x404056",
+      "graph_sha256": "5742cc64b6c0b97e2a11ac9522b980d290f76064949360e09d0bdbc08c3d28a2",
+      "id": "caller-trims-token",
+      "owner": "0x403f70",
+      "rows": [
+        [
+          "0x404040",
+          "0fbe17",
+          "MOVSX",
+          "native",
+          "LOAD1"
+        ],
+        [
+          "0x404043",
+          "52",
+          "PUSH",
+          "native",
+          "STORE4"
+        ],
+        [
+          "0x404044",
+          "ffd5",
+          "CALL",
+          "stop",
+          "STORE4",
+          "",
+          "not-near-direct-call"
+        ],
+        [
+          "0x404046",
+          "83c404",
+          "ADD",
+          "native"
+        ],
+        [
+          "0x404049",
+          "85c0",
+          "TEST",
+          "native"
+        ],
+        [
+          "0x40404b",
+          "740e",
+          "JZ",
+          "branch",
+          "0x40405b",
+          ""
+        ],
+        [
+          "0x40404d",
+          "881f",
+          "MOV",
+          "native",
+          "STORE1"
+        ],
+        [
+          "0x40404f",
+          "83ef01",
+          "SUB",
+          "native"
+        ],
+        [
+          "0x404052",
+          "3bfe",
+          "CMP",
+          "native"
+        ],
+        [
+          "0x404054",
+          "77ea",
+          "JA",
+          "branch",
+          "0x404040",
+          ""
+        ]
+      ],
+      "selector_bytes_sha256": "b7f20cd9290cf372b3d8d8d27cdc85de3f67baabbd6be5b38c8808aeb38463a6",
+      "start": "0x404040"
+    }
+  ]
+}

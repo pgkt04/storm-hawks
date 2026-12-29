@@ -1,0 +1,17 @@
+service	import	slot	abi	arg_words	pre_call_esp_delta	exact_sites	same_owner_sites	other_resolved_calls
+system_filetime	KERNEL32.dll!GetSystemTimeAsFileTime	0x8a40d4	stdcall	1	4	1	1	-
+process_id	KERNEL32.dll!GetCurrentProcessId	0x8a404c	stdcall	0	0	4	4	-
+thread_id	KERNEL32.dll!GetCurrentThreadId	0x8a408c	stdcall	0	0	10	9	REG_ABI_IAT:1,REG_FLOW_IAT:2
+tick_count	KERNEL32.dll!GetTickCount	0x8a4098	stdcall	0	0	2	2	-
+performance_counter	KERNEL32.dll!QueryPerformanceCounter	0x8a4070	stdcall	1	4	6	5	REG_ABI_IAT:6,REG_FLOW_IAT:2
+performance_frequency	KERNEL32.dll!QueryPerformanceFrequency	0x8a4074	stdcall	1	4	2	2	-
+startup_info	KERNEL32.dll!GetStartupInfoA	0x8a4060	stdcall	1	4	1	1	-
+interlocked_compare_exchange	KERNEL32.dll!InterlockedCompareExchange	0x8a4064	stdcall	3	12	1	1	-
+interlocked_exchange	KERNEL32.dll!InterlockedExchange	0x8a4068	stdcall	2	8	1	1	REG_ABI_IAT:1,REG_FLOW_IAT:1
+command_line	KERNEL32.dll!GetCommandLineA	0x8a40bc	stdcall	0	0	1	1	-
+string_length	MSVCR80.dll!strlen	-	cdecl	1	0	0	0	-
+string_compare	MSVCR80.dll!strcmp	-	cdecl	2	0	0	0	-
+string_token	MSVCR80.dll!strtok	0x8a46bc	cdecl	2	0	6	6	REG_ABI_IAT:4,REG_FLOW_IAT:2
+memory_copy	MSVCR80.dll!memcpy	0x8a460c	cdecl	3	0	0	0	DIRECT_IMPORT_STUB:267
+memory_move	MSVCR80.dll!memmove	0x8a4590	cdecl	3	0	21	21	REG_ABI_IAT:2,REG_FLOW_IAT:1
+memory_set	MSVCR80.dll!memset	0x8a4638	cdecl	3	0	0	0	DIRECT_IMPORT_STUB:422

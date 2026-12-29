@@ -1,0 +1,46 @@
+{
+  "scope": "detached-helpers-only",
+  "name": "PyModel.addMotor",
+  "caller_source": "C:/Users/z/fun/Storm-Hawks-Skyrace/runs/sho-detached-methods-913311e/sources/review.cpp",
+  "helper_source": "runs/sho-motion-helpers-913311e/sources/review.cpp",
+  "held_calls": [
+    {
+      "layer": "43",
+      "entry": "0x52d930",
+      "pc": "0x52d940",
+      "target": "0x52d150",
+      "source_line": 2981,
+      "target_line": 2656
+    },
+    {
+      "layer": "43",
+      "entry": "0x52d930",
+      "pc": "0x52d94d",
+      "target": "0x52d150",
+      "source_line": 2996,
+      "target_line": 2656
+    },
+    {
+      "layer": "44",
+      "entry": "0x52d150",
+      "pc": "0x52d1e2",
+      "target": "0x52c930",
+      "source_line": 2806,
+      "target_line": 2555
+    }
+  ],
+  "packets": {
+    "0x52c930": {
+      "native": 25,
+      "branch": 4,
+      "ret": 2,
+      "stop": 1
+    },
+    "0x52d150": {
+      "native": 49,
+      "stop": 6,
+      "branch": 7,
+      "ret": 3
+    }
+  }
+}

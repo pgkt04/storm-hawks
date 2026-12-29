@@ -1,0 +1,139 @@
+{
+  "index_sha256": "e340bc38f9365eaf7c36f22e82daf9087bb686f8992fc500b2ef3ee746ee7ab6",
+  "startup_sha256": "f3154b81b31c30ea2731714f6ec2b4a7758b4b824a2227a50ea4813d045f5c7e",
+  "owner_rows_sha256": "a4c0772bd07ce289cbcf0a6138aaa6accc70589adba17aab098b257700dd0d23",
+  "raw_sha256_encoding": "compact JSON array [va,size,mnemonic,ops] with Listing-normalized space IDs",
+  "scope": "PE entry, nine native review-root bodies, and owners of their first x87 stops; not a runtime path",
+  "conditional": "complete W3 shape passed adapter and W2 Instruction; runtime CheckedHost gates not evaluated",
+  "image_layout_sha256": "a9d47ed1f6ba3c21ff24174dc4de3de5c4b16e15c80d85da29a4422d68f882f8",
+  "absolute_m32_reads_in_initialized_post_iat_rdata": {
+    "0x8a8600": 1,
+    "0x8a89c0": 2,
+    "0x8a9490": 1,
+    "0x8a9494": 1,
+    "0x8a9498": 1,
+    "0x8a94a8": 2,
+    "0x8aa418": 1,
+    "0x8aa5b8": 1,
+    "0x8aaf0c": 1,
+    "0x8b2050": 1,
+    "0x8c64bc": 1
+  },
+  "owners": {
+    "004014b0": {
+      "roots": [
+        "winmain"
+      ],
+      "instructions": 176,
+      "x87": 0
+    },
+    "00426650": {
+      "roots": [
+        "devices"
+      ],
+      "instructions": 1010,
+      "x87": 13
+    },
+    "0042acf0": {
+      "roots": [
+        "main_loop"
+      ],
+      "instructions": 220,
+      "x87": 7
+    },
+    "0042b310": {
+      "roots": [
+        "config",
+        "config:first-x87"
+      ],
+      "instructions": 273,
+      "x87": 6
+    },
+    "0042c040": {
+      "roots": [
+        "personality"
+      ],
+      "instructions": 1087,
+      "x87": 6
+    },
+    "0042f170": {
+      "roots": [
+        "app"
+      ],
+      "instructions": 136,
+      "x87": 0
+    },
+    "0042f830": {
+      "roots": [
+        "scripts"
+      ],
+      "instructions": 322,
+      "x87": 10
+    },
+    "0047eb70": {
+      "roots": [
+        "entities"
+      ],
+      "instructions": 372,
+      "x87": 0
+    },
+    "00620fc0": {
+      "roots": [
+        "main_loop:first-x87"
+      ],
+      "instructions": 198,
+      "x87": 12
+    },
+    "00621250": {
+      "roots": [
+        "main_loop:first-x87"
+      ],
+      "instructions": 63,
+      "x87": 14
+    },
+    "00694ce9": {
+      "roots": [
+        "crt"
+      ],
+      "instructions": 136,
+      "x87": 0
+    },
+    "00694faa": {
+      "roots": [
+        "entry"
+      ],
+      "instructions": 2,
+      "x87": 0
+    }
+  },
+  "first_stop_x87": [
+    "0042b33d",
+    "006210f4",
+    "0062126a"
+  ],
+  "counts": {
+    "FADDP:conditional": 4,
+    "FCHS:rejected": 3,
+    "FCOMP:rejected": 1,
+    "FDIV:rejected": 3,
+    "FILD:rejected": 6,
+    "FLD1:conditional": 2,
+    "FLD:conditional": 17,
+    "FLDZ:conditional": 3,
+    "FMUL:rejected": 2,
+    "FNSTSW:rejected": 1,
+    "FST:conditional": 2,
+    "FSTP:conditional": 19,
+    "FSTP:rejected": 5
+  },
+  "rejections": {
+    "no W2 narrowing to non-m32": 3,
+    "no W2 recipe: FCHS": 3,
+    "no W2 recipe: FCOMP": 1,
+    "no W2 recipe: FDIV": 3,
+    "no W2 recipe: FILD": 6,
+    "no W2 recipe: FNSTSW": 1,
+    "register FMUL lacks W2 CheckedHost widen effect": 2,
+    "register store has no W2 memory-write/tag contract": 2
+  }
+}

@@ -1,0 +1,29 @@
+{
+ "status": "no-listed-hazard",
+ "approval": false,
+ "inputs": {
+  "owners": "6ad64025814a80a6416749c2a557eb5bca113faadf3cdc3f86beab4ae132e759",
+  "baseline/sites.tsv": "62738a69afb48174ea38128af439b2f31772a0d85388d504dbdc72a9817f0ff0",
+  "baseline/functions.tsv": "a9915c42c9b2bacdb3c30e15ff02f2b89e9d5bfe53bc9b3e780fd294b110dae1",
+  "baseline/services.tsv": "23acc636ef4f8bb6bd51b22aaba709acabd75e35e65f9a0a8a07921a5be6b0f9",
+  "baseline/program.cpp": "9b50df34ff73c3b18b6ec04c469e4bee49bc9b61a37bc61ea9f49eecc00faf1a",
+  "candidate/sites.tsv": "fedf8f3cef8045a2622c8871c3d7313c27651e391c0726a1d9f2fae2364e44da",
+  "candidate/functions.tsv": "b8bd8052bf6593423a54343cbca475af52ee7adb98c150590aba12b39f789d25",
+  "candidate/services.tsv": "23acc636ef4f8bb6bd51b22aaba709acabd75e35e65f9a0a8a07921a5be6b0f9",
+  "candidate/program.cpp": "05dd62bb111fa6aa98fbd91ba5e15da798344c874a91ab03d5b0ff72fc38fe2e"
+ },
+ "new_owners": 66,
+ "exposed_new_owners": [],
+ "dormant_new_owners": 66,
+ "skipped_roots": [],
+ "handlers": 23114,
+ "gated_callees": 26,
+ "rows": {
+  "newly-owned": 1235,
+  "stop:call-unowned-resume -> call:": 54,
+  "stop:out-of-body-branch -> branch:": 8,
+  "unchanged": 1421462
+ },
+ "findings": {},
+ "examples": {}
+}

@@ -1,0 +1,211 @@
+--- a/tools/lift/fp_status.hpp
++++ b/tools/lift/fp_status.hpp
+@@ -9,12 +9,16 @@
+ public:
+     enum class Rounding : u8 { nearest_even, down, up, toward_zero };
+     enum class OperandException : u8 { invalid = 1, denormal = 2, zero_divide = 4 };
++    // C3/C2/C0 encodings in their FSW positions; every one has C1=0.
++    enum class Comparison : u16 { greater = 0, less = 0x0100, equal = 0x4000, unordered = 0x4500 };
++    static constexpr u16 conditions = 0x4700;  // FSW positions of C0, C1, C2 and C3
+     static constexpr Status bad_control = static_cast<Status>(0x240);
+     static constexpr Status bad_status = static_cast<Status>(0x241);
+     static constexpr Status bad_phase = static_cast<Status>(0x242);
+     static constexpr Status pending_exception = static_cast<Status>(0x243);
+     static constexpr Status result_suppressed = static_cast<Status>(0x244);
+     static constexpr Status unsupported = static_cast<Status>(0x245);
++    static constexpr Status unknown_condition = static_cast<Status>(0x246);
+ 
+     // Canonical modern control word only: bit 6 set, bit 7 clear,
+     // reserved PC=01 rejected; legacy infinity control and high bits refused.
+@@ -28,24 +32,39 @@
+         return valid_control(cw) && (!(sw & 0x40u) || (sw & 1u)) &&
+                (sw & 0x8080u) == (unmasked(cw, sw) ? 0x8080u : 0u);
+     }
+-    [[nodiscard]] constexpr Status restore(u16 cw, u16 sw) noexcept {
++    // known names the condition bits whose value in sw is meaningful. The others
++    // are kept as backing storage only; a caller must claim knowledge explicitly.
++    [[nodiscard]] constexpr Status restore(u16 cw, u16 sw, u16 known = 0) noexcept {
+         if (active()) return bad_phase;
+         if (!valid_control(cw)) return bad_control;
+-        if (!valid_snapshot(cw, sw)) return bad_status;
+-        cw_ = cw; sw_ = sw; phase_ = Phase::idle;
++        if (!valid_snapshot(cw, sw) || (known & ~conditions)) return bad_status;
++        cw_ = cw; sw_ = sw; known_ = known; phase_ = Phase::idle;
+         return Status::ok;
+     }
+     // Replace controls in an idle ledger; not an emulation of FLDCW's wait.
++    // A control load leaves all four condition bits undefined.
+     [[nodiscard]] constexpr Status set_control(u16 cw) noexcept {
+         if (phase_ != Phase::idle) return bad_phase;
+         if (!valid_control(cw)) return bad_control;
+-        cw_ = cw; sw_ = summarize(sw_);
++        cw_ = cw; sw_ = summarize(sw_); known_ = 0;
+         return Status::ok;
+     }
+     constexpr bool initialized() const noexcept { return phase_ != Phase::empty; }
+     constexpr bool active() const noexcept { return initialized() && phase_ != Phase::idle; }
+     constexpr u16 control() const noexcept { return cw_; }
++    // Raw backing word. Only the condition bits in known_conditions() have a value.
+     constexpr u16 status() const noexcept { return sw_; }
++    constexpr u16 known_conditions() const noexcept { return known_; }
++    constexpr void forget_conditions() noexcept { (active() ? staged_known_ : known_) = 0; }
++    // FNSTSW: the whole word or nothing. Pending exceptions do not block it.
++    // The condition bits are undefined afterwards, whatever the backing holds.
++    [[nodiscard]] constexpr Status transfer_status(u16& word) noexcept {
++        if (phase_ != Phase::idle) return bad_phase;
++        if (known_ != conditions) return unknown_condition;
++        word = sw_;
++        known_ = 0;
++        return Status::ok;
++    }
+     constexpr u8 masks() const noexcept { return static_cast<u8>(cw_ & 63u); }
+     constexpr u8 sticky() const noexcept { return static_cast<u8>(sw_ & 63u); }
+     constexpr u8 pending() const noexcept { return unmasked(cw_, sw_); }
+@@ -57,13 +76,14 @@
+     [[nodiscard]] constexpr Status begin() noexcept {
+         if (phase_ != Phase::idle) return bad_phase;
+         if (pending()) return pending_exception;
+-        staged_ = sw_; result_reported_ = false; phase_ = Phase::open;
++        // An instruction defines only the condition bits its admission names.
++        staged_ = sw_; staged_known_ = 0; result_reported_ = false; phase_ = Phase::open;
+         return Status::ok;
+     }
+     constexpr void abort() noexcept { if (active()) phase_ = Phase::idle; }
+     [[nodiscard]] constexpr Status commit() noexcept {
+         if (phase_ != Phase::open) return bad_phase;
+-        sw_ = staged_; phase_ = Phase::idle;
++        sw_ = staged_; known_ = staged_known_; phase_ = Phase::idle;
+         return Status::ok;
+     }
+     // The stack owns the decision; this only reflects its independently checked
+@@ -78,7 +98,7 @@
+     // Ordinary Host::x87_abort instead discards all staged reports.
+     [[nodiscard]] constexpr Status commit_fault() noexcept {
+         if (phase_ != Phase::fault) return bad_phase;
+-        sw_ = staged_; phase_ = Phase::idle;
++        sw_ = staged_; known_ = staged_known_; phase_ = Phase::idle;
+         return Status::ok;
+     }
+     // The caller has identified one priority-resolved, non-stack, pre-result
+@@ -99,6 +119,7 @@
+         if (result_reported_ || !(masks() & 32u)) return qualify(false);
+         result_reported_ = true;
+         staged_ = static_cast<u16>((staged_ & ~0x0200u) | 32u | (c1 ? 0x0200u : 0u));
++        staged_known_ = 0x0200u;
+         return Status::ok;
+     }
+ 
+@@ -108,6 +129,26 @@
+         if (result_reported_) return qualify(false);
+         result_reported_ = true;
+         staged_ = static_cast<u16>(staged_ & ~0x0200u);
++        staged_known_ = 0x0200u;
++        return Status::ok;
++    }
++    // Result of a comparison that reports in C3/C2/C0 and clears C1. Operand
++    // exceptions are the caller's to admit first; none is inferred from unordered.
++    [[nodiscard]] constexpr Status admit_comparison(Comparison result) noexcept {
++        if (phase_ != Phase::open) return bad_phase;
++        const auto bits = static_cast<u16>(result);
++        if (result_reported_ || (bits && bits != 0x0100u && bits != 0x4000u && bits != 0x4500u))
++            return qualify(false);
++        result_reported_ = true;
++        staged_ = static_cast<u16>((staged_ & ~conditions) | bits);
++        staged_known_ = conditions;
++        return Status::ok;
++    }
++    // A comparison that reports in EFLAGS clears C1 and does not affect C0, C2
++    // or C3: neither their backing nor whether they are known.
++    [[nodiscard]] constexpr Status admit_flags_comparison() noexcept {
++        if (const auto s = admit_exact_result(); s != Status::ok) return s;
++        staged_known_ = static_cast<u16>(known_ | 0x0200u);
+         return Status::ok;
+     }
+     // Bridge for fp_{add,mul}_rne(..., scratch, inexact, incremented).
+@@ -166,6 +207,7 @@
+     Phase phase_ = Phase::empty;
+     bool result_reported_ = false;
+     u16 cw_ = 0, sw_ = 0, staged_ = 0;
++    u16 known_ = 0, staged_known_ = 0;  // subsets of conditions
+     constexpr u16 summarize(u16 sw) const noexcept {
+         return static_cast<u16>((sw & ~0x8080u) | (unmasked(cw_, sw) ? 0x8080u : 0u));
+     }
+--- a/tools/lift/whole/x87_unit.hpp
++++ b/tools/lift/whole/x87_unit.hpp
+@@ -29,10 +29,11 @@
+         u8 occupied{};       // physical abridged tags; physical[(TOP+i)&7] is ST(i).
+         u32 fip{};
+         std::array<pcode::F80, 8> physical{};  // Includes the contents of empty lanes.
++        u16 known{};         // Condition bits of sw that have a value (FSW positions).
+     };
+ 
+     [[nodiscard]] Status restore(const Image& image) noexcept {
+-        if (const auto s = fp_.restore(image.cw, image.sw); s != Status::ok) return s;
++        if (const auto s = fp_.restore(image.cw, image.sw, image.known); s != Status::ok) return s;
+         physical_ = image.physical;
+         occupied_ = image.occupied;
+         fip_ = image.fip;
+@@ -54,8 +55,10 @@
+     [[nodiscard]] bool initialized() const noexcept { return fp_.initialized(); }
+     // An uninitialized unit's storage is not an initialized guest snapshot.
+     [[nodiscard]] Image snapshot() const noexcept {
+-        return {fp_.control(), fp_.status(), occupied_, fip_, physical_};
++        return {fp_.control(), fp_.status(), occupied_, fip_, physical_, fp_.known_conditions()};
+     }
++    // For effects outside this unit that do not promise to keep C0..C3.
++    void forget_conditions() noexcept { fp_.forget_conditions(); }
+     [[nodiscard]] std::optional<Site> fip_site() const noexcept { return fip_site_; }
+     [[nodiscard]] std::optional<Site> last_fault_site() const noexcept { return fault_site_; }
+ 
+@@ -148,8 +151,8 @@
+         [[nodiscard]] Status fstp_m64(Insn insn, u16 fip, u16 cvt, u16 mem, u32 ea) noexcept {
+             return store<pcode::F64, true>(insn, fip, cvt, mem, ea);
+         }
+-        // Control transfers neither touch the stack nor advance FIP. Preserve
+-        // condition-code backing bits; these forms grant no status-word read.
++        // Control transfers neither touch the stack nor advance FIP. They keep
++        // the condition-code backing bits but leave all four undefined.
+         [[nodiscard]] Status fldcw_m16(Insn insn, u16 mem, u32 ea) noexcept {
+             auto& fp = unit_.fp_;
+             const Site where = insn.at(Site::whole_instruction);
+@@ -163,12 +166,20 @@
+             return Status::ok;
+         }
+         [[nodiscard]] Status fnstcw_m16(Insn insn, u16 mem, u32 ea) noexcept {
+-            const auto& fp = unit_.fp_;
++            auto& fp = unit_.fp_;
+             if (!fp.initialized() || fp.active())
+                 return refuse(insn.at(Site::whole_instruction), Ledger::bad_phase);
+             // Nonwaiting: pending exceptions neither block nor clear on store.
+             if (auto s = ram_.store(insn.at(mem), ea, fp.control()); s != Status::ok)
+                 return refuse(insn.at(mem), s);
++            fp.forget_conditions();
++            return Status::ok;
++        }
++        // Nonwaiting, no stack or FIP effect. word is untouched on refusal;
++        // the caller writes AX only after Status::ok.
++        [[nodiscard]] Status fnstsw(Insn insn, u16& word) noexcept {
++            if (auto s = unit_.fp_.transfer_status(word); s != Status::ok)
++                return refuse(insn.at(Site::whole_instruction), s);
+             return Status::ok;
+         }
+ 
+@@ -249,6 +260,8 @@
+             // No rounding in any admitted register form. C1=0 on success;
+             // leave the other condition-code backing bits and sticky flags alone.
+             if (auto s = next.admit_exact_result(); s != Status::ok) return refuse(where, s);
++            // The C1 value after a successful FXCH is not relied upon.
++            if (op == RegOp::exchange) next.forget_conditions();
+             if (auto s = next.commit_with_top(t, after); s != Status::ok) return refuse(where, s);
+ 
+             switch (op) {
+--- a/tools/lift/whole/service.cpp
++++ b/tools/lift/whole/service.cpp
+@@ -124,6 +124,7 @@
+     for (const unsigned off : {512u, 514u, 516u, 518u, 519u, 523u}) step.invalidate(off);
+     step.retire();
+     m.xmm = {};
++    m.x87.forget_conditions();  // an external call does not preserve C0..C3
+ }
+ }  // namespace
+ 

@@ -1,0 +1,146 @@
+{
+  "c_slots_va": "0x8a68d4",
+  "c_table": [
+    "0x0",
+    "0x694ec8",
+    "0x6958aa"
+  ],
+  "closure_bytes": 561,
+  "data_import": {
+    "0x8a4528": "MSVCR80.dll!_adjust_fdiv"
+  },
+  "edges": {
+    "conditional": 15,
+    "direct": 9,
+    "iat_call": 6,
+    "iat_jump": 2,
+    "jump": 4,
+    "register_eax": 1,
+    "return": 9
+  },
+  "header_reads": [
+    {
+      "site": "0x694ec8",
+      "va": "0x400000",
+      "value": "0x5a4d",
+      "width": 2
+    },
+    {
+      "site": "0x694ed7",
+      "va": "0x40003c",
+      "value": "0x108",
+      "width": 4
+    },
+    {
+      "site": "0x694edc",
+      "va": "0x400108",
+      "value": "0x4550",
+      "width": 4
+    },
+    {
+      "site": "0x694ee8",
+      "va": "0x400120",
+      "value": "0x10b",
+      "width": 2
+    },
+    {
+      "site": "0x694f12",
+      "va": "0x40017c",
+      "value": "0x10",
+      "width": 4
+    },
+    {
+      "site": "0x694f1d",
+      "va": "0x4001f0",
+      "value": "0x0",
+      "width": 4
+    }
+  ],
+  "indirect_excluding_ret": 9,
+  "missing_bytes": 92,
+  "missing_entries": 5,
+  "missing_instructions": 39,
+  "no_header_page_in_w5": true,
+  "noreturn_thunks": [
+    "0x6958d0"
+  ],
+  "overlap_bytes": 0,
+  "pinned_inputs": {
+    "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "runs/sho-bringup-913311e/export/functions.tsv": "e802a8a0960dc9f8bfb683ed6e2d5f61decf08660b5b3050b47f6c4fd9d1222e",
+    "runs/sho-bringup-913311e/export/repair.json": "c3dfc73b4bf9efe76b41b4dc0250518b4ab4319707e25a29071f6962a2caab08",
+    "runs/sho-bringup-913311e/generated/gaps.tsv": "4cee3abf2cd6d095b24495c8e6f0c64db062b3b9dfb2fe1f80b746775c5d96b9",
+    "runs/sho-bringup-913311e/generated/image_data.json": "a9d47ed1f6ba3c21ff24174dc4de3de5c4b16e15c80d85da29a4422d68f882f8",
+    "runs/sho-bringup-913311e/generated/sites.tsv": "8d2b4eac64d5c39018acab053120ce5ec38c52b862f3644f55f682311d986b98"
+  },
+  "register_indirect_excluding_ret": 1,
+  "roots": {
+    "0x694ec8": {
+      "candidates": [
+        "0x6955fe",
+        "0x69573a",
+        "0x695763",
+        "0x6958d0",
+        "0x6958d6"
+      ],
+      "edges": {
+        "conditional": 12,
+        "direct": 5,
+        "iat_call": 6,
+        "iat_jump": 2,
+        "jump": 2,
+        "register_eax": 1,
+        "return": 4
+      },
+      "entries": [
+        "0x694ec8",
+        "0x6955fe",
+        "0x69573a",
+        "0x695763",
+        "0x6958d0",
+        "0x6958d6"
+      ]
+    },
+    "0x6958aa": {
+      "candidates": [],
+      "edges": {
+        "conditional": 3,
+        "direct": 4,
+        "jump": 2,
+        "return": 5
+      },
+      "entries": [
+        "0x69557c",
+        "0x6955c1",
+        "0x6957fa",
+        "0x69584a",
+        "0x6958aa"
+      ]
+    }
+  },
+  "scope_refs_not_direct": [
+    "0x695817",
+    "0x695833"
+  ],
+  "scope_table": "0x9ef140",
+  "w5_owners": 6,
+  "w5_sites": 147,
+  "w5_stops": {
+    "0x694f2f": "import:MSVCR80.dll!__set_app_type",
+    "0x694f37": "import:MSVCR80.dll!_encode_pointer",
+    "0x694f49": "import:MSVCR80.dll!__p__fmode",
+    "0x694f57": "import:MSVCR80.dll!__p__commode",
+    "0x694f65": "import-value:MSVCR80.dll!_adjust_fdiv",
+    "0x694f71": "call-unresolved-entry",
+    "0x694f76": "call-unresolved-entry",
+    "0x694f89": "import:MSVCR80.dll!__setusermatherr",
+    "0x694f90": "call-unresolved-entry",
+    "0x694fa0": "import:MSVCR80.dll!_configthreadlocale",
+    "0x69585d": "instruction:PUSHFD",
+    "0x695867": "instruction:POPFD",
+    "0x695868": "instruction:PUSHFD",
+    "0x69586f": "instruction:POPFD",
+    "0x695872": "instruction:CPUID",
+    "0x695885": "instruction:CPUID"
+  }
+}

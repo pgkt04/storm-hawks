@@ -1,0 +1,55 @@
+{
+  "scope": "detached-source-only",
+  "name": "Physics.teleport",
+  "source": "runs/sho-detached-methods-913311e/sources/review.cpp",
+  "packets": {
+    "0x431f50": {
+      "role": "method",
+      "line": 56,
+      "end": "0x43202c",
+      "kinds": {
+        "native": 64,
+        "branch": 6,
+        "stop": 7,
+        "ret": 3
+      },
+      "stops": [
+        {
+          "pc": "0x431f6a",
+          "target": "0x6dfe20",
+          "reason": "call-unowned-resume"
+        },
+        {
+          "pc": "0x431f8d",
+          "target": "0x6dfe60",
+          "reason": "call-unowned-resume"
+        },
+        {
+          "pc": "0x431f96",
+          "target": "0x6578b0",
+          "reason": "call-unowned-resume"
+        },
+        {
+          "pc": "0x431fd1",
+          "target": "0x6dfe60",
+          "reason": "call-unowned-resume"
+        },
+        {
+          "pc": "0x431fda",
+          "target": "0x6578b0",
+          "reason": "call-unowned-resume"
+        },
+        {
+          "pc": "0x431ff2",
+          "target": "0x4314f0",
+          "reason": "call-unresolved-entry"
+        },
+        {
+          "pc": "0x43201d",
+          "target": "0x656d60",
+          "reason": "call-unowned-resume"
+        }
+      ]
+    }
+  }
+}

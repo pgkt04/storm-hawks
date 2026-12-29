@@ -1,0 +1,320 @@
+--- a/tests/test_register_bindings.py
++++ b/tests/test_register_bindings.py
+@@ -220,4 +220,7 @@
+     # runtime side
+     'slot switch extended': ('runtime', edit('headers', 'whole/text_calls.hpp', 'default:', 'case 0x008a46b0: return Service::string_token;\n default:')),
++    'unchecked App bind': ('runtime', edit('headers', 'whole/text_calls.hpp', 'check_app_strchr_bind(m, pc);', '(void)pc;')),
++    'any App PC': ('runtime', edit('headers', 'whole/service.cpp', ' && pc == 0x623e4f', '')),
++    'bypassed App frame': ('runtime', edit('headers', 'whole/service.cpp', 'app_strchr(m, frame);', 'frame.set_result(0);')),
+     'definition check removed': ('runtime', edit('headers', 'whole/service.cpp', '||\n        !step.holds_import(def)', '')),
+     'owner crossing allowed': ('runtime', edit('headers', 'whole/program.cpp', 'block.owner != sealed', 'false')),
+@@ -255,4 +258,44 @@
+         self.assertIsNone(C.check(e)['linked'])
+ 
++    def test_app_pair_is_not_slot_authority(self):
++        e = fixture()
++        e.imports[C.APP_SLOT] = C.APP_NAME
++        load = '0x623e3e\tbind\t0x623e00\t0x623e3e\t0x8a46b0\t12\tMSVCR80.dll!strchr\t6\t8b1db0468a00\n'
++        call = '0x623e4f\tinvoke\t0x623e00\t0x623e3e\t0x8a46b0\t12\tMSVCR80.dll!strchr\t2\tffd3\n'
++        e.image.update({C.APP_LOAD: bytes.fromhex('8b1db0468a00'), C.APP_USE: b'\xff\xd3', 0x623f00: b'\xff\xd3'})
++        e.grants += load + call
++        self.assertEqual(set(C.table(e)) - e.rows.keys(), {C.APP_LOAD, C.APP_USE})
++        e.grants += call.replace('0x623e4f', '0x623f00')
++        with self.assertRaisesRegex(C.Reject, 'unreviewed strchr'):
++            C.table(e)
++
++    def test_direct_app_call_cannot_become_a_service(self):
++        e = fixture()
++        va = OUTSIDE
++        old = f'{va:#x}\t6\t1\t{va:#x}\tMOV\tstop\t\tnot-reviewed'
++        self.assertIn(old, e.sites)
++        e.sites = e.sites.replace(old, f'{va:#x}\t6\t4\t{va:#x}\tCALL\tservice\t\t')
++        e.image[va] = bytes.fromhex('ff15b0468a00')
++        with self.assertRaisesRegex(C.Reject, 'direct strchr'):
++            C.check(e)
++
++    def test_app_spills_cannot_replace_arguments(self):
++        # Synthetic stack-tuples only; validate structure, never apply an operation.
++        esp, ram = C.ESP, C.RAM
++        addr, val = ['unique', 30208, 4], ['unique', 41728, 4]
++        def spill(offset, source):
++            return 4, 'MOV', [['INT_ADD', addr, [['const', offset, 4], esp]], ['COPY', val, [['register', source, 4]]],
++                              ['STORE', None, [ram, addr, val]]]
++        def push(n, source):
++            return n, 'PUSH', [['COPY', val, [source]], ['INT_SUB', esp, [esp, C.FOUR]], ['STORE', None, [ram, esp, val]]]
++        row = C.Row(C.APP_USE, 'invoke', C.APP_OWNER, C.APP_LOAD, C.APP_SLOT, 12, C.APP_NAME, 2, 'ffd3')
++        code = {0x623e44: push(2, ['const', 47, 4]), 0x623e46: push(1, ['register', 20, 4]),
++                0x623e47: spill(44, 28), 0x623e4b: spill(32, 0)}
++        preds = {pc + size: {pc} for pc, (size, _, _) in code.items()}
++        self.assertEqual(C.arguments(row, code, preds, set(), 2), ['0x623e46', '0x623e44'])
++        for offset, source in [(4, 0), (32, 12), (0xfffffffc, 0)]:
++            code[0x623e4b] = spill(offset, source)
++            with self.subTest(offset=offset, source=source), self.assertRaisesRegex(C.Reject, 'unreviewed spill'):
++                C.arguments(row, code, preds, set(), 2)
+     def test_argument_setup_order_is_free(self):
+         e = fixture()
+--- a/tools/lift/CMakeLists.txt
++++ b/tools/lift/CMakeLists.txt
+@@ -34,5 +34,5 @@
+                  AnonMutex StreamGuard StreamReview FileFrame LdivBody FlagInspect ConditionWords
+                  ExtendedHost ExtendedReview ControlGuard CompareX87 StatusWord FloatConvert IntegerRotate DoubleShift
+-                 HeapEnds LifetimeProof GprAudit VolatileGpr)
++                 HeapEnds LifetimeProof GprAudit VolatileGpr AppStrchr)
+         if(case STREQUAL "GprSse")
+             set(group integer)
+@@ -48,5 +48,5 @@
+     target_sources(test_FrameIntegration PRIVATE whole/program.cpp)
+     target_sources(test_PathMirror PRIVATE whole/service.cpp whole/loader.cpp whole/program.cpp)
+-    foreach(case PrecisionHostCall Allocation PathScope PathRules LdivBody)
++    foreach(case PrecisionHostCall Allocation PathScope PathRules LdivBody AppStrchr)
+         target_sources(test_${case} PRIVATE whole/service.cpp)
+     endforeach()
+--- a/tools/lift/whole/check_local_services.py
++++ b/tools/lift/whole/check_local_services.py
+@@ -210,4 +210,6 @@
+             shape[name] = int(words), cdecl == 'true', returns == 'true'
+     required = ABI | {k: v for k, v in OPTIONAL.items() if k in names}
++    if 'string_search' in names:  # sealed-register use only, never a generic FF15 manifest/slot
++        required['string_search'] = CRT, 'strchr', 2, True, True
+     if PATH_ABI.keys() & set(names):
+         required.update(PATH_ABI)
+--- a/tools/lift/whole/check_seals.py
++++ b/tools/lift/whole/check_seals.py
+@@ -2,5 +2,5 @@
+ 
+ Static data check, Python 3.12 standard library only; it imports, compiles and runs none of its inputs.
+-The six reviewed rows are re-derived from client bytes and listing P-Code, then compared with
++The reviewed rows are re-derived from client bytes and listing P-Code, then compared with
+ sites.tsv, the emitted C++ statements, the runtime guards and, unless --source-only, the linked image.
+ """
+@@ -24,7 +24,12 @@
+ POLICY = '9b0cd8fb2deb2e2ca2c9b75de64826c1306bded8fe12b07887fd9a8df99711dc'
+ GRANTS = 'f6f424a0fd259d54928d6966b61d792d5e57944814e31818f8ebac72dae1c5cb'
++WINDOW_GRANTS = '0248174e09b6efc488ee1da0fdde7c4aff9d6b7cd415d00e30f9d0cdb972bf55'
++WINDOW_PATH = 'runs/sho-window-contracts-913311e/output/CharFlow/grants.tsv'
++APP_NAME = 'MSVCR80.dll!strchr'
++APP_OWNER, APP_LOAD, APP_USE, APP_SLOT = 0x623e00, 0x623e3e, 0x623e4f, 0x8a46b0
+ GRANT_FIELDS = 'pc\trole\towner\tload\tslot\treg_offset\timport\tsize\tbytes'
+ SITES = 'va\tsize\tops\towner\tmnemonic\tkind\ttarget\treason'
+-CDECL = {'MSVCR80.dll!strtok': ('string_token', 2), 'MSVCR80.dll!memmove': ('memory_move', 3)}
++CDECL = {'MSVCR80.dll!strtok': ('string_token', 2), 'MSVCR80.dll!memmove': ('memory_move', 3),
++         APP_NAME: ('string_search', 2)}
+ NONVOLATILE = {12, 20, 24, 28}
+ ESP, FOUR, RAM = ['register', 16, 4], ['const', 4, 4], ['space', 'ram', 0]
+@@ -34,12 +39,13 @@
+ SOURCE = re.compile(r'  "\$\{CMAKE_CURRENT_LIST_DIR\}/([\w/.]+)"')
+ TOKENS = re.compile(r'\btext_calls\b|\bImportDefinition\b|\bretire_import\b|\bholds_import\b|\b(?:clears_)?opaque\b|'
+-                    r'\bapproved_service\b|\b(?:bind|invoke)\s*\(')
++                    r'\b(?:approved_service|app_strchr|bounded_strchr|string_search|check_app_strchr_bind)\b|\b(?:bind|invoke)\s*\(')
+ INCLUDE = '#include "text_calls.hpp"\n'
+ 
+ # Comment- and whitespace-insensitive text of the reviewed runtime side. Each fragment occurs once.
+ TEXT_CALLS = '''#pragma once
+-#include "service.hpp"
++#include "app_strchr.hpp"
+ namespace whole::text_calls {
+ using Definition = pcode::integer::ImportDefinition;
++inline constexpr Definition slash{0x623e00, 0x623e3e, 0x8a46b0, 12};
+ struct Use { Definition definition; u32 call_pc; };
+ inline Service approved_service(u32 slot, u32 pc) {
+@@ -53,5 +59,6 @@
+     if (!owner || owner != def.owner || pc != def.load_pc)
+         throw Blocked{pc, "MOV", "mismatched string import definition"};
+-    (void)approved_service(def.slot, pc);
++    if (def == slash) check_app_strchr_bind(m, pc);
++    else (void)approved_service(def.slot, pc);
+     Step step(m, pc, 6);
+     step.retire_import(def);
+@@ -67,6 +74,9 @@
+         !step.holds_import(def))
+         throw Blocked{pc, "CALL", "missing or mismatched string import definition"};
+-    local_call_body(m, step, {pc, length, Site::whole_instruction}, approved_service(def.slot, pc));
+-}'''],
++    const auto service = def == slash && pc == 0x623e4f ? Service::string_search : approved_service(def.slot, pc);
++    local_call_body(m, step, {pc, length, Site::whole_instruction}, service);
++}''', '''case Service::string_search:
++        app_strchr(m, frame);
++        break;'''],
+     'whole/program.cpp': ['''if (const auto sealed = machine.opaque_owner(); sealed && block.owner != sealed)
+         return stop(request.pc, "dispatch", "opaque register crossed its defining owner");
+@@ -235,7 +245,12 @@
+             need(home and home.role == 'bind' and (home.owner, home.slot, home.reg, home.name) ==
+                  (row.owner, row.slot, row.reg, row.name), 'grant', f'{row.pc:#x} has no matching definition')
+-    need(Counter(r.role for r in rows.values()) == {'bind': 2, 'invoke': 4} and
++    window = [r for r in rows.values() if r.name == APP_NAME]
++    if window:
++        need({(r.pc, r.role, r.owner, r.load, r.slot, r.reg) for r in window} ==
++             {(APP_LOAD, 'bind', APP_OWNER, APP_LOAD, APP_SLOT, 12), (APP_USE, 'invoke', APP_OWNER, APP_LOAD, APP_SLOT, 12)},
++             'grant', 'unreviewed strchr binding or use')
++    need(Counter(r.role for r in rows.values() if r.name != APP_NAME) == {'bind': 2, 'invoke': 4} and
+          {r.load for r in rows.values() if r.role == 'invoke'} == {r.pc for r in rows.values() if r.role == 'bind'},
+-         'grant', 'not two definitions with four uses')
++         'grant', 'unexpected definition/use set')
+     return rows
+ 
+@@ -257,4 +272,7 @@
+     local = {owner: {} for owner in owners}
+     interior = [(a, b, owner) for owner in owners for a, b in bodies[owner][1]]
++    # Both arms, the loop and its kill, and the sole permitted parent. Pin the
++    # generated kinds as well as operands: a stopped constructor is not a return.
++    window = hashlib.sha256() if APP_USE in rows else None
+     end = 0
+     for line in lines[1:]:
+@@ -263,4 +281,6 @@
+         need(va >= end, 'sites', f'{address} overlaps or repeats')
+         end = va + size
++        if window is not None and (APP_OWNER <= va <= 0x623f11 or 0x88f100 <= va <= 0x88f124):
++            window.update((line + '\n').encode('ascii'))
+         kinds[kind] += 1
+         home = int(owner, 16) if owner else 0
+@@ -282,4 +302,7 @@
+         if form == 'CALL' and size == 2:
+             need(kind == 'stop' and reason, 'new-authority', f'register or short memory call {address} is {kind}')
++        elif form == 'CALL' and size == 6 and kind != 'stop':
++            need(e.code(va, size) != b'\xff\x15' + struct.pack('<I', APP_SLOT), 'new-authority',
++                 f'direct strchr call {address} is {kind}')
+         elif form == 'MOV' and size in (5, 6) and kind != 'stop':
+             raw = e.code(va, size)
+@@ -288,4 +311,7 @@
+                 raise Reject('new-authority', f'string slot load {address} is {kind}')
+     need(seen.keys() == rows.keys(), 'site-row', f'missing {[hex(v) for v in sorted(rows.keys() - seen.keys())]}')
++    if window is not None:
++        need(window.hexdigest() == 'c12c55ec503ca0ab56065437e30d9d43316836a5fd87d12be0c37c145fc97206',
++             'app-window', 'caller or live interval differs from its reviewed kinds/targets/stops')
+     need({k: v for k, v in e.kinds.items() if v} == dict(kinds), 'kinds', 'program.json kind totals differ from sites.tsv')
+     services = e.services.splitlines()
+@@ -348,4 +374,14 @@
+                         todo.append(prev)
+             need(reached, 'flow', f'{row.pc:#x} never sees its load')
++            if row.name == APP_NAME:
++                # The checked tuple selects just this caller. The hash includes
++                # each instruction boundary, opcode and every typed input/output.
++                serial = lambda seq: digest(json.dumps(seq, separators=(',', ':')).encode('ascii'))
++                parent = bodies.get(0x88f100)
++                need(parent == (False, [(0x88f100, 0x88f124)]) and spans == [(APP_OWNER, 0x624124)] and
++                     serial(e.listing(parent[1])) == '78383b7174993ce489ca38b936f092a8f91dc7b07292b7078bc0a0aafa2e29ae' and
++                     serial([[p, *v] for p, v in sorted(code.items())]) == '2eb83c91afb8da15eb4dd257d76dff4c7f6d9c74e6ed95fb0cc8acde861763aa' and
++                     e.code(0x8a86a8, 11) == b'Device/App\0' and e.code(0x623f00, 2) == b'\xff\xd3' and
++                     e.code(0x623f11, 2) == b'\x33\xdb', 'app-flow', 'wrong register, caller, literal, loop or kill')
+             count = CDECL[row.name][1]
+             proof[hex(row.pc)] = {'path_instructions': len(seen), 'arguments': arguments(row, code, preds, entries, count),
+@@ -365,4 +401,11 @@
+                  ops[2] == ['STORE', None, [RAM, ESP, ops[0][1]]] and ops[0][1][2] == 4, 'arguments', f'push at {prev:#x}')
+             found.append(hex(prev))
++        elif row.name == APP_NAME and row.pc == APP_USE and prev in (0x623e47, 0x623e4b):
++            # Only these exact disjoint dword spills, after both pushes.
++            offset, reg = (0x2c, 28) if prev == 0x623e47 else (0x20, 0)
++            addr, value = ['unique', 30208, 4], ['unique', 41728, 4]
++            need(not found and (size, form) == (4, 'MOV') and ops == [
++                ['INT_ADD', addr, [['const', offset, 4], ESP]], ['COPY', value, [['register', reg, 4]]],
++                ['STORE', None, [RAM, addr, value]]], 'arguments', f'unreviewed spill at {prev:#x}')
+         else:
+             need(not any(overlaps(out, 16) or op == 'STORE' or (out and out[0] == 'ram') for op, out, _ in ops),
+@@ -442,5 +485,12 @@
+     need(squeeze(header) == squeeze(TEXT_CALLS), 'runtime', 'text_calls.hpp differs from the reviewed interface')
+     have = {int(slot, 16): service for slot, service in re.findall(r'case (0x\w+): return Service::(\w+);', header)}
+-    need(have == {r.slot: CDECL[r.name][0] for r in rows.values()}, 'runtime', 'slot switch differs from the client imports')
++    need(have == {r.slot: CDECL[r.name][0] for r in rows.values() if r.name != APP_NAME},
++         'runtime', 'slot switch differs from the client imports')
++    if APP_USE in rows:
++        for path, expected in {
++            'whole/app_strchr.hpp': '74c568640838dfc22daf3ff79946f2ffa50cb9faa656f2a2dbab17825b52fa78',
++            'whole/bounded_strchr.hpp': 'dad9d70aae4762d850c8459058c00a019de2d2ef9f8c92da1670e336ccc21630',
++        }.items():
++            need(digest(e.runtime(path).encode('utf-8')) == expected, 'runtime', f'changed string contract: {path}')
+     for path, fragments in GUARDS.items():
+         text = e.runtime(path)
+@@ -455,5 +505,5 @@
+ 
+ def linked(e, rows, where):
+-    """Decode the six calls from Clang -O0 Win64 code. Any other argument sequence is refused."""
++    """Decode every bind/invoke from Clang -O0 Win64 code. Any other argument sequence is refused."""
+     start, text, linkmap = e.linked
+ 
+@@ -564,4 +614,7 @@
+     ours = [v for k, v in compiler.items() if k.endswith('output/StringSlots/grants.tsv')]
+     need(ours == [digest(grants)], 'receipt', 'generator did not read the reviewed grants')
++    need(compiler.get(WINDOW_PATH) == WINDOW_GRANTS, 'receipt', 'generator did not read the reviewed App grants')
++    need(compiler.get('tools/lift/whole/strchr_flow.py') == digest((lift / 'whole/strchr_flow.py').read_bytes()),
++         'receipt', 'App flow recognizer differs from generated.json')
+     tool = [v for k, v in compiler.items() if k.endswith('tools/lift/whole/import_flow.py')]
+     need(tool == [digest((lift / 'whole/import_flow.py').read_bytes())], 'receipt', 'import_flow.py changed since generation')
+@@ -579,4 +632,5 @@
+     cli.add_argument('--evidence', type=Path, required=True, help='reviewed method root with export/')
+     cli.add_argument('--grants', type=Path, required=True)
++    cli.add_argument('--window-grants', type=Path, required=True, help='separately pinned App register grants')
+     where = cli.add_mutually_exclusive_group(required=True)
+     where.add_argument('--build', type=Path, help='build directory with skyrace-offline.exe and .map')
+@@ -586,5 +640,9 @@
+         image = PE(pinned(a.client, CLIENT))
+         grants = pinned(a.grants, GRANTS)
++        window = pinned(a.window_grants, WINDOW_GRANTS)
+         files = receipt(a.generated, grants, a.lift)
++        heading, extra = window.decode('ascii').split('\n', 1)
++        need(heading == GRANT_FIELDS and grants.endswith(b'\n'), 'grant', 'incompatible App grant table')
++        combined = grants.decode('ascii') + extra
+ 
+         def generated(rel):
+@@ -603,5 +661,5 @@
+             built = *PE(exe).text(), (a.build / 'skyrace-offline.map').read_text(encoding='utf-8')
+         report = check(Evidence(
+-            code=lambda va, size: image.raw(va - image.base, size), imports=image.imports(), grants=grants.decode('ascii'),
++            code=lambda va, size: image.raw(va - image.base, size), imports=image.imports(), grants=combined,
+             functions=pinned(a.evidence / 'export/functions.tsv', FUNCTIONS).decode('utf-8'),
+             listing=lambda spans: listing(source, spans), denied=denied, sites=generated('sites.tsv'), services=generated('services.tsv'),
+--- a/tools/lift/whole/service.cpp
++++ b/tools/lift/whole/service.cpp
+@@ -34,4 +34,5 @@
+     case Service::interlocked_compare_exchange: return {3, false, true};
+     case Service::interlocked_exchange: return {2, false, true};
++    case Service::string_search:
+     case Service::string_token: return {2, true, true};
+     case Service::long_divide: return {2, true, true, true};
+@@ -84,4 +85,7 @@
+     case Service::interlocked_exchange:
+         atomic_service(frame, service);
++        break;
++    case Service::string_search:
++        app_strchr(m, frame);
+         break;
+     case Service::memory_copy:
+@@ -152,5 +156,6 @@
+         !step.holds_import(def))
+         throw Blocked{pc, "CALL", "missing or mismatched string import definition"};
+-    local_call_body(m, step, {pc, length, Site::whole_instruction}, approved_service(def.slot, pc));
++    const auto service = def == slash && pc == 0x623e4f ? Service::string_search : approved_service(def.slot, pc);
++    local_call_body(m, step, {pc, length, Site::whole_instruction}, service);
+ }
+ 
+--- a/tools/lift/whole/service.hpp
++++ b/tools/lift/whole/service.hpp
+@@ -13,5 +13,5 @@
+     lead_byte, set_app, get_fmode, get_commode, control_precision, module_file_name,
+     allocate_new, allocate_array, canonicalize_path, resource_environment, long_divide,
+-    release_new, release_array
++    release_new, release_array, string_search
+ };
+ 
+--- a/tools/lift/whole/text_calls.hpp
++++ b/tools/lift/whole/text_calls.hpp
+@@ -1,5 +1,5 @@
+ #pragma once
+ 
+-#include "service.hpp"
++#include "app_strchr.hpp"
+ 
+ namespace whole::text_calls {
+@@ -9,4 +9,5 @@
+ // continuation and local def-use flow have passed the static recognizer.
+ using Definition = pcode::integer::ImportDefinition;
++inline constexpr Definition slash{0x623e00, 0x623e3e, 0x8a46b0, 12};
+ struct Use {
+     Definition definition;
+@@ -27,5 +28,6 @@
+     if (!owner || owner != def.owner || pc != def.load_pc)
+         throw Blocked{pc, "MOV", "mismatched string import definition"};
+-    (void)approved_service(def.slot, pc);
++    if (def == slash) check_app_strchr_bind(m, pc);
++    else (void)approved_service(def.slot, pc);
+     Step step(m, pc, 6);  // 8B /r, mod=00 r/m=101 + disp32
+     step.retire_import(def);

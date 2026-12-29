@@ -1,0 +1,543 @@
+{
+ "wrong": {
+  "baseline": [
+   "reordered_race",
+   "finish_without_race",
+   "no_countdown",
+   "no_waypoints",
+   "one_lap_short",
+   "return_not_reentered",
+   "return_without_control",
+   "cut_mid_line",
+   "cut_in_start",
+   "cut_in_milestone",
+   "login_response",
+   "login_restart",
+   "server_request",
+   "online_player_id",
+   "bare_exception",
+   "task_died",
+   "save_failed",
+   "name_failed"
+  ],
+  "proposed": []
+ },
+ "formats": {
+  "prints_with_text": 247,
+  "markers_missing_from_bytecode": [],
+  "failure_text_not_reviewed": [],
+  "classified_formats": 66,
+  "classified_without_failure_word": [
+   "CREATED AN ACCOUNT FOR:",
+   "DELETED THE ACCOUNT:",
+   "ACK RACE PA",
+   "PREPARE RACE PA",
+   "BWPersonality::EnterOfflineWorld: Problem finding chosen space ' ':  . Loading default space instead.",
+   "CTBW RESPONSE:",
+   "RESTART LOGIN",
+   "TRANSMIT:",
+   "REQUEST TIME TRIAL (online path)",
+   "[RACE] Player Quit"
+  ]
+ },
+ "cases": [
+  {
+   "case": "complete",
+   "goal": "returned",
+   "right": "observed",
+   "why": "every shipped milestone in order",
+   "baseline": {
+    "status": "observed",
+    "codes": []
+   },
+   "proposed": {
+    "status": "observed",
+    "codes": []
+   }
+  },
+  {
+   "case": "second_race",
+   "goal": "returned",
+   "right": "observed",
+   "why": "legal repeat",
+   "baseline": {
+    "status": "observed",
+    "codes": []
+   },
+   "proposed": {
+    "status": "observed",
+    "codes": []
+   }
+  },
+  {
+   "case": "native_banner",
+   "goal": "world",
+   "right": "observed",
+   "why": "banner is not a session",
+   "baseline": {
+    "status": "observed",
+    "codes": []
+   },
+   "proposed": {
+    "status": "observed",
+    "codes": []
+   }
+  },
+  {
+   "case": "reordered_race",
+   "goal": "returned",
+   "right": "incomplete",
+   "why": "countdown before race entry",
+   "baseline": {
+    "status": "observed",
+    "codes": []
+   },
+   "proposed": {
+    "status": "incomplete",
+    "codes": [
+     "out_of_order"
+    ]
+   }
+  },
+  {
+   "case": "finish_without_race",
+   "goal": "world",
+   "right": "incomplete",
+   "why": "stray milestone",
+   "baseline": {
+    "status": "observed",
+    "codes": []
+   },
+   "proposed": {
+    "status": "incomplete",
+    "codes": [
+     "out_of_order"
+    ]
+   }
+  },
+  {
+   "case": "no_countdown",
+   "goal": "finish",
+   "right": "incomplete",
+   "why": "missing step",
+   "baseline": {
+    "status": "observed",
+    "codes": []
+   },
+   "proposed": {
+    "status": "incomplete",
+    "codes": [
+     "out_of_order"
+    ]
+   }
+  },
+  {
+   "case": "no_waypoints",
+   "goal": "finish",
+   "right": "incomplete",
+   "why": "finish without laps",
+   "baseline": {
+    "status": "observed",
+    "codes": []
+   },
+   "proposed": {
+    "status": "incomplete",
+    "codes": [
+     "finish_without_laps"
+    ]
+   }
+  },
+  {
+   "case": "one_lap_short",
+   "goal": "finish",
+   "right": "incomplete",
+   "why": "missing waypoint",
+   "baseline": {
+    "status": "observed",
+    "codes": []
+   },
+   "proposed": {
+    "status": "incomplete",
+    "codes": [
+     "finish_without_laps"
+    ]
+   }
+  },
+  {
+   "case": "return_not_reentered",
+   "goal": "returned",
+   "right": "incomplete",
+   "why": "EnterOfflineWorld had not returned",
+   "baseline": {
+    "status": "observed",
+    "codes": []
+   },
+   "proposed": {
+    "status": "incomplete",
+    "codes": []
+   }
+  },
+  {
+   "case": "return_without_control",
+   "goal": "returned",
+   "right": "incomplete",
+   "why": "missing step",
+   "baseline": {
+    "status": "observed",
+    "codes": []
+   },
+   "proposed": {
+    "status": "incomplete",
+    "codes": [
+     "out_of_order"
+    ]
+   }
+  },
+  {
+   "case": "cut_mid_line",
+   "goal": "world",
+   "right": "observed",
+   "why": "partial line is no evidence either way",
+   "baseline": {
+    "status": "fail",
+    "codes": [
+     "unexpected_session_or_space"
+    ]
+   },
+   "proposed": {
+    "status": "observed",
+    "codes": []
+   }
+  },
+  {
+   "case": "cut_in_start",
+   "goal": "offline",
+   "right": "incomplete",
+   "why": "buffered tail, not a wrong map",
+   "baseline": {
+    "status": "fail",
+    "codes": [
+     "unexpected_session_or_space"
+    ]
+   },
+   "proposed": {
+    "status": "incomplete",
+    "codes": []
+   }
+  },
+  {
+   "case": "cut_in_milestone",
+   "goal": "world",
+   "right": "incomplete",
+   "why": "unterminated last line",
+   "baseline": {
+    "status": "observed",
+    "codes": []
+   },
+   "proposed": {
+    "status": "incomplete",
+    "codes": []
+   }
+  },
+  {
+   "case": "login_response",
+   "goal": "world",
+   "right": "fail",
+   "why": "connection callback",
+   "baseline": {
+    "status": "observed",
+    "codes": []
+   },
+   "proposed": {
+    "status": "fail",
+    "codes": [
+     "online_path"
+    ]
+   }
+  },
+  {
+   "case": "login_restart",
+   "goal": "world",
+   "right": "fail",
+   "why": "left offline flow",
+   "baseline": {
+    "status": "observed",
+    "codes": []
+   },
+   "proposed": {
+    "status": "fail",
+    "codes": [
+     "online_path"
+    ]
+   }
+  },
+  {
+   "case": "server_request",
+   "goal": "world",
+   "right": "fail",
+   "why": "server request",
+   "baseline": {
+    "status": "observed",
+    "codes": []
+   },
+   "proposed": {
+    "status": "fail",
+    "codes": [
+     "online_path"
+    ]
+   }
+  },
+  {
+   "case": "online_trial",
+   "goal": "world",
+   "right": "fail",
+   "why": "online branch",
+   "baseline": {
+    "status": "fail",
+    "codes": [
+     "online_path"
+    ]
+   },
+   "proposed": {
+    "status": "fail",
+    "codes": [
+     "online_path"
+    ]
+   }
+  },
+  {
+   "case": "online_player_id",
+   "goal": "world",
+   "right": "fail",
+   "why": "isOnline() is true",
+   "baseline": {
+    "status": "observed",
+    "codes": []
+   },
+   "proposed": {
+    "status": "fail",
+    "codes": [
+     "online_path"
+    ]
+   }
+  },
+  {
+   "case": "online_finish",
+   "goal": "finish",
+   "right": "fail",
+   "why": "online branch",
+   "baseline": {
+    "status": "fail",
+    "codes": [
+     "game_error"
+    ]
+   },
+   "proposed": {
+    "status": "fail",
+    "codes": [
+     "online_path"
+    ]
+   }
+  },
+  {
+   "case": "traceback",
+   "goal": "world",
+   "right": "fail",
+   "why": "script error",
+   "baseline": {
+    "status": "fail",
+    "codes": [
+     "game_error"
+    ]
+   },
+   "proposed": {
+    "status": "fail",
+    "codes": [
+     "game_error"
+    ]
+   }
+  },
+  {
+   "case": "bare_exception",
+   "goal": "world",
+   "right": "fail",
+   "why": "PyErr_Print without a traceback",
+   "baseline": {
+    "status": "observed",
+    "codes": []
+   },
+   "proposed": {
+    "status": "fail",
+    "codes": [
+     "game_error"
+    ]
+   }
+  },
+  {
+   "case": "task_died",
+   "goal": "world",
+   "right": "fail",
+   "why": "repeating task removed",
+   "baseline": {
+    "status": "observed",
+    "codes": []
+   },
+   "proposed": {
+    "status": "fail",
+    "codes": [
+     "game_error"
+    ]
+   }
+  },
+  {
+   "case": "save_failed",
+   "goal": "returned",
+   "right": "fail",
+   "why": "gold not kept",
+   "baseline": {
+    "status": "observed",
+    "codes": []
+   },
+   "proposed": {
+    "status": "fail",
+    "codes": [
+     "save_error"
+    ]
+   }
+  },
+  {
+   "case": "quit",
+   "goal": "returned",
+   "right": "fail",
+   "why": "forfeit is not a finish",
+   "baseline": {
+    "status": "fail",
+    "codes": [
+     "game_error"
+    ]
+   },
+   "proposed": {
+    "status": "fail",
+    "codes": [
+     "race_quit"
+    ]
+   }
+  },
+  {
+   "case": "wrong_space",
+   "goal": "world",
+   "right": "fail",
+   "why": "other map",
+   "baseline": {
+    "status": "fail",
+    "codes": [
+     "unexpected_session_or_space"
+    ]
+   },
+   "proposed": {
+    "status": "fail",
+    "codes": [
+     "wrong_space"
+    ]
+   }
+  },
+  {
+   "case": "two_sessions",
+   "goal": "returned",
+   "right": "fail",
+   "why": "concatenated runs",
+   "baseline": {
+    "status": "fail",
+    "codes": [
+     "unexpected_session_or_space"
+    ]
+   },
+   "proposed": {
+    "status": "fail",
+    "codes": [
+     "multiple_sessions"
+    ]
+   }
+  },
+  {
+   "case": "split_across_sessions",
+   "goal": "finish",
+   "right": "fail",
+   "why": "steps from two runs",
+   "baseline": {
+    "status": "fail",
+    "codes": [
+     "unexpected_session_or_space"
+    ]
+   },
+   "proposed": {
+    "status": "fail",
+    "codes": [
+     "multiple_sessions",
+     "out_of_order"
+    ]
+   }
+  },
+  {
+   "case": "second_writer_hole",
+   "goal": "finish",
+   "right": "incomplete",
+   "why": "second process truncated the file",
+   "baseline": {
+    "status": "incomplete",
+    "codes": []
+   },
+   "proposed": {
+    "status": "incomplete",
+    "codes": [
+     "out_of_order",
+     "overwritten"
+    ]
+   }
+  },
+  {
+   "case": "name_failed",
+   "goal": "returned",
+   "right": "observed",
+   "why": "saved name, not an error",
+   "baseline": {
+    "status": "fail",
+    "codes": [
+     "game_error"
+    ]
+   },
+   "proposed": {
+    "status": "observed",
+    "codes": []
+   }
+  },
+  {
+   "case": "moved",
+   "goal": "movement",
+   "right": "observed",
+   "why": "two places, one visit",
+   "baseline": {
+    "status": "observed",
+    "codes": []
+   },
+   "proposed": {
+    "status": "observed",
+    "codes": []
+   }
+  },
+  {
+   "case": "respawn_is_not_movement",
+   "goal": "movement",
+   "right": "incomplete",
+   "why": "positions span a respawn",
+   "baseline": {
+    "status": "incomplete",
+    "codes": []
+   },
+   "proposed": {
+    "status": "incomplete",
+    "codes": []
+   }
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+--- a/tools/lift/integer/call_policy.hpp
++++ b/tools/lift/integer/call_policy.hpp
+@@ -78,6 +78,18 @@
+         return nullptr;
+     }
+ 
++    // The caller's own return slot, or the stack end at depth zero.
++    constexpr Word enclosing(std::size_t level) const noexcept {
++        return level ? frames_[level - 1].slot : stack_end_;
++    }
++
++    // Highest ESP admitted at a level. While a frame is open, everything above the depth its open
++    // helper left holds saved registers, the exception record and locals, not free stack.
++    constexpr Word ceiling(std::size_t level) const noexcept {
++        const auto* open = paired_[level];
++        return open ? enclosing(level) - whole::return_frame::base_to_close - open->locals : enclosing(level);
++    }
++
+     static constexpr CallResult deny(CallStatus status) noexcept {
+         return {status, 0, 0};
+     }
+@@ -94,9 +106,9 @@
+ 
+     constexpr std::size_t depth() const noexcept { return depth_; }
+     constexpr bool fits_service(Word pointer, Word args) const noexcept {
+-        const Word ceiling = depth_ ? frames_[depth_ - 1].slot : stack_end_;
++        const Word top = ceiling(depth_);
+         return valid_bounds() && pointer >= stack_begin_ + slot_size && pointer < address_end &&
+-               pointer <= ceiling && args <= ceiling - pointer && args < address_end - pointer;
++               pointer <= top && args <= top - pointer && args < address_end - pointer;
+     }
+     constexpr Word remaining() const noexcept { return budget_; }
+ 
+@@ -110,8 +122,7 @@
+         if (!in_text(site) || !in_text(resume) || resume <= site || resume - site > 15)
+             return deny(CallStatus::unknown);
+         if (depth_ == MaxDepth) return deny(CallStatus::depth_limit);
+-        const Word ceiling = depth_ ? frames_[depth_ - 1].slot : stack_end_;
+-        if (esp >= address_end || esp > ceiling || esp < stack_begin_ + slot_size)
++        if (esp >= address_end || esp > ceiling(depth_) || esp < stack_begin_ + slot_size)
+             return deny(CallStatus::stack_bounds);
+         const auto* edge = permitted(site, target, resume);
+         if (!edge) return deny(CallStatus::unknown);
+@@ -121,7 +132,7 @@
+             namespace frame = whole::return_frame;
+             if (!in_text(edge->return_site) || !in_text(edge->partner)) return deny(CallStatus::unknown);
+             const frame::Stack stack{stack_begin_, stack_end_};
+-            const frame::Frame data{ceiling, slot, edge->locals};
++            const frame::Frame data{enclosing(depth_), slot, edge->locals};
+             const auto* open = paired_[depth_];
+             const bool opening = edge->action == FrameAction::open;
+             if (opening ? open != nullptr : (!open || open->partner != site || open->site != edge->partner ||
+@@ -154,8 +165,9 @@
+             return deny(CallStatus::return_mismatch);
+         if (cleanup > 0xffff) return deny(CallStatus::stack_bounds);
+         const Word next = esp + slot_size + cleanup;
+-        const Word ceiling = depth_ > 1 ? frames_[depth_ - 2].slot : stack_end_;
+-        if (next > ceiling || next >= address_end) return deny(CallStatus::stack_bounds);
++        // Only the close helper may release the open region.
++        const Word top = frame.edge->action == FrameAction::close ? enclosing(depth_ - 1) : ceiling(depth_ - 1);
++        if (next > top || next >= address_end) return deny(CallStatus::stack_bounds);
+ 
+         --depth_;
+         if (frame.edge->action == FrameAction::open) paired_[depth_] = frame.edge;
+--- a/tools/lift/whole/generate.py
++++ b/tools/lift/whole/generate.py
+@@ -323,6 +323,7 @@
+         text.append('};')
+         text.append(f'static constinit const std::array<CallEdge,{len(self.calls)}> edges{{{{')
+         attached = set()
++        helpers = {rule[0] for rule in self.frames.values()}
+         for a, b, c in self.calls:
+             spec = ''
+             if a in self.frames:
+@@ -330,6 +331,8 @@
+                 require(b == target, 'frame-helper-binding')
+                 spec = f',FrameAction::{kind},{count},{site:#x},{partner:#x}'
+                 attached.add(a)
++            else:
++                require(b not in helpers, 'unpaired-frame-helper-call')
+             text.append(f'{{{a:#x},{b:#x},{c:#x}{spec}}},')
+         require(attached == set(self.frames), 'frame-call-not-generated')
+         text.extend(['}};', f'static constinit const Program client{{{entry:#x},blocks,edges}};',

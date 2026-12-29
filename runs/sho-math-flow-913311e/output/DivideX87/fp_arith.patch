@@ -1,0 +1,58 @@
+--- a/tools/lift/fp_arith.hpp
++++ b/tools/lift/fp_arith.hpp
+@@ -9,7 +9,7 @@
+ 
+ namespace pcode {
+ 
+-enum class FpOp { add, subtract, multiply };
++enum class FpOp { add, subtract, multiply, divide };
+ 
+ namespace fp_arith_detail {
+ 
+@@ -137,6 +137,38 @@
+     return finish(w, x.exp, x.negative, bits, out, inexact, incremented);
+ }
+ 
++[[nodiscard]] inline Status divide(Value x, Value y, unsigned bits, F80& out,
++                                   bool& inexact, bool& incremented) noexcept {
++    if (!y.sig) return unsupported;  // neither zero-divide nor 0/0 has an admitted result
++    const bool negative = x.negative != y.negative;
++    if (!x.sig) {
++        pack({0, 0, negative}, out);
++        inexact = incremented = false;
++        return Status::ok;
++    }
++
++    // Normalize the ratio into [1,2), subtracting the leading one. When
++    // x < y, form 2*x - y without needing a 65-bit intermediate.
++    const bool shift = x.sig < y.sig;
++    const int exp = x.exp - y.exp + bias - shift;
++    Word rem = shift ? x.sig - (y.sig - x.sig) : x.sig - y.sig;
++    Wide w{unit, 0};
++    // Emit bits-1 fraction bits and one guard. With rem < y, comparing
++    // rem to y-rem lets us double it without overflow in either branch.
++    const Word last = Word{1} << (64 - bits);
++    for (Word bit = unit; bit >= last && rem;) {
++        bit >>= 1;
++        const Word gap = y.sig - rem;
++        if (rem >= gap) {
++            rem -= gap;
++            if (bit) w.hi |= bit;
++            else w.lo = unit;  // guard at PC=64
++        } else rem += rem;
++    }
++    w.lo |= rem != 0;  // exact sticky below the guard at any PC
++    return finish(w, exp, negative, bits, out, inexact, incremented);
++}
++
+ [[nodiscard]] inline Status multiply(Value x, Value y, unsigned bits, F80& out,
+                                      bool& inexact, bool& incremented) noexcept {
+     const bool negative = x.negative != y.negative;
+@@ -170,6 +202,7 @@
+         y.negative = !y.negative;
+         [[fallthrough]];
+     case FpOp::add:      return add(x, y, bits, out, inexact, incremented);
++    case FpOp::divide:   return divide(x, y, bits, out, inexact, incremented);
+     case FpOp::multiply: return multiply(x, y, bits, out, inexact, incremented);
+     }
+     return unsupported;

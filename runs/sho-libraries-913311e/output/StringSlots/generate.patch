@@ -1,0 +1,97 @@
+--- a/tools/lift/whole/generate.py
++++ b/tools/lift/whole/generate.py
+@@ -24,6 +24,7 @@
+ import vfs_descriptor
+ import image_headers
+ import frame_rules
++import import_flow
+ import repe_cmpsb
+ import x87_shapes
+ import return_frame
+@@ -44,6 +45,7 @@
+ # input bytes as C++ or trust an edited address manifest to grant new edges.
+ LISTING_SHA = 'fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a'
+ FUNCTION_SHA = 'd60d2f5078df36870fa1a2d9294481a1f49fd261d4bc41744ba7a2001b9c81b3'
++STRING_SLOTS_SHA = 'f6f424a0fd259d54928d6966b61d792d5e57944814e31818f8ebac72dae1c5cb'
+ HEADER_PCS = frozenset({0x694ec8, 0x694ed7, 0x694edc, 0x694ee8, 0x694f12, 0x694f1d})
+ CHECKPOINT_SHA = '9b0cd8fb2deb2e2ca2c9b75de64826c1306bded8fe12b07887fd9a8df99711dc'
+ LITERAL = re.compile(r'\b0x[0-9a-f]+u(?:ll)?\b')
+@@ -193,7 +195,7 @@
+ 
+ 
+ class Compiler:
+-    def __init__(self, layout, image, denied, imports, *, services=None, frames=None, stubs=None, command=None):
++    def __init__(self, layout, image, denied, imports, *, services=None, frames=None, stubs=None, command=None, slots=None):
+         self.layout, self.image, self.denied = layout, image, denied
+         self.policy, self.guarded = sorted(denied), set()
+         self.imports = imports
+@@ -206,6 +208,8 @@
+         self.flag_owners, self.flag_masks = (), {}
+         self.tls_covered = set()
+         self.command = command
++        self.slots = slots or {}
++        self.slots_used = set()
+         self.mapped_header = set()
+         self.ops = Operations()
+         self.calls = []
+@@ -244,6 +248,14 @@
+         resume = va + size
+         try:
+             require(va not in self.denied, self.denied.get(va, 'offline-policy'))
++            if va in self.slots:
++                grant = self.slots[va]
++                line = import_flow.lower(row, self.image[va - integer.BASE:resume - integer.BASE], grant, integer.RAM)
++                self.slots_used.add(va)
++                if grant['role'] == 'bind':
++                    return 'native', line, ''
++                self.effects.append((va, self.services[grant['slot']], grant['import']))
++                return 'service', line, ''
+             if form in ('CALL', 'JMP'):
+                 external = static_import(ops, self.imports)
+                 if external is not None:
+@@ -372,7 +384,7 @@
+         self.close_block()
+         self.used.update(self.prototypes)
+         decls = ''.join(self.ops.declarations[s] for s in sorted(self.prototypes))
+-        text = '#include "repe_cmpsb.hpp"\n#include "service.hpp"\nnamespace whole {\n' + decls + ''.join(self.code) + '}\n'
++        text = '#include "repe_cmpsb.hpp"\n#include "service.hpp"\n#include "text_calls.hpp"\nnamespace whole {\n' + decls + ''.join(self.code) + '}\n'
+         self.prototypes.clear()
+         self.code.clear()
+         return text.encode('ascii')
+@@ -460,12 +472,13 @@
+ def generation_inputs(export, image, policy):
+     # Runtime headers are ordinary CMake dependencies. Only re-emit when a
+     # translator input changes, never just because the host implementation did.
+-    modules = [integer, image_data, abi, frame_rules, sse_lower, thread_view, return_frame,
++    modules = [integer, image_data, abi, frame_rules, sse_lower, thread_view, return_frame, import_flow,
+                boot, x87_shapes, image_headers, repe_cmpsb, boot.tls_shape, flag_pair, cpu_view, vfs_descriptor]
+     tools = [Path(__file__), *(Path(m.__file__) for m in modules), Path(integer.__file__).with_name('dup_load.py'),
+              Path(__file__).resolve().parents[2] / 'offline/pe_imports.py', abi.SERVICES,
+              frame_rules.LEDGER, boot.COMMAND, PRECISION_SITES, FLAG_EVIDENCE, export.parent / 'output/ImportStubs/sites.tsv',
+-             export.parent / 'output/DataImport/receipt.json', export / 'indexed/sho.text.jsonl.gz.widths',
++             export.parent / 'output/DataImport/receipt.json', export.parent / 'output/StringSlots/grants.tsv',
++             export / 'indexed/sho.text.jsonl.gz.widths',
+              export / 'indexed/sho.text.jsonl.gz.tsv', export / 'indexed/index.json',
+              export.parent / 'output/TlsShape/operands.tsv', REPO / 'tools/ghidra_listing.py']
+     return {'client': digest(image), 'functions': hash_file(export / 'functions.tsv'),
+@@ -505,7 +518,11 @@
+     precision, terminal = abi.precision_sites(PRECISION_SITES, image, layout, imports)
+     stubs.update(precision)
+     command = abi.command_load(export.parent / 'output/DataImport/receipt.json', image, layout, imports)
+-    compiler = Compiler(layout, image, denied, imports, services=abi.table(imports), frames=rules, stubs=stubs, command=command)
++    services = abi.table(imports)
++    slots = import_flow.plan((export.parent / 'output/StringSlots/grants.tsv').read_bytes(), STRING_SLOTS_SHA,
++                             image, layout, imports, services)
++    compiler = Compiler(layout, image, denied, imports, services=services, frames=rules, stubs=stubs,
++                        command=command, slots=slots)
+     compiler.tls = boot.tls_sites(export.parent / 'output/TlsShape/operands.tsv', layout)
+     compiler.no_return = terminal
+     compiler.flag_owners, compiler.flag_masks = flag_masks(export, layout, image, focus)
+@@ -577,6 +594,7 @@
+     require(compiler.tls_covered == compiler.tls.keys(), 'incomplete TLS lowering')
+     require(compiler.kinds['initializer'] == compiler.kinds['data'] == 1, 'missing startup boundary')
+     require(all(compiler.stops[reason] == 1 for reason in terminal.values()), 'unaccounted non-returning call')
++    require(compiler.slots_used == slots.keys(), 'incomplete string slot coverage')
+     require(stubs.keys() <= {pc for pc, _, _ in compiler.effects}, 'incomplete thunk coverage')
+     put('observed_header_fields.hpp', image_headers.generate(image).encode('ascii'))
+     put('guest_command.hpp', boot.command_header())

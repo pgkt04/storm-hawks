@@ -1,0 +1,556 @@
+{
+  "revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+  "image": "Storm Hawks Sky Race/dev/game/sho.exe",
+  "sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "w0": "runs/sho-wave0-913311e/output/client-functions.tsv",
+  "static": {
+    "regions": {
+      "0x0044cb90": {
+        "end_inclusive": "0x0044ce94",
+        "file_offset": "0x0004cb90",
+        "bytes": 773,
+        "sha256": "0e9ea344020b109abe28978c8d9f6c5138039373499381e16d9c9bdff809a396",
+        "w0_line": 1218,
+        "linear_instruction_count": 196,
+        "selected": [
+          {
+            "va": "0x0044ce2a",
+            "length": 5,
+            "asm": "call 0x47eb70"
+          }
+        ]
+      },
+      "0x0047eb70": {
+        "end_inclusive": "0x0047f0c2",
+        "file_offset": "0x0007eb70",
+        "bytes": 1363,
+        "sha256": "5be3124035db4cb3ce6c65836529f5fff313900831399af81a0a181c55ea632b",
+        "w0_line": 2045,
+        "linear_instruction_count": 372,
+        "selected": [
+          {
+            "va": "0x0047ebab",
+            "length": 5,
+            "asm": "push 0x8b0cd0"
+          },
+          {
+            "va": "0x0047ebbf",
+            "length": 2,
+            "asm": "xor edi, edi"
+          },
+          {
+            "va": "0x0047ed0a",
+            "length": 5,
+            "asm": "push 0x8b0c68"
+          },
+          {
+            "va": "0x0047ed42",
+            "length": 5,
+            "asm": "mov ecx, 0xa56988"
+          },
+          {
+            "va": "0x0047ed47",
+            "length": 5,
+            "asm": "call 0x62ed00"
+          },
+          {
+            "va": "0x0047ed4c",
+            "length": 2,
+            "asm": "mov esi, eax"
+          },
+          {
+            "va": "0x0047ed4e",
+            "length": 1,
+            "asm": "push edi"
+          },
+          {
+            "va": "0x0047ed4f",
+            "length": 1,
+            "asm": "push esi"
+          },
+          {
+            "va": "0x0047ed50",
+            "length": 5,
+            "asm": "mov ecx, 0xa569a8"
+          },
+          {
+            "va": "0x0047ed55",
+            "length": 4,
+            "asm": "mov dword ptr [esp + 0x28], esi"
+          },
+          {
+            "va": "0x0047ed59",
+            "length": 5,
+            "asm": "call 0x47eb00"
+          },
+          {
+            "va": "0x0047ed5e",
+            "length": 2,
+            "asm": "cmp esi, edi"
+          },
+          {
+            "va": "0x0047ed60",
+            "length": 2,
+            "asm": "jg 0x47eda2"
+          },
+          {
+            "va": "0x0047eda2",
+            "length": 2,
+            "asm": "xor eax, eax"
+          },
+          {
+            "va": "0x0047eda4",
+            "length": 2,
+            "asm": "cmp esi, edi"
+          },
+          {
+            "va": "0x0047eda6",
+            "length": 4,
+            "asm": "mov dword ptr [esp + 0x1c], edi"
+          },
+          {
+            "va": "0x0047edaa",
+            "length": 4,
+            "asm": "mov dword ptr [esp + 0x28], eax"
+          },
+          {
+            "va": "0x0047edae",
+            "length": 6,
+            "asm": "jle 0x47ef90"
+          },
+          {
+            "va": "0x0047edb4",
+            "length": 1,
+            "asm": "push eax"
+          },
+          {
+            "va": "0x0047edb5",
+            "length": 5,
+            "asm": "mov ecx, 0xa56988"
+          },
+          {
+            "va": "0x0047edba",
+            "length": 5,
+            "asm": "call 0x62ed90"
+          },
+          {
+            "va": "0x0047edbf",
+            "length": 2,
+            "asm": "mov edi, eax"
+          },
+          {
+            "va": "0x0047edc1",
+            "length": 3,
+            "asm": "lea ecx, [edi + 0x20]"
+          },
+          {
+            "va": "0x0047edc4",
+            "length": 1,
+            "asm": "push ecx"
+          },
+          {
+            "va": "0x0047edc5",
+            "length": 3,
+            "asm": "lea esi, [edi + 4]"
+          },
+          {
+            "va": "0x0047edc8",
+            "length": 1,
+            "asm": "push esi"
+          },
+          {
+            "va": "0x0047edc9",
+            "length": 6,
+            "asm": "call dword ptr [0x8a4434]"
+          },
+          {
+            "va": "0x0047ef77",
+            "length": 4,
+            "asm": "mov eax, dword ptr [esp + 0x28]"
+          },
+          {
+            "va": "0x0047ef7b",
+            "length": 3,
+            "asm": "add eax, 1"
+          },
+          {
+            "va": "0x0047ef7e",
+            "length": 4,
+            "asm": "cmp eax, dword ptr [esp + 0x20]"
+          },
+          {
+            "va": "0x0047ef82",
+            "length": 4,
+            "asm": "mov dword ptr [esp + 0x28], eax"
+          },
+          {
+            "va": "0x0047ef86",
+            "length": 6,
+            "asm": "jl 0x47edb4"
+          }
+        ]
+      },
+      "0x0062ed00": {
+        "end_inclusive": "0x0062ed1e",
+        "file_offset": "0x0022ed00",
+        "bytes": 31,
+        "sha256": "402daa42c980b2e99f0413a3744cf5e1143e56e3067eb8ddb0bbc1eb4145ef00",
+        "w0_line": 9188,
+        "linear_instruction_count": 13,
+        "selected": [
+          {
+            "va": "0x0062ed00",
+            "length": 3,
+            "asm": "mov eax, dword ptr [ecx + 4]"
+          },
+          {
+            "va": "0x0062ed03",
+            "length": 2,
+            "asm": "test eax, eax"
+          },
+          {
+            "va": "0x0062ed05",
+            "length": 2,
+            "asm": "jne 0x62ed08"
+          },
+          {
+            "va": "0x0062ed07",
+            "length": 1,
+            "asm": "ret"
+          },
+          {
+            "va": "0x0062ed08",
+            "length": 3,
+            "asm": "mov ecx, dword ptr [ecx + 8]"
+          },
+          {
+            "va": "0x0062ed0b",
+            "length": 2,
+            "asm": "sub ecx, eax"
+          },
+          {
+            "va": "0x0062ed0d",
+            "length": 5,
+            "asm": "mov eax, 0x7e07e07f"
+          },
+          {
+            "va": "0x0062ed12",
+            "length": 2,
+            "asm": "imul ecx"
+          },
+          {
+            "va": "0x0062ed14",
+            "length": 3,
+            "asm": "sar edx, 7"
+          },
+          {
+            "va": "0x0062ed17",
+            "length": 2,
+            "asm": "mov eax, edx"
+          },
+          {
+            "va": "0x0062ed19",
+            "length": 3,
+            "asm": "shr eax, 0x1f"
+          },
+          {
+            "va": "0x0062ed1c",
+            "length": 2,
+            "asm": "add eax, edx"
+          },
+          {
+            "va": "0x0062ed1e",
+            "length": 1,
+            "asm": "ret"
+          }
+        ]
+      },
+      "0x0062ed90": {
+        "end_inclusive": "0x0062eda0",
+        "file_offset": "0x0022ed90",
+        "bytes": 17,
+        "sha256": "67447d2168df9e4063f1ef213f1efe716ee9ba58f46d6cd5ba7c3b0e53a91b17",
+        "w0_line": 9190,
+        "linear_instruction_count": 4,
+        "selected": [
+          {
+            "va": "0x0062ed90",
+            "length": 5,
+            "asm": "movzx eax, word ptr [esp + 4]"
+          },
+          {
+            "va": "0x0062ed95",
+            "length": 6,
+            "asm": "imul eax, eax, 0x104"
+          },
+          {
+            "va": "0x0062ed9b",
+            "length": 3,
+            "asm": "add eax, dword ptr [ecx + 4]"
+          },
+          {
+            "va": "0x0062ed9e",
+            "length": 3,
+            "asm": "ret 4"
+          }
+        ]
+      }
+    },
+    "anchors": [
+      {
+        "push_va": "0x0047ebab",
+        "string_va": "0x008b0cd0",
+        "file_offset": "0x004b0cd0",
+        "label": "entities/entities.xml"
+      },
+      {
+        "push_va": "0x0047ed0a",
+        "string_va": "0x008b0c68",
+        "file_offset": "0x004b0c68",
+        "label": "Creating types array"
+      }
+    ],
+    "raw_ir": {
+      "source": "shared/integer-pilot.json",
+      "export_sha256": "375b12ee2155443c03331e52261a9dd3e1dcbeadc42a7165da96a640c4b0e997",
+      "op_counts": {
+        "INT_ADD": 5,
+        "LOAD": 5,
+        "INT_ZEXT": 1,
+        "INT_SEXT": 3,
+        "INT_MULT": 1,
+        "SUBPIECE": 2,
+        "INT_NOTEQUAL": 1,
+        "COPY": 1,
+        "INT_CARRY": 1,
+        "INT_SCARRY": 1,
+        "INT_SLESS": 1,
+        "INT_EQUAL": 2,
+        "INT_AND": 2,
+        "POPCOUNT": 1,
+        "RETURN": 1
+      },
+      "ops_per_instruction": [
+        3,
+        8,
+        13,
+        4
+      ],
+      "register_writes": {
+        "0x0062ed90": [
+          "EAX"
+        ],
+        "0x0062ed95": [
+          "EAX",
+          "CF",
+          "OF"
+        ],
+        "0x0062ed9b": [
+          "CF",
+          "OF",
+          "EAX",
+          "SF",
+          "ZF",
+          "PF"
+        ],
+        "0x0062ed9e": [
+          "EIP",
+          "ESP",
+          "ESP"
+        ]
+      },
+      "loads": [
+        {
+          "va": "0x0062ed90",
+          "op_index": 1,
+          "space": "ram",
+          "space_tag_bytes": 4,
+          "address_node": [
+            "unique",
+            "0x7600",
+            4
+          ],
+          "read_bytes": 2
+        },
+        {
+          "va": "0x0062ed9b",
+          "op_index": 1,
+          "space": "ram",
+          "space_tag_bytes": 4,
+          "address_node": [
+            "unique",
+            "0x6600",
+            4
+          ],
+          "read_bytes": 4
+        },
+        {
+          "va": "0x0062ed9b",
+          "op_index": 3,
+          "space": "ram",
+          "space_tag_bytes": 4,
+          "address_node": [
+            "unique",
+            "0x6600",
+            4
+          ],
+          "read_bytes": 4
+        },
+        {
+          "va": "0x0062ed9b",
+          "op_index": 5,
+          "space": "ram",
+          "space_tag_bytes": 4,
+          "address_node": [
+            "unique",
+            "0x6600",
+            4
+          ],
+          "read_bytes": 4
+        },
+        {
+          "va": "0x0062ed9e",
+          "op_index": 0,
+          "space": "ram",
+          "space_tag_bytes": 8,
+          "address_node": [
+            "register",
+            "0x10",
+            4
+          ],
+          "read_bytes": 4
+        }
+      ],
+      "missing_add_status_outputs": [
+        "AF"
+      ],
+      "cases_requiring_af_set_from_clear": [
+        "wrap_to_zero",
+        "signed_cross",
+        "mixed_bytes"
+      ]
+    },
+    "data_raw_end_exclusive_va": "0x00a54000",
+    "data_virtual_end_exclusive_va": "0x00a74b24",
+    "base_slot_file_offset": null
+  },
+  "known_answers": {
+    "scope": "synthetic flat LE32 leaf-entry state; address arithmetic only, no result dereference",
+    "entry": {
+      "eip": "0x0062ed90",
+      "esp": "0x0012fff8",
+      "ecx": "0x00a56988",
+      "eax": "slot32",
+      "edx": "0x33333333",
+      "ebx": "0x44444444",
+      "ebp": "0x55555555",
+      "esi": "0x66666666",
+      "edi": "0x77777777",
+      "eflags": "0x00000202"
+    },
+    "memory_u32le": {
+      "0x0012fff8": "0x0047edbf",
+      "0x0012fffc": "slot32",
+      "0x00a56988": "0xdeadbeef",
+      "0x00a5698c": "base32"
+    },
+    "architectural_data_reads_va_bits": [
+      [
+        "0x0012fffc",
+        16
+      ],
+      [
+        "0x00a5698c",
+        32
+      ],
+      [
+        "0x0012fff8",
+        32
+      ]
+    ],
+    "expected": {
+      "eip": "0x0047edbf",
+      "esp": "0x00130000",
+      "eax": "per case",
+      "other_gprs": "unchanged",
+      "data_writes": [],
+      "eflags_mask": "0x000008d5",
+      "flag_order_low_to_high": [
+        "CF",
+        "PF",
+        "AF",
+        "ZF",
+        "SF",
+        "OF"
+      ],
+      "other_flags": "unchanged"
+    },
+    "cases": [
+      {
+        "id": "zero",
+        "slot32": "0x00000000",
+        "base32": "0x10304050",
+        "eax": "0x10304050",
+        "eflags_masked": "0x00000004"
+      },
+      {
+        "id": "unit",
+        "slot32": "0x00000001",
+        "base32": "0x10304050",
+        "eax": "0x10304154",
+        "eflags_masked": "0x00000000"
+      },
+      {
+        "id": "same_low16",
+        "slot32": "0x55550001",
+        "base32": "0x10304050",
+        "eax": "0x10304154",
+        "eflags_masked": "0x00000000"
+      },
+      {
+        "id": "sign_bit_16",
+        "slot32": "0x00008000",
+        "base32": "0x10000000",
+        "eax": "0x10820000",
+        "eflags_masked": "0x00000004"
+      },
+      {
+        "id": "max_index",
+        "slot32": "0x0000ffff",
+        "base32": "0x10000000",
+        "eax": "0x1103fefc",
+        "eflags_masked": "0x00000004"
+      },
+      {
+        "id": "wrap_to_zero",
+        "slot32": "0x00000001",
+        "base32": "0xfffffefc",
+        "eax": "0x00000000",
+        "eflags_masked": "0x00000055"
+      },
+      {
+        "id": "signed_cross",
+        "slot32": "0x00000001",
+        "base32": "0x7ffffffc",
+        "eax": "0x80000100",
+        "eflags_masked": "0x00000894"
+      },
+      {
+        "id": "carry_only_vs_overflow",
+        "slot32": "0x0000ffff",
+        "base32": "0xff000000",
+        "eax": "0x0003fefc",
+        "eflags_masked": "0x00000005"
+      },
+      {
+        "id": "mixed_bytes",
+        "slot32": "0x12348001",
+        "base32": "0x13579bdf",
+        "eax": "0x13d99ce3",
+        "eflags_masked": "0x00000010"
+      }
+    ]
+  },
+  "execution": "NOT_RUN",
+  "lowering_parity": "NOT_TESTED"
+}

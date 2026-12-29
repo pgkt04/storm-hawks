@@ -1,0 +1,44 @@
+{
+  "call_target_classes": {
+    "direct-ram/listed-start": 1
+  },
+  "jsonl_sha256": "66c106fdb5c2c934feaab982347d62fd433e2ef87a5726ebb1245343fb665d68",
+  "listing_scope": "Only listed instruction starts back a native destination; no reachability, indirect resolution or executable coverage inferred.",
+  "op_sites": {
+    "CALL": 1,
+    "RETURN": 3
+  },
+  "ram_operand_backing": {
+    "listed-start": 1
+  },
+  "ram_w0_relation": {
+    "other-entry": 1
+  },
+  "target_classes": {
+    "computed-unknown": 3,
+    "direct-ram": 1
+  },
+  "totals": {
+    "instruction_bytes": 83,
+    "instructions": 29,
+    "instructions_with_call_ops": 1,
+    "instructions_with_flow_ops": 4,
+    "pcode_ops": 184,
+    "w0_unowned_instruction_starts": 0
+  },
+  "w0_sha256": "fd7169dc8e9902630a3d7d3ed33da440c6f628df919a948af23188f9ee600247",
+  "w1_exact_address_count": 2854,
+  "w1_image_sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "w1_sha256": {
+    "callbacks/manifest.json": "e82a40b5c277aa2eec6b55b4a6dc082dea8941aa3a35bd9d379b7d0fa87f3a3d",
+    "constructors/manifest.json": "8c5f927b0165ca46a304469d23ff536685f4463b21a23122c441e5b6dd4992aa",
+    "initializers/manifest.json": "97ca6734c56db85dbdae367e94be3cd085942d2e390ac78ffcd5eb162e34485c",
+    "mcp-callback-roots.json": "6220ed6200f3ed4bf621a36c429bae7f62340f649800ccedca3fca36fa0415ad",
+    "mcp-constructors.json": "1ca2c381e55667a8789db77f25979ccdea5445ba18bd3bf2b2f9b6286c3358b7",
+    "mcp-core-extra.json": "f0f69341a1d16fad88d5551f87ca0db9d7c5d9a774108fd043388d4ded9a425e",
+    "mcp-crt-roots.json": "035d06df0da05d2840ec3936b276f609521d92ee8cc71c1121615d8241afec2c",
+    "mcp-registration-roots.json": "feae44cba2461236a9d8969f56d8e09c7cf0d0b8284f33af7fecd9dd0075e85d",
+    "mcp-type-teardown.json": "7872473ad85f5ef0df4c889eb1454c254a37b72fdfcd60397c57287ba36140de",
+    "type-teardown/manifest.json": "f54242ea31a6851c83b76c27837bb64a2172bb26c88644b17d1f8ee22a073a58"
+  }
+}

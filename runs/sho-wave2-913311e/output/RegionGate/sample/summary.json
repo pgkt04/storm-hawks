@@ -1,0 +1,110 @@
+{
+  "bodies": {
+    "blocked": 1,
+    "bytes": 3957655,
+    "call_boundary": 0,
+    "complete_whole_row_tilings": 2,
+    "covered_bytes": 83,
+    "fragments": 35585,
+    "hole_bytes": 3957572,
+    "hole_intervals": 35584,
+    "leaf_candidate": 2,
+    "total": 31886,
+    "unseen": 31883
+  },
+  "counting": "Listing includes unowned rows. Unsupported op sites and mnemonic rows overlap. First shape rejection per otherwise recognized row, plus empty P-Code. Body blockers overlap. TSV excludes unseen bodies; holes include unseen bytes and exclude inter-fragment gaps. Crossings count only exact byte intersections, no whole rows.",
+  "first_sites": {},
+  "functions_sha256": "fd7169dc8e9902630a3d7d3ed33da440c6f628df919a948af23188f9ee600247",
+  "listing": {
+    "admitted_shape_rows": 29,
+    "bytes": 83,
+    "calls_at_fragment_ends": 0,
+    "ops": 184,
+    "rows": 29,
+    "shape_reject_rows": 0,
+    "straddling_rows": 0,
+    "unowned_rows": 0,
+    "unsupported_form_rows": 0,
+    "unsupported_op_rows": 0,
+    "unsupported_op_sites": 0,
+    "whole_rows_in_body": 29
+  },
+  "listing_sha256": "9ecaf76a1526d117ed3beef7c3fdccae47d9ebb984c94fd2f3362d27fd078ffb",
+  "observed_body_blockers": {
+    "holes": 1,
+    "interior_ret": 1,
+    "terminal_ret_not_seen": 1
+  },
+  "observed_class_totals": {
+    "blocked": {
+      "calls": 1,
+      "covered_bytes": 31,
+      "ops": 52,
+      "whole_rows": 12,
+      "x87_rows": 4
+    },
+    "call_boundary": {
+      "calls": 0,
+      "covered_bytes": 0,
+      "ops": 0,
+      "whole_rows": 0,
+      "x87_rows": 0
+    },
+    "leaf_candidate": {
+      "calls": 0,
+      "covered_bytes": 52,
+      "ops": 132,
+      "whole_rows": 17,
+      "x87_rows": 11
+    }
+  },
+  "rules": {
+    "candidate": "One unsplit non-EH-labelled non-thunk body, entry at start, entirely tiled by admitted whole rows ending in sole RET. Direct CALL bodies separated, not leaf candidates.",
+    "limitations": "Canonical row schema assumed. Rules independently narrow pilot shapes; possible false negatives. Flags including undefined IMUL flags, FP state and exceptions, memory, bytes, callees and RET targets not validated.",
+    "reference_emitter_sha256": "55661fbc602e145edfe89058bcc22518d8f3a6e0baf29d8cf0b674ba412110da",
+    "register_extents": "combined x87 + integer pilot only",
+    "reviewed_mnemonics": [
+      "ADD",
+      "CALL",
+      "FADDP",
+      "FLD",
+      "FMUL",
+      "FST",
+      "FSTP",
+      "IMUL",
+      "LEA",
+      "MOV",
+      "MOVZX",
+      "POP",
+      "PUSH",
+      "RET"
+    ],
+    "reviewed_operations": [
+      "CALL",
+      "COPY",
+      "FLOAT2FLOAT",
+      "FLOAT_ADD",
+      "FLOAT_MULT",
+      "INT_ADD",
+      "INT_AND",
+      "INT_CARRY",
+      "INT_EQUAL",
+      "INT_MULT",
+      "INT_NOTEQUAL",
+      "INT_SCARRY",
+      "INT_SEXT",
+      "INT_SLESS",
+      "INT_SUB",
+      "INT_ZEXT",
+      "LOAD",
+      "POPCOUNT",
+      "RETURN",
+      "STORE",
+      "SUBPIECE"
+    ]
+  },
+  "scope": "Static W0 whole-body triage only; no emission, compilation, execution, equivalence, target closure or runtime qualification.",
+  "shape_reject_rows": {},
+  "unsupported_form_rows": {},
+  "unsupported_op_sites": {}
+}

@@ -1,0 +1,56 @@
+--- a/tools/lift/whole/x87_unit.hpp
++++ b/tools/lift/whole/x87_unit.hpp
+@@ -4,6 +4,7 @@
+ #include "fp_arith.hpp"
+ #include "fp_stack.hpp"
++#include "fp_integer_store.hpp"
+ #include "fp_status.hpp"
+ #include "guest_memory.hpp"
+ 
+ #include <array>
+@@ -169,6 +170,12 @@
+         [[nodiscard]] Status fild_m64(Insn insn, u16 fip, u16 cvt, u16 mem, u32 ea) noexcept {
+             return load_integer<std::uint64_t>(insn, fip, cvt, mem, ea);
+         }
++        [[nodiscard]] Status fistp_m32(Insn insn, u16 fip, u16 cvt, u16 mem, u32 ea) noexcept {
++            return store_integer<u32>(insn, fip, cvt, mem, ea);
++        }
++        [[nodiscard]] Status fistp_m64(Insn insn, u16 fip, u16 cvt, u16 mem, u32 ea) noexcept {
++            return store_integer<std::uint64_t>(insn, fip, cvt, mem, ea);
++        }
+         [[nodiscard]] Status fst_m32(Insn insn, u16 fip, u16 cvt, u16 mem, u32 ea) noexcept {
+             return store<pcode::F32, false>(insn, fip, cvt, mem, ea);
+         }
+@@ -451,6 +458,32 @@
+             }
+             return push_exact(insn, fip, cvt, next, slot, value);
+         }
++        template<class Word>
++        [[nodiscard]] Status store_integer(Insn insn, u16 fip, u16 cvt, u16 mem, u32 ea) noexcept {
++            const Site where = insn.at(Site::whole_instruction);
++            // Optional ESP displacement, FIP, ROUND, seven copies, TRUNC, STORE.
++            if ((insn.length != 4 && !(sizeof(Word) == 8 && (insn.length == 3 || insn.length == 7))) ||
++                fip != (insn.length == 3 ? 0 : 1) || cvt != fip + 1u || mem != fip + 10u)
++                return refuse(where, pcode::FpStack::unsupported_shape);
++            Ledger next = unit_.fp_;
++            u8 slot;
++            if (auto s = begin(insn, next, false, slot); s != Status::ok) return s;
++            Word bits;
++            bool inexact, incremented;
++            const auto numeric = pcode::fp_integer_store(unit_.physical_[slot], next.rounding(),
++                                                          bits, inexact, incremented);
++            if (numeric != Status::ok)
++                return refuse(insn.at(numeric == pcode::fp_arith_detail::overflow ? mem - 1 : cvt),
++                              Ledger::unsupported);
++            const auto admit = inexact ? next.admit_inexact(incremented) : next.admit_exact_result();
++            if (admit != Status::ok) return refuse(insn.at(cvt), admit);
++            if (auto s = next.commit_with_top(slot, (slot + 1u) & 7u); s != Status::ok) return refuse(where, s);
++            // The checked full-width RAM store is the last fallible action.
++            if (auto s = ram_.store(insn.at(mem), ea, bits); s != Status::ok)
++                return refuse(insn.at(mem), s);
++            publish(next, insn.at(fip), static_cast<u8>(unit_.occupied_ & ~bit(slot)));
++            return Status::ok;
++        }
+         template<class Encoding, bool Pop>
+         [[nodiscard]] Status store(Insn insn, u16 fip, u16 cvt, u16 mem, u32 ea) noexcept {
+             Ledger next = unit_.fp_;

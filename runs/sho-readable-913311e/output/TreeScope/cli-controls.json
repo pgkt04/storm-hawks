@@ -1,0 +1,42 @@
+{
+  "--baseline-catalog-sha": {
+    "exit": 1,
+    "json": {
+      "code": "baseline-pin",
+      "ok": false,
+      "subject": "supplied baseline SHA"
+    }
+  },
+  "--baseline-index-sha": {
+    "exit": 1,
+    "json": {
+      "code": "baseline-pin",
+      "ok": false,
+      "subject": "supplied baseline SHA"
+    }
+  },
+  "--baseline-sha": {
+    "exit": 1,
+    "json": {
+      "code": "baseline-pin",
+      "ok": false,
+      "subject": "supplied baseline SHA"
+    }
+  },
+  "unpaired-post": {
+    "exit": 1,
+    "json": {
+      "code": "post-pin",
+      "ok": false,
+      "subject": "supply --post and --post-sha together"
+    }
+  },
+  "unpaired-post-sha": {
+    "exit": 1,
+    "json": {
+      "code": "post-pin",
+      "ok": false,
+      "subject": "supply --post and --post-sha together"
+    }
+  }
+}

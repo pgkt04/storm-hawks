@@ -1,0 +1,371 @@
+{
+ "claim": "static value equivalence under stable ordinary RAM; not executed",
+ "inputs": [
+  {
+   "file": "x87-static-pilot.json",
+   "sha256": "5d6165061336a39a21f9cdc94fd652b8a06ac41dc5d9055811c4ae472a8b6f8c",
+   "totals": {
+    "instructions": 25,
+    "ops": 156,
+    "raw_loads": 13,
+    "architectural_reads": 13,
+    "repeated_loads": 0,
+    "writes": 6
+   },
+   "instructions": [
+    {
+     "va": "0x6027a0",
+     "mnemonic": "MOV",
+     "groups": [
+      {
+       "leader": 1,
+       "members": [
+        1
+       ],
+       "width": 4,
+       "address": [
+        {
+         "ESP": 1
+        },
+        4
+       ],
+       "basis": "single",
+       "reload_of_store": null
+      }
+     ]
+    },
+    {
+     "va": "0x6027a4",
+     "mnemonic": "FLD",
+     "groups": [
+      {
+       "leader": 11,
+       "members": [
+        11
+       ],
+       "width": 4,
+       "address": [
+        {
+         "EAX": 1
+        },
+        12
+       ],
+       "basis": "single",
+       "reload_of_store": null
+      }
+     ]
+    },
+    {
+     "va": "0x6027a7",
+     "mnemonic": "FMUL",
+     "groups": [
+      {
+       "leader": 2,
+       "members": [
+        2
+       ],
+       "width": 4,
+       "address": [
+        {
+         "ECX": 1
+        },
+        12
+       ],
+       "basis": "single",
+       "reload_of_store": null
+      }
+     ]
+    },
+    {
+     "va": "0x6027aa",
+     "mnemonic": "FLD",
+     "groups": [
+      {
+       "leader": 11,
+       "members": [
+        11
+       ],
+       "width": 4,
+       "address": [
+        {
+         "EAX": 1
+        },
+        8
+       ],
+       "basis": "single",
+       "reload_of_store": null
+      }
+     ]
+    },
+    {
+     "va": "0x6027ad",
+     "mnemonic": "FMUL",
+     "groups": [
+      {
+       "leader": 2,
+       "members": [
+        2
+       ],
+       "width": 4,
+       "address": [
+        {
+         "ECX": 1
+        },
+        8
+       ],
+       "basis": "single",
+       "reload_of_store": null
+      }
+     ]
+    },
+    {
+     "va": "0x6027b2",
+     "mnemonic": "FLD",
+     "groups": [
+      {
+       "leader": 11,
+       "members": [
+        11
+       ],
+       "width": 4,
+       "address": [
+        {
+         "EAX": 1
+        },
+        4
+       ],
+       "basis": "single",
+       "reload_of_store": null
+      }
+     ]
+    },
+    {
+     "va": "0x6027b5",
+     "mnemonic": "FMUL",
+     "groups": [
+      {
+       "leader": 2,
+       "members": [
+        2
+       ],
+       "width": 4,
+       "address": [
+        {
+         "ECX": 1
+        },
+        4
+       ],
+       "basis": "single",
+       "reload_of_store": null
+      }
+     ]
+    },
+    {
+     "va": "0x6027ba",
+     "mnemonic": "FLD",
+     "groups": [
+      {
+       "leader": 10,
+       "members": [
+        10
+       ],
+       "width": 4,
+       "address": [
+        {
+         "EAX": 1
+        },
+        0
+       ],
+       "basis": "single",
+       "reload_of_store": null
+      }
+     ]
+    },
+    {
+     "va": "0x6027bc",
+     "mnemonic": "FMUL",
+     "groups": [
+      {
+       "leader": 1,
+       "members": [
+        1
+       ],
+       "width": 4,
+       "address": [
+        {
+         "ECX": 1
+        },
+        0
+       ],
+       "basis": "single",
+       "reload_of_store": null
+      }
+     ]
+    },
+    {
+     "va": "0x6027c0",
+     "mnemonic": "RET",
+     "groups": [
+      {
+       "leader": 0,
+       "members": [
+        0
+       ],
+       "width": 4,
+       "address": [
+        {
+         "ESP": 1
+        },
+        0
+       ],
+       "basis": "single",
+       "reload_of_store": null
+      }
+     ]
+    },
+    {
+     "va": "0x6634e9",
+     "mnemonic": "POP",
+     "groups": [
+      {
+       "leader": 1,
+       "members": [
+        1
+       ],
+       "width": 4,
+       "address": [
+        {
+         "ESP": 1
+        },
+        0
+       ],
+       "basis": "single",
+       "reload_of_store": null
+      }
+     ]
+    },
+    {
+     "va": "0x6634ea",
+     "mnemonic": "POP",
+     "groups": [
+      {
+       "leader": 1,
+       "members": [
+        1
+       ],
+       "width": 4,
+       "address": [
+        {
+         "ESP": 1
+        },
+        0
+       ],
+       "basis": "single",
+       "reload_of_store": null
+      }
+     ]
+    },
+    {
+     "va": "0x6634ee",
+     "mnemonic": "RET",
+     "groups": [
+      {
+       "leader": 0,
+       "members": [
+        0
+       ],
+       "width": 4,
+       "address": [
+        {
+         "ESP": 1
+        },
+        0
+       ],
+       "basis": "single",
+       "reload_of_store": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "integer-pilot.json",
+   "sha256": "375b12ee2155443c03331e52261a9dd3e1dcbeadc42a7165da96a640c4b0e997",
+   "totals": {
+    "instructions": 4,
+    "ops": 28,
+    "raw_loads": 5,
+    "architectural_reads": 3,
+    "repeated_loads": 2,
+    "writes": 0
+   },
+   "instructions": [
+    {
+     "va": "0x62ed90",
+     "mnemonic": "MOVZX",
+     "groups": [
+      {
+       "leader": 1,
+       "members": [
+        1
+       ],
+       "width": 2,
+       "address": [
+        {
+         "ESP": 1
+        },
+        4
+       ],
+       "basis": "single",
+       "reload_of_store": null
+      }
+     ]
+    },
+    {
+     "va": "0x62ed9b",
+     "mnemonic": "ADD",
+     "groups": [
+      {
+       "leader": 1,
+       "members": [
+        1,
+        3,
+        5
+       ],
+       "width": 4,
+       "address": [
+        {
+         "ECX": 1
+        },
+        4
+       ],
+       "basis": "same_varnode",
+       "reload_of_store": null
+      }
+     ]
+    },
+    {
+     "va": "0x62ed9e",
+     "mnemonic": "RET",
+     "groups": [
+      {
+       "leader": 0,
+       "members": [
+        0
+       ],
+       "width": 4,
+       "address": [
+        {
+         "ESP": 1
+        },
+        0
+       ],
+       "basis": "single",
+       "reload_of_store": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

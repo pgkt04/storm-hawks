@@ -1,0 +1,126 @@
+{
+  "pins": {
+    "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "runs/sho-init-913311e/export/indexed/index.json": "f4b1e4c2841d2c0109da733a18b7af217058ae1225cc90df31ba1d2d2139d4db",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz.tsv": "5dd31e51dc43e13489598e831ee34329de9d257ef026e813966211cc1b34f665",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz.widths": "dad95aeb16bec34ec919b5b23b73a62ea5be541dd79b3cf023ffd3239ba4ac6f",
+    "runs/sho-shutdown-913311e/export/functions.tsv": "77a2c180559b306e4f9a2ab7d7868cfa2be2a86d53078974cef1fb019e21d9bc",
+    "runs/sho-shutdown-913311e/export/indexed/index.json": "f4b1e4c2841d2c0109da733a18b7af217058ae1225cc90df31ba1d2d2139d4db",
+    "runs/sho-wave1-913311e/output/EngineTypes/members.tsv": "c134e036694a55250ebd0e2582e4d8107243906cba8330958d5f970829da8397",
+    "runs/sho-wave1-913311e/output/EngineTypes/protocols.tsv": "d8d81e537d9ecb8e067f9ffd91f24beb300e906b88d87ecdbc5042e2d3af9c6c",
+    "runs/sho-wave1-913311e/output/EngineTypes/slots.tsv": "74905a3d326c64f6b24c5cb517b24e803c51ace5322cf6bb2f85ff0de87c25b5",
+    "runs/sho-wave1-913311e/output/EngineTypes/types.tsv": "ec31ff9a3e5826559cb15f911febc3fa3ea1aca65e0642a1a12296e55d350cc7",
+    "runs/sho-wave2-913311e/derived/coverage/eh_stubs.tsv": "1cda4a539f3d6bb9eb8eca1ec2de4f3a55c95ed4005848865ee0d94e2beb31c8",
+    "runs/sho-wave2-913311e/derived/coverage/funclets.tsv": "9bc6a86729ef9dce977a1faf3b790a354549dd5a792420bce4bee6086b6bbfd6",
+    "runs/sho-wave2-913311e/derived/coverage/intervals.tsv": "010bec3980d1cb3edcb82ef3956c5daa810c8db6409f4ef8110b2d789376bfd9",
+    "runs/sho-wave2-913311e/derived/coverage/seeds.tsv": "8a9cf16af0b4cf90f8099cfc6e174ede3cd4c9c02d031c752fa35143c4149b17",
+    "runs/sho-window-contracts-913311e/INDEX.json": "287953566e07e0acb30d3f7885dfba909a0d9a49a8e5db771d99e2962338304e",
+    "runs/sho-window-contracts-913311e/generated/sites.tsv": "6a1b64dd4dd371c00408546589f69f739f7b305e42ba81b0273b09a074e1a8c7",
+    "tools/offline/checkpoints.tsv": "9b0cd8fb2deb2e2ca2c9b75de64826c1306bded8fe12b07887fd9a8df99711dc"
+  },
+  "summary": {
+    "all_indirect_jumps": {
+      "stop:indirect-or-local-branch": 5823
+    },
+    "authorization": "none",
+    "eh4_handler_filter_targets": 16,
+    "eh4_tables": 9,
+    "eh_addresses": 29981,
+    "eh_words": 30083,
+    "exception_thunk_table_pad_exclusion_bytes": 607711,
+    "excluded_policy_addresses": 268,
+    "extents_sha256": "bd7446941a54b19b223b8a5b92eb370f4407ae147353503d336ee8ff1834577e",
+    "first_hold_reasons": {
+      "backward-or-self-transfer": 1,
+      "entry-padding": 68,
+      "excluded-call-destination": 75,
+      "exit-padding": 15,
+      "held-call-boundary": 9,
+      "indirect-call": 15,
+      "previous-jump-neighbor-not-ordinary": 1,
+      "previous-not-return-or-direct-jump": 11,
+      "raw-pe-literal-to-fence": 13,
+      "raw-pe-literal-to-interior": 45,
+      "unclosed-or-unverified-branch": 91,
+      "uncorroborated-typed-literal": 80,
+      "unexpected-raw-entry-alias": 7,
+      "unqualified-site-form": 1,
+      "unseparated-next-orphan": 11
+    },
+    "held": 443,
+    "inline_scope_addresses": {
+      "0x9ef058": [
+        "0x694c83"
+      ],
+      "0x9ef078": [
+        "0x694e63",
+        "0x694e77",
+        "0x694eaf",
+        "0x694eb3"
+      ],
+      "0x9ef0a0": [
+        "0x69510e",
+        "0x695137"
+      ],
+      "0x9ef0c0": [
+        "0x695194"
+      ],
+      "0x9ef0e0": [
+        "0x69527d"
+      ],
+      "0x9ef100": [
+        "0x695323"
+      ],
+      "0x9ef120": [
+        "0x695708",
+        "0x69571c"
+      ],
+      "0x9ef140": [
+        "0x695817",
+        "0x695833"
+      ],
+      "0x9f71f8": [
+        "0x6e8855",
+        "0x6e885b"
+      ]
+    },
+    "listed_bytes": 4409493,
+    "listed_sites": 1422697,
+    "members_union": 667,
+    "overlap_raw_hold_count": 0,
+    "pe_bytes_scanned": 6651904,
+    "pe_dword_windows": 6651901,
+    "policy_addresses": 177,
+    "qualified": 245,
+    "qualified_address_width_bytes_sha256": "89c37a9cc0377e3986cea4792e3f5f3f9219db80199271ba381e845b0ceba325",
+    "qualified_bytes": 8239,
+    "qualified_sites": 2761,
+    "qualified_tile_kind": {
+      "branch": 105,
+      "call-unowned-resume": 305,
+      "native": 2043,
+      "ret": 308
+    },
+    "raw_fence_hold_count": 14,
+    "raw_interior_hold_count": 45,
+    "raw_near_transfer_fields": 214130,
+    "raw_root_alias_hold_count": 7,
+    "safe_seh": 6870,
+    "selector_widths": 920218,
+    "typed_ops_count": 6214283,
+    "unowned_bytes": 330575,
+    "unowned_sites": 95298,
+    "w17_entries": 34206,
+    "w17_spans": 35855,
+    "w17_thunks": 158,
+    "w1_all_targets": 805,
+    "w1_declared_pointer_fields": 966,
+    "w1_unowned_distinct": {
+      "getter": 427,
+      "protocol": 21,
+      "setter": 240
+    },
+    "w1_unowned_roots": 688
+  }
+}

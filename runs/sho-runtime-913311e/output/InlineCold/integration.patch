@@ -1,0 +1,64 @@
+diff -r a/tools/lift/CMakeLists.txt b/tools/lift/CMakeLists.txt
+--- a/tools/lift/CMakeLists.txt	2026-12-29 12:04:32.787362800 +1100
++++ b/tools/lift/CMakeLists.txt	2026-12-29 12:04:32.838127200 +1100
+@@ -24,7 +24,7 @@
+         target_link_libraries(test_${case} PRIVATE lift)
+         add_test(NAME ${case} COMMAND test_${case})
+     endforeach()
+-    foreach(case GprSse AtomicAbi ClockBoundary StringServices VfsGate ReturnFrame HostAudit HostAudit_shift InitOrder X87Codec)
++    foreach(case GprSse AtomicAbi ClockBoundary StringServices VfsGate ReturnFrame HostAudit HostAudit_shift InitOrder X87Codec InlineCold)
+         if(case STREQUAL "GprSse")
+             set(group integer)
+         else()
+diff -r a/tools/lift/whole/generate.py b/tools/lift/whole/generate.py
+--- a/tools/lift/whole/generate.py	2026-12-29 12:04:32.777852800 +1100
++++ b/tools/lift/whole/generate.py	2026-12-29 12:04:32.838127200 +1100
+@@ -19,6 +19,7 @@
+ import image_data
+ import abi
+ import frame_rules
++import repe_cmpsb
+ import return_frame
+ import sse_lower
+ import thread_view
+@@ -227,6 +228,8 @@
+                 require(target not in self.denied, 'call-offline-boundary')
+                 self.calls.append(edge)
+                 return 'call', f'return call(m,{owner:#x},{va:#x},{target:#x},{resume:#x});', ''
++            if form == repe_cmpsb.FORM:
++                return 'branch', repe_cmpsb.lower(row, owner, self.image), ''
+             name, args, why = self.lower_cached(shape)
+             require(not why, why)
+             call = f'{name}(m,{va:#x}{args})'
+@@ -297,7 +300,7 @@
+         self.close_block()
+         self.used.update(self.prototypes)
+         decls = ''.join(self.ops.declarations[s] for s in sorted(self.prototypes))
+-        text = '#include "service.hpp"\nnamespace whole {\n' + decls + ''.join(self.code) + '}\n'
++        text = '#include "repe_cmpsb.hpp"\n#include "service.hpp"\nnamespace whole {\n' + decls + ''.join(self.code) + '}\n'
+         self.prototypes.clear()
+         self.code.clear()
+         return text.encode('ascii')
+@@ -381,7 +384,7 @@
+ def generation_inputs(export, image, policy):
+     # Runtime headers are ordinary CMake dependencies. Only re-emit when a
+     # translator input changes, never just because the host implementation did.
+-    modules = [integer, image_data, abi, frame_rules, sse_lower, thread_view, return_frame]
++    modules = [integer, image_data, abi, frame_rules, repe_cmpsb, sse_lower, thread_view, return_frame]
+     tools = [Path(__file__), *(Path(m.__file__) for m in modules), Path(integer.__file__).with_name('dup_load.py'),
+              Path(__file__).resolve().parents[2] / 'offline/pe_imports.py', abi.SERVICES,
+              export.parent / 'output/ReturnFrame/ledger.json']
+diff -r a/tools/lift/whole/program.cpp b/tools/lift/whole/program.cpp
+--- a/tools/lift/whole/program.cpp	2026-12-29 12:04:32.780853100 +1100
++++ b/tools/lift/whole/program.cpp	2026-12-29 12:04:32.838127200 +1100
+@@ -24,6 +24,10 @@
+     machine.environment.command_line_address = command_page;
+     for (unsigned i = 0; i < sizeof(stack_hi); ++i)
+         machine.regs.gpr[esp + i] = u8(stack_hi >> (8 * i));
++    // Win32 threads enter with DF clear. Other flags stay unknown.
++    constexpr unsigned direction = 0x20a;
++    machine.regs.known.define(direction);
++    machine.regs.flags[direction - flags_base] = 0;
+ }
+ 
+ Transfer stop(u32 pc, const char* instruction, const char* reason) {

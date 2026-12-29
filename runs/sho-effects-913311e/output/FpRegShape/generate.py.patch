@@ -1,0 +1,29 @@
+--- a/tools/lift/whole/generate.py
++++ b/tools/lift/whole/generate.py
+@@ -21,6 +21,7 @@
+ import boot
+ import cpu_view
+ import flag_pair
++import fp_register
+ import vfs_descriptor
+ import image_headers
+ import frame_rules
+@@ -321,6 +322,9 @@
+                 name, args = self.ops.intern(size, form, scalar_shape.lower(row, self.image, widths))
+             elif form in compare_shape.FORMS:
+                 name, args = self.ops.intern(size, form, compare_shape.lower(row, self.image, widths))
++            elif (form in fp_register.FORMS and size == 2 and
++                  fp_register.applies(form, raw := self.image[va-integer.BASE:resume-integer.BASE])):
++                name, args = self.ops.intern(size, form, fp_register.lower(row, raw, widths))
+             elif form in boot.X87:
+                 name, args = self.ops.intern(size, form, boot.scalar_ops(row, self.image, widths))
+             else:
+@@ -490,7 +494,7 @@
+     # translator input changes, never just because the host implementation did.
+     modules = [integer, image_data, abi, frame_rules, sse_lower, thread_view, return_frame, import_flow,
+                boot, x87_shapes, image_headers, repe_cmpsb, rep_string, boot.tls_shape, flag_pair, cpu_view, vfs_descriptor,
+-               module_flow, scalar_shape, compare_shape]
++               module_flow, scalar_shape, fp_register, compare_shape]
+     tools = [Path(__file__), *(Path(m.__file__) for m in modules), Path(integer.__file__).with_name('dup_load.py'),
+              Path(__file__).resolve().parents[2] / 'offline/pe_imports.py', abi.SERVICES,
+              frame_rules.LEDGER, PRECISION_SITES, FLAG_EVIDENCE, ALLOCATION_EVIDENCE,

@@ -1,0 +1,189 @@
+--- a/tools/lift/CMakeLists.txt
++++ b/tools/lift/CMakeLists.txt
+@@ -24,7 +24,7 @@
+         target_link_libraries(test_${case} PRIVATE lift)
+         add_test(NAME ${case} COMMAND test_${case})
+     endforeach()
+-    foreach(case GprSse AtomicAbi ClockBoundary StringServices VfsGate ReturnFrame HostAudit HostAudit_shift
++    foreach(case GprSse AtomicAbi ClockBoundary StringServices TextCalls VfsGate ReturnFrame HostAudit HostAudit_shift
+                  InitOrder X87Codec LeadByteAscii InlineCold ImageHeaders FiniteX87 X87Review FrameFidelity
+                  StartupC CommandGuard TlsShape RuntimeProof InitProof VirtualTime CoreCrt ShadowReview VfsReview
+                  FlagPair CpuView PrecisionHost PrecisionHostCall ByteControl FrameIntegration)
+@@ -42,7 +42,7 @@
+     target_sources(test_FrameIntegration PRIVATE whole/program.cpp)
+     target_sources(test_PrecisionHostCall PRIVATE whole/service.cpp)
+     target_include_directories(test_ByteControl PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/lift/whole/synthetic")
+-    foreach(case HostAudit RuntimeProof CoreCrt VirtualTime)
++    foreach(case HostAudit RuntimeProof CoreCrt VirtualTime TextCalls)
+         target_sources(test_${case} PRIVATE whole/service.cpp whole/program.cpp)
+     endforeach()
+     foreach(case RuntimeProof CoreCrt)
+--- a/tools/lift/integer/machine.hpp
++++ b/tools/lift/integer/machine.hpp
+@@ -15,6 +15,22 @@
+ 
+ inline constexpr unsigned esp = 16, flags_base = 0x200, flags_end = 0x215;
+ inline constexpr std::size_t shadow_depth = 256;
++
++// Metadata for a non-numeric guest value; none of these fields is a guest GPR
++// value. Only nonvolatile dword GPRs can carry it across a fused local service.
++struct ImportDefinition {
++    u32 owner{}, load_pc{}, slot{};
++    unsigned reg_offset{};
++
++    constexpr bool valid() const noexcept {
++        return owner && load_pc && load_pc <= UINT32_MAX - 6 && slot && slot % 4 == 0 &&
++               (reg_offset == 12 || reg_offset == 20 || reg_offset == 24 || reg_offset == 28);
++    }
++    constexpr bool overlaps(unsigned off, unsigned size) const noexcept {
++        return owner && off < reg_offset + 4 && reg_offset < off + size;
++    }
++    constexpr bool operator==(const ImportDefinition&) const noexcept = default;
++};
+ 
+ struct Registers {
+     std::array<u8, 32> gpr{};
+@@ -44,6 +60,13 @@
+     std::array<u32, shadow_depth> callers{};
+     Word remaining;
+ 
++private:
++    friend class Step;
++    ImportDefinition opaque{};
++
++public:
++    u32 opaque_owner() const noexcept { return opaque.owner; }
++
+     Machine(std::span<const CallEdge> permitted, Word text_lo, Word text_hi,
+             Word stack_lo, Word stack_hi, Word budget)
+         : policy(text_lo, text_hi, stack_lo, stack_hi, budget, permitted), remaining(budget) {}
+@@ -57,6 +80,7 @@
+     u32 address = 0;
+     Word value = 0;
+     unsigned width = 0;
++    bool clears_opaque = false;
+ 
+     template<class T>
+     Word read(u32 where) {
+@@ -74,6 +98,7 @@
+ 
+     Word reg(unsigned off, unsigned size) const {
+         if (!size || size > 4 || off > next.gpr.size() - size) throw Fault{Stop::unsupported, site.va};
++        if (!clears_opaque && machine.opaque.overlaps(off, size)) throw Fault{Stop::unsupported, site.va};
+         Word word = 0;
+         for (unsigned i = 0; i < size; ++i) word |= Word(next.gpr[off + i]) << (8 * i);
+         return word;
+@@ -81,7 +106,28 @@
+ 
+     void put(unsigned off, unsigned size, Word word) {
+         if (!size || size > 4 || off > next.gpr.size() - size) throw Fault{Stop::unsupported, site.va};
++        if (!clears_opaque && machine.opaque.overlaps(off, size)) {
++            // A partial overwrite cannot materialize the other bytes of a
++            // function identity. A full independent definition kills it.
++            if (size != 4 || off != machine.opaque.reg_offset) throw Fault{Stop::unsupported, site.va};
++            clears_opaque = true;
++        }
+         for (unsigned i = 0; i < size; ++i) next.gpr[off + i] = u8(word >> (8 * i));
++    }
++
++    void retire_import(ImportDefinition def) {
++        if (!def.valid() || site.va != def.load_pc || site.length != 6 ||
++            (machine.opaque.owner && (machine.opaque.owner != def.owner || machine.opaque.reg_offset != def.reg_offset)))
++            throw Fault{Stop::unsupported, site.va};
++        put(def.reg_offset, 4, 0);  // canonical storage, NOT a readable guest zero
++        retire();
++        machine.opaque = def;
++    }
++
++    bool holds_import(const ImportDefinition& def) const noexcept {
++        if (clears_opaque || !def.valid() || machine.opaque != def) return false;
++        for (unsigned i = 0; i < 4; ++i) if (next.gpr[def.reg_offset + i] != 0) return false;
++        return true;
+     }
+ 
+     Word flag(unsigned off) const {
+@@ -138,10 +184,12 @@
+         }
+         if (status != Status::ok) throw Fault{Stop::memory, site.va, status};
+         machine.regs = next;
++        if (clears_opaque) machine.opaque = {};
+         --machine.remaining;
+     }
+ 
+     Transfer call(u32 owner, u32 target, u32 resume) {
++        if (machine.opaque.owner) throw Fault{Stop::unsupported, site.va};
+         const Word pointer = reg(esp, 4);
+         if (pointer < 4) throw Fault{Stop::bad_call, site.va, Status::ok, CallStatus::stack_bounds};
+         const auto status = machine.ram.check_word_store(site, u32(pointer - 4));
+@@ -156,6 +204,7 @@
+     }
+ 
+     Transfer ret(unsigned cleanup, CallPolicy<shadow_depth>::ReturnHold release = {}) {
++        if (machine.opaque.owner) throw Fault{Stop::unsupported, site.va};
+         const auto pointer = reg(esp, 4);
+         const auto result = machine.policy.ret(load(pointer, 4), pointer, cleanup, site.va, release);
+         if (result.status != CallStatus::ok) throw Fault{Stop::bad_return, site.va, Status::ok, result.status};
+--- a/tools/lift/whole/program.cpp
++++ b/tools/lift/whole/program.cpp
+@@ -80,6 +80,8 @@
+     if (request.pc >= block.end) return stop(request.pc, "dispatch", "unlisted bytes");
+     if (!block.owner || request.owner != block.owner)
+         return stop(request.pc, "dispatch", "orphan or cross-owner jump");
++    if (const auto sealed = machine.opaque_owner(); sealed && block.owner != sealed)
++        return stop(request.pc, "dispatch", "opaque register crossed its defining owner");
+     return block.execute(machine, request.pc);
+ }
+ 
+--- a/tools/lift/whole/service.cpp
++++ b/tools/lift/whole/service.cpp
+@@ -4,6 +4,7 @@
+ #include "control_precision.hpp"
+ #include "lead_byte_ascii.hpp"
+ #include "string_services.hpp"
++#include "text_calls.hpp"
+ 
+ namespace whole {
+ namespace {
+@@ -37,13 +38,12 @@
+     default: throw Blocked{pc, "service", "not a declared direct import"};
+     }
+ }
+-}
+ 
+-void local_call(Client& m, u32 pc, Service service) {
+-    const u8 length = (service == Service::memory_copy || service == Service::memory_set ||
+-                       service == Service::control_precision) ? 5 : 6;
+-    const Site site{pc, length, Site::whole_instruction};
+-    Step step(m, pc, length);
++// Only the checked direct and sealed-register entry points select the encoding
++// length. Both execute exactly the same guest stack, result and clobber rules.
++void local_call_body(Client& m, Step& step, Site site, Service service) {
++    const auto pc = site.va;
++    const auto length = site.length;
+     const auto abi = signature(pc, service);
+     const auto pointer = u32(step.reg(esp, 4));
+     const u32 bytes = abi.arguments * 4;
+@@ -95,5 +95,23 @@
+     step.retire();
+     m.xmm = {};
+ }
++}  // namespace
++
++void local_call(Client& m, u32 pc, Service service) {
++    const u8 length = (service == Service::memory_copy || service == Service::memory_set ||
++                       service == Service::control_precision) ? 5 : 6;
++    Step step(m, pc, length);
++    local_call_body(m, step, {pc, length, Site::whole_instruction}, service);
++}
++
++void text_calls::invoke(Client& m, u32 owner, u32 pc, const Use& use) {
++    constexpr u8 length = 2;  // FF /2, mod=11, no prefix
++    const auto& def = use.definition;
++    Step step(m, pc, length);
++    if (!pc || pc > UINT32_MAX - length || pc != use.call_pc || owner != def.owner ||
++        !step.holds_import(def))
++        throw Blocked{pc, "CALL", "missing or mismatched string import definition"};
++    local_call_body(m, step, {pc, length, Site::whole_instruction}, approved_service(def.slot, pc));
++}
+ 
+ }  // namespace whole

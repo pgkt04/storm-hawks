@@ -1,0 +1,75 @@
+--- a/tools/lift/guest_heap.hpp
++++ b/tools/lift/guest_heap.hpp
+@@ -121,6 +121,20 @@
+     }
+ 
+ public:
++    // Range witness only: no mapping, initialization, family conversion or
++    // ownership transfer. The ledger, not address arithmetic or page rights,
++    // decides whether a subspan is still inside a single live allocation.
++    [[nodiscard]] static u32 storage_remaining(const Ram& ram, u32 address) noexcept {
++        if (address < base || address >= ram.heap_frontier_) return 0;
++        const auto& blocks = ram.heap_blocks_;
++        const auto after = std::upper_bound(blocks.begin(), blocks.end(), address,
++            [](u32 value, const Ram::HeapBlock& block) { return value < block.origin; });
++        if (after == blocks.begin()) return 0;
++        const auto& block = *(after - 1);
++        const auto offset = address - block.origin;
++        return offset < block.bytes ? block.bytes - offset : 0;
++    }
++
+     [[nodiscard]] static Status allocate(Ram& ram, Site site, Size bytes, u32& out) {
+         return allocate_as(ram, site, bytes, out, Ram::HeapFamily::c);
+     }
+--- a/tools/lift/whole/win_paths.hpp
++++ b/tools/lift/whole/win_paths.hpp
+@@ -1,8 +1,6 @@
+ #pragma once
+ 
+-#include "service.hpp"
+-#include <array>
+-#include <span>
++#include "path_profile.hpp"
+ 
+ namespace whole::win_paths {
+ 
+@@ -30,36 +28,13 @@
+     if (dest != sp + offset)
+         frame.reject("GetModuleFileNameA output must be the disjoint stack local");
+ 
+-    namespace cg = command_guard;
+-    constexpr auto layout = cg::expected;
+-    constexpr auto name_offset = layout.module_name - layout.acmdln_cell;
+-    constexpr auto cwd_offset = layout.cwd - layout.acmdln_cell;
+-    constexpr auto bytes = cwd_offset - name_offset; // includes the terminator
++    constexpr auto bytes = ModulePrefix::name_bytes;
+     static_assert(bytes <= capacity);
+     if (size < bytes) frame.reject("GetModuleFileNameA truncation or failure requires last-error semantics");
+     if (size != capacity) frame.reject("GetModuleFileNameA expected MAX_PATH at this call");
+ 
+-    // The loader validated the no-switch prefix but the CRT page is writable.
+-    // Never treat a guest-selected string or a different profile as the image.
+-    const auto profile = frame.environment.path_profile;
+-    if (!profile || frame.environment.command_line_address != layout.command_line_address)
+-        frame.reject("GetModuleFileNameA requires a pinned loader profile");
+-    constexpr auto cave = cwd_offset + sizeof(R"(C:\runs\offline\cave_track)");
+-    constexpr auto saharr = cwd_offset + sizeof(R"(C:\runs\offline\saharr_test_2)");
+-    static_assert(cave < saharr);
+-    std::array<u8, saharr> prefix;
+-    std::size_t n;
+-    switch (*profile) {
+-    case cg::Profile::cave_track: n = cave; break;
+-    case cg::Profile::saharr_test_2: n = saharr; break;
+-    default: frame.reject("GetModuleFileNameA unknown loader profile");
+-    }
+-    for (u32 i = 0; i < n; ++i) prefix[i] = frame.get8(layout.acmdln_cell + i);
+-    if (!cg::accepts(*profile, layout, std::span(prefix).first(n)))
+-        frame.reject("GetModuleFileNameA command prefix changed");
+-
+-    // Frame::write checks the complete store before changing guest bytes.
+-    frame.write(dest, std::span(prefix).subspan<name_offset, bytes>());
++    const ModulePrefix prefix(frame);
++    frame.write(dest, prefix.module());
+     frame.set_result(bytes - 1);
+ }
+ 

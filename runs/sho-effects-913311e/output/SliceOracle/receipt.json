@@ -1,0 +1,213 @@
+{
+  "scope": "static window join and source obligations only; side arms included, no execution or reachability claim",
+  "runtime_sha256": "ed97b1088a2ae4e782af9b4c66d43fee2fe5136bf6f075bfcf8bd2e303b17e55",
+  "instructions": 148,
+  "kinds": {
+    "native": 110,
+    "call": 2,
+    "service": 8,
+    "branch": 22,
+    "stop": 3,
+    "initializer": 1,
+    "ret": 2
+  },
+  "explicit_stops": {
+    "0x694d41": "import:KERNEL32.dll!Sleep",
+    "0x694d57": "call-thunk",
+    "0x694f37": "import:MSVCR80.dll!_encode_pointer"
+  },
+  "service_layouts": {
+    "0x69579b": {
+      "service": "system_filetime",
+      "pending": "0x1fffd4",
+      "pre_call": "0x1fffd8",
+      "argument_bytes": 4,
+      "ceiling": "0x1ffffc",
+      "write": [
+        "0x1ffff0",
+        "0x1ffff8"
+      ]
+    },
+    "0x6957a7": {
+      "service": "process_id",
+      "pending": "0x1fffd8",
+      "pre_call": "0x1fffdc",
+      "argument_bytes": 0,
+      "ceiling": "0x1ffffc",
+      "write": null
+    },
+    "0x6957af": {
+      "service": "thread_id",
+      "pending": "0x1fffd8",
+      "pre_call": "0x1fffdc",
+      "argument_bytes": 0,
+      "ceiling": "0x1ffffc",
+      "write": null
+    },
+    "0x6957b7": {
+      "service": "tick_count",
+      "pending": "0x1fffd8",
+      "pre_call": "0x1fffdc",
+      "argument_bytes": 0,
+      "ceiling": "0x1ffffc",
+      "write": null
+    },
+    "0x6957c3": {
+      "service": "performance_counter",
+      "pending": "0x1fffd4",
+      "pre_call": "0x1fffd8",
+      "argument_bytes": 4,
+      "ceiling": "0x1ffffc",
+      "write": [
+        "0x1fffe8",
+        "0x1ffff0"
+      ]
+    },
+    "0x694d01": {
+      "service": "startup_info",
+      "pending": "0x1fff7c",
+      "pre_call": "0x1fff80",
+      "argument_bytes": 4,
+      "ceiling": "0x1fff84",
+      "write": [
+        "0x1fff94",
+        "0x1fffd8"
+      ]
+    },
+    "0x694d27": {
+      "service": "interlocked_compare_exchange",
+      "pending": "0x1fff74",
+      "pre_call": "0x1fff78",
+      "argument_bytes": 12,
+      "ceiling": "0x1fff84",
+      "write": [
+        "0xa74b14",
+        "0xa74b18"
+      ]
+    },
+    "0x694f2f": {
+      "service": "set_app",
+      "pending": "0x1fff70",
+      "pre_call": "0x1fff74",
+      "argument_bytes": 4,
+      "ceiling": "0x1fff78",
+      "write": [
+        "0x7ffd9000",
+        "0x7ffd9004"
+      ]
+    }
+  },
+  "unique_operations": 75,
+  "checked_flag_definitions": {
+    "0x694d2f": {
+      "518": [
+        "0x694d2d"
+      ]
+    },
+    "0x694d33": {
+      "518": [
+        "0x694d31"
+      ]
+    },
+    "0x694d53": {
+      "518": [
+        "0x694d51"
+      ]
+    },
+    "0x694d66": {
+      "518": [
+        "0x694d64"
+      ]
+    },
+    "0x694ed1": {
+      "518": [
+        "0x694ec8"
+      ]
+    },
+    "0x694ee6": {
+      "518": [
+        "0x694edc"
+      ]
+    },
+    "0x694ef5": {
+      "518": [
+        "0x694eef"
+      ]
+    },
+    "0x694efd": {
+      "518": [
+        "0x694ef7"
+      ]
+    },
+    "0x694f06": {
+      "512": [
+        "0x694eff"
+      ],
+      "518": [
+        "0x694eff"
+      ]
+    },
+    "0x694f19": {
+      "512": [
+        "0x694f12"
+      ],
+      "518": [
+        "0x694f12"
+      ]
+    },
+    "0x694f23": {
+      "518": [
+        "0x694f0a",
+        "0x694f1d"
+      ]
+    },
+    "0x695787": {
+      "518": [
+        "0x695780"
+      ]
+    },
+    "0x69578b": {
+      "518": [
+        "0x695789"
+      ]
+    },
+    "0x6957d3": {
+      "518": [
+        "0x6957d1"
+      ]
+    },
+    "0x6957de": {
+      "518": [
+        "0x6957dc"
+      ]
+    },
+    "0x6957e2": {
+      "512": [
+        "0x6957e2"
+      ]
+    }
+  },
+  "same_word_store_forwarding": [
+    "0x69559e",
+    "0x695771",
+    "0x695775"
+  ],
+  "header_steps": [
+    "0x694ec8",
+    "0x694ed7",
+    "0x694edc",
+    "0x694ee8",
+    "0x694f12",
+    "0x694f1d"
+  ],
+  "native_access_forms": {
+    "implicit stack": 30,
+    "frame relative": 22,
+    "TIB": 3,
+    "TIB Self + StackBase offset": 1,
+    "RW image data": 9,
+    "typed header": 6,
+    "unmapped PE32+ arm": 2,
+    "open frame argument": 2
+  }
+}

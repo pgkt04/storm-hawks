@@ -1,0 +1,303 @@
+{
+  "inputs": {
+    "client_sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "functions_sha256": "d60d2f5078df36870fa1a2d9294481a1f49fd261d4bc41744ba7a2001b9c81b3",
+    "listing_sha256": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a"
+  },
+  "match": {
+    "caller": {
+      "pc": "0x694f90",
+      "resume": "0x694f95"
+    },
+    "body": {
+      "entry": "0x69573a",
+      "end": "0x695763"
+    },
+    "control": {
+      "pc": "0x695748",
+      "length": 5,
+      "resume": "0x69574d",
+      "thunk": "0x6958d6",
+      "slot": "0x8a44fc",
+      "arguments": [
+        "0x0",
+        "0x10000",
+        "0x30000"
+      ],
+      "convention": "cdecl",
+      "cleanup_bytes": 12
+    },
+    "success": {
+      "condition": "EAX == 0",
+      "trace": [
+        "0x69573a",
+        "0x69573b",
+        "0x695740",
+        "0x695745",
+        "0x695747",
+        "0x695748",
+        "0x69574d",
+        "0x695750",
+        "0x695752",
+        "0x695761",
+        "0x695762"
+      ]
+    },
+    "failure": {
+      "condition": "EAX != 0",
+      "pc": "0x695759",
+      "thunk": "0x6958d0",
+      "slot": "0x8a4500",
+      "arguments": [
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "disposition": "stop",
+      "resume": null,
+      "trace": [
+        "0x69573a",
+        "0x69573b",
+        "0x695740",
+        "0x695745",
+        "0x695747",
+        "0x695748",
+        "0x69574d",
+        "0x695750",
+        "0x695752",
+        "0x695754",
+        "0x695755",
+        "0x695756",
+        "0x695757",
+        "0x695758",
+        "0x695759"
+      ]
+    },
+    "unreached": [
+      "0x69575e"
+    ],
+    "lowest_stack_byte": {
+      "success": -20,
+      "failure": -28
+    }
+  },
+  "controls": {
+    "accepted": [
+      {
+        "control": "unmodified",
+        "control_thunk": "0x6958d6",
+        "stop_thunk": "0x6958d0"
+      },
+      {
+        "control": "thunks exchanged, calls retargeted",
+        "control_thunk": "0x6958d0",
+        "stop_thunk": "0x6958d6"
+      }
+    ],
+    "refused": [
+      {
+        "control": "precision 24 bits",
+        "reason": "control-arguments"
+      },
+      {
+        "control": "precision 64 bits",
+        "reason": "control-arguments"
+      },
+      {
+        "control": "mask also covers exceptions",
+        "reason": "control-arguments"
+      },
+      {
+        "control": "mask and value exchanged",
+        "reason": "control-arguments"
+      },
+      {
+        "control": "currentControl not zeroed",
+        "reason": "argument-not-constant"
+      },
+      {
+        "control": "cleanup 8",
+        "reason": "unknown-stack-word"
+      },
+      {
+        "control": "cleanup 16",
+        "reason": "unknown-stack-word"
+      },
+      {
+        "control": "no cleanup",
+        "reason": "encoding:+19"
+      },
+      {
+        "control": "cleanup via EBP",
+        "reason": "encoding:+19"
+      },
+      {
+        "control": "missing final POP",
+        "reason": "encoding:+39"
+      },
+      {
+        "control": "RET 4",
+        "reason": "encoding:+40"
+      },
+      {
+        "control": "result ignored",
+        "reason": "branch-not-on-result"
+      },
+      {
+        "control": "inverted branch",
+        "reason": "encoding:+24"
+      },
+      {
+        "control": "AL-only test",
+        "reason": "encoding:+22"
+      },
+      {
+        "control": "success enters watson cleanup",
+        "reason": "unknown-stack-word"
+      },
+      {
+        "control": "success enters watson pushes",
+        "reason": "watson-without-failure"
+      },
+      {
+        "control": "success branch leaves body",
+        "reason": "branch-target"
+      },
+      {
+        "control": "backward branch",
+        "reason": "branch-target"
+      },
+      {
+        "control": "branch into an instruction",
+        "reason": "control-leaves-body"
+      },
+      {
+        "control": "failure calls control again",
+        "reason": "control-callers"
+      },
+      {
+        "control": "failure calls elsewhere",
+        "reason": "unexpected-call"
+      },
+      {
+        "control": "failure falls through",
+        "reason": "encoding:+31"
+      },
+      {
+        "control": "four watson arguments",
+        "reason": "argument-not-constant"
+      },
+      {
+        "control": "nonzero watson argument",
+        "reason": "encoding:+26"
+      },
+      {
+        "control": "first call is watson",
+        "reason": "control-callers"
+      },
+      {
+        "control": "import renamed",
+        "reason": "import-count"
+      },
+      {
+        "control": "slots exchanged only",
+        "reason": "owner"
+      },
+      {
+        "control": "both thunks use the watson slot",
+        "reason": "slot-references"
+      },
+      {
+        "control": "CALL through the slot",
+        "reason": "not-import-thunk"
+      },
+      {
+        "control": "second slot reference",
+        "reason": "slot-references"
+      },
+      {
+        "control": "second control caller",
+        "reason": "control-callers"
+      },
+      {
+        "control": "second watson caller",
+        "reason": "entry-edges"
+      },
+      {
+        "control": "second entry caller",
+        "reason": "entry-edges"
+      },
+      {
+        "control": "jump between push and call",
+        "reason": "entry-edges"
+      },
+      {
+        "control": "jump to watson continuation",
+        "reason": "entry-edges"
+      },
+      {
+        "control": "entry address taken",
+        "reason": "address-taken"
+      },
+      {
+        "control": "watson continuation address taken",
+        "reason": "address-taken"
+      },
+      {
+        "control": "listing-only extra edge",
+        "reason": "transfer-disagreement"
+      },
+      {
+        "control": "bytes changed, old listing",
+        "reason": "listing"
+      },
+      {
+        "control": "listing row missing",
+        "reason": "listing"
+      },
+      {
+        "control": "listing operation missing",
+        "reason": "listing"
+      },
+      {
+        "control": "listing boolean for one",
+        "reason": "listing"
+      },
+      {
+        "control": "listing call retargeted",
+        "reason": "listing"
+      },
+      {
+        "control": "listing return word changed",
+        "reason": "listing"
+      },
+      {
+        "control": "thunk listing slot changed",
+        "reason": "listing"
+      },
+      {
+        "control": "body truncated before failure",
+        "reason": "owner"
+      },
+      {
+        "control": "continuation split from body",
+        "reason": "owner"
+      },
+      {
+        "control": "thunk not an entry",
+        "reason": "owner"
+      }
+    ]
+  },
+  "counts": {
+    "accepted": 2,
+    "refused": 48
+  },
+  "assumptions": [
+    "MSVCR80.dll!_controlfp_s follows cdecl: 3 words, EAX result, ESI/EDI/EBX/EBP preserved, plain return",
+    "the DLL is not an input: neither its device effects nor the no-return of _invoke_watson is proved here",
+    "computed transfers are bounded only by the whole-file absence of a literal for these addresses"
+  ]
+}

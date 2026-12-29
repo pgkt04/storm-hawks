@@ -1,0 +1,122 @@
+--- a/tools/lift/whole/check_seals.py
++++ b/tools/lift/whole/check_seals.py
+@@ -27,6 +27,17 @@
+ WINDOW_PATH = 'runs/sho-window-contracts-913311e/output/CharFlow/grants.tsv'
+ APP_NAME = 'MSVCR80.dll!strchr'
+ APP_OWNER, APP_LOAD, APP_USE, APP_SLOT = 0x623e00, 0x623e3e, 0x623e4f, 0x8a46b0
++# Inclusive ranges. Pin every typed operand and every original byte independently
++# from the generator-side joined selector witness. No attach, helper, or callback
++# authority: these are origins of existing App bind/use rows, not new rows.
++ALT_EVIDENCE = (
++    (0x4015f3, 0x401615, 0x4014b0, '1380f739d14f8c2cfb33b2052f642a33a5f6710af300db4dbf31d84b2b57bae6',
++     '18f9c1b2444278c88695d035d90036f0337a7791876f7dc38e0e53a0dc7ea858'),
++    (0x42f170, 0x42f1aa, 0x42f170, '0998db1e98f51bc66ec6dd0e187a27aa21379fe6e07abe36cc39828c95d42049',
++     'd108a0c614db57379e8f43dfd5be1c80c316e36353644a460565c6e558dca9fe'),
++    (0x6233b0, 0x623416, 0x6233b0, 'a85b5d02aa9410e2099a72b30e1b7cc04f75e54f850a409e93ac068dc97490ec',
++     'ae6a8686105f3fcbcee83693ae08850f954743e937da91c2aa5af367037df166'),
++)
+ GRANT_FIELDS = 'pc\trole\towner\tload\tslot\treg_offset\timport\tsize\tbytes'
+ SITES = 'va\tsize\tops\towner\tmnemonic\tkind\ttarget\treason'
+ CDECL = {'MSVCR80.dll!strtok': ('string_token', 2), 'MSVCR80.dll!memmove': ('memory_move', 3),
+@@ -273,9 +284,11 @@
+     owners = {r.owner for r in rows.values()}
+     local = {owner: {} for owner in owners}
+     interior = [(a, b, owner) for owner in owners for a, b in bodies[owner][1]]
+-    # Both arms, the loop and its kill, and the sole permitted parent. Pin the
++    # Both arms, the loop and its kill, and the original permitted parent. Pin the
+     # generated kinds as well as operands: a stopped constructor is not a return.
+     window = hashlib.sha256() if APP_USE in rows else None
++    alternate = hashlib.sha256() if window is not None else None
++    ancestors = []
+     end = 0
+     for line in lines[1:]:
+         address, size, ops, owner, form, kind, target, reason = line.split('\t')
+@@ -284,12 +297,20 @@
+         end = va + size
+         if window is not None and (APP_OWNER <= va <= 0x623f11 or 0x88f100 <= va <= 0x88f124):
+             window.update((line + '\n').encode('ascii'))
++        if alternate is not None and (0x42f170 <= va < 0x42f1ab or 0x6233b0 <= va < 0x623417):
++            alternate.update((line + '\n').encode('ascii'))
+         kinds[kind] += 1
+         home = int(owner, 16) if owner else 0
+         if home in owners:
+             local[home][va] = size, kind
+         if target:
+             goal = int(target, 16)
++            if alternate is not None and goal in (0x4014b0, 0x42f170):
++                ancestors.append((va, home, goal, size, form, kind))
++            if alternate is not None and (0x42f170 < goal < 0x42f1ab or 0x6233b0 < goal < 0x623417 or
++                                          APP_OWNER < goal < 0x623e56):
++                need((va, home, goal, kind) == (0x6233db, 0x6233b0, 0x623402, 'branch'),
++                     'app-window', 'transfer bypasses an alternate producer or helper tail')
+             for a, b, inside in interior:
+                 if a <= goal <= b and home != inside:
+                     incoming[inside].add(goal)
+@@ -312,6 +333,12 @@
+                     e.imports.get(int.from_bytes(raw[-4:], 'little')) in CDECL:
+                 raise Reject('new-authority', f'string slot load {address} is {kind}')
+     need(seen.keys() == rows.keys(), 'site-row', f'missing {[hex(v) for v in sorted(rows.keys() - seen.keys())]}')
++    if alternate is not None:
++        need(ancestors == [(0x401611, 0x4014b0, 0x42f170, 5, 'CALL', 'call'),
++                           (0x694e24, 0x694ce9, 0x4014b0, 5, 'CALL', 'call')],
++             'app-window', 'alternate ordinary ancestor edges differ')
++        need(alternate.hexdigest() == '6584851f71bbcbe5dfbd8c59693a1b6a4e35fe65e54227165957e0424056d4f3',
++             'app-window', 'alternate caller/helper kinds, targets or resumes differ')
+     if window is not None:
+         need(window.hexdigest() == 'c12c55ec503ca0ab56065437e30d9d43316836a5fd87d12be0c37c145fc97206',
+              'app-window', 'caller or live interval differs from its reviewed kinds/targets/stops')
+@@ -376,13 +403,22 @@
+                         todo.append(prev)
+             need(reached, 'flow', f'{row.pc:#x} never sees its load')
+             if row.name == APP_NAME:
+-                # The checked tuple selects just this caller. The hash includes
++                # The checked tuple selects only the reviewed parents. The hash includes
+                 # each instruction boundary, opcode and every typed input/output.
+                 def serial(seq):
+                     return digest(json.dumps(seq, separators=(',', ':')).encode('ascii'))
+                 parent = bodies.get(0x88f100)
++                # One listing scan, including the retained W20 parent.
++                witnesses = e.listing([(0x88f100, 0x88f124), *((lo, hi) for lo, hi, *_ in ALT_EVIDENCE)])
++                for lo, hi, who, ir_hash, byte_hash in ALT_EVIDENCE:
++                    homes = [(owner_va, thunk, a, b) for owner_va, (thunk, ranges_) in bodies.items()
++                             for a, b in ranges_ if a <= hi and lo <= b]
++                    need(len(homes) == 1 and homes[0][:2] == (who, False) and homes[0][2] <= lo <= hi <= homes[0][3] and
++                         serial([r for r in witnesses if lo <= r[0] <= hi]) == ir_hash and
++                         digest(e.code(lo, hi + 1 - lo)) == byte_hash, 'app-flow', f'changed alternate witness {lo:#x}')
++                need(e.code(0x8ab010, 7) == b'Device\0', 'app-flow', 'alternate literal or terminator differs')
+                 need(parent == (False, [(0x88f100, 0x88f124)]) and spans == [(APP_OWNER, 0x624124)] and
+-                     serial(e.listing(parent[1])) == '78383b7174993ce489ca38b936f092a8f91dc7b07292b7078bc0a0aafa2e29ae' and
++                     serial([r for r in witnesses if 0x88f100 <= r[0] <= 0x88f124]) == '78383b7174993ce489ca38b936f092a8f91dc7b07292b7078bc0a0aafa2e29ae' and
+                      serial([[p, *v] for p, v in sorted(code.items())]) == '2eb83c91afb8da15eb4dd257d76dff4c7f6d9c74e6ed95fb0cc8acde861763aa' and
+                      e.code(0x8a86a8, 11) == b'Device/App\0' and e.code(0x623f00, 2) == b'\xff\xd3' and
+                      e.code(0x623f11, 2) == b'\x33\xdb', 'app-flow', 'wrong register, caller, literal, loop or kill')
+@@ -491,7 +527,10 @@
+          'runtime', 'slot switch differs from the client imports')
+     if APP_USE in rows:
+         for path, expected in {
+-            'whole/app_strchr.hpp': '74c568640838dfc22daf3ff79946f2ffa50cb9faa656f2a2dbab17825b52fa78',
++            'integer/call_policy.hpp': '1fb829d82b1bc450682f1579964d604166fa9a897b97d59db5ad4d2a61631396',
++            'whole/app_strchr.hpp': '89d42c76d0c569a926c37cf6b1225e46d377ccbcaeadabcea1d2f46f71cd143b',
++            'whole/path_profile.hpp': '7857b0bd1036c7f881ffa3165d9737df3f7bc4d18abd35f9ce5cbca5d3d91372',
++            'whole/command_guard.hpp': '0ce9f5d3f72fab2c606153e41ea1049d6e4095343bf9e2f4714cc92d80bd0e02',
+             'whole/bounded_strchr.hpp': 'dad9d70aae4762d850c8459058c00a019de2d2ef9f8c92da1670e336ccc21630',
+         }.items():
+             need(digest(e.runtime(path).encode('utf-8')) == expected, 'runtime', f'changed string contract: {path}')
+@@ -617,7 +656,8 @@
+     ours = [v for k, v in compiler.items() if k.endswith('output/StringSlots/grants.tsv')]
+     need(ours == [digest(grants)], 'receipt', 'generator did not read the reviewed grants')
+     need(compiler.get(WINDOW_PATH) == WINDOW_GRANTS, 'receipt', 'generator did not read the reviewed App grants')
+-    need(compiler.get('tools/lift/whole/strchr_flow.py') == digest((lift / 'whole/strchr_flow.py').read_bytes()),
++    need(compiler.get('tools/lift/whole/strchr_flow.py') ==
++         '74561853a2f45eb782e4b8d9e1942e587991bd70e145a32cbe101bd3b36c7c23' == digest((lift / 'whole/strchr_flow.py').read_bytes()),
+          'receipt', 'App flow recognizer differs from generated.json')
+     tool = [v for k, v in compiler.items() if k.endswith('tools/lift/whole/import_flow.py')]
+     need(tool == [digest((lift / 'whole/import_flow.py').read_bytes())], 'receipt', 'import_flow.py changed since generation')
+@@ -658,6 +698,7 @@
+             if r['image'] == 'sho' and r['if_presented'] in ('gated', 'unsupported')}
+         source = a.evidence / 'export/indexed/sho.text.jsonl.gz'
+         pinned(source, LISTING)
++        pinned(source.with_suffix('.gz.widths'), 'dad95aeb16bec34ec919b5b23b73a62ea5be541dd79b3cf023ffd3239ba4ac6f')
+         built = None
+         if a.build:
+             exe = (a.build / 'skyrace-offline.exe').read_bytes()

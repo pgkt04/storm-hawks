@@ -1,0 +1,125 @@
+{
+ "inputs": {
+  "exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "w0": "fd7169dc8e9902630a3d7d3ed33da440c6f628df919a948af23188f9ee600247",
+  "cut_ranges": "9b77a6d38e37c6da3a35ef78872590da17073ef361ac37c815a724be16fd8274",
+  "return_hypothesis": "98f15e1c896e742b6644f4ec8e2766d2f95fc384d86c0a80bbbe9a2417160210"
+ },
+ "import": {
+  "slot": "0x8a46a0",
+  "dll_and_name": [
+   "MSVCR80.dll",
+   "??3@YAXPAX@Z"
+  ],
+  "thunk": "0x694fc6",
+  "thunk_bytes": "ff25a0468a00",
+  "w0_name": "operator_delete"
+ },
+ "raw_e8_matches": 4235,
+ "raw_e8_outside_w0": 281,
+ "raw_e8_outside_w0_decoded_in_a_continuation": 91,
+ "raw_e9_matches": 1,
+ "after_noreturn_control": {
+  "sites": 786,
+  "flow_without_issue": 0,
+  "cleanup_first": 0
+ },
+ "w2_flow_sites": {
+  "rows_at_continuation_instructions": 26,
+  "sites_direct_CALL_to_thunk": 3954
+ },
+ "listed_rows_in_flow_of_non_consistent_sites": [
+  {
+   "site": "0x4fbdb3",
+   "rows": 59,
+   "first": "0x4fbdfd",
+   "misaligned": []
+  },
+  {
+   "site": "0x62a59b",
+   "rows": 20,
+   "first": "0x62a5bb",
+   "misaligned": []
+  },
+  {
+   "site": "0x676f66",
+   "rows": 9,
+   "first": "0x676f6c",
+   "misaligned": [
+    "0x676f6c 3 LES",
+    "0x676f6f 2 JLE"
+   ]
+  },
+  {
+   "site": "0x7bd28d",
+   "rows": 39,
+   "first": "0x7bd4d4",
+   "misaligned": []
+  }
+ ],
+ "split_shapes": {
+  "prefix 83c404; catch 6a006a00 call _CxxThrowException; catch in W0: False": 287
+ },
+ "split_prefix_bytes": 861,
+ "split_catch_bytes": 2583,
+ "sites": 3954,
+ "site_set_equals_w2": true,
+ "w0_ranges_ending_in_call_then_gap": {
+  "0x694fc6 ??3@YAXPAX@Z": 3954,
+  "0x694fcc _CxxThrowException": 784,
+  "dword ptr [0x8a4600] exit": 2
+ },
+ "eh": {
+  "catches": 1457,
+  "unwinds": 14773,
+  "catches_without_w0_record": 287,
+  "catches_in_gaps": 287,
+  "sites_with_catch_in_gap": 287
+ },
+ "classes": {
+  "flow_whole_gap": 3656,
+  "flow_ranges_only": 11,
+  "split_at_eh_entry": 287
+ },
+ "classes_by_parent": {
+  "body/flow_ranges_only": 11,
+  "body/flow_whole_gap": 2545,
+  "catch/flow_whole_gap": 367,
+  "catch/split_at_eh_entry": 287,
+  "unwind/flow_whole_gap": 744
+ },
+ "issues": {
+  "enters_eh_funclet": 287
+ },
+ "class_by_w2_verdict": {
+  "consistent/flow_ranges_only": 3,
+  "consistent/flow_whole_gap": 3615,
+  "consistent/split_at_eh_entry": 287,
+  "incomplete_disassembly/flow_ranges_only": 5,
+  "incomplete_disassembly/flow_whole_gap": 41,
+  "unproven_limit/flow_ranges_only": 3
+ },
+ "cleanup": {
+  "add_esp_first": 2966,
+  "add_esp_later": 233,
+  "add_esp_after_next_call": 7,
+  "pop_first": 748
+ },
+ "exits": {
+  "own_body": 2142,
+  "noreturn_call": 365,
+  "ret": 1250
+ },
+ "unsplit_flow_unique_bytes": 34141,
+ "bytes_w2_reached_total": 37481,
+ "pcode_bands": "0x400000,0x600000,0x690000,0x6b0000,0x7c0000",
+ "pcode": {
+  "sites": 302,
+  "site_is_direct_CALL_to_thunk": 302,
+  "continuation_instructions": 1803,
+  "continuation_listed": 0,
+  "continuation_listed_same_size": 0,
+  "sites_with_any_continuation_listed": 0,
+  "sites_with_all_continuation_listed": 0
+ }
+}

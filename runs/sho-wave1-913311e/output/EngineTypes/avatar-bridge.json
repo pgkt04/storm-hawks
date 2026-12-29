@@ -1,0 +1,92 @@
+{
+  "historical_source_revision": "8c50cf4",
+  "historical_source_blob": "8bbe80ae0adec7a223bf46e4d744abd4e000625d",
+  "source_sha256": "8fbc8b2da391376da159b2beaa57b7072df4ba676064600702879184c7b7e44c",
+  "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Avatar.pyc",
+  "pyc_sha256": "6d720f4049b176eb7fabf284ac300379c07e4b80f043646d63a4b36a4417ff45",
+  "source_selection": "CONSISTENT_WITH_LINES",
+  "bytecode_equivalence": "NOT_TESTED",
+  "historical_classes": [
+    {
+      "line": 16,
+      "class": "Avatar",
+      "base": "BigWorld.Entity",
+      "native_anchor_va": "0x00a0e808"
+    },
+    {
+      "line": 371,
+      "class": "PlayerAvatar",
+      "base": "Avatar",
+      "native_anchor_va": ""
+    }
+  ],
+  "root_code_file_offset": "0x1e",
+  "root_code_bytes": 223,
+  "root_build_class_sites": [
+    {
+      "co_code_offset": "0xc1",
+      "file_offset": "0xdf"
+    },
+    {
+      "co_code_offset": "0xd7",
+      "file_offset": "0xf5"
+    }
+  ],
+  "native_property_or_method_candidates": [
+    {
+      "source_line": 20,
+      "candidate_type": "Entity",
+      "name": "filter",
+      "map_va": "0x00a57190",
+      "getter_va": "0x00498510",
+      "setter_va": "0x00498e70",
+      "method_va": ""
+    },
+    {
+      "source_line": 95,
+      "candidate_type": "PyModel",
+      "name": "motors",
+      "map_va": "0x00a5aa48",
+      "getter_va": "0x00529110",
+      "setter_va": "0x0052d220",
+      "method_va": ""
+    },
+    {
+      "source_line": 108,
+      "candidate_type": "PyModel",
+      "name": "action",
+      "map_va": "0x00a5aa48",
+      "getter_va": "0x0052b5a0",
+      "setter_va": "0x0081f1e0",
+      "method_va": "0x0052b570"
+    },
+    {
+      "source_line": 340,
+      "candidate_type": "PyModel",
+      "name": "addMotor",
+      "map_va": "0x00a5aa48",
+      "getter_va": "0x0052d960",
+      "setter_va": "0x0081f1e0",
+      "method_va": "0x0052d930"
+    },
+    {
+      "source_line": 350,
+      "candidate_type": "PyModel",
+      "name": "node",
+      "map_va": "0x00a5aa48",
+      "getter_va": "0x0052e000",
+      "setter_va": "0x0081f1e0",
+      "method_va": "0x0052df10"
+    },
+    {
+      "source_line": 648,
+      "candidate_type": "Entity",
+      "name": "position",
+      "map_va": "0x00a57190",
+      "getter_va": "0x00496c40",
+      "setter_va": "0x00497ab0",
+      "method_va": ""
+    }
+  ],
+  "limits": "Class names, bases and source-line joins are historical source evidence. The raw .pyc separately contains two BUILD_CLASS sequences; no .pyc name resolution, load, import or execution."
+}

@@ -1,0 +1,37 @@
+--- a/tools/lift/whole/generate.py
++++ b/tools/lift/whole/generate.py
+@@ -32,6 +32,7 @@
+ import carry_shapes
+ import scalar_shape
+ import compare_shape
++import convert_shape
+ import import_flow
+ import ldiv_calls
+ import repe_cmpsb
+@@ -347,6 +348,8 @@
+                 name, args = self.ops.intern(size, form, scalar_shape.lower(row, self.image, widths))
+             elif form in compare_shape.FORMS:
+                 name, args = self.ops.intern(size, form, compare_shape.lower(row, self.image, widths))
++            elif form in convert_shape.FORMS:
++                name, args = self.ops.intern(size, form, convert_shape.lower(row, self.image, widths))
+             elif (form in fp_register.FORMS and size == 2 and
+                   fp_register.applies(form, raw := self.image[va-integer.BASE:resume-integer.BASE])):
+                 name, args = self.ops.intern(size, form, fp_register.lower(row, raw, widths))
+@@ -477,7 +480,7 @@
+         for key, bodies in sorted(groups.items()):
+             yield key, ('#include "header_access.hpp"\n#include "cpu_view.hpp"\n#include "scalar_service.hpp"\n'
+                         '#include "carry_ops.hpp"\n'
+-                        '#include "compare_service.hpp"\n#include "lahf.hpp"\nnamespace whole {\n'
++                        '#include "compare_service.hpp"\n#include "float_convert.hpp"\n#include "lahf.hpp"\nnamespace whole {\n'
+                         + ''.join(bodies) + '}\n').encode('ascii')
+ 
+     def unlisted_policy(self):
+@@ -520,7 +523,7 @@
+     # translator input changes, never just because the host implementation did.
+     modules = [integer, image_data, abi, frame_rules, sse_lower, thread_view, return_frame, import_flow, carry_shapes,
+                boot, x87_shapes, image_headers, repe_cmpsb, rep_string, boot.tls_shape, flag_pair, cpu_view, vfs_descriptor,
+-               module_flow, scalar_shape, fp_register, compare_shape, fp_arithmetic, control_word, lahf_shape,
++               module_flow, scalar_shape, fp_register, compare_shape, convert_shape, fp_arithmetic, control_word, lahf_shape,
+                path_scope, ldiv_calls]
+     tools = [Path(__file__), DIVISION_EVIDENCE,
+              *(Path(m.__file__) for m in modules),

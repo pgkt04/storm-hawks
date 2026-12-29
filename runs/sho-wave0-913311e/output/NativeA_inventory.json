@@ -1,0 +1,4049 @@
+{
+  "schema_version": 1,
+  "revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+  "scope": "20 tracked exe/dll files selected by case-insensitive Windows-image extension; working bytes checked against each revision blob. This is not a scan for embedded images.",
+  "method": "Little-endian PE32 headers + raw-backed RVA translation. IMPORT and DELAY_IMPORT descriptors, counted lookup thunks; export table scanned for forwarder RVAs. No DLL loading, unpacking, execution, or recursive dependency resolution. Numeric file offsets/RVAs/VAs are unsigned decimal; VA = preferred image base + RVA.",
+  "edge_semantics": "One direct edge per descriptor, spelling preserved. Case-insensitive basename matches against this inventory are candidates, not loader resolution; an empty list means not one of these 20, not missing from Windows. Bound-IAT-only descriptors, if any, have null thunk_counts. Dynamic loads, embedded code, scripts and dependencies hidden by packers are outside these tables. COFF timestamps are uninterpreted. After-section data may include certificates or symbol tables: not a packing verdict.",
+  "image_count": 20,
+  "edge_descriptors": 112,
+  "shipped_match_descriptors": 9,
+  "images": [
+    {
+      "pe_header_offset": 232,
+      "machine": 332,
+      "machine_name": "I386",
+      "optional_header_magic": 267,
+      "format": "PE32",
+      "type": "exe",
+      "coff_timestamp_raw": 1196172723,
+      "coff_characteristics": 271,
+      "coff_flags": [
+        "RELOCS_STRIPPED",
+        "EXECUTABLE_IMAGE",
+        "LINE_NUMS_STRIPPED",
+        "LOCAL_SYMS_STRIPPED",
+        "32BIT_MACHINE"
+      ],
+      "coff_symbol_count": 0,
+      "coff_symbol_pointer": 0,
+      "image_base": 4194304,
+      "entry_rva": 25228,
+      "entry_va": 4219532,
+      "entry_section": ".text",
+      "image_size": 86016,
+      "header_size": 4096,
+      "section_alignment": 4096,
+      "file_alignment": 4096,
+      "linker_version": [
+        6,
+        0
+      ],
+      "subsystem": 2,
+      "subsystem_name": "WINDOWS_GUI",
+      "dll_characteristics": 0,
+      "dll_flags": [],
+      "nonempty_directories": {
+        "IMPORT": {
+          "rva": 51024,
+          "size": 160
+        },
+        "RESOURCE": {
+          "rva": 73728,
+          "size": 10144
+        },
+        "IAT": {
+          "rva": 49152,
+          "size": 512
+        }
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "rva": 4096,
+          "virtual_size": 41370,
+          "raw_offset": 4096,
+          "raw_size": 45056,
+          "characteristics": 1610612768,
+          "permissions": "R-X",
+          "raw_shannon_bits_per_byte": 6.282
+        },
+        {
+          "name": ".rdata",
+          "rva": 49152,
+          "virtual_size": 4738,
+          "raw_offset": 49152,
+          "raw_size": 8192,
+          "characteristics": 1073741888,
+          "permissions": "R--",
+          "raw_shannon_bits_per_byte": 3.6934
+        },
+        {
+          "name": ".data",
+          "rva": 57344,
+          "virtual_size": 12960,
+          "raw_offset": 57344,
+          "raw_size": 12288,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 1.3205
+        },
+        {
+          "name": ".rsrc",
+          "rva": 73728,
+          "virtual_size": 10144,
+          "raw_offset": 69632,
+          "raw_size": 12288,
+          "characteristics": 1073741888,
+          "permissions": "R--",
+          "raw_shannon_bits_per_byte": 3.6385
+        }
+      ],
+      "packing_evidence": {
+        "UPX_named_sections": [],
+        "UPX_bang_first_file_offset": null,
+        "zero_raw_nonempty_virtual_sections": [],
+        "write_execute_sections": [],
+        "raw_entropy_ge_7p5_sections": [],
+        "bytes_after_section_data": 316502,
+        "after_section_file_offset": 81920,
+        "assessment": "No positive UPX layout+marker match; packing not ruled out"
+      },
+      "path": "Storm Hawks Sky Race/Uninstal.exe",
+      "git_blob": "1e21ac43f03b4117d22d1061025c2bc61dc1c556",
+      "file_bytes": 398422,
+      "sha256": "f20c5f83053197db7e8cac57f6730f5e85ee812f04587afb1a3252bb79ff4f49",
+      "direct_edges": [
+        {
+          "kind": "import",
+          "descriptor_rva": 51024,
+          "dll": "KERNEL32.dll",
+          "iat_rva": 49224,
+          "lookup_rva": 51256,
+          "thunk_counts": {
+            "by_name": 75,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [
+            "GetProcAddress",
+            "LoadLibraryA"
+          ],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 51044,
+          "dll": "USER32.dll",
+          "iat_rva": 49548,
+          "lookup_rva": 51580,
+          "thunk_counts": {
+            "by_name": 25,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 51064,
+          "dll": "GDI32.dll",
+          "iat_rva": 49200,
+          "lookup_rva": 51232,
+          "thunk_counts": {
+            "by_name": 5,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 51084,
+          "dll": "ADVAPI32.dll",
+          "iat_rva": 49152,
+          "lookup_rva": 51184,
+          "thunk_counts": {
+            "by_name": 9,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 51104,
+          "dll": "SHELL32.dll",
+          "iat_rva": 49528,
+          "lookup_rva": 51560,
+          "thunk_counts": {
+            "by_name": 4,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 51124,
+          "dll": "ole32.dll",
+          "iat_rva": 49652,
+          "lookup_rva": 51684,
+          "thunk_counts": {
+            "by_name": 2,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 51144,
+          "dll": "COMCTL32.dll",
+          "iat_rva": 49192,
+          "lookup_rva": 51224,
+          "thunk_counts": {
+            "by_name": 0,
+            "by_ordinal": 1
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        }
+      ],
+      "export_profile": {
+        "named_entries": 0,
+        "nonzero_eat_entries": 0,
+        "forwarders_by_dll": {}
+      }
+    },
+    {
+      "pe_header_offset": 232,
+      "machine": 332,
+      "machine_name": "I386",
+      "optional_header_magic": 267,
+      "format": "PE32",
+      "type": "dll",
+      "coff_timestamp_raw": 1190367167,
+      "coff_characteristics": 8462,
+      "coff_flags": [
+        "EXECUTABLE_IMAGE",
+        "LINE_NUMS_STRIPPED",
+        "LOCAL_SYMS_STRIPPED",
+        "32BIT_MACHINE",
+        "DLL"
+      ],
+      "coff_symbol_count": 0,
+      "coff_symbol_pointer": 0,
+      "image_base": 268435456,
+      "entry_rva": 107757,
+      "entry_va": 268543213,
+      "entry_section": ".text",
+      "image_size": 159744,
+      "header_size": 4096,
+      "section_alignment": 4096,
+      "file_alignment": 4096,
+      "linker_version": [
+        6,
+        0
+      ],
+      "subsystem": 2,
+      "subsystem_name": "WINDOWS_GUI",
+      "dll_characteristics": 0,
+      "dll_flags": [],
+      "nonempty_directories": {
+        "EXPORT": {
+          "rva": 122128,
+          "size": 19828
+        },
+        "IMPORT": {
+          "rva": 114096,
+          "size": 100
+        },
+        "RESOURCE": {
+          "rva": 147456,
+          "size": 1032
+        },
+        "BASERELOC": {
+          "rva": 151552,
+          "size": 3540
+        },
+        "IAT": {
+          "rva": 110592,
+          "size": 604
+        }
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "rva": 4096,
+          "virtual_size": 105003,
+          "raw_offset": 4096,
+          "raw_size": 106496,
+          "characteristics": 1610612768,
+          "permissions": "R-X",
+          "raw_shannon_bits_per_byte": 6.3699
+        },
+        {
+          "name": ".rdata",
+          "rva": 110592,
+          "virtual_size": 31364,
+          "raw_offset": 110592,
+          "raw_size": 32768,
+          "characteristics": 1073741888,
+          "permissions": "R--",
+          "raw_shannon_bits_per_byte": 5.6945
+        },
+        {
+          "name": ".data",
+          "rva": 143360,
+          "virtual_size": 2540,
+          "raw_offset": 143360,
+          "raw_size": 4096,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 3.3573
+        },
+        {
+          "name": ".rsrc",
+          "rva": 147456,
+          "virtual_size": 1032,
+          "raw_offset": 147456,
+          "raw_size": 4096,
+          "characteristics": 1073741888,
+          "permissions": "R--",
+          "raw_shannon_bits_per_byte": 1.0693
+        },
+        {
+          "name": ".reloc",
+          "rva": 151552,
+          "virtual_size": 4936,
+          "raw_offset": 151552,
+          "raw_size": 8192,
+          "characteristics": 1107296320,
+          "permissions": "R--",
+          "raw_shannon_bits_per_byte": 3.7106
+        }
+      ],
+      "packing_evidence": {
+        "UPX_named_sections": [],
+        "UPX_bang_first_file_offset": null,
+        "zero_raw_nonempty_virtual_sections": [],
+        "write_execute_sections": [],
+        "raw_entropy_ge_7p5_sections": [],
+        "bytes_after_section_data": 0,
+        "after_section_file_offset": null,
+        "assessment": "No positive UPX layout+marker match; packing not ruled out"
+      },
+      "path": "Storm Hawks Sky Race/dev/game/fmod_event.dll",
+      "git_blob": "412239d6a66e5502c76f805f5ddc70bdd3d12f50",
+      "file_bytes": 159744,
+      "sha256": "8ce7f1ed5a0dfadbfabeff7827210a6200e597dc41672456a5c0246bba95c1c5",
+      "direct_edges": [
+        {
+          "kind": "import",
+          "descriptor_rva": 114096,
+          "dll": "WINMM.dll",
+          "iat_rva": 110764,
+          "lookup_rva": 114368,
+          "thunk_counts": {
+            "by_name": 1,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 114116,
+          "dll": "fmodex.dll",
+          "iat_rva": 110772,
+          "lookup_rva": 114376,
+          "thunk_counts": {
+            "by_name": 105,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": [
+            "Storm Hawks Sky Race/dev/game/fmodex.dll"
+          ]
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 114136,
+          "dll": "MSVCRT.dll",
+          "iat_rva": 110688,
+          "lookup_rva": 114292,
+          "thunk_counts": {
+            "by_name": 18,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 114156,
+          "dll": "KERNEL32.dll",
+          "iat_rva": 110592,
+          "lookup_rva": 114196,
+          "thunk_counts": {
+            "by_name": 23,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        }
+      ],
+      "export_profile": {
+        "named_entries": 328,
+        "nonzero_eat_entries": 328,
+        "forwarders_by_dll": {}
+      }
+    },
+    {
+      "pe_header_offset": 248,
+      "machine": 332,
+      "machine_name": "I386",
+      "optional_header_magic": 267,
+      "format": "PE32",
+      "type": "dll",
+      "coff_timestamp_raw": 1190367267,
+      "coff_characteristics": 8462,
+      "coff_flags": [
+        "EXECUTABLE_IMAGE",
+        "LINE_NUMS_STRIPPED",
+        "LOCAL_SYMS_STRIPPED",
+        "32BIT_MACHINE",
+        "DLL"
+      ],
+      "coff_symbol_count": 0,
+      "coff_symbol_pointer": 0,
+      "image_base": 268435456,
+      "entry_rva": 1650112,
+      "entry_va": 270085568,
+      "entry_section": "UPX1",
+      "image_size": 1687552,
+      "header_size": 4096,
+      "section_alignment": 4096,
+      "file_alignment": 512,
+      "linker_version": [
+        6,
+        0
+      ],
+      "subsystem": 2,
+      "subsystem_name": "WINDOWS_GUI",
+      "dll_characteristics": 0,
+      "dll_flags": [],
+      "nonempty_directories": {
+        "EXPORT": {
+          "rva": 1652128,
+          "size": 34584
+        },
+        "IMPORT": {
+          "rva": 1651656,
+          "size": 472
+        },
+        "RESOURCE": {
+          "rva": 1650688,
+          "size": 968
+        },
+        "BASERELOC": {
+          "rva": 1686712,
+          "size": 12
+        }
+      },
+      "sections": [
+        {
+          "name": "UPX0",
+          "rva": 4096,
+          "virtual_size": 1363968,
+          "raw_offset": 1024,
+          "raw_size": 0,
+          "characteristics": 3758096512,
+          "permissions": "RWX",
+          "raw_shannon_bits_per_byte": null
+        },
+        {
+          "name": "UPX1",
+          "rva": 1368064,
+          "virtual_size": 282624,
+          "raw_offset": 1024,
+          "raw_size": 282624,
+          "characteristics": 3758096448,
+          "permissions": "RWX",
+          "raw_shannon_bits_per_byte": 7.925
+        },
+        {
+          "name": ".rsrc",
+          "rva": 1650688,
+          "virtual_size": 36864,
+          "raw_offset": 283648,
+          "raw_size": 36352,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 5.8036
+        }
+      ],
+      "packing_evidence": {
+        "UPX_named_sections": [
+          "UPX0",
+          "UPX1"
+        ],
+        "UPX_bang_first_file_offset": 992,
+        "zero_raw_nonempty_virtual_sections": [
+          "UPX0"
+        ],
+        "write_execute_sections": [
+          "UPX0",
+          "UPX1"
+        ],
+        "raw_entropy_ge_7p5_sections": [
+          "UPX1"
+        ],
+        "bytes_after_section_data": 0,
+        "after_section_file_offset": null,
+        "assessment": "UPX-style on-disk layout; no unpacking attempted"
+      },
+      "path": "Storm Hawks Sky Race/dev/game/fmodex.dll",
+      "git_blob": "890c77f9db5ef01f9e7a947f37ae216f71065487",
+      "file_bytes": 320000,
+      "sha256": "a63a5d0351bdd626b4c5d4951de39a8d91020b4bef75003d75b412c972c2da53",
+      "direct_edges": [
+        {
+          "kind": "import",
+          "descriptor_rva": 1651656,
+          "dll": "KERNEL32.DLL",
+          "iat_rva": 1651836,
+          "lookup_rva": 1651836,
+          "thunk_counts": {
+            "by_name": 3,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [
+            "GetProcAddress",
+            "LoadLibraryA"
+          ],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 1651676,
+          "dll": "ADVAPI32.dll",
+          "iat_rva": 1651852,
+          "lookup_rva": 1651852,
+          "thunk_counts": {
+            "by_name": 1,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 1651696,
+          "dll": "MSACM32.dll",
+          "iat_rva": 1651860,
+          "lookup_rva": 1651860,
+          "thunk_counts": {
+            "by_name": 1,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 1651716,
+          "dll": "MSVCRT.dll",
+          "iat_rva": 1651868,
+          "lookup_rva": 1651868,
+          "thunk_counts": {
+            "by_name": 1,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 1651736,
+          "dll": "ole32.dll",
+          "iat_rva": 1651876,
+          "lookup_rva": 1651876,
+          "thunk_counts": {
+            "by_name": 1,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 1651756,
+          "dll": "USER32.dll",
+          "iat_rva": 1651884,
+          "lookup_rva": 1651884,
+          "thunk_counts": {
+            "by_name": 1,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 1651776,
+          "dll": "WINMM.dll",
+          "iat_rva": 1651892,
+          "lookup_rva": 1651892,
+          "thunk_counts": {
+            "by_name": 1,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 1651796,
+          "dll": "WSOCK32.dll",
+          "iat_rva": 1651900,
+          "lookup_rva": 1651900,
+          "thunk_counts": {
+            "by_name": 0,
+            "by_ordinal": 1
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        }
+      ],
+      "export_profile": {
+        "named_entries": 641,
+        "nonzero_eat_entries": 641,
+        "forwarders_by_dll": {}
+      }
+    },
+    {
+      "pe_header_offset": 248,
+      "machine": 332,
+      "machine_name": "I386",
+      "optional_header_magic": 267,
+      "format": "PE32",
+      "type": "dll",
+      "coff_timestamp_raw": 1194498230,
+      "coff_characteristics": 8450,
+      "coff_flags": [
+        "EXECUTABLE_IMAGE",
+        "32BIT_MACHINE",
+        "DLL"
+      ],
+      "coff_symbol_count": 0,
+      "coff_symbol_pointer": 0,
+      "image_base": 268435456,
+      "entry_rva": 620446,
+      "entry_va": 269055902,
+      "entry_section": ".text",
+      "image_size": 1040384,
+      "header_size": 4096,
+      "section_alignment": 4096,
+      "file_alignment": 4096,
+      "linker_version": [
+        8,
+        0
+      ],
+      "subsystem": 3,
+      "subsystem_name": "WINDOWS_CUI",
+      "dll_characteristics": 0,
+      "dll_flags": [],
+      "nonempty_directories": {
+        "EXPORT": {
+          "rva": 827888,
+          "size": 90386
+        },
+        "IMPORT": {
+          "rva": 825260,
+          "size": 140
+        },
+        "RESOURCE": {
+          "rva": 991232,
+          "size": 1492
+        },
+        "BASERELOC": {
+          "rva": 995328,
+          "size": 40076
+        },
+        "IAT": {
+          "rva": 671744,
+          "size": 624
+        }
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "rva": 4096,
+          "virtual_size": 664984,
+          "raw_offset": 4096,
+          "raw_size": 667648,
+          "characteristics": 1610612768,
+          "permissions": "R-X",
+          "raw_shannon_bits_per_byte": 6.5634
+        },
+        {
+          "name": ".rdata",
+          "rva": 671744,
+          "virtual_size": 246530,
+          "raw_offset": 671744,
+          "raw_size": 249856,
+          "characteristics": 1073741888,
+          "permissions": "R--",
+          "raw_shannon_bits_per_byte": 6.1917
+        },
+        {
+          "name": ".data",
+          "rva": 921600,
+          "virtual_size": 68648,
+          "raw_offset": 921600,
+          "raw_size": 57344,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 5.2402
+        },
+        {
+          "name": ".rsrc",
+          "rva": 991232,
+          "virtual_size": 1492,
+          "raw_offset": 978944,
+          "raw_size": 4096,
+          "characteristics": 1073741888,
+          "permissions": "R--",
+          "raw_shannon_bits_per_byte": 4.1717
+        },
+        {
+          "name": ".reloc",
+          "rva": 995328,
+          "virtual_size": 41426,
+          "raw_offset": 983040,
+          "raw_size": 45056,
+          "characteristics": 1107296320,
+          "permissions": "R--",
+          "raw_shannon_bits_per_byte": 6.283
+        }
+      ],
+      "packing_evidence": {
+        "UPX_named_sections": [],
+        "UPX_bang_first_file_offset": null,
+        "zero_raw_nonempty_virtual_sections": [],
+        "write_execute_sections": [],
+        "raw_entropy_ge_7p5_sections": [],
+        "bytes_after_section_data": 0,
+        "after_section_file_offset": null,
+        "assessment": "No positive UPX layout+marker match; packing not ruled out"
+      },
+      "path": "Storm Hawks Sky Race/dev/game/libeay32.dll",
+      "git_blob": "6e1c68cb6df3584c867898b79bb32ea36726ce34",
+      "file_bytes": 1028096,
+      "sha256": "ec2f01cf600849e6519bf25756e5aa5370ee720a4849374193cc631583a50dba",
+      "direct_edges": [
+        {
+          "kind": "import",
+          "descriptor_rva": 825260,
+          "dll": "WSOCK32.dll",
+          "iat_rva": 672264,
+          "lookup_rva": 825920,
+          "thunk_counts": {
+            "by_name": 0,
+            "by_ordinal": 25
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 825280,
+          "dll": "GDI32.dll",
+          "iat_rva": 671760,
+          "lookup_rva": 825416,
+          "thunk_counts": {
+            "by_name": 10,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 825300,
+          "dll": "ADVAPI32.dll",
+          "iat_rva": 671744,
+          "lookup_rva": 825400,
+          "thunk_counts": {
+            "by_name": 3,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 825320,
+          "dll": "USER32.dll",
+          "iat_rva": 672244,
+          "lookup_rva": 825900,
+          "thunk_counts": {
+            "by_name": 4,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 825340,
+          "dll": "MSVCR80.dll",
+          "iat_rva": 671936,
+          "lookup_rva": 825592,
+          "thunk_counts": {
+            "by_name": 76,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 825360,
+          "dll": "KERNEL32.dll",
+          "iat_rva": 671804,
+          "lookup_rva": 825460,
+          "thunk_counts": {
+            "by_name": 32,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [
+            "GetProcAddress",
+            "LoadLibraryA"
+          ],
+          "shipped_filename_matches": []
+        }
+      ],
+      "export_profile": {
+        "named_entries": 2999,
+        "nonzero_eat_entries": 2999,
+        "forwarders_by_dll": {}
+      }
+    },
+    {
+      "pe_header_offset": 264,
+      "machine": 332,
+      "machine_name": "I386",
+      "optional_header_magic": 267,
+      "format": "PE32",
+      "type": "exe",
+      "coff_timestamp_raw": 1228850408,
+      "coff_characteristics": 259,
+      "coff_flags": [
+        "RELOCS_STRIPPED",
+        "EXECUTABLE_IMAGE",
+        "32BIT_MACHINE"
+      ],
+      "coff_symbol_count": 0,
+      "coff_symbol_pointer": 0,
+      "image_base": 4194304,
+      "entry_rva": 2707370,
+      "entry_va": 6901674,
+      "entry_section": ".text",
+      "image_size": 6787072,
+      "header_size": 4096,
+      "section_alignment": 4096,
+      "file_alignment": 4096,
+      "linker_version": [
+        8,
+        0
+      ],
+      "subsystem": 2,
+      "subsystem_name": "WINDOWS_GUI",
+      "dll_characteristics": 0,
+      "dll_flags": [],
+      "nonempty_directories": {
+        "IMPORT": {
+          "rva": 6319368,
+          "size": 320
+        },
+        "RESOURCE": {
+          "rva": 6774784,
+          "size": 11128
+        },
+        "TLS": {
+          "rva": 5844584,
+          "size": 24
+        },
+        "LOAD_CONFIG": {
+          "rva": 5844512,
+          "size": 64
+        },
+        "IAT": {
+          "rva": 4866048,
+          "size": 2632
+        }
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "rva": 4096,
+          "virtual_size": 4859895,
+          "raw_offset": 4096,
+          "raw_size": 4861952,
+          "characteristics": 1610612768,
+          "permissions": "R-X",
+          "raw_shannon_bits_per_byte": 6.5764
+        },
+        {
+          "name": ".rdata",
+          "rva": 4866048,
+          "virtual_size": 1477890,
+          "raw_offset": 4866048,
+          "raw_size": 1478656,
+          "characteristics": 1073741888,
+          "permissions": "R--",
+          "raw_shannon_bits_per_byte": 5.4048
+        },
+        {
+          "name": ".data",
+          "rva": 6344704,
+          "virtual_size": 424740,
+          "raw_offset": 6344704,
+          "raw_size": 290816,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 4.7978
+        },
+        {
+          "name": ".tls",
+          "rva": 6770688,
+          "virtual_size": 105,
+          "raw_offset": 6635520,
+          "raw_size": 4096,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 0.0033
+        },
+        {
+          "name": ".rsrc",
+          "rva": 6774784,
+          "virtual_size": 11128,
+          "raw_offset": 6639616,
+          "raw_size": 12288,
+          "characteristics": 1073741888,
+          "permissions": "R--",
+          "raw_shannon_bits_per_byte": 3.162
+        }
+      ],
+      "packing_evidence": {
+        "UPX_named_sections": [],
+        "UPX_bang_first_file_offset": null,
+        "zero_raw_nonempty_virtual_sections": [],
+        "write_execute_sections": [],
+        "raw_entropy_ge_7p5_sections": [],
+        "bytes_after_section_data": 0,
+        "after_section_file_offset": null,
+        "assessment": "No positive UPX layout+marker match; packing not ruled out"
+      },
+      "path": "Storm Hawks Sky Race/dev/game/sho.exe",
+      "git_blob": "d4b849816d67ced339905c5392d902c089ff8ddf",
+      "file_bytes": 6651904,
+      "sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+      "direct_edges": [
+        {
+          "kind": "import",
+          "descriptor_rva": 6319368,
+          "dll": "WINMM.dll",
+          "iat_rva": 4868312,
+          "lookup_rva": 6321952,
+          "thunk_counts": {
+            "by_name": 3,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 6319388,
+          "dll": "USER32.dll",
+          "iat_rva": 4868164,
+          "lookup_rva": 6321804,
+          "thunk_counts": {
+            "by_name": 36,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 6319408,
+          "dll": "MSVCP80.dll",
+          "iat_rva": 4866620,
+          "lookup_rva": 6320260,
+          "thunk_counts": {
+            "by_name": 161,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 6319428,
+          "dll": "MSVCR80.dll",
+          "iat_rva": 4867268,
+          "lookup_rva": 6320908,
+          "thunk_counts": {
+            "by_name": 217,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 6319448,
+          "dll": "WS2_32.dll",
+          "iat_rva": 4868328,
+          "lookup_rva": 6321968,
+          "thunk_counts": {
+            "by_name": 0,
+            "by_ordinal": 24
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 6319468,
+          "dll": "ole32.dll",
+          "iat_rva": 4868672,
+          "lookup_rva": 6322312,
+          "thunk_counts": {
+            "by_name": 1,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 6319488,
+          "dll": "DINPUT8.dll",
+          "iat_rva": 4866116,
+          "lookup_rva": 6319756,
+          "thunk_counts": {
+            "by_name": 1,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 6319508,
+          "dll": "d3dx9_36.dll",
+          "iat_rva": 4868436,
+          "lookup_rva": 6322076,
+          "thunk_counts": {
+            "by_name": 39,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 6319528,
+          "dll": "d3d9.dll",
+          "iat_rva": 4868428,
+          "lookup_rva": 6322068,
+          "thunk_counts": {
+            "by_name": 1,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 6319548,
+          "dll": "SHLWAPI.dll",
+          "iat_rva": 4868152,
+          "lookup_rva": 6321792,
+          "thunk_counts": {
+            "by_name": 2,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 6319568,
+          "dll": "LIBEAY32.dll",
+          "iat_rva": 4866548,
+          "lookup_rva": 6320188,
+          "thunk_counts": {
+            "by_name": 0,
+            "by_ordinal": 17
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": [
+            "Storm Hawks Sky Race/dev/game/libeay32.dll"
+          ]
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 6319588,
+          "dll": "KERNEL32.dll",
+          "iat_rva": 4866124,
+          "lookup_rva": 6319764,
+          "thunk_counts": {
+            "by_name": 105,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [
+            "GetProcAddress",
+            "LoadLibraryA",
+            "LoadLibraryExA"
+          ],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 6319608,
+          "dll": "fmod_event.dll",
+          "iat_rva": 4868596,
+          "lookup_rva": 6322236,
+          "thunk_counts": {
+            "by_name": 18,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": [
+            "Storm Hawks Sky Race/dev/game/fmod_event.dll"
+          ]
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 6319628,
+          "dll": "ADVAPI32.dll",
+          "iat_rva": 4866048,
+          "lookup_rva": 6319688,
+          "thunk_counts": {
+            "by_name": 16,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 6319648,
+          "dll": "SHELL32.dll",
+          "iat_rva": 4868140,
+          "lookup_rva": 6321780,
+          "thunk_counts": {
+            "by_name": 2,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        }
+      ],
+      "export_profile": {
+        "named_entries": 0,
+        "nonzero_eat_entries": 0,
+        "forwarders_by_dll": {}
+      }
+    },
+    {
+      "pe_header_offset": 232,
+      "machine": 332,
+      "machine_name": "I386",
+      "optional_header_magic": 267,
+      "format": "PE32",
+      "type": "dll",
+      "coff_timestamp_raw": 1194498243,
+      "coff_characteristics": 8450,
+      "coff_flags": [
+        "EXECUTABLE_IMAGE",
+        "32BIT_MACHINE",
+        "DLL"
+      ],
+      "coff_symbol_count": 0,
+      "coff_symbol_pointer": 0,
+      "image_base": 268435456,
+      "entry_rva": 139793,
+      "entry_va": 268575249,
+      "entry_section": ".text",
+      "image_size": 200704,
+      "header_size": 4096,
+      "section_alignment": 4096,
+      "file_alignment": 4096,
+      "linker_version": [
+        8,
+        0
+      ],
+      "subsystem": 3,
+      "subsystem_name": "WINDOWS_CUI",
+      "dll_characteristics": 0,
+      "dll_flags": [],
+      "nonempty_directories": {
+        "EXPORT": {
+          "rva": 167984,
+          "size": 7129
+        },
+        "IMPORT": {
+          "rva": 165964,
+          "size": 80
+        },
+        "RESOURCE": {
+          "rva": 188416,
+          "size": 1492
+        },
+        "BASERELOC": {
+          "rva": 192512,
+          "size": 7192
+        },
+        "LOAD_CONFIG": {
+          "rva": 165760,
+          "size": 64
+        },
+        "IAT": {
+          "rva": 143360,
+          "size": 1180
+        }
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "rva": 4096,
+          "virtual_size": 136844,
+          "raw_offset": 4096,
+          "raw_size": 139264,
+          "characteristics": 1610612768,
+          "permissions": "R-X",
+          "raw_shannon_bits_per_byte": 6.2812
+        },
+        {
+          "name": ".rdata",
+          "rva": 143360,
+          "virtual_size": 31753,
+          "raw_offset": 143360,
+          "raw_size": 32768,
+          "characteristics": 1073741888,
+          "permissions": "R--",
+          "raw_shannon_bits_per_byte": 5.3721
+        },
+        {
+          "name": ".data",
+          "rva": 176128,
+          "virtual_size": 10108,
+          "raw_offset": 176128,
+          "raw_size": 12288,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 3.9029
+        },
+        {
+          "name": ".rsrc",
+          "rva": 188416,
+          "virtual_size": 1492,
+          "raw_offset": 188416,
+          "raw_size": 4096,
+          "characteristics": 1073741888,
+          "permissions": "R--",
+          "raw_shannon_bits_per_byte": 4.1707
+        },
+        {
+          "name": ".reloc",
+          "rva": 192512,
+          "virtual_size": 7402,
+          "raw_offset": 192512,
+          "raw_size": 8192,
+          "characteristics": 1107296320,
+          "permissions": "R--",
+          "raw_shannon_bits_per_byte": 6.1761
+        }
+      ],
+      "packing_evidence": {
+        "UPX_named_sections": [],
+        "UPX_bang_first_file_offset": null,
+        "zero_raw_nonempty_virtual_sections": [],
+        "write_execute_sections": [],
+        "raw_entropy_ge_7p5_sections": [],
+        "bytes_after_section_data": 0,
+        "after_section_file_offset": null,
+        "assessment": "No positive UPX layout+marker match; packing not ruled out"
+      },
+      "path": "Storm Hawks Sky Race/dev/game/ssleay32.dll",
+      "git_blob": "dfb35de6d556f7609ee464f2d91955dd86c47a5e",
+      "file_bytes": 200704,
+      "sha256": "f93b383ae5009f42203a89d4f50065f492c512e5db92672896c1565846f8f7fa",
+      "direct_edges": [
+        {
+          "kind": "import",
+          "descriptor_rva": 165964,
+          "dll": "LIBEAY32.dll",
+          "iat_rva": 143428,
+          "lookup_rva": 166112,
+          "thunk_counts": {
+            "by_name": 0,
+            "by_ordinal": 251
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": [
+            "Storm Hawks Sky Race/dev/game/libeay32.dll"
+          ]
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 165984,
+          "dll": "MSVCR80.dll",
+          "iat_rva": 144436,
+          "lookup_rva": 167120,
+          "thunk_counts": {
+            "by_name": 25,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 166004,
+          "dll": "KERNEL32.dll",
+          "iat_rva": 143360,
+          "lookup_rva": 166044,
+          "thunk_counts": {
+            "by_name": 16,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        }
+      ],
+      "export_profile": {
+        "named_entries": 219,
+        "nonzero_eat_entries": 219,
+        "forwarders_by_dll": {}
+      }
+    },
+    {
+      "pe_header_offset": 224,
+      "machine": 332,
+      "machine_name": "I386",
+      "optional_header_magic": 267,
+      "format": "PE32",
+      "type": "dll",
+      "coff_timestamp_raw": 1191503006,
+      "coff_characteristics": 8450,
+      "coff_flags": [
+        "EXECUTABLE_IMAGE",
+        "32BIT_MACHINE",
+        "DLL"
+      ],
+      "coff_symbol_count": 0,
+      "coff_symbol_pointer": 0,
+      "image_base": 268435456,
+      "entry_rva": 874160,
+      "entry_va": 269309616,
+      "entry_section": "UPX1",
+      "image_size": 888832,
+      "header_size": 4096,
+      "section_alignment": 4096,
+      "file_alignment": 512,
+      "linker_version": [
+        8,
+        0
+      ],
+      "subsystem": 2,
+      "subsystem_name": "WINDOWS_GUI",
+      "dll_characteristics": 0,
+      "dll_flags": [],
+      "nonempty_directories": {
+        "EXPORT": {
+          "rva": 877724,
+          "size": 9296
+        },
+        "IMPORT": {
+          "rva": 877608,
+          "size": 116
+        },
+        "RESOURCE": {
+          "rva": 876544,
+          "size": 1064
+        },
+        "BASERELOC": {
+          "rva": 887092,
+          "size": 24
+        },
+        "LOAD_CONFIG": {
+          "rva": 887020,
+          "size": 72
+        }
+      },
+      "sections": [
+        {
+          "name": "UPX0",
+          "rva": 4096,
+          "virtual_size": 602112,
+          "raw_offset": 1024,
+          "raw_size": 0,
+          "characteristics": 3758096512,
+          "permissions": "RWX",
+          "raw_shannon_bits_per_byte": null
+        },
+        {
+          "name": "UPX1",
+          "rva": 606208,
+          "virtual_size": 270336,
+          "raw_offset": 1024,
+          "raw_size": 268800,
+          "characteristics": 3758096448,
+          "permissions": "RWX",
+          "raw_shannon_bits_per_byte": 7.9126
+        },
+        {
+          "name": ".rsrc",
+          "rva": 876544,
+          "virtual_size": 12288,
+          "raw_offset": 269824,
+          "raw_size": 10752,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 5.4596
+        }
+      ],
+      "packing_evidence": {
+        "UPX_named_sections": [
+          "UPX0",
+          "UPX1"
+        ],
+        "UPX_bang_first_file_offset": 992,
+        "zero_raw_nonempty_virtual_sections": [
+          "UPX0"
+        ],
+        "write_execute_sections": [
+          "UPX0",
+          "UPX1"
+        ],
+        "raw_entropy_ge_7p5_sections": [
+          "UPX1"
+        ],
+        "bytes_after_section_data": 0,
+        "after_section_file_offset": null,
+        "assessment": "UPX-style on-disk layout; no unpacking attempted"
+      },
+      "path": "Storm Hawks Sky Race/dev/game/umbra.dll",
+      "git_blob": "a9945bc9a9cfb989cf712a14cf2f7921db1ec9c0",
+      "file_bytes": 280576,
+      "sha256": "346de4fb3a50ca53c496a912c31593097c62da181d79f25fd7daa93a1ad73937",
+      "direct_edges": [
+        {
+          "kind": "import",
+          "descriptor_rva": 877608,
+          "dll": "KERNEL32.DLL",
+          "iat_rva": 877648,
+          "lookup_rva": 877648,
+          "thunk_counts": {
+            "by_name": 3,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [
+            "GetProcAddress",
+            "LoadLibraryA"
+          ],
+          "shipped_filename_matches": []
+        }
+      ],
+      "export_profile": {
+        "named_entries": 151,
+        "nonzero_eat_entries": 151,
+        "forwarders_by_dll": {}
+      }
+    },
+    {
+      "pe_header_offset": 224,
+      "machine": 332,
+      "machine_name": "I386",
+      "optional_header_magic": 267,
+      "format": "PE32",
+      "type": "exe",
+      "coff_timestamp_raw": 987453726,
+      "coff_characteristics": 271,
+      "coff_flags": [
+        "RELOCS_STRIPPED",
+        "EXECUTABLE_IMAGE",
+        "LINE_NUMS_STRIPPED",
+        "LOCAL_SYMS_STRIPPED",
+        "32BIT_MACHINE"
+      ],
+      "coff_symbol_count": 0,
+      "coff_symbol_pointer": 0,
+      "image_base": 4194304,
+      "entry_rva": 19434,
+      "entry_va": 4213738,
+      "entry_section": ".text",
+      "image_size": 77824,
+      "header_size": 4096,
+      "section_alignment": 4096,
+      "file_alignment": 4096,
+      "linker_version": [
+        6,
+        0
+      ],
+      "subsystem": 3,
+      "subsystem_name": "WINDOWS_CUI",
+      "dll_characteristics": 0,
+      "dll_flags": [],
+      "nonempty_directories": {
+        "IMPORT": {
+          "rva": 50568,
+          "size": 40
+        },
+        "IAT": {
+          "rva": 49152,
+          "size": 272
+        }
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "rva": 4096,
+          "virtual_size": 41626,
+          "raw_offset": 4096,
+          "raw_size": 45056,
+          "characteristics": 1610612768,
+          "permissions": "R-X",
+          "raw_shannon_bits_per_byte": 6.3613
+        },
+        {
+          "name": ".rdata",
+          "rva": 49152,
+          "virtual_size": 2944,
+          "raw_offset": 49152,
+          "raw_size": 4096,
+          "characteristics": 1073741888,
+          "permissions": "R--",
+          "raw_shannon_bits_per_byte": 4.3654
+        },
+        {
+          "name": ".data",
+          "rva": 53248,
+          "virtual_size": 21412,
+          "raw_offset": 53248,
+          "raw_size": 16384,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 2.4009
+        }
+      ],
+      "packing_evidence": {
+        "UPX_named_sections": [],
+        "UPX_bang_first_file_offset": null,
+        "zero_raw_nonempty_virtual_sections": [],
+        "write_execute_sections": [],
+        "raw_entropy_ge_7p5_sections": [],
+        "bytes_after_section_data": 0,
+        "after_section_file_offset": null,
+        "assessment": "No positive UPX layout+marker match; packing not ruled out"
+      },
+      "path": "Storm Hawks Sky Race/updater/tools/CHGSTR.EXE",
+      "git_blob": "64e0a502fcdfe6e5bc64c704a7fcfad47091ac68",
+      "file_bytes": 69632,
+      "sha256": "3f204fab6caf575247aa2c6ee9760674fa058c720bcbdba5f4a9027f70dc97c6",
+      "direct_edges": [
+        {
+          "kind": "import",
+          "descriptor_rva": 50568,
+          "dll": "KERNEL32.dll",
+          "iat_rva": 49152,
+          "lookup_rva": 50608,
+          "thunk_counts": {
+            "by_name": 67,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [
+            "GetProcAddress",
+            "LoadLibraryA"
+          ],
+          "shipped_filename_matches": []
+        }
+      ],
+      "export_profile": {
+        "named_entries": 0,
+        "nonzero_eat_entries": 0,
+        "forwarders_by_dll": {}
+      }
+    },
+    {
+      "pe_header_offset": 248,
+      "machine": 332,
+      "machine_name": "I386",
+      "optional_header_magic": 267,
+      "format": "PE32",
+      "type": "exe",
+      "coff_timestamp_raw": 1229382078,
+      "coff_characteristics": 271,
+      "coff_flags": [
+        "RELOCS_STRIPPED",
+        "EXECUTABLE_IMAGE",
+        "LINE_NUMS_STRIPPED",
+        "LOCAL_SYMS_STRIPPED",
+        "32BIT_MACHINE"
+      ],
+      "coff_symbol_count": 0,
+      "coff_symbol_pointer": 0,
+      "image_base": 4194304,
+      "entry_rva": 11311,
+      "entry_va": 4205615,
+      "entry_section": ".text",
+      "image_size": 131072,
+      "header_size": 4096,
+      "section_alignment": 4096,
+      "file_alignment": 4096,
+      "linker_version": [
+        6,
+        0
+      ],
+      "subsystem": 2,
+      "subsystem_name": "WINDOWS_GUI",
+      "dll_characteristics": 0,
+      "dll_flags": [],
+      "nonempty_directories": {
+        "IMPORT": {
+          "rva": 14448,
+          "size": 180
+        },
+        "RESOURCE": {
+          "rva": 28672,
+          "size": 99280
+        },
+        "IAT": {
+          "rva": 12288,
+          "size": 668
+        }
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "rva": 4096,
+          "virtual_size": 7986,
+          "raw_offset": 4096,
+          "raw_size": 8192,
+          "characteristics": 1610612768,
+          "permissions": "R-X",
+          "raw_shannon_bits_per_byte": 5.9624
+        },
+        {
+          "name": ".rdata",
+          "rva": 12288,
+          "virtual_size": 4264,
+          "raw_offset": 12288,
+          "raw_size": 8192,
+          "characteristics": 1073741888,
+          "permissions": "R--",
+          "raw_shannon_bits_per_byte": 3.2092
+        },
+        {
+          "name": ".data",
+          "rva": 20480,
+          "virtual_size": 4100,
+          "raw_offset": 20480,
+          "raw_size": 4096,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 1.3618
+        },
+        {
+          "name": ".rsrc",
+          "rva": 28672,
+          "virtual_size": 99280,
+          "raw_offset": 24576,
+          "raw_size": 102400,
+          "characteristics": 1073741888,
+          "permissions": "R--",
+          "raw_shannon_bits_per_byte": 2.1324
+        }
+      ],
+      "packing_evidence": {
+        "UPX_named_sections": [],
+        "UPX_bang_first_file_offset": null,
+        "zero_raw_nonempty_virtual_sections": [],
+        "write_execute_sections": [],
+        "raw_entropy_ge_7p5_sections": [],
+        "bytes_after_section_data": 0,
+        "after_section_file_offset": null,
+        "assessment": "No positive UPX layout+marker match; packing not ruled out"
+      },
+      "path": "Storm Hawks Sky Race/updater/tools/ShoUpdater.exe",
+      "git_blob": "ff018231b60860dd2db766a40948f35772145398",
+      "file_bytes": 126976,
+      "sha256": "66bd4f46445f3f1595d4c86ef24d02227f471e1c6de4b69ab174f672cfe4e770",
+      "direct_edges": [
+        {
+          "kind": "import",
+          "descriptor_rva": 14448,
+          "dll": "WINMM.dll",
+          "iat_rva": 12940,
+          "lookup_rva": 15280,
+          "thunk_counts": {
+            "by_name": 1,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 14468,
+          "dll": "MFC42.DLL",
+          "iat_rva": 12348,
+          "lookup_rva": 14688,
+          "thunk_counts": {
+            "by_name": 0,
+            "by_ordinal": 90
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 14488,
+          "dll": "MSVCRT.dll",
+          "iat_rva": 12780,
+          "lookup_rva": 15120,
+          "thunk_counts": {
+            "by_name": 24,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 14508,
+          "dll": "KERNEL32.dll",
+          "iat_rva": 12288,
+          "lookup_rva": 14628,
+          "thunk_counts": {
+            "by_name": 14,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 14528,
+          "dll": "USER32.dll",
+          "iat_rva": 12888,
+          "lookup_rva": 15228,
+          "thunk_counts": {
+            "by_name": 12,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 14548,
+          "dll": "ole32.dll",
+          "iat_rva": 12948,
+          "lookup_rva": 15288,
+          "thunk_counts": {
+            "by_name": 1,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 14568,
+          "dll": "OLEPRO32.DLL",
+          "iat_rva": 12880,
+          "lookup_rva": 15220,
+          "thunk_counts": {
+            "by_name": 0,
+            "by_ordinal": 1
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 14588,
+          "dll": "MSVCIRT.dll",
+          "iat_rva": 12712,
+          "lookup_rva": 15052,
+          "thunk_counts": {
+            "by_name": 16,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        }
+      ],
+      "export_profile": {
+        "named_entries": 0,
+        "nonzero_eat_entries": 0,
+        "forwarders_by_dll": {}
+      }
+    },
+    {
+      "pe_header_offset": 128,
+      "machine": 332,
+      "machine_name": "I386",
+      "optional_header_magic": 267,
+      "format": "PE32",
+      "type": "exe",
+      "coff_timestamp_raw": 1085402779,
+      "coff_characteristics": 527,
+      "coff_flags": [
+        "RELOCS_STRIPPED",
+        "EXECUTABLE_IMAGE",
+        "LINE_NUMS_STRIPPED",
+        "LOCAL_SYMS_STRIPPED",
+        "DEBUG_STRIPPED"
+      ],
+      "coff_symbol_count": 0,
+      "coff_symbol_pointer": 0,
+      "image_base": 4194304,
+      "entry_rva": 4096,
+      "entry_va": 4198400,
+      "entry_section": ".text",
+      "image_size": 69632,
+      "header_size": 1024,
+      "section_alignment": 4096,
+      "file_alignment": 512,
+      "linker_version": [
+        2,
+        56
+      ],
+      "subsystem": 3,
+      "subsystem_name": "WINDOWS_CUI",
+      "dll_characteristics": 0,
+      "dll_flags": [],
+      "nonempty_directories": {
+        "IMPORT": {
+          "rva": 61440,
+          "size": 3180
+        },
+        "RESOURCE": {
+          "rva": 65536,
+          "size": 4000
+        }
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "rva": 4096,
+          "virtual_size": 48048,
+          "raw_offset": 1024,
+          "raw_size": 48128,
+          "characteristics": 1610612768,
+          "permissions": "R-X",
+          "raw_shannon_bits_per_byte": 6.2338
+        },
+        {
+          "name": ".data",
+          "rva": 53248,
+          "virtual_size": 192,
+          "raw_offset": 49152,
+          "raw_size": 512,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 0.5057
+        },
+        {
+          "name": ".bss",
+          "rva": 57344,
+          "virtual_size": 1248,
+          "raw_offset": 0,
+          "raw_size": 0,
+          "characteristics": 3221225600,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": null
+        },
+        {
+          "name": ".idata",
+          "rva": 61440,
+          "virtual_size": 3180,
+          "raw_offset": 49664,
+          "raw_size": 3584,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 4.315
+        },
+        {
+          "name": ".rsrc",
+          "rva": 65536,
+          "virtual_size": 4000,
+          "raw_offset": 53248,
+          "raw_size": 4096,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 3.5333
+        }
+      ],
+      "packing_evidence": {
+        "UPX_named_sections": [],
+        "UPX_bang_first_file_offset": null,
+        "zero_raw_nonempty_virtual_sections": [
+          ".bss"
+        ],
+        "write_execute_sections": [],
+        "raw_entropy_ge_7p5_sections": [],
+        "bytes_after_section_data": 0,
+        "after_section_file_offset": null,
+        "assessment": "No positive UPX layout+marker match; packing not ruled out"
+      },
+      "path": "Storm Hawks Sky Race/updater/tools/cmp.exe",
+      "git_blob": "0bb5bf060ae429bb0e119808c6b698d13cc64a44",
+      "file_bytes": 57344,
+      "sha256": "ae1e0741de0f463bfaf8c4aaaa7e39af6ca9ba7a24678fb71db9c7dd8941e909",
+      "direct_edges": [
+        {
+          "kind": "import",
+          "descriptor_rva": 61440,
+          "dll": "libintl3.dll",
+          "iat_rva": 62032,
+          "lookup_rva": 61564,
+          "thunk_counts": {
+            "by_name": 6,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": [
+            "Storm Hawks Sky Race/updater/tools/libintl3.dll"
+          ]
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 61460,
+          "dll": "KERNEL32.dll",
+          "iat_rva": 62064,
+          "lookup_rva": 61596,
+          "thunk_counts": {
+            "by_name": 34,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [
+            "GetProcAddress",
+            "LoadLibraryA"
+          ],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 61480,
+          "dll": "msvcrt.dll",
+          "iat_rva": 62208,
+          "lookup_rva": 61740,
+          "thunk_counts": {
+            "by_name": 9,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 61500,
+          "dll": "msvcrt.dll",
+          "iat_rva": 62252,
+          "lookup_rva": 61784,
+          "thunk_counts": {
+            "by_name": 55,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 61520,
+          "dll": "OLE32.dll",
+          "iat_rva": 62480,
+          "lookup_rva": 62012,
+          "thunk_counts": {
+            "by_name": 3,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        }
+      ],
+      "export_profile": {
+        "named_entries": 0,
+        "nonzero_eat_entries": 0,
+        "forwarders_by_dll": {}
+      }
+    },
+    {
+      "pe_header_offset": 128,
+      "machine": 332,
+      "machine_name": "I386",
+      "optional_header_magic": 267,
+      "format": "PE32",
+      "type": "exe",
+      "coff_timestamp_raw": 1085402780,
+      "coff_characteristics": 527,
+      "coff_flags": [
+        "RELOCS_STRIPPED",
+        "EXECUTABLE_IMAGE",
+        "LINE_NUMS_STRIPPED",
+        "LOCAL_SYMS_STRIPPED",
+        "DEBUG_STRIPPED"
+      ],
+      "coff_symbol_count": 0,
+      "coff_symbol_pointer": 0,
+      "image_base": 4194304,
+      "entry_rva": 4096,
+      "entry_va": 4198400,
+      "entry_section": ".text",
+      "image_size": 163840,
+      "header_size": 1024,
+      "section_alignment": 4096,
+      "file_alignment": 512,
+      "linker_version": [
+        2,
+        56
+      ],
+      "subsystem": 3,
+      "subsystem_name": "WINDOWS_CUI",
+      "dll_characteristics": 0,
+      "dll_flags": [],
+      "nonempty_directories": {
+        "IMPORT": {
+          "rva": 155648,
+          "size": 4016
+        },
+        "RESOURCE": {
+          "rva": 159744,
+          "size": 4008
+        }
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "rva": 4096,
+          "virtual_size": 140304,
+          "raw_offset": 1024,
+          "raw_size": 140800,
+          "characteristics": 1610612768,
+          "permissions": "R-X",
+          "raw_shannon_bits_per_byte": 6.3223
+        },
+        {
+          "name": ".data",
+          "rva": 147456,
+          "virtual_size": 208,
+          "raw_offset": 141824,
+          "raw_size": 512,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 0.5315
+        },
+        {
+          "name": ".bss",
+          "rva": 151552,
+          "virtual_size": 2848,
+          "raw_offset": 0,
+          "raw_size": 0,
+          "characteristics": 3221225600,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": null
+        },
+        {
+          "name": ".idata",
+          "rva": 155648,
+          "virtual_size": 4016,
+          "raw_offset": 142336,
+          "raw_size": 4096,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 4.7786
+        },
+        {
+          "name": ".rsrc",
+          "rva": 159744,
+          "virtual_size": 4008,
+          "raw_offset": 146432,
+          "raw_size": 4096,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 3.5372
+        }
+      ],
+      "packing_evidence": {
+        "UPX_named_sections": [],
+        "UPX_bang_first_file_offset": null,
+        "zero_raw_nonempty_virtual_sections": [
+          ".bss"
+        ],
+        "write_execute_sections": [],
+        "raw_entropy_ge_7p5_sections": [],
+        "bytes_after_section_data": 0,
+        "after_section_file_offset": null,
+        "assessment": "No positive UPX layout+marker match; packing not ruled out"
+      },
+      "path": "Storm Hawks Sky Race/updater/tools/diff.exe",
+      "git_blob": "85f370d867509ac4040071014ae28a43fe761558",
+      "file_bytes": 150528,
+      "sha256": "f449ce40db50dd35c45c3dfa54bc79b6a3a4d9dc5ab0ff4d0fe91a4c9fefa310",
+      "direct_edges": [
+        {
+          "kind": "import",
+          "descriptor_rva": 155648,
+          "dll": "libintl3.dll",
+          "iat_rva": 156396,
+          "lookup_rva": 155792,
+          "thunk_counts": {
+            "by_name": 7,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": [
+            "Storm Hawks Sky Race/updater/tools/libintl3.dll"
+          ]
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 155668,
+          "dll": "KERNEL32.dll",
+          "iat_rva": 156432,
+          "lookup_rva": 155828,
+          "thunk_counts": {
+            "by_name": 37,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [
+            "GetProcAddress",
+            "LoadLibraryA"
+          ],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 155688,
+          "dll": "msvcrt.dll",
+          "iat_rva": 156588,
+          "lookup_rva": 155984,
+          "thunk_counts": {
+            "by_name": 12,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 155708,
+          "dll": "MSVCP60.DLL",
+          "iat_rva": 156644,
+          "lookup_rva": 156040,
+          "thunk_counts": {
+            "by_name": 4,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 155728,
+          "dll": "msvcrt.dll",
+          "iat_rva": 156668,
+          "lookup_rva": 156064,
+          "thunk_counts": {
+            "by_name": 76,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 155748,
+          "dll": "OLE32.dll",
+          "iat_rva": 156980,
+          "lookup_rva": 156376,
+          "thunk_counts": {
+            "by_name": 3,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        }
+      ],
+      "export_profile": {
+        "named_entries": 0,
+        "nonzero_eat_entries": 0,
+        "forwarders_by_dll": {}
+      }
+    },
+    {
+      "pe_header_offset": 128,
+      "machine": 332,
+      "machine_name": "I386",
+      "optional_header_magic": 267,
+      "format": "PE32",
+      "type": "exe",
+      "coff_timestamp_raw": 1085402781,
+      "coff_characteristics": 527,
+      "coff_flags": [
+        "RELOCS_STRIPPED",
+        "EXECUTABLE_IMAGE",
+        "LINE_NUMS_STRIPPED",
+        "LOCAL_SYMS_STRIPPED",
+        "DEBUG_STRIPPED"
+      ],
+      "coff_symbol_count": 0,
+      "coff_symbol_pointer": 0,
+      "image_base": 4194304,
+      "entry_rva": 4096,
+      "entry_va": 4198400,
+      "entry_section": ".text",
+      "image_size": 73728,
+      "header_size": 1024,
+      "section_alignment": 4096,
+      "file_alignment": 512,
+      "linker_version": [
+        2,
+        56
+      ],
+      "subsystem": 3,
+      "subsystem_name": "WINDOWS_CUI",
+      "dll_characteristics": 0,
+      "dll_flags": [],
+      "nonempty_directories": {
+        "IMPORT": {
+          "rva": 65536,
+          "size": 3136
+        },
+        "RESOURCE": {
+          "rva": 69632,
+          "size": 4012
+        }
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "rva": 4096,
+          "virtual_size": 50160,
+          "raw_offset": 1024,
+          "raw_size": 50176,
+          "characteristics": 1610612768,
+          "permissions": "R-X",
+          "raw_shannon_bits_per_byte": 6.2703
+        },
+        {
+          "name": ".data",
+          "rva": 57344,
+          "virtual_size": 192,
+          "raw_offset": 51200,
+          "raw_size": 512,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 0.5319
+        },
+        {
+          "name": ".bss",
+          "rva": 61440,
+          "virtual_size": 1200,
+          "raw_offset": 0,
+          "raw_size": 0,
+          "characteristics": 3221225600,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": null
+        },
+        {
+          "name": ".idata",
+          "rva": 65536,
+          "virtual_size": 3136,
+          "raw_offset": 51712,
+          "raw_size": 3584,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 4.3978
+        },
+        {
+          "name": ".rsrc",
+          "rva": 69632,
+          "virtual_size": 4012,
+          "raw_offset": 55296,
+          "raw_size": 4096,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 3.5419
+        }
+      ],
+      "packing_evidence": {
+        "UPX_named_sections": [],
+        "UPX_bang_first_file_offset": null,
+        "zero_raw_nonempty_virtual_sections": [
+          ".bss"
+        ],
+        "write_execute_sections": [],
+        "raw_entropy_ge_7p5_sections": [],
+        "bytes_after_section_data": 0,
+        "after_section_file_offset": null,
+        "assessment": "No positive UPX layout+marker match; packing not ruled out"
+      },
+      "path": "Storm Hawks Sky Race/updater/tools/diff3.exe",
+      "git_blob": "05a7296cc877bced7100f0f374d8905064ab669f",
+      "file_bytes": 59392,
+      "sha256": "d770ac96fa4fabc42a2da04f897febf07c6794e4a6d5e4c1b64f23b039916cf8",
+      "direct_edges": [
+        {
+          "kind": "import",
+          "descriptor_rva": 65536,
+          "dll": "libintl3.dll",
+          "iat_rva": 66120,
+          "lookup_rva": 65660,
+          "thunk_counts": {
+            "by_name": 6,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": [
+            "Storm Hawks Sky Race/updater/tools/libintl3.dll"
+          ]
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 65556,
+          "dll": "KERNEL32.dll",
+          "iat_rva": 66152,
+          "lookup_rva": 65692,
+          "thunk_counts": {
+            "by_name": 35,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [
+            "GetProcAddress",
+            "LoadLibraryA"
+          ],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 65576,
+          "dll": "msvcrt.dll",
+          "iat_rva": 66300,
+          "lookup_rva": 65840,
+          "thunk_counts": {
+            "by_name": 7,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 65596,
+          "dll": "msvcrt.dll",
+          "iat_rva": 66336,
+          "lookup_rva": 65876,
+          "thunk_counts": {
+            "by_name": 54,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 65616,
+          "dll": "OLE32.dll",
+          "iat_rva": 66560,
+          "lookup_rva": 66100,
+          "thunk_counts": {
+            "by_name": 3,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        }
+      ],
+      "export_profile": {
+        "named_entries": 0,
+        "nonzero_eat_entries": 0,
+        "forwarders_by_dll": {}
+      }
+    },
+    {
+      "pe_header_offset": 128,
+      "machine": 332,
+      "machine_name": "I386",
+      "optional_header_magic": 267,
+      "format": "PE32",
+      "type": "dll",
+      "coff_timestamp_raw": 1079469470,
+      "coff_characteristics": 8718,
+      "coff_flags": [
+        "EXECUTABLE_IMAGE",
+        "LINE_NUMS_STRIPPED",
+        "LOCAL_SYMS_STRIPPED",
+        "DEBUG_STRIPPED",
+        "DLL"
+      ],
+      "coff_symbol_count": 0,
+      "coff_symbol_pointer": 0,
+      "image_base": 268435456,
+      "entry_rva": 4096,
+      "entry_va": 268439552,
+      "entry_section": ".text",
+      "image_size": 917504,
+      "header_size": 1024,
+      "section_alignment": 4096,
+      "file_alignment": 512,
+      "linker_version": [
+        2,
+        56
+      ],
+      "subsystem": 3,
+      "subsystem_name": "WINDOWS_CUI",
+      "dll_characteristics": 0,
+      "dll_flags": [],
+      "nonempty_directories": {
+        "EXPORT": {
+          "rva": 901120,
+          "size": 285
+        },
+        "IMPORT": {
+          "rva": 905216,
+          "size": 656
+        },
+        "RESOURCE": {
+          "rva": 909312,
+          "size": 3932
+        },
+        "BASERELOC": {
+          "rva": 913408,
+          "size": 2588
+        }
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "rva": 4096,
+          "virtual_size": 887652,
+          "raw_offset": 1024,
+          "raw_size": 887808,
+          "characteristics": 1610612832,
+          "permissions": "R-X",
+          "raw_shannon_bits_per_byte": 7.4057
+        },
+        {
+          "name": ".data",
+          "rva": 892928,
+          "virtual_size": 64,
+          "raw_offset": 888832,
+          "raw_size": 512,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 0.2381
+        },
+        {
+          "name": ".bss",
+          "rva": 897024,
+          "virtual_size": 544,
+          "raw_offset": 0,
+          "raw_size": 0,
+          "characteristics": 3221225600,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": null
+        },
+        {
+          "name": ".edata",
+          "rva": 901120,
+          "virtual_size": 285,
+          "raw_offset": 889344,
+          "raw_size": 512,
+          "characteristics": 3221225472,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 3.1698
+        },
+        {
+          "name": ".idata",
+          "rva": 905216,
+          "virtual_size": 656,
+          "raw_offset": 889856,
+          "raw_size": 1024,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 3.0355
+        },
+        {
+          "name": ".rsrc",
+          "rva": 909312,
+          "virtual_size": 3932,
+          "raw_offset": 890880,
+          "raw_size": 4096,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 3.4724
+        },
+        {
+          "name": ".reloc",
+          "rva": 913408,
+          "virtual_size": 2588,
+          "raw_offset": 894976,
+          "raw_size": 3072,
+          "characteristics": 3221225472,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 6.0379
+        }
+      ],
+      "packing_evidence": {
+        "UPX_named_sections": [],
+        "UPX_bang_first_file_offset": null,
+        "zero_raw_nonempty_virtual_sections": [
+          ".bss"
+        ],
+        "write_execute_sections": [],
+        "raw_entropy_ge_7p5_sections": [],
+        "bytes_after_section_data": 0,
+        "after_section_file_offset": null,
+        "assessment": "No positive UPX layout+marker match; packing not ruled out"
+      },
+      "path": "Storm Hawks Sky Race/updater/tools/libiconv2.dll",
+      "git_blob": "747073f1b192ee74ba8612cb7ea58d908e6e7734",
+      "file_bytes": 898048,
+      "sha256": "3ec2d1a924ef6f19f2db45e48b9cf4b74a904af5720100e3da02182eee3bcf02",
+      "direct_edges": [
+        {
+          "kind": "import",
+          "descriptor_rva": 905216,
+          "dll": "KERNEL32.dll",
+          "iat_rva": 905404,
+          "lookup_rva": 905300,
+          "thunk_counts": {
+            "by_name": 5,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 905236,
+          "dll": "msvcrt.dll",
+          "iat_rva": 905432,
+          "lookup_rva": 905328,
+          "thunk_counts": {
+            "by_name": 1,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 905256,
+          "dll": "msvcrt.dll",
+          "iat_rva": 905444,
+          "lookup_rva": 905340,
+          "thunk_counts": {
+            "by_name": 14,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        }
+      ],
+      "export_profile": {
+        "named_entries": 9,
+        "nonzero_eat_entries": 9,
+        "forwarders_by_dll": {}
+      }
+    },
+    {
+      "pe_header_offset": 128,
+      "machine": 332,
+      "machine_name": "I386",
+      "optional_header_magic": 267,
+      "format": "PE32",
+      "type": "dll",
+      "coff_timestamp_raw": 1115409162,
+      "coff_characteristics": 8718,
+      "coff_flags": [
+        "EXECUTABLE_IMAGE",
+        "LINE_NUMS_STRIPPED",
+        "LOCAL_SYMS_STRIPPED",
+        "DEBUG_STRIPPED",
+        "DLL"
+      ],
+      "coff_symbol_count": 0,
+      "coff_symbol_pointer": 0,
+      "image_base": 1625554944,
+      "entry_rva": 4096,
+      "entry_va": 1625559040,
+      "entry_section": ".text",
+      "image_size": 118784,
+      "header_size": 1024,
+      "section_alignment": 4096,
+      "file_alignment": 512,
+      "linker_version": [
+        2,
+        56
+      ],
+      "subsystem": 3,
+      "subsystem_name": "WINDOWS_CUI",
+      "dll_characteristics": 0,
+      "dll_flags": [],
+      "nonempty_directories": {
+        "EXPORT": {
+          "rva": 102400,
+          "size": 1956
+        },
+        "IMPORT": {
+          "rva": 106496,
+          "size": 3556
+        },
+        "RESOURCE": {
+          "rva": 110592,
+          "size": 4040
+        },
+        "BASERELOC": {
+          "rva": 114688,
+          "size": 3780
+        }
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "rva": 4096,
+          "virtual_size": 87876,
+          "raw_offset": 1024,
+          "raw_size": 88064,
+          "characteristics": 1610612832,
+          "permissions": "R-X",
+          "raw_shannon_bits_per_byte": 6.4752
+        },
+        {
+          "name": ".data",
+          "rva": 94208,
+          "virtual_size": 192,
+          "raw_offset": 89088,
+          "raw_size": 512,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 0.9767
+        },
+        {
+          "name": ".bss",
+          "rva": 98304,
+          "virtual_size": 1792,
+          "raw_offset": 0,
+          "raw_size": 0,
+          "characteristics": 3221225600,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": null
+        },
+        {
+          "name": ".edata",
+          "rva": 102400,
+          "virtual_size": 1956,
+          "raw_offset": 89600,
+          "raw_size": 2048,
+          "characteristics": 3221225472,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 4.8992
+        },
+        {
+          "name": ".idata",
+          "rva": 106496,
+          "virtual_size": 3556,
+          "raw_offset": 91648,
+          "raw_size": 3584,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 4.9906
+        },
+        {
+          "name": ".rsrc",
+          "rva": 110592,
+          "virtual_size": 4040,
+          "raw_offset": 95232,
+          "raw_size": 4096,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 3.5629
+        },
+        {
+          "name": ".reloc",
+          "rva": 114688,
+          "virtual_size": 3780,
+          "raw_offset": 99328,
+          "raw_size": 4096,
+          "characteristics": 3221225472,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 6.3233
+        }
+      ],
+      "packing_evidence": {
+        "UPX_named_sections": [],
+        "UPX_bang_first_file_offset": null,
+        "zero_raw_nonempty_virtual_sections": [
+          ".bss"
+        ],
+        "write_execute_sections": [],
+        "raw_entropy_ge_7p5_sections": [],
+        "bytes_after_section_data": 0,
+        "after_section_file_offset": null,
+        "assessment": "No positive UPX layout+marker match; packing not ruled out"
+      },
+      "path": "Storm Hawks Sky Race/updater/tools/libintl3.dll",
+      "git_blob": "ec11e6b19911c2714181f57f8c2f05bee40958b0",
+      "file_bytes": 103424,
+      "sha256": "f48ce1866602b114e653c876334b771107559acf1c685373d2305034613958f0",
+      "direct_edges": [
+        {
+          "kind": "import",
+          "descriptor_rva": 106496,
+          "dll": "libiconv2.dll",
+          "iat_rva": 107168,
+          "lookup_rva": 106640,
+          "thunk_counts": {
+            "by_name": 4,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": [
+            "Storm Hawks Sky Race/updater/tools/libiconv2.dll"
+          ]
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 106516,
+          "dll": "ADVAPI32.DLL",
+          "iat_rva": 107192,
+          "lookup_rva": 106664,
+          "thunk_counts": {
+            "by_name": 3,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 106536,
+          "dll": "KERNEL32.dll",
+          "iat_rva": 107212,
+          "lookup_rva": 106684,
+          "thunk_counts": {
+            "by_name": 45,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [
+            "GetProcAddress",
+            "LoadLibraryA"
+          ],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 106556,
+          "dll": "msvcrt.dll",
+          "iat_rva": 107400,
+          "lookup_rva": 106872,
+          "thunk_counts": {
+            "by_name": 7,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 106576,
+          "dll": "msvcrt.dll",
+          "iat_rva": 107436,
+          "lookup_rva": 106908,
+          "thunk_counts": {
+            "by_name": 58,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 106596,
+          "dll": "OLE32.dll",
+          "iat_rva": 107676,
+          "lookup_rva": 107148,
+          "thunk_counts": {
+            "by_name": 3,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        }
+      ],
+      "export_profile": {
+        "named_entries": 66,
+        "nonzero_eat_entries": 66,
+        "forwarders_by_dll": {}
+      }
+    },
+    {
+      "pe_header_offset": 128,
+      "machine": 332,
+      "machine_name": "I386",
+      "optional_header_magic": 267,
+      "format": "PE32",
+      "type": "exe",
+      "coff_timestamp_raw": 1179184797,
+      "coff_characteristics": 783,
+      "coff_flags": [
+        "RELOCS_STRIPPED",
+        "EXECUTABLE_IMAGE",
+        "LINE_NUMS_STRIPPED",
+        "LOCAL_SYMS_STRIPPED",
+        "32BIT_MACHINE",
+        "DEBUG_STRIPPED"
+      ],
+      "coff_symbol_count": 0,
+      "coff_symbol_pointer": 0,
+      "image_base": 4194304,
+      "entry_rva": 4736,
+      "entry_va": 4199040,
+      "entry_section": ".text",
+      "image_size": 126976,
+      "header_size": 1024,
+      "section_alignment": 4096,
+      "file_alignment": 512,
+      "linker_version": [
+        2,
+        56
+      ],
+      "subsystem": 3,
+      "subsystem_name": "WINDOWS_CUI",
+      "dll_characteristics": 0,
+      "dll_flags": [],
+      "nonempty_directories": {
+        "IMPORT": {
+          "rva": 118784,
+          "size": 2456
+        },
+        "RESOURCE": {
+          "rva": 122880,
+          "size": 3924
+        }
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "rva": 4096,
+          "virtual_size": 87328,
+          "raw_offset": 1024,
+          "raw_size": 87552,
+          "characteristics": 1610612768,
+          "permissions": "R-X",
+          "raw_shannon_bits_per_byte": 6.3492
+        },
+        {
+          "name": ".data",
+          "rva": 94208,
+          "virtual_size": 224,
+          "raw_offset": 88576,
+          "raw_size": 512,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 0.9222
+        },
+        {
+          "name": ".rdata",
+          "rva": 98304,
+          "virtual_size": 16320,
+          "raw_offset": 89088,
+          "raw_size": 16384,
+          "characteristics": 1073741888,
+          "permissions": "R--",
+          "raw_shannon_bits_per_byte": 5.3935
+        },
+        {
+          "name": ".bss",
+          "rva": 114688,
+          "virtual_size": 2704,
+          "raw_offset": 0,
+          "raw_size": 0,
+          "characteristics": 3221225600,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": null
+        },
+        {
+          "name": ".idata",
+          "rva": 118784,
+          "virtual_size": 2456,
+          "raw_offset": 105472,
+          "raw_size": 2560,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 4.5896
+        },
+        {
+          "name": ".rsrc",
+          "rva": 122880,
+          "virtual_size": 3924,
+          "raw_offset": 108032,
+          "raw_size": 4096,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 3.4719
+        }
+      ],
+      "packing_evidence": {
+        "UPX_named_sections": [],
+        "UPX_bang_first_file_offset": null,
+        "zero_raw_nonempty_virtual_sections": [
+          ".bss"
+        ],
+        "write_execute_sections": [],
+        "raw_entropy_ge_7p5_sections": [],
+        "bytes_after_section_data": 0,
+        "after_section_file_offset": null,
+        "assessment": "No positive UPX layout+marker match; packing not ruled out"
+      },
+      "path": "Storm Hawks Sky Race/updater/tools/patch.exe",
+      "git_blob": "1b22a07288d83ca548b068f124d979e696883189",
+      "file_bytes": 112128,
+      "sha256": "efc277fe48cadd8f5014d499f2b9484f668bd917db47a699baace407f0a52f13",
+      "direct_edges": [
+        {
+          "kind": "import",
+          "descriptor_rva": 118784,
+          "dll": "KERNEL32.dll",
+          "iat_rva": 119288,
+          "lookup_rva": 118888,
+          "thunk_counts": {
+            "by_name": 4,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 118804,
+          "dll": "msvcrt.dll",
+          "iat_rva": 119312,
+          "lookup_rva": 118912,
+          "thunk_counts": {
+            "by_name": 16,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 118824,
+          "dll": "MSVCP60.DLL",
+          "iat_rva": 119384,
+          "lookup_rva": 118984,
+          "thunk_counts": {
+            "by_name": 1,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 118844,
+          "dll": "msvcrt.dll",
+          "iat_rva": 119396,
+          "lookup_rva": 118996,
+          "thunk_counts": {
+            "by_name": 71,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        }
+      ],
+      "export_profile": {
+        "named_entries": 0,
+        "nonzero_eat_entries": 0,
+        "forwarders_by_dll": {}
+      }
+    },
+    {
+      "pe_header_offset": 128,
+      "machine": 332,
+      "machine_name": "I386",
+      "optional_header_magic": 267,
+      "format": "PE32",
+      "type": "exe",
+      "coff_timestamp_raw": 1108404218,
+      "coff_characteristics": 527,
+      "coff_flags": [
+        "RELOCS_STRIPPED",
+        "EXECUTABLE_IMAGE",
+        "LINE_NUMS_STRIPPED",
+        "LOCAL_SYMS_STRIPPED",
+        "DEBUG_STRIPPED"
+      ],
+      "coff_symbol_count": 0,
+      "coff_symbol_pointer": 0,
+      "image_base": 4194304,
+      "entry_rva": 4096,
+      "entry_va": 4198400,
+      "entry_section": ".text",
+      "image_size": 249856,
+      "header_size": 1024,
+      "section_alignment": 4096,
+      "file_alignment": 512,
+      "linker_version": [
+        2,
+        56
+      ],
+      "subsystem": 3,
+      "subsystem_name": "WINDOWS_CUI",
+      "dll_characteristics": 0,
+      "dll_flags": [],
+      "nonempty_directories": {
+        "IMPORT": {
+          "rva": 237568,
+          "size": 5068
+        },
+        "RESOURCE": {
+          "rva": 245760,
+          "size": 3780
+        }
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "rva": 4096,
+          "virtual_size": 153636,
+          "raw_offset": 1024,
+          "raw_size": 154112,
+          "characteristics": 1610612832,
+          "permissions": "R-X",
+          "raw_shannon_bits_per_byte": 6.3959
+        },
+        {
+          "name": ".data",
+          "rva": 159744,
+          "virtual_size": 496,
+          "raw_offset": 155136,
+          "raw_size": 512,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 2.9492
+        },
+        {
+          "name": ".bss",
+          "rva": 163840,
+          "virtual_size": 71856,
+          "raw_offset": 0,
+          "raw_size": 0,
+          "characteristics": 3221225600,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": null
+        },
+        {
+          "name": ".idata",
+          "rva": 237568,
+          "virtual_size": 5068,
+          "raw_offset": 155648,
+          "raw_size": 5120,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 5.1337
+        },
+        {
+          "name": ".rsrc",
+          "rva": 245760,
+          "virtual_size": 3780,
+          "raw_offset": 160768,
+          "raw_size": 4096,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 3.74
+        }
+      ],
+      "packing_evidence": {
+        "UPX_named_sections": [],
+        "UPX_bang_first_file_offset": null,
+        "zero_raw_nonempty_virtual_sections": [
+          ".bss"
+        ],
+        "write_execute_sections": [],
+        "raw_entropy_ge_7p5_sections": [],
+        "bytes_after_section_data": 0,
+        "after_section_file_offset": null,
+        "assessment": "No positive UPX layout+marker match; packing not ruled out"
+      },
+      "path": "Storm Hawks Sky Race/updater/tools/unzip.exe",
+      "git_blob": "b10387734a2a5ea99f5161cfc895a57864f09792",
+      "file_bytes": 164864,
+      "sha256": "81046f943d26501561612a629d8be95af254bc161011ba8a62d25c34c16d6d2a",
+      "direct_edges": [
+        {
+          "kind": "import",
+          "descriptor_rva": 237568,
+          "dll": "ADVAPI32.DLL",
+          "iat_rva": 238432,
+          "lookup_rva": 237712,
+          "thunk_counts": {
+            "by_name": 17,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 237588,
+          "dll": "KERNEL32.dll",
+          "iat_rva": 238508,
+          "lookup_rva": 237788,
+          "thunk_counts": {
+            "by_name": 69,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [
+            "GetProcAddress",
+            "LoadLibraryA"
+          ],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 237608,
+          "dll": "msvcrt.dll",
+          "iat_rva": 238792,
+          "lookup_rva": 238072,
+          "thunk_counts": {
+            "by_name": 13,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 237628,
+          "dll": "msvcrt.dll",
+          "iat_rva": 238852,
+          "lookup_rva": 238132,
+          "thunk_counts": {
+            "by_name": 64,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 237648,
+          "dll": "OLE32.dll",
+          "iat_rva": 239116,
+          "lookup_rva": 238396,
+          "thunk_counts": {
+            "by_name": 3,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 237668,
+          "dll": "USER32.dll",
+          "iat_rva": 239136,
+          "lookup_rva": 238416,
+          "thunk_counts": {
+            "by_name": 2,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        }
+      ],
+      "export_profile": {
+        "named_entries": 0,
+        "nonzero_eat_entries": 0,
+        "forwarders_by_dll": {}
+      }
+    },
+    {
+      "pe_header_offset": 128,
+      "machine": 332,
+      "machine_name": "I386",
+      "optional_header_magic": 267,
+      "format": "PE32",
+      "type": "dll",
+      "coff_timestamp_raw": 1108404220,
+      "coff_characteristics": 8718,
+      "coff_flags": [
+        "EXECUTABLE_IMAGE",
+        "LINE_NUMS_STRIPPED",
+        "LOCAL_SYMS_STRIPPED",
+        "DEBUG_STRIPPED",
+        "DLL"
+      ],
+      "coff_symbol_count": 0,
+      "coff_symbol_pointer": 0,
+      "image_base": 1701052416,
+      "entry_rva": 4096,
+      "entry_va": 1701056512,
+      "entry_section": ".text",
+      "image_size": 180224,
+      "header_size": 1024,
+      "section_alignment": 4096,
+      "file_alignment": 512,
+      "linker_version": [
+        2,
+        56
+      ],
+      "subsystem": 3,
+      "subsystem_name": "WINDOWS_CUI",
+      "dll_characteristics": 0,
+      "dll_flags": [],
+      "nonempty_directories": {
+        "EXPORT": {
+          "rva": 159744,
+          "size": 3304
+        },
+        "IMPORT": {
+          "rva": 163840,
+          "size": 4704
+        },
+        "RESOURCE": {
+          "rva": 172032,
+          "size": 3964
+        },
+        "BASERELOC": {
+          "rva": 176128,
+          "size": 3752
+        }
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "rva": 4096,
+          "virtual_size": 143956,
+          "raw_offset": 1024,
+          "raw_size": 144384,
+          "characteristics": 1610612832,
+          "permissions": "R-X",
+          "raw_shannon_bits_per_byte": 6.3681
+        },
+        {
+          "name": ".data",
+          "rva": 151552,
+          "virtual_size": 448,
+          "raw_offset": 145408,
+          "raw_size": 512,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 2.9819
+        },
+        {
+          "name": ".bss",
+          "rva": 155648,
+          "virtual_size": 2720,
+          "raw_offset": 0,
+          "raw_size": 0,
+          "characteristics": 3221225600,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": null
+        },
+        {
+          "name": ".edata",
+          "rva": 159744,
+          "virtual_size": 3304,
+          "raw_offset": 145920,
+          "raw_size": 3584,
+          "characteristics": 3221225472,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 5.2621
+        },
+        {
+          "name": ".idata",
+          "rva": 163840,
+          "virtual_size": 4704,
+          "raw_offset": 149504,
+          "raw_size": 5120,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 4.8558
+        },
+        {
+          "name": ".rsrc",
+          "rva": 172032,
+          "virtual_size": 3964,
+          "raw_offset": 154624,
+          "raw_size": 4096,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 3.8899
+        },
+        {
+          "name": ".reloc",
+          "rva": 176128,
+          "virtual_size": 3752,
+          "raw_offset": 158720,
+          "raw_size": 4096,
+          "characteristics": 3221225472,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 6.3355
+        }
+      ],
+      "packing_evidence": {
+        "UPX_named_sections": [],
+        "UPX_bang_first_file_offset": null,
+        "zero_raw_nonempty_virtual_sections": [
+          ".bss"
+        ],
+        "write_execute_sections": [],
+        "raw_entropy_ge_7p5_sections": [],
+        "bytes_after_section_data": 0,
+        "after_section_file_offset": null,
+        "assessment": "No positive UPX layout+marker match; packing not ruled out"
+      },
+      "path": "Storm Hawks Sky Race/updater/tools/unzip32.dll",
+      "git_blob": "4a7d523714a294b75922000dafcd85fba1e71019",
+      "file_bytes": 162816,
+      "sha256": "6e6054d81bafc806c5b4eafe38d7d767a64097c1ff25b92515d0c55f01f6ef7e",
+      "direct_edges": [
+        {
+          "kind": "import",
+          "descriptor_rva": 163840,
+          "dll": "ADVAPI32.DLL",
+          "iat_rva": 164652,
+          "lookup_rva": 163984,
+          "thunk_counts": {
+            "by_name": 17,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 163860,
+          "dll": "KERNEL32.dll",
+          "iat_rva": 164728,
+          "lookup_rva": 164060,
+          "thunk_counts": {
+            "by_name": 66,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [
+            "GetProcAddress",
+            "LoadLibraryA"
+          ],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 163880,
+          "dll": "msvcrt.dll",
+          "iat_rva": 165000,
+          "lookup_rva": 164332,
+          "thunk_counts": {
+            "by_name": 13,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 163900,
+          "dll": "msvcrt.dll",
+          "iat_rva": 165060,
+          "lookup_rva": 164392,
+          "thunk_counts": {
+            "by_name": 54,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 163920,
+          "dll": "OLE32.dll",
+          "iat_rva": 165284,
+          "lookup_rva": 164616,
+          "thunk_counts": {
+            "by_name": 3,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 163940,
+          "dll": "USER32.dll",
+          "iat_rva": 165304,
+          "lookup_rva": 164636,
+          "thunk_counts": {
+            "by_name": 2,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        }
+      ],
+      "export_profile": {
+        "named_entries": 144,
+        "nonzero_eat_entries": 144,
+        "forwarders_by_dll": {}
+      }
+    },
+    {
+      "pe_header_offset": 128,
+      "machine": 332,
+      "machine_name": "I386",
+      "optional_header_magic": 267,
+      "format": "PE32",
+      "type": "exe",
+      "coff_timestamp_raw": 1124356568,
+      "coff_characteristics": 527,
+      "coff_flags": [
+        "RELOCS_STRIPPED",
+        "EXECUTABLE_IMAGE",
+        "LINE_NUMS_STRIPPED",
+        "LOCAL_SYMS_STRIPPED",
+        "DEBUG_STRIPPED"
+      ],
+      "coff_symbol_count": 0,
+      "coff_symbol_pointer": 0,
+      "image_base": 4194304,
+      "entry_rva": 4096,
+      "entry_va": 4198400,
+      "entry_section": ".text",
+      "image_size": 311296,
+      "header_size": 1024,
+      "section_alignment": 4096,
+      "file_alignment": 512,
+      "linker_version": [
+        2,
+        56
+      ],
+      "subsystem": 3,
+      "subsystem_name": "WINDOWS_CUI",
+      "dll_characteristics": 0,
+      "dll_flags": [],
+      "nonempty_directories": {
+        "IMPORT": {
+          "rva": 299008,
+          "size": 5580
+        },
+        "RESOURCE": {
+          "rva": 307200,
+          "size": 3856
+        }
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "rva": 4096,
+          "virtual_size": 238096,
+          "raw_offset": 1024,
+          "raw_size": 238592,
+          "characteristics": 1610612768,
+          "permissions": "R-X",
+          "raw_shannon_bits_per_byte": 6.4335
+        },
+        {
+          "name": ".data",
+          "rva": 245760,
+          "virtual_size": 14144,
+          "raw_offset": 239616,
+          "raw_size": 14336,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 4.9704
+        },
+        {
+          "name": ".bss",
+          "rva": 262144,
+          "virtual_size": 36752,
+          "raw_offset": 0,
+          "raw_size": 0,
+          "characteristics": 3221225600,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": null
+        },
+        {
+          "name": ".idata",
+          "rva": 299008,
+          "virtual_size": 5580,
+          "raw_offset": 253952,
+          "raw_size": 5632,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 5.1044
+        },
+        {
+          "name": ".rsrc",
+          "rva": 307200,
+          "virtual_size": 3856,
+          "raw_offset": 259584,
+          "raw_size": 4096,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 3.402
+        }
+      ],
+      "packing_evidence": {
+        "UPX_named_sections": [],
+        "UPX_bang_first_file_offset": null,
+        "zero_raw_nonempty_virtual_sections": [
+          ".bss"
+        ],
+        "write_execute_sections": [],
+        "raw_entropy_ge_7p5_sections": [],
+        "bytes_after_section_data": 0,
+        "after_section_file_offset": null,
+        "assessment": "No positive UPX layout+marker match; packing not ruled out"
+      },
+      "path": "Storm Hawks Sky Race/updater/tools/wget.exe",
+      "git_blob": "1d2a6a6d442fb3135aa54a97dc1664f4d4576afc",
+      "file_bytes": 263680,
+      "sha256": "c0d3db1f02072539ae66425693004bd263769b1348682f85ddf788adc0ff7b79",
+      "direct_edges": [
+        {
+          "kind": "import",
+          "descriptor_rva": 299008,
+          "dll": "libintl3.dll",
+          "iat_rva": 299996,
+          "lookup_rva": 299172,
+          "thunk_counts": {
+            "by_name": 7,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": [
+            "Storm Hawks Sky Race/updater/tools/libintl3.dll"
+          ]
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 299028,
+          "dll": "ADVAPI32.DLL",
+          "iat_rva": 300032,
+          "lookup_rva": 299208,
+          "thunk_counts": {
+            "by_name": 3,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 299048,
+          "dll": "KERNEL32.dll",
+          "iat_rva": 300052,
+          "lookup_rva": 299228,
+          "thunk_counts": {
+            "by_name": 69,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [
+            "GetProcAddress",
+            "LoadLibraryA"
+          ],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 299068,
+          "dll": "msvcrt.dll",
+          "iat_rva": 300336,
+          "lookup_rva": 299512,
+          "thunk_counts": {
+            "by_name": 9,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 299088,
+          "dll": "msvcrt.dll",
+          "iat_rva": 300380,
+          "lookup_rva": 299556,
+          "thunk_counts": {
+            "by_name": 80,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 299108,
+          "dll": "OLE32.dll",
+          "iat_rva": 300708,
+          "lookup_rva": 299884,
+          "thunk_counts": {
+            "by_name": 3,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 299128,
+          "dll": "WSOCK32.DLL",
+          "iat_rva": 300728,
+          "lookup_rva": 299904,
+          "thunk_counts": {
+            "by_name": 21,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        }
+      ],
+      "export_profile": {
+        "named_entries": 0,
+        "nonzero_eat_entries": 0,
+        "forwarders_by_dll": {}
+      }
+    },
+    {
+      "pe_header_offset": 128,
+      "machine": 332,
+      "machine_name": "I386",
+      "optional_header_magic": 267,
+      "format": "PE32",
+      "type": "exe",
+      "coff_timestamp_raw": 1110585426,
+      "coff_characteristics": 527,
+      "coff_flags": [
+        "RELOCS_STRIPPED",
+        "EXECUTABLE_IMAGE",
+        "LINE_NUMS_STRIPPED",
+        "LOCAL_SYMS_STRIPPED",
+        "DEBUG_STRIPPED"
+      ],
+      "coff_symbol_count": 0,
+      "coff_symbol_pointer": 0,
+      "image_base": 4194304,
+      "entry_rva": 4096,
+      "entry_va": 4198400,
+      "entry_section": ".text",
+      "image_size": 454656,
+      "header_size": 1024,
+      "section_alignment": 4096,
+      "file_alignment": 512,
+      "linker_version": [
+        2,
+        56
+      ],
+      "subsystem": 3,
+      "subsystem_name": "WINDOWS_CUI",
+      "dll_characteristics": 0,
+      "dll_flags": [],
+      "nonempty_directories": {
+        "IMPORT": {
+          "rva": 442368,
+          "size": 4544
+        },
+        "RESOURCE": {
+          "rva": 450560,
+          "size": 3632
+        }
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "rva": 4096,
+          "virtual_size": 117620,
+          "raw_offset": 1024,
+          "raw_size": 117760,
+          "characteristics": 1610612832,
+          "permissions": "R-X",
+          "raw_shannon_bits_per_byte": 6.4347
+        },
+        {
+          "name": ".data",
+          "rva": 122880,
+          "virtual_size": 1488,
+          "raw_offset": 118784,
+          "raw_size": 1536,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 3.6373
+        },
+        {
+          "name": ".bss",
+          "rva": 126976,
+          "virtual_size": 312240,
+          "raw_offset": 0,
+          "raw_size": 0,
+          "characteristics": 3221225600,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": null
+        },
+        {
+          "name": ".idata",
+          "rva": 442368,
+          "virtual_size": 4544,
+          "raw_offset": 120320,
+          "raw_size": 4608,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 5.1007
+        },
+        {
+          "name": ".rsrc",
+          "rva": 450560,
+          "virtual_size": 3632,
+          "raw_offset": 124928,
+          "raw_size": 4096,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 3.6044
+        }
+      ],
+      "packing_evidence": {
+        "UPX_named_sections": [],
+        "UPX_bang_first_file_offset": null,
+        "zero_raw_nonempty_virtual_sections": [
+          ".bss"
+        ],
+        "write_execute_sections": [],
+        "raw_entropy_ge_7p5_sections": [],
+        "bytes_after_section_data": 0,
+        "after_section_file_offset": null,
+        "assessment": "No positive UPX layout+marker match; packing not ruled out"
+      },
+      "path": "Storm Hawks Sky Race/updater/tools/zip.exe",
+      "git_blob": "a7fb956f183b32ba336cdd1adae7bd9bfd5be59b",
+      "file_bytes": 129024,
+      "sha256": "6db90f68eeef2f10af54fc7da82d18473aa526397489052278d9fd491d167e5c",
+      "direct_edges": [
+        {
+          "kind": "import",
+          "descriptor_rva": 442368,
+          "dll": "ADVAPI32.DLL",
+          "iat_rva": 443156,
+          "lookup_rva": 442492,
+          "thunk_counts": {
+            "by_name": 8,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 442388,
+          "dll": "KERNEL32.dll",
+          "iat_rva": 443196,
+          "lookup_rva": 442532,
+          "thunk_counts": {
+            "by_name": 64,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [
+            "GetProcAddress",
+            "LoadLibraryA"
+          ],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 442408,
+          "dll": "msvcrt.dll",
+          "iat_rva": 443460,
+          "lookup_rva": 442796,
+          "thunk_counts": {
+            "by_name": 12,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 442428,
+          "dll": "msvcrt.dll",
+          "iat_rva": 443516,
+          "lookup_rva": 442852,
+          "thunk_counts": {
+            "by_name": 69,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 442448,
+          "dll": "OLE32.dll",
+          "iat_rva": 443800,
+          "lookup_rva": 443136,
+          "thunk_counts": {
+            "by_name": 3,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        }
+      ],
+      "export_profile": {
+        "named_entries": 0,
+        "nonzero_eat_entries": 0,
+        "forwarders_by_dll": {}
+      }
+    },
+    {
+      "pe_header_offset": 128,
+      "machine": 332,
+      "machine_name": "I386",
+      "optional_header_magic": 267,
+      "format": "PE32",
+      "type": "dll",
+      "coff_timestamp_raw": 1110586025,
+      "coff_characteristics": 8718,
+      "coff_flags": [
+        "EXECUTABLE_IMAGE",
+        "LINE_NUMS_STRIPPED",
+        "LOCAL_SYMS_STRIPPED",
+        "DEBUG_STRIPPED",
+        "DLL"
+      ],
+      "coff_symbol_count": 0,
+      "coff_symbol_pointer": 0,
+      "image_base": 1855717376,
+      "entry_rva": 4096,
+      "entry_va": 1855721472,
+      "entry_section": ".text",
+      "image_size": 475136,
+      "header_size": 1024,
+      "section_alignment": 4096,
+      "file_alignment": 512,
+      "linker_version": [
+        2,
+        56
+      ],
+      "subsystem": 3,
+      "subsystem_name": "WINDOWS_CUI",
+      "dll_characteristics": 0,
+      "dll_flags": [],
+      "nonempty_directories": {
+        "EXPORT": {
+          "rva": 450560,
+          "size": 3448
+        },
+        "IMPORT": {
+          "rva": 454656,
+          "size": 4460
+        },
+        "RESOURCE": {
+          "rva": 462848,
+          "size": 3700
+        },
+        "BASERELOC": {
+          "rva": 466944,
+          "size": 5912
+        }
+      },
+      "sections": [
+        {
+          "name": ".text",
+          "rva": 4096,
+          "virtual_size": 116084,
+          "raw_offset": 1024,
+          "raw_size": 116224,
+          "characteristics": 1610612832,
+          "permissions": "R-X",
+          "raw_shannon_bits_per_byte": 6.491
+        },
+        {
+          "name": ".data",
+          "rva": 122880,
+          "virtual_size": 1008,
+          "raw_offset": 117248,
+          "raw_size": 1024,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 3.5664
+        },
+        {
+          "name": ".bss",
+          "rva": 126976,
+          "virtual_size": 320912,
+          "raw_offset": 0,
+          "raw_size": 0,
+          "characteristics": 3221225600,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": null
+        },
+        {
+          "name": ".edata",
+          "rva": 450560,
+          "virtual_size": 3448,
+          "raw_offset": 118272,
+          "raw_size": 3584,
+          "characteristics": 3221225472,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 5.4237
+        },
+        {
+          "name": ".idata",
+          "rva": 454656,
+          "virtual_size": 4460,
+          "raw_offset": 121856,
+          "raw_size": 4608,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 5.0684
+        },
+        {
+          "name": ".rsrc",
+          "rva": 462848,
+          "virtual_size": 3700,
+          "raw_offset": 126464,
+          "raw_size": 4096,
+          "characteristics": 3221225536,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 3.657
+        },
+        {
+          "name": ".reloc",
+          "rva": 466944,
+          "virtual_size": 5912,
+          "raw_offset": 130560,
+          "raw_size": 6144,
+          "characteristics": 3221225472,
+          "permissions": "RW-",
+          "raw_shannon_bits_per_byte": 6.6833
+        }
+      ],
+      "packing_evidence": {
+        "UPX_named_sections": [],
+        "UPX_bang_first_file_offset": null,
+        "zero_raw_nonempty_virtual_sections": [
+          ".bss"
+        ],
+        "write_execute_sections": [],
+        "raw_entropy_ge_7p5_sections": [],
+        "bytes_after_section_data": 0,
+        "after_section_file_offset": null,
+        "assessment": "No positive UPX layout+marker match; packing not ruled out"
+      },
+      "path": "Storm Hawks Sky Race/updater/tools/zip32.dll",
+      "git_blob": "1633fcf4f39fb6f2618d532905374f12164d9206",
+      "file_bytes": 136704,
+      "sha256": "f3eb055a843e5ae1000a951c9c0a3f0204437a64eaf12fc69acac5830345db4a",
+      "direct_edges": [
+        {
+          "kind": "import",
+          "descriptor_rva": 454656,
+          "dll": "ADVAPI32.DLL",
+          "iat_rva": 455452,
+          "lookup_rva": 454800,
+          "thunk_counts": {
+            "by_name": 8,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 454676,
+          "dll": "KERNEL32.dll",
+          "iat_rva": 455492,
+          "lookup_rva": 454840,
+          "thunk_counts": {
+            "by_name": 66,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [
+            "GetProcAddress",
+            "LoadLibraryA"
+          ],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 454696,
+          "dll": "msvcrt.dll",
+          "iat_rva": 455764,
+          "lookup_rva": 455112,
+          "thunk_counts": {
+            "by_name": 12,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 454716,
+          "dll": "msvcrt.dll",
+          "iat_rva": 455820,
+          "lookup_rva": 455168,
+          "thunk_counts": {
+            "by_name": 60,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 454736,
+          "dll": "OLE32.dll",
+          "iat_rva": 456068,
+          "lookup_rva": 455416,
+          "thunk_counts": {
+            "by_name": 3,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        },
+        {
+          "kind": "import",
+          "descriptor_rva": 454756,
+          "dll": "USER32.dll",
+          "iat_rva": 456088,
+          "lookup_rva": 455436,
+          "thunk_counts": {
+            "by_name": 2,
+            "by_ordinal": 0
+          },
+          "imported_loader_apis": [],
+          "shipped_filename_matches": []
+        }
+      ],
+      "export_profile": {
+        "named_entries": 171,
+        "nonzero_eat_entries": 171,
+        "forwarders_by_dll": {}
+      }
+    }
+  ]
+}

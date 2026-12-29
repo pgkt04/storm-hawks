@@ -1,0 +1,140 @@
+{
+  "owner": "0x623e00",
+  "instructions": 269,
+  "no_preservation": {
+    "slot": "0x8a46b0",
+    "register_offset": 12,
+    "uses": [
+      {
+        "pc": "0x623e4f",
+        "unique_definition": true
+      }
+    ],
+    "explicit_kills": [],
+    "reachable": 269,
+    "states": 269
+  },
+  "assuming_abi": {
+    "slot": "0x8a46b0",
+    "register_offset": 12,
+    "uses": [
+      {
+        "pc": "0x623e4f",
+        "unique_definition": true,
+        "pushes": [
+          {
+            "at": "0x623e46",
+            "source": [
+              "register",
+              20,
+              4
+            ]
+          },
+          {
+            "at": "0x623e44",
+            "source": [
+              "const",
+              47,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "pc": "0x623f00",
+        "unique_definition": true,
+        "pushes": [
+          {
+            "at": "0x623eff",
+            "source": [
+              "register",
+              20,
+              4
+            ]
+          },
+          {
+            "at": "0x623efd",
+            "source": [
+              "const",
+              47,
+              4
+            ]
+          }
+        ]
+      }
+    ],
+    "explicit_kills": [
+      "0x623f11"
+    ],
+    "reachable": 269,
+    "states": 269
+  },
+  "W5_stops": {
+    "0x623e4f": [
+      [
+        "register",
+        12,
+        4
+      ],
+      "not-near-direct-call"
+    ],
+    "0x623e6a": [
+      [
+        "ram",
+        9061440,
+        4
+      ],
+      "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBDI@Z"
+    ],
+    "0x623e87": [
+      [
+        "ram",
+        9061180,
+        4
+      ],
+      "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z"
+    ],
+    "0x623ed0": [
+      [
+        "ram",
+        9061204,
+        4
+      ],
+      "import:MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ"
+    ],
+    "0x623ef7": [
+      [
+        "ram",
+        9061176,
+        4
+      ],
+      "import:MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    ],
+    "0x623f00": [
+      [
+        "register",
+        12,
+        4
+      ],
+      "not-near-direct-call"
+    ],
+    "0x624022": [
+      [
+        "ram",
+        9061980,
+        4
+      ],
+      "import:MSVCR80.dll!memmove_s"
+    ],
+    "0x6240f0": [
+      [
+        "register",
+        8,
+        4
+      ],
+      "not-near-direct-call"
+    ]
+  },
+  "execution_observed": false,
+  "dynamic_calls_authorized": false
+}

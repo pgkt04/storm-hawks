@@ -1,0 +1,144 @@
+{
+  "baseline": "W41",
+  "body_bytes": 10758,
+  "calls": {
+    "BRANCH-installer-owning-target": 8,
+    "BRANCH-not-prior-entry": 7,
+    "BRANCH-ordinary-entry-shape": 1,
+    "BRANCHIND-denied-indirect": 3,
+    "CALL-installer-owning-target": 52,
+    "CALL-not-prior-entry": 46,
+    "CALL-ordinary-entry-shape": 247,
+    "CALL-thunk": 12,
+    "CALLIND-denied-indirect": 24,
+    "CBRANCH-not-prior-entry": 5
+  },
+  "entries": 125,
+  "handlers": 23116,
+  "held_reasons": {
+    "external-branch": 16,
+    "extra-body-word": 19,
+    "indirect": 25,
+    "installer-owning-target": 49,
+    "metadata-alias": 3,
+    "not-prior-entry": 35,
+    "old-adjacency": 1,
+    "old-listing-overlap": 1,
+    "old-site-target": 1,
+    "old-typed-inbound": 3,
+    "outside-seed": 1,
+    "outside-trial": 1,
+    "rel-foreign-trial": 10,
+    "rel-gap-unknown": 2,
+    "rel-old-start": 1,
+    "rel-old-untrusted": 14,
+    "thunk": 12,
+    "trial-outside-packet": 1
+  },
+  "inputs": {
+    "gaps": [
+      "runs/sho-backward-methods-913311e/generated/gaps.tsv",
+      "2a2a6b047ccc9b3c2fd4cea52257c0690393c09d92de3f1a981b073511b02b87"
+    ],
+    "labels": [
+      "runs/sho-source-labels-913311e/labels.tsv",
+      "18d5680012ec984fce3bee8ea6e88056d14af619cc3fbbce7a43d1d520a48e27"
+    ],
+    "listing": [
+      "runs/sho-backward-methods-913311e/export/indexed/sho.text.jsonl.gz",
+      "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a"
+    ],
+    "locations": [
+      "runs/sho-source-labels-913311e/checks/locations38.tsv",
+      "185ca3c937f6293521ec198af12a0c037d0f008f45e6aef4518cb1950187586a"
+    ],
+    "owners": [
+      "runs/sho-player-method-913311e/export/functions.tsv",
+      "662ed88b2f23a4bd029f3ca6bdf38c6ff73d803d1e8c41dbb8cec33de142f25c"
+    ],
+    "packets": [
+      "runs/sho-gap-methods-913311e/trial/packets.jsonl",
+      "6a599ebc6b562b6c35652bf8fa9233874650b5c42b3c0dab1767cde54456f1ed"
+    ],
+    "pe": [
+      "Storm Hawks Sky Race/dev/game/sho.exe",
+      "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd"
+    ],
+    "regs": [
+      "runs/sho-backward-methods-913311e/export/indexed/sho.text.jsonl.gz.registers.tsv",
+      "f55ddf30dea0278e2e7f678ef31e6e69b61ff152bd1d186a15e299e3696ce489"
+    ],
+    "seeds": [
+      "runs/sho-gap-methods-913311e/seeds.tsv",
+      "77b4dcdec2d24f6ce6af7f0ea3e14d5faf2c14579158f0778c26548f0bd2460f"
+    ],
+    "sites": [
+      "runs/sho-player-method-913311e/generated/sites.tsv",
+      "237e1e27739d36c1288f166431385734750bfc8f334f0e14bbfbedad79cf4915"
+    ],
+    "switches": [
+      "runs/sho-backward-methods-913311e/generated/switches.tsv",
+      "f1f6d020467566f24c6891fee0a1233b23cdc22ac243a2029c091ce1a9ba6390"
+    ],
+    "trial": [
+      "runs/sho-gap-methods-913311e/trial/index.json",
+      "91634d9bc56176f075aa144647e80cca162e040d4ce44cc3210d34a16bf1ff3a"
+    ]
+  },
+  "installer_owners": 6866,
+  "installers": 6870,
+  "old": {
+    "adjacent": 11,
+    "site": 1,
+    "typed-body": 3,
+    "typed-metadata": 179
+  },
+  "outputs": {
+    "calls.tsv": "d29792ca04c69fdc3d8c09aac18b91cb4d2975791e4e0b8739e1d04fb87a2d99",
+    "held.tsv": "618a01b2810690f4d46f26674cbe53cd3f504202471dce8530637c1c30fbf2df",
+    "old.tsv": "0465ef9d7ab79bfb3d858ee1398b542d8f12e42ac91110ef77c18beeca93b102",
+    "proposed.tsv": "70b600111846cff7e3b1849e49d911413c8178750607f093513853b24e471b38",
+    "relative.tsv": "46d85410bdf3d859f429926a4043d1b2e29c51242448a1eaa001948f72e06ff6",
+    "typed.tsv": "a21df94fa662bdc4466f61392a3dd3709f83716c83b3f40e9518f424639405f4",
+    "words.tsv": "f74a040b8a1b60a3346f284fbb5bb20c6cbb63fd6b320e6b272a127014699c36"
+  },
+  "owners": 34248,
+  "packet_bytes": 10747,
+  "proposal_count": 29,
+  "proposal_sha": "70b600111846cff7e3b1849e49d911413c8178750607f093513853b24e471b38",
+  "raw": {
+    "cell": 183,
+    "numeric-rva": 154,
+    "va": 199
+  },
+  "raw_offsets": 6651901,
+  "rel": {
+    "foreign-trial": 11,
+    "gap-unknown": 2,
+    "internal-control": 317,
+    "old-start": 1,
+    "old-untrusted": 22,
+    "owned-interior": 8,
+    "self-interior": 178
+  },
+  "sites": {
+    "bind": 3,
+    "branch": 130985,
+    "call": 61409,
+    "data": 5,
+    "initializer": 1,
+    "invoke": 5,
+    "native": 1137408,
+    "ret": 31645,
+    "service": 1969,
+    "stop": 59265,
+    "switch": 2
+  },
+  "typed": {
+    "internal-control": 318,
+    "outside-packet": 1,
+    "resume-CALL": 357,
+    "resume-CALLIND": 24,
+    "self-fip": 66
+  }
+}

@@ -1,0 +1,315 @@
+--- a/tools/lift/whole/check_local_services.py
++++ b/tools/lift/whole/check_local_services.py
+@@ -53,6 +53,13 @@
+ }
+ LIBRARY_CALLS = {0x401212: 'allocate_array', 0x40349a: 'module_file_name', 0x41f14f: 'allocate_new',
+                  0x62317e: 'allocate_new', 0x811b82: 'allocate_new'}
++# Identifying a slot is not authority to call it. Only these two owned FF15s are grants.
++PATH_ABI = {
++    'canonicalize_path': ('SHLWAPI.dll', 'PathCanonicalizeA', 2, False, True),
++    'resource_environment': (CRT, 'getenv', 1, True, True),
++}
++PATH_CALLS = {0x403739: ('canonicalize_path', 0x403570), 0x404204: ('resource_environment', 0x404190)}
++RESTRICTED = LIBRARIES.keys() | PATH_ABI.keys()
+ RUNTIME = ['whole/main.cpp', 'whole/program.cpp', 'whole/image.cpp', 'whole/loader.cpp', 'whole/local_input.cpp', 'whole/service.cpp']
+ HEADERS = {'guest_command.hpp', 'observed_header_fields.hpp', 'vfs_bootstrap_catalog.hpp'}
+ SITES = 'va\tsize\tops\towner\tmnemonic\tkind\ttarget\treason'
+@@ -188,7 +195,9 @@
+             need(name not in shape, 'declaration', f'{name} declared twice')
+             shape[name] = int(words), cdecl == 'true', returns == 'true'
+     required = ABI | {k: v for k, v in OPTIONAL.items() if k in names}
+-    if LIBRARIES.keys() & set(names):
++    if PATH_ABI.keys() & set(names):
++        required.update(PATH_ABI)
++    if RESTRICTED.intersection(names):
+         required.update(OPTIONAL | LIBRARIES)
+         # The direct entry must save pc+5 only for E8 calls. FF /2 register calls have a separate entry.
+         lengths = re.findall(r'void local_call\(Client& m, u32 pc, Service service\) \{\s*'
+@@ -398,6 +407,43 @@
+     return slots, stubs, jumps
+ 
+ 
++def path_slots(pe, functions, imports, denied, owner, base, text):
++    slots = {}
++    for pc, (service, home) in PATH_CALLS.items():
++        key = PATH_ABI[service][:2]
++        matches = [slot for slot, identity in imports.items() if identity == key]
++        need(len(matches) == 1, 'path', f'{pc:#x} missing or duplicate {key}')
++        slot, = matches
++        need(pe.raw(pc - pe.base, 6) == b'\xff\x15' + struct.pack('<I', slot), 'path', f'{pc:#x} wrong direct import')
++        # Independent call-site witnesses, not an evaluator of argument values.
++        if service == 'canonicalize_path':
++            lo, after = pc - 6, bytes.fromhex('85 c0')
++            need(pe.raw(lo - pe.base, 6) == bytes.fromhex('50 8d 4c 24 70 51'), 'path', f'{pc:#x} wrong argument setup')
++        else:
++            lo, after = pc - 5, bytes.fromhex('8b f0 83 c4 04')
++            push = pe.raw(lo - pe.base, 5)
++            literal = int.from_bytes(push[1:], 'little')
++            need(push[0] == 0x68 and pe.raw(literal - pe.base, 12) == b'BW_RES_PATH\0',
++                 'path', f'{pc:#x} wrong environment key')
++        hi = pc + 6 + len(after)
++        need(home in functions and not functions[home][0] and
++             all(owner(va) == home and va not in denied for va in range(lo, hi)),
++             'path', f'{pc:#x} crosses owner or policy')
++        need(pe.raw(pc + 6 - pe.base, len(after)) == after, 'path', f'{pc:#x} wrong call continuation')
++        slots[slot] = service, '!'.join(key)
++    # Track the two nearby non-service forms as refusals, not as service declarations.
++    full_key = K32, 'GetFullPathNameA'
++    full = [slot for slot, key in imports.items() if key == full_key]
++    need(len(full) == 1, 'path', 'missing or duplicate alternate path import')
++    env, = (slot for slot, (name, _) in slots.items() if name == 'resource_environment')
++    refusals = {}
++    for opcode, slot, form, ops, reason in ((b'\xff\x15', full[0], 'CALL', 4, 'import:' + '!'.join(full_key)),
++                                            (b'\x8b\x1d', env, 'MOV', 1, 'import-value:' + slots[env][1])):
++        for hit in re.finditer(re.escape(opcode + struct.pack('<I', slot)), text):
++            refusals[base + hit.start()] = form, ops, reason
++    return slots, refusals
++
++
+ def derive(pe, sites, functions, denied, imports, grants, ordinals):
+     """Expected services and call edges from client bytes plus instruction boundaries."""
+     names = {a[:2]: s for s, a in ABI.items()}
+@@ -441,6 +487,11 @@
+         slots.update(extra)
+         stubs.update(library_stubs)
+         approved.update(LIBRARY_CALLS)
++    path_imports, refusals, path_stops = {}, {}, {}
++    if 'canonicalize_path' in ordinals:
++        path_imports, refusals = path_slots(pe, functions, imports, denied, home_at, base, text)
++        slots.update(path_imports)
++        approved.update((va, name) for va, (name, _) in PATH_CALLS.items())
+     services, edges, frames, pending = {}, [], {}, None
+     lines = iter(sites)
+     need(next(lines).rstrip('\n') == SITES, 'sites', 'unexpected header')
+@@ -456,10 +507,10 @@
+         need(home == (hex(caller) if caller else '') and home_at(va+size-1) == caller,
+              'service-scope', f'{va:#x} ownership differs')
+         eligible = caller and caller == home_at(va+size) and not functions[caller][0]
+-        restricted = size == 5 or service[0] in LIBRARIES
++        restricted = size == 5 or service[0] in RESTRICTED
+         if va in denied or not eligible or (restricted and approved.get(va) != service[0]):
+             need(kind == 'stop' and reason, 'service-scope', f'{va:#x} must stop')
+-            if service[0] in LIBRARIES:
++            if service[0] in RESTRICTED:
+                 why = 'call-thunk' if size == 5 else 'import:' + service[1]
+                 need(reason == denied.get(va, why), 'service-scope', f'{va:#x} wrong refusal')
+             stops[va] = (caller, size, reason, 'CALL', size - 2)
+@@ -477,7 +528,14 @@
+             settle(va, owner)
+             pending = None
+         code = text[va - base:end - base]
+-        if va in startup_sites:
++        if va in refusals:
++            expect_form, expect_ops, why = refusals.pop(va)
++            home = home_at(va)
++            need((size, form, ops, kind, target, reason) == (6, expect_form, str(expect_ops), 'stop', '', denied.get(va, why))
++                 and owner == (hex(home) if home else '') and home_at(va+5) == home, 'path-stop', f'{address} wrong refusal')
++            stops[va] = home, size, reason, form, expect_ops
++            path_stops[hex(va)] = reason
++        elif va in startup_sites:
+             need((form, kind, size, int(ops), target) == startup_sites.pop(va) and owner == hex(boot.owner)
+                  and reason == denied.get(va, '') and (va == boot.blocked or va not in denied),
+                  'startup-site', f'bad startup classification at {va:#x}')
+@@ -527,11 +585,18 @@
+         settle(None, '')
+     # The site list is itself a claim. A raw encoding it omits may only lie outside every function body,
+     # where dispatch has no block; those are reported, not accepted as services.
+-    raw = {base + m.start() for slot in slots for m in re.finditer(re.escape(b'\xff\x15' + struct.pack('<I', slot)), text)}
++    raw = set()
++    for slot in slots:
++        calls = (base + m.start() for m in re.finditer(re.escape(b'\xff\x15' + struct.pack('<I', slot)), text))
++        for va in calls:
++            need(slot not in path_imports or va in direct, 'service-missing', f'{va:#x} missing path call or refusal')
++            raw.add(va)
+     need(not startup_sites, 'startup-site', f'missing startup sites {list(startup_sites)}')
+     need(not jumps, 'library', 'missing allocation stub stops')
+-    need(approved == {va: row[0] for va, row in services.items() if row[3] == 5 or row[0] in LIBRARIES},
++    need(approved == {va: row[0] for va, row in services.items() if row[3] == 5 or row[0] in RESTRICTED},
+          'grant', 'site-restricted services differ')
++    # The pinned image also contains an unlisted ownerless FullPath byte pattern. It is not a site.
++    need(all(not home_at(va) for va in refusals), 'path-stop', 'missing owned path refusal')
+     raw |= {va for va, target in near.items() if target in stubs}
+     unlisted = sorted(raw - direct)
+     for va in unlisted:
+@@ -549,6 +614,8 @@
+         typed[b] = 'close', locals_, returns['close'], a
+     unhandled = {hex(va): stops[va][2] for va in sorted(direct - services.keys())}
+     unhandled.update((hex(va), 'undecoded bytes') for va in unlisted)
++    unhandled.update(path_stops)
++    unhandled.update((hex(va), 'undecoded bytes') for va in refusals)
+     return services, edges, typed, unhandled, boot, stops
+ 
+ 
+@@ -732,11 +799,12 @@
+                 blocks=len(blocks), sha256=hashlib.sha256(image).hexdigest())
+ 
+ 
+-def check(e):
++def check(e, *, require_paths=False):
+     need(hashlib.sha256(e.client).hexdigest() == e.client_sha256, 'image', 'client differs from its pin')
+     pe, functions = PE(e.client), bodies(e.functions)
+     need(e.ninja and e.linked and e.linkmap, 'link', 'complete Ninja graph, linked image and map are mandatory')
+     ordinals = declarations(e.service_hpp, e.service_cpp)
++    need(not require_paths or PATH_ABI.keys() <= ordinals.keys(), 'declaration', 'both path services are required')
+     imports = pe.imports()
+     declared_slots(e.manifest, imports)
+     files = active_sources(e.sources, e.cmake)
+@@ -767,6 +835,7 @@
+     cli.add_argument('--policy', type=Path, required=True, help='checkpoints.tsv; its gated sites may never become services')
+     cli.add_argument('--build', type=Path, required=True, help='completed Ninja build, linked file and map')
+     cli.add_argument('--evidence', type=Path, required=True, help='W6 root holding export/ and output/ImportStubs/')
++    cli.add_argument('--require-path-services', action='store_true', help='reject older profiles without both reviewed path services')
+     a = cli.parse_args()
+ 
+     def text(path):
+@@ -793,10 +862,14 @@
+                 text(a.generated / 'sources.cmake'), text(a.lift / 'CMakeLists.txt'), lambda rel: text(a.generated / rel),
+                 text(a.lift / 'whole/service.hpp'), text(a.lift / 'whole/service.cpp'), text(a.lift / 'whole/services.tsv'),
+                 grants, roots, denied, headers, ninja=text(a.build / 'build.ninja'),
+-                linked=(a.build / 'skyrace-offline.exe').read_bytes(), linkmap=text(a.build / 'skyrace-offline.map')))
++                linked=(a.build / 'skyrace-offline.exe').read_bytes(), linkmap=text(a.build / 'skyrace-offline.map')),
++                require_paths=a.require_path_services)
+         counts = report['by_service']
+         need(counts['memory_copy'] == 257 and counts['memory_set'] == 414 and
+              sum(counts[s] for s in ABI.keys() - STUBBED) == 58, 'coverage', 'W6 exact service totals differ')
++        if 'canonicalize_path' in counts:
++            need(report['services'] == 737 and report['linked']['service_calls'] == 737 and
++                 all(counts.get(name) == 1 for name in PATH_ABI), 'coverage', 'expected W10 plus two path calls')
+     except (Reject, OSError, ValueError, KeyError, IndexError, struct.error) as why:
+         report = dict(ok=False, error=f'{type(why).__name__}: {why}')
+     report['scope'] = 'Static identity and binding only; not runtime behavior or service semantics.'
+--- a/tests/test_check_local_services.py
++++ b/tests/test_check_local_services.py
+@@ -81,14 +81,21 @@
+     return bytes(data)
+ 
+ 
+-def fixture(precision=False, libraries=False):
++def fixture(precision=False, libraries=False, paths=False):
+     abi = audit.ABI | (audit.OPTIONAL if precision else {})
+     rva, symbols, slots = 0x2000, ALL, SLOT
+     if libraries:
+         abi.update(audit.LIBRARIES)
+         rva, slots = 0x500000, LIBRARY_SLOTS
+         symbols = ALL | {s: abi[s] for s in ('module_file_name', 'allocate_new')}
++    if paths:
++        assert precision and libraries
++        abi.update(audit.PATH_ABI)
++        symbols = symbols | audit.PATH_ABI | {'alternate_path': (audit.K32, 'GetFullPathNameA')}
+     imports = import_section(rva, symbols, slots)
++    key = BASE + rva + 0x720
++    if paths:
++        imports = imports[:0x720] + b'BW_RES_PATH\0' + imports[0x72c:]
+     opening = (b'\x68' + pack(0) + b'\x64\xff\x35' + bytes(4) + bytes.fromhex('8b442410896c24108d6c24102be0535657')
+                + b'\x90\x64\xa3' + bytes(4) + b'\xc3')
+     closing = bytes.fromhex('8b4df064890d00000000595f5f5e5b8be55d51c3')
+@@ -137,6 +144,12 @@
+                       reason='import:' + '!'.join(abi[name][:2]), ops=4)
+         for dest in (NEW, ARRAY):
+             pc = emit(pc, b'\xe8' + pack(dest-pc-5), BOOT, 'CALL', 'stop', hex(dest), 'call-thunk')
++    if paths:
++        for s in ('canonicalize_path', 'resource_environment', 'alternate_path'):
++            pc = emit(pc, b'\xff\x15' + pack(slots[s]), BOOT, 'CALL', 'stop',
++                      reason='import:' + '!'.join(symbols[s][:2]), ops=4)
++        pc = emit(pc, b'\x8b\x1d' + pack(slots['resource_environment']), BOOT, 'MOV', 'stop',
++                  reason='import-value:MSVCR80.dll!getenv', ops=1)
+     boot_end = emit(pc, b'\xc3', BOOT, 'RET', 'ret')
+     pc = emit(emit(FRAME, b'\x6a\x10', FRAME, 'PUSH', 'native'), b'\x68' + pack(0x402700), FRAME, 'PUSH', 'native')
+     sites = []
+@@ -174,6 +187,27 @@
+             end = emit(pc, b'\xc3', va, 'RET', 'ret')
+             functions += f'{va:#x}\tf\t0\tx\t{end-va}\t{va:#x}-{end-1:#x}\n'
+             blocks.append((va, end, va, f'fn_{va:08x}'))
++    if paths:
++        for va, home, s in ((0x403739, 0x403570, 'canonicalize_path'), (0x404204, 0x404190, 'resource_environment')):
++            if s == 'canonicalize_path':
++                emit(va-6, b'\x50', home, 'PUSH', 'native')
++                emit(va-5, bytes.fromhex('8d 4c 24 70'), home, 'LEA', 'native')
++                emit(va-1, b'\x51', home, 'PUSH', 'native')
++            else:
++                emit(va-5, b'\x68' + pack(key), home, 'PUSH', 'native')
++            effects[va] = s
++            pc = emit(va, b'\xff\x15' + pack(slots[s]), home, 'CALL', 'service', ops=4)
++            if s == 'canonicalize_path':
++                pc = emit(pc, b'\x85\xc0', home, 'TEST', 'native', ops=9)
++            else:
++                pc = emit(pc, b'\x8b\xf0', home, 'MOV', 'native', ops=1)
++                pc = emit(pc, b'\x83\xc4\x04', home, 'ADD', 'native', ops=9)
++            end = emit(pc, b'\xc3', home, 'RET', 'ret')
++            functions += f'{home:#x}\tf\t0\tx\t{end-home}\t{home:#x}-{end-1:#x}\n'
++            blocks.append((home, end, home, f'fn_{home:08x}'))
++        blocks.sort()
++        rows.sort()
++        effects = dict(sorted(effects.items()))
+     bands = {}
+     for lo, hi, owner, name in blocks:
+         band = bands.setdefault(f'bands/{lo & ~0xffff:08x}.cpp', ['#include "service.hpp"\nnamespace whole {\n'])
+@@ -414,8 +448,8 @@
+ 
+ 
+ class LocalServices(unittest.TestCase):
+-    def run_check(self, e):
+-        return audit.check(replace(e, source=e.source.__getitem__))
++    def run_check(self, e, **profile):
++        return audit.check(replace(e, source=e.source.__getitem__), **profile)
+ 
+     def test_accepts_consistent_evidence(self):
+         report = self.run_check(GOOD)
+@@ -495,6 +529,57 @@
+             with self.subTest(name), self.assertRaisesRegex(audit.Reject, '^' + code + ':'):
+                 self.run_check(mutate())
+ 
++    def test_path_bindings(self):
++        with self.assertRaisesRegex(audit.Reject, '^declaration: both path services are required'):
++            self.run_check(fixture(precision=True, libraries=True), require_paths=True)
++        e = fixture(precision=True, libraries=True, paths=True)
++        report = self.run_check(e, require_paths=True)
++        a, b = 0x403739, 0x404204
++        self.assertEqual((report['services'], report['linked']['service_calls']), (len(SERVICES)+8,) * 2)
++        self.assertEqual((report['by_service']['canonicalize_path'], report['by_service']['resource_environment']), (1, 1))
++
++        def site(va):
++            return next(r for r in e.sites if r.startswith(f'{va:#x}\t'))
++
++        # Other callers, even owned six-byte calls using the very same IAT cell, cannot be promoted.
++        extra = EXTRA_MODULE + 22
++        for delta, code in ((0, 'service-scope'), (6, 'service-scope'), (12, 'path-stop'), (18, 'path-stop')):
++            row = site(extra + delta)
++            promote = row.rsplit('\t', 1)[0].replace('\tstop\t', '\tservice\t') + '\t\n'
++            with self.subTest(extra=delta), self.assertRaisesRegex(audit.Reject, '^' + code + ':'):
++                self.run_check(edit('sites', row, promote, e))
++
++        def change(old, new):
++            return pinned(edit('client', old, new, e))
++
++        def call(s):
++            return b'\xff\x15' + pack(LIBRARY_SLOTS[s])
++
++        env_call = b'\xba' + pack(b) + b'\x41\xb8'
++        cases = {
++            'wrong path operand': (lambda: change(call('canonicalize_path') + b'\x85\xc0', call('alternate_path') + b'\x85\xc0'), 'path'),
++            'different environment key': (lambda: change(b'BW_RES_PATH\0', b'BW_RES_SIZE\0'), 'path'),
++            'wrong cleanup': (lambda: change(call('resource_environment') + b'\x8b\xf0\x83\xc4\x04', call('resource_environment') + b'\x8b\xf0\x83\xc4\x08'), 'path'),
++            'callee cleanup forged': (lambda: edit('service_cpp', 'canonicalize_path: return {2, false', 'canonicalize_path: return {2, true', e), 'declaration'),
++            'result discarded': (lambda: edit('service_cpp', 'resource_environment: return {1, true, true}', 'resource_environment: return {1, true, false}', e), 'declaration'),
++            'only half declared': (lambda: edit('service_hpp', ', resource_environment\n', '\n', e), 'declaration'),
++            'short call': (lambda: edit('service_cpp', 'service == Service::control_precision)', 'service == Service::control_precision || service == Service::canonicalize_path)', e), 'declaration'),
++            'policy at resume': (lambda: replace(e, denied=e.denied | {a+6: 'offline:deny'}), 'path'),
++            'wrong site owner': (lambda: edit('sites', site(b), site(b).replace('0x404190', '0x403570'), e), 'service-scope'),
++            'sibling omitted': (lambda: edit('sites', site(extra+6), '', e), 'service-missing'),
++            'alternate omitted': (lambda: edit('sites', site(extra+12), '', e), 'path-stop'),
++            'register load native': (lambda: edit('sites', site(extra+18), site(extra+18).replace('stop', 'native'), e), 'path-stop'),
++            'register load active': (lambda: cpp(BAND, f'return stop({extra+18:#x},', f'return other({extra+18:#x},', e), 'startup-stop'),
++            'resume omitted': (lambda: edit('sites', site(b+6), '', e), 'service-scope'),
++            'ledger substitution': (lambda: edit('effects', '\tresource_environment\t', '\tcanonicalize_path\t', e), 'service-ledger'),
++            'source substitution': (lambda: cpp(BAND, 'Service::resource_environment', 'Service::canonicalize_path', e), 'service-identity'),
++            'linked PC substitution': (lambda: edit('linked', env_call, b'\xba' + pack(b+1) + b'\x41\xb8', e), 'linked-service'),
++            'linked ordinal substitution': (lambda: edit('service_hpp', 'canonicalize_path, resource_environment', 'resource_environment, canonicalize_path', e), 'linked-service'),
++        }
++        for name, (mutate, code) in cases.items():
++            with self.subTest(name), self.assertRaisesRegex(audit.Reject, '^' + code + ':'):
++                self.run_check(mutate())
++
+     def test_rejects_each_forgery(self):
+         for name, (mutate, code) in CASES.items():
+             with self.subTest(name):

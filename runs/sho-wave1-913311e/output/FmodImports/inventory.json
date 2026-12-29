@@ -1,0 +1,3245 @@
+{
+ "summary": {
+  "sha256": {
+   "sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+   "fmod_event.dll": "8ce7f1ed5a0dfadbfabeff7827210a6200e597dc41672456a5c0246bba95c1c5",
+   "fmodex.dll": "a63a5d0351bdd626b4c5d4951de39a8d91020b4bef75003d75b412c972c2da53",
+   "image.bin": "c159b46f7bee75594f6a8c2980c79c866103815f4e59a2475b117ebf8da04a15"
+  },
+  "exports": {
+   "fmod_event": 328,
+   "fmodex": 641
+  },
+  "imports": {
+   "sho_fmod_event": 18,
+   "sho_fmodex": 0,
+   "fmod_event_fmodex": 105,
+   "fmod_event_modules": {
+    "WINMM.dll": 1,
+    "fmodex.dll": 105,
+    "MSVCRT.dll": 18,
+    "KERNEL32.dll": 23
+   },
+   "fmodex_packed_modules": {
+    "KERNEL32.DLL": 3,
+    "ADVAPI32.dll": 1,
+    "MSACM32.dll": 1,
+    "MSVCRT.dll": 1,
+    "ole32.dll": 1,
+    "USER32.dll": 1,
+    "WINMM.dll": 1,
+    "WSOCK32.dll": 1
+   },
+   "fmodex_unpacked_modules": {
+    "KERNEL32.DLL": 42,
+    "ADVAPI32.dll": 5,
+    "MSACM32.dll": 6,
+    "MSVCRT.dll": 53,
+    "ole32.dll": 6,
+    "USER32.dll": 2,
+    "WINMM.dll": 22,
+    "WSOCK32.dll": 14
+   }
+  },
+  "sho_event_api": {
+   "total": 31,
+   "by_kind": {
+    "import": 18,
+    "virtual": 13
+   },
+   "by_phase": {
+    "startup": 4,
+    "frame": 2,
+    "script": 17,
+    "engine-only": 7,
+    "shutdown": 1
+   }
+  },
+  "fmodex_by_first_direct_phase": {
+   "startup": 14,
+   "frame": 52,
+   "script": 19,
+   "engine-only": 0,
+   "shutdown": 0,
+   "-": 20
+  },
+  "fmodex_by_first_possible_phase": {
+   "startup": 90,
+   "frame": 0,
+   "script": 0,
+   "engine-only": 0,
+   "shutdown": 0,
+   "-": 15
+  },
+  "fmodex_per_phase": {
+   "startup": {
+    "direct": 14,
+    "possible": 90
+   },
+   "frame": {
+    "direct": 55,
+    "possible": 86
+   },
+   "script": {
+    "direct": 75,
+    "possible": 86
+   },
+   "engine-only": {
+    "direct": 30,
+    "possible": 88
+   },
+   "shutdown": {
+    "direct": 10,
+    "possible": 86
+   }
+  },
+  "private_slot_calls": [
+   "0x100070d1 -> 0x100180a0",
+   "0x1000c855 -> 0x10015bb0",
+   "0x1000e2c5 -> 0x100159c0",
+   "0x1001536a -> 0x10015cc0",
+   "0x10015381 -> 0x10015d10",
+   "0x10015484 -> 0x10017f50",
+   "0x10015a67 -> 0x10015a20",
+   "0x10015e93 -> 0x10016250",
+   "0x10016752 -> 0x10018110",
+   "0x10016f5b -> 0x10015c00",
+   "0x100177be -> 0x10015c00",
+   "0x10017956 -> 0x10015a20",
+   "0x10017eef -> 0x10017f50",
+   "0x10017fc1 -> 0x10017fd0",
+   "0x10018011 -> 0x10017fd0",
+   "0x10018060 -> 0x10017fd0",
+   "0x10018165 -> 0x10018110",
+   "0x100181c9 -> 0x10018110"
+  ],
+  "fmodex_sound_private_calls": {
+   "0x1000b908 +0xac": [
+    "frame",
+    "script"
+   ],
+   "0x1000ab68 +0x54": [
+    "script",
+    "engine-only"
+   ],
+   "0x1000ab0c +0x8c": [
+    "script",
+    "engine-only"
+   ],
+   "0x1000ab53 +0xa8": [
+    "script",
+    "engine-only"
+   ],
+   "0x1000ab8d +0xa8": [
+    "script",
+    "engine-only"
+   ]
+  },
+  "unresolved_private_offset_calls": [
+   "0x1000ab53 +0xa8",
+   "0x1000ab8d +0xa8",
+   "0x1000b908 +0xac"
+  ],
+  "checks": {
+   "c_wrapper_slots_agree": 133,
+   "c_wrappers_not_checked": [],
+   "virtual_sites": 13
+  },
+  "interface_vtables": {
+   "Event": {
+    "va": "0x1001b6f0",
+    "named_slots": 36
+   },
+   "EventCategory": {
+    "va": "0x1001b300",
+    "named_slots": 20
+   },
+   "EventGroup": {
+    "va": "0x1001b4a0",
+    "named_slots": 17
+   },
+   "EventParameter": {
+    "va": "0x1001b7fc",
+    "named_slots": 11
+   },
+   "EventProject": {
+    "va": "0x1001b834",
+    "named_slots": 10
+   },
+   "EventReverb": {
+    "va": "0x1001b68c",
+    "named_slots": 9
+   },
+   "EventSystem": {
+    "va": "0x1001b8a0",
+    "named_slots": 36
+   }
+  }
+ },
+ "sho_to_event": [
+  {
+   "kind": "import",
+   "api": "_FMOD_EventSystem_Create@4",
+   "phase": "startup",
+   "slot": "0x8a49f4",
+   "arg_bytes": null,
+   "sites": [
+    "0x813d16"
+   ],
+   "check": "resolves by name",
+   "note": "",
+   "owners": [
+    "0x813bc0"
+   ]
+  },
+  {
+   "kind": "virtual",
+   "api": "init@EventSystem",
+   "phase": "startup",
+   "slot": "0x0",
+   "arg_bytes": 20,
+   "sites": [
+    "0x813d2b"
+   ],
+   "check": "pushes match decorated C API size",
+   "note": "args (64,0,0,0)",
+   "owners": [
+    "0x813bc0"
+   ]
+  },
+  {
+   "kind": "virtual",
+   "api": "load@EventSystem",
+   "phase": "startup",
+   "slot": "0x20",
+   "arg_bytes": 16,
+   "sites": [
+    "0x813315"
+   ],
+   "check": "pushes match decorated C API size",
+   "note": "soundMgr/soundbanks; also on demand for project-qualified paths",
+   "owners": [
+    "0x813160"
+   ]
+  },
+  {
+   "kind": "virtual",
+   "api": "setMediaPath@EventSystem",
+   "phase": "startup",
+   "slot": "0xc",
+   "arg_bytes": 8,
+   "sites": [
+    "0x8114ab"
+   ],
+   "check": "pushes match decorated C API size",
+   "note": "soundMgr/mediapath",
+   "owners": [
+    "0x811410"
+   ]
+  },
+  {
+   "kind": "virtual",
+   "api": "set3DListenerAttributes@EventSystem",
+   "phase": "frame",
+   "slot": "0x78",
+   "arg_bytes": 24,
+   "sites": [
+    "0x81162b"
+   ],
+   "check": "pushes match decorated C API size",
+   "note": "listener 0",
+   "owners": [
+    "0x811530"
+   ]
+  },
+  {
+   "kind": "virtual",
+   "api": "update@EventSystem",
+   "phase": "frame",
+   "slot": "0x8",
+   "arg_bytes": 4,
+   "sites": [
+    "0x8113c9"
+   ],
+   "check": "pushes match decorated C API size",
+   "note": "",
+   "owners": [
+    "0x8113b0"
+   ]
+  },
+  {
+   "kind": "import",
+   "api": "getInfo@Event",
+   "phase": "script",
+   "slot": "0x8a49f8",
+   "arg_bytes": null,
+   "sites": [
+    "0x811701",
+    "0x814673",
+    "0x8148f0",
+    "0x814950"
+   ],
+   "check": "resolves by name",
+   "note": "",
+   "owners": [
+    "0x8116f0",
+    "0x814620",
+    "0x8148e0",
+    "0x814940"
+   ]
+  },
+  {
+   "kind": "import",
+   "api": "getInfo@EventParameter",
+   "phase": "script",
+   "slot": "0x8a4a24",
+   "arg_bytes": null,
+   "sites": [
+    "0x81661d",
+    "0x816832"
+   ],
+   "check": "resolves by name",
+   "note": "",
+   "owners": [
+    "0x816610",
+    "0x816780"
+   ]
+  },
+  {
+   "kind": "import",
+   "api": "getParameter@Event",
+   "phase": "script",
+   "slot": "0x8a4a20",
+   "arg_bytes": null,
+   "sites": [
+    "0x81536f"
+   ],
+   "check": "resolves by name",
+   "note": "",
+   "owners": [
+    "0x815320"
+   ]
+  },
+  {
+   "kind": "import",
+   "api": "getParameterByIndex@Event",
+   "phase": "script",
+   "slot": "0x8a4a28",
+   "arg_bytes": null,
+   "sites": [
+    "0x816692"
+   ],
+   "check": "resolves by name",
+   "note": "",
+   "owners": [
+    "0x816660"
+   ]
+  },
+  {
+   "kind": "import",
+   "api": "getParentGroup@Event",
+   "phase": "script",
+   "slot": "0x8a4a10",
+   "arg_bytes": null,
+   "sites": [
+    "0x8146ae"
+   ],
+   "check": "resolves by name",
+   "note": "",
+   "owners": [
+    "0x814620"
+   ]
+  },
+  {
+   "kind": "import",
+   "api": "getRange@EventParameter",
+   "phase": "script",
+   "slot": "0x8a4a2c",
+   "arg_bytes": null,
+   "sites": [
+    "0x8167f0"
+   ],
+   "check": "resolves by name",
+   "note": "",
+   "owners": [
+    "0x816780"
+   ]
+  },
+  {
+   "kind": "import",
+   "api": "getState@Event",
+   "phase": "script",
+   "slot": "0x8a4a14",
+   "arg_bytes": null,
+   "sites": [
+    "0x814783",
+    "0x8149e5"
+   ],
+   "check": "resolves by name",
+   "note": "",
+   "owners": [
+    "0x814770",
+    "0x8149a0"
+   ]
+  },
+  {
+   "kind": "import",
+   "api": "set3DAttributes@Event",
+   "phase": "script",
+   "slot": "0x8a49fc",
+   "arg_bytes": null,
+   "sites": [
+    "0x811873"
+   ],
+   "check": "resolves by name",
+   "note": "",
+   "owners": [
+    "0x811830"
+   ]
+  },
+  {
+   "kind": "import",
+   "api": "setCallback@Event",
+   "phase": "script",
+   "slot": "0x8a4a08",
+   "arg_bytes": null,
+   "sites": [
+    "0x811cad",
+    "0x811d0c",
+    "0x81225f",
+    "0x812317",
+    "0x812ac0"
+   ],
+   "check": "resolves by name",
+   "note": "",
+   "owners": [
+    "0x811c70",
+    "0x811cf0",
+    "0x812210",
+    "0x8122c0",
+    "0x812ab0"
+   ]
+  },
+  {
+   "kind": "import",
+   "api": "setValue@EventParameter",
+   "phase": "script",
+   "slot": "0x8a4a34",
+   "arg_bytes": null,
+   "sites": [
+    "0x81692b"
+   ],
+   "check": "resolves by name",
+   "note": "",
+   "owners": [
+    "0x8168f0"
+   ]
+  },
+  {
+   "kind": "import",
+   "api": "start@Event",
+   "phase": "script",
+   "slot": "0x8a4a38",
+   "arg_bytes": null,
+   "sites": [
+    "0x529b5a",
+    "0x529f92",
+    "0x814133",
+    "0x81541b"
+   ],
+   "check": "resolves by name",
+   "note": "",
+   "owners": [
+    "0x529b40",
+    "0x529ee0",
+    "0x814120",
+    "0x815400"
+   ]
+  },
+  {
+   "kind": "import",
+   "api": "stop@Event",
+   "phase": "script",
+   "slot": "0x8a4a0c",
+   "arg_bytes": null,
+   "sites": [
+    "0x811d14",
+    "0x81472a"
+   ],
+   "check": "resolves by name",
+   "note": "",
+   "owners": [
+    "0x811cf0",
+    "ghidra-gap"
+   ]
+  },
+  {
+   "kind": "virtual",
+   "api": "getCategory@EventSystem",
+   "phase": "script",
+   "slot": "0x34",
+   "arg_bytes": 12,
+   "sites": [
+    "0x811677"
+   ],
+   "check": "pushes match decorated C API size",
+   "note": "'master'; BigWorld.setMasterVolume",
+   "owners": [
+    "0x811640"
+   ]
+  },
+  {
+   "kind": "virtual",
+   "api": "getEvent@EventGroup",
+   "phase": "script",
+   "slot": "0x20",
+   "arg_bytes": 16,
+   "sites": [
+    "0x8135ee"
+   ],
+   "check": "pushes match decorated C API size",
+   "note": "mode=0",
+   "owners": [
+    "0x813160"
+   ]
+  },
+  {
+   "kind": "virtual",
+   "api": "getEventByIndex@EventGroup",
+   "phase": "script",
+   "slot": "0x24",
+   "arg_bytes": 16,
+   "sites": [
+    "0x8147ca"
+   ],
+   "check": "pushes match decorated C API size",
+   "note": "re-acquire a PySound event",
+   "owners": [
+    "0x814770"
+   ]
+  },
+  {
+   "kind": "virtual",
+   "api": "getGroup@EventProject",
+   "phase": "script",
+   "slot": "0x8",
+   "arg_bytes": 16,
+   "sites": [
+    "0x813565"
+   ],
+   "check": "pushes match decorated C API size",
+   "note": "cacheevents=1, first use of a group",
+   "owners": [
+    "0x813160"
+   ]
+  },
+  {
+   "kind": "virtual",
+   "api": "setVolume@EventCategory",
+   "phase": "script",
+   "slot": "0x1c",
+   "arg_bytes": 8,
+   "sites": [
+    "0x8116b3"
+   ],
+   "check": "pushes match decorated C API size",
+   "note": "BigWorld.setMasterVolume",
+   "owners": [
+    "0x811640"
+   ]
+  },
+  {
+   "kind": "import",
+   "api": "getValue@EventParameter",
+   "phase": "engine-only",
+   "slot": "0x8a4a30",
+   "arg_bytes": null,
+   "sites": [
+    "0x816898"
+   ],
+   "check": "resolves by name",
+   "note": "",
+   "owners": [
+    "0x816880"
+   ]
+  },
+  {
+   "kind": "import",
+   "api": "getVelocity@EventParameter",
+   "phase": "engine-only",
+   "slot": "0x8a4a04",
+   "arg_bytes": null,
+   "sites": [
+    "0x8169d8"
+   ],
+   "check": "resolves by name",
+   "note": "",
+   "owners": [
+    "0x8169c0"
+   ]
+  },
+  {
+   "kind": "import",
+   "api": "getVolume@Event",
+   "phase": "engine-only",
+   "slot": "0x8a4a18",
+   "arg_bytes": null,
+   "sites": [
+    "0x81484b"
+   ],
+   "check": "resolves by name",
+   "note": "",
+   "owners": [
+    "0x814840"
+   ]
+  },
+  {
+   "kind": "import",
+   "api": "setVelocity@EventParameter",
+   "phase": "engine-only",
+   "slot": "0x8a4a00",
+   "arg_bytes": null,
+   "sites": [
+    "0x816a4b"
+   ],
+   "check": "resolves by name",
+   "note": "",
+   "owners": [
+    "0x816a30"
+   ]
+  },
+  {
+   "kind": "import",
+   "api": "setVolume@Event",
+   "phase": "engine-only",
+   "slot": "0x8a4a1c",
+   "arg_bytes": null,
+   "sites": [
+    "0x81489f"
+   ],
+   "check": "resolves by name",
+   "note": "",
+   "owners": [
+    "0x814890"
+   ]
+  },
+  {
+   "kind": "virtual",
+   "api": "freeEventData@EventGroup",
+   "phase": "engine-only",
+   "slot": "0x8",
+   "arg_bytes": 12,
+   "sites": [
+    "0x813895"
+   ],
+   "check": "manual: two branch-selected slots; 3 pushes on each path by manual review",
+   "note": "one site selects load or free",
+   "owners": [
+    "0x813830"
+   ]
+  },
+  {
+   "kind": "virtual",
+   "api": "loadEventData@EventGroup",
+   "phase": "engine-only",
+   "slot": "0x4",
+   "arg_bytes": 12,
+   "sites": [
+    "0x813895"
+   ],
+   "check": "manual: two branch-selected slots; 3 pushes on each path by manual review",
+   "note": "one site selects load or free",
+   "owners": [
+    "0x813830"
+   ]
+  },
+  {
+   "kind": "virtual",
+   "api": "release@EventProject",
+   "phase": "shutdown",
+   "slot": "0x0",
+   "arg_bytes": 4,
+   "sites": [
+    "0x813acb"
+   ],
+   "check": "pushes match decorated C API size",
+   "note": "SoundManager destructor",
+   "owners": [
+    "0x813a80"
+   ]
+  }
+ ],
+ "event_to_fmodex": [
+  {
+   "api": "setCallback@Channel",
+   "decorated": "?setCallback@Channel@FMOD@@QAG?AW4FMOD_RESULT@@W4FMOD_CHANNEL_CALLBACKTYPE@@P6G?AW43@PAUFMOD_CHANNEL@@0HII@ZH@Z",
+   "event_iat_va": "0x1001b0b4",
+   "fmodex_export_rva": "0x1b0c0",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a212"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getNumSyncPoints@Sound",
+   "decorated": "?getNumSyncPoints@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAH@Z",
+   "event_iat_va": "0x1001b0b8",
+   "fmodex_export_rva": "0x1cbbe",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a218"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "playDSP@System",
+   "decorated": "?playDSP@System@FMOD@@QAG?AW4FMOD_RESULT@@W4FMOD_CHANNELINDEX@@PAVDSP@2@_NPAPAVChannel@2@@Z",
+   "event_iat_va": "0x1001b0bc",
+   "fmodex_export_rva": "0x1dac1",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a21e"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setDefaults@DSP",
+   "decorated": "?setDefaults@DSP@FMOD@@QAG?AW4FMOD_RESULT@@MMMH@Z",
+   "event_iat_va": "0x1001b0c0",
+   "fmodex_export_rva": "0x1c0b9",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a224"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setLoopCount@Channel",
+   "decorated": "?setLoopCount@Channel@FMOD@@QAG?AW4FMOD_RESULT@@H@Z",
+   "event_iat_va": "0x1001b0c4",
+   "fmodex_export_rva": "0x1b69f",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a22a"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "playSound@System",
+   "decorated": "?playSound@System@FMOD@@QAG?AW4FMOD_RESULT@@W4FMOD_CHANNELINDEX@@PAVSound@2@_NPAPAVChannel@2@@Z",
+   "event_iat_va": "0x1001b0c8",
+   "fmodex_export_rva": "0x1da94",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a230"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setDefaults@Sound",
+   "decorated": "?setDefaults@Sound@FMOD@@QAG?AW4FMOD_RESULT@@MMMH@Z",
+   "event_iat_va": "0x1001b0cc",
+   "fmodex_export_rva": "0x1c69d",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a236"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setPaused@Channel",
+   "decorated": "?setPaused@Channel@FMOD@@QAG?AW4FMOD_RESULT@@_N@Z",
+   "event_iat_va": "0x1001b0d0",
+   "fmodex_export_rva": "0x1abae",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a23c"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "set3DPanLevel@Channel",
+   "decorated": "?set3DPanLevel@Channel@FMOD@@QAG?AW4FMOD_RESULT@@M@Z",
+   "event_iat_va": "0x1001b0d4",
+   "fmodex_export_rva": "0x1b3e3",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a19a"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "overrideSpeakerMix@ChannelGroup",
+   "decorated": "?overrideSpeakerMix@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@MMMMMMMM@Z",
+   "event_iat_va": "0x1001b0d8",
+   "fmodex_export_rva": "0x1b9c0",
+   "load_required": true,
+   "direct_phase": "-",
+   "possible_phase": "startup",
+   "direct_phases": [],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a248"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "set3DOcclusion@Channel",
+   "decorated": "?set3DOcclusion@Channel@FMOD@@QAG?AW4FMOD_RESULT@@MM@Z",
+   "event_iat_va": "0x1001b0dc",
+   "fmodex_export_rva": "0x1b31b",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a24e"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getAudibility@Channel",
+   "decorated": "?getAudibility@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAM@Z",
+   "event_iat_va": "0x1001b0e0",
+   "fmodex_export_rva": "0x1b549",
+   "load_required": true,
+   "direct_phase": "script",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a254"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getChannel@ChannelGroup",
+   "decorated": "?getChannel@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@HPAPAVChannel@2@@Z",
+   "event_iat_va": "0x1001b0e4",
+   "fmodex_export_rva": "0x1bb1d",
+   "load_required": true,
+   "direct_phase": "script",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a25a"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getNumChannels@ChannelGroup",
+   "decorated": "?getNumChannels@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@PAH@Z",
+   "event_iat_va": "0x1001b0e8",
+   "fmodex_export_rva": "0x1baf9",
+   "load_required": true,
+   "direct_phase": "script",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a260"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "get3DSettings@System",
+   "decorated": "?get3DSettings@System@FMOD@@QAG?AW4FMOD_RESULT@@PAM00@Z",
+   "event_iat_va": "0x1001b0ec",
+   "fmodex_export_rva": "0x1d60e",
+   "load_required": true,
+   "direct_phase": "script",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a266"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "get3DListenerAttributes@System",
+   "decorated": "?get3DListenerAttributes@System@FMOD@@QAG?AW4FMOD_RESULT@@HPAUFMOD_VECTOR@@000@Z",
+   "event_iat_va": "0x1001b0f0",
+   "fmodex_export_rva": "0x1d6b0",
+   "load_required": true,
+   "direct_phase": "script",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a26c"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "get3DNumListeners@System",
+   "decorated": "?get3DNumListeners@System@FMOD@@QAG?AW4FMOD_RESULT@@PAH@Z",
+   "event_iat_va": "0x1001b0f4",
+   "fmodex_export_rva": "0x1d65c",
+   "load_required": true,
+   "direct_phase": "script",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a272"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "FMOD_System_Create",
+   "decorated": "FMOD_System_Create",
+   "event_iat_va": "0x1001b0f8",
+   "fmodex_export_rva": "0x55d4a",
+   "load_required": true,
+   "direct_phase": "startup",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "startup"
+   ],
+   "possible_phases": [
+    "startup"
+   ],
+   "event_sites": [
+    "0x1001a278"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getGlobals@SystemI",
+   "decorated": "?getGlobals@SystemI@FMOD@@SG?AW4FMOD_RESULT@@PAPAVGlobal@2@@Z",
+   "event_iat_va": "0x1001b0fc",
+   "fmodex_export_rva": "0x73a74",
+   "load_required": true,
+   "direct_phase": "startup",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "startup"
+   ],
+   "possible_phases": [
+    "startup"
+   ],
+   "event_sites": [
+    "0x1001a27e"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "FMOD_Sound_GetSyncPointInfo",
+   "decorated": "FMOD_Sound_GetSyncPointInfo",
+   "event_iat_va": "0x1001b100",
+   "fmodex_export_rva": "0x56f93",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a284"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "FMOD_Sound_GetSyncPoint",
+   "decorated": "FMOD_Sound_GetSyncPoint",
+   "event_iat_va": "0x1001b104",
+   "fmodex_export_rva": "0x56f81",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a28a"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "FMOD_Channel_GetCurrentSound",
+   "decorated": "FMOD_Channel_GetCurrentSound",
+   "event_iat_va": "0x1001b108",
+   "fmodex_export_rva": "0x5762d",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a290"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "FMOD_Channel_GetUserData",
+   "decorated": "FMOD_Channel_GetUserData",
+   "event_iat_va": "0x1001b10c",
+   "fmodex_export_rva": "0x57740",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a296"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "createDSPByIndex@System",
+   "decorated": "?createDSPByIndex@System@FMOD@@QAG?AW4FMOD_RESULT@@HPAPAVDSP@2@@Z",
+   "event_iat_va": "0x1001b110",
+   "fmodex_export_rva": "0x1d9fb",
+   "load_required": true,
+   "direct_phase": "script",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "script",
+    "engine-only"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a29c"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "init@System",
+   "decorated": "?init@System@FMOD@@QAG?AW4FMOD_RESULT@@HIPAX@Z",
+   "event_iat_va": "0x1001b114",
+   "fmodex_export_rva": "0x1d56a",
+   "load_required": true,
+   "direct_phase": "startup",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "startup"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a2a2"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll",
+    "WINMM.dll",
+    "WSOCK32.dll"
+   ],
+   "fmodex_wsock_direct": [
+    "#116"
+   ]
+  },
+  {
+   "api": "release@System",
+   "decorated": "?release@System@FMOD@@QAG?AW4FMOD_RESULT@@XZ",
+   "event_iat_va": "0x1001b118",
+   "fmodex_export_rva": "0x1d0e2",
+   "load_required": true,
+   "direct_phase": "-",
+   "possible_phase": "startup",
+   "direct_phases": [],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a2a8"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll",
+    "WINMM.dll",
+    "WSOCK32.dll"
+   ],
+   "fmodex_wsock_direct": [
+    "#116"
+   ]
+  },
+  {
+   "api": "update@System",
+   "decorated": "?update@System@FMOD@@QAG?AW4FMOD_RESULT@@XZ",
+   "event_iat_va": "0x1001b11c",
+   "fmodex_export_rva": "0x1d5b5",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a2ae"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll",
+    "WINMM.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getPluginInfo@System",
+   "decorated": "?getPluginInfo@System@FMOD@@QAG?AW4FMOD_RESULT@@W4FMOD_PLUGINTYPE@@HPADHPAI@Z",
+   "event_iat_va": "0x1001b120",
+   "fmodex_export_rva": "0x1d4a7",
+   "load_required": true,
+   "direct_phase": "startup",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "startup"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a2b4"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getNumPlugins@System",
+   "decorated": "?getNumPlugins@System@FMOD@@QAG?AW4FMOD_RESULT@@W4FMOD_PLUGINTYPE@@PAH@Z",
+   "event_iat_va": "0x1001b124",
+   "fmodex_export_rva": "0x1d480",
+   "load_required": true,
+   "direct_phase": "startup",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "startup"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a2ba"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "loadPlugin@System",
+   "decorated": "?loadPlugin@System@FMOD@@QAG?AW4FMOD_RESULT@@PBDPAW4FMOD_PLUGINTYPE@@PAH@Z",
+   "event_iat_va": "0x1001b128",
+   "fmodex_export_rva": "0x1d456",
+   "load_required": true,
+   "direct_phase": "startup",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "startup"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a2c0"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "createFile@SystemI",
+   "decorated": "?createFile@SystemI@FMOD@@SG?AW4FMOD_RESULT@@PAPAVFile@2@@Z",
+   "event_iat_va": "0x1001b12c",
+   "fmodex_export_rva": "0x739b5",
+   "load_required": true,
+   "direct_phase": "startup",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "startup"
+   ],
+   "possible_phases": [
+    "startup",
+    "engine-only"
+   ],
+   "event_sites": [
+    "0x1001a2c6"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "createReverb@System",
+   "decorated": "?createReverb@System@FMOD@@QAG?AW4FMOD_RESULT@@PAPAVReverb@2@@Z",
+   "event_iat_va": "0x1001b130",
+   "fmodex_export_rva": "0x1da70",
+   "load_required": true,
+   "direct_phase": "-",
+   "possible_phase": "-",
+   "direct_phases": [],
+   "possible_phases": [],
+   "event_sites": [],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setReverbAmbientProperties@System",
+   "decorated": "?setReverbAmbientProperties@System@FMOD@@QAG?AW4FMOD_RESULT@@PAUFMOD_REVERB_PROPERTIES@@@Z",
+   "event_iat_va": "0x1001b134",
+   "fmodex_export_rva": "0x1dba6",
+   "load_required": true,
+   "direct_phase": "-",
+   "possible_phase": "-",
+   "direct_phases": [],
+   "possible_phases": [],
+   "event_sites": [],
+   "fmodex_os_direct": [
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getReverbAmbientProperties@System",
+   "decorated": "?getReverbAmbientProperties@System@FMOD@@QAG?AW4FMOD_RESULT@@PAUFMOD_REVERB_PROPERTIES@@@Z",
+   "event_iat_va": "0x1001b138",
+   "fmodex_export_rva": "0x1dbca",
+   "load_required": true,
+   "direct_phase": "-",
+   "possible_phase": "-",
+   "direct_phases": [],
+   "possible_phases": [],
+   "event_sites": [],
+   "fmodex_os_direct": [
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setReverbProperties@System",
+   "decorated": "?setReverbProperties@System@FMOD@@QAG?AW4FMOD_RESULT@@PBUFMOD_REVERB_PROPERTIES@@@Z",
+   "event_iat_va": "0x1001b13c",
+   "fmodex_export_rva": "0x1db5d",
+   "load_required": true,
+   "direct_phase": "-",
+   "possible_phase": "-",
+   "direct_phases": [],
+   "possible_phases": [],
+   "event_sites": [],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getReverbProperties@System",
+   "decorated": "?getReverbProperties@System@FMOD@@QAG?AW4FMOD_RESULT@@PAUFMOD_REVERB_PROPERTIES@@@Z",
+   "event_iat_va": "0x1001b140",
+   "fmodex_export_rva": "0x1db82",
+   "load_required": true,
+   "direct_phase": "-",
+   "possible_phase": "startup",
+   "direct_phases": [],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a2e4"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "set3DNumListeners@System",
+   "decorated": "?set3DNumListeners@System@FMOD@@QAG?AW4FMOD_RESULT@@H@Z",
+   "event_iat_va": "0x1001b144",
+   "fmodex_export_rva": "0x1d638",
+   "load_required": true,
+   "direct_phase": "-",
+   "possible_phase": "-",
+   "direct_phases": [],
+   "possible_phases": [],
+   "event_sites": [],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "set3DListenerAttributes@System",
+   "decorated": "?set3DListenerAttributes@System@FMOD@@QAG?AW4FMOD_RESULT@@HPBUFMOD_VECTOR@@000@Z",
+   "event_iat_va": "0x1001b148",
+   "fmodex_export_rva": "0x1d680",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a2f0"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "set3DConeSettings@Channel",
+   "decorated": "?set3DConeSettings@Channel@FMOD@@QAG?AW4FMOD_RESULT@@MMM@Z",
+   "event_iat_va": "0x1001b14c",
+   "fmodex_export_rva": "0x1b1d3",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a194"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "addDSP@ChannelGroup",
+   "decorated": "?addDSP@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@PAVDSP@2@@Z",
+   "event_iat_va": "0x1001b150",
+   "fmodex_export_rva": "0x1baae",
+   "load_required": true,
+   "direct_phase": "script",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "script",
+    "engine-only"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a18e"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setActive@DSP",
+   "decorated": "?setActive@DSP@FMOD@@QAG?AW4FMOD_RESULT@@_N@Z",
+   "event_iat_va": "0x1001b154",
+   "fmodex_export_rva": "0x1bea8",
+   "load_required": true,
+   "direct_phase": "script",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "script",
+    "engine-only"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a188"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setUserData@Channel",
+   "decorated": "?setUserData@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAX@Z",
+   "event_iat_va": "0x1001b158",
+   "fmodex_export_rva": "0x1b763",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a20c"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getType@DSP",
+   "decorated": "?getType@DSP@FMOD@@QAG?AW4FMOD_RESULT@@PAW4FMOD_DSP_TYPE@@@Z",
+   "event_iat_va": "0x1001b15c",
+   "fmodex_export_rva": "0x1c095",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script",
+    "engine-only"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a17c"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getParameterInfo@DSP",
+   "decorated": "?getParameterInfo@DSP@FMOD@@QAG?AW4FMOD_RESULT@@HPAD00HPAM1@Z",
+   "event_iat_va": "0x1001b160",
+   "fmodex_export_rva": "0x1c008",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script",
+    "engine-only"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a176"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getActive@Reverb",
+   "decorated": "?getActive@Reverb@FMOD@@QAG?AW4FMOD_RESULT@@PA_N@Z",
+   "event_iat_va": "0x1001b164",
+   "fmodex_export_rva": "0x1c570",
+   "load_required": true,
+   "direct_phase": "-",
+   "possible_phase": "-",
+   "direct_phases": [],
+   "possible_phases": [],
+   "event_sites": [],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setActive@Reverb",
+   "decorated": "?setActive@Reverb@FMOD@@QAG?AW4FMOD_RESULT@@_N@Z",
+   "event_iat_va": "0x1001b168",
+   "fmodex_export_rva": "0x1c54c",
+   "load_required": true,
+   "direct_phase": "-",
+   "possible_phase": "-",
+   "direct_phases": [],
+   "possible_phases": [],
+   "event_sites": [],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "get3DAttributes@Reverb",
+   "decorated": "?get3DAttributes@Reverb@FMOD@@QAG?AW4FMOD_RESULT@@PAUFMOD_VECTOR@@PAM1@Z",
+   "event_iat_va": "0x1001b16c",
+   "fmodex_export_rva": "0x1c4da",
+   "load_required": true,
+   "direct_phase": "-",
+   "possible_phase": "-",
+   "direct_phases": [],
+   "possible_phases": [],
+   "event_sites": [],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "set3DAttributes@Reverb",
+   "decorated": "?set3DAttributes@Reverb@FMOD@@QAG?AW4FMOD_RESULT@@PBUFMOD_VECTOR@@MM@Z",
+   "event_iat_va": "0x1001b170",
+   "fmodex_export_rva": "0x1c4a7",
+   "load_required": true,
+   "direct_phase": "-",
+   "possible_phase": "-",
+   "direct_phases": [],
+   "possible_phases": [],
+   "event_sites": [],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getProperties@Reverb",
+   "decorated": "?getProperties@Reverb@FMOD@@QAG?AW4FMOD_RESULT@@PAUFMOD_REVERB_PROPERTIES@@@Z",
+   "event_iat_va": "0x1001b174",
+   "fmodex_export_rva": "0x1c528",
+   "load_required": true,
+   "direct_phase": "-",
+   "possible_phase": "-",
+   "direct_phases": [],
+   "possible_phases": [],
+   "event_sites": [],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setProperties@Reverb",
+   "decorated": "?setProperties@Reverb@FMOD@@QAG?AW4FMOD_RESULT@@PBUFMOD_REVERB_PROPERTIES@@@Z",
+   "event_iat_va": "0x1001b178",
+   "fmodex_export_rva": "0x1c504",
+   "load_required": true,
+   "direct_phase": "-",
+   "possible_phase": "-",
+   "direct_phases": [],
+   "possible_phases": [],
+   "event_sites": [],
+   "fmodex_os_direct": [
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "release@Reverb",
+   "decorated": "?release@Reverb@FMOD@@QAG?AW4FMOD_RESULT@@XZ",
+   "event_iat_va": "0x1001b17c",
+   "fmodex_export_rva": "0x1c484",
+   "load_required": true,
+   "direct_phase": "-",
+   "possible_phase": "-",
+   "direct_phases": [],
+   "possible_phases": [],
+   "event_sites": [],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "stop@Channel",
+   "decorated": "?stop@Channel@FMOD@@QAG?AW4FMOD_RESULT@@XZ",
+   "event_iat_va": "0x1001b180",
+   "fmodex_export_rva": "0x1ab8d",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a146"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "isPlaying@Channel",
+   "decorated": "?isPlaying@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PA_N@Z",
+   "event_iat_va": "0x1001b184",
+   "fmodex_export_rva": "0x1b4e9",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a140"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getMode@Channel",
+   "decorated": "?getMode@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAI@Z",
+   "event_iat_va": "0x1001b188",
+   "fmodex_export_rva": "0x1b66f",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a13a"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setMode@Channel",
+   "decorated": "?setMode@Channel@FMOD@@QAG?AW4FMOD_RESULT@@I@Z",
+   "event_iat_va": "0x1001b18c",
+   "fmodex_export_rva": "0x1b64b",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a134"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setVolume@Channel",
+   "decorated": "?setVolume@Channel@FMOD@@QAG?AW4FMOD_RESULT@@M@Z",
+   "event_iat_va": "0x1001b190",
+   "fmodex_export_rva": "0x1ac02",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a12e"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getUserData@Sound",
+   "decorated": "?getUserData@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAPAX@Z",
+   "event_iat_va": "0x1001b194",
+   "fmodex_export_rva": "0x1ce4f",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a128"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getHardwareChannels@System",
+   "decorated": "?getHardwareChannels@System@FMOD@@QAG?AW4FMOD_RESULT@@PAH00@Z",
+   "event_iat_va": "0x1001b198",
+   "fmodex_export_rva": "0x1d821",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a122"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "createDSPByType@System",
+   "decorated": "?createDSPByType@System@FMOD@@QAG?AW4FMOD_RESULT@@W4FMOD_DSP_TYPE@@PAPAVDSP@2@@Z",
+   "event_iat_va": "0x1001b19c",
+   "fmodex_export_rva": "0x1d9d4",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a11c"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setParameter@DSP",
+   "decorated": "?setParameter@DSP@FMOD@@QAG?AW4FMOD_RESULT@@HM@Z",
+   "event_iat_va": "0x1001b1a0",
+   "fmodex_export_rva": "0x1bf8c",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script",
+    "engine-only"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a116"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "release@DSP",
+   "decorated": "?release@DSP@FMOD@@QAG?AW4FMOD_RESULT@@XZ",
+   "event_iat_va": "0x1001b1a4",
+   "fmodex_export_rva": "0x1bbe3",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a110"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "removeCallback@AsyncThread",
+   "decorated": "?removeCallback@AsyncThread@FMOD@@SG?AW4FMOD_RESULT@@P6G?AW43@XZ@Z",
+   "event_iat_va": "0x1001b1a8",
+   "fmodex_export_rva": "0x5845a",
+   "load_required": true,
+   "direct_phase": "-",
+   "possible_phase": "startup",
+   "direct_phases": [],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a10a"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "addCallback@AsyncThread",
+   "decorated": "?addCallback@AsyncThread@FMOD@@SG?AW4FMOD_RESULT@@P6G?AW43@XZPAPAV12@@Z",
+   "event_iat_va": "0x1001b1ac",
+   "fmodex_export_rva": "0x583b2",
+   "load_required": true,
+   "direct_phase": "script",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "script",
+    "engine-only"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a104"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getAdvancedSettings@System",
+   "decorated": "?getAdvancedSettings@System@FMOD@@QAG?AW4FMOD_RESULT@@PAUFMOD_ADVANCEDSETTINGS@@@Z",
+   "event_iat_va": "0x1001b1b0",
+   "fmodex_export_rva": "0x1d3b8",
+   "load_required": true,
+   "direct_phase": "script",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "script",
+    "engine-only"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a0fe"
+   ],
+   "fmodex_os_direct": [
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "wakeupThread@AsyncThread",
+   "decorated": "?wakeupThread@AsyncThread@FMOD@@QAG?AW4FMOD_RESULT@@XZ",
+   "event_iat_va": "0x1001b1b4",
+   "fmodex_export_rva": "0x585f8",
+   "load_required": true,
+   "direct_phase": "script",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "script",
+    "engine-only"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a0f8"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getSubSound@Sound",
+   "decorated": "?getSubSound@Sound@FMOD@@QAG?AW4FMOD_RESULT@@HPAPAV12@@Z",
+   "event_iat_va": "0x1001b1b8",
+   "fmodex_export_rva": "0x1c924",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script",
+    "engine-only"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a0f2"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "createSound@System",
+   "decorated": "?createSound@System@FMOD@@QAG?AW4FMOD_RESULT@@PBDIPAUFMOD_CREATESOUNDEXINFO@@PAPAVSound@2@@Z",
+   "event_iat_va": "0x1001b1bc",
+   "fmodex_export_rva": "0x1d953",
+   "load_required": true,
+   "direct_phase": "script",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "script",
+    "engine-only"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a0ec"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setSubSound@Sound",
+   "decorated": "?setSubSound@Sound@FMOD@@QAG?AW4FMOD_RESULT@@HPAV12@@Z",
+   "event_iat_va": "0x1001b1c0",
+   "fmodex_export_rva": "0x1c8f0",
+   "load_required": true,
+   "direct_phase": "script",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "script",
+    "engine-only"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a0e6"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getNumSubSounds@Sound",
+   "decorated": "?getNumSubSounds@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAH@Z",
+   "event_iat_va": "0x1001b1c4",
+   "fmodex_export_rva": "0x1ca2e",
+   "load_required": true,
+   "direct_phase": "script",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "script",
+    "engine-only"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a0e0"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setUserData@Sound",
+   "decorated": "?setUserData@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAX@Z",
+   "event_iat_va": "0x1001b1c8",
+   "fmodex_export_rva": "0x1ce1b",
+   "load_required": true,
+   "direct_phase": "script",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "script",
+    "engine-only"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a0da"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getMode@Sound",
+   "decorated": "?getMode@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAI@Z",
+   "event_iat_va": "0x1001b1cc",
+   "fmodex_export_rva": "0x1cd05",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a0d4"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setMode@Sound",
+   "decorated": "?setMode@Sound@FMOD@@QAG?AW4FMOD_RESULT@@I@Z",
+   "event_iat_va": "0x1001b1d0",
+   "fmodex_export_rva": "0x1ccd1",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a0ce"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getOpenState@Sound",
+   "decorated": "?getOpenState@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAW4FMOD_OPENSTATE@@PAIPA_N@Z",
+   "event_iat_va": "0x1001b1d4",
+   "fmodex_export_rva": "0x1caca",
+   "load_required": true,
+   "direct_phase": "startup",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a0c8"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "release@Sound",
+   "decorated": "?release@Sound@FMOD@@QAG?AW4FMOD_RESULT@@XZ",
+   "event_iat_va": "0x1001b1d8",
+   "fmodex_export_rva": "0x1c5dc",
+   "load_required": true,
+   "direct_phase": "startup",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "startup",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a0c2"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getGroup@ChannelGroup",
+   "decorated": "?getGroup@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@HPAPAV12@@Z",
+   "event_iat_va": "0x1001b1dc",
+   "fmodex_export_rva": "0x1ba63",
+   "load_required": true,
+   "direct_phase": "-",
+   "possible_phase": "-",
+   "direct_phases": [],
+   "possible_phases": [],
+   "event_sites": [],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getDSPHead@ChannelGroup",
+   "decorated": "?getDSPHead@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@PAPAVDSP@2@@Z",
+   "event_iat_va": "0x1001b1e0",
+   "fmodex_export_rva": "0x1d0be",
+   "load_required": true,
+   "direct_phase": "script",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "script",
+    "engine-only"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a0b6"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "disconnectAll@DSP",
+   "decorated": "?disconnectAll@DSP@FMOD@@QAG?AW4FMOD_RESULT@@_N0@Z",
+   "event_iat_va": "0x1001b1e4",
+   "fmodex_export_rva": "0x1bc72",
+   "load_required": true,
+   "direct_phase": "script",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a0b0"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getParentGroup@ChannelGroup",
+   "decorated": "?getParentGroup@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@PAPAV12@@Z",
+   "event_iat_va": "0x1001b1e8",
+   "fmodex_export_rva": "0x1ba8a",
+   "load_required": true,
+   "direct_phase": "-",
+   "possible_phase": "-",
+   "direct_phases": [],
+   "possible_phases": [],
+   "event_sites": [],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setMute@ChannelGroup",
+   "decorated": "?setMute@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@_N@Z",
+   "event_iat_va": "0x1001b1ec",
+   "fmodex_export_rva": "0x1b894",
+   "load_required": true,
+   "direct_phase": "-",
+   "possible_phase": "startup",
+   "direct_phases": [],
+   "possible_phases": [
+    "startup",
+    "engine-only"
+   ],
+   "event_sites": [
+    "0x1001a0a4"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setPaused@ChannelGroup",
+   "decorated": "?setPaused@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@_N@Z",
+   "event_iat_va": "0x1001b1f0",
+   "fmodex_export_rva": "0x1b84c",
+   "load_required": true,
+   "direct_phase": "-",
+   "possible_phase": "-",
+   "direct_phases": [],
+   "possible_phases": [],
+   "event_sites": [],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "release@ChannelGroup",
+   "decorated": "?release@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@XZ",
+   "event_iat_va": "0x1001b1f4",
+   "fmodex_export_rva": "0x1b7b7",
+   "load_required": true,
+   "direct_phase": "startup",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "startup",
+    "engine-only",
+    "shutdown"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a098"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "createChannelGroup@System",
+   "decorated": "?createChannelGroup@System@FMOD@@QAG?AW4FMOD_RESULT@@PBDPAPAVChannelGroup@2@@Z",
+   "event_iat_va": "0x1001b1f8",
+   "fmodex_export_rva": "0x1da22",
+   "load_required": true,
+   "direct_phase": "startup",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "startup",
+    "script",
+    "engine-only"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a092"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "addGroup@ChannelGroup",
+   "decorated": "?addGroup@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@PAV12@@Z",
+   "event_iat_va": "0x1001b1fc",
+   "fmodex_export_rva": "0x1ba1b",
+   "load_required": true,
+   "direct_phase": "startup",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "startup",
+    "script",
+    "engine-only"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a08c"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setVolume@ChannelGroup",
+   "decorated": "?setVolume@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@M@Z",
+   "event_iat_va": "0x1001b200",
+   "fmodex_export_rva": "0x1b7d8",
+   "load_required": true,
+   "direct_phase": "startup",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a086"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setPitch@ChannelGroup",
+   "decorated": "?setPitch@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@M@Z",
+   "event_iat_va": "0x1001b204",
+   "fmodex_export_rva": "0x1b800",
+   "load_required": true,
+   "direct_phase": "startup",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a080"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setChannelGroup@Channel",
+   "decorated": "?setChannelGroup@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAVChannelGroup@2@@Z",
+   "event_iat_va": "0x1001b208",
+   "fmodex_export_rva": "0x1b06c",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a206"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setMute@Channel",
+   "decorated": "?setMute@Channel@FMOD@@QAG?AW4FMOD_RESULT@@_N@Z",
+   "event_iat_va": "0x1001b20c",
+   "fmodex_export_rva": "0x1af22",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a200"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "set3DMinMaxDistance@Channel",
+   "decorated": "?set3DMinMaxDistance@Channel@FMOD@@QAG?AW4FMOD_RESULT@@MM@Z",
+   "event_iat_va": "0x1001b210",
+   "fmodex_export_rva": "0x1b164",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a1fa"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "set3DConeOrientation@Channel",
+   "decorated": "?set3DConeOrientation@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAUFMOD_VECTOR@@@Z",
+   "event_iat_va": "0x1001b214",
+   "fmodex_export_rva": "0x1b258",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a1f4"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "set3DDopplerLevel@Channel",
+   "decorated": "?set3DDopplerLevel@Channel@FMOD@@QAG?AW4FMOD_RESULT@@M@Z",
+   "event_iat_va": "0x1001b218",
+   "fmodex_export_rva": "0x1b43c",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a1ee"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "set3DAttributes@Channel",
+   "decorated": "?set3DAttributes@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PBUFMOD_VECTOR@@0@Z",
+   "event_iat_va": "0x1001b21c",
+   "fmodex_export_rva": "0x1b0ea",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a1e8"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getLength@Sound",
+   "decorated": "?getLength@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAII@Z",
+   "event_iat_va": "0x1001b220",
+   "fmodex_export_rva": "0x1c9c0",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a1e2"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setPosition@Channel",
+   "decorated": "?setPosition@Channel@FMOD@@QAG?AW4FMOD_RESULT@@II@Z",
+   "event_iat_va": "0x1001b224",
+   "fmodex_export_rva": "0x1afca",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a1dc"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getDefaults@Sound",
+   "decorated": "?getDefaults@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAM00PAH@Z",
+   "event_iat_va": "0x1001b228",
+   "fmodex_export_rva": "0x1c6e5",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a1d6"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getDefaults@DSP",
+   "decorated": "?getDefaults@DSP@FMOD@@QAG?AW4FMOD_RESULT@@PAM00PAH@Z",
+   "event_iat_va": "0x1001b22c",
+   "fmodex_export_rva": "0x1c0f4",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a1d0"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setInputChannelMix@Channel",
+   "decorated": "?setInputChannelMix@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAMH@Z",
+   "event_iat_va": "0x1001b230",
+   "fmodex_export_rva": "0x1aec7",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a1ca"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL",
+    "MSVCRT.dll"
+   ],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getSpeakerMode@System",
+   "decorated": "?getSpeakerMode@System@FMOD@@QAG?AW4FMOD_RESULT@@PAW4FMOD_SPEAKERMODE@@@Z",
+   "event_iat_va": "0x1001b234",
+   "fmodex_export_rva": "0x1d400",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a1c4"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setSpeakerMix@Channel",
+   "decorated": "?setSpeakerMix@Channel@FMOD@@QAG?AW4FMOD_RESULT@@MMMMMMMM@Z",
+   "event_iat_va": "0x1001b238",
+   "fmodex_export_rva": "0x1ad74",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a1be"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setFrequency@Channel",
+   "decorated": "?setFrequency@Channel@FMOD@@QAG?AW4FMOD_RESULT@@M@Z",
+   "event_iat_va": "0x1001b23c",
+   "fmodex_export_rva": "0x1ac5c",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a1b8"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setPan@Channel",
+   "decorated": "?setPan@Channel@FMOD@@QAG?AW4FMOD_RESULT@@M@Z",
+   "event_iat_va": "0x1001b240",
+   "fmodex_export_rva": "0x1acb5",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a1b2"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "getReverbProperties@Channel",
+   "decorated": "?getReverbProperties@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAUFMOD_REVERB_CHANNELPROPERTIES@@@Z",
+   "event_iat_va": "0x1001b244",
+   "fmodex_export_rva": "0x1b048",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a1ac"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setReverbProperties@Channel",
+   "decorated": "?setReverbProperties@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PBUFMOD_REVERB_CHANNELPROPERTIES@@@Z",
+   "event_iat_va": "0x1001b248",
+   "fmodex_export_rva": "0x1b024",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a1a6"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "setBypass@DSP",
+   "decorated": "?setBypass@DSP@FMOD@@QAG?AW4FMOD_RESULT@@_N@Z",
+   "event_iat_va": "0x1001b24c",
+   "fmodex_export_rva": "0x1bf09",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a182"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "set3DSpread@Channel",
+   "decorated": "?set3DSpread@Channel@FMOD@@QAG?AW4FMOD_RESULT@@M@Z",
+   "event_iat_va": "0x1001b250",
+   "fmodex_export_rva": "0x1b38a",
+   "load_required": true,
+   "direct_phase": "frame",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "frame",
+    "script"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a1a0"
+   ],
+   "fmodex_os_direct": [],
+   "fmodex_wsock_direct": []
+  },
+  {
+   "api": "disconnectFrom@DSP",
+   "decorated": "?disconnectFrom@DSP@FMOD@@QAG?AW4FMOD_RESULT@@PAV12@@Z",
+   "event_iat_va": "0x1001b254",
+   "fmodex_export_rva": "0x1bc4e",
+   "load_required": true,
+   "direct_phase": "script",
+   "possible_phase": "startup",
+   "direct_phases": [
+    "script",
+    "engine-only"
+   ],
+   "possible_phases": [
+    "startup",
+    "frame",
+    "script",
+    "engine-only",
+    "shutdown"
+   ],
+   "event_sites": [
+    "0x1001a242"
+   ],
+   "fmodex_os_direct": [
+    "KERNEL32.DLL"
+   ],
+   "fmodex_wsock_direct": []
+  }
+ ]
+}

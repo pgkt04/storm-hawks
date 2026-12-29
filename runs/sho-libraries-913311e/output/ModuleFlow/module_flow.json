@@ -1,0 +1,337 @@
+{
+  "schema": 1,
+  "pins": {
+    "image": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "owners": "d60d2f5078df36870fa1a2d9294481a1f49fd261d4bc41744ba7a2001b9c81b3",
+    "listing": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "w6_sites": "be33506f6d394e3ffdaecf958d3ffe174bc66e99c4ae833b3432c3c345191c20"
+  },
+  "scope": "Static W6 whole-client sites; not a trace, reachable-path proof, VFS permission or import resolver.",
+  "delay_imports": 0,
+  "iat": {
+    "0x8a4104": "KERNEL32.dll!GetModuleFileNameA",
+    "0x8a4138": "KERNEL32.dll!GetModuleHandleA",
+    "0x8a4188": "KERNEL32.dll!GetCurrentDirectoryA"
+  },
+  "checked_for_guest_profile_only": [
+    "0x40349a"
+  ],
+  "observed_sites": [
+    {
+      "api": "KERNEL32.dll!GetModuleFileNameA",
+      "iat": "0x8a4104",
+      "owner": "0x403420",
+      "pc": "0x40349a",
+      "kind": "CALL",
+      "encoding": "ff1504418a00",
+      "fallthrough": "0x4034a0",
+      "abi_cleanup": 12,
+      "w6_stop": "import:KERNEL32.dll!GetModuleFileNameA",
+      "is_checked_guest_path_use": true,
+      "consumer_evidence": [
+        "EBX := 0 at 0x403461. Callee-saved across earlier 0x403479 string ctor.",
+        "Relative to pre-call P=ESP: stdcall 12; DWORDs (0,P+0x70,260). EAX length ignored. Enclosing return at P+0x184; [P+0x70,P+0x174) ends at saved cookie.",
+        "Resume: LEA ECX,[ESP+0x64]; PUSH ECX; LEA ECX,[ESP+0x4c]; CALL [0x8a4334] at 0x4034a9. Address equality after legitimate stdcall pop: output P+0x70; separate this=P+0x54.",
+        "0x4034c0 -> 0x403200 takes local result and the constructed string. Uses MSVCP80 length, indexing, find_last_not_of, find_last_of, substr. 0x4032a6 points to space; 0x4032ff points to both separators. No object field layout is required here.",
+        "0x4034d3 assigns; 0x4034e5 destroys temporary. 0x4034fc/0x40350b end/begin; 0x403529 -> 0x402230 walks bytes, replacing backslash with slash; 0x40353c destroys local; 0x403542 returns original destination in EAX. These remain separately guarded."
+      ]
+    },
+    {
+      "api": "KERNEL32.dll!GetModuleFileNameA",
+      "iat": "0x8a4104",
+      "owner": "0x749e90",
+      "pc": "0x749eab",
+      "kind": "MOV",
+      "encoding": "8b3504418a00",
+      "fallthrough": "0x749eb1",
+      "abi_cleanup": null,
+      "w6_stop": "import-value:KERNEL32.dll!GetModuleFileNameA",
+      "is_checked_guest_path_use": false,
+      "consumer_evidence": [
+        "MOV ESI,[0x8a4104], not a CALL. A single definition reaches 0x749ecb and 0x749ee2; overwritten at 0x749f00 on the failed second-call path. No callable integer or register import granted."
+      ]
+    },
+    {
+      "api": "KERNEL32.dll!GetModuleFileNameA",
+      "iat": "0x8a4104",
+      "owner": "0x749e90",
+      "pc": "0x749ecb",
+      "kind": "CALL",
+      "encoding": "ffd6",
+      "fallthrough": "0x749ecd",
+      "abi_cleanup": 12,
+      "w6_stop": "not-near-direct-call",
+      "is_checked_guest_path_use": false,
+      "consumer_evidence": [
+        "First CALL ESI: 0x749eb3 loads EAX from guest global 0xa6e544. TEST/JZ at 0x749eb8/be skips if zero. stdcall args on taken call path=(non-null unknown module,0xa6e160,256). EAX tested; failure clears first byte at 0x749ed1."
+      ]
+    },
+    {
+      "api": "KERNEL32.dll!GetModuleFileNameA",
+      "iat": "0x8a4104",
+      "owner": "0x749e90",
+      "pc": "0x749ee2",
+      "kind": "CALL",
+      "encoding": "ffd6",
+      "fallthrough": "0x749ee4",
+      "abi_cleanup": 12,
+      "w6_stop": "not-near-direct-call",
+      "is_checked_guest_path_use": false,
+      "consumer_evidence": [
+        "Second CALL ESI: literal PUSH 0 at 0x749ee0; args=(NULL,0xa6e268,256). TEST EAX/JNZ at resume skips to epilogue on nonzero. Failure enters a search/fallback path (getenv PATH already called; strchr, strncpy, _stat64i32).",
+        "Both addresses escape into globals; outer caller 0x749ff0 calls helper at 0x74a038; uses 0xa6e268 at 0x74a040/ea and 0xa6e160 at 0x74a0cd/db. No bounded local consumer equivalent to 0x40349a."
+      ]
+    },
+    {
+      "api": "KERNEL32.dll!GetModuleHandleA",
+      "iat": "0x8a4138",
+      "owner": "0x74f420",
+      "pc": "0x74f42e",
+      "kind": "CALL",
+      "encoding": "ff1538418a00",
+      "fallthrough": "0x74f434",
+      "abi_cleanup": 4,
+      "w6_stop": "import:KERNEL32.dll!GetModuleHandleA",
+      "is_checked_guest_path_use": false,
+      "consumer_evidence": [
+        "stdcall 4: non-null immediate 0x8dec08 at 0x74f429 (kernel32.dll). TEST/JZ; 0x74f43d pushes returned handle for GetProcAddress at 0x74f43e (InterlockedCompareExchange). Result cached 0xa6e478 at 0x74f446, non-resolution fallback at 0x74f44d. Separate indirect use 0x74f4a2. Never fabricate failure to force fallback."
+      ]
+    },
+    {
+      "api": "KERNEL32.dll!GetModuleHandleA",
+      "iat": "0x8a4138",
+      "owner": "0x79ea80",
+      "pc": "0x79eaa1",
+      "kind": "CALL",
+      "encoding": "ff1538418a00",
+      "fallthrough": "0x79eaa7",
+      "abi_cleanup": 4,
+      "w6_stop": "import:KERNEL32.dll!GetModuleHandleA",
+      "is_checked_guest_path_use": false,
+      "consumer_evidence": [
+        "stdcall 4: non-null immediate 0x986570 at 0x79ea92 (KERNEL32). EAX -> EDI; two GetProcAddress calls at 0x79eaaf/0x79eac0 for GetFileAttributesExA/W. Results stored in 0xa6eac8/0xa6eb90; conditional later CALL EAX at 0x79ead7."
+      ]
+    },
+    {
+      "api": "KERNEL32.dll!GetModuleHandleA",
+      "iat": "0x8a4138",
+      "owner": "0x79eb30",
+      "pc": "0x79eb52",
+      "kind": "CALL",
+      "encoding": "ff1538418a00",
+      "fallthrough": "0x79eb58",
+      "abi_cleanup": 4,
+      "w6_stop": "import:KERNEL32.dll!GetModuleHandleA",
+      "is_checked_guest_path_use": false,
+      "consumer_evidence": [
+        "stdcall 4: non-null immediate 0x986570 at 0x79eb43 (KERNEL32). EAX -> EDI; EBX loads GetProcAddress IAT at 0x79eb58. CALL EBX 0x79eb66/73 with same handle and exports as 0x79eaa1. Cached results feed indirect CALL [0xa6eb90] at 0x79eb8b."
+      ]
+    },
+    {
+      "api": "KERNEL32.dll!GetModuleFileNameA",
+      "iat": "0x8a4104",
+      "owner": "0x7a0dd0",
+      "pc": "0x7a0eef",
+      "kind": "CALL",
+      "encoding": "ff1504418a00",
+      "fallthrough": "0x7a0ef5",
+      "abi_cleanup": 12,
+      "w6_stop": "import:KERNEL32.dll!GetModuleFileNameA",
+      "is_checked_guest_path_use": false,
+      "consumer_evidence": [
+        "stdcall 12: pushes 260, EBP+0x24, NULL (0x7a0ee4..ed); return value overwritten at 0x7a0ef7. Scan buffer for final backslash, terminate directory, append w9xpopen.exe via strncat at 0x7a0f56; _stat64i32 via indirect 0x7a0f66. Formatting at 0x7a10a8 feeds CreateProcessA at 0x7a1101 on one path. Not the whitelisted string use; refuse even for NULL."
+      ]
+    }
+  ],
+  "direct_slot_operands": 6,
+  "indirect_review_only": 2,
+  "raw_text_slot_words": [
+    {
+      "slot": "0x8a4104",
+      "operand_bytes_va": "0x40349c",
+      "listed_pc": "0x40349a"
+    },
+    {
+      "slot": "0x8a4104",
+      "operand_bytes_va": "0x749ead",
+      "listed_pc": "0x749eab"
+    },
+    {
+      "slot": "0x8a4138",
+      "operand_bytes_va": "0x74f430",
+      "listed_pc": "0x74f42e"
+    },
+    {
+      "slot": "0x8a4104",
+      "operand_bytes_va": "0x783106",
+      "unlisted_span": [
+        "0x782f37",
+        "0x783160"
+      ],
+      "candidate_encoding_va": "0x783104",
+      "owner_at_encoding": "0x0"
+    },
+    {
+      "slot": "0x8a4188",
+      "operand_bytes_va": "0x79e623",
+      "unlisted_span": [
+        "0x79e407",
+        "0x79e7b0"
+      ],
+      "candidate_encoding_va": "0x79e621",
+      "owner_at_encoding": "0x0"
+    },
+    {
+      "slot": "0x8a4138",
+      "operand_bytes_va": "0x79eaa3",
+      "listed_pc": "0x79eaa1"
+    },
+    {
+      "slot": "0x8a4138",
+      "operand_bytes_va": "0x79eb54",
+      "listed_pc": "0x79eb52"
+    },
+    {
+      "slot": "0x8a4104",
+      "operand_bytes_va": "0x7a0ef1",
+      "listed_pc": "0x7a0eef"
+    },
+    {
+      "slot": "0x8a4138",
+      "operand_bytes_va": "0x7a2110",
+      "unlisted_span": [
+        "0x7a20b8",
+        "0x7a2220"
+      ],
+      "candidate_encoding_va": "0x7a210e",
+      "owner_at_encoding": "0x0"
+    }
+  ],
+  "incoming_listed_direct_calls": [
+    {
+      "owner": "0x401080",
+      "pc": "0x401262",
+      "resume": "0x401267",
+      "callee": "0x4046d0"
+    },
+    {
+      "owner": "0x4014b0",
+      "pc": "0x4014e2",
+      "resume": "0x4014e7",
+      "callee": "0x401080"
+    },
+    {
+      "owner": "0x403570",
+      "pc": "0x40362f",
+      "resume": "0x403634",
+      "callee": "0x403420"
+    },
+    {
+      "owner": "0x4038e0",
+      "pc": "0x4038ef",
+      "resume": "0x4038f4",
+      "callee": "0x403420"
+    },
+    {
+      "owner": "0x403f70",
+      "pc": "0x404085",
+      "resume": "0x40408a",
+      "callee": "0x403570"
+    },
+    {
+      "owner": "0x404190",
+      "pc": "0x40425f",
+      "resume": "0x404264",
+      "callee": "0x403f70"
+    },
+    {
+      "owner": "0x404190",
+      "pc": "0x4042e7",
+      "resume": "0x4042ec",
+      "callee": "0x403420"
+    },
+    {
+      "owner": "0x404190",
+      "pc": "0x4044fb",
+      "resume": "0x404500",
+      "callee": "0x403f70"
+    },
+    {
+      "owner": "0x404190",
+      "pc": "0x40460c",
+      "resume": "0x404611",
+      "callee": "0x403420"
+    },
+    {
+      "owner": "0x4046d0",
+      "pc": "0x404794",
+      "resume": "0x404799",
+      "callee": "0x403f70"
+    },
+    {
+      "owner": "0x4046d0",
+      "pc": "0x404880",
+      "resume": "0x404885",
+      "callee": "0x404190"
+    },
+    {
+      "owner": "0x4048c0",
+      "pc": "0x404910",
+      "resume": "0x404915",
+      "callee": "0x4046d0"
+    },
+    {
+      "owner": "0x404e00",
+      "pc": "0x404e56",
+      "resume": "0x404e5b",
+      "callee": "0x403570"
+    },
+    {
+      "owner": "0x426650",
+      "pc": "0x426a6e",
+      "resume": "0x426a73",
+      "callee": "0x4038e0"
+    },
+    {
+      "owner": "0x694ce9",
+      "pc": "0x694e24",
+      "resume": "0x694e29",
+      "callee": "0x4014b0"
+    },
+    {
+      "owner": "0x749ff0",
+      "pc": "0x74a038",
+      "resume": "0x74a03d",
+      "callee": "0x749e90"
+    },
+    {
+      "owner": "0x74f6a0",
+      "pc": "0x74f6c6",
+      "resume": "0x74f6cb",
+      "callee": "0x74f420"
+    },
+    {
+      "owner": "0x79ebe0",
+      "pc": "0x79ebf1",
+      "resume": "0x79ebf6",
+      "callee": "0x79ea80"
+    },
+    {
+      "owner": "0x79eca0",
+      "pc": "0x79ecb2",
+      "resume": "0x79ecb7",
+      "callee": "0x79eb30"
+    },
+    {
+      "owner": "0x7a25c0",
+      "pc": "0x7a2a82",
+      "resume": "0x7a2a87",
+      "callee": "0x7a0dd0"
+    }
+  ],
+  "unchanged_gates": [
+    "No checked GetModuleHandleA or GetCurrentDirectoryA use. Refused named module requests are not made to return NULL; no fake outcomes.",
+    "No IAT value materialization; no taking the process-launch or module-resolution fallback. Raw bytes in listing gaps do not establish an instruction, ABI or permission.",
+    "0x403479 is an earlier separate MSVCP80 ctor stop; 0x4034a9 is a later separate ctor stop. A checked use neither gets past them nor establishes startup progress."
+  ]
+}

@@ -1,0 +1,200 @@
+[
+  {
+    "query": "0x694d78",
+    "check": "all-inputs-at-open+consulted-blocks",
+    "evidence": "static-source-only",
+    "mapping": "start",
+    "offset": 0,
+    "site": {
+      "va": "0x694d78",
+      "size": 5,
+      "ops": 3,
+      "owner": "0x694ce9",
+      "mnemonic": "CALL",
+      "kind": "initializer",
+      "target": "0x695734",
+      "reason": "",
+      "band": "bands/00690000.cpp",
+      "sites_offset": 31758823,
+      "case_offset": 848188,
+      "statement": "return initialize_c(m,0x694ce9,0x694d78,0x695734,0x694d7d);"
+    },
+    "explanation": "Emits a initializer naming 0x695734; no path is followed."
+  },
+  {
+    "query": "0x694f37",
+    "check": "all-inputs-at-open+consulted-blocks",
+    "evidence": "static-source-only",
+    "mapping": "start",
+    "offset": 0,
+    "site": {
+      "va": "0x694f37",
+      "size": 6,
+      "ops": 4,
+      "owner": "0x694ec8",
+      "mnemonic": "CALL",
+      "kind": "stop",
+      "target": "",
+      "reason": "import:MSVCR80.dll!_encode_pointer",
+      "band": "bands/00690000.cpp",
+      "sites_offset": 31763391,
+      "case_offset": 863367,
+      "statement": "return stop(0x694f37,\"CALL\",\"import:MSVCR80.dll!_encode_pointer\"); // [[\"COPY\",[\"unique\",388864,4],[[\"ram\",9061748,4]]],[\"INT_SUB\",[\"register\",16,4],[[\"register\",16,4],[\"const\",4,4]]],[\"STORE\",null,[[\"space\",\"ram\",0],[\"register\",16,4],[\"const\",6901565,4]]],[\"CALLIND\",null,[[\"unique\",388864,4]]]]"
+    },
+    "explanation": "Emits a stop: import:MSVCR80.dll!_encode_pointer. No successor inferred."
+  },
+  {
+    "query": "0x694da1",
+    "check": "all-inputs-at-open+consulted-blocks",
+    "evidence": "static-source-only",
+    "mapping": "start",
+    "offset": 0,
+    "site": {
+      "va": "0x694da1",
+      "size": 5,
+      "ops": 3,
+      "owner": "0x694ce9",
+      "mnemonic": "CALL",
+      "kind": "stop",
+      "target": "0x69572e",
+      "reason": "offline:crt.constructor_dispatch",
+      "band": "bands/00690000.cpp",
+      "sites_offset": 31759284,
+      "case_offset": 849587,
+      "statement": "return stop(0x694da1,\"CALL\",\"offline:crt.constructor_dispatch\"); // [[\"INT_SUB\",[\"register\",16,4],[[\"register\",16,4],[\"const\",4,4]]],[\"STORE\",null,[[\"space\",\"ram\",0],[\"register\",16,4],[\"const\",6901158,4]]],[\"CALL\",null,[[\"ram\",6903598,4]]]]"
+    },
+    "explanation": "Emits a stop: offline:crt.constructor_dispatch. No successor inferred."
+  },
+  {
+    "query": "0x694de2",
+    "check": "all-inputs-at-open+consulted-blocks",
+    "evidence": "static-source-only",
+    "mapping": "start",
+    "offset": 0,
+    "site": {
+      "va": "0x694de2",
+      "size": 5,
+      "ops": 1,
+      "owner": "0x694ce9",
+      "mnemonic": "MOV",
+      "kind": "data",
+      "target": "",
+      "reason": "",
+      "band": "bands/00690000.cpp",
+      "sites_offset": 31760083,
+      "case_offset": 852257,
+      "statement": "load_command_cell(m,0x694de2);"
+    },
+    "explanation": "Emits a local service statement; no host effect or success implied."
+  },
+  {
+    "query": "0x695748",
+    "check": "all-inputs-at-open+consulted-blocks",
+    "evidence": "static-source-only",
+    "mapping": "start",
+    "offset": 0,
+    "site": {
+      "va": "0x695748",
+      "size": 5,
+      "ops": 3,
+      "owner": "0x69573a",
+      "mnemonic": "CALL",
+      "kind": "service",
+      "target": "0x6958d6",
+      "reason": "",
+      "band": "bands/00690000.cpp",
+      "sites_offset": 31785722,
+      "case_offset": 941279,
+      "statement": "local_call(m,0x695748,Service::control_precision);"
+    },
+    "explanation": "Emits a local service statement; no host effect or success implied."
+  },
+  {
+    "query": "0x695759",
+    "check": "all-inputs-at-open+consulted-blocks",
+    "evidence": "static-source-only",
+    "mapping": "start",
+    "offset": 0,
+    "site": {
+      "va": "0x695759",
+      "size": 5,
+      "ops": 3,
+      "owner": "0x69573a",
+      "mnemonic": "CALL",
+      "kind": "stop",
+      "target": "0x6958d0",
+      "reason": "import-noreturn:MSVCR80.dll!_invoke_watson",
+      "band": "bands/00690000.cpp",
+      "sites_offset": 31786060,
+      "case_offset": 942258,
+      "statement": "return stop(0x695759,\"CALL\",\"import-noreturn:MSVCR80.dll!_invoke_watson\"); // [[\"INT_SUB\",[\"register\",16,4],[[\"register\",16,4],[\"const\",4,4]]],[\"STORE\",null,[[\"space\",\"ram\",0],[\"register\",16,4],[\"const\",6903646,4]]],[\"CALL\",null,[[\"ram\",6904016,4]]]]"
+    },
+    "explanation": "Emits a stop: import-noreturn:MSVCR80.dll!_invoke_watson. No successor inferred."
+  },
+  {
+    "query": "0x694e51",
+    "check": "all-inputs-at-open+consulted-blocks",
+    "evidence": "static-source-only",
+    "mapping": "start",
+    "offset": 0,
+    "site": {
+      "va": "0x694e51",
+      "size": 6,
+      "ops": 4,
+      "owner": "0x694ce9",
+      "mnemonic": "CALL",
+      "kind": "service",
+      "target": "",
+      "reason": "",
+      "band": "bands/00690000.cpp",
+      "sites_offset": 31761674,
+      "case_offset": 857296,
+      "statement": "local_call(m,0x694e51,Service::lead_byte);"
+    },
+    "explanation": "Emits a local service statement; no host effect or success implied."
+  },
+  {
+    "query": "0x694b96",
+    "check": "all-inputs-at-open+consulted-blocks",
+    "evidence": "static-source-only",
+    "mapping": "start",
+    "offset": 0,
+    "site": {
+      "va": "0x694b96",
+      "size": 2,
+      "ops": 3,
+      "owner": "0x694b8e",
+      "mnemonic": "RET",
+      "kind": "ret",
+      "target": "",
+      "reason": "",
+      "band": "bands/00690000.cpp",
+      "sites_offset": 31752901,
+      "case_offset": 827017,
+      "statement": "return ret(m,0x694b96,2,0);"
+    },
+    "explanation": "Emits a return; no dynamic destination inferred."
+  },
+  {
+    "query": "0x695491",
+    "check": "all-inputs-at-open+consulted-blocks",
+    "evidence": "static-source-only",
+    "mapping": "start",
+    "offset": 0,
+    "site": {
+      "va": "0x695491",
+      "size": 7,
+      "ops": 1,
+      "owner": "0x695465",
+      "mnemonic": "MOV",
+      "kind": "stop",
+      "target": "",
+      "reason": "register-class",
+      "band": "bands/00690000.cpp",
+      "sites_offset": 31778050,
+      "case_offset": 913958,
+      "statement": "return stop(0x695491,\"MOV\",\"register-class\"); // [[\"COPY\",[\"ram\",10924576,2],[[\"register\",260,2]]]]"
+    },
+    "explanation": "Emits a stop: register-class. No successor inferred."
+  }
+]

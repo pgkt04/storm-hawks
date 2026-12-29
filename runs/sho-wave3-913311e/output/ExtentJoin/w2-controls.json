@@ -1,0 +1,383 @@
+{
+  "all_trials": {
+    "by_verdict": {
+      "consistent": {
+        "ambiguous": 0,
+        "expected_only": 31473,
+        "gap_bytes": 31473,
+        "sites": 3905,
+        "sites_by_ownership": {
+          "full": 3905
+        },
+        "trial_decoded_instructions": 12122,
+        "trial_instructions_in_full_consistent_gaps": 12122,
+        "trial_owned_bytes": 31473,
+        "unowned": 0,
+        "wrong_only": 0
+      },
+      "incomplete_disassembly": {
+        "ambiguous": 0,
+        "expected_only": 5865,
+        "gap_bytes": 5865,
+        "sites": 46,
+        "sites_by_ownership": {
+          "full": 46
+        },
+        "trial_decoded_instructions": 603,
+        "trial_instructions_in_full_consistent_gaps": 0,
+        "trial_owned_bytes": 0,
+        "unowned": 0,
+        "wrong_only": 0
+      },
+      "unproven_limit": {
+        "ambiguous": 0,
+        "expected_only": 252,
+        "gap_bytes": 252,
+        "sites": 3,
+        "sites_by_ownership": {
+          "full": 3
+        },
+        "trial_decoded_instructions": 0,
+        "trial_instructions_in_full_consistent_gaps": 0,
+        "trial_owned_bytes": 0,
+        "unowned": 0,
+        "wrong_only": 0
+      }
+    },
+    "consistent_byte_recall": {
+      "denominator": 31473,
+      "numerator": 31473,
+      "ratio": 1.0
+    },
+    "duplicate_bytes": 0,
+    "entries_gaining_own_bytes": 3400,
+    "foreign_root_count": 287,
+    "gained_union_bytes": 37590,
+    "gained_union_origin_bytes": {
+      "after_old_body": 27084,
+      "interior_old_gap": 10506
+    },
+    "lost_owner_assignments_bytes": 0,
+    "lost_union_bytes": 0,
+    "net_vs_old_union": {
+      "denominator": 3957655,
+      "numerator": 37590,
+      "ratio": 0.009498048718243505
+    },
+    "net_vs_text": {
+      "denominator": 4859895,
+      "numerator": 37590,
+      "ratio": 0.0077347350097069995
+    },
+    "new_entries": 0,
+    "passed": false,
+    "policy": "w2-exact",
+    "root_transitions": {
+      "catch": {
+        "self->self": 1170,
+        "unowned->foreign": 287
+      },
+      "unwind": {
+        "self->self": 14773
+      }
+    },
+    "union_bytes": 3995245,
+    "violations": [
+      "new_foreign_ownership_of_independent_funclet_root",
+      "gained_bytes_not_in_approved_owner_and_gap"
+    ]
+  },
+  "bounded_pre_repair_listing": {
+    "band": "0x400000",
+    "complete_gaps_only": true,
+    "compressed_member_bytes": 432435,
+    "counted_bytes": 58308,
+    "counted_instructions": 19073,
+    "identity_ownership": {
+      "unowned->unowned": 169,
+      "whole->whole": 18904
+    },
+    "prior_listing_by_trial_verdict": {
+      "consistent": {
+        "listed_boundary_crossers": 0,
+        "listed_gap_bytes": 0,
+        "listed_gap_instructions": 0,
+        "sites": 44,
+        "trial_decoded_instructions": 226
+      },
+      "incomplete_disassembly": {
+        "listed_boundary_crossers": 0,
+        "listed_gap_bytes": 0,
+        "listed_gap_instructions": 0,
+        "sites": 2,
+        "trial_decoded_instructions": 33
+      }
+    }
+  },
+  "consistent_to_caller": {
+    "by_verdict": {
+      "consistent": {
+        "ambiguous": 0,
+        "expected_only": 31473,
+        "gap_bytes": 31473,
+        "sites": 3905,
+        "sites_by_ownership": {
+          "full": 3905
+        },
+        "trial_decoded_instructions": 12122,
+        "trial_instructions_in_full_consistent_gaps": 12122,
+        "trial_owned_bytes": 31473,
+        "unowned": 0,
+        "wrong_only": 0
+      },
+      "incomplete_disassembly": {
+        "ambiguous": 0,
+        "expected_only": 0,
+        "gap_bytes": 5865,
+        "sites": 46,
+        "sites_by_ownership": {
+          "absent": 46
+        },
+        "trial_decoded_instructions": 603,
+        "trial_instructions_in_full_consistent_gaps": 0,
+        "trial_owned_bytes": 0,
+        "unowned": 5865,
+        "wrong_only": 0
+      },
+      "unproven_limit": {
+        "ambiguous": 0,
+        "expected_only": 0,
+        "gap_bytes": 252,
+        "sites": 3,
+        "sites_by_ownership": {
+          "absent": 3
+        },
+        "trial_decoded_instructions": 0,
+        "trial_instructions_in_full_consistent_gaps": 0,
+        "trial_owned_bytes": 0,
+        "unowned": 252,
+        "wrong_only": 0
+      }
+    },
+    "consistent_byte_recall": {
+      "denominator": 31473,
+      "numerator": 31473,
+      "ratio": 1.0
+    },
+    "duplicate_bytes": 0,
+    "entries_gaining_own_bytes": 3375,
+    "foreign_root_count": 287,
+    "gained_union_bytes": 31473,
+    "gained_union_origin_bytes": {
+      "after_old_body": 22838,
+      "interior_old_gap": 8635
+    },
+    "lost_owner_assignments_bytes": 0,
+    "lost_union_bytes": 0,
+    "net_vs_old_union": {
+      "denominator": 3957655,
+      "numerator": 31473,
+      "ratio": 0.007952436480693744
+    },
+    "net_vs_text": {
+      "denominator": 4859895,
+      "numerator": 31473,
+      "ratio": 0.006476065840928662
+    },
+    "new_entries": 0,
+    "passed": false,
+    "policy": "w2-exact",
+    "root_transitions": {
+      "catch": {
+        "self->self": 1170,
+        "unowned->foreign": 287
+      },
+      "unwind": {
+        "self->self": 14773
+      }
+    },
+    "union_bytes": 3989128,
+    "violations": [
+      "new_foreign_ownership_of_independent_funclet_root"
+    ]
+  },
+  "cut_join": {
+    "by_callee": {
+      "0x694fc6": 3954
+    },
+    "joined_sites": 3954,
+    "reached_bytes": 37481
+  },
+  "identity": {
+    "by_verdict": {
+      "consistent": {
+        "ambiguous": 0,
+        "expected_only": 0,
+        "gap_bytes": 31473,
+        "sites": 3905,
+        "sites_by_ownership": {
+          "absent": 3905
+        },
+        "trial_decoded_instructions": 12122,
+        "trial_instructions_in_full_consistent_gaps": 0,
+        "trial_owned_bytes": 31473,
+        "unowned": 31473,
+        "wrong_only": 0
+      },
+      "incomplete_disassembly": {
+        "ambiguous": 0,
+        "expected_only": 0,
+        "gap_bytes": 5865,
+        "sites": 46,
+        "sites_by_ownership": {
+          "absent": 46
+        },
+        "trial_decoded_instructions": 603,
+        "trial_instructions_in_full_consistent_gaps": 0,
+        "trial_owned_bytes": 0,
+        "unowned": 5865,
+        "wrong_only": 0
+      },
+      "unproven_limit": {
+        "ambiguous": 0,
+        "expected_only": 0,
+        "gap_bytes": 252,
+        "sites": 3,
+        "sites_by_ownership": {
+          "absent": 3
+        },
+        "trial_decoded_instructions": 0,
+        "trial_instructions_in_full_consistent_gaps": 0,
+        "trial_owned_bytes": 0,
+        "unowned": 252,
+        "wrong_only": 0
+      }
+    },
+    "consistent_byte_recall": {
+      "denominator": 31473,
+      "numerator": 0,
+      "ratio": 0.0
+    },
+    "duplicate_bytes": 0,
+    "entries_gaining_own_bytes": 0,
+    "foreign_root_count": 0,
+    "gained_union_bytes": 0,
+    "gained_union_origin_bytes": {},
+    "lost_owner_assignments_bytes": 0,
+    "lost_union_bytes": 0,
+    "net_vs_old_union": {
+      "denominator": 3957655,
+      "numerator": 0,
+      "ratio": 0.0
+    },
+    "net_vs_text": {
+      "denominator": 4859895,
+      "numerator": 0,
+      "ratio": 0.0
+    },
+    "new_entries": 0,
+    "passed": false,
+    "policy": "w2-exact",
+    "root_transitions": {
+      "catch": {
+        "self->self": 1170,
+        "unowned->unowned": 287
+      },
+      "unwind": {
+        "self->self": 14773
+      }
+    },
+    "union_bytes": 3957655,
+    "violations": [
+      "consistent_gaps_not_all_fully_restored"
+    ]
+  },
+  "source": "W0/W2 historical controls; all non-identity updates below are interval models, not actual exports",
+  "split_at_metadata_roots": {
+    "by_verdict": {
+      "consistent": {
+        "ambiguous": 0,
+        "expected_only": 28890,
+        "gap_bytes": 31473,
+        "sites": 3905,
+        "sites_by_ownership": {
+          "full": 3618,
+          "wrong_owner": 287
+        },
+        "trial_decoded_instructions": 12122,
+        "trial_instructions_in_full_consistent_gaps": 10974,
+        "trial_owned_bytes": 31473,
+        "unowned": 0,
+        "wrong_only": 2583
+      },
+      "incomplete_disassembly": {
+        "ambiguous": 0,
+        "expected_only": 0,
+        "gap_bytes": 5865,
+        "sites": 46,
+        "sites_by_ownership": {
+          "absent": 46
+        },
+        "trial_decoded_instructions": 603,
+        "trial_instructions_in_full_consistent_gaps": 0,
+        "trial_owned_bytes": 0,
+        "unowned": 5865,
+        "wrong_only": 0
+      },
+      "unproven_limit": {
+        "ambiguous": 0,
+        "expected_only": 0,
+        "gap_bytes": 252,
+        "sites": 3,
+        "sites_by_ownership": {
+          "absent": 3
+        },
+        "trial_decoded_instructions": 0,
+        "trial_instructions_in_full_consistent_gaps": 0,
+        "trial_owned_bytes": 0,
+        "unowned": 252,
+        "wrong_only": 0
+      }
+    },
+    "consistent_byte_recall": {
+      "denominator": 31473,
+      "numerator": 28890,
+      "ratio": 0.9179296539891335
+    },
+    "duplicate_bytes": 0,
+    "entries_gaining_own_bytes": 3662,
+    "foreign_root_count": 0,
+    "gained_union_bytes": 31473,
+    "gained_union_origin_bytes": {
+      "after_old_body": 20255,
+      "interior_old_gap": 8635,
+      "new_entry": 2583
+    },
+    "lost_owner_assignments_bytes": 0,
+    "lost_union_bytes": 0,
+    "net_vs_old_union": {
+      "denominator": 3957655,
+      "numerator": 31473,
+      "ratio": 0.007952436480693744
+    },
+    "net_vs_text": {
+      "denominator": 4859895,
+      "numerator": 31473,
+      "ratio": 0.006476065840928662
+    },
+    "new_entries": 287,
+    "passed": true,
+    "policy": "monotone",
+    "root_transitions": {
+      "catch": {
+        "self->self": 1170,
+        "unowned->self": 287
+      },
+      "unwind": {
+        "self->self": 14773
+      }
+    },
+    "union_bytes": 3989128,
+    "violations": []
+  }
+}

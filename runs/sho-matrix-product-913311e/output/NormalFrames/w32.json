@@ -1,0 +1,6063 @@
+{
+  "summary": {
+    "baseline": "0ebbd74db5b9326d58977b69ea75f5b1e0f713a5b8e874b1f10477d54951fb9e",
+    "catalog": "4043bf3f03948a8d96c15e45e658a9b506e950857ff73c87f7182c445ee25bf1",
+    "proposed": "7dbf0a706f94f9e7306189de74c80b1a4162ef36141961ba58491e3f31cf6814",
+    "calls": 83,
+    "pc": [
+      "0x5052e2",
+      "0x5052fa",
+      "0x505440",
+      "0x505455",
+      "0x536ec5",
+      "0x556473",
+      "0x55653f",
+      "0x80e0ba",
+      "0x80e14b",
+      "0x80e245"
+    ],
+    "residual": [],
+    "switch_arms": 0,
+    "approved": "cbbb4c95609b5adf8d18a7b32778599f2c133afc9cbc0775682a323e0560acb8",
+    "normal": [],
+    "delta": {
+      "sites.tsv": "f80a209a85b14b0550f7958606e97bae2058212edad4b15188c0a470d7103833",
+      "services.tsv": "87d6378e2f5f4be076714636f93285bf4c48fc9332eac4464c7ce7cd6001bd68"
+    }
+  },
+  "binding": {
+    "descriptor": "0xa06d94",
+    "lookup": "0xa07820",
+    "name": "0xa0b324",
+    "hint": 324,
+    "slot": "0x8a49d8"
+  },
+  "thunk": [
+    "0x696cd6",
+    "ff25d8498a00",
+    "JMP",
+    "",
+    "7b60fdea24696c85e7c07f227994176e450f22f5899d52b091d8abaf651cf5f3"
+  ],
+  "gap": [
+    "0x65bbee"
+  ],
+  "calls": {
+    "0x432704": {
+      "first": "0x4326fa",
+      "pushes": [
+        "0x432703",
+        "0x4326fe",
+        "0x4326fd"
+      ],
+      "origins": {
+        "0": [
+          "0x18",
+          "0x4326ff"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x4326fa",
+          "8b4b10",
+          "MOV",
+          "04",
+          "735f1d10c687b559d6ddbb4446a8d1631caa22c5368cdeef8c4f23bfc08fe434"
+        ],
+        [
+          "0x4326fd",
+          "50",
+          "PUSH",
+          "08",
+          "f3c532b072fe374152c1cc56f3bd7490a7d040be8d35e94750b6ac0c83efcf9a"
+        ],
+        [
+          "0x4326fe",
+          "51",
+          "PUSH",
+          "08",
+          "0c043ac986b111b708b297599ed5785e3d80a033d1e0ae8c2ab9ad2f37917fad"
+        ],
+        [
+          "0x4326ff",
+          "8d542414",
+          "LEA",
+          "",
+          "3cbccc0c5d8ecdfc4e74b4e894d62da358237042dd5b3ad31afd65014d671631"
+        ],
+        [
+          "0x432703",
+          "52",
+          "PUSH",
+          "08",
+          "de87e985da9c87e6c99bf0ea628087c0f77dea77a3d40c3c88257134eb6e3071"
+        ],
+        [
+          "0x432704",
+          "e8cd452600",
+          "CALL",
+          "08",
+          "e7a833200f9b8e9a83182b998f9c7b3aebe9e0ad5bbc473e41333fb9f99ca877"
+        ],
+        [
+          "0x432709",
+          "d94308",
+          "FLD",
+          "04",
+          "3ab4aa31c4752fe29da3660bf7f4df8e98329fa7692e40d8945658be2da48a4b"
+        ]
+      ],
+      "holds": [
+        "exterior [1] at 0x4326fa:8b4b10"
+      ],
+      "owner": "0x432560"
+    },
+    "0x432e07": {
+      "first": "0x432df9",
+      "pushes": [
+        "0x432e06",
+        "0x432e01",
+        "0x432e00"
+      ],
+      "origins": {
+        "0": [
+          "0x20",
+          "0x432e02"
+        ],
+        "2": [
+          "0x2c",
+          "0x432dfc"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x432df9",
+          "8b7d08",
+          "MOV",
+          "04",
+          "61af10fb9b2ca61428ac1d8c48c276590e204282058780d0ea5f0fde802d7ce7"
+        ],
+        [
+          "0x432dfc",
+          "8d542420",
+          "LEA",
+          "",
+          "60a9107f8f10ed86f5a5d2247b35af71f80199b8c0e013642659be4442f14d07"
+        ],
+        [
+          "0x432e00",
+          "52",
+          "PUSH",
+          "08",
+          "5e356fd2c22fcf18da3633437a19143496cab7f79e76d596c55c1946b543aece"
+        ],
+        [
+          "0x432e01",
+          "57",
+          "PUSH",
+          "08",
+          "eb68ac8ec6844b1a462e45c48bd1e0315edbbc13d191d41c484d9764ef806693"
+        ],
+        [
+          "0x432e02",
+          "8d44241c",
+          "LEA",
+          "",
+          "602ebfb353e2b7f48ba6dca659fad282a360517d3d5df99929a1c46caa179035"
+        ],
+        [
+          "0x432e06",
+          "50",
+          "PUSH",
+          "08",
+          "66cbc3c544b6ba3451d3dd193644616549b8127a3412234250e7558519951e94"
+        ],
+        [
+          "0x432e07",
+          "e8ca3e2600",
+          "CALL",
+          "08",
+          "a913cc74b067eb053ab541150e184dc49f04efd6661967b72087c4ca0a52f146"
+        ],
+        [
+          "0x432e0c",
+          "d9460c",
+          "FLD",
+          "04",
+          "8cd8a42c221c08046028ef7505987c2eaf8d6fbd50c8659aa8685596ff129000"
+        ]
+      ],
+      "holds": [
+        "exterior [1] at 0x432df9:8b7d08"
+      ],
+      "owner": "0x432dc0"
+    },
+    "0x432ec7": {
+      "first": "0x432e9d",
+      "pushes": [
+        "0x432eb5",
+        "0x432ea9",
+        "0x432ea4"
+      ],
+      "origins": {
+        "0": [
+          "0x20",
+          "0x432eae"
+        ],
+        "1": [
+          "0x14",
+          "0x432ea5"
+        ],
+        "2": [
+          "0x2c",
+          "0x432e9d"
+        ]
+      },
+      "interleaved": [
+        [
+          "0x432ec3",
+          "0x1c"
+        ],
+        [
+          "0x432eb9",
+          "0x18"
+        ],
+        [
+          "0x432eaa",
+          "0x14"
+        ]
+      ],
+      "packet": [
+        [
+          "0x432e9d",
+          "8d4c2420",
+          "LEA",
+          "",
+          "0568ce8d099c41583831e260073da33568582d1911a0a19ea4af1dac9e5fb38a"
+        ],
+        [
+          "0x432ea1",
+          "d8660c",
+          "FSUB",
+          "04",
+          "938d30a69bf7d51fe4dcbbccfcf80f370598137160b72249b3dda39200bbc769"
+        ],
+        [
+          "0x432ea4",
+          "51",
+          "PUSH",
+          "08",
+          "f8b2786173b209c18947cb659e9c7f135df36ed0d9635b1be3430f71135004f3"
+        ],
+        [
+          "0x432ea5",
+          "8d54240c",
+          "LEA",
+          "",
+          "8bf5d82c86c0c2576ad91e08d5b06a7137590160d5adc8508db49e9b3f8ff3a7"
+        ],
+        [
+          "0x432ea9",
+          "52",
+          "PUSH",
+          "08",
+          "053542844ef834780cd4c2ad9a182c3a4f031299ba39c4e5c61c9ed268c24992"
+        ],
+        [
+          "0x432eaa",
+          "d95c2410",
+          "FSTP",
+          "04",
+          "271974f930257986aec6038154e12016872879330e982137f185e6850bdc5dd5"
+        ],
+        [
+          "0x432eae",
+          "8d44241c",
+          "LEA",
+          "",
+          "64abdc74fbe3b407b833eb5ba215f4972816e9d68e37e4e02ba161df331d3f8d"
+        ],
+        [
+          "0x432eb2",
+          "d94704",
+          "FLD",
+          "04",
+          "d42348acefd12ec0d9728d7ec1949fc5a9ca718c38e8f0ec55a522e4fee7ee3a"
+        ],
+        [
+          "0x432eb5",
+          "50",
+          "PUSH",
+          "08",
+          "ac5bbf7b49a2e377934ba42205465cbe1a018ebe2a7a9792d9885fa3ae5009b8"
+        ],
+        [
+          "0x432eb6",
+          "d86610",
+          "FSUB",
+          "04",
+          "5a663cae5991b90cb27df37b7bbe3388f69e0f9c9cdb8fc9d434a773021e6afc"
+        ],
+        [
+          "0x432eb9",
+          "d95c2418",
+          "FSTP",
+          "04",
+          "88329e60127d51906ec5798c4b4cf27601d2dde45e63a0ac4ea5e0dc15ba7908"
+        ],
+        [
+          "0x432ebd",
+          "d94708",
+          "FLD",
+          "04",
+          "9553d460df2d201a35002b6d7eee905ac44abde9ac5450f5c2aa88122f214516"
+        ],
+        [
+          "0x432ec0",
+          "d86614",
+          "FSUB",
+          "04",
+          "4f59f9b62ff82204ae5a67fce53ba2031b3ad492e9c7e5bc2bce97a29a7f884a"
+        ],
+        [
+          "0x432ec3",
+          "d95c241c",
+          "FSTP",
+          "04",
+          "6adcf09d86d9b88d0e7079c1269cec396060cb46e549eab195120baf13917b83"
+        ],
+        [
+          "0x432ec7",
+          "e80a3e2600",
+          "CALL",
+          "08",
+          "8f2bd54c23f6000df872d001477bc3bc35b0c63e4ad2c285cb9cbbf258d40645"
+        ],
+        [
+          "0x432ecc",
+          "8b4c2414",
+          "MOV",
+          "04",
+          "9c49dab073ed0172c0dfaf599c042acff98de5d71f7f10f19181e69fd9733eff"
+        ]
+      ],
+      "holds": [
+        "exterior 0x6dfe13->0x6e1210",
+        "word@file 0x5937e8->0x432eab"
+      ],
+      "offsets": [
+        "0x20",
+        "0x14",
+        "0x2c"
+      ],
+      "local": [
+        "0x14",
+        "0x6c"
+      ],
+      "prefix": "558bec83e4f083ec585657",
+      "owner": "0x432e60",
+      "first_use": {
+        "cut": "0x432eec",
+        "contacts": {
+          "0": [
+            "0x432ecc",
+            "LOAD",
+            "0x20",
+            4
+          ]
+        }
+      },
+      "continuation": {
+        "states": 884,
+        "eax": [
+          "overwrite 0x432ed4"
+        ],
+        "ends": [
+          "stop 0x436249 eax=0",
+          "stop 0x4367b7 eax=0",
+          "stop 0x43aed6 eax=0",
+          "stop 0x43b175 eax=0",
+          "stop 0x4a33d5 eax=0",
+          "stop 0x5f4bf7 eax=0"
+        ],
+        "hazards": [
+          "exterior 0x6dfe13->0x6e1210"
+        ],
+        "calls": [
+          [
+            "0x42501a",
+            "0x401ad0",
+            "0x42501f"
+          ],
+          [
+            "0x433865",
+            "0x432e60",
+            "0x43386a"
+          ],
+          [
+            "0x436219",
+            "0x433820",
+            "0x43621e"
+          ],
+          [
+            "0x436791",
+            "0x433820",
+            "0x436796"
+          ],
+          [
+            "0x43aea0",
+            "0x433820",
+            "0x43aea5"
+          ],
+          [
+            "0x43b150",
+            "0x433820",
+            "0x43b155"
+          ],
+          [
+            "0x4444f1",
+            "0x454670",
+            "0x4444f6"
+          ],
+          [
+            "0x44a9b0",
+            "0x44a830",
+            "0x44a9b5"
+          ],
+          [
+            "0x49c5ec",
+            "0x6dfd20",
+            "0x49c5f1"
+          ],
+          [
+            "0x4a1258",
+            "0x5f4bc0",
+            "0x4a125d"
+          ],
+          [
+            "0x4a33af",
+            "0x425000",
+            "0x4a33b4"
+          ],
+          [
+            "0x4a33c0",
+            "0x401ae0",
+            "0x4a33c5"
+          ],
+          [
+            "0x4a33f0",
+            "0x49c5c0",
+            "0x4a33f5"
+          ],
+          [
+            "0x4a341b",
+            "0x44a970",
+            "0x4a3420"
+          ],
+          [
+            "0x4a3422",
+            "0x4444e0",
+            "0x4a3427"
+          ],
+          [
+            "0x4a34f2",
+            "0x432e60",
+            "0x4a34f7"
+          ],
+          [
+            "0x4a3744",
+            "0x4a1220",
+            "0x4a3749"
+          ],
+          [
+            "0x4a3752",
+            "0x4a1220",
+            "0x4a3757"
+          ],
+          [
+            "0x4a376f",
+            "0x4a1cf0",
+            "0x4a3774"
+          ],
+          [
+            "0x4a37ec",
+            "0x4a1220",
+            "0x4a37f1"
+          ],
+          [
+            "0x4a37fa",
+            "0x4a1220",
+            "0x4a37ff"
+          ],
+          [
+            "0x4a3836",
+            "0x4a3440",
+            "0x4a383b"
+          ],
+          [
+            "0x4a3927",
+            "0x4a34d0",
+            "0x4a392c"
+          ],
+          [
+            "0x4a3c0f",
+            "0x4a34d0",
+            "0x4a3c14"
+          ],
+          [
+            "0x4a3cc9",
+            "0x4a3700",
+            "0x4a3cce"
+          ],
+          [
+            "0x4a3daa",
+            "0x4a3700",
+            "0x4a3daf"
+          ],
+          [
+            "0x4a3e10",
+            "0x4a3700",
+            "0x4a3e15"
+          ],
+          [
+            "0x4a5ba8",
+            "0x4a3ad0",
+            "0x4a5bad"
+          ],
+          [
+            "0x4a5bea",
+            "0x4a33a0",
+            "0x4a5bef"
+          ],
+          [
+            "0x4a5c37",
+            "0x5f4bc0",
+            "0x4a5c3c"
+          ],
+          [
+            "0x4a5c6a",
+            "0x443660",
+            "0x4a5c6f"
+          ],
+          [
+            "0x4a5dab",
+            "0x4a3ad0",
+            "0x4a5db0"
+          ],
+          [
+            "0x4a5dbd",
+            "0x4a33a0",
+            "0x4a5dc2"
+          ],
+          [
+            "0x4a5de7",
+            "0x443660",
+            "0x4a5dec"
+          ],
+          [
+            "0x6dfd30",
+            "0x6e1dc0",
+            "0x6dfd35"
+          ],
+          [
+            "0x6e1dd6",
+            "0x6e15d0",
+            "0x6e1ddb"
+          ]
+        ]
+      },
+      "owner_words": [
+        [
+          "0x5937e4",
+          "0x432e79"
+        ],
+        [
+          "0x5937e8",
+          "0x432eab"
+        ],
+        [
+          "0x5937ec",
+          "0x432ed8"
+        ]
+      ],
+      "incoming": [
+        "word@file 0x5937e8->0x432eab",
+        "rel8 0x432e99->0x432ea3",
+        "x87 self 0x432ea1->0x432ea1",
+        "x87 self 0x432eaa->0x432eaa",
+        "x87 self 0x432eb2->0x432eb2",
+        "x87 self 0x432eb6->0x432eb6",
+        "x87 self 0x432eb9->0x432eb9",
+        "x87 self 0x432ebd->0x432ebd",
+        "x87 self 0x432ec0->0x432ec0",
+        "x87 self 0x432ec3->0x432ec3",
+        "own return 0x432ecc"
+      ],
+      "scope_holds": [
+        "owner or owner-interior absolute file reference"
+      ]
+    },
+    "0x45e5bb": {
+      "first": "0x45e5b1",
+      "pushes": [
+        "0x45e5ba",
+        "0x45e5b5"
+      ],
+      "origins": {
+        "0": [
+          "0x10",
+          "0x45e5b6"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x45e5b1",
+          "8b442418",
+          "MOV",
+          "04",
+          "a68d7399ad22ce5d1b9cb942076f1a010e0b796807368b7c65bf051d10a1e784"
+        ],
+        [
+          "0x45e5b5",
+          "50",
+          "PUSH",
+          "08",
+          "b88022347edef02d1fbec95591e46470441887c13bbb85ff72dcbdb70c40d63b"
+        ],
+        [
+          "0x45e5b6",
+          "8d4c240c",
+          "LEA",
+          "",
+          "5537d9cc60c233f58a1909d4db994fc0c0d4b9d29e4252650555164a7948c8b4"
+        ],
+        [
+          "0x45e5ba",
+          "51",
+          "PUSH",
+          "08",
+          "711f229e5310004cf09fc42304c03310ce52ef96fe2f6d2e25edc5a418596f4b"
+        ],
+        [
+          "0x45e5bb",
+          "e816872300",
+          "CALL",
+          "08",
+          "c37e4e585743ac9b56de296701f6ec043002ebf0b422e036946f08fec8b770c4"
+        ],
+        [
+          "0x45e5c0",
+          "8b4624",
+          "MOV",
+          "04",
+          "d1cf66e5683564c2db04a454e12b8e136fc4e1cd596fbd8d4e7faf386d73b329"
+        ]
+      ],
+      "holds": [
+        "exterior [1] at 0x45e5b1:8b442418"
+      ],
+      "owner": "0x45e5a0"
+    },
+    "0x46aadd": {
+      "first": "0x46aac0",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [
+        [
+          "0x46aad9",
+          "0x24"
+        ],
+        [
+          "0x46aac4",
+          "0x20"
+        ]
+      ],
+      "packet": [
+        [
+          "0x46aac0",
+          "d954241c",
+          "FST",
+          "04",
+          "e02c8283b10ea3b6e8f27aa05ebc4d2326fd4c3d966dca911ecaa03aa06ee1c5"
+        ],
+        [
+          "0x46aac4",
+          "d95c2420",
+          "FSTP",
+          "04",
+          "f60126dffb0bc0c7d1cfa2301c06c7c3670ad7cf8fde60b9927a7da739fd1339"
+        ],
+        [
+          "0x46aac8",
+          "d84b28",
+          "FMUL",
+          "04",
+          "c66b5bac443e60e33700c89f169fe2fcc5398d8ff8566e4d8671f0389b93c1a6"
+        ],
+        [
+          "0x46aacb",
+          "d94324",
+          "FLD",
+          "04",
+          "d9b8fed1761a6fb5baeb822761e4a8db57796b4eb5c5b02cf638fb1a78de8366"
+        ],
+        [
+          "0x46aace",
+          "deca",
+          "FMULP",
+          "",
+          "ae441f0a3d5fd935457cefc05e0d93526d43d812398c073088f5cd80258e6ca5"
+        ],
+        [
+          "0x46aad0",
+          "dec1",
+          "FADDP",
+          "",
+          "2d443944d97e6ed01adbab4e9ea67a6cd4aed761f67e7ff6a4709fcc06956fb2"
+        ],
+        [
+          "0x46aad2",
+          "d94320",
+          "FLD",
+          "04",
+          "a1b0d3e47939e8924c81d4fe2e0f36fa08c8a088e073da7304b46f5163093fa2"
+        ],
+        [
+          "0x46aad5",
+          "deca",
+          "FMULP",
+          "",
+          "a11d10a0876c97901410a67971d0a5f585cd22c0a6c2b52580325a0c4d49c4c8"
+        ],
+        [
+          "0x46aad7",
+          "dec1",
+          "FADDP",
+          "",
+          "0de148287b719c68c02c00de2a6e1b40b0a3fee69e78af3681e3bdc1b11d9134"
+        ],
+        [
+          "0x46aad9",
+          "d95c2424",
+          "FSTP",
+          "04",
+          "4dcdedf0a3c5672c841d32b181cb8ec02e20b6355fed504267ede0a4076497d1"
+        ],
+        [
+          "0x46aadd",
+          "e8f4c12200",
+          "CALL",
+          "08",
+          "0756584f468c86eb8333a761a9824f8597782ceb1558b3a3313d5c2b4364a0a6"
+        ],
+        [
+          "0x46aae2",
+          "d94330",
+          "FLD",
+          "04",
+          "751ad58253aebce87fed82785549ed2c4a605e677600a5a73188003d7dd43cc2"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x46aac0"
+      ],
+      "owner": "0x46a9b0"
+    },
+    "0x482937": {
+      "first": "0x48292e",
+      "pushes": [
+        "0x482936",
+        "0x482931"
+      ],
+      "origins": {
+        "0": [
+          "0x20",
+          "0x482932"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x48292e",
+          "83c030",
+          "ADD",
+          "",
+          "91d5a4c9c67821e3a98c0af0f23e03d5746fac802908f9a30ac580a35f6e5550"
+        ],
+        [
+          "0x482931",
+          "50",
+          "PUSH",
+          "08",
+          "ba0161c7397e7d11b6fb6e8b90ae070c8702caefc633c3a197f6558e9306c92f"
+        ],
+        [
+          "0x482932",
+          "8d54241c",
+          "LEA",
+          "",
+          "2d483ed95952784463191611b993059553ad9e3b7930bfcd1761aa395eeb7df0"
+        ],
+        [
+          "0x482936",
+          "52",
+          "PUSH",
+          "08",
+          "ddf285b1ff0c0aa16c5de255507ce3df0e5aef092bbf8ecd7f37092e6c51b719"
+        ],
+        [
+          "0x482937",
+          "e89a432100",
+          "CALL",
+          "08",
+          "46a78ae37bfabc97ed82b7a11d15920fd1508daec41e07da7a6fdb19771b0caf"
+        ],
+        [
+          "0x48293c",
+          "d9442414",
+          "FLD",
+          "04",
+          "9aa99579d706971f1cf75c8cbcee6f358df87f04355fd4418a4d617a010564a1"
+        ]
+      ],
+      "holds": [
+        "exterior [1] at 0x48292e:83c030"
+      ],
+      "owner": "0x4820b0"
+    },
+    "0x5052e2": {
+      "first": "0x5052d2",
+      "pushes": [
+        "0x5052e1",
+        "0x5052de",
+        "0x5052d9"
+      ],
+      "origins": {
+        "0": [
+          "0x4c",
+          "0x5052da"
+        ],
+        "1": [
+          "0x4c",
+          "0x5052da"
+        ],
+        "2": [
+          "0x9c",
+          "0x5052d2"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5052d2",
+          "8d842490000000",
+          "LEA",
+          "",
+          "20b3f07370a1ac9f545a2438b91a829a2e02c53adafa3e9529877dc3bae2319c"
+        ],
+        [
+          "0x5052d9",
+          "50",
+          "PUSH",
+          "08",
+          "0af524112fa5d9da4ad908d7abc62a050f56534883575f9be7db4e0fe64252cc"
+        ],
+        [
+          "0x5052da",
+          "8d4c2444",
+          "LEA",
+          "",
+          "e894ca5518278ac1eba6e679027caa7d1a21c0c5d5dedf509c01cec81d041cc0"
+        ],
+        [
+          "0x5052de",
+          "51",
+          "PUSH",
+          "08",
+          "2738d593d826b9bba483658ad65c8f76e3802ce255c156aef8b661cc979c1de2"
+        ],
+        [
+          "0x5052df",
+          "8bd1",
+          "MOV",
+          "",
+          "052e8622702c1a1fcc40f5fcdec3e627392936dc35f2efea0b57159b04bb0123"
+        ],
+        [
+          "0x5052e1",
+          "52",
+          "PUSH",
+          "08",
+          "dc142653a6579dab7cbd19d9bc889501b61d3079e54ea6e001877f7ce3ffb1ce"
+        ],
+        [
+          "0x5052e2",
+          "e8ef191900",
+          "CALL",
+          "08",
+          "def6aefa6cbc6443361ccac0cf6b1a173461b5ddc29034593d8855cd4c6c8a8c"
+        ],
+        [
+          "0x5052e7",
+          "8d842490000000",
+          "LEA",
+          "",
+          "558e1a8dfaa25605b201931b60e8a7644bc3cd319761ce4eaa6754bb722b43fc"
+        ]
+      ],
+      "holds": [],
+      "offsets": [
+        "0x4c",
+        "0x4c",
+        "0x9c"
+      ],
+      "local": [
+        "0x18",
+        "0xdc"
+      ],
+      "prefix": "558bec83e4f081ecc400000053568bd933f639b3e000000057",
+      "owner": "0x505020",
+      "first_use": {
+        "cut": "0x5052fa",
+        "contacts": {
+          "2": [
+            "0x5052e7",
+            "LEA",
+            "0x9c",
+            64
+          ]
+        }
+      },
+      "continuation": {
+        "states": 7,
+        "eax": [
+          "overwrite 0x5052e7"
+        ],
+        "ends": [
+          "stop 0x5052fa eax=0"
+        ],
+        "hazards": [],
+        "calls": []
+      },
+      "owner_words": [
+        [
+          "0x298fbe",
+          "0x505342"
+        ],
+        [
+          "0x298fd6",
+          "0x505342"
+        ],
+        [
+          "0x4ca01c",
+          "0x50554c"
+        ],
+        [
+          "0x4ca0c3",
+          "0x505544"
+        ],
+        [
+          "0x4ca1f9",
+          "0x505547"
+        ],
+        [
+          "0x4ca24d",
+          "0x505545"
+        ],
+        [
+          "0x4cd668",
+          "0x505342"
+        ],
+        [
+          "0x4cf7b4",
+          "0x50555f"
+        ],
+        [
+          "0x4cf8ac",
+          "0x50555f"
+        ],
+        [
+          "0x5873d2",
+          "0x505055"
+        ],
+        [
+          "0x587667",
+          "0x505055"
+        ],
+        [
+          "0x6305bc",
+          "0x50504f"
+        ]
+      ],
+      "incoming": [
+        "rel8 0x50534c->0x5052d9",
+        "own return 0x5052e7"
+      ],
+      "scope_holds": [
+        "owner or owner-interior absolute file reference"
+      ]
+    },
+    "0x5052fa": {
+      "first": "0x5052e7",
+      "pushes": [
+        "0x5052f9",
+        "0x5052f6",
+        "0x5052ee"
+      ],
+      "origins": {
+        "0": [
+          "0x90",
+          "0x5052ef"
+        ],
+        "1": [
+          "0x90",
+          "0x5052ef"
+        ],
+        "2": [
+          "0x9c",
+          "0x5052e7"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5052e7",
+          "8d842490000000",
+          "LEA",
+          "",
+          "558e1a8dfaa25605b201931b60e8a7644bc3cd319761ce4eaa6754bb722b43fc"
+        ],
+        [
+          "0x5052ee",
+          "50",
+          "PUSH",
+          "08",
+          "f57668ab6196b06b28cdf871320b3b9aed14677cf3df15360526d12494cc193e"
+        ],
+        [
+          "0x5052ef",
+          "8d8c2488000000",
+          "LEA",
+          "",
+          "bc73c323c201ec021c7a596a7d9dd211daeafbf76ceed20c3eec1816b6355682"
+        ],
+        [
+          "0x5052f6",
+          "51",
+          "PUSH",
+          "08",
+          "91730426fb4201cdf4750d9be9bd43f937b97e9e6d55c47c1d56a8ab2639079a"
+        ],
+        [
+          "0x5052f7",
+          "8bd1",
+          "MOV",
+          "",
+          "d3ea8d8d84980d76fd0300d8bd82d2a3be5d5078cabd270b3dbb701c9587770c"
+        ],
+        [
+          "0x5052f9",
+          "52",
+          "PUSH",
+          "08",
+          "8f93fdf5d0fc825b0cd56eff81ce1303db6176cc076be4443dae321ee5d20dbc"
+        ],
+        [
+          "0x5052fa",
+          "e8d7191900",
+          "CALL",
+          "08",
+          "9c3b04e1f2a5f47aae8ebebb563859774c4f133d35bd133261f93f161b8b80e5"
+        ],
+        [
+          "0x5052ff",
+          "8d842490000000",
+          "LEA",
+          "",
+          "3083ad5c40843f06815e1f25ab3dc6b154e5c0d7b2d4c24c4c1bfb811fc9cff6"
+        ]
+      ],
+      "holds": [],
+      "offsets": [
+        "0x90",
+        "0x90",
+        "0x9c"
+      ],
+      "local": [
+        "0x18",
+        "0xdc"
+      ],
+      "prefix": "558bec83e4f081ecc400000053568bd933f639b3e000000057",
+      "owner": "0x505020",
+      "first_use": {
+        "cut": "0x50530f",
+        "contacts": {
+          "2": [
+            "0x5052ff",
+            "LEA",
+            "0x9c",
+            64
+          ]
+        }
+      },
+      "continuation": {
+        "states": 7,
+        "eax": [
+          "overwrite 0x5052ff"
+        ],
+        "ends": [
+          "stop 0x50530f eax=0"
+        ],
+        "hazards": [],
+        "calls": []
+      },
+      "owner_words": [
+        [
+          "0x298fbe",
+          "0x505342"
+        ],
+        [
+          "0x298fd6",
+          "0x505342"
+        ],
+        [
+          "0x4ca01c",
+          "0x50554c"
+        ],
+        [
+          "0x4ca0c3",
+          "0x505544"
+        ],
+        [
+          "0x4ca1f9",
+          "0x505547"
+        ],
+        [
+          "0x4ca24d",
+          "0x505545"
+        ],
+        [
+          "0x4cd668",
+          "0x505342"
+        ],
+        [
+          "0x4cf7b4",
+          "0x50555f"
+        ],
+        [
+          "0x4cf8ac",
+          "0x50555f"
+        ],
+        [
+          "0x5873d2",
+          "0x505055"
+        ],
+        [
+          "0x587667",
+          "0x505055"
+        ],
+        [
+          "0x6305bc",
+          "0x50504f"
+        ]
+      ],
+      "incoming": [
+        "own return 0x5052ff"
+      ],
+      "scope_holds": [
+        "owner or owner-interior absolute file reference"
+      ]
+    },
+    "0x50530f": {
+      "first": "0x5052ff",
+      "pushes": [
+        "0x50530e",
+        "0x50530b",
+        "0x505306"
+      ],
+      "origins": {
+        "0": [
+          "0x58",
+          "0x505307"
+        ],
+        "1": [
+          "0x58",
+          "0x505307"
+        ],
+        "2": [
+          "0x9c",
+          "0x5052ff"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5052ff",
+          "8d842490000000",
+          "LEA",
+          "",
+          "3083ad5c40843f06815e1f25ab3dc6b154e5c0d7b2d4c24c4c1bfb811fc9cff6"
+        ],
+        [
+          "0x505306",
+          "50",
+          "PUSH",
+          "08",
+          "0ea37882c14d1a938ddafd0222cf801aa05480ba124bca772e90dcb7dd08138d"
+        ],
+        [
+          "0x505307",
+          "8d4c2450",
+          "LEA",
+          "",
+          "f2ae3a9cfb63f4a36b19604dddaac541c7c9a76b11e8f62db335da8ca10f9f9e"
+        ],
+        [
+          "0x50530b",
+          "51",
+          "PUSH",
+          "08",
+          "64c8164174b4651dabc71a1b579b737f47455049954d4359ece28900fa03078a"
+        ],
+        [
+          "0x50530c",
+          "8bd1",
+          "MOV",
+          "",
+          "c906f65527c5cb85629160455dfda4729ba33c563184715f29315d19cced1d32"
+        ],
+        [
+          "0x50530e",
+          "52",
+          "PUSH",
+          "08",
+          "8ab322096c5d08688a176cca2814b4ece0f34e06076817e76bad808aed6b3d91"
+        ],
+        [
+          "0x50530f",
+          "e8c2191900",
+          "CALL",
+          "08",
+          "ccf5d1d52adc2da66d2504959e035a64a566aea23c362f9bd25c523ac843b95b"
+        ],
+        [
+          "0x505314",
+          "d9442418",
+          "FLD",
+          "04",
+          "3b99afa8c89ebfacfd05f395c376dd37824f2ae2d4daa4045ebddbe6da5da4ce"
+        ]
+      ],
+      "holds": [
+        "0x505318 volatile ['register', 4, 4]"
+      ],
+      "offsets": [
+        "0x58",
+        "0x58",
+        "0x9c"
+      ],
+      "local": [
+        "0x18",
+        "0xdc"
+      ],
+      "prefix": "558bec83e4f081ecc400000053568bd933f639b3e000000057",
+      "owner": "0x505020",
+      "first_use": {
+        "cut": "0x505324",
+        "contacts": {
+          "2": [
+            "0x505319",
+            "LEA",
+            "0x9c",
+            64
+          ]
+        }
+      },
+      "continuation": {
+        "states": 2,
+        "eax": [],
+        "ends": [],
+        "hazards": [
+          "0x505318 volatile ['register', 4, 4]"
+        ],
+        "calls": []
+      },
+      "owner_words": [
+        [
+          "0x298fbe",
+          "0x505342"
+        ],
+        [
+          "0x298fd6",
+          "0x505342"
+        ],
+        [
+          "0x4ca01c",
+          "0x50554c"
+        ],
+        [
+          "0x4ca0c3",
+          "0x505544"
+        ],
+        [
+          "0x4ca1f9",
+          "0x505547"
+        ],
+        [
+          "0x4ca24d",
+          "0x505545"
+        ],
+        [
+          "0x4cd668",
+          "0x505342"
+        ],
+        [
+          "0x4cf7b4",
+          "0x50555f"
+        ],
+        [
+          "0x4cf8ac",
+          "0x50555f"
+        ],
+        [
+          "0x5873d2",
+          "0x505055"
+        ],
+        [
+          "0x587667",
+          "0x505055"
+        ],
+        [
+          "0x6305bc",
+          "0x50504f"
+        ]
+      ],
+      "incoming": [
+        "own return 0x505314",
+        "x87 self 0x505314->0x505314"
+      ],
+      "scope_holds": [
+        "owner or owner-interior absolute file reference"
+      ]
+    },
+    "0x505440": {
+      "first": "0x505430",
+      "pushes": [
+        "0x50543f",
+        "0x50543c",
+        "0x505437"
+      ],
+      "origins": {
+        "0": [
+          "0x4c",
+          "0x505438"
+        ],
+        "1": [
+          "0x4c",
+          "0x505438"
+        ],
+        "2": [
+          "0x9c",
+          "0x505430"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x505430",
+          "8d8c2490000000",
+          "LEA",
+          "",
+          "9959a11d27e6104854bc96e33283accae39232a3c44a4156d5323a864579b75a"
+        ],
+        [
+          "0x505437",
+          "51",
+          "PUSH",
+          "08",
+          "b071d24630fef2e0b3cd1b37a6ce806ce5d508b3dce6b2dc06c56166562149fe"
+        ],
+        [
+          "0x505438",
+          "8d542444",
+          "LEA",
+          "",
+          "71104a80a27d5cc206e17b7f211fd61a570b15d8590fd331949195e2f202e1e4"
+        ],
+        [
+          "0x50543c",
+          "52",
+          "PUSH",
+          "08",
+          "1ff67e9d174ffcd449978fed81f5a67e0722b77298d9900032115c673a0ab30e"
+        ],
+        [
+          "0x50543d",
+          "8bc2",
+          "MOV",
+          "",
+          "93a6dbeaeb638985b1bd462ff477c36624b41492d1660a7e8536d29d9a07ed37"
+        ],
+        [
+          "0x50543f",
+          "50",
+          "PUSH",
+          "08",
+          "5f621f05e73070f8409d10745bf07a5ae7d91ce8c061ad33eb6aae0738bb3fb5"
+        ],
+        [
+          "0x505440",
+          "e891181900",
+          "CALL",
+          "08",
+          "ca520e76d049f90071c6ba7a6ccfbcb8c4658876dc2dcc543927d396baf265c1"
+        ],
+        [
+          "0x505445",
+          "8d8c2490000000",
+          "LEA",
+          "",
+          "c5a89f89e806e0b74cc12bcfd9de6c341cd46bf189d86e8958bf307b3b234ca4"
+        ]
+      ],
+      "holds": [],
+      "offsets": [
+        "0x4c",
+        "0x4c",
+        "0x9c"
+      ],
+      "local": [
+        "0x18",
+        "0xdc"
+      ],
+      "prefix": "558bec83e4f081ecc400000053568bd933f639b3e000000057",
+      "owner": "0x505020",
+      "first_use": {
+        "cut": "0x505455",
+        "contacts": {
+          "2": [
+            "0x505445",
+            "LEA",
+            "0x9c",
+            64
+          ]
+        }
+      },
+      "continuation": {
+        "states": 7,
+        "eax": [
+          "overwrite 0x505452"
+        ],
+        "ends": [
+          "stop 0x505455 eax=0"
+        ],
+        "hazards": [],
+        "calls": []
+      },
+      "owner_words": [
+        [
+          "0x298fbe",
+          "0x505342"
+        ],
+        [
+          "0x298fd6",
+          "0x505342"
+        ],
+        [
+          "0x4ca01c",
+          "0x50554c"
+        ],
+        [
+          "0x4ca0c3",
+          "0x505544"
+        ],
+        [
+          "0x4ca1f9",
+          "0x505547"
+        ],
+        [
+          "0x4ca24d",
+          "0x505545"
+        ],
+        [
+          "0x4cd668",
+          "0x505342"
+        ],
+        [
+          "0x4cf7b4",
+          "0x50555f"
+        ],
+        [
+          "0x4cf8ac",
+          "0x50555f"
+        ],
+        [
+          "0x5873d2",
+          "0x505055"
+        ],
+        [
+          "0x587667",
+          "0x505055"
+        ],
+        [
+          "0x6305bc",
+          "0x50504f"
+        ]
+      ],
+      "incoming": [
+        "ledger 0x505428->0x505430",
+        "ledger 0x5058b8->0x505430",
+        "rel32 0x5058b8->0x505430",
+        "rel8 0x505428->0x505430",
+        "typed BRANCH 0x505428->0x505430",
+        "own return 0x505445",
+        "typed CBRANCH 0x5058b8->0x505430"
+      ],
+      "scope_holds": [
+        "owner or owner-interior absolute file reference"
+      ]
+    },
+    "0x505455": {
+      "first": "0x505445",
+      "pushes": [
+        "0x505454",
+        "0x505451",
+        "0x50544c"
+      ],
+      "origins": {
+        "0": [
+          "0x58",
+          "0x50544d"
+        ],
+        "1": [
+          "0x58",
+          "0x50544d"
+        ],
+        "2": [
+          "0x9c",
+          "0x505445"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x505445",
+          "8d8c2490000000",
+          "LEA",
+          "",
+          "c5a89f89e806e0b74cc12bcfd9de6c341cd46bf189d86e8958bf307b3b234ca4"
+        ],
+        [
+          "0x50544c",
+          "51",
+          "PUSH",
+          "08",
+          "dfa7606ae2836ad8f843428fb7ecd675c5ce466c708990f8eb759ac8713d756d"
+        ],
+        [
+          "0x50544d",
+          "8d542450",
+          "LEA",
+          "",
+          "c24af5681841902aa6af6db0e0f368a14b70489de2cf92f8345307f8694a3222"
+        ],
+        [
+          "0x505451",
+          "52",
+          "PUSH",
+          "08",
+          "7621e47c97e6069e944d14a168a8f4ef39ddaafde5669a35ab55a55dfe181c00"
+        ],
+        [
+          "0x505452",
+          "8bc2",
+          "MOV",
+          "",
+          "c133617cf25bb0bddb7ac847bdadd61f630d7c87d0fd252a919c4263edf127b1"
+        ],
+        [
+          "0x505454",
+          "50",
+          "PUSH",
+          "08",
+          "280593aebf5d3d2bd070d8d7c0a8bb6db461b84da848ee60804bf2378369975b"
+        ],
+        [
+          "0x505455",
+          "e87c181900",
+          "CALL",
+          "08",
+          "a62d8e56df18cdc16215d3da34a01878d308ef4b773866e3a5fb661b35340951"
+        ],
+        [
+          "0x50545a",
+          "8b83e8000000",
+          "MOV",
+          "04",
+          "a04b2e574ebe387ffea0c5b6d4a62cba673d52540232904b987b7446a7a4d5db"
+        ]
+      ],
+      "holds": [],
+      "offsets": [
+        "0x58",
+        "0x58",
+        "0x9c"
+      ],
+      "local": [
+        "0x18",
+        "0xdc"
+      ],
+      "prefix": "558bec83e4f081ecc400000053568bd933f639b3e000000057",
+      "owner": "0x505020",
+      "first_use": {
+        "cut": "0x505466",
+        "contacts": {}
+      },
+      "continuation": {
+        "states": 7,
+        "eax": [
+          "overwrite 0x50545a"
+        ],
+        "ends": [
+          "stop 0x505477 eax=0"
+        ],
+        "hazards": [],
+        "calls": []
+      },
+      "owner_words": [
+        [
+          "0x298fbe",
+          "0x505342"
+        ],
+        [
+          "0x298fd6",
+          "0x505342"
+        ],
+        [
+          "0x4ca01c",
+          "0x50554c"
+        ],
+        [
+          "0x4ca0c3",
+          "0x505544"
+        ],
+        [
+          "0x4ca1f9",
+          "0x505547"
+        ],
+        [
+          "0x4ca24d",
+          "0x505545"
+        ],
+        [
+          "0x4cd668",
+          "0x505342"
+        ],
+        [
+          "0x4cf7b4",
+          "0x50555f"
+        ],
+        [
+          "0x4cf8ac",
+          "0x50555f"
+        ],
+        [
+          "0x5873d2",
+          "0x505055"
+        ],
+        [
+          "0x587667",
+          "0x505055"
+        ],
+        [
+          "0x6305bc",
+          "0x50504f"
+        ]
+      ],
+      "incoming": [
+        "own return 0x50545a"
+      ],
+      "scope_holds": [
+        "owner or owner-interior absolute file reference"
+      ]
+    },
+    "0x5287d2": {
+      "first": "0x5287c8",
+      "pushes": [
+        "0x5287d1",
+        "0x5287cc",
+        "0x5287cb"
+      ],
+      "origins": {
+        "0": [
+          "0x18",
+          "0x5287cd"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5287c8",
+          "8b4d10",
+          "MOV",
+          "04",
+          "8e0327247bba9f3e1946df8961e2855254359335416d1be6c88ef760cf4e7787"
+        ],
+        [
+          "0x5287cb",
+          "50",
+          "PUSH",
+          "08",
+          "ff8846ed561fdb42f239133cbd9b8477d633961e8cde1eb7cd75f8f54e702950"
+        ],
+        [
+          "0x5287cc",
+          "51",
+          "PUSH",
+          "08",
+          "9857d1689fead27050c3f907b8ffdec0d6a5ad53ab955cb5c2eb4c242af91112"
+        ],
+        [
+          "0x5287cd",
+          "8d542414",
+          "LEA",
+          "",
+          "d1adbd1731a7857e99bd80cc690cb6690f218cb6056a921932150e0713d2d68e"
+        ],
+        [
+          "0x5287d1",
+          "52",
+          "PUSH",
+          "08",
+          "ec6fead88143a8d7d23439500ebf83ce04e587aa4ad75f40af78ad1461864528"
+        ],
+        [
+          "0x5287d2",
+          "e8ffe41600",
+          "CALL",
+          "08",
+          "33202b99137d838702752871eaf19ae4c300f9216133ca472780f866134e473f"
+        ],
+        [
+          "0x5287d7",
+          "f30f10442460",
+          "MOVSS",
+          "04",
+          "479f964b8f7165f633ba194e5315a94640b7c8d416fe464219191b27c338af18"
+        ]
+      ],
+      "holds": [
+        "exterior [1] at 0x5287c8:8b4d10"
+      ],
+      "owner": "0x528790"
+    },
+    "0x5349ff": {
+      "first": "0x5349d9",
+      "pushes": [
+        "0x5349f2",
+        "0x5349e1",
+        "0x5349dc"
+      ],
+      "origins": {
+        "0": [
+          "0x84",
+          "0x5349e2"
+        ],
+        "1": [
+          "0x5c",
+          "0x5349dd"
+        ]
+      },
+      "interleaved": [
+        [
+          "0x5349f9",
+          "0x64"
+        ],
+        [
+          "0x5349f3",
+          "0x60"
+        ],
+        [
+          "0x5349e9",
+          "0x5c"
+        ]
+      ],
+      "packet": [
+        [
+          "0x5349d9",
+          "0f57c0",
+          "XORPS",
+          "",
+          "682ba052e5c1abb9bdac57954f6b7c7fb79e2cbaa2d52ac15f9c525067ec7086"
+        ],
+        [
+          "0x5349dc",
+          "55",
+          "PUSH",
+          "08",
+          "d4ab12f3203e5208da638e0e140670238a8001ff1e7f80fb7185587d2ac72840"
+        ],
+        [
+          "0x5349dd",
+          "8d4c2454",
+          "LEA",
+          "",
+          "5ee43fb229906c01fe8f225eb1031f5a11a20c901d5fe91c87d7183ddaa5ad80"
+        ],
+        [
+          "0x5349e1",
+          "51",
+          "PUSH",
+          "08",
+          "ab696a79e15d2781594fe63aaa7d1b8dfaa8698c5412e2ab2bc83ffca33e675e"
+        ],
+        [
+          "0x5349e2",
+          "8d942480000000",
+          "LEA",
+          "",
+          "c881d6cf2080b22e1d0d4c909132a2b7251f1849b61c4ed1e6035797a3abbdff"
+        ],
+        [
+          "0x5349e9",
+          "f30f11442458",
+          "MOVSS",
+          "04",
+          "7bfd7511e7c03fa238337368f157f32c95994a9327740966befb4d62d1d7e00d"
+        ],
+        [
+          "0x5349ef",
+          "0f57c0",
+          "XORPS",
+          "",
+          "02e800905f23c45fb35e59733811907da8e384134f6c3ef451db51ea58a595b6"
+        ],
+        [
+          "0x5349f2",
+          "52",
+          "PUSH",
+          "08",
+          "7e458e700b5b6e54bea2cdbb92881386669d6ff4e1839702a619be7c87131e8a"
+        ],
+        [
+          "0x5349f3",
+          "f30f114c2460",
+          "MOVSS",
+          "04",
+          "1364a9b924a01c5da340db0d749185dd6a7c3f5a3895b0e5af974bf2fba7acfc"
+        ],
+        [
+          "0x5349f9",
+          "f30f11442464",
+          "MOVSS",
+          "04",
+          "d8436e0b968a16c9fccc6acc61cc165009f624dd5e8f27a40e653c9c5da875cf"
+        ],
+        [
+          "0x5349ff",
+          "e8d2221600",
+          "CALL",
+          "08",
+          "0244888779a187a69ce052756d4e54024dc4fce3c90c63950cb42403550203a1"
+        ],
+        [
+          "0x534a04",
+          "f30f108c2480000000",
+          "MOVSS",
+          "04",
+          "35da93d52156b838fe3c01afccc482f1662eded8cac0d6622ea38af8bcff3d5e"
+        ]
+      ],
+      "holds": [
+        "cut branch 0x5349d7 pending [5]"
+      ],
+      "owner": "0x534390"
+    },
+    "0x536ce2": {
+      "first": "0x536cd0",
+      "pushes": [
+        "0x536ce1",
+        "0x536cdc",
+        "0x536cd7"
+      ],
+      "origins": {
+        "0": [
+          "0x70",
+          "0x536cdd"
+        ],
+        "1": [
+          "0x4c",
+          "0x536cd8"
+        ],
+        "2": [
+          "0xcc",
+          "0x536cd0"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x536cd0",
+          "8d9424c0000000",
+          "LEA",
+          "",
+          "a21e1de4e3222a1df90d6034cd24864aad53c9d1f37053840941242b9eee8c6f"
+        ],
+        [
+          "0x536cd7",
+          "52",
+          "PUSH",
+          "08",
+          "519f392be2f15f047a5743fbeb290096ca2d20a072145cb55401b03131603fee"
+        ],
+        [
+          "0x536cd8",
+          "8d442444",
+          "LEA",
+          "",
+          "295acb917854cda2dfa99f4b179a12013415f84c315e15f10cf280f033c93616"
+        ],
+        [
+          "0x536cdc",
+          "50",
+          "PUSH",
+          "08",
+          "6a4f01e9a8f8619e5ad728622ffcbeb38b5e5d88b415eee88eabb4f35717b015"
+        ],
+        [
+          "0x536cdd",
+          "8d4c246c",
+          "LEA",
+          "",
+          "996cd8908bb46df50b847907f90a2261f582f316adf5004e905cdecab5c45796"
+        ],
+        [
+          "0x536ce1",
+          "51",
+          "PUSH",
+          "08",
+          "e5bc0f3d6d4963ad3514c2705551dc705f00d5cd9e2bebf96b89772ddefec35d"
+        ],
+        [
+          "0x536ce2",
+          "e8efff1500",
+          "CALL",
+          "08",
+          "0dceda4cdf21b5a380d6791138686ea32146171a78bec93b2dfc91f89af3e90d"
+        ],
+        [
+          "0x536ce7",
+          "d9442418",
+          "FLD",
+          "04",
+          "f0eedaeb3a9e228b17d72f49cc1d64eb1ac4a1e4bef98c78918b87101b847cc5"
+        ]
+      ],
+      "holds": [
+        "0x536ceb volatile ['register', 4, 4]"
+      ],
+      "offsets": [
+        "0x70",
+        "0x4c",
+        "0xcc"
+      ],
+      "local": [
+        "0x18",
+        "0x21c"
+      ],
+      "prefix": "558bec83e4f081ec0402000053568bd98b4b2457",
+      "owner": "0x536a20",
+      "first_use": {
+        "cut": "0x536cf9",
+        "contacts": {
+          "0": [
+            "0x536cef",
+            "LEA",
+            "0x70",
+            12
+          ]
+        }
+      },
+      "continuation": {
+        "states": 2,
+        "eax": [],
+        "ends": [],
+        "hazards": [
+          "0x536ceb volatile ['register', 4, 4]"
+        ],
+        "calls": []
+      },
+      "owner_words": [
+        [
+          "0x4bb42c",
+          "0x536a20"
+        ]
+      ],
+      "incoming": [
+        "own return 0x536ce7",
+        "x87 self 0x536ce7->0x536ce7"
+      ],
+      "scope_holds": [
+        "owner or owner-interior absolute file reference"
+      ]
+    },
+    "0x536ec5": {
+      "first": "0x536eb3",
+      "pushes": [
+        "0x536ec4",
+        "0x536ebf",
+        "0x536eba"
+      ],
+      "origins": {
+        "0": [
+          "0x28",
+          "0x536ec0"
+        ],
+        "1": [
+          "0x4c",
+          "0x536ebb"
+        ],
+        "2": [
+          "0xcc",
+          "0x536eb3"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x536eb3",
+          "8d8c24c0000000",
+          "LEA",
+          "",
+          "4e6f751792c13cb26d3d661a9080a704c89407a1a9d4707b64bfce554b78706f"
+        ],
+        [
+          "0x536eba",
+          "51",
+          "PUSH",
+          "08",
+          "a7d45e8fd5faf58ffc920534632f37cbca80f10eb34dad962b303dca0f77d613"
+        ],
+        [
+          "0x536ebb",
+          "8d542444",
+          "LEA",
+          "",
+          "070e816629fc1aad0d1f9d9edb33309065f1bd67102737d18db3a62105992c96"
+        ],
+        [
+          "0x536ebf",
+          "52",
+          "PUSH",
+          "08",
+          "1ef803304703e27abb43a23994bb0d21abf2c878b7057037b80efaa1a7978e15"
+        ],
+        [
+          "0x536ec0",
+          "8d442424",
+          "LEA",
+          "",
+          "2263851d1202ee0bf3a00a14e10c9ae00cf07383d49776e2c759a11d81e5a1b9"
+        ],
+        [
+          "0x536ec4",
+          "50",
+          "PUSH",
+          "08",
+          "dbdc0e22cb9cffd6d5ab60a44ae24f878cfd4c031ef49f3d111a2e14ed461266"
+        ],
+        [
+          "0x536ec5",
+          "e80cfe1500",
+          "CALL",
+          "08",
+          "28f712b5ed5f9faedaf518ce80054d585ceff86d3fe9467e55c642b332361f70"
+        ],
+        [
+          "0x536eca",
+          "8b4c241c",
+          "MOV",
+          "04",
+          "ce67be8dbdd9f1a11a6f23a123c64cd3cdf07b20d6e26e77b0fece1ac60a5ad3"
+        ]
+      ],
+      "holds": [],
+      "offsets": [
+        "0x28",
+        "0x4c",
+        "0xcc"
+      ],
+      "local": [
+        "0x18",
+        "0x21c"
+      ],
+      "prefix": "558bec83e4f081ec0402000053568bd98b4b2457",
+      "owner": "0x536a20",
+      "first_use": {
+        "cut": "0x536ee6",
+        "contacts": {
+          "0": [
+            "0x536eca",
+            "LOAD",
+            "0x28",
+            4
+          ]
+        }
+      },
+      "continuation": {
+        "states": 8,
+        "eax": [
+          "overwrite 0x536ed6"
+        ],
+        "ends": [
+          "stop 0x536ee6 eax=0"
+        ],
+        "hazards": [],
+        "calls": []
+      },
+      "owner_words": [
+        [
+          "0x4bb42c",
+          "0x536a20"
+        ]
+      ],
+      "incoming": [
+        "rel8 0x536ee7->0x536ecc",
+        "own return 0x536eca"
+      ],
+      "scope_holds": [
+        "owner or owner-interior absolute file reference"
+      ]
+    },
+    "0x537c2c": {
+      "first": "0x537c1d",
+      "pushes": [
+        "0x537c2b",
+        "0x537c26",
+        "0x537c21"
+      ],
+      "origins": {
+        "0": [
+          "0x30",
+          "0x537c27"
+        ],
+        "1": [
+          "0x40",
+          "0x537c22"
+        ],
+        "2": [
+          "0x5c",
+          "0x537c1d"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x537c1d",
+          "8d442450",
+          "LEA",
+          "",
+          "8a2935a384767ef204329e9980d5445989902cda672b29de56949ea3b4efd989"
+        ],
+        [
+          "0x537c21",
+          "50",
+          "PUSH",
+          "08",
+          "c108fcf91af87371a7d01a56f2490aee77bae4447a22408a9084180403a8d6f6"
+        ],
+        [
+          "0x537c22",
+          "8d4c2438",
+          "LEA",
+          "",
+          "620a17445b6294d67c3beac00f55e04dd03a500ddef31b9a75922fee18987ee9"
+        ],
+        [
+          "0x537c26",
+          "51",
+          "PUSH",
+          "08",
+          "a38bdcc20955d23527bb6499bd886b53c3cbb356e0c6bfe59a99372cf4467cd6"
+        ],
+        [
+          "0x537c27",
+          "8d54242c",
+          "LEA",
+          "",
+          "3db6f00aabb0ca09fccd3c5af209d5f11e551c84f55a92c329e955127b92cad2"
+        ],
+        [
+          "0x537c2b",
+          "52",
+          "PUSH",
+          "08",
+          "0a7329a89b51f27621c3dc6e14ff7f134d04d620418f91bb134f809e046f5abd"
+        ],
+        [
+          "0x537c2c",
+          "e8a5f01500",
+          "CALL",
+          "08",
+          "c6cb0a869c4840b09407bd370989e1e6a8fe3f17f79aa4b8bfce6bcd3fa33734"
+        ],
+        [
+          "0x537c31",
+          "f30f104328",
+          "MOVSS",
+          "04",
+          "39f3a2c34acc949d65efecee139cdbe1b7fc2cdeac1afe4bf3e35c08a1a995e7"
+        ]
+      ],
+      "holds": [
+        "0x537c3c volatile ['register', 4, 4]"
+      ],
+      "offsets": [
+        "0x30",
+        "0x40",
+        "0x5c"
+      ],
+      "local": [
+        "0x18",
+        "0x11c"
+      ],
+      "prefix": "558bec83e4f081ec04010000f30f104d1053568b7508f30f1006f30f594e04f30f1144242cf30f59450cf30f58c1f30f104d14f30f594e08f30f58c1f30f100d70868a000f2fc88bd957895c2420",
+      "owner": "0x537ae0",
+      "first_use": {
+        "cut": "0x537c4c",
+        "contacts": {
+          "0": [
+            "0x537c42",
+            "LEA",
+            "0x30",
+            12
+          ]
+        }
+      },
+      "continuation": {
+        "states": 3,
+        "eax": [],
+        "ends": [],
+        "hazards": [
+          "0x537c3c volatile ['register', 4, 4]"
+        ],
+        "calls": []
+      },
+      "owner_words": [
+        [
+          "0x2e4c1f",
+          "0x537ce8"
+        ],
+        [
+          "0x4bb9b8",
+          "0x537ae0"
+        ]
+      ],
+      "incoming": [
+        "rel8 0x537c09->0x537c2f",
+        "own return 0x537c31"
+      ],
+      "scope_holds": [
+        "owner or owner-interior absolute file reference"
+      ]
+    },
+    "0x537cec": {
+      "first": "0x537cdd",
+      "pushes": [
+        "0x537ceb",
+        "0x537ce6",
+        "0x537ce1"
+      ],
+      "origins": {
+        "0": [
+          "0x1c",
+          "0x537ce7"
+        ],
+        "1": [
+          "0x40",
+          "0x537ce2"
+        ],
+        "2": [
+          "0x5c",
+          "0x537cdd"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x537cdd",
+          "8d542450",
+          "LEA",
+          "",
+          "79204918d71463882197836f43d4e2d37ecc1c2d08364942992172f8098a0807"
+        ],
+        [
+          "0x537ce1",
+          "52",
+          "PUSH",
+          "08",
+          "0eb78ce93aad8941e32b5583d19d5ba9a708e80e2335813f06e08d264e1d14d4"
+        ],
+        [
+          "0x537ce2",
+          "8d442438",
+          "LEA",
+          "",
+          "e660eb5b2471e1bb8cf37323f3c301dd5203c774f70e9c8c6cbff64d13fdeb77"
+        ],
+        [
+          "0x537ce6",
+          "50",
+          "PUSH",
+          "08",
+          "1cb330b3698a35f84a2dfaab6cc2fc6d19f24ddf9c45f3e7f08ebeb4152d790a"
+        ],
+        [
+          "0x537ce7",
+          "8d4c2418",
+          "LEA",
+          "",
+          "9b8ecbc7b2348874d9d8e0efdc88b16566d7e21a62383d92d74440c4e8630e0b"
+        ],
+        [
+          "0x537ceb",
+          "51",
+          "PUSH",
+          "08",
+          "81f3e1a00f21dc64d008b2c523af3afee32944db9d6094d50c7e2ca578481c10"
+        ],
+        [
+          "0x537cec",
+          "e8e5ef1500",
+          "CALL",
+          "08",
+          "50a4ece75d32c0db2025cc2362189b44770fd8fa87792fb9c932069e4775eff7"
+        ],
+        [
+          "0x537cf1",
+          "8b4c2418",
+          "MOV",
+          "04",
+          "55918bcb4201be8a5d61b98fd1f07f937b22a8a8c332109a6218ca8b72548ce8"
+        ]
+      ],
+      "holds": [
+        "word@file 0x2e4c1f->0x537ce8"
+      ],
+      "offsets": [
+        "0x1c",
+        "0x40",
+        "0x5c"
+      ],
+      "local": [
+        "0x18",
+        "0x11c"
+      ],
+      "prefix": "558bec83e4f081ec04010000f30f104d1053568b7508f30f1006f30f594e04f30f1144242cf30f59450cf30f58c1f30f104d14f30f594e08f30f58c1f30f100d70868a000f2fc88bd957895c2420",
+      "owner": "0x537ae0",
+      "first_use": {
+        "cut": "0x537d24",
+        "contacts": {
+          "0": [
+            "0x537cf1",
+            "LOAD",
+            "0x24",
+            4
+          ]
+        }
+      },
+      "continuation": {
+        "states": 15,
+        "eax": [
+          "overwrite 0x537cf9"
+        ],
+        "ends": [
+          "stop 0x537d24 eax=0"
+        ],
+        "hazards": [],
+        "calls": []
+      },
+      "owner_words": [
+        [
+          "0x2e4c1f",
+          "0x537ce8"
+        ],
+        [
+          "0x4bb9b8",
+          "0x537ae0"
+        ]
+      ],
+      "incoming": [
+        "word@file 0x2e4c1f->0x537ce8",
+        "rel8 0x537cb8->0x537cde",
+        "own return 0x537cf1"
+      ],
+      "scope_holds": [
+        "owner or owner-interior absolute file reference"
+      ]
+    },
+    "0x556473": {
+      "first": "0x556461",
+      "pushes": [
+        "0x556472",
+        "0x55646d",
+        "0x556468"
+      ],
+      "origins": {
+        "0": [
+          "0x6c",
+          "0x55646e"
+        ],
+        "1": [
+          "0x2c",
+          "0x556469"
+        ],
+        "2": [
+          "0x1cc",
+          "0x556461"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x556461",
+          "8d8424c0010000",
+          "LEA",
+          "",
+          "8d740164096db078e8c0f5affd66cbc69633a6f5210db2e73e8e3ea4c4242806"
+        ],
+        [
+          "0x556468",
+          "50",
+          "PUSH",
+          "08",
+          "5574539047f767a7fd50c24bf1e93dc2f6a7b7db9236224477bd092e3ba3c05c"
+        ],
+        [
+          "0x556469",
+          "8d4c2424",
+          "LEA",
+          "",
+          "8b7d844bec60f61536fb6d5e8743f1b24c79abbad9c38a0d6ee92e3bd1fc80a2"
+        ],
+        [
+          "0x55646d",
+          "51",
+          "PUSH",
+          "08",
+          "2c6d89626162f25c73718448ff6e838ce654a49308cf84030a54ed69136750d2"
+        ],
+        [
+          "0x55646e",
+          "8d542468",
+          "LEA",
+          "",
+          "cedbebd34fb1feac6f0bd9d4b3894515de68c9b0e0338a8d8456538a17ab64df"
+        ],
+        [
+          "0x556472",
+          "52",
+          "PUSH",
+          "08",
+          "6198e592dd54ec2817df806f217249c15c83ac9efb9f060c14e516843aa75c7d"
+        ],
+        [
+          "0x556473",
+          "e85e081400",
+          "CALL",
+          "08",
+          "61fc1831e29676e3f2d5a9b527331a16bbbf6cbf34e5358b6eb73be2fb2fef4c"
+        ],
+        [
+          "0x556478",
+          "8b4c2464",
+          "MOV",
+          "04",
+          "11ffe36263b471506da3fd792eef239df2e3b59b719b496abec075d373f9b1fb"
+        ]
+      ],
+      "holds": [],
+      "offsets": [
+        "0x6c",
+        "0x2c",
+        "0x1cc"
+      ],
+      "local": [
+        "0x18",
+        "0x20c"
+      ],
+      "prefix": "558bec83e4f00f57c081ecf4010000538bd9837b10005657",
+      "owner": "0x555cc0",
+      "first_use": {
+        "cut": "0x5564aa",
+        "contacts": {
+          "0": [
+            "0x556478",
+            "LOAD",
+            "0x70",
+            4
+          ],
+          "1": [
+            "0x55648c",
+            "STORE",
+            "0x30",
+            4
+          ]
+        }
+      },
+      "continuation": {
+        "states": 166,
+        "eax": [
+          "overwrite 0x55647c"
+        ],
+        "ends": [
+          "stop 0x41f4da eax=0"
+        ],
+        "hazards": [],
+        "calls": [
+          [
+            "0x5564eb",
+            "0x41f360",
+            "0x5564f0"
+          ]
+        ]
+      },
+      "owner_words": [
+        [
+          "0x2c545e",
+          "0x555de8"
+        ],
+        [
+          "0x4bc7e4",
+          "0x555cc0"
+        ]
+      ],
+      "incoming": [
+        "return 0x55645c->0x556461",
+        "rel8 0x55644d->0x556473",
+        "own return 0x556478"
+      ],
+      "scope_holds": [
+        "owner or owner-interior absolute file reference"
+      ]
+    },
+    "0x55653f": {
+      "first": "0x556530",
+      "pushes": [
+        "0x55653e",
+        "0x556539",
+        "0x556534"
+      ],
+      "origins": {
+        "0": [
+          "0x54",
+          "0x55653a"
+        ],
+        "1": [
+          "0x2c",
+          "0x556535"
+        ],
+        "2": [
+          "0x7c",
+          "0x556530"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x556530",
+          "8d4c2470",
+          "LEA",
+          "",
+          "bd84d58d050587f200c62c010f95b9c09515f6796cfc7ad3fb9efc90f02172c9"
+        ],
+        [
+          "0x556534",
+          "51",
+          "PUSH",
+          "08",
+          "14755cbc7ac6bd2d7d15dc98ba06d55713092ea1df9a178d36884bd3fb96962f"
+        ],
+        [
+          "0x556535",
+          "8d542424",
+          "LEA",
+          "",
+          "ac56acd735cbf8ae41a1ac59273d1af1ed147fea9fbe9e7af402b71f25b6b595"
+        ],
+        [
+          "0x556539",
+          "52",
+          "PUSH",
+          "08",
+          "5fe6db68b903fafaf28d5f2310acfe7666a64212b58e321fcd3ee416df4137ba"
+        ],
+        [
+          "0x55653a",
+          "8d442450",
+          "LEA",
+          "",
+          "90e3a9b7f13bdf19fc668bf41ff0a309494eb8240dda673e5050fb44d5d9f21c"
+        ],
+        [
+          "0x55653e",
+          "50",
+          "PUSH",
+          "08",
+          "fc9948263ff5fd3f8791454fde1302190cfc316b6c0ba412bfd80f482c49047c"
+        ],
+        [
+          "0x55653f",
+          "e892071400",
+          "CALL",
+          "08",
+          "3c82f739c5ec3cd5399b36842a3712d77035dbcf62bd639ec5592c873a15f342"
+        ],
+        [
+          "0x556544",
+          "f30f10442414",
+          "MOVSS",
+          "04",
+          "1d4b92fc68138863cfc7590854434dbc51c0583599b75895e6e722935761d308"
+        ]
+      ],
+      "holds": [],
+      "offsets": [
+        "0x54",
+        "0x2c",
+        "0x7c"
+      ],
+      "local": [
+        "0x18",
+        "0x20c"
+      ],
+      "prefix": "558bec83e4f00f57c081ecf4010000538bd9837b10005657",
+      "owner": "0x555cc0",
+      "first_use": {
+        "cut": "0x5565cb",
+        "contacts": {
+          "0": [
+            "0x55654a",
+            "LOAD",
+            "0x54",
+            4
+          ],
+          "1": [
+            "0x556568",
+            "STORE",
+            "0x2c",
+            4
+          ],
+          "2": [
+            "0x5565a6",
+            "STORE",
+            "0xac",
+            4
+          ]
+        }
+      },
+      "continuation": {
+        "states": 38,
+        "eax": [
+          "overwrite 0x556558"
+        ],
+        "ends": [
+          "no published parent 0x5565f2 eax=0",
+          "stop 0x5565da eax=0"
+        ],
+        "hazards": [],
+        "calls": []
+      },
+      "owner_words": [
+        [
+          "0x2c545e",
+          "0x555de8"
+        ],
+        [
+          "0x4bc7e4",
+          "0x555cc0"
+        ]
+      ],
+      "incoming": [
+        "return 0x55652b->0x556530",
+        "rel8 0x5564f3->0x556546",
+        "own return 0x556544"
+      ],
+      "scope_holds": [
+        "owner or owner-interior absolute file reference",
+        "opaque service or unanchored return"
+      ]
+    },
+    "0x5699a3": {
+      "first": "0x56999a",
+      "pushes": [
+        "0x5699a2",
+        "0x56999d"
+      ],
+      "origins": {
+        "0": [
+          "0x34",
+          "0x56999e"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x56999a",
+          "83c030",
+          "ADD",
+          "",
+          "32c257c1891119f1ce27eb6ddeb4881cbd4bac7343a93170de1e59206821a6b2"
+        ],
+        [
+          "0x56999d",
+          "50",
+          "PUSH",
+          "08",
+          "0255d2bc00f97ea81ffa13c77c99c5c58e635b22d379da022ee02c4dfee5b7e7"
+        ],
+        [
+          "0x56999e",
+          "8d4c2430",
+          "LEA",
+          "",
+          "9dd55af13973b313d30272bec6eb5c2f9012d4891cf011edd2f400d8168302b4"
+        ],
+        [
+          "0x5699a2",
+          "51",
+          "PUSH",
+          "08",
+          "f9bfd700759ec48fe096b96f0776209d8b3e509c40850dd527d6555c46ebce46"
+        ],
+        [
+          "0x5699a3",
+          "e82ed31200",
+          "CALL",
+          "08",
+          "11fb84315d7a24df0194128b63b6c20d664a465532af30934f0e44a9e305f4fb"
+        ],
+        [
+          "0x5699a8",
+          "f30f101d70868a00",
+          "MOVSS",
+          "",
+          "472208e7c73d1fd0e26cb211988d920468f7318e038b3fd6fd9ad66f6b26a5ab"
+        ]
+      ],
+      "holds": [
+        "exterior [1] at 0x56999a:83c030"
+      ],
+      "owner": "0x569920"
+    },
+    "0x569a43": {
+      "first": "0x569a36",
+      "pushes": [
+        "0x569a42",
+        "0x569a3d",
+        "0x569a3c"
+      ],
+      "origins": {
+        "0": [
+          "0x34",
+          "0x569a3e"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x569a36",
+          "81c7b0010000",
+          "ADD",
+          "",
+          "2955df9d903d994d101b6ac3044bcb39efc20cb65e5754e46b13d81540216a50"
+        ],
+        [
+          "0x569a3c",
+          "57",
+          "PUSH",
+          "08",
+          "e2f9bd565edbd0e6507dde548550bf5d9aa796f056a0f7718be33a39174e88f1"
+        ],
+        [
+          "0x569a3d",
+          "50",
+          "PUSH",
+          "08",
+          "3575d98c220ffe8d44ad4cadffdc270512ec35c04f05282d9a92002dadb69b94"
+        ],
+        [
+          "0x569a3e",
+          "8d4c2430",
+          "LEA",
+          "",
+          "6a1b2c7621b0c4c5e6479025219ae12464946800e2cff164195aa38a2980d672"
+        ],
+        [
+          "0x569a42",
+          "51",
+          "PUSH",
+          "08",
+          "de8d4bbabf8f233bb34ffd15f5db589e863025470aea2c618bd004283462ac38"
+        ],
+        [
+          "0x569a43",
+          "e88ed21200",
+          "CALL",
+          "08",
+          "baeed922687fed6135cb277f5c6c209b59591f1b2171286b959112262cba9bc3"
+        ],
+        [
+          "0x569a48",
+          "8b542428",
+          "MOV",
+          "04",
+          "d226abe28430eb4aa5233e39dd2fc5a1fd45ac1eec8f7787dc72bdecadd34ae5"
+        ]
+      ],
+      "holds": [
+        "exterior [2] at 0x569a36:81c7b0010000"
+      ],
+      "owner": "0x569920"
+    },
+    "0x575b8f": {
+      "first": "0x575b86",
+      "pushes": [
+        "0x575b8e",
+        "0x575b89"
+      ],
+      "origins": {
+        "0": [
+          "0x54",
+          "0x575b8a"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x575b86",
+          "8d7554",
+          "LEA",
+          "",
+          "9849cba8e00b6a160e55885f9ae8eda9b8aaad9a864134055ca787d6e6914988"
+        ],
+        [
+          "0x575b89",
+          "56",
+          "PUSH",
+          "08",
+          "caf56627d28f0811f58fd9b82b775558f218159d0c1b58348ece7103e653400f"
+        ],
+        [
+          "0x575b8a",
+          "8d442450",
+          "LEA",
+          "",
+          "910deed303a9ba3ab095d04885ddeac0e7aed190258e14fdfb226961552cf0d2"
+        ],
+        [
+          "0x575b8e",
+          "50",
+          "PUSH",
+          "08",
+          "a0bf621aba2290df38c3922525fdaa839eb7afab0c1b661cadea648d7c433d3c"
+        ],
+        [
+          "0x575b8f",
+          "e842111200",
+          "CALL",
+          "08",
+          "f2db0e0fd3baf9e68ad8e6c95b795c06c5c668bb8f96eb1d0f27ee98b142a508"
+        ],
+        [
+          "0x575b94",
+          "f30f104560",
+          "MOVSS",
+          "04",
+          "7574316bb8f4f7ca44c84369237c9b767ae17a27d50c5e7f374156eb2ccec14a"
+        ]
+      ],
+      "holds": [
+        "exterior [1] at 0x575b86:8d7554"
+      ],
+      "owner": "0x5755b0"
+    },
+    "0x58e9e6": {
+      "first": "0x58e9ac",
+      "pushes": [
+        "0x58e9d9",
+        "0x58e9cd",
+        "0x58e9c5"
+      ],
+      "origins": {
+        "0": [
+          "0xc0",
+          "0x58e9ce"
+        ],
+        "1": [
+          "0x90",
+          "0x58e9c6"
+        ]
+      },
+      "interleaved": [
+        [
+          "0x58e9e0",
+          "0x30"
+        ],
+        [
+          "0x58e9da",
+          "0x34"
+        ]
+      ],
+      "packet": [
+        [
+          "0x58e9ac",
+          "b902000000",
+          "MOV",
+          "",
+          "07912550a69aea00c4a7eadc196b4ae48152b547a00af21b48bffc82ff6c3d0b"
+        ],
+        [
+          "0x58e9b1",
+          "f30f10448c38",
+          "MOVSS",
+          "04",
+          "600e18a41e6ef8470eceb49264d01a2da936a336c49c78f7a2378c9d9a72b8ca"
+        ],
+        [
+          "0x58e9b7",
+          "f30f104c8c2c",
+          "MOVSS",
+          "04",
+          "b99669a89913703f87aac78670eb8ec39586f8ed6d7035fee069954878acef7d"
+        ],
+        [
+          "0x58e9bd",
+          "8d6c8c38",
+          "LEA",
+          "",
+          "425e89ff26cea9292661d8a0b57d8d0c8faa41cf804b653363e454e4caf85a56"
+        ],
+        [
+          "0x58e9c1",
+          "8d5c8c2c",
+          "LEA",
+          "",
+          "9b67ae88d248d896bde5de5c34f9bdb78fb58b2b4459776d329cd2e1299e4bd0"
+        ],
+        [
+          "0x58e9c5",
+          "57",
+          "PUSH",
+          "08",
+          "f46ea2a8918412c8f9a61eb6c62995851c811d4ce2b0df141555afb9621ca41c"
+        ],
+        [
+          "0x58e9c6",
+          "8d8c2488000000",
+          "LEA",
+          "",
+          "02ac09df8bcc0542198c0a91bb4e8a119ba80ab5426e0ca437a540ae81b9b617"
+        ],
+        [
+          "0x58e9cd",
+          "51",
+          "PUSH",
+          "08",
+          "dfe37a90217cc34e8c89c67818c70da1e528dea1919d99330a5e34499b87516b"
+        ],
+        [
+          "0x58e9ce",
+          "8d9424bc000000",
+          "LEA",
+          "",
+          "d7b5ad7748c713ac9c479c73f20082500fa60f9f5b686184c20e0f7a67b69a4a"
+        ],
+        [
+          "0x58e9d5",
+          "f30f5cc8",
+          "SUBSS",
+          "",
+          "5f16448173abbc4ba7a35545dcc8a5fe2fc3b6c64e7c517215341fb18119ccb3"
+        ],
+        [
+          "0x58e9d9",
+          "52",
+          "PUSH",
+          "08",
+          "f2100f6d2d6b221d9ad4b5b6376900c7fc1602327445ce81dad1ecac2ae58780"
+        ],
+        [
+          "0x58e9da",
+          "f30f11442434",
+          "MOVSS",
+          "04",
+          "1aeabb4311fcf69dd2c9d57d56334026d524e5b8670a9ccf0d5b181fdf34be41"
+        ],
+        [
+          "0x58e9e0",
+          "f30f114c2430",
+          "MOVSS",
+          "04",
+          "9b7e6f10a8132ba9a8f3ab810ee37319d8b683f5aec28b1fae73950c0c8302ef"
+        ],
+        [
+          "0x58e9e6",
+          "e8eb821000",
+          "CALL",
+          "08",
+          "076c90582b56fd6a6d3d4cc0f99d50f746213d441dc878410b151348e5c35e4c"
+        ],
+        [
+          "0x58e9eb",
+          "d98424b4000000",
+          "FLD",
+          "04",
+          "fc24457b369782a5ff8cb09f0d6f2212e4c09399e72c47fae4a5f3bd6929456d"
+        ]
+      ],
+      "holds": [
+        "cut branch 0x58e9aa pending [7]"
+      ],
+      "owner": "0x58e550"
+    },
+    "0x59251f": {
+      "first": "0x592516",
+      "pushes": [
+        "0x59251e",
+        "0x592519"
+      ],
+      "origins": {
+        "0": [
+          "0x48",
+          "0x59251a"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x592516",
+          "8d5754",
+          "LEA",
+          "",
+          "583a85b9b4deef06f9b66cb17e3ffdff7b7d741b736d47967a3846b3a73e8eb7"
+        ],
+        [
+          "0x592519",
+          "52",
+          "PUSH",
+          "08",
+          "332255daeabeff2652c516eb9afd32e25bb9e6f2d868f87cc699c691dbf42ca6"
+        ],
+        [
+          "0x59251a",
+          "8d442444",
+          "LEA",
+          "",
+          "9987392225457670f857e06d2ced28384a730fa384b541954715d569f4d4acd6"
+        ],
+        [
+          "0x59251e",
+          "50",
+          "PUSH",
+          "08",
+          "a8638089d4d4c0ee749f221ac95843fae644aa76b960a50ff39369f2f9a7f31a"
+        ],
+        [
+          "0x59251f",
+          "e8b2471000",
+          "CALL",
+          "08",
+          "e11317057d392ff3267300e1198929ead86d20e450c6903d6e49ccb1178ba6d5"
+        ],
+        [
+          "0x592524",
+          "f30f103570b98a00",
+          "MOVSS",
+          "",
+          "cebb30a51ed729a251c4776212a93109e81d72a758af9e543121df0f9c73ab57"
+        ]
+      ],
+      "holds": [
+        "exterior [1] at 0x592516:8d5754"
+      ],
+      "owner": "0x592370"
+    },
+    "0x595165": {
+      "first": "0x59515e",
+      "pushes": [
+        "0x595164",
+        "0x59515f",
+        "0x59515e"
+      ],
+      "origins": {
+        "0": [
+          "0x28",
+          "0x595160"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x59515e",
+          "55",
+          "PUSH",
+          "08",
+          "169125c9a1295e003a8a22449680cdd4ee297cc1ffacac58f8a12e025cb8816b"
+        ],
+        [
+          "0x59515f",
+          "56",
+          "PUSH",
+          "08",
+          "f4a4839b8cf7e4b3d2c5b7ce71f13ce4d276e2a380d5de486a1eef74e42eeadf"
+        ],
+        [
+          "0x595160",
+          "8d442424",
+          "LEA",
+          "",
+          "a5b8d670af2a79eca0e856ab783dcc45fa3dde1a111301af3b7cea1088fe564a"
+        ],
+        [
+          "0x595164",
+          "50",
+          "PUSH",
+          "08",
+          "cf6b443713b5b7b8db9638e220b892333bd590fe83b46953303b8055c71a1d9a"
+        ],
+        [
+          "0x595165",
+          "e86c1b1000",
+          "CALL",
+          "08",
+          "6fd05e0daf362886de20f38cd66b873918e7e30bf784817dbfa838c90cc44caf"
+        ],
+        [
+          "0x59516a",
+          "8b542420",
+          "MOV",
+          "04",
+          "7f80598f40217e7777dabcaee9f9f3d6e1c4f82dabf85a012a115a9b888131d2"
+        ]
+      ],
+      "holds": [
+        "cut stop 0x595159 pending [5, 6]"
+      ],
+      "owner": "0x5950b0"
+    },
+    "0x597707": {
+      "first": "0x5976fa",
+      "pushes": [
+        "0x597706",
+        "0x597701"
+      ],
+      "origins": {
+        "0": [
+          "0x40",
+          "0x597702"
+        ]
+      },
+      "interleaved": [
+        [
+          "0x5976fd",
+          "0x80"
+        ]
+      ],
+      "packet": [
+        [
+          "0x5976fa",
+          "8d4354",
+          "LEA",
+          "",
+          "583d0cb12a06770c2cacf94df647c835af9b4e0ce070a6920fd167b9034bf8d5"
+        ],
+        [
+          "0x5976fd",
+          "894c2478",
+          "MOV",
+          "04",
+          "02623d1fe1e72318b4b9ed6bb34b4b8b780551cca2ec9492216d41ff1ac209c3"
+        ],
+        [
+          "0x597701",
+          "50",
+          "PUSH",
+          "08",
+          "6b5f0f1004bef85b78ebcfcc439377a6ef613d795c10d61706cb4960b8e5812c"
+        ],
+        [
+          "0x597702",
+          "8d4c243c",
+          "LEA",
+          "",
+          "d9476616d855ea07eac0855da2abb60a84200ea24ba7da6bb92474328803140f"
+        ],
+        [
+          "0x597706",
+          "51",
+          "PUSH",
+          "08",
+          "5d7cd4d063e0ac499abc9d71af5179ce3d5d47b1accb2ad356346b59a78aa1e6"
+        ],
+        [
+          "0x597707",
+          "e8caf50f00",
+          "CALL",
+          "08",
+          "c46a260819e9f8913bb85c508490b6a014583560b79fcd638bc4c7d8f42e1fc1"
+        ],
+        [
+          "0x59770c",
+          "8b5348",
+          "MOV",
+          "04",
+          "6fa17c9af5c2f0a60fedb61cafd31081dd8f0b19cebea04097fe346e33b5f890"
+        ]
+      ],
+      "holds": [
+        "exterior [1] at 0x5976fa:8d4354"
+      ],
+      "owner": "0x597610"
+    },
+    "0x597779": {
+      "first": "0x597733",
+      "pushes": [
+        "0x597756",
+        "0x597745",
+        "0x597736"
+      ],
+      "origins": {
+        "0": [
+          "0x70",
+          "0x597746"
+        ],
+        "1": [
+          "0xe4",
+          "0x597737"
+        ]
+      },
+      "interleaved": [
+        [
+          "0x597772",
+          "0x8c"
+        ],
+        [
+          "0x597769",
+          "0xec"
+        ],
+        [
+          "0x597760",
+          "0xe8"
+        ],
+        [
+          "0x597757",
+          "0xe4"
+        ],
+        [
+          "0x59773e",
+          "0x88"
+        ]
+      ],
+      "packet": [
+        [
+          "0x597733",
+          "8d7e70",
+          "LEA",
+          "",
+          "b8bd53c7e242bf34b023f18223c9808b68a1de69109e4263dea3e01a46e061e5"
+        ],
+        [
+          "0x597736",
+          "57",
+          "PUSH",
+          "08",
+          "83a9a022747e8a923a2b4cc1157c3df1649e01c1869129193315d3419fb22f90"
+        ],
+        [
+          "0x597737",
+          "8d9424dc000000",
+          "LEA",
+          "",
+          "27f8d32d8650e8eef640d3ad5a84024e772ed40eed32bc70cdfeefddd611e584"
+        ],
+        [
+          "0x59773e",
+          "89842480000000",
+          "MOV",
+          "04",
+          "8f4f8974fef87e9f644a1328ee4d8962a12b18061678b07e5851824da6471198"
+        ],
+        [
+          "0x597745",
+          "52",
+          "PUSH",
+          "08",
+          "6976e7317eb3e235d9363721b03ecc96e74870973470613447b17c8cfd1c3d8a"
+        ],
+        [
+          "0x597746",
+          "8d44246c",
+          "LEA",
+          "",
+          "4511115be5ff280ee9a4dae4687794a9937437c4bddccdf0da5af8981a9f7838"
+        ],
+        [
+          "0x59774a",
+          "f30f59c3",
+          "MULSS",
+          "",
+          "7ce096565ce3f8d264ed4a069c22fe62aa8bf8750f8a7bd27cb947d846808825"
+        ],
+        [
+          "0x59774e",
+          "f30f59cb",
+          "MULSS",
+          "",
+          "58c30dee9292ef50f3272a9a63292fa9ab0c7b745289879a2577a6166a880076"
+        ],
+        [
+          "0x597752",
+          "f30f59d3",
+          "MULSS",
+          "",
+          "ef9e818bbebc3aad59dea03a1440697bb2d36b41863ba800dd8664d131fa5747"
+        ],
+        [
+          "0x597756",
+          "50",
+          "PUSH",
+          "08",
+          "b429126a60c40530a29ea554d39a804dd570f1813f7531c7ad52b4970cf7e678"
+        ],
+        [
+          "0x597757",
+          "f30f118424e4000000",
+          "MOVSS",
+          "04",
+          "bfd455f2ded9df0d0d8c9c10a5d356bcb979d0a6cd2bc6f5b0617ebf49a66350"
+        ],
+        [
+          "0x597760",
+          "f30f118c24e8000000",
+          "MOVSS",
+          "04",
+          "6c2adff508ad4c140ab94e86d76166def015fd451173087d00571ccf7b08a492"
+        ],
+        [
+          "0x597769",
+          "f30f119424ec000000",
+          "MOVSS",
+          "04",
+          "7333bc4d87b0bdfde121b0d493a067dfbd4d1524740ab422c0b692ca4708ba99"
+        ],
+        [
+          "0x597772",
+          "898c248c000000",
+          "MOV",
+          "04",
+          "f83bbe2b5fcae39a9d3d7ab5f84fb6b09885709b31f20de5f7699746cc8a6189"
+        ],
+        [
+          "0x597779",
+          "e858f50f00",
+          "CALL",
+          "08",
+          "20ab1d8c070cba169fee51de2f61ff3f921ffa693b3074eb631482a555af5cea"
+        ],
+        [
+          "0x59777e",
+          "57",
+          "PUSH",
+          "08",
+          "c8cd4956410897e376025d09643a8b006229cb6d4c6a088fdb3741e8cd6e45a1"
+        ]
+      ],
+      "holds": [
+        "exterior [2] at 0x597733:8d7e70"
+      ],
+      "owner": "0x597610"
+    },
+    "0x5c75c2": {
+      "first": "0x5c75bd",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5c75bd",
+          "684c63a600",
+          "PUSH",
+          "08",
+          "c1f6e461fa93ae624bdae3c871cba066bc0ce414f09802158d222076ba750a5e"
+        ],
+        [
+          "0x5c75c2",
+          "e80ff70c00",
+          "CALL",
+          "08",
+          "ac83c7af30fe7b7655e09f65f177e186bef7191de0183b6a2c7e92d606cb3e0c"
+        ],
+        [
+          "0x5c75c7",
+          "684c63a600",
+          "PUSH",
+          "08",
+          "3f91c8a05a4be6daf7604c93e4f849b79bd13f867d6bf78f06c21bed6896f742"
+        ]
+      ],
+      "holds": [
+        "nonlocal PUSH 0x5c75bd:684c63a600"
+      ],
+      "owner": "0x5c7460"
+    },
+    "0x5c7af3": {
+      "first": "0x5c7aea",
+      "pushes": [
+        "0x5c7af2",
+        "0x5c7aed"
+      ],
+      "origins": {
+        "0": [
+          "0x48",
+          "0x5c7aee"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5c7aea",
+          "83c048",
+          "ADD",
+          "",
+          "a99413dac48fc3749d9f19818d3f9afbbd231f722b0ce0e3008ac30a29251ae4"
+        ],
+        [
+          "0x5c7aed",
+          "50",
+          "PUSH",
+          "08",
+          "7764ab524f4314c92203b377294fa7046abbd7cf20376836868ed14eb394884f"
+        ],
+        [
+          "0x5c7aee",
+          "8d542444",
+          "LEA",
+          "",
+          "c1ab419bab516c37de582a934a92873a9941198d23068ee645eeb5721c442fce"
+        ],
+        [
+          "0x5c7af2",
+          "52",
+          "PUSH",
+          "08",
+          "c32f85c90c09fe15b3f90b6eb7c6a74eece57b482607cba0f502c63f6c425aee"
+        ],
+        [
+          "0x5c7af3",
+          "e8def10c00",
+          "CALL",
+          "08",
+          "8d469cf0bf1515ae6ee43e351282bd5204f830f1849ff32fcbe8bf95cce85835"
+        ],
+        [
+          "0x5c7af8",
+          "8b44243c",
+          "MOV",
+          "04",
+          "12cd5256089b381015cfa3dd023a383694054f9d55bc69adfcb8d902d86fdb72"
+        ]
+      ],
+      "holds": [
+        "exterior [1] at 0x5c7aea:83c048"
+      ],
+      "owner": "0x5c7970"
+    },
+    "0x5c8b17": {
+      "first": "0x5c8b12",
+      "pushes": [
+        "0x5c8b16",
+        "0x5c8b15"
+      ],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5c8b12",
+          "83c014",
+          "ADD",
+          "",
+          "07516eed0ccf6dbe33d0933300016f03c349709e270b74eb33417a37c2965819"
+        ],
+        [
+          "0x5c8b15",
+          "50",
+          "PUSH",
+          "08",
+          "84133bcdba75081615f733ef16920d7565e83db28144b5cd00077daa541c13f9"
+        ],
+        [
+          "0x5c8b16",
+          "56",
+          "PUSH",
+          "08",
+          "4ba25288336cb0247d44670003d3d572be698cc801da8f033692d65f0fb3dde0"
+        ],
+        [
+          "0x5c8b17",
+          "e8bae10c00",
+          "CALL",
+          "08",
+          "afbd5c8009ba24429429b1ea27a05adac84b6e84eb43531f11a01a8f446f7d0b"
+        ],
+        [
+          "0x5c8b1c",
+          "56",
+          "PUSH",
+          "08",
+          "bbe10a2329fe10bb46c5d773010ae16a0d8604cec8109f7a02c513b7f2fce2ed"
+        ]
+      ],
+      "holds": [
+        "exterior [1] at 0x5c8b12:83c014"
+      ],
+      "owner": "0x5c89c0"
+    },
+    "0x5c8fed": {
+      "first": "0x5c8fe4",
+      "pushes": [
+        "0x5c8fec",
+        "0x5c8fe7"
+      ],
+      "origins": {
+        "0": [
+          "0x48",
+          "0x5c8fe8"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5c8fe4",
+          "83c048",
+          "ADD",
+          "",
+          "fe9ca16f9f3cd345a4a9de347f3aa9111c19b9ef5a9e5933afc835ac162b2aee"
+        ],
+        [
+          "0x5c8fe7",
+          "50",
+          "PUSH",
+          "08",
+          "60d0963cea710896696b45945eebb020e69cea36170d802ca8e56d4ec8022672"
+        ],
+        [
+          "0x5c8fe8",
+          "8d542444",
+          "LEA",
+          "",
+          "248c9ec01c03ff7d3544278e67f33f34d06af5490d247c58fbe37d7f661866af"
+        ],
+        [
+          "0x5c8fec",
+          "52",
+          "PUSH",
+          "08",
+          "b78e2261659c5f35460f2c602b560eabdd091adcc6ba8094684db97f4bc80fbc"
+        ],
+        [
+          "0x5c8fed",
+          "e8e4dc0c00",
+          "CALL",
+          "08",
+          "4c6c6bb336d1823362d71d96075b77907ba696fa0f33c7cbcd3c5b49eabdb857"
+        ],
+        [
+          "0x5c8ff2",
+          "8b44243c",
+          "MOV",
+          "04",
+          "1537e521ba43a705a77866c5297c237a824a70e6cd95c5d3483a15c0381c64f1"
+        ]
+      ],
+      "holds": [
+        "exterior [1] at 0x5c8fe4:83c048"
+      ],
+      "owner": "0x5c8e70"
+    },
+    "0x5e86c0": {
+      "first": "0x5e86bd",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5e86bd",
+          "894e08",
+          "MOV",
+          "04",
+          "c14f76d8c48f0ef67c79a0962a6be68e3a6921f25c55af6d494279518d0844ba"
+        ],
+        [
+          "0x5e86c0",
+          "e811e60a00",
+          "CALL",
+          "08",
+          "9fcef2d64e0ac7dc385cc8140a9db4543c493f59e481e7eec0edd947aa5bae1c"
+        ],
+        [
+          "0x5e86c5",
+          "8b4c240c",
+          "MOV",
+          "04",
+          "0d61ca2e3d6c613a78827f7b7b73231a358048ffd2558a3831a4276e71b93b36"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5e86bd"
+      ],
+      "owner": "0x5e8680"
+    },
+    "0x5e86f9": {
+      "first": "0x5e86f6",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5e86f6",
+          "89461c",
+          "MOV",
+          "04",
+          "c89c382b9899483e211a29ac65c1e9e276b9e107f83671b52423d7a61a9e2f66"
+        ],
+        [
+          "0x5e86f9",
+          "e8d8e50a00",
+          "CALL",
+          "08",
+          "f0e3f09cce32af27ff029740ecdc21a560b0da237e74ec98b5936fb9727344f1"
+        ],
+        [
+          "0x5e86fe",
+          "8b4c240c",
+          "MOV",
+          "04",
+          "855fb1086002f2127ae51d7fa195f915e2ffc4bf1341caf7cca1edc0ba6ea125"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5e86f6"
+      ],
+      "owner": "0x5e8680"
+    },
+    "0x5e8726": {
+      "first": "0x5e871d",
+      "pushes": [
+        "0x5e8725",
+        "0x5e8720"
+      ],
+      "origins": {
+        "0": [
+          "0x18",
+          "0x5e8721"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5e871d",
+          "83c72c",
+          "ADD",
+          "",
+          "094574a526c96635e400e65aba16e6eb5d91d0f7a32325591f4f46f73759ef1e"
+        ],
+        [
+          "0x5e8720",
+          "57",
+          "PUSH",
+          "08",
+          "8934068665d9c56da57666b482e0419e757ccf142e239269aefde8fcba15b049"
+        ],
+        [
+          "0x5e8721",
+          "8d542414",
+          "LEA",
+          "",
+          "21aaa7d19aab4a3939ec81a74daa5bf78fd4f80f3a819deb4512ad0dbadadfff"
+        ],
+        [
+          "0x5e8725",
+          "52",
+          "PUSH",
+          "08",
+          "f7185c74af6dd0347db130e46b7a8f10082a3f1f42675a6dfe2ffdcb433cd28d"
+        ],
+        [
+          "0x5e8726",
+          "e8abe50a00",
+          "CALL",
+          "08",
+          "ed50b8f967e48110b890cf940a25e4b6a8b010f8cd88a77da7627472ad306182"
+        ],
+        [
+          "0x5e872b",
+          "8b4c240c",
+          "MOV",
+          "04",
+          "31f83f14d5b7d11d9d652a77499de5f4c1a9ba11fd7129be4423936074c0e1f7"
+        ]
+      ],
+      "holds": [
+        "exterior [1] at 0x5e871d:83c72c"
+      ],
+      "owner": "0x5e8680"
+    },
+    "0x5f3e84": {
+      "first": "0x5f3e81",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5f3e81",
+          "d95e44",
+          "FSTP",
+          "04",
+          "c8c613ae80ee578160d859f39200d401d46ead2b8f87be94220362822621cc86"
+        ],
+        [
+          "0x5f3e84",
+          "e84d2e0a00",
+          "CALL",
+          "08",
+          "abd21fc1cf922e7321d9d034b16c4abe6096fd3cf43c5e93518e15111ece2e3b"
+        ],
+        [
+          "0x5f3e89",
+          "53",
+          "PUSH",
+          "08",
+          "03eb36d6d77bc7fd7c11c0bbb3880c8b3a8dd8678689fb07e0e043c82aa4263a"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5f3e81"
+      ],
+      "owner": "0x5f3e40"
+    },
+    "0x5fc580": {
+      "first": "0x5fc57d",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5fc57d",
+          "894608",
+          "MOV",
+          "04",
+          "706f48ce9bb1fd6a3da112cc84ff50b990b3d645c088bf6e3f16880bbfadae23"
+        ],
+        [
+          "0x5fc580",
+          "e851a70900",
+          "CALL",
+          "08",
+          "40ec41f249ae2c39a41fa5ef9b6726355760ee7d7a56f2f8e2e56d273accf5ae"
+        ],
+        [
+          "0x5fc585",
+          "8b44240c",
+          "MOV",
+          "04",
+          "dec6bfd231661bc7da1b151f4720ade82e56150486674fa78ef23c1fd86dd59b"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5fc57d"
+      ],
+      "owner": "0x5fc540"
+    },
+    "0x5fc605": {
+      "first": "0x5fc602",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5fc602",
+          "894608",
+          "MOV",
+          "04",
+          "50a156dd16336d0d81df33b81dcdb7888018720c86a7cc448a2eb4159b5e08da"
+        ],
+        [
+          "0x5fc605",
+          "e8cca60900",
+          "CALL",
+          "08",
+          "b3c60e65b7a831d1d52ff390d5667f6f669f9e6e358754710c310a0bac0ba0c3"
+        ],
+        [
+          "0x5fc60a",
+          "8b442418",
+          "MOV",
+          "04",
+          "96f9f090b2ff44cf6d2232e4eb7c4894e5828e5bd352d10c315fe1c3a2fbb832"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5fc602"
+      ],
+      "owner": "0x5fc5b0"
+    },
+    "0x5fc6b9": {
+      "first": "0x5fc6b6",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5fc6b6",
+          "894e08",
+          "MOV",
+          "04",
+          "44327be869f268faacff98468a25cbd25577220fde18e4a9b38fec3bfc7275bd"
+        ],
+        [
+          "0x5fc6b9",
+          "e818a60900",
+          "CALL",
+          "08",
+          "19d8dae7ffe43ce64421b601674a6e0718a90d42a713c3864e947c0c830f9ad4"
+        ],
+        [
+          "0x5fc6be",
+          "8b4c2418",
+          "MOV",
+          "04",
+          "664299f4cfb45559a1f1da14b34cdd1ef5a922f996988189fe11cffc0f60e8cd"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5fc6b6"
+      ],
+      "owner": "0x5fc660"
+    },
+    "0x5fc88b": {
+      "first": "0x5fc888",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5fc888",
+          "894608",
+          "MOV",
+          "04",
+          "039e173fd1a3ddd2e3efafc87a556fe59cdd79a4f5e9f337b3f223724305c744"
+        ],
+        [
+          "0x5fc88b",
+          "e846a40900",
+          "CALL",
+          "08",
+          "64e6fbcba93751eea6ddec664add0e8e8fedb469db1913990d8a42d4c4815b1e"
+        ],
+        [
+          "0x5fc890",
+          "8b442418",
+          "MOV",
+          "04",
+          "f0de04dbe24470f85e272b4c6dc3993d2be538e1fa6aa616f3486436e8afb7ba"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5fc888"
+      ],
+      "owner": "0x5fc830"
+    },
+    "0x5fc93f": {
+      "first": "0x5fc93c",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5fc93c",
+          "894e08",
+          "MOV",
+          "04",
+          "07f44c58ccdbffd854fa4e4cbc598467a0eb2d1fb4dc651bcabd3a1b77194b3e"
+        ],
+        [
+          "0x5fc93f",
+          "e892a30900",
+          "CALL",
+          "08",
+          "d8bd2d13f257b04beee179319b83e2bb22943fdc88805a1953b178ef5daf428d"
+        ],
+        [
+          "0x5fc944",
+          "8b4c2418",
+          "MOV",
+          "04",
+          "b924f605edd7a77f5b75901159f081b3d5459072edfe95a58345eb027658ac01"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5fc93c"
+      ],
+      "owner": "0x5fc8e0"
+    },
+    "0x5fd1d2": {
+      "first": "0x5fd1ce",
+      "pushes": [
+        "0x5fd1d1"
+      ],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5fd1ce",
+          "894e08",
+          "MOV",
+          "04",
+          "3d491b55d02f4d2397ff15ad58afc7926276775a3cc15e30976ecafed412eb62"
+        ],
+        [
+          "0x5fd1d1",
+          "50",
+          "PUSH",
+          "08",
+          "b1782cf439b2ce8724c5164734f97752b30360f5147105d8a1d696c62f9aa3e3"
+        ],
+        [
+          "0x5fd1d2",
+          "e8ff9a0900",
+          "CALL",
+          "08",
+          "962116c78185bcfcd960c9da6f902eb790cac07a2462e185238423fddb6d169a"
+        ],
+        [
+          "0x5fd1d7",
+          "8b4c2448",
+          "MOV",
+          "04",
+          "182d9b032cb6619ae15c47309c47683b503592c992b5e382926c3982410625e6"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5fd1ce"
+      ],
+      "owner": "0x5fd090"
+    },
+    "0x5fd367": {
+      "first": "0x5fd35e",
+      "pushes": [
+        "0x5fd366",
+        "0x5fd361"
+      ],
+      "origins": {
+        "0": [
+          "0x58",
+          "0x5fd362"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5fd35e",
+          "894e08",
+          "MOV",
+          "04",
+          "75eda532798cf3e7fa3969cfce207ffecb2ad8fc90b4ce9f5d6fba89cc850b5a"
+        ],
+        [
+          "0x5fd361",
+          "52",
+          "PUSH",
+          "08",
+          "ad48a097bbdbb9db0cc875834be706c69c5f9085617a277398582873c9968fc2"
+        ],
+        [
+          "0x5fd362",
+          "8d442454",
+          "LEA",
+          "",
+          "56fb65bbbb9774a094cb1bdcfa83326ae63c29fef280debc641f4a41ad60a198"
+        ],
+        [
+          "0x5fd366",
+          "50",
+          "PUSH",
+          "08",
+          "54de67efa8eb54fdb0471bed5b383909ff4ea2f747eb8327270daf31abbceeb1"
+        ],
+        [
+          "0x5fd367",
+          "e86a990900",
+          "CALL",
+          "08",
+          "1e54cd48d7b1319aee30aee0c1ca13754b30022c4a453a92bffce29d74199571"
+        ],
+        [
+          "0x5fd36c",
+          "8b4c244c",
+          "MOV",
+          "04",
+          "f12eb3f035e69a0c2f4a6cb56dec49c04337fa3cb932e488a3b36b1a92a6e55d"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5fd35e"
+      ],
+      "owner": "0x5fd220"
+    },
+    "0x5fd613": {
+      "first": "0x5fd610",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5fd610",
+          "895708",
+          "MOV",
+          "04",
+          "3b340013e3d18e6f36f5b269c9d4adb5269d765ae087c07efce3f84236608a37"
+        ],
+        [
+          "0x5fd613",
+          "e8be960900",
+          "CALL",
+          "08",
+          "7b3937888bd601a5986a54d55fedbf2c83e579e43484be073954077f8ab44019"
+        ],
+        [
+          "0x5fd618",
+          "8b54243c",
+          "MOV",
+          "04",
+          "12f6574d7d341bedff1c69e4eaa0647db0aa557c9422a32bb0472ba48cfe2ffd"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5fd610"
+      ],
+      "owner": "0x5fd4e0"
+    },
+    "0x5fd798": {
+      "first": "0x5fd78f",
+      "pushes": [
+        "0x5fd797",
+        "0x5fd792"
+      ],
+      "origins": {
+        "0": [
+          "0x54",
+          "0x5fd793"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5fd78f",
+          "895608",
+          "MOV",
+          "04",
+          "6b9cbc7c42423f7352e684af8e7ea5fb00653df9cc0b2904193f865a7769309c"
+        ],
+        [
+          "0x5fd792",
+          "50",
+          "PUSH",
+          "08",
+          "05217e729cdc602475b5550fcc69d329a70617da853ea16f1ce055006fcddc4e"
+        ],
+        [
+          "0x5fd793",
+          "8d4c2450",
+          "LEA",
+          "",
+          "43899ed3fadb5ccdd7a04df27b8414533c5afe75dc2271b90c95c861beb928da"
+        ],
+        [
+          "0x5fd797",
+          "51",
+          "PUSH",
+          "08",
+          "246f6a22d674d9904b578e96f021e251271f61a11979a582d50d4e76d7143d4e"
+        ],
+        [
+          "0x5fd798",
+          "e839950900",
+          "CALL",
+          "08",
+          "f19ece483f8a7837466998a432cfee3c6acf47d8a385fae856de79637d48c232"
+        ],
+        [
+          "0x5fd79d",
+          "8b542448",
+          "MOV",
+          "04",
+          "b3862cd18a8dd5fa49cdd14933a5a641b00419484abd3fc949413be97d68d7f7"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5fd78f"
+      ],
+      "owner": "0x5fd650"
+    },
+    "0x5fd928": {
+      "first": "0x5fd925",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5fd925",
+          "895708",
+          "MOV",
+          "04",
+          "f520d0ea648462649e036470e9dbb7d9abc2ec796f2acf5ca06d6ef98b594e41"
+        ],
+        [
+          "0x5fd928",
+          "e8a9930900",
+          "CALL",
+          "08",
+          "ef3d1bafccbebd80814e5b14e1930c10a159e59851508698e6ac7551dfe2e9ac"
+        ],
+        [
+          "0x5fd92d",
+          "8b542440",
+          "MOV",
+          "04",
+          "b29a1dffcd288acb7552bbdee0a112a93a7b6fa63a4c31442e8758c45a9046cd"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5fd925"
+      ],
+      "owner": "0x5fd7f0"
+    },
+    "0x5fdaad": {
+      "first": "0x5fdaa4",
+      "pushes": [
+        "0x5fdaac",
+        "0x5fdaa7"
+      ],
+      "origins": {
+        "0": [
+          "0x58",
+          "0x5fdaa8"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5fdaa4",
+          "8d470c",
+          "LEA",
+          "",
+          "356136166894366d896bf34a169483650cf83a6a59571d4fe3b7d42e5a70b765"
+        ],
+        [
+          "0x5fdaa7",
+          "50",
+          "PUSH",
+          "08",
+          "ff7a7233875ce99244968f86da0517269cee5db88dd300b9b5c6aa97ddbabc4b"
+        ],
+        [
+          "0x5fdaa8",
+          "8d4c2454",
+          "LEA",
+          "",
+          "6b909916a3547d1f7abd72bda60332d39a96e1f735bec6009f1dba802bbb1f98"
+        ],
+        [
+          "0x5fdaac",
+          "51",
+          "PUSH",
+          "08",
+          "2ab607b87cd49139998f3bb267fc18c2de01ed2dbf955d6c0c501f2961cd02d2"
+        ],
+        [
+          "0x5fdaad",
+          "e824920900",
+          "CALL",
+          "08",
+          "a41129eaa03378b24d1b09195cabcd440782c589a600af7c52d130e3e93b5043"
+        ],
+        [
+          "0x5fdab2",
+          "8b54244c",
+          "MOV",
+          "04",
+          "91c97821638e391045c5d8d6480e4119fe0ba0fd37f3e3d6dc797c7bbc23d44a"
+        ]
+      ],
+      "holds": [
+        "exterior [1] at 0x5fdaa4:8d470c"
+      ],
+      "owner": "0x5fd960"
+    },
+    "0x5fe32d": {
+      "first": "0x5fe32a",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5fe32a",
+          "894f08",
+          "MOV",
+          "04",
+          "cce9740a64fcf415df9efcac3df46c2b5c8fc9903e5c13d0145bd935e2896035"
+        ],
+        [
+          "0x5fe32d",
+          "e8a4890900",
+          "CALL",
+          "08",
+          "26d6867e35cab16e3c83a4588262bf96de4cbae8959a588e3fdde4847632bd97"
+        ],
+        [
+          "0x5fe332",
+          "8b4c243c",
+          "MOV",
+          "04",
+          "c9d45bb9ebf65fc95d35b650234ddfc69d25673e441e66d8066efb89fa9d90b5"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5fe32a"
+      ],
+      "owner": "0x5fe200"
+    },
+    "0x5fe48d": {
+      "first": "0x5fe48a",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5fe48a",
+          "894f08",
+          "MOV",
+          "04",
+          "a5459f2806c80703921bffb06ff01a01d89f2946eadb5341936e4e7472f58b74"
+        ],
+        [
+          "0x5fe48d",
+          "e844880900",
+          "CALL",
+          "08",
+          "91128eafec59fb2a0bf0ced053b23bedf95a1f023c7a61f4614bca16e50fe789"
+        ],
+        [
+          "0x5fe492",
+          "8b4c243c",
+          "MOV",
+          "04",
+          "698672e9b96462bf0bd3e5133af95258855cae92799a7698984447958c18124c"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5fe48a"
+      ],
+      "owner": "0x5fe360"
+    },
+    "0x5fe4bd": {
+      "first": "0x5fe4ba",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5fe4ba",
+          "89571c",
+          "MOV",
+          "04",
+          "ecd66b9b3560db37b3131a2ac2a2082f6039f18210ff01a715dbd32e2d811615"
+        ],
+        [
+          "0x5fe4bd",
+          "e814880900",
+          "CALL",
+          "08",
+          "8bf9e01bd8f8c1890a8a66902f73faf16399132755c6790ea8af58fd102a1322"
+        ],
+        [
+          "0x5fe4c2",
+          "8b54243c",
+          "MOV",
+          "04",
+          "ee9791284b63b01eda5904f46a6c42bc45dd40cd7aa39b71867beca559d62795"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5fe4ba"
+      ],
+      "owner": "0x5fe360"
+    },
+    "0x5fe4e1": {
+      "first": "0x5fe4de",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5fe4de",
+          "894f28",
+          "MOV",
+          "04",
+          "988b0da8034ef34a5a2d5b8203d8d2309956cc73def5fdbb176a1f19fe180735"
+        ],
+        [
+          "0x5fe4e1",
+          "e8f0870900",
+          "CALL",
+          "08",
+          "bf088dc1ada6335a3ceb0d19849402470df1e1b32024d8fbc1e8f1103e5e7f43"
+        ],
+        [
+          "0x5fe4e6",
+          "8b44243c",
+          "MOV",
+          "04",
+          "f3db334a3fb0b52d574721ef4c175db72ca48e485255681adacf34b5c9d327ec"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5fe4de"
+      ],
+      "owner": "0x5fe360"
+    },
+    "0x5fe642": {
+      "first": "0x5fe63f",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5fe63f",
+          "894f08",
+          "MOV",
+          "04",
+          "09c0be7f0c34b00f8ad0c80941ffcf26c16e92fb50a8a6f40d301e35c2ee050d"
+        ],
+        [
+          "0x5fe642",
+          "e88f860900",
+          "CALL",
+          "08",
+          "b96b00c3cd030d0fd0570c0056b9ba13eed13f6a16a0b6f3c0087567b42874e9"
+        ],
+        [
+          "0x5fe647",
+          "8b4c2440",
+          "MOV",
+          "04",
+          "b02a236b214d572ab3d1e4a738ea60286cf4511bd96d2c666b75343de9995c3a"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5fe63f"
+      ],
+      "owner": "0x5fe510"
+    },
+    "0x5fe7b2": {
+      "first": "0x5fe7af",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5fe7af",
+          "894e08",
+          "MOV",
+          "04",
+          "0418f45160b7c96ae02b649157a0c51d7c49f7f88f3beb35a86c898e343d2b60"
+        ],
+        [
+          "0x5fe7b2",
+          "e81f850900",
+          "CALL",
+          "08",
+          "170a232cda99969e0850e2df87ce39a03eded1912df5abfa7d7637810f39c894"
+        ],
+        [
+          "0x5fe7b7",
+          "8b4c2440",
+          "MOV",
+          "04",
+          "208ca9f863d0f3ce0cbd3722be73c23fc069a4a33522955afa0c0f767474d0e0"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5fe7af"
+      ],
+      "owner": "0x5fe680"
+    },
+    "0x5fe7e2": {
+      "first": "0x5fe7df",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5fe7df",
+          "89561c",
+          "MOV",
+          "04",
+          "3ef77a6197d800ab3096436d6d0e2cea6431f35738ac1fc5a1c7211945b3b6dd"
+        ],
+        [
+          "0x5fe7e2",
+          "e8ef840900",
+          "CALL",
+          "08",
+          "17bbc896e6b23b1eb2be15c0882ad6dc6b9f347c6e30b8eb9ef7441f5ca1561d"
+        ],
+        [
+          "0x5fe7e7",
+          "8b542440",
+          "MOV",
+          "04",
+          "76e5003ed3322391d9413f421936a1aa8b82746636210aba63693a41fa999af7"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5fe7df"
+      ],
+      "owner": "0x5fe680"
+    },
+    "0x5fe806": {
+      "first": "0x5fe803",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5fe803",
+          "894e28",
+          "MOV",
+          "04",
+          "83b386e3d848038563804d4aeaec23ea637cdb03033972229d715986e037f744"
+        ],
+        [
+          "0x5fe806",
+          "e8cb840900",
+          "CALL",
+          "08",
+          "ec9fd2c20d479efd0c159d31e06e9ddebefdb0468bc1debd83f6d6912ce31fe6"
+        ],
+        [
+          "0x5fe80b",
+          "8b442440",
+          "MOV",
+          "04",
+          "924abe2292a4991de05073d5326f5173a5bd19046cf850dc67a11979fcdbfae2"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5fe803"
+      ],
+      "owner": "0x5fe680"
+    },
+    "0x5feb93": {
+      "first": "0x5feb90",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5feb90",
+          "895708",
+          "MOV",
+          "04",
+          "b81a0f5a4f97610d55afb6e300a6aefea15ee346ed8ffeffadf5810b1e4ec873"
+        ],
+        [
+          "0x5feb93",
+          "e83e810900",
+          "CALL",
+          "08",
+          "6aa3b3a9ac9fc007461045cd36e587174d77a2554e0fb3b8566709b4316eda91"
+        ],
+        [
+          "0x5feb98",
+          "8b54243c",
+          "MOV",
+          "04",
+          "9f0bb11dc6cbf2d9e2413621313a5c1241d57ee3feb0654f48db17222f2ab436"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5feb90"
+      ],
+      "owner": "0x5fea60"
+    },
+    "0x5febc3": {
+      "first": "0x5febc0",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5febc0",
+          "89471c",
+          "MOV",
+          "04",
+          "d8ff31b9b5a4d034532550b217442fbbb8dbe0787bc147f9e54af12afe5f3566"
+        ],
+        [
+          "0x5febc3",
+          "e80e810900",
+          "CALL",
+          "08",
+          "cd06186059fb27be56829f9bef376d903156f5a3f5f193f722860d3ffe308bf9"
+        ],
+        [
+          "0x5febc8",
+          "8b44243c",
+          "MOV",
+          "04",
+          "4be05f06a155d75d835d9f114c6a9ce8818414186c54f54c27cc6b325993cebc"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5febc0"
+      ],
+      "owner": "0x5fea60"
+    },
+    "0x5febe7": {
+      "first": "0x5febe4",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5febe4",
+          "895728",
+          "MOV",
+          "04",
+          "983130b12e56481b7f4dd8f8113b893eef4621b621ef2c54270c6a85f3a9c124"
+        ],
+        [
+          "0x5febe7",
+          "e8ea800900",
+          "CALL",
+          "08",
+          "2cdec86f6d1a5b01c23ce4ca880d1e2e5ad9bc3c4b03bdb1eb06d2f6097e8f29"
+        ],
+        [
+          "0x5febec",
+          "8b4c243c",
+          "MOV",
+          "04",
+          "f4d364326292f6d82d4a1c046a7e4d3e5f748a05a3713fd97d84c2cef179d3db"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5febe4"
+      ],
+      "owner": "0x5fea60"
+    },
+    "0x5fed48": {
+      "first": "0x5fed45",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5fed45",
+          "895608",
+          "MOV",
+          "04",
+          "9108f5e0d3600963797d2d5bf051876d9105cf4e0f2715e1ce6c8d3a9eb6f0c0"
+        ],
+        [
+          "0x5fed48",
+          "e8897f0900",
+          "CALL",
+          "08",
+          "1e028809376bff17aeca05e5ba74393eb94400f6aea9f3b983a609d0dfb0129f"
+        ],
+        [
+          "0x5fed4d",
+          "8b542440",
+          "MOV",
+          "04",
+          "4f1c4f78814e1d440fd3ff1b4014fadfeb721b342e2131ba8095f6b309aa1f67"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5fed45"
+      ],
+      "owner": "0x5fec10"
+    },
+    "0x5fed78": {
+      "first": "0x5fed75",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5fed75",
+          "89461c",
+          "MOV",
+          "04",
+          "e8963b66e999732258a4ebd8c8ff0a109a60c95f386905660fa2762c8e1a806a"
+        ],
+        [
+          "0x5fed78",
+          "e8597f0900",
+          "CALL",
+          "08",
+          "d8b3d8e1c0ff46d279d213bce870738d46132ac2de00053105b15ca0c7953bb8"
+        ],
+        [
+          "0x5fed7d",
+          "8b442440",
+          "MOV",
+          "04",
+          "47bf261a4d006ed25b2cc173a6addfd70716f7dd762c5148f175b82a7a733cf1"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5fed75"
+      ],
+      "owner": "0x5fec10"
+    },
+    "0x5fed9c": {
+      "first": "0x5fed99",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5fed99",
+          "895628",
+          "MOV",
+          "04",
+          "cc94153aee121863ed3c824f764a0393ab8358796885bd30d3f8d06ef0657f4b"
+        ],
+        [
+          "0x5fed9c",
+          "e8357f0900",
+          "CALL",
+          "08",
+          "6be7723318dbbbb4847c067584695c62b9d377b6db1b3bc4d1163adb02e363aa"
+        ],
+        [
+          "0x5feda1",
+          "8b4c2440",
+          "MOV",
+          "04",
+          "54b8df7c00798e7190c1c2c3a14e01e4c4e5b53605c4cf8805ae5927a75ed21b"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5fed99"
+      ],
+      "owner": "0x5fec10"
+    },
+    "0x5ff4c0": {
+      "first": "0x5ff4bd",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5ff4bd",
+          "894608",
+          "MOV",
+          "04",
+          "39b329ec045b3da74d37b71945d129d0f73535f492a2b0b2f5376ddd22797859"
+        ],
+        [
+          "0x5ff4c0",
+          "e811780900",
+          "CALL",
+          "08",
+          "82ac5a2f5e41bb064683227a5328355d12eb538ed6c9f498311520466ed2818b"
+        ],
+        [
+          "0x5ff4c5",
+          "8b44240c",
+          "MOV",
+          "04",
+          "9071c9c161de3ecbd7b9f509477faac2eba0c3017466a577b78b06ca8180b465"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5ff4bd"
+      ],
+      "owner": "0x5ff480"
+    },
+    "0x5ff4f0": {
+      "first": "0x5ff4ed",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5ff4ed",
+          "894e1c",
+          "MOV",
+          "04",
+          "045163a120c743595fea68400e337d62bfa3eaed5a2c4ca895ed1a6295e9004b"
+        ],
+        [
+          "0x5ff4f0",
+          "e8e1770900",
+          "CALL",
+          "08",
+          "78a8f0acca4c5405e65e414927b496a919450866f5b0510082ac3bdbbae68d24"
+        ],
+        [
+          "0x5ff4f5",
+          "8b4c240c",
+          "MOV",
+          "04",
+          "fb34c69fa610fb6a46a1d86e51add4fc1cbf23ba43dd6862553bac8c299ad2a9"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5ff4ed"
+      ],
+      "owner": "0x5ff480"
+    },
+    "0x5ff514": {
+      "first": "0x5ff511",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5ff511",
+          "894628",
+          "MOV",
+          "04",
+          "1c65b262dfb30ebf3cc342e3f337857570b1be194111bea797e2865c4d5dd7ab"
+        ],
+        [
+          "0x5ff514",
+          "e8bd770900",
+          "CALL",
+          "08",
+          "66a63ce1df5f4d40a3dcec01bcd93b90d8f8a2fb6c92e1fa1a54408b747a9122"
+        ],
+        [
+          "0x5ff519",
+          "8b54240c",
+          "MOV",
+          "04",
+          "d546ecaa11fe3c4e1d20b20f9f9ab6ced3571e2c315686ed3d21f045911ceae1"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5ff511"
+      ],
+      "owner": "0x5ff480"
+    },
+    "0x5ff584": {
+      "first": "0x5ff581",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5ff581",
+          "894e08",
+          "MOV",
+          "04",
+          "e0417bda946f2ba1ee7aa4c942d8fa23e4250822b79c1ae40fa1e293db4e80b5"
+        ],
+        [
+          "0x5ff584",
+          "e84d770900",
+          "CALL",
+          "08",
+          "c3262977e7a9933f79d6826447d3c3042b9602b596a9dbf08476fac8594c751a"
+        ],
+        [
+          "0x5ff589",
+          "8b4c240c",
+          "MOV",
+          "04",
+          "fdda643bcce57727008ec9805aafefee7ba1b1d027aefbb299716ba8eb0f61cd"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5ff581"
+      ],
+      "owner": "0x5ff540"
+    },
+    "0x5ff604": {
+      "first": "0x5ff601",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5ff601",
+          "894e08",
+          "MOV",
+          "04",
+          "a866290cee5a493ae1c152b148bb67868a31d18c1e10715fb980824d65968112"
+        ],
+        [
+          "0x5ff604",
+          "e8cd760900",
+          "CALL",
+          "08",
+          "d95859da962748767893cc6ca1b565fd068aeeeecb5b04d39e86b1ed4e311305"
+        ],
+        [
+          "0x5ff609",
+          "8b4c240c",
+          "MOV",
+          "04",
+          "0d34e2966626f952d7bda3179ac2bfba7ae54a33335d98190022325f3d09fe7b"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5ff601"
+      ],
+      "owner": "0x5ff5c0"
+    },
+    "0x5ff634": {
+      "first": "0x5ff631",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5ff631",
+          "89561c",
+          "MOV",
+          "04",
+          "6f2a583d5bf2cbb9279fa3803c601efc9eeecc305260c960344e7dd5629018ca"
+        ],
+        [
+          "0x5ff634",
+          "e89d760900",
+          "CALL",
+          "08",
+          "835a600003119ae4bb728c06d70e2dc2af18e02b477f663f33c9d1484164952e"
+        ],
+        [
+          "0x5ff639",
+          "8b54240c",
+          "MOV",
+          "04",
+          "2e2ec73dade970df697771e9984c24793016ce31deb78ad81cd84b1b8e1868e2"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5ff631"
+      ],
+      "owner": "0x5ff5c0"
+    },
+    "0x5ff658": {
+      "first": "0x5ff655",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5ff655",
+          "894e28",
+          "MOV",
+          "04",
+          "a58f4b51048459f89f3a22af3bc16ffb5cbcac17ac83e13c2d8e8bfec6aa0f34"
+        ],
+        [
+          "0x5ff658",
+          "e879760900",
+          "CALL",
+          "08",
+          "8aa445f27df3bb8d501d9bbbec1e2bd97845a9951e037676cbe6f859ee91042b"
+        ],
+        [
+          "0x5ff65d",
+          "8b44240c",
+          "MOV",
+          "04",
+          "255e08916dec49ef3b1e5807ebfe8a16ecf36e415a5f74c069956e0da9a36308"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5ff655"
+      ],
+      "owner": "0x5ff5c0"
+    },
+    "0x5ff7e6": {
+      "first": "0x5ff7e3",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5ff7e3",
+          "894608",
+          "MOV",
+          "04",
+          "bf98ce4e3a4a895905a9731d70c6288fadc66e06f18ced8c850ddf9521b8695d"
+        ],
+        [
+          "0x5ff7e6",
+          "e8eb740900",
+          "CALL",
+          "08",
+          "534586bd10bf908cb9e36a3fcae132b8115e7f4d3e6cfaf3a790e65c78853bdd"
+        ],
+        [
+          "0x5ff7eb",
+          "8b44240c",
+          "MOV",
+          "04",
+          "d685dd4f3248799db42926be918b5686cb1a4f1ad77e987b3e03f07c0ab6eb1e"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5ff7e3"
+      ],
+      "owner": "0x5ff7a0"
+    },
+    "0x5ff866": {
+      "first": "0x5ff863",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5ff863",
+          "894608",
+          "MOV",
+          "04",
+          "af775c97c9dbe591e4c1e9b875a441e568b1d5f30335ced9b5d7e69157dd7311"
+        ],
+        [
+          "0x5ff866",
+          "e86b740900",
+          "CALL",
+          "08",
+          "b8c77a80027eec6db0a4e1c96193b42f513c8a517b8e26ef8f90a799fcea65eb"
+        ],
+        [
+          "0x5ff86b",
+          "8b44240c",
+          "MOV",
+          "04",
+          "4f7d7e6e367b416b9875274cd4cd27caea16f47b175f3ea941858777bc041337"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5ff863"
+      ],
+      "owner": "0x5ff820"
+    },
+    "0x5ff896": {
+      "first": "0x5ff893",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5ff893",
+          "894e1c",
+          "MOV",
+          "04",
+          "e9602f71adabd879ebc7515c833ca21b039b968f5dfcf033d250d38414397ad8"
+        ],
+        [
+          "0x5ff896",
+          "e83b740900",
+          "CALL",
+          "08",
+          "60a253319c38ce5cdd52cd6461274d4a54df1943e437b01faa7619f5546c070d"
+        ],
+        [
+          "0x5ff89b",
+          "8b4c240c",
+          "MOV",
+          "04",
+          "195cf56545280253d2898ee984a3a03ebeccbccde1731b8371577b5d16ae9686"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5ff893"
+      ],
+      "owner": "0x5ff820"
+    },
+    "0x5ff8ba": {
+      "first": "0x5ff8b7",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5ff8b7",
+          "894628",
+          "MOV",
+          "04",
+          "30e90dc31438f406e81dfd453aa3d3b8755e601ad200be54f0cbbb94588037d3"
+        ],
+        [
+          "0x5ff8ba",
+          "e817740900",
+          "CALL",
+          "08",
+          "01cba80ff388cda94e8be9e937ba4a7075e74ce783f66c45910d3bf9c22da71e"
+        ],
+        [
+          "0x5ff8bf",
+          "8b54240c",
+          "MOV",
+          "04",
+          "3a7a447d173b32420d8a3aaaf7ad9a598ed53c5ae0be3d0a04e8be08500c87d5"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5ff8b7"
+      ],
+      "owner": "0x5ff820"
+    },
+    "0x5ff92a": {
+      "first": "0x5ff927",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5ff927",
+          "894e08",
+          "MOV",
+          "04",
+          "429867eb872180cdd5714c4b02e65b5b2ce1122c40c448ba89518877a66f18a7"
+        ],
+        [
+          "0x5ff92a",
+          "e8a7730900",
+          "CALL",
+          "08",
+          "498b6ffa91c9e438ecf95215e0cd23c918ff7e313f22d3e43b12f6cbe3467666"
+        ],
+        [
+          "0x5ff92f",
+          "8b4c240c",
+          "MOV",
+          "04",
+          "9c56350dc36b32c2bd8cf83be600c3b42119b349230cd19beb43e38d50f0d259"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5ff927"
+      ],
+      "owner": "0x5ff8e0"
+    },
+    "0x5ff9aa": {
+      "first": "0x5ff9a7",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5ff9a7",
+          "894e08",
+          "MOV",
+          "04",
+          "069ac15dd5af4f9c672acc9d793505d4a246ff3778500a0bec35552535c266b0"
+        ],
+        [
+          "0x5ff9aa",
+          "e827730900",
+          "CALL",
+          "08",
+          "5d3558cf643e244d2a85e7b5ecd208f1ecd9c66729d53f23a1f9bc830d0688fa"
+        ],
+        [
+          "0x5ff9af",
+          "8b4c240c",
+          "MOV",
+          "04",
+          "8b6bfc819a7dbff9530f555c2ef314c50ab78e6e37d0998938a22e83b283a693"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5ff9a7"
+      ],
+      "owner": "0x5ff960"
+    },
+    "0x5ff9da": {
+      "first": "0x5ff9d7",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5ff9d7",
+          "89561c",
+          "MOV",
+          "04",
+          "6d0b48e6d00a35f327f270dcfd8349f4371925a968cb510e20dbe05390671c0e"
+        ],
+        [
+          "0x5ff9da",
+          "e8f7720900",
+          "CALL",
+          "08",
+          "1397cb192c27bb68a8e93469842757065d1a64860179ca22e08762b00fdece13"
+        ],
+        [
+          "0x5ff9df",
+          "8b54240c",
+          "MOV",
+          "04",
+          "0480bcfa036672efc9bae4a86be4caf70a7aae7d7b18351d4cf449116db1a839"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5ff9d7"
+      ],
+      "owner": "0x5ff960"
+    },
+    "0x5ff9fe": {
+      "first": "0x5ff9fb",
+      "pushes": [],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x5ff9fb",
+          "894e28",
+          "MOV",
+          "04",
+          "69f42a241b90118825cf4718360fa1f9f8c7811ea74d883aa3eb03da4a14c761"
+        ],
+        [
+          "0x5ff9fe",
+          "e8d3720900",
+          "CALL",
+          "08",
+          "f61c39873b3b7b189f3f332ebc4c93d6b366192efc84f9c9ada96232ec81ff8e"
+        ],
+        [
+          "0x5ffa03",
+          "8b44240c",
+          "MOV",
+          "04",
+          "399d3f18b4c959240c4d4e218e5cb39d80949edad6acbf98323d0fe8e19feb38"
+        ]
+      ],
+      "holds": [
+        "unresolved intervening store 0x5ff9fb"
+      ],
+      "owner": "0x5ff960"
+    },
+    "0x60ddaa": {
+      "first": "0x60dda5",
+      "pushes": [
+        "0x60dda9",
+        "0x60dda8"
+      ],
+      "origins": {},
+      "interleaved": [],
+      "packet": [
+        [
+          "0x60dda5",
+          "83c308",
+          "ADD",
+          "",
+          "d992ce2b0cb6efc98fb4b0610711ddf38ce87bf75a076e4c0c879a5fff41e7cd"
+        ],
+        [
+          "0x60dda8",
+          "53",
+          "PUSH",
+          "08",
+          "fd233e1e0777a0664da5e47975d0d064f44e8acc5264cf013fe8156c856d43ac"
+        ],
+        [
+          "0x60dda9",
+          "56",
+          "PUSH",
+          "08",
+          "68ba49508983bc0857a24db3e4901d1a3fa9ccef67b656d50482711135b3ebd4"
+        ],
+        [
+          "0x60ddaa",
+          "e8278f0800",
+          "CALL",
+          "08",
+          "ae1cc815f2c5cd75539c4f945daf38cc5a0304f767e697b34f46c7dc7fa73536"
+        ],
+        [
+          "0x60ddaf",
+          "56",
+          "PUSH",
+          "08",
+          "8aadf5599a809f245e7575fc47acb5fbb3d8f53e74c04e8b28deefe8e35b2511"
+        ]
+      ],
+      "holds": [
+        "exterior [1] at 0x60dda5:83c308"
+      ],
+      "owner": "0x60dd50"
+    },
+    "0x7ce8c5": {
+      "first": "0x7ce8bc",
+      "pushes": [
+        "0x7ce8c4",
+        "0x7ce8bf"
+      ],
+      "origins": {
+        "0": [
+          "0x28",
+          "0x7ce8c0"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x7ce8bc",
+          "83c66c",
+          "ADD",
+          "",
+          "17438b6ec6a98c7090f7fd5352f890d4064cf13dab4857b8f0e1a317172cefaa"
+        ],
+        [
+          "0x7ce8bf",
+          "56",
+          "PUSH",
+          "08",
+          "ac98c4f7f6de43db6daca9be2f42c6f798b2a39f2149f5afd1ee7d94a7464a5d"
+        ],
+        [
+          "0x7ce8c0",
+          "8d542424",
+          "LEA",
+          "",
+          "f0df0229d143fe9a1333b1dc2e44f897bf1088701f8e646547d60d39bdeef501"
+        ],
+        [
+          "0x7ce8c4",
+          "52",
+          "PUSH",
+          "08",
+          "6e9e8eab2c6a4f2f3f46d4ece6b20481a599858fe99ac0e857db1018df75e12f"
+        ],
+        [
+          "0x7ce8c5",
+          "e80c84ecff",
+          "CALL",
+          "08",
+          "00c9b22059ea0319cd0de4c970a00f88702126f7a0d5ef57d9c2755585312b62"
+        ],
+        [
+          "0x7ce8ca",
+          "f30f100560f7a600",
+          "MOVSS",
+          "",
+          "ca38408df54c81a04db5dfdcf548382c384a630b953b3d1290045e6e839dbb77"
+        ]
+      ],
+      "holds": [
+        "exterior [1] at 0x7ce8bc:83c66c"
+      ],
+      "owner": "0x7ce800"
+    },
+    "0x7dc835": {
+      "first": "0x7dc82a",
+      "pushes": [
+        "0x7dc834",
+        "0x7dc82f",
+        "0x7dc82a"
+      ],
+      "origins": {
+        "0": [
+          "0x4c",
+          "0x7dc830"
+        ],
+        "1": [
+          "0x80",
+          "0x7dc82b"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x7dc82a",
+          "57",
+          "PUSH",
+          "08",
+          "c15258e5126c5d446f7663a95eb2fe99459fb1a08bdfeaa53f72efbad070e980"
+        ],
+        [
+          "0x7dc82b",
+          "8d442478",
+          "LEA",
+          "",
+          "a77387154adedda3cb3269771877b76bd06fca0d92946222d02f07ed1c9f3b36"
+        ],
+        [
+          "0x7dc82f",
+          "50",
+          "PUSH",
+          "08",
+          "b154153634b88cfdf8d5e565735c45e66f89e5e0227e65547d1c82ea3d35965c"
+        ],
+        [
+          "0x7dc830",
+          "8d4c2448",
+          "LEA",
+          "",
+          "f78040611b69d1196c02c5b97a5a524bc4086760cb8e8e7c6888717fdf43d433"
+        ],
+        [
+          "0x7dc834",
+          "51",
+          "PUSH",
+          "08",
+          "9f1e95efaca53271dd7d0415923449653956287e5e266f2d6581f2b98f09d8a9"
+        ],
+        [
+          "0x7dc835",
+          "e89ca4ebff",
+          "CALL",
+          "08",
+          "6de9b1f7d4b0cbfc4f2b94b647d3ffcc0fbfc99810f98d812ec68e70d0cc070b"
+        ],
+        [
+          "0x7dc83a",
+          "807e3600",
+          "CMP",
+          "04",
+          "500d1a01d3597b6023f2dcedd0e40cbbfdffd1d6542476412228315b1f5c96ff"
+        ]
+      ],
+      "holds": [
+        "cut stop 0x7dc828 pending [7]"
+      ],
+      "owner": "0x7dc610"
+    },
+    "0x80e0ba": {
+      "first": "0x80e091",
+      "pushes": [
+        "0x80e0b3",
+        "0x80e0aa",
+        "0x80e099"
+      ],
+      "origins": {
+        "0": [
+          "0x64",
+          "0x80e0ab"
+        ],
+        "1": [
+          "0x70",
+          "0x80e09a"
+        ],
+        "2": [
+          "0x7c",
+          "0x80e091"
+        ]
+      },
+      "interleaved": [
+        [
+          "0x80e0b4",
+          "0x78"
+        ],
+        [
+          "0x80e09e",
+          "0x74"
+        ]
+      ],
+      "packet": [
+        [
+          "0x80e091",
+          "8d442470",
+          "LEA",
+          "",
+          "97ea794660a37ef18ad2496758460a4fa9506c6e36924ebc6c1930917d015892"
+        ],
+        [
+          "0x80e095",
+          "f30f59c8",
+          "MULSS",
+          "",
+          "147053ef23c783be4073d3a0ae2ec71d061eab9cc536cc123d8642cb23e5df47"
+        ],
+        [
+          "0x80e099",
+          "50",
+          "PUSH",
+          "08",
+          "eafcbde4af351bd4f378c4e6bb7ab98170f2104eb9713ec43a53be98fce1cbf2"
+        ],
+        [
+          "0x80e09a",
+          "8d4c2468",
+          "LEA",
+          "",
+          "34f1147da9aa198ace653d5aa201ef42e8ae5c4a15f71a032a5a932881751626"
+        ],
+        [
+          "0x80e09e",
+          "f30f114c246c",
+          "MOVSS",
+          "04",
+          "e7814c7d54fa233678971306f009d72508c19e9f59ee9e58aef18d79acc332b2"
+        ],
+        [
+          "0x80e0a4",
+          "f30f104c2424",
+          "MOVSS",
+          "04",
+          "2cdc86eadf7a1b7b552a3ee262beeb857c350e9ad508e2a07474c0ed33a3de0e"
+        ],
+        [
+          "0x80e0aa",
+          "51",
+          "PUSH",
+          "08",
+          "ffa09a27d6685101bfd7a95c3364b72f68c0dc1600e4ee9b4c55635a6c31ecf2"
+        ],
+        [
+          "0x80e0ab",
+          "8d542460",
+          "LEA",
+          "",
+          "7d14eb715201424bf0556509257c7bd59521f1b55eacf973eb071f1ee27db970"
+        ],
+        [
+          "0x80e0af",
+          "f30f59c8",
+          "MULSS",
+          "",
+          "619c3759938c4048b9332f68752f9dd921cf4f6d8ae61f629077a31d552870dd"
+        ],
+        [
+          "0x80e0b3",
+          "52",
+          "PUSH",
+          "08",
+          "10d9bad85301a8acdbf6360897d0836cdba8f43e6c8c552897b1aad3089552df"
+        ],
+        [
+          "0x80e0b4",
+          "f30f114c2478",
+          "MOVSS",
+          "04",
+          "84925f88a215d66851722c38b5b683d50e1b987f1dd1d92e61557545def363ff"
+        ],
+        [
+          "0x80e0ba",
+          "e8178ce8ff",
+          "CALL",
+          "08",
+          "5169e628895be64d3c6b38c5ae21604a5ed8a4b8cb5f82e6c581930aaa09bd5b"
+        ],
+        [
+          "0x80e0bf",
+          "f30f108424a0000000",
+          "MOVSS",
+          "04",
+          "554175ca3ab28c43ca301816e450aad36e1ef447722ec4d9f27be01e30e8317e"
+        ]
+      ],
+      "holds": [],
+      "offsets": [
+        "0x64",
+        "0x70",
+        "0x7c"
+      ],
+      "local": [
+        "0x18",
+        "0xcc"
+      ],
+      "prefix": "558bec83e4f081ecb400000053568bf1f30f104e08f30f1046100f2fc8f30f104d0c57",
+      "owner": "0x80dec0",
+      "first_use": {
+        "cut": "0x80e14b",
+        "contacts": {
+          "2": [
+            "0x80e0bf",
+            "LOAD",
+            "0xac",
+            4
+          ],
+          "0": [
+            "0x80e0c8",
+            "LOAD",
+            "0x64",
+            4
+          ]
+        }
+      },
+      "continuation": {
+        "states": 26,
+        "eax": [
+          "overwrite 0x80e123"
+        ],
+        "ends": [
+          "stop 0x80e14b eax=0"
+        ],
+        "hazards": [],
+        "calls": []
+      },
+      "owner_words": [
+        [
+          "0x11d505",
+          "0x80e281"
+        ],
+        [
+          "0x1a26fb",
+          "0x80e181"
+        ],
+        [
+          "0x58e564",
+          "0x80dec0"
+        ]
+      ],
+      "incoming": [
+        "rel8 0x80e110->0x80e098",
+        "rel8 0x80e0b9->0x80e0a3",
+        "rel8 0x80e046->0x80e0b2",
+        "own return 0x80e0bf"
+      ],
+      "scope_holds": [
+        "owner or owner-interior absolute file reference"
+      ]
+    },
+    "0x80e14b": {
+      "first": "0x80e123",
+      "pushes": [
+        "0x80e144",
+        "0x80e13b",
+        "0x80e12b"
+      ],
+      "origins": {
+        "0": [
+          "0x58",
+          "0x80e13c"
+        ],
+        "1": [
+          "0x4c",
+          "0x80e12c"
+        ],
+        "2": [
+          "0x7c",
+          "0x80e123"
+        ]
+      },
+      "interleaved": [
+        [
+          "0x80e145",
+          "0x54"
+        ],
+        [
+          "0x80e130",
+          "0x50"
+        ]
+      ],
+      "packet": [
+        [
+          "0x80e123",
+          "8d442470",
+          "LEA",
+          "",
+          "e62531c06fc9cd5104fcf86021ff5626e5d5bd945d2adcc0a55459763b53e811"
+        ],
+        [
+          "0x80e127",
+          "f30f59c8",
+          "MULSS",
+          "",
+          "c2301f29bd838af5bdfcec4be402f7610f30977971f0557a9e35ec3959684cb2"
+        ],
+        [
+          "0x80e12b",
+          "50",
+          "PUSH",
+          "08",
+          "05846579348fda6c3606a7cbc7b6ff7193504d19157c51abfa2b2935dc096bac"
+        ],
+        [
+          "0x80e12c",
+          "8d4c2444",
+          "LEA",
+          "",
+          "6d61a116b1c07e167bcc024a108bcebbb98094828945321e1856c355fae7e272"
+        ],
+        [
+          "0x80e130",
+          "f30f114c2448",
+          "MOVSS",
+          "04",
+          "029f7b770f1403799e4ea66c3a52cc1bbab498ed59bae18be7626cf923d224a5"
+        ],
+        [
+          "0x80e136",
+          "f30f104e3c",
+          "MOVSS",
+          "04",
+          "35804a98629a89e45538b7b97f54c66a3aaf62b197ed9acdbcf156494035029c"
+        ],
+        [
+          "0x80e13b",
+          "51",
+          "PUSH",
+          "08",
+          "95e083439007f8524d780e329988b92b03ce980b23f3f6b97cc1df1451ed18ed"
+        ],
+        [
+          "0x80e13c",
+          "8d542454",
+          "LEA",
+          "",
+          "240100eb79cf532d4da8b294bff950c5aace287eef09195a11d84ab53a67cea9"
+        ],
+        [
+          "0x80e140",
+          "f30f59c8",
+          "MULSS",
+          "",
+          "7cc49a5eaf9b5efa92ecc3566a6f94758ed27f7120d718808e43b06bddf7c277"
+        ],
+        [
+          "0x80e144",
+          "52",
+          "PUSH",
+          "08",
+          "0922a9df2602b2e2b335bc6df391961bae821e375b2957f8f1abd4b616671960"
+        ],
+        [
+          "0x80e145",
+          "f30f114c2454",
+          "MOVSS",
+          "04",
+          "294c6f5c329131eb5550a61514e2ab85c7b8662e75a626acf76f78ab65d09bed"
+        ],
+        [
+          "0x80e14b",
+          "e8868be8ff",
+          "CALL",
+          "08",
+          "5f9be6b8ed2e94278c3d7e1a534db6070681562ce7ae1440b97651cf125148aa"
+        ],
+        [
+          "0x80e150",
+          "f30f108c24a0000000",
+          "MOVSS",
+          "04",
+          "11fd1ec1b05ad30833997ba70dfe6cd72066232adeca756c9f556a8f53103dcc"
+        ]
+      ],
+      "holds": [],
+      "offsets": [
+        "0x58",
+        "0x4c",
+        "0x7c"
+      ],
+      "local": [
+        "0x18",
+        "0xcc"
+      ],
+      "prefix": "558bec83e4f081ecb400000053568bf1f30f104e08f30f1046100f2fc8f30f104d0c57",
+      "owner": "0x80dec0",
+      "first_use": {
+        "cut": "0x80e1cc",
+        "contacts": {
+          "2": [
+            "0x80e150",
+            "LOAD",
+            "0xac",
+            4
+          ],
+          "0": [
+            "0x80e159",
+            "LOAD",
+            "0x58",
+            4
+          ]
+        }
+      },
+      "continuation": {
+        "states": 23,
+        "eax": [
+          "overwrite 0x80e1a0"
+        ],
+        "ends": [
+          "stop 0x80e1cc eax=0"
+        ],
+        "hazards": [],
+        "calls": []
+      },
+      "owner_words": [
+        [
+          "0x11d505",
+          "0x80e281"
+        ],
+        [
+          "0x1a26fb",
+          "0x80e181"
+        ],
+        [
+          "0x58e564",
+          "0x80dec0"
+        ]
+      ],
+      "incoming": [
+        "own return 0x80e150"
+      ],
+      "scope_holds": [
+        "owner or owner-interior absolute file reference"
+      ]
+    },
+    "0x80e245": {
+      "first": "0x80e230",
+      "pushes": [
+        "0x80e244",
+        "0x80e241",
+        "0x80e238"
+      ],
+      "origins": {
+        "0": [
+          "0x3c",
+          "0x80e239"
+        ],
+        "1": [
+          "0x3c",
+          "0x80e239"
+        ],
+        "2": [
+          "0x7c",
+          "0x80e230"
+        ]
+      },
+      "interleaved": [
+        [
+          "0x80e23d",
+          "0x44"
+        ],
+        [
+          "0x80e234",
+          "0x40"
+        ]
+      ],
+      "packet": [
+        [
+          "0x80e230",
+          "8d4c2470",
+          "LEA",
+          "",
+          "8c08eb42cfd3251acbcec6d4d3a7a33e0e6663d41f7b49d7e3931748cc7e25f2"
+        ],
+        [
+          "0x80e234",
+          "89542434",
+          "MOV",
+          "04",
+          "0250baf006ed61bc2185763e6ee4aedf9b7f31c3b554ed12ef6b4125bab482f4"
+        ],
+        [
+          "0x80e238",
+          "51",
+          "PUSH",
+          "08",
+          "f9899c3dea18e3fe87c113479cdbf84cbf2718d54b47e0298017cb633556f910"
+        ],
+        [
+          "0x80e239",
+          "8d542434",
+          "LEA",
+          "",
+          "86ae0340b8394ea6c3a9561da15eb46483c94b63846381bcbdae375f0b44ac73"
+        ],
+        [
+          "0x80e23d",
+          "8944243c",
+          "MOV",
+          "04",
+          "65fb567905261814a4943fc236cfd287e6e49542d2f0b9c2dc723e92415a4cf0"
+        ],
+        [
+          "0x80e241",
+          "52",
+          "PUSH",
+          "08",
+          "eab9225ff5ca7cfdab097efe74688a0825748a83a5e85bb104d6c35f18684b1f"
+        ],
+        [
+          "0x80e242",
+          "8bc2",
+          "MOV",
+          "",
+          "5721a02a83c2e2520759274a5bb6f138a3a85d12ff6ed6dd88746c766e5da3ab"
+        ],
+        [
+          "0x80e244",
+          "50",
+          "PUSH",
+          "08",
+          "bac2402114ae305dc9e82df31b6f99313032fd09c71d653bd004173004c613cf"
+        ],
+        [
+          "0x80e245",
+          "e88c8ae8ff",
+          "CALL",
+          "08",
+          "f280db396e6e812fc8672ca9594127b3ebc176c65bd321a3c078b1800d9fee8f"
+        ],
+        [
+          "0x80e24a",
+          "8d4c2430",
+          "LEA",
+          "",
+          "3ec77c437c4e7f618586e5dbc7b2adc759966d966faa9fa009a882f027797412"
+        ]
+      ],
+      "holds": [],
+      "offsets": [
+        "0x3c",
+        "0x3c",
+        "0x7c"
+      ],
+      "local": [
+        "0x18",
+        "0xcc"
+      ],
+      "prefix": "558bec83e4f081ecb400000053568bf1f30f104e08f30f1046100f2fc8f30f104d0c57",
+      "owner": "0x80dec0",
+      "first_use": {
+        "cut": "0x80e251",
+        "contacts": {
+          "0": [
+            "0x80e24a",
+            "LEA",
+            "0x3c",
+            12
+          ],
+          "1": [
+            "0x80e24a",
+            "LEA",
+            "0x3c",
+            12
+          ]
+        }
+      },
+      "continuation": {
+        "states": 239,
+        "eax": [
+          "overwrite 0x7daf60"
+        ],
+        "ends": [
+          "no published parent 0x80e278 eax=0",
+          "service 0x80e052 eax=0"
+        ],
+        "hazards": [],
+        "calls": [
+          [
+            "0x80cb4b",
+            "0x80c690",
+            "0x80cb50"
+          ],
+          [
+            "0x80e030",
+            "0x80cae0",
+            "0x80e035"
+          ],
+          [
+            "0x80e251",
+            "0x7daf60",
+            "0x80e256"
+          ],
+          [
+            "0x80e26d",
+            "0x80cc80",
+            "0x80e272"
+          ]
+        ]
+      },
+      "owner_words": [
+        [
+          "0x11d505",
+          "0x80e281"
+        ],
+        [
+          "0x1a26fb",
+          "0x80e181"
+        ],
+        [
+          "0x58e564",
+          "0x80dec0"
+        ]
+      ],
+      "incoming": [
+        "own return 0x80e24a"
+      ],
+      "scope_holds": [
+        "owner or owner-interior absolute file reference",
+        "opaque service or unanchored return"
+      ]
+    },
+    "0x824ec0": {
+      "first": "0x824eb2",
+      "pushes": [
+        "0x824ebf",
+        "0x824eba",
+        "0x824eb9"
+      ],
+      "origins": {
+        "0": [
+          "0x24",
+          "0x824ebb"
+        ],
+        "2": [
+          "0xcc",
+          "0x824eb2"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x824eb2",
+          "8d8c24c0000000",
+          "LEA",
+          "",
+          "fe11e964042b45ee8274f6e07533d290a020433dcd14ee3857fa075666a4443b"
+        ],
+        [
+          "0x824eb9",
+          "51",
+          "PUSH",
+          "08",
+          "c40fa7b163a3228bf993abaac768d716439bf08dda5aded035a31fc9187745ea"
+        ],
+        [
+          "0x824eba",
+          "56",
+          "PUSH",
+          "08",
+          "0069073977a2eef92d677cde8d96ab445912fe855162f7902fdd51d2d2c93686"
+        ],
+        [
+          "0x824ebb",
+          "8d542420",
+          "LEA",
+          "",
+          "cddd04fa6deea28edec6a440fb196a8bdb50b9c2728bf5ed9e945d6a67c90382"
+        ],
+        [
+          "0x824ebf",
+          "52",
+          "PUSH",
+          "08",
+          "17e49d0e6e55ceb6df03138e9bba0ff87041870c03b501ae5deb961132b3faeb"
+        ],
+        [
+          "0x824ec0",
+          "e8111ee7ff",
+          "CALL",
+          "08",
+          "8df5971c02e7189e41cab72a45801e100cd7bf86cc344adad0e551aca3410ee1"
+        ],
+        [
+          "0x824ec5",
+          "8b442418",
+          "MOV",
+          "04",
+          "e8dfadac4a6974aac050a8d29370fe761bb112742ef844124a067e00d747a244"
+        ]
+      ],
+      "holds": [
+        "cut stop 0x824ead pending [6]"
+      ],
+      "owner": "0x824900"
+    },
+    "0x824f72": {
+      "first": "0x824f64",
+      "pushes": [
+        "0x824f71",
+        "0x824f6c",
+        "0x824f6b"
+      ],
+      "origins": {
+        "0": [
+          "0x24",
+          "0x824f6d"
+        ],
+        "2": [
+          "0xcc",
+          "0x824f64"
+        ]
+      },
+      "interleaved": [],
+      "packet": [
+        [
+          "0x824f64",
+          "8d8424c0000000",
+          "LEA",
+          "",
+          "ca08a00381f1fe850ccc2d7648d448ce6ba4cafe70ad39dd1feec87b5e2743c9"
+        ],
+        [
+          "0x824f6b",
+          "50",
+          "PUSH",
+          "08",
+          "c2357ac05b151e19dae427d9f115c830005444d8638ef0c153a4501912bc7ab2"
+        ],
+        [
+          "0x824f6c",
+          "56",
+          "PUSH",
+          "08",
+          "34ef802c5b0fa265cde55880ca16d5dc4b94f32348bac1601c1bedfcb6862829"
+        ],
+        [
+          "0x824f6d",
+          "8d4c2420",
+          "LEA",
+          "",
+          "8ea52d8772b305894173b366a798e1ce6b00ddbe6a62048b295da160b440b298"
+        ],
+        [
+          "0x824f71",
+          "51",
+          "PUSH",
+          "08",
+          "a73411c18561f375d862bd38a4f856f49c3d9883ea98d15cf680a4d956b71920"
+        ],
+        [
+          "0x824f72",
+          "e85f1de7ff",
+          "CALL",
+          "08",
+          "bf5c2bbffab4e297169cc330b092ac002ca1f084d45469c2b0e4189781c86130"
+        ],
+        [
+          "0x824f77",
+          "8b542418",
+          "MOV",
+          "04",
+          "2242643709a047411b99c425e7ba9e40ba0887f72ee1667437eac8c695dff5d0"
+        ]
+      ],
+      "holds": [
+        "cut stop 0x824f5f pending [6]"
+      ],
+      "owner": "0x824900"
+    }
+  }
+}

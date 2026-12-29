@@ -1,0 +1,63 @@
+--- a/tools/lift/whole/scalar_shape.py
++++ b/tools/lift/whole/scalar_shape.py
+@@ -1,4 +1,4 @@
+-"""Lower legacy x86 ADDSS/SUBSS/MULSS only after checking bytes and all W6 P-Code."""
++"""Lower legacy x86 ADDSS/SUBSS/MULSS/DIVSS only after checking bytes and all W6 P-Code."""
+ from dataclasses import dataclass
+ 
+ import x87_shapes as ir
+@@ -8,7 +8,8 @@
+ 
+ _OPS = {'ADDSS': (0x58, 'FLOAT_ADD', 'add'),
+         'SUBSS': (0x5c, 'FLOAT_SUB', 'sub'),
+-        'MULSS': (0x59, 'FLOAT_MULT', 'mul')}
++        'MULSS': (0x59, 'FLOAT_MULT', 'mul'),
++        'DIVSS': (0x5e, 'FLOAT_DIV', 'div')}
+ FORMS = frozenset(_OPS)
+ 
+ 
+--- a/tests/test_scalar_shape.py
++++ b/tests/test_scalar_shape.py
+@@ -40,7 +40,8 @@
+     def test_legacy_two_operand_order_and_aliases(self):
+         for form, byte, code, op in [('ADDSS', 0x58, 'FLOAT_ADD', 'add'),
+                                      ('SUBSS', 0x5c, 'FLOAT_SUB', 'sub'),
+-                                     ('MULSS', 0x59, 'FLOAT_MULT', 'mul')]:
++                                     ('MULSS', 0x59, 'FLOAT_MULT', 'mul'),
++                                     ('DIVSS', 0x5e, 'FLOAT_DIV', 'div')]:
+             for dst in range(8):
+                 for src in range(8):
+                     data = bytes((0xf3, 0x0f, byte, 0xc0 | dst << 3 | src))
+@@ -51,6 +52,32 @@
+                         with self.assertRaises(Refuse):
+                             decode(data, ops, form=form)
+ 
++    def test_divss_single_low_lane_divisor(self):
++        data = bytes.fromhex('f30f5e7495e0')
++        ops = [*OPS[:-1], arithmetic(6, LOAD, 'FLOAT_DIV')]
++        self.assertEqual(decode(data, ops, b'\4', 'DIVSS'),
++                         scalar.Scalar('div', 6, Address(20, 8, 4, 0xffffffe0)))
++        absolute = bytes.fromhex('f30f5e3534120000')
++        direct = [arithmetic(6, ['ram', 0x1234, 4], 'FLOAT_DIV')]
++        self.assertEqual(decode(absolute, direct, form='DIVSS'),
++                         scalar.Scalar('div', 6, Address(None, None, 1, 0x1234)))
++        with self.assertRaises(Refuse):
++            decode(absolute, direct, b'\4', 'DIVSS')
++        with self.assertRaises(Refuse):
++            decode(absolute, [arithmetic(6, ['ram', 0x1235, 4], 'FLOAT_DIV')], form='DIVSS')
++        for side in (b'', b'\10', b'\4\4'):
++            with self.assertRaises(Refuse):
++                decode(data, ops, side, 'DIVSS')
++        for bad in (OPS, [*ops[:-1], ['FLOAT_DIV', xmm(6), [LOAD, xmm(6)]]],
++                    [*ops[:-1], ['FLOAT_DIV', xmm(6), [xmm(7), LOAD]]],
++                    [*ops, ['COPY', ['register', 0x1384, 4], [['const', 0, 4]]]]):
++            with self.assertRaises(Refuse):
++                decode(data, bad, b'\4', 'DIVSS')
++        # Same ModRM/SIB and displacement do not make SUBSS, packed, double or VEX forms DIVSS.
++        for prefix in ('f30f5c', '0f5e', '660f5e', 'f20f5e', 'c5ca5e', '64f30f5e'):
++            with self.assertRaises(Refuse):
++                decode(bytes.fromhex(prefix) + data[3:], ops, b'\4', 'DIVSS')
++
+     def test_checked_m32_and_signed_addressing(self):
+         self.assertEqual(decode(SIB, OPS, b'\4'), scalar.Scalar('sub', 6, Address(20, 8, 4, 0xffffffe0)))
+         simple = [['LOAD', LOAD, [SEL, ['register', 20, 4]]], arithmetic(6, LOAD)]

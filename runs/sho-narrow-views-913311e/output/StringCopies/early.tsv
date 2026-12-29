@@ -1,0 +1,281 @@
+pc	owner	bytes	op	kind	target	reason	direct_import
+0x694d97	0x694ce9	68d0688a00	PUSH	native			
+0x694d9c	0x694ce9	68484a8a00	PUSH	native			
+0x694da1	0x694ce9	e888090000	CALL	stop	0x69572e	offline:crt.constructor_dispatch	
+0x69572e	0x69572e	ff2538458a00	JMP	stop		indirect-or-local-branch	MSVCR80.dll!_initterm
+0x694c9e	0x694c9e	6822566900	PUSH	native			
+0x694ca3	0x694c9e	e8e4ffffff	CALL	call	0x694c8c		
+0x694c8c	0x694c8c	ff742404	PUSH	native			
+0x694c90	0x694c8c	e858ffffff	CALL	call	0x694bed		
+0x694c95	0x694c8c	f7d8	NEG	native			
+0x694c97	0x694c8c	1bc0	SBB	native			
+0x694c99	0x694c8c	f7d8	NEG	native			
+0x694c9b	0x694c8c	59	POP	native			
+0x694c9c	0x694c8c	48	DEC	native			
+0x694c9d	0x694c8c	c3	RET	ret			
+0x694bed	0x694bed	6a14	PUSH	native			
+0x694bef	0x694bed	6858f09e00	PUSH	native			
+0x694bf4	0x694bed	e883090000	CALL	call	0x69557c		
+0x694bf9	0x694bed	ff35204ba700	PUSH	native			
+0x694bff	0x694bed	8b3564458a00	MOV	stop		import-value:MSVCR80.dll!_decode_pointer	
+0x401540	0x4014b0	8b3550488a00	MOV	stop		import-value:USER32.dll!GetSystemMetrics	
+0x4015b4	0x4014b0	ffd7	CALL	stop		not-near-direct-call	
+0x4015b6	0x4014b0	85c0	TEST	native			
+0x4015b8	0x4014b0	742c	JZ	branch	0x4015e6		
+0x4015ba	0x4014b0	8d9b00000000	LEA	native			
+0x4015c0	0x4014b0	8d4590	LEA	native			
+0x4015c3	0x4014b0	50	PUSH	native			
+0x4015c4	0x4014b0	ff15b4488a00	CALL	stop		import:USER32.dll!TranslateMessage	USER32.dll!TranslateMessage
+0x4015ca	0x4014b0	8d4d90	LEA	native			
+0x4015cd	0x4014b0	51	PUSH	native			
+0x4015ce	0x4014b0	ff15b8488a00	CALL	stop		import:USER32.dll!DispatchMessageA	USER32.dll!DispatchMessageA
+0x4015d4	0x4014b0	6a01	PUSH	native			
+0x4015d6	0x4014b0	6a00	PUSH	native			
+0x4015d8	0x4014b0	6a00	PUSH	native			
+0x4015da	0x4014b0	6a00	PUSH	native			
+0x4015dc	0x4014b0	8d5590	LEA	native			
+0x4015df	0x4014b0	52	PUSH	native			
+0x4015e0	0x4014b0	ffd7	CALL	stop		not-near-direct-call	
+0x4015e2	0x4014b0	85c0	TEST	native			
+0x4015e4	0x4014b0	75da	JNZ	branch	0x4015c0		
+0x4015e6	0x4014b0	6a01	PUSH	native			
+0x4015e8	0x4014b0	ff15d8488a00	CALL	service			WINMM.dll!timeBeginPeriod
+0x4015ee	0x4014b0	68d43ea500	PUSH	native			
+0x4015f3	0x4014b0	8d8d58faffff	LEA	native			
+0x4015f9	0x4014b0	c745fc00000000	MOV	native			
+0x401600	0x4014b0	e80b9d0200	CALL	call	0x42b310		
+0x42b310	0x42b310	6aff	PUSH	native			
+0x42b312	0x42b310	6851108300	PUSH	native			
+0x42b317	0x42b310	64a100000000	MOV	native			
+0x42b31d	0x42b310	50	PUSH	native			
+0x42b31e	0x42b310	83ec44	SUB	native			
+0x42b321	0x42b310	53	PUSH	native			
+0x42b322	0x42b310	55	PUSH	native			
+0x42b323	0x42b310	56	PUSH	native			
+0x42b324	0x42b310	57	PUSH	native			
+0x42b325	0x42b310	a18841a100	MOV	native			
+0x42b32a	0x42b310	33c4	XOR	native			
+0x42b32c	0x42b310	50	PUSH	native			
+0x42b32d	0x42b310	8d442458	LEA	native			
+0x42b331	0x42b310	64a300000000	MOV	native			
+0x42b337	0x42b310	8bf1	MOV	native			
+0x42b339	0x42b310	89742420	MOV	native			
+0x42b33d	0x42b310	d9ee	FLDZ	native			
+0x42b33f	0x42b310	33db	XOR	native			
+0x42b341	0x42b310	d99ef0040000	FSTP	native			
+0x42b347	0x42b310	8dbe1c050000	LEA	native			
+0x42b34d	0x42b310	d9ee	FLDZ	native			
+0x42b34f	0x42b310	8bcf	MOV	native			
+0x42b351	0x42b310	dd9e10050000	FSTP	native			
+0x42b357	0x42b310	c706e4a28a00	MOV	native			
+0x42b35d	0x42b310	d905b8a58a00	FLD	native			
+0x42b363	0x42b310	899ee8040000	MOV	native			
+0x42b369	0x42b310	d99e18050000	FSTP	native			
+0x42b36f	0x42b310	899ef8040000	MOV	native			
+0x42b375	0x42b310	899efc040000	MOV	native			
+0x42b37b	0x42b310	899e00050000	MOV	native			
+0x42b381	0x42b310	899e04050000	MOV	native			
+0x42b387	0x42b310	899e08050000	MOV	native			
+0x42b38d	0x42b310	899e0c050000	MOV	native			
+0x42b393	0x42b310	e8e8673e00	CALL	call	0x811b80		
+0x42b398	0x42b310	894704	MOV	native			
+0x42b39b	0x42b310	c6402d01	MOV	native			
+0x42b39f	0x42b310	8b4704	MOV	native			
+0x42b3a2	0x42b310	894004	MOV	native			
+0x42b3a5	0x42b310	8b4704	MOV	native			
+0x42b3a8	0x42b310	8900	MOV	native			
+0x42b3aa	0x42b310	8b4704	MOV	native			
+0x42b3ad	0x42b310	894008	MOV	native			
+0x42b3b0	0x42b310	895f08	MOV	native			
+0x42b3b3	0x42b310	6a01	PUSH	native			
+0x42b3b5	0x42b310	895c2464	MOV	native			
+0x42b3b9	0x42b310	889e28050000	MOV	native			
+0x42b3bf	0x42b310	899e2c050000	MOV	native			
+0x42b3c5	0x42b310	ff15d8488a00	CALL	service			WINMM.dll!timeBeginPeriod
+0x42b3cb	0x42b310	ff15e0488a00	CALL	service			WINMM.dll!timeGetTime
+0x42b3d1	0x42b310	8986f8040000	MOV	native			
+0x42b3d7	0x42b310	68e4040000	PUSH	native			
+0x42b3dc	0x42b310	8d4604	LEA	native			
+0x42b3df	0x42b310	53	PUSH	native			
+0x42b3e0	0x42b310	899efc040000	MOV	native			
+0x42b3e6	0x42b310	50	PUSH	native			
+0x42b3e7	0x42b310	8935e83fa500	MOV	native			
+0x42b3ed	0x42b310	e82e9c2600	CALL	service	0x695020		
+0x42b3f2	0x42b310	68fc40a500	PUSH	native			
+0x42b3f7	0x42b310	e814793800	CALL	call	0x7b2d10		
+0x42b3fc	0x42b310	83c410	ADD	native			
+0x42b3ff	0x42b310	84c0	TEST	native			
+0x42b401	0x42b310	752a	JNZ	branch	0x42b42d		
+0x7b2d10	0x7b2d10	6aff	PUSH	native			
+0x7b2d12	0x7b2d10	68b9098800	PUSH	native			
+0x7b2d17	0x7b2d10	64a100000000	MOV	native			
+0x7b2d1d	0x7b2d10	50	PUSH	native			
+0x7b2d1e	0x7b2d10	83ec4c	SUB	native			
+0x7b2d21	0x7b2d10	53	PUSH	native			
+0x7b2d22	0x7b2d10	56	PUSH	native			
+0x7b2d23	0x7b2d10	57	PUSH	native			
+0x7b2d24	0x7b2d10	a18841a100	MOV	native			
+0x7b2d29	0x7b2d10	33c4	XOR	native			
+0x7b2d2b	0x7b2d10	50	PUSH	native			
+0x7b2d2c	0x7b2d10	8d44245c	LEA	native			
+0x7b2d30	0x7b2d10	64a300000000	MOV	native			
+0x7b2d36	0x7b2d10	8b74246c	MOV	native			
+0x7b2d3a	0x7b2d10	33db	XOR	native			
+0x7b2d3c	0x7b2d10	53	PUSH	native			
+0x7b2d3d	0x7b2d10	8d44241c	LEA	native			
+0x7b2d41	0x7b2d10	56	PUSH	native			
+0x7b2d42	0x7b2d10	50	PUSH	native			
+0x7b2d43	0x7b2d10	e8d8fcc4ff	CALL	call	0x402a20		
+0x7b2d48	0x7b2d10	83c40c	ADD	native			
+0x7b2d4b	0x7b2d10	395c2418	CMP	native			
+0x7b2d4f	0x7b2d10	895c2464	MOV	native			
+0x7b2d53	0x7b2d10	7515	JNZ	branch	0x7b2d6a		
+0x402a20	0x402a20	6aff	PUSH	native			
+0x402a22	0x402a20	68f9b18200	PUSH	native			
+0x402a27	0x402a20	64a100000000	MOV	native			
+0x402a2d	0x402a20	50	PUSH	native			
+0x402a2e	0x402a20	83ec0c	SUB	native			
+0x402a31	0x402a20	53	PUSH	native			
+0x402a32	0x402a20	56	PUSH	native			
+0x402a33	0x402a20	57	PUSH	native			
+0x402a34	0x402a20	a18841a100	MOV	native			
+0x402a39	0x402a20	33c4	XOR	native			
+0x402a3b	0x402a20	50	PUSH	native			
+0x402a3c	0x402a20	8d44241c	LEA	native			
+0x402a40	0x402a20	64a300000000	MOV	native			
+0x402a46	0x402a20	8b742430	MOV	native			
+0x402a4a	0x402a20	8d442410	LEA	native			
+0x402a4e	0x402a20	56	PUSH	native			
+0x402a4f	0x402a20	50	PUSH	native			
+0x402a50	0x402a20	c744241c00000000	MOV	native			
+0x402a58	0x402a20	e8c3420000	CALL	call	0x406d20		
+0x402a5d	0x402a20	83c408	ADD	native			
+0x406d20	0x406d20	51	PUSH	native			
+0x406d21	0x406d20	8b44240c	MOV	native			
+0x406d25	0x406d20	56	PUSH	native			
+0x406d26	0x406d20	8b74240c	MOV	native			
+0x406d2a	0x406d20	50	PUSH	native			
+0x406d2b	0x406d20	56	PUSH	native			
+0x406d2c	0x406d20	c744240c00000000	MOV	native			
+0x406d34	0x406d20	e857ffffff	CALL	call	0x406c90		
+0x406d39	0x406d20	8bc8	MOV	native			
+0x406d3b	0x406d20	e8a0efffff	CALL	call	0x405ce0		
+0x406d40	0x406d20	8bc6	MOV	native			
+0x406d42	0x406d20	5e	POP	native			
+0x406d43	0x406d20	59	POP	native			
+0x406d44	0x406d20	c3	RET	ret			
+0x406cd0	0x406c90	7538	JNZ	branch	0x406d0a		
+0x406cd2	0x406c90	6a28	PUSH	native			
+0x406cd4	0x406c90	e8ffe22800	CALL	stop	0x694fd8	call-thunk	
+0x405ce0	0x405ce0	6aff	PUSH	native			
+0x405ce2	0x405ce0	6828bb8200	PUSH	native			
+0x405ce7	0x405ce0	64a100000000	MOV	native			
+0x405ced	0x405ce0	50	PUSH	native			
+0x405cee	0x405ce0	51	PUSH	native			
+0x405cef	0x405ce0	53	PUSH	native			
+0x405cf0	0x405ce0	55	PUSH	native			
+0x405cf1	0x405ce0	56	PUSH	native			
+0x405cf2	0x405ce0	57	PUSH	native			
+0x405cf3	0x405ce0	a18841a100	MOV	native			
+0x405cf8	0x405ce0	33c4	XOR	native			
+0x405cfa	0x405ce0	50	PUSH	native			
+0x405cfb	0x405ce0	8d442418	LEA	native			
+0x405cff	0x405ce0	64a300000000	MOV	native			
+0x405d05	0x405ce0	8bf1	MOV	native			
+0x405d07	0x405ce0	33db	XOR	native			
+0x405d09	0x405ce0	895c2414	MOV	native			
+0x405d0d	0x405ce0	8b4620	MOV	native			
+0x405d10	0x405ce0	8d7e20	LEA	native			
+0x405d13	0x405ce0	6aff	PUSH	native			
+0x405d15	0x405ce0	50	PUSH	native			
+0x405d16	0x405ce0	897c241c	MOV	native			
+0x405d1a	0x405ce0	ff15f4408a00	CALL	stop		import:KERNEL32.dll!WaitForSingleObject	KERNEL32.dll!WaitForSingleObject
+0x405d20	0x405ce0	c6470401	MOV	native			
+0x405d24	0x405ce0	8b4c242c	MOV	native			
+0x405d28	0x405ce0	51	PUSH	native			
+0x405d29	0x405ce0	8d542430	LEA	native			
+0x405d2d	0x405ce0	52	PUSH	native			
+0x405d2e	0x405ce0	8d4e08	LEA	native			
+0x405d31	0x405ce0	895c2428	MOV	native			
+0x405d35	0x405ce0	e8a6cc2000	CALL	call	0x6129e0		
+0x405db2	0x405ce0	c20800	RET	ret			
+0x42b4ae	0x42b310	741b	JZ	branch	0x42b4cb		
+0x42b4b0	0x42b310	682041a500	PUSH	native			
+0x42b4b5	0x42b310	b93c42a500	MOV	native			
+0x42b4ba	0x42b310	881ded3fa500	MOV	native			
+0x42b4c0	0x42b310	ff1558438a00	CALL	stop		import:MSVCP80.dll!??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z	MSVCP80.dll!??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z
+0x42b4c6	0x42b310	e982000000	JMP	branch	0x42b54d		
+0x42b4cb	0x42b310	8d4c2424	LEA	native			
+0x42b4cf	0x42b310	e84c6a3800	CALL	call	0x7b1f20		
+0x42b4d4	0x42b310	8b7c2468	MOV	native			
+0x42b4d8	0x42b310	53	PUSH	native			
+0x42b4d9	0x42b310	57	PUSH	native			
+0x42b4da	0x42b310	8d4c242c	LEA	native			
+0x42b4de	0x42b310	c644246803	MOV	native			
+0x42b4e3	0x42b310	e8f86d3800	CALL	call	0x7b22e0		
+0x42b4e8	0x42b310	85c0	TEST	native			
+0x42b4ea	0x42b310	0f85b5010000	JNZ	branch	0x42b6a5		
+0x42b4f0	0x42b310	51	PUSH	native			
+0x42b4f1	0x42b310	8bc4	MOV	native			
+0x42b4f3	0x42b310	8964246c	MOV	native			
+0x42b4f7	0x42b310	50	PUSH	native			
+0x42b4f8	0x42b310	8d4c242c	LEA	native			
+0x42b4fc	0x42b310	e85f6a3800	CALL	call	0x7b1f60		
+0x42b501	0x42b310	c644246404	MOV	native			
+0x42b506	0x42b310	e8552e0400	CALL	call	0x46e360		
+0x42b50b	0x42b310	8bc8	MOV	native			
+0x42b50d	0x42b310	c644246403	MOV	native			
+0x42b512	0x42b310	e8692d0400	CALL	call	0x46e280		
+0x42b517	0x42b310	3ac3	CMP	native			
+0x42b519	0x42b310	0f8486010000	JZ	branch	0x42b6a5		
+0x42b51f	0x42b310	57	PUSH	native			
+0x42b520	0x42b310	b93c42a500	MOV	native			
+0x42b525	0x42b310	c605ed3fa50001	MOV	native			
+0x42b52c	0x42b310	ff1558438a00	CALL	stop		import:MSVCP80.dll!??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z	MSVCP80.dll!??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z
+0x42b532	0x42b310	68d8a48a00	PUSH	native			
+0x42b6a2	0x42b310	c20400	RET	ret			
+0x42b6a5	0x42b310	8bcf	MOV	native			
+0x42b6a7	0x42b310	ff1554438a00	CALL	stop		import:MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ	MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ
+0x42b6ad	0x42b310	50	PUSH	native			
+0x42b6ae	0x42b310	687ca48a00	PUSH	native			
+0x42b6b3	0x42b310	e8d84affff	CALL	call	0x420190		
+0x42b6b8	0x42b310	83c408	ADD	native			
+0x7b22e0	0x7b22e0	6aff	PUSH	native			
+0x7b22e2	0x7b22e0	68f3078800	PUSH	native			
+0x7b22e7	0x7b22e0	64a100000000	MOV	native			
+0x7b22ed	0x7b22e0	50	PUSH	native			
+0x7b22ee	0x7b22e0	53	PUSH	native			
+0x7b22ef	0x7b22e0	55	PUSH	native			
+0x7b22f0	0x7b22e0	56	PUSH	native			
+0x7b22f1	0x7b22e0	57	PUSH	native			
+0x7b22f2	0x7b22e0	a18841a100	MOV	native			
+0x7b22f7	0x7b22e0	33c4	XOR	native			
+0x7b22f9	0x7b22e0	50	PUSH	native			
+0x7b22fa	0x7b22e0	8d442414	LEA	native			
+0x7b22fe	0x7b22e0	64a300000000	MOV	native			
+0x7b2304	0x7b22e0	8bf1	MOV	native			
+0x7b2306	0x7b22e0	8b5c2424	MOV	native			
+0x7b230a	0x7b22e0	8bcb	MOV	native			
+0x7b230c	0x7b22e0	ff1554438a00	CALL	stop		import:MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ	MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ
+0x7b2312	0x7b22e0	50	PUSH	native			
+0x7b2313	0x7b22e0	68dc939800	PUSH	native			
+0x7b2318	0x7b22e0	e863e9d6ff	CALL	call	0x520c80		
+0x7b231d	0x7b22e0	8d7e08	LEA	native			
+0x7b2320	0x7b22e0	33f6	XOR	native			
+0x7b2322	0x7b22e0	83c408	ADD	native			
+0x7b241a	0x7b22e0	c20800	RET	ret			
+0x520c80	0x520c80	c3	RET	ret			
+0x4053c2	0x405370	ff153c438a00	CALL	stop		import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z	MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z
+0x4054a6	0x405370	56	PUSH	native			
+0x4054a7	0x405370	8d4c2428	LEA	native			
+0x4054ab	0x405370	68f43ea500	PUSH	native			
+0x4054b0	0x405370	51	PUSH	native			
+0x4054b1	0x405370	ff1550438a00	CALL	stop		import:MSVCP80.dll!??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z	MSVCP80.dll!??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z
+0x4054b7	0x405370	83c40c	ADD	native			
+0x4054ba	0x405370	50	PUSH	native			
+0x4054bb	0x405370	8bce	MOV	native			
+0x4054bd	0x405370	c644247403	MOV	native			
+0x4054c2	0x405370	ff1558438a00	CALL	stop		import:MSVCP80.dll!??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z	MSVCP80.dll!??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z
+0x4054c8	0x405370	8d4c2424	LEA	native			
+0x4054cc	0x405370	885c2470	MOV	native			
+0x4054d0	0x405370	ff1538438a00	CALL	stop		import:MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ	MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ

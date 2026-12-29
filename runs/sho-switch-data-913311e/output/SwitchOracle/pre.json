@@ -1,0 +1,292 @@
+{
+  "W32_indexed_jmps": 211,
+  "authorized": false,
+  "baseline_catalog": "4043bf3f03948a8d96c15e45e658a9b506e950857ff73c87f7182c445ee25bf1",
+  "baseline_reports": {
+    "constructors.json": "b53997cf80b7612928b744ac7f1d84dad113d666c58d49247df223afcd06e5fd",
+    "constructors.tsv": "6464581b25f65b0f1bc26eb34f8963e7b7b2e4160ac04b43574930c2386d0f16",
+    "startup.json": "4ffe841c5f2b258bc6028404b5172a1c1c3a4927f142f15cde7649188877a7f7"
+  },
+  "baseline_sites": "0ebbd74db5b9326d58977b69ea75f5b1e0f713a5b8e874b1f10477d54951fb9e",
+  "constructor_classes": {
+    "blocked-after-optional": 339,
+    "blocked-alternatives": 0,
+    "blocked-certain": 369,
+    "blocked-unless-error": 155,
+    "closed": 311,
+    "never-returns": 0,
+    "open-path": 127
+  },
+  "constructor_owner_bound": 3574,
+  "constructor_owner_set_sha256": "4428d6dd96a4072baf3080ea33d449fe17c7c0a2e7e472c3c7e449019db40a9c",
+  "constructor_roots": 1301,
+  "denial_cuts": {
+    "0x72a846": {
+      "cmp": "0x72a841",
+      "edges": {
+        "0x72a84d": [
+          "0x72a850"
+        ],
+        "0x72a850": [
+          "0x72a853"
+        ],
+        "0x72a853": [
+          "0x72a857"
+        ],
+        "0x72a857": [
+          "0x72a85c"
+        ],
+        "0x72a85c": [
+          "0x72a891"
+        ],
+        "0x72a85e": [
+          "0x72a861"
+        ],
+        "0x72a861": [
+          "0x72a864"
+        ],
+        "0x72a864": [
+          "0x72a868"
+        ],
+        "0x72a868": [
+          "0x72a86d"
+        ],
+        "0x72a86d": [
+          "0x72a891"
+        ],
+        "0x72a86f": [
+          "0x72a872"
+        ],
+        "0x72a872": [
+          "0x72a874"
+        ],
+        "0x72a874": [
+          "0x72a877"
+        ],
+        "0x72a877": [
+          "0x72a891",
+          "0x72a879"
+        ],
+        "0x72a879": [
+          "0x72a87b"
+        ],
+        "0x72a87b": [
+          "0x72a891"
+        ],
+        "0x72a87d": [
+          "0x72a880"
+        ],
+        "0x72a880": [
+          "0x72a882"
+        ],
+        "0x72a882": [
+          "0x72a885"
+        ],
+        "0x72a885": [
+          "0x72a891",
+          "0x72a887"
+        ],
+        "0x72a887": [
+          "0x72a88a"
+        ],
+        "0x72a88a": [
+          "0x72a891",
+          "0x72a88c"
+        ],
+        "0x72a88c": [
+          "0x72a891"
+        ],
+        "0x72a891": []
+      },
+      "ja": "0x72a844",
+      "owner": "0x72a740",
+      "sites": 24,
+      "slots": [
+        "0x72a86f",
+        "0x72a88c",
+        "0x72a87d",
+        "0x72a84d",
+        "0x72a85e"
+      ],
+      "unchanged_stop": "0x72a891"
+    },
+    "0x72aad2": {
+      "cmp": "0x72aacd",
+      "edges": {
+        "0x72aad9": [
+          "0x72aadc"
+        ],
+        "0x72aadc": [
+          "0x72aadf"
+        ],
+        "0x72aadf": [
+          "0x72aae3"
+        ],
+        "0x72aae3": [
+          "0x72aae8"
+        ],
+        "0x72aae8": [
+          "0x72ab20"
+        ],
+        "0x72aaea": [
+          "0x72aaed"
+        ],
+        "0x72aaed": [
+          "0x72aaf0"
+        ],
+        "0x72aaf0": [
+          "0x72aaf4"
+        ],
+        "0x72aaf4": [
+          "0x72aaf9"
+        ],
+        "0x72aaf9": [
+          "0x72ab20"
+        ],
+        "0x72aafb": [
+          "0x72aafe"
+        ],
+        "0x72aafe": [
+          "0x72ab00"
+        ],
+        "0x72ab00": [
+          "0x72ab04"
+        ],
+        "0x72ab04": [
+          "0x72ab20",
+          "0x72ab06"
+        ],
+        "0x72ab06": [
+          "0x72ab08"
+        ],
+        "0x72ab08": [
+          "0x72ab20"
+        ],
+        "0x72ab0a": [
+          "0x72ab0d"
+        ],
+        "0x72ab0d": [
+          "0x72ab0f"
+        ],
+        "0x72ab0f": [
+          "0x72ab13"
+        ],
+        "0x72ab13": [
+          "0x72ab20",
+          "0x72ab15"
+        ],
+        "0x72ab15": [
+          "0x72ab19"
+        ],
+        "0x72ab19": [
+          "0x72ab20",
+          "0x72ab1b"
+        ],
+        "0x72ab1b": [
+          "0x72ab20"
+        ],
+        "0x72ab20": []
+      },
+      "ja": "0x72aad0",
+      "owner": "0x72a940",
+      "sites": 24,
+      "slots": [
+        "0x72aafb",
+        "0x72ab1b",
+        "0x72ab0a",
+        "0x72aad9",
+        "0x72aaea"
+      ],
+      "unchanged_stop": "0x72ab20"
+    }
+  },
+  "dispatch_gate": {
+    "reason": "offline:crt.constructor_dispatch",
+    "site": "0x694da1"
+  },
+  "distinct_arcs": 10,
+  "expected": {
+    "functions.tsv": "8146ab9263ab45cf8a23b9ca739421bfb389854692410301213fec3731f33212",
+    "gaps.tsv": "2a2a6b047ccc9b3c2fd4cea52257c0690393c09d92de3f1a981b073511b02b87",
+    "services.tsv": "97c550ea44dd7d19e682c2174114e22abff3f7d84d4d04a33786191015b2603a",
+    "sites.tsv": "cbca3958a93c3f7e96fba2196b7460948bf6c2a884543ce404bb86ebc13538fc",
+    "switches.tsv": "f1f6d020467566f24c6891fee0a1233b23cdc22ac243a2029c091ce1a9ba6390",
+    "unlisted.bin": "f13f15fa58ed1a4f5091bd2f3730efa70e12616b1b8baa41fb95ec0d67d1c884"
+  },
+  "first_blocked_slot": {
+    "effect": "import-value:MSVCR80.dll!_decode_pointer",
+    "index": 1,
+    "root": "0x694c9e",
+    "site": "0x694bff"
+  },
+  "indexed_intersection": 0,
+  "mode": "pre",
+  "reports_compared": false,
+  "scope": "static ledger noninterference only; external byte, role and publication proofs required",
+  "slots": 10,
+  "startup_bounds": {
+    "0x4014b0": {
+      "W32_context_states": 290,
+      "W32_stops": 5,
+      "set_sha256": "34d436d7e514288c57e863439d6969cc93a359122107bcfea9ebb7ab9ff3e18f",
+      "upper_bound_sites": 319
+    },
+    "0x426650": {
+      "W32_context_states": 123,
+      "W32_stops": 4,
+      "set_sha256": "c43d8913b5074c6adf564e9c86b7313c9490f33279a4ea3a606b064ee2c0956f",
+      "upper_bound_sites": 130
+    },
+    "0x42acf0": {
+      "W32_context_states": 204,
+      "W32_stops": 4,
+      "set_sha256": "7b122b5443b6e21831999d5aeda8e918677f227ece3447afc082d1b530f51d39",
+      "upper_bound_sites": 289
+    },
+    "0x42b310": {
+      "W32_context_states": 65,
+      "W32_stops": 1,
+      "set_sha256": "8f1f9daa969a461708144ed1701c786699219dd1c31f3fe2db24d65b4b0aafc1",
+      "upper_bound_sites": 751
+    },
+    "0x42c040": {
+      "W32_context_states": 82,
+      "W32_stops": 2,
+      "set_sha256": "ea7404ff858b1bea82214c916ce915668e3d65a0f347cc782b550d05228b7eb0",
+      "upper_bound_sites": 89
+    },
+    "0x42f170": {
+      "W32_context_states": 571,
+      "W32_stops": 7,
+      "set_sha256": "580fa74ff0db1ae542d178f46a7aaba85c5d032b9a2f1408c489c75f1a82a211",
+      "upper_bound_sites": 3551
+    },
+    "0x42f830": {
+      "W32_context_states": 79,
+      "W32_stops": 3,
+      "set_sha256": "4064c20a4a1d3d5686d97095f5ba08c99cc5f55acc270561298b8b2498e291e5",
+      "upper_bound_sites": 1259
+    },
+    "0x47eb70": {
+      "W32_context_states": 21,
+      "W32_stops": 1,
+      "set_sha256": "8351b8ff045bef354f267d39c62fe7876ac72d7994cc6e240e58c8f2d08f758e",
+      "upper_bound_sites": 21
+    },
+    "0x694ce9": {
+      "W32_context_states": 594,
+      "W32_stops": 12,
+      "set_sha256": "cfec0543862ebd2c402153b556e95f8f1160ebeb152b8190b578bb1903b43edf",
+      "upper_bound_sites": 640
+    },
+    "0x694faa": {
+      "W32_context_states": 648,
+      "W32_stops": 12,
+      "set_sha256": "8a8fdbfc1180a608e4dfbd58757d6be9b2ecc16fa99abab3ebc1ee6bd6df17ce",
+      "upper_bound_sites": 694
+    }
+  },
+  "startup_set_sha256": "0220ca59d84c41e9b41526e4c0b8d6a4cf7d3bf573b6935fc17b429001b7a928",
+  "startup_union_sites": 6013,
+  "switches": 2
+}

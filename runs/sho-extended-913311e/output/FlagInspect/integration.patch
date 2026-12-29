@@ -1,0 +1,28 @@
+--- a/tools/lift/whole/generate.py
++++ b/tools/lift/whole/generate.py
+@@ -31,2 +31,3 @@
+ import compare_shape
++import lahf_shape
+ import import_flow
+@@ -332,2 +333,4 @@
+                 name, args = self.ops.intern(size, form, compare_shape.lower(row, self.image, widths))
++            elif form in lahf_shape.FORMS:
++                name, args = self.ops.intern(size, form, lahf_shape.lower(row, self.image, widths))
+             elif (form in fp_register.FORMS and size == 2 and
+@@ -462,3 +465,3 @@
+                         '#include "carry_ops.hpp"\n'
+-                        '#include "compare_service.hpp"\nnamespace whole {\n'
++                        '#include "compare_service.hpp"\n#include "lahf.hpp"\nnamespace whole {\n'
+                         + ''.join(bodies) + '}\n').encode('ascii')
+@@ -505,3 +508,3 @@
+                boot, x87_shapes, image_headers, repe_cmpsb, rep_string, boot.tls_shape, flag_pair, cpu_view, vfs_descriptor,
+-               module_flow, scalar_shape, fp_register, compare_shape]
++               module_flow, scalar_shape, fp_register, compare_shape, lahf_shape]
+     tools = [Path(__file__), Path(path_scope.__file__), *(Path(m.__file__) for m in modules),
+--- a/tools/lift/CMakeLists.txt
++++ b/tools/lift/CMakeLists.txt
+@@ -29,3 +29,3 @@
+                  InitOrder X87Codec LeadByteAscii InlineCold ImageHeaders FiniteX87 X87Review FrameFidelity
+-                 StartupC CommandGuard TlsShape RuntimeProof InitProof VirtualTime CoreCrt ShadowReview VfsReview
++                 StartupC CommandGuard TlsShape RuntimeProof InitProof VirtualTime CoreCrt ShadowReview VfsReview FlagInspect
+                  FlagPair CpuView PrecisionHost PrecisionHostCall ByteControl FrameIntegration

@@ -1,0 +1,1281 @@
+{
+  "client": "Storm Hawks Sky Race/dev/game/sho.exe",
+  "pe": {
+    "base": "0x400000",
+    "dwords_by_va": {
+      "0x8a5528": "0x891900",
+      "0x8a552c": "0x891920",
+      "0x8a86d4": "0x42f830",
+      "0x8b1b24": "0x48d2d0",
+      "0x8b1c10": "0x490020",
+      "0x8b1c14": "0x490450",
+      "0x8c6500": "0x621bc0",
+      "0x8cabe4": "0x657380",
+      "0xa0e11c": "0x8b1894",
+      "0xa0e120": "0x54",
+      "0xa0e15c": "0x48e770",
+      "0xa0e1dc": "0x8b1878"
+    },
+    "import_columns": [
+      "thunk_va",
+      "iat_va",
+      "dll",
+      "observed_ordinal",
+      "conventional_alias"
+    ],
+    "imports": [
+      [
+        "0x6958ee",
+        "0x8a491c",
+        "WS2_32.dll",
+        23,
+        "socket"
+      ],
+      [
+        "0x6958f4",
+        "0x8a4920",
+        "WS2_32.dll",
+        2,
+        "bind"
+      ],
+      [
+        "0x695900",
+        "0x8a4928",
+        "WS2_32.dll",
+        3,
+        "closesocket"
+      ],
+      [
+        "0x695906",
+        "0x8a492c",
+        "WS2_32.dll",
+        9,
+        "htons"
+      ],
+      [
+        "0x69590c",
+        "0x8a4930",
+        "WS2_32.dll",
+        10,
+        "ioctlsocket"
+      ],
+      [
+        "0x695912",
+        "0x8a4934",
+        "WS2_32.dll",
+        21,
+        "setsockopt"
+      ],
+      [
+        "0x695918",
+        "0x8a4938",
+        "WS2_32.dll",
+        17,
+        "recvfrom"
+      ],
+      [
+        "0x69591e",
+        "0x8a493c",
+        "WS2_32.dll",
+        112,
+        "WSASetLastError"
+      ],
+      [
+        "0x82ad9e",
+        "0x8a4904",
+        "WS2_32.dll",
+        20,
+        "sendto"
+      ],
+      [
+        "0x82adbc",
+        "0x8a48f0",
+        "WS2_32.dll",
+        115,
+        "WSAStartup"
+      ]
+    ],
+    "raw_text_rel32_candidates_by_target_not_all_callers": {
+      "0x48c460": [
+        [
+          "0x48faf7",
+          "call"
+        ]
+      ],
+      "0x48d2d0": [],
+      "0x48f900": [
+        [
+          "0x48fb52",
+          "call"
+        ]
+      ],
+      "0x48f9c0": [
+        [
+          "0x48fc6e",
+          "call"
+        ]
+      ],
+      "0x48fb10": [],
+      "0x48fc40": [],
+      "0x490170": [
+        [
+          "0x490472",
+          "call"
+        ]
+      ],
+      "0x490450": []
+    },
+    "selected_strings_by_va": {
+      "0x8ab088": "ScriptApp::init: Initially using %d(~%d)KB\n",
+      "0x8ab228": "BigWorld",
+      "0x8abf78": "probe",
+      "0x8ac5c0": "Script::init",
+      "0x8ae2a4": "LoginInterface",
+      "0x8b1878": "ServerDiscovery::Details",
+      "0x8b1894": "ServerDiscovery",
+      "0x8b18a8": "changeNotifier",
+      "0x8b1b30": "ServerDiscovery: Got probe reply from %s but no details found!\n",
+      "0x8b1b70": "ServerDiscovery changeNotifier in probe: ",
+      "0x8b1bec": "Device/ServerDiscovery",
+      "0x8b1c04": ">App",
+      "0x8b1c20": "ServerDiscovery: Could not make endpoint\n",
+      "0x8b1c4c": "searching",
+      "0x8b1c58": "servers",
+      "0x8b1c60": "ServerDiscovery::recv: Unexpected message type %d\n",
+      "0x8b1c94": "ServerDiscovery::recv: Garbage MGM received\n",
+      "0x8b1cc4": "ServerDiscovery changeNotifier: ",
+      "0x8b1ce8": "serverDiscovery",
+      "0x8c6598": "MainLoopTasks::add: Tried to replace existing task %s\n",
+      "0x8cab48": "Script::InitTimeJob (rung %d) constructed after script init time!\n",
+      "0x8cabf0": "Script::runInitTimeJobs called more than once\n",
+      "0x98a680": "Nub::send( %s ): Piggybacked #%u (%d bytes) onto outgoing bundle\n",
+      "0x98b1a8": "LoggerMessageForwarder::findLoggerInterfaces: MGM::sendAndRecv() failed (%s)\n",
+      "0x98b1f8": "message_logger",
+      "0x98b708": "Finding loggers ...\n"
+    },
+    "sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "site_columns": [
+      "preferred_va",
+      "file_offset",
+      "instruction"
+    ],
+    "sites": {
+      "attribute_dispatch_and_gate": [
+        [
+          "0x48e78c",
+          "0x8e78c",
+          "call 0x48e310"
+        ],
+        [
+          "0x48e350",
+          "0x8e350",
+          "mov ecx, 0xa56d20"
+        ],
+        [
+          "0x48e35d",
+          "0x8e35d",
+          "call 0x55a070"
+        ],
+        [
+          "0x48e380",
+          "0x8e380",
+          "mov edx, dword ptr [eax + 0x30]"
+        ],
+        [
+          "0x48e38e",
+          "0x8e38e",
+          "call edx"
+        ],
+        [
+          "0x81a171",
+          "0x41a171",
+          "mov al, byte ptr [ecx + 0x4c]"
+        ],
+        [
+          "0x48fc43",
+          "0x8fc43",
+          "push 0x8b1c4c"
+        ],
+        [
+          "0x48fc59",
+          "0x8fc59",
+          "call 0x656570"
+        ],
+        [
+          "0x48fc63",
+          "0x8fc63",
+          "test esi, esi"
+        ],
+        [
+          "0x48fc65",
+          "0x8fc65",
+          "jne 0x48fc75"
+        ],
+        [
+          "0x48fc6e",
+          "0x8fc6e",
+          "call 0x48f9c0"
+        ],
+        [
+          "0x48f9c7",
+          "0x8f9c7",
+          "cmp byte ptr [esi + 0x4c], al"
+        ],
+        [
+          "0x48f9ca",
+          "0x8f9ca",
+          "je 0x48fafe"
+        ],
+        [
+          "0x48f9d0",
+          "0x8f9d0",
+          "test al, al"
+        ],
+        [
+          "0x48f9d3",
+          "0x8f9d3",
+          "mov byte ptr [esi + 0x4c], al"
+        ],
+        [
+          "0x48f9d6",
+          "0x8f9d6",
+          "jne 0x48fa22"
+        ]
+      ],
+      "construction_inert_default": [
+        [
+          "0x48fb31",
+          "0x8fb31",
+          "push 0x54"
+        ],
+        [
+          "0x48fb4b",
+          "0x8fb4b",
+          "push 0xa0e110"
+        ],
+        [
+          "0x48fb52",
+          "0x8fb52",
+          "call 0x48f900"
+        ],
+        [
+          "0x48fb5b",
+          "0x8fb5b",
+          "add eax, 8"
+        ],
+        [
+          "0x48f92e",
+          "0x8f92e",
+          "xor ebx, ebx"
+        ],
+        [
+          "0x48f93d",
+          "0x8f93d",
+          "mov byte ptr [esi + 4], 1"
+        ],
+        [
+          "0x48f949",
+          "0x8f949",
+          "mov dword ptr [esi], 0x8b1c0c"
+        ],
+        [
+          "0x48f94f",
+          "0x8f94f",
+          "mov dword ptr [esi + 0x10], ebx"
+        ],
+        [
+          "0x48f981",
+          "0x8f981",
+          "mov byte ptr [esi + 0x4c], bl"
+        ],
+        [
+          "0x48f984",
+          "0x8f984",
+          "mov dword ptr [esi + 0x50], ebx"
+        ],
+        [
+          "0x48f988",
+          "0x8f988",
+          "push 0x8b1c04"
+        ],
+        [
+          "0x48f98d",
+          "0x8f98d",
+          "push 0x8b1bec"
+        ],
+        [
+          "0x48f998",
+          "0x8f998",
+          "call 0x6233b0"
+        ],
+        [
+          "0x48f99e",
+          "0x8f99e",
+          "call 0x623e00"
+        ],
+        [
+          "0x623fb5",
+          "0x223fb5",
+          "push 0x8c6598"
+        ]
+      ],
+      "crt_and_property_map": [
+        [
+          "0x694d97",
+          "0x294d97",
+          "push 0x8a68d0"
+        ],
+        [
+          "0x694d9c",
+          "0x294d9c",
+          "push 0x8a4a48"
+        ],
+        [
+          "0x694da1",
+          "0x294da1",
+          "call 0x69572e"
+        ],
+        [
+          "0x69572e",
+          "0x29572e",
+          "jmp dword ptr [0x8a4538]"
+        ],
+        [
+          "0x891900",
+          "0x491900",
+          "mov ecx, 0xa56d20"
+        ],
+        [
+          "0x891905",
+          "0x491905",
+          "call 0x4900f0"
+        ],
+        [
+          "0x490140",
+          "0x90140",
+          "call 0x48fc80"
+        ],
+        [
+          "0x48fcac",
+          "0x8fcac",
+          "mov eax, 0x48cd30"
+        ],
+        [
+          "0x48fcb8",
+          "0x8fcb8",
+          "push 0x8b1c58"
+        ],
+        [
+          "0x48fd1f",
+          "0x8fd1f",
+          "mov eax, 0x48fc40"
+        ],
+        [
+          "0x48fd24",
+          "0x8fd24",
+          "mov edx, 0x81a170"
+        ],
+        [
+          "0x48fd2d",
+          "0x8fd2d",
+          "push 0x8b1c4c"
+        ],
+        [
+          "0x48fd5e",
+          "0x8fd5e",
+          "mov ecx, 0xa56d20"
+        ],
+        [
+          "0x48fd6e",
+          "0x8fd6e",
+          "call 0x48e810"
+        ],
+        [
+          "0x48fd95",
+          "0x8fd95",
+          "mov eax, 0x48c260"
+        ],
+        [
+          "0x48fda3",
+          "0x8fda3",
+          "push 0x8b18a8"
+        ]
+      ],
+      "details_and_probe": [
+        [
+          "0x4902e3",
+          "0x902e3",
+          "push 0xa0e1d0"
+        ],
+        [
+          "0x4902ea",
+          "0x902ea",
+          "call 0x48c1d0"
+        ],
+        [
+          "0x49037c",
+          "0x9037c",
+          "call 0x48d150"
+        ],
+        [
+          "0x48d159",
+          "0x8d159",
+          "mov dword ptr [esi], 0x8b1b20"
+        ],
+        [
+          "0x4903a8",
+          "0x903a8",
+          "call 0x7c4980"
+        ],
+        [
+          "0x4903ad",
+          "0x903ad",
+          "call 0x43efb0"
+        ],
+        [
+          "0x4903c0",
+          "0x903c0",
+          "lea ecx, [eax + 0xf0]"
+        ],
+        [
+          "0x4903c6",
+          "0x903c6",
+          "call 0x7be380"
+        ],
+        [
+          "0x4903d7",
+          "0x903d7",
+          "call 0x490080"
+        ],
+        [
+          "0x7be58b",
+          "0x3be58b",
+          "push 0x98a680"
+        ],
+        [
+          "0x7be792",
+          "0x3be792",
+          "call 0x7bdf80"
+        ],
+        [
+          "0x7be097",
+          "0x3be097",
+          "test esi, esi"
+        ],
+        [
+          "0x7be0ad",
+          "0x3be0ad",
+          "call eax"
+        ],
+        [
+          "0x7be0b3",
+          "0x3be0b3",
+          "call 0x7bc010"
+        ],
+        [
+          "0x7bc066",
+          "0x3bc066",
+          "call 0x7bbc30"
+        ],
+        [
+          "0x7bbc75",
+          "0x3bbc75",
+          "call 0x7b3900"
+        ],
+        [
+          "0x48d5ad",
+          "0x8d5ad",
+          "push 0x8b1b70"
+        ],
+        [
+          "0x48d5b4",
+          "0x8d5b4",
+          "call 0x657140"
+        ],
+        [
+          "0x48d610",
+          "0x8d610",
+          "push 0x8b1b30"
+        ],
+        [
+          "0x49048a",
+          "0x9048a",
+          "cmp eax, edi"
+        ],
+        [
+          "0x49048c",
+          "0x9048c",
+          "jbe 0x4904b8"
+        ],
+        [
+          "0x49048e",
+          "0x9048e",
+          "cmp dword ptr [esi + 0x50], 0"
+        ],
+        [
+          "0x490492",
+          "0x90492",
+          "je 0x4904b8"
+        ],
+        [
+          "0x49049f",
+          "0x9049f",
+          "push 0x8b1cc4"
+        ],
+        [
+          "0x4904b0",
+          "0x904b0",
+          "call 0x41f300"
+        ]
+      ],
+      "different_startup_logger_same_sinks": [
+        [
+          "0x4267b3",
+          "0x267b3",
+          "call 0x43efb0"
+        ],
+        [
+          "0x43efd5",
+          "0x3efd5",
+          "test byte ptr [0xa55934], al"
+        ],
+        [
+          "0x43efdb",
+          "0x3efdb",
+          "jne 0x43f002"
+        ],
+        [
+          "0x43eff0",
+          "0x3eff0",
+          "call 0x43ede0"
+        ],
+        [
+          "0x43ee9a",
+          "0x3ee9a",
+          "call 0x43dfb0"
+        ],
+        [
+          "0x43eea3",
+          "0x3eea3",
+          "call 0x43e020"
+        ],
+        [
+          "0x43ef3c",
+          "0x3ef3c",
+          "call 0x7c2410"
+        ],
+        [
+          "0x7c24f8",
+          "0x3c24f8",
+          "call 0x7c2180"
+        ],
+        [
+          "0x7c2182",
+          "0x3c2182",
+          "push 0x98b708"
+        ],
+        [
+          "0x7c2193",
+          "0x3c2193",
+          "call 0x7c0570"
+        ],
+        [
+          "0x7c05b7",
+          "0x3c05b7",
+          "push 0x98b1f8"
+        ],
+        [
+          "0x7c05ec",
+          "0x3c05ec",
+          "push -1"
+        ],
+        [
+          "0x7c05f8",
+          "0x3c05f8",
+          "call 0x7cbf60"
+        ],
+        [
+          "0x7c0608",
+          "0x3c0608",
+          "push 0x98b1a8"
+        ],
+        [
+          "0x7cbfa5",
+          "0x3cbfa5",
+          "cmp dword ptr [ebp + 0xc], -1"
+        ],
+        [
+          "0x7cbfbb",
+          "0x3cbfbb",
+          "jne 0x7cbfd8"
+        ],
+        [
+          "0x7cbfd3",
+          "0x3cbfd3",
+          "call 0x695912"
+        ],
+        [
+          "0x7cc049",
+          "0x3cc049",
+          "push 0x4e32"
+        ],
+        [
+          "0x7cc052",
+          "0x3cc052",
+          "call 0x695906"
+        ],
+        [
+          "0x7cc05d",
+          "0x3cc05d",
+          "call 0x7cbc90"
+        ],
+        [
+          "0x7cc0de",
+          "0x3cc0de",
+          "call 0x48c840"
+        ]
+      ],
+      "disable_cleanup": [
+        [
+          "0x48f9db",
+          "0x8f9db",
+          "call 0x48f560"
+        ],
+        [
+          "0x48f9e5",
+          "0x8f9e5",
+          "je 0x48fa16"
+        ],
+        [
+          "0x48f9ea",
+          "0x8f9ea",
+          "call 0x695900"
+        ],
+        [
+          "0x48fa17",
+          "0x8fa17",
+          "mov dword ptr [esi + 0x10], 0"
+        ],
+        [
+          "0x490023",
+          "0x90023",
+          "cmp byte ptr [edi + 0x4c], 0"
+        ],
+        [
+          "0x49002d",
+          "0x9002d",
+          "mov byte ptr [edi + 0x4c], 0"
+        ],
+        [
+          "0x490040",
+          "0x90040",
+          "call 0x695900"
+        ],
+        [
+          "0x49006c",
+          "0x9006c",
+          "mov dword ptr [edi + 0x10], 0"
+        ],
+        [
+          "0x48ff34",
+          "0x8ff34",
+          "cmp byte ptr [esi + 0x4c], bl"
+        ],
+        [
+          "0x48ff56",
+          "0x8ff56",
+          "call 0x695900"
+        ],
+        [
+          "0x48ff85",
+          "0x8ff85",
+          "push 0x8b1bec"
+        ],
+        [
+          "0x48ff92",
+          "0x8ff92",
+          "call 0x624130"
+        ]
+      ],
+      "endpoint": [
+        [
+          "0x48fa4f",
+          "0x8fa4f",
+          "push 2"
+        ],
+        [
+          "0x48fa56",
+          "0x8fa56",
+          "call 0x43dfb0"
+        ],
+        [
+          "0x43dfb7",
+          "0x3dfb7",
+          "push 0"
+        ],
+        [
+          "0x43dfb9",
+          "0x3dfb9",
+          "push ebx"
+        ],
+        [
+          "0x43dfba",
+          "0x3dfba",
+          "push 2"
+        ],
+        [
+          "0x43dfbe",
+          "0x3dfbe",
+          "call 0x6958ee"
+        ],
+        [
+          "0x43dfe6",
+          "0x3dfe6",
+          "cmp eax, 0x276d"
+        ],
+        [
+          "0x43dfed",
+          "0x3dfed",
+          "call 0x7bfba0"
+        ],
+        [
+          "0x43dff7",
+          "0x3dff7",
+          "call 0x6958ee"
+        ],
+        [
+          "0x7bfbcd",
+          "0x3bfbcd",
+          "call 0x82adbc"
+        ],
+        [
+          "0x48fa5e",
+          "0x8fa5e",
+          "push ebp"
+        ],
+        [
+          "0x48fa5f",
+          "0x8fa5f",
+          "push ebp"
+        ],
+        [
+          "0x48fa60",
+          "0x8fa60",
+          "call 0x43e020"
+        ],
+        [
+          "0x43e02e",
+          "0x3e02e",
+          "cmp dword ptr [0xa6eca8], 0"
+        ],
+        [
+          "0x43e04b",
+          "0x3e04b",
+          "push 0x7f000001"
+        ],
+        [
+          "0x43e071",
+          "0x3e071",
+          "call 0x6958f4"
+        ],
+        [
+          "0x43e0ad",
+          "0x3e0ad",
+          "call 0x6958f4"
+        ],
+        [
+          "0x48fa6a",
+          "0x8fa6a",
+          "push 1"
+        ],
+        [
+          "0x48fa71",
+          "0x8fa71",
+          "push 0x20"
+        ],
+        [
+          "0x48fa73",
+          "0x8fa73",
+          "push 0xffff"
+        ],
+        [
+          "0x48fa79",
+          "0x8fa79",
+          "mov byte ptr [esp + 0x24], 1"
+        ],
+        [
+          "0x48fa7e",
+          "0x8fa7e",
+          "call 0x695912"
+        ],
+        [
+          "0x48fa8d",
+          "0x8fa8d",
+          "push 0x8004667e"
+        ],
+        [
+          "0x48fa93",
+          "0x8fa93",
+          "mov dword ptr [esp + 0x1c], 1"
+        ],
+        [
+          "0x48fa9b",
+          "0x8fa9b",
+          "call 0x69590c"
+        ],
+        [
+          "0x48faa3",
+          "0x8faa3",
+          "cmp dword ptr [edi], -1"
+        ],
+        [
+          "0x48faa6",
+          "0x8faa6",
+          "jne 0x48faf5"
+        ],
+        [
+          "0x48fadb",
+          "0x8fadb",
+          "push 0x8b1c20"
+        ],
+        [
+          "0x48fae0",
+          "0x8fae0",
+          "mov dword ptr [esi + 0x10], ebp"
+        ],
+        [
+          "0x48fae3",
+          "0x8fae3",
+          "mov byte ptr [esi + 0x4c], 0"
+        ],
+        [
+          "0x48faf7",
+          "0x8faf7",
+          "call 0x48c460"
+        ]
+      ],
+      "initial_broadcast": [
+        [
+          "0x48c4a7",
+          "0x8c4a7",
+          "push 0x8ae2a4"
+        ],
+        [
+          "0x48c4ca",
+          "0x8c4ca",
+          "push -1"
+        ],
+        [
+          "0x48c4cc",
+          "0x8c4cc",
+          "push 0x4e32"
+        ],
+        [
+          "0x48c4d1",
+          "0x8c4d1",
+          "call 0x695906"
+        ],
+        [
+          "0x48c4df",
+          "0x8c4df",
+          "call 0x7cbc90"
+        ],
+        [
+          "0x7cbd46",
+          "0x3cbd46",
+          "mov word ptr [esp + 0x66], dx"
+        ],
+        [
+          "0x7cbd52",
+          "0x3cbd52",
+          "mov dword ptr [esp + 0x68], edx"
+        ],
+        [
+          "0x7cbd61",
+          "0x3cbd61",
+          "mov word ptr [esp + 0x70], 2"
+        ],
+        [
+          "0x7cbd68",
+          "0x3cbd68",
+          "call 0x7b3900"
+        ],
+        [
+          "0x7cbd77",
+          "0x3cbd77",
+          "cmp eax, edx"
+        ],
+        [
+          "0x7b3906",
+          "0x3b3906",
+          "mov eax, dword ptr [esi + 0xc]"
+        ],
+        [
+          "0x7b390b",
+          "0x3b390b",
+          "je 0x7b39a2"
+        ],
+        [
+          "0x7b39b8",
+          "0x3b39b8",
+          "call 0x82ad9e"
+        ]
+      ],
+      "probe_registration": [
+        [
+          "0x8903d6",
+          "0x4903d6",
+          "push 0x8abf78"
+        ],
+        [
+          "0x8903e0",
+          "0x4903e0",
+          "call 0x7c4ff0"
+        ],
+        [
+          "0x8903e5",
+          "0x4903e5",
+          "mov dword ptr [0xa5639c], eax"
+        ],
+        [
+          "0x490399",
+          "0x90399",
+          "mov edx, dword ptr [0xa5639c]"
+        ],
+        [
+          "0x4903a0",
+          "0x903a0",
+          "push edx"
+        ],
+        [
+          "0x4903a8",
+          "0x903a8",
+          "call 0x7c4980"
+        ]
+      ],
+      "script_init_job": [
+        [
+          "0x891920",
+          "0x491920",
+          "push 0x48fb10"
+        ],
+        [
+          "0x891925",
+          "0x491925",
+          "push 0x8b1ce8"
+        ],
+        [
+          "0x89192a",
+          "0x49192a",
+          "push 0x8ab228"
+        ],
+        [
+          "0x89192f",
+          "0x49192f",
+          "mov ecx, 0xa56d74"
+        ],
+        [
+          "0x891934",
+          "0x491934",
+          "call 0x65a6f0"
+        ],
+        [
+          "0x65a6f1",
+          "0x25a6f1",
+          "push 1"
+        ],
+        [
+          "0x65a6f5",
+          "0x25a6f5",
+          "call 0x65a4e0"
+        ],
+        [
+          "0x65a709",
+          "0x25a709",
+          "mov dword ptr [esi], 0x8cabe0"
+        ],
+        [
+          "0x65a712",
+          "0x25a712",
+          "mov dword ptr [esi + 0xc], edx"
+        ],
+        [
+          "0x65a506",
+          "0x25a506",
+          "cmp byte ptr [0xa69a45], 0"
+        ],
+        [
+          "0x65a513",
+          "0x25a513",
+          "je 0x65a551"
+        ],
+        [
+          "0x65a59e",
+          "0x25a59e",
+          "call 0x65a190"
+        ],
+        [
+          "0x65a5a5",
+          "0x25a5a5",
+          "call 0x658e40"
+        ],
+        [
+          "0x42f899",
+          "0x2f899",
+          "push 0x8ab088"
+        ],
+        [
+          "0x42f8a6",
+          "0x2f8a6",
+          "call 0x44cb90"
+        ],
+        [
+          "0x44cbcb",
+          "0x4cbcb",
+          "push 0x8ac5c0"
+        ],
+        [
+          "0x44cc2c",
+          "0x4cc2c",
+          "call 0x65a950"
+        ],
+        [
+          "0x65ab79",
+          "0x25ab79",
+          "call 0x65a770"
+        ],
+        [
+          "0x65a771",
+          "0x25a771",
+          "cmp byte ptr [0xa69a45], 0"
+        ],
+        [
+          "0x65a789",
+          "0x25a789",
+          "mov ecx, dword ptr [0xa69a48]"
+        ],
+        [
+          "0x65a791",
+          "0x25a791",
+          "mov byte ptr [0xa69a45], 1"
+        ],
+        [
+          "0x65a7bc",
+          "0x25a7bc",
+          "mov edx, dword ptr [eax + 4]"
+        ],
+        [
+          "0x65a7bf",
+          "0x25a7bf",
+          "call edx"
+        ],
+        [
+          "0x657383",
+          "0x257383",
+          "mov eax, dword ptr [esi + 0xc]"
+        ],
+        [
+          "0x657387",
+          "0x257387",
+          "call eax"
+        ],
+        [
+          "0x6573b7",
+          "0x2573b7",
+          "call 0x6f63a0"
+        ],
+        [
+          "0x6573c0",
+          "0x2573c0",
+          "call 0x6df800"
+        ]
+      ],
+      "tick_receive": [
+        [
+          "0x4016a4",
+          "0x16a4",
+          "call 0x42acf0"
+        ],
+        [
+          "0x42ae3d",
+          "0x2ae3d",
+          "call 0x6233b0"
+        ],
+        [
+          "0x42ae50",
+          "0x2ae50",
+          "mov eax, dword ptr [edx + 8]"
+        ],
+        [
+          "0x42ae53",
+          "0x2ae53",
+          "call eax"
+        ],
+        [
+          "0x621be1",
+          "0x221be1",
+          "mov eax, dword ptr [edx + 8]"
+        ],
+        [
+          "0x621be8",
+          "0x221be8",
+          "call eax"
+        ],
+        [
+          "0x490453",
+          "0x90453",
+          "cmp byte ptr [esi + 0x4c], 0"
+        ],
+        [
+          "0x490457",
+          "0x90457",
+          "je 0x4904b9"
+        ],
+        [
+          "0x490472",
+          "0x90472",
+          "call 0x490170"
+        ],
+        [
+          "0x490477",
+          "0x90477",
+          "test al, al"
+        ],
+        [
+          "0x490479",
+          "0x90479",
+          "jne 0x490470"
+        ],
+        [
+          "0x4901cd",
+          "0x901cd",
+          "mov ecx, dword ptr [ecx + 0x10]"
+        ],
+        [
+          "0x4901d1",
+          "0x901d1",
+          "call 0x48c840"
+        ],
+        [
+          "0x48c841",
+          "0x8c841",
+          "mov eax, dword ptr [0xa6ecac]"
+        ],
+        [
+          "0x48c848",
+          "0x8c848",
+          "je 0x48c8c9"
+        ],
+        [
+          "0x48c8c9",
+          "0x8c8c9",
+          "cmp dword ptr [0xa6eca4], 0"
+        ],
+        [
+          "0x48c8d0",
+          "0x8c8d0",
+          "je 0x48c8e3"
+        ],
+        [
+          "0x48c8d2",
+          "0x8c8d2",
+          "push 0x2733"
+        ],
+        [
+          "0x48c8d7",
+          "0x8c8d7",
+          "call 0x69591e"
+        ],
+        [
+          "0x48c903",
+          "0x8c903",
+          "call 0x695918"
+        ],
+        [
+          "0x4901d6",
+          "0x901d6",
+          "test eax, eax"
+        ],
+        [
+          "0x4901d8",
+          "0x901d8",
+          "jl 0x4901e7"
+        ],
+        [
+          "0x4901e5",
+          "0x901e5",
+          "jg 0x4901eb"
+        ],
+        [
+          "0x490222",
+          "0x90222",
+          "call 0x48dd50"
+        ],
+        [
+          "0x490236",
+          "0x90236",
+          "push 0x8b1c94"
+        ],
+        [
+          "0x4902a5",
+          "0x902a5",
+          "push 0x8b1c60"
+        ]
+      ],
+      "watcher_peer_check": [
+        [
+          "0x7b3b91",
+          "0x3b3b91",
+          "call 0x7b3900"
+        ],
+        [
+          "0x7b3d30",
+          "0x3b3d30",
+          "call 0x7b3900"
+        ]
+      ]
+    }
+  },
+  "revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+  "script_scan": {
+    "counts_by_root_and_suffix": {
+      "big_res_packed:.pyc": 621,
+      "res:.py": 19,
+      "res:.pyc": 106
+    },
+    "hits_path_first_offset": {
+      "ServerDiscovery": [],
+      "changeNotifier": [],
+      "serverDiscovery": []
+    },
+    "login_controls": [
+      {
+        "first_raw_offset": "0x724",
+        "needle": "connectToBigWorld",
+        "path": "res/entities/client/Bitcasters/mode/Login.pyc"
+      },
+      {
+        "first_raw_offset": "0xcbb",
+        "needle": "connectToBigWorld",
+        "path": "res/entities/client/ConnectionManager.pyc"
+      }
+    ],
+    "method": "Exact raw byte search in tracked .py and .pyc; not execution, dynamic names or proof of caller absence."
+  },
+  "w0_exact_member_rows": {
+    "native-bindings.tsv": [
+      {
+        "candidate_target_va": "0x48fb10",
+        "crt_pointer_va": "0x8a552c",
+        "direct_script_site_count": "0",
+        "ghidra_registrar_call_xref": "1",
+        "ghidra_target_entry": "1",
+        "initializer_va": "0x891920",
+        "member": "serverDiscovery",
+        "module": "BigWorld",
+        "registrar_va": "0x65a6f0"
+      }
+    ],
+    "script-host-sites.tsv": []
+  }
+}

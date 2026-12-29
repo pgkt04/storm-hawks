@@ -1,0 +1,178 @@
+{
+  "band_rows": 60696,
+  "bands": [
+    4194304,
+    4325376,
+    6422528
+  ],
+  "combinations": {
+    "branch_false:row": 4207,
+    "branch_taken:row": 4207,
+    "call:exit": 3339,
+    "call:row": 13,
+    "fallthrough:row": 48009,
+    "indirect_call:dynamic": 2064,
+    "indirect_jump:dynamic": 7,
+    "jump:exit": 14,
+    "jump:row": 905,
+    "resume_if_returned:exit": 232,
+    "resume_if_returned:row": 5184,
+    "return:dynamic": 1036,
+    "trap:trap": 1,
+    "unknown:unknown": 60
+  },
+  "kinds": {
+    "branch_false": 4207,
+    "branch_taken": 4207,
+    "call": 3352,
+    "fallthrough": 48009,
+    "indirect_call": 2064,
+    "indirect_jump": 7,
+    "jump": 919,
+    "resume_if_returned": 5416,
+    "return": 1036,
+    "trap": 1,
+    "unknown": 60
+  },
+  "mismatches": {},
+  "native_reference": 11586,
+  "resolutions": {
+    "dynamic": 3107,
+    "exit": 3585,
+    "row": 62525,
+    "trap": 1,
+    "unknown": 60
+  },
+  "totals": {
+    "bad_entries": 0,
+    "bytes": 180626,
+    "excluded_cross_band": 3,
+    "fragments": 1039,
+    "holes": 0,
+    "regions": 855,
+    "rows": 59655,
+    "unreached": 2200
+  },
+  "unknown_reasons": {
+    "local_pcode_transfer": 1,
+    "nonterminal_transfer": 45,
+    "opaque_userop": 14
+  },
+  "witnesses": {
+    "00401019": [
+      {
+        "kind": "indirect_call",
+        "mnemonic": "CALL",
+        "resolution": "dynamic",
+        "site": 4198425,
+        "target": null
+      },
+      {
+        "kind": "resume_if_returned",
+        "mnemonic": "CALL",
+        "resolution": "row",
+        "site": 4198425,
+        "target": 4198427
+      }
+    ],
+    "0040101d": [
+      {
+        "kind": "branch_taken",
+        "mnemonic": "JZ",
+        "resolution": "row",
+        "site": 4198429,
+        "target": 4198488
+      },
+      {
+        "kind": "branch_false",
+        "mnemonic": "JZ",
+        "resolution": "row",
+        "site": 4198429,
+        "target": 4198431
+      }
+    ],
+    "0040102b": [
+      {
+        "kind": "jump",
+        "mnemonic": "JMP",
+        "resolution": "row",
+        "site": 4198443,
+        "target": 4198448
+      }
+    ],
+    "00401060": [
+      {
+        "kind": "return",
+        "mnemonic": "RET",
+        "resolution": "dynamic",
+        "site": 4198496,
+        "target": null
+      }
+    ],
+    "004010f2": [
+      {
+        "kind": "unknown",
+        "mnemonic": "CMPSB.REPE",
+        "reason": "nonterminal_transfer",
+        "resolution": "unknown",
+        "site": 4198642,
+        "target": null
+      }
+    ],
+    "00401212": [
+      {
+        "kind": "call",
+        "mnemonic": "CALL",
+        "resolution": "exit",
+        "site": 4198930,
+        "target": 6900617
+      },
+      {
+        "kind": "resume_if_returned",
+        "mnemonic": "CALL",
+        "resolution": "row",
+        "site": 4198930,
+        "target": 4198935
+      }
+    ],
+    "00401be8": [
+      {
+        "kind": "indirect_jump",
+        "mnemonic": "JMP",
+        "resolution": "dynamic",
+        "site": 4201448,
+        "target": null
+      }
+    ],
+    "00405621": [
+      {
+        "kind": "unknown",
+        "mnemonic": "CMPXCHG.LOCK",
+        "reason": "opaque_userop",
+        "resolution": "unknown",
+        "site": 4216353,
+        "target": null
+      }
+    ],
+    "00421440": [
+      {
+        "kind": "trap",
+        "mnemonic": "INT3",
+        "reason": "INT3",
+        "resolution": "trap",
+        "site": 4330560,
+        "target": null
+      }
+    ],
+    "0062e115": [
+      {
+        "kind": "unknown",
+        "mnemonic": "BSR",
+        "reason": "local_pcode_transfer",
+        "resolution": "unknown",
+        "site": 6480149,
+        "target": null
+      }
+    ]
+  }
+}

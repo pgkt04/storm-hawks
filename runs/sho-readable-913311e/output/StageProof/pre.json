@@ -1,0 +1,75 @@
+{
+  "checkpoint_images": {
+    "core": 2,
+    "event": 4,
+    "sho": 46
+  },
+  "checkpoints": 52,
+  "cold_frontiers": {
+    "conditional_cold": 1,
+    "structural": 6
+  },
+  "constructor_slots": 1301,
+  "distinct_active": 2988,
+  "first_stop_causes": {
+    "app": {
+      "emitted-stop": 5,
+      "wrong-parent": 2
+    },
+    "config": {
+      "missing-parent": 1
+    },
+    "crt": {
+      "emitted-stop": 7,
+      "policy-unsupported": 1
+    },
+    "devices": {
+      "emitted-stop": 3,
+      "policy-gated": 1
+    },
+    "entities": {
+      "emitted-stop": 1
+    },
+    "frontier": {
+      "emitted-stop": 11,
+      "policy-unsupported": 1
+    },
+    "main_loop": {
+      "emitted-stop": 3,
+      "missing-cpu-feature": 1
+    },
+    "personality": {
+      "emitted-stop": 2
+    },
+    "scripts": {
+      "emitted-stop": 2,
+      "policy-gated": 1
+    },
+    "winmain": {
+      "emitted-stop": 4,
+      "missing-parent": 1
+    }
+  },
+  "native_stages": 9,
+  "occurrences": 6241,
+  "receipt_sha256": "a7885eaf64410ab30ccd426cd507b77924cfcb52fb1fd7860f3563f8e1eb146a",
+  "scope": "source coordinates only; no runtime authority",
+  "unlinked_context": [
+    {
+      "context": "checkpoint/40/updater.server_order/additional/0",
+      "detached": {},
+      "detail": "additional evidence only",
+      "gap": [
+        "0x451fc7",
+        "0x4521e0"
+      ],
+      "image": "sho",
+      "line": null,
+      "role": "context",
+      "site": null,
+      "source": "",
+      "status": "gap",
+      "va": "0x45216b"
+    }
+  ]
+}

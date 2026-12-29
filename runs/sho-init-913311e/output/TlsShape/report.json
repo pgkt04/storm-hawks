@@ -1,0 +1,72 @@
+{
+  "scope": "W4 6/7-byte three-op MOV sites and unknown-thread-field stops, plus absolute MOV load encodings in all W5 recovered.tsv owner ranges; selected W5 windows only; no reachability or dynamic pointer authority",
+  "client_sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "directory": {
+    "directory_va": "0x992e68",
+    "directory_rva": "0x592e68",
+    "directory_bytes": 24,
+    "template_begin": "0xa75000",
+    "template_end_exclusive": "0xa75068",
+    "template_bytes": 104,
+    "template_sha256": "fabb5f2a56f371d6428b06e42b1105718d1d5fc9f99c5836625c54a38b1c6894",
+    "nonzero_offset_values": [
+      [
+        60,
+        1
+      ]
+    ],
+    "tls_section_virtual_bytes": 105,
+    "index_va": "0xa6b0f4",
+    "index_storage": "RW .data virtual tail",
+    "callback_table_va": "0x8a68e8",
+    "first_callback_word": 0,
+    "size_of_zero_fill": 0,
+    "characteristics": 0,
+    "image_size": "0x679000"
+  },
+  "coverage": {
+    "w4_shape_rows": 39679,
+    "w4_shape_bytes": 255819,
+    "w4_excluded_non_tls": [
+      "0x694d15"
+    ],
+    "w5_recovery_entries": 1989,
+    "w5_recovery_ranges": 1994,
+    "w5_recovery_range_bytes": 93385,
+    "selected_bands": 16,
+    "parsed_window_records": 546,
+    "vector_loads": 55,
+    "unique_w5_owner": 49,
+    "adjacent_index_slot_triples": 42,
+    "destination_counts": {
+      "ECX": 37,
+      "EDX": 14,
+      "EAX": 3,
+      "EBP": 1
+    }
+  },
+  "dependent_witnesses": [
+    {
+      "owner": "0x401730",
+      "index_load": "0x401730",
+      "vector_load": "0x401735",
+      "slot_load": "0x40173c",
+      "store": "0x401743",
+      "block_offset": "0x4",
+      "access_bytes": 1,
+      "source": "AL from [ESP+4]"
+    },
+    {
+      "owner": "0x897450",
+      "index_load": "0x897450",
+      "vector_load": "0x897455",
+      "slot_load": "0x89745c",
+      "store": "0x89745f",
+      "block_offset": "0x5c",
+      "access_bytes": 1,
+      "source": "constant 1",
+      "crt_cpp_table_slot": "0x8a5d9c",
+      "crt_cpp_slot_index": 1237
+    }
+  ]
+}

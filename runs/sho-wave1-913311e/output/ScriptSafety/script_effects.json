@@ -1,0 +1,3092 @@
+{
+ "client": {
+  "builtins": [
+   "array",
+   "_ast",
+   "audioop",
+   "binascii",
+   "cmath",
+   "errno",
+   "gc",
+   "imageop",
+   "math",
+   "_md5",
+   "nt",
+   "operator",
+   "rgbimg",
+   "signal",
+   "_sha",
+   "_sha256",
+   "_sha512",
+   "strop",
+   "time",
+   "thread",
+   "cStringIO",
+   "cPickle",
+   "msvcrt",
+   "_locale",
+   "_subprocess",
+   "_codecs",
+   "_weakref",
+   "_hotshot",
+   "_random",
+   "_bisect",
+   "_heapq",
+   "_lsprof",
+   "itertools",
+   "collections",
+   "_symtable",
+   "mmap",
+   "_csv",
+   "_sre",
+   "parser",
+   "_winreg",
+   "_struct",
+   "datetime",
+   "_functools",
+   "xxsubtype",
+   "zipimport",
+   "zlib",
+   "_multibytecodec",
+   "_codecs_cn",
+   "_codecs_hk",
+   "_codecs_iso2022",
+   "_codecs_jp",
+   "_codecs_kr",
+   "_codecs_tw",
+   "marshal",
+   "imp",
+   "__main__",
+   "__builtin__",
+   "sys",
+   "exceptions",
+   "_types"
+  ],
+  "checks": {
+   "gui_factory_script_key": true,
+   "nosite_flag_set_before_init": true,
+   "personality_import_module": true,
+   "personality_import_statement": true,
+   "pickler_binds_cpickle_loads": true,
+   "python_section_equals_branch": true,
+   "python_stream_loads": true,
+   "pythonpath_read": true,
+   "runstring_callers": [
+    "0x4bd85e",
+    "0x4bf7df",
+    "0x63c9ad",
+    "0x6b017d"
+   ],
+   "runstring_modes": true,
+   "search_path_literal": true,
+   "site_import_guard": true,
+   "sys_path_replaced_after_init": true,
+   "warnings_import_inside_init": true
+  },
+  "inittab_end_va": "0xa2ebf8",
+  "inittab_va": "0xa2ea18",
+  "sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd"
+ },
+ "dispatch": {
+  "attach": {
+   "dynamic": [
+    "Avatar:Avatar.transform.finishTransform:314 SKYRIDE_MODES[self.ph_name]",
+    "User:User.setVehicle:92 physics"
+   ],
+   "names": {
+    "Bike": 1,
+    "Biped": 1,
+    "Dummy": 1
+   },
+   "selects": "<name>Physics.<name>Physics"
+  },
+  "attachPolicy": {
+   "dynamic": [],
+   "names": {
+    "Clickable": 5,
+    "Draggable": 1,
+    "Tooltip": 1
+   },
+   "selects": "Bitcasters.GUI.MouseEventHandler.<name>"
+  },
+  "attachPolicyTo": {
+   "dynamic": [
+    "Bitcasters.GUI.Component:ComponentBase.attachPolicy:394 policyName"
+   ],
+   "names": {
+    "Clickable": 1
+   },
+   "selects": "Bitcasters.GUI.MouseEventHandler.<name>"
+  },
+  "attach_child": {
+   "dynamic": [],
+   "names": {
+    "MainMenu": 2,
+    "circle_menu": 1,
+    "rectangle_menu": 1
+   },
+   "selects": "Bitcasters.layers.<name>.Layer"
+  },
+  "changeMode": {
+   "dynamic": [
+    "Bitcasters.mode.Loading:Loading.setProgress.transition:31 self.next"
+   ],
+   "names": {
+    "AccountCreation": 4,
+    "CharCreation": 4,
+    "CharSelection": 3,
+    "Inventory": 1,
+    "Leaderboard": 2,
+    "Loading": 6,
+    "Login": 7,
+    "Prelogin": 1,
+    "RaceMode": 1,
+    "ShopMode": 1,
+    "Trading": 1,
+    "WorldMode": 5
+   },
+   "selects": "Bitcasters.mode.<name>.<name>"
+  },
+  "create": {
+   "dynamic": [
+    "Bitcasters.GUI.Tooltip:Tooltip.__init__:22 self.style",
+    "Bitcasters.layers.Factory:attach_child:370 name",
+    "Bitcasters.layers.Factory:dialog:391 name"
+   ],
+   "names": {
+    "AccountCreation": 1,
+    "CharCreation": 1,
+    "CharSelection": 2,
+    "ChatConsole": 1,
+    "Leaderboard": 1,
+    "Loading": 1,
+    "Login": 1,
+    "PlayerStatus": 2,
+    "Prelogin": 1,
+    "RaceStatus": 1,
+    "branding": 3,
+    "inventory": 3,
+    "leftgui": 1,
+    "shop": 1,
+    "target": 1,
+    "target_npc": 2,
+    "trade": 1
+   },
+   "selects": "Bitcasters.layers.<name>.Layer"
+  },
+  "dialog": {
+   "dynamic": [],
+   "names": {
+    "dialog": 2,
+    "help": 1,
+    "summary": 2,
+    "tos_pp": 1
+   },
+   "selects": "Bitcasters.layers.<name>.Layer"
+  },
+  "do": {
+   "dynamic": [],
+   "names": {
+    "browseShop": 1,
+    "clearGiveGet": 1,
+    "endTrade": 1,
+    "receiveMessage": 1,
+    "select_nothing": 1,
+    "setAccepted": 2,
+    "targetBlur": 1,
+    "targetFocus": 1,
+    "tradeChangedAdd": 1,
+    "tradeChangedRemove": 1,
+    "tradeUpdated": 1,
+    "updateInventory": 3,
+    "updateLeaderboard": 1,
+    "updateRaceCrystals": 1
+   },
+   "selects": "current mode method <name>"
+  },
+  "setVehicle": {
+   "dynamic": [
+    "Avatar:Avatar.enterWorld:106 physics_name"
+   ],
+   "names": {
+    "Bike": 1,
+    "Biped": 4,
+    "Dummy": 4
+   },
+   "selects": "<name>Physics via Physics.attach"
+  },
+  "transmit": {
+   "dynamic": [],
+   "names": {
+    "characterBeginPlay": 1,
+    "create": 1,
+    "createCharacter": 1,
+    "deleteCharacter": 1
+   },
+   "selects": "BigWorld.player().base.<name>"
+  }
+ },
+ "evidence": "static sites; not reachability or observed behaviour",
+ "game_site_counts": {
+  "code": 13,
+  "dynamic_import": 14,
+  "file": 38,
+  "network": 3,
+  "server_rpc": 34
+ },
+ "game_sites": [
+  {
+   "args": [
+    "'SHOConfig.xml'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 22,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "AccountRequester",
+   "offset": 53,
+   "scope": "AccountRequester.succeedCreate",
+   "target": "ResMgr.openSection",
+   "values": [
+    "SHOConfig.xml"
+   ]
+  },
+  {
+   "args": [],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 26,
+   "literal": [],
+   "mentions_isOnline": false,
+   "module": "AccountRequester",
+   "offset": 117,
+   "scope": "AccountRequester.succeedCreate",
+   "target": "ConfigFile.save",
+   "values": []
+  },
+  {
+   "args": [
+    "'player.dat'",
+    "'r'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 37,
+   "literal": [
+    true,
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Avatar",
+   "offset": 205,
+   "scope": "Avatar.enterWorld",
+   "target": "open",
+   "values": [
+    "player.dat",
+    "r"
+   ]
+  },
+  {
+   "args": [
+    "line.strip()",
+    "{'__builtins__': {}}",
+    "{}"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "code",
+   "kwargs": {},
+   "line": 44,
+   "literal": [
+    false,
+    true,
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Avatar",
+   "offset": 294,
+   "scope": "Avatar.enterWorld",
+   "target": "eval",
+   "values": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "args": [],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 310,
+   "literal": [],
+   "mentions_isOnline": false,
+   "module": "Avatar",
+   "offset": 185,
+   "scope": "Avatar.transform",
+   "target": "self.cell.transform",
+   "values": []
+  },
+  {
+   "args": [
+    "'Physics'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "dynamic_import",
+   "kwargs": {},
+   "line": 314,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Avatar",
+   "offset": 15,
+   "scope": "Avatar.transform.finishTransform",
+   "target": "__import__",
+   "values": [
+    "Physics"
+   ]
+  },
+  {
+   "args": [
+    "'Physics'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "dynamic_import",
+   "kwargs": {},
+   "line": 343,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Avatar",
+   "offset": 114,
+   "scope": "Avatar.unlock",
+   "target": "__import__",
+   "values": [
+    "Physics"
+   ]
+  },
+  {
+   "args": [
+    "'Physics'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "dynamic_import",
+   "kwargs": {},
+   "line": 386,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Avatar",
+   "offset": 127,
+   "scope": "PlayerAvatar.enterWorld",
+   "target": "__import__",
+   "values": [
+    "Physics"
+   ]
+  },
+  {
+   "args": [
+    "entityID"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 418,
+   "literal": [
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "Avatar",
+   "offset": 28,
+   "scope": "PlayerAvatar.pollForPositions",
+   "target": "self.base.getPos",
+   "values": [
+    null
+   ]
+  },
+  {
+   "args": [
+    "name"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 467,
+   "literal": [
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "Avatar",
+   "offset": 28,
+   "scope": "PlayerAvatar.addFriendByName",
+   "target": "self.base.addFriend",
+   "values": [
+    null
+   ]
+  },
+  {
+   "args": [],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 470,
+   "literal": [],
+   "mentions_isOnline": false,
+   "module": "Avatar",
+   "offset": 16,
+   "scope": "PlayerAvatar.addFriendByID",
+   "target": "BigWorld.entities[ID].cell.addAdmirer",
+   "values": []
+  },
+  {
+   "args": [
+    "ID"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 490,
+   "literal": [
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "Avatar",
+   "offset": 140,
+   "scope": "PlayerAvatar.removeFriend",
+   "target": "self.base.removeFriend",
+   "values": [
+    null
+   ]
+  },
+  {
+   "args": [
+    "code"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 499,
+   "literal": [
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "Avatar",
+   "offset": 12,
+   "scope": "PlayerAvatar.sendToAllFriends",
+   "target": "self.base.sendToAllFriends",
+   "values": [
+    null
+   ]
+  },
+  {
+   "args": [
+    "targets[0].id",
+    "messageCode"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 509,
+   "literal": [
+    false,
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "Avatar",
+   "offset": 183,
+   "scope": "PlayerAvatar.sendToAnyone",
+   "target": "self.base.sendToStranger",
+   "values": [
+    null,
+    null
+   ]
+  },
+  {
+   "args": [
+    "ID",
+    "messageCode"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 517,
+   "literal": [
+    false,
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "Avatar",
+   "offset": 85,
+   "scope": "PlayerAvatar.sendMessage",
+   "target": "self.base.sendMessage",
+   "values": [
+    null,
+    null
+   ]
+  },
+  {
+   "args": [
+    "self.inventory[inventorySlot]"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 552,
+   "literal": [
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "Avatar",
+   "offset": 35,
+   "scope": "PlayerAvatar.change",
+   "target": "self.base.attemptToWear",
+   "values": [
+    null
+   ]
+  },
+  {
+   "args": [
+    "'trade'",
+    "id"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 556,
+   "literal": [
+    true,
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "Avatar",
+   "offset": 24,
+   "scope": "PlayerAvatar.proposeTrade",
+   "target": "self.cell.proposeActionTo",
+   "values": [
+    "trade",
+    null
+   ]
+  },
+  {
+   "args": [
+    "'entities/client/particles.bpf'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 120,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.CharacterModel",
+   "offset": 36,
+   "scope": "CharacterModel.__init__",
+   "target": "file",
+   "values": [
+    "entities/client/particles.bpf"
+   ]
+  },
+  {
+   "args": [
+    "file('entities/client/particles.bpf').read()"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "code",
+   "kwargs": {},
+   "line": 120,
+   "literal": [
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.CharacterModel",
+   "offset": 45,
+   "scope": "CharacterModel.__init__",
+   "target": "eval",
+   "values": [
+    null
+   ]
+  },
+  {
+   "args": [
+    "('0x%s' % value[((i * 2) + 1):((i * 2) + 3)])"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "code",
+   "kwargs": {},
+   "line": 8,
+   "literal": [
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.CharCreationColours",
+   "offset": 45,
+   "scope": "hex.<genexpr>",
+   "target": "eval",
+   "values": [
+    null
+   ]
+  },
+  {
+   "args": [
+    "'server_id.txt'"
+   ],
+   "at_import": true,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 12,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": true,
+   "module": "Bitcasters.Const",
+   "offset": 45,
+   "scope": "<module>",
+   "target": "file",
+   "values": [
+    "server_id.txt"
+   ]
+  },
+  {
+   "args": [
+    "'traceback'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "dynamic_import",
+   "kwargs": {},
+   "line": 86,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.GUI.Clickable",
+   "offset": 69,
+   "scope": "Clickable.click",
+   "target": "__import__",
+   "values": [
+    "traceback"
+   ]
+  },
+  {
+   "args": [
+    "'gui/common.bsd'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 450,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.GUI.Component",
+   "offset": 12,
+   "scope": "loadSprites",
+   "target": "file",
+   "values": [
+    "gui/common.bsd"
+   ]
+  },
+  {
+   "args": [
+    "hax",
+    "{}",
+    "{}"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "code",
+   "kwargs": {},
+   "line": 452,
+   "literal": [
+    false,
+    true,
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.GUI.Component",
+   "offset": 42,
+   "scope": "loadSprites",
+   "target": "eval",
+   "values": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "args": [
+    "'traceback'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "dynamic_import",
+   "kwargs": {},
+   "line": 76,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.GUI.Draggable",
+   "offset": 186,
+   "scope": "Draggable.doUpdates",
+   "target": "__import__",
+   "values": [
+    "traceback"
+   ]
+  },
+  {
+   "args": [
+    "'Bitcasters.GUI'"
+   ],
+   "at_import": true,
+   "group": "game",
+   "kind": "dynamic_import",
+   "kwargs": {
+    "fromlist": "('*')"
+   },
+   "line": 9,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.layers.Factory",
+   "offset": 81,
+   "scope": "<module>",
+   "target": "__import__",
+   "values": [
+    "Bitcasters.GUI"
+   ]
+  },
+  {
+   "args": [
+    "'traceback'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "dynamic_import",
+   "kwargs": {},
+   "line": 34,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.layers.Factory",
+   "offset": 103,
+   "scope": "_compile._installComponent",
+   "target": "__import__",
+   "values": [
+    "traceback"
+   ]
+  },
+  {
+   "args": [
+    "'Bitcasters.layers'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "dynamic_import",
+   "kwargs": {
+    "fromlist": "(name)"
+   },
+   "line": 346,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.layers.Factory",
+   "offset": 15,
+   "scope": "create",
+   "target": "__import__",
+   "values": [
+    "Bitcasters.layers"
+   ]
+  },
+  {
+   "args": [
+    "CHAR_FILE",
+    "'a'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 35,
+   "literal": [
+    false,
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.CharCreation",
+   "offset": 12,
+   "scope": "_append_character_to_file",
+   "target": "open",
+   "values": [
+    null,
+    "a"
+   ]
+  },
+  {
+   "args": [
+    "CHAR_FILE",
+    "'w'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 18,
+   "literal": [
+    false,
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.CharSelection",
+   "offset": 12,
+   "scope": "_write_offline_characters",
+   "target": "open",
+   "values": [
+    null,
+    "w"
+   ]
+  },
+  {
+   "args": [
+    "CHAR_FILE",
+    "'r'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 32,
+   "literal": [
+    false,
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.CharSelection",
+   "offset": 18,
+   "scope": "_load_offline_characters",
+   "target": "open",
+   "values": [
+    null,
+    "r"
+   ]
+  },
+  {
+   "args": [
+    "ln",
+    "{'__builtins__': {}}",
+    "{}"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "code",
+   "kwargs": {},
+   "line": 40,
+   "literal": [
+    false,
+    true,
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.CharSelection",
+   "offset": 119,
+   "scope": "_load_offline_characters",
+   "target": "eval",
+   "values": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "args": [
+    "self.slot"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 31,
+   "literal": [
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.handlers",
+   "offset": 83,
+   "scope": "crystalhandler.__call__",
+   "target": "p.user.avatar.cell.useCrystal",
+   "values": [
+    null
+   ]
+  },
+  {
+   "args": [],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 140,
+   "literal": [],
+   "mentions_isOnline": true,
+   "module": "Bitcasters.mode.handlers",
+   "offset": 43,
+   "scope": "teleportToSafeStartingPos",
+   "target": "BigWorld.player().base.recall",
+   "values": []
+  },
+  {
+   "args": [
+    "track"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 29,
+   "literal": [
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.Leaderboard",
+   "offset": 118,
+   "scope": "Leaderboard.__init__",
+   "target": "BigWorld.player().base.queryLeaderboard",
+   "values": [
+    null
+   ]
+  },
+  {
+   "args": [
+    "'SHOConfig.xml'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 40,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.Login",
+   "offset": 188,
+   "scope": "Login.__init__",
+   "target": "ResMgr.openSection",
+   "values": [
+    "SHOConfig.xml"
+   ]
+  },
+  {
+   "args": [
+    "'SHOConfig.xml'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 66,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.Login",
+   "offset": 86,
+   "scope": "Login.click_done",
+   "target": "ResMgr.openSection",
+   "values": [
+    "SHOConfig.xml"
+   ]
+  },
+  {
+   "args": [],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 70,
+   "literal": [],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.Login",
+   "offset": 147,
+   "scope": "Login.click_done",
+   "target": "ConfigFile.save",
+   "values": []
+  },
+  {
+   "args": [
+    "'BigWorld'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "dynamic_import",
+   "kwargs": {},
+   "line": 5,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.Mode",
+   "offset": 24,
+   "scope": "Mode.__init__",
+   "target": "__import__",
+   "values": [
+    "BigWorld"
+   ]
+  },
+  {
+   "args": [
+    "'Util'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "dynamic_import",
+   "kwargs": {},
+   "line": 12,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.Mode",
+   "offset": 18,
+   "scope": "Mode.key",
+   "target": "__import__",
+   "values": [
+    "Util"
+   ]
+  },
+  {
+   "args": [
+    "'SHOConfig.xml'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 86,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.RaceMode",
+   "offset": 24,
+   "scope": "RaceMode.handle_main",
+   "target": "ResMgr.openSection",
+   "values": [
+    "SHOConfig.xml"
+   ]
+  },
+  {
+   "args": [
+    "'SHOConfig.xml'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 106,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.RaceMode",
+   "offset": 320,
+   "scope": "RaceMode.handle_main",
+   "target": "ResMgr.openSection",
+   "values": [
+    "SHOConfig.xml"
+   ]
+  },
+  {
+   "args": [],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 110,
+   "literal": [],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.RaceMode",
+   "offset": 371,
+   "scope": "RaceMode.handle_main",
+   "target": "ConfigFile.save",
+   "values": []
+  },
+  {
+   "args": [
+    "line.strip()",
+    "{'__builtins__': {}}",
+    "{}"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "code",
+   "kwargs": {},
+   "line": 367,
+   "literal": [
+    false,
+    true,
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.ShopMode",
+   "offset": 30,
+   "scope": "_safe_eval_line",
+   "target": "eval",
+   "values": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "args": [
+    "CHAR_FILE",
+    "'r'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 379,
+   "literal": [
+    false,
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.ShopMode",
+   "offset": 12,
+   "scope": "_load_all_records",
+   "target": "open",
+   "values": [
+    null,
+    "r"
+   ]
+  },
+  {
+   "args": [
+    "CHAR_FILE",
+    "'w'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 397,
+   "literal": [
+    false,
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.ShopMode",
+   "offset": 12,
+   "scope": "_write_all_records",
+   "target": "open",
+   "values": [
+    null,
+    "w"
+   ]
+  },
+  {
+   "args": [],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 517,
+   "literal": [],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.ShopMode",
+   "offset": 422,
+   "scope": "ShopMode.__init__",
+   "target": "BigWorld.entities[npc_id].cell.windowShop",
+   "values": []
+  },
+  {
+   "args": [],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 50,
+   "literal": [],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.Trading",
+   "offset": 38,
+   "scope": "Trading.component_click_accept_refuse",
+   "target": "BigWorld.player().base.refuseTrade",
+   "values": []
+  },
+  {
+   "args": [
+    "BigWorld.player().expected_trader",
+    "self.giving",
+    "self.getting"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 55,
+   "literal": [
+    false,
+    false,
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.Trading",
+   "offset": 98,
+   "scope": "Trading.component_click_accept_refuse",
+   "target": "BigWorld.player().base.acceptTrade",
+   "values": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "args": [],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 62,
+   "literal": [],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.Trading",
+   "offset": 41,
+   "scope": "Trading.click_exit",
+   "target": "BigWorld.player().base.endTrade",
+   "values": []
+  },
+  {
+   "args": [
+    "keyToSlotID((0, int(component)))"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 67,
+   "literal": [
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.Trading",
+   "offset": 36,
+   "scope": "Trading.click_icon",
+   "target": "BigWorld.player().base.addToTrade",
+   "values": [
+    null
+   ]
+  },
+  {
+   "args": [
+    "self.giving[int(component)]",
+    "True"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 72,
+   "literal": [
+    false,
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.Trading",
+   "offset": 34,
+   "scope": "Trading.click_give",
+   "target": "BigWorld.player().base.removeFromTrade",
+   "values": [
+    null,
+    null
+   ]
+  },
+  {
+   "args": [
+    "self.getting[int(component)]",
+    "False"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 78,
+   "literal": [
+    false,
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.Trading",
+   "offset": 34,
+   "scope": "Trading.click_get",
+   "target": "BigWorld.player().base.removeFromTrade",
+   "values": [
+    null,
+    null
+   ]
+  },
+  {
+   "args": [
+    "code"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 27,
+   "literal": [
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.WorldMode",
+   "offset": 103,
+   "scope": "Target.send_message",
+   "target": "BigWorld.player().base.yell",
+   "values": [
+    null
+   ]
+  },
+  {
+   "args": [
+    "code"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 81,
+   "literal": [
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.WorldMode",
+   "offset": 18,
+   "scope": "No_Target.send_message",
+   "target": "BigWorld.player().base.yell",
+   "values": [
+    null
+   ]
+  },
+  {
+   "args": [],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 150,
+   "literal": [],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.WorldMode",
+   "offset": 427,
+   "scope": "WorldMode.__init__",
+   "target": "BigWorld.player().base.checkGold",
+   "values": []
+  },
+  {
+   "args": [],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 232,
+   "literal": [],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.WorldMode",
+   "offset": 15,
+   "scope": "WorldMode.click_menu_broadcast",
+   "target": "BigWorld.player().cell.broadcastRace",
+   "values": []
+  },
+  {
+   "args": [
+    "'SHOConfig.xml'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 287,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.WorldMode",
+   "offset": 24,
+   "scope": "WorldMode.handle_main",
+   "target": "ResMgr.openSection",
+   "values": [
+    "SHOConfig.xml"
+   ]
+  },
+  {
+   "args": [
+    "'SHOConfig.xml'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 307,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.WorldMode",
+   "offset": 320,
+   "scope": "WorldMode.handle_main",
+   "target": "ResMgr.openSection",
+   "values": [
+    "SHOConfig.xml"
+   ]
+  },
+  {
+   "args": [],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 311,
+   "literal": [],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.mode.WorldMode",
+   "offset": 371,
+   "scope": "WorldMode.handle_main",
+   "target": "ConfigFile.save",
+   "values": []
+  },
+  {
+   "args": [
+    "line.strip()",
+    "{'__builtins__': {}}",
+    "{}"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "code",
+   "kwargs": {},
+   "line": 17,
+   "literal": [
+    false,
+    true,
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.OfflineSave",
+   "offset": 30,
+   "scope": "_safe_eval_line",
+   "target": "eval",
+   "values": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "args": [
+    "CHAR_FILE",
+    "'r'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 29,
+   "literal": [
+    false,
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.OfflineSave",
+   "offset": 12,
+   "scope": "load_all_records",
+   "target": "open",
+   "values": [
+    null,
+    "r"
+   ]
+  },
+  {
+   "args": [
+    "CHAR_FILE",
+    "'w'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 47,
+   "literal": [
+    false,
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Bitcasters.OfflineSave",
+   "offset": 12,
+   "scope": "write_all_records",
+   "target": "open",
+   "values": [
+    null,
+    "w"
+   ]
+  },
+  {
+   "args": [
+    "'python.log'",
+    "'w'"
+   ],
+   "at_import": true,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 18,
+   "literal": [
+    true,
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "BWPersonality",
+   "offset": 151,
+   "scope": "<module>",
+   "target": "open",
+   "values": [
+    "python.log",
+    "w"
+   ]
+  },
+  {
+   "args": [
+    "'__main__'"
+   ],
+   "at_import": true,
+   "group": "game",
+   "kind": "dynamic_import",
+   "kwargs": {},
+   "line": 23,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "BWPersonality",
+   "offset": 184,
+   "scope": "<module>",
+   "target": "__import__",
+   "values": [
+    "__main__"
+   ]
+  },
+  {
+   "args": [
+    "'SHOConfig.xml'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 55,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "BWPersonality",
+   "offset": 58,
+   "scope": "init",
+   "target": "ResMgr.openSection",
+   "values": [
+    "SHOConfig.xml"
+   ]
+  },
+  {
+   "args": [
+    "'SHODefaultConfig.xml'",
+    "'SHOConfig.xml'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 61,
+   "literal": [
+    true,
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "BWPersonality",
+   "offset": 111,
+   "scope": "init",
+   "target": "shutil.copyfile",
+   "values": [
+    "SHODefaultConfig.xml",
+    "SHOConfig.xml"
+   ]
+  },
+  {
+   "args": [
+    "'offline.txt'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 68,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "BWPersonality",
+   "offset": 168,
+   "scope": "init",
+   "target": "file",
+   "values": [
+    "offline.txt"
+   ]
+  },
+  {
+   "args": [
+    "offlineData[1]"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "code",
+   "kwargs": {},
+   "line": 76,
+   "literal": [
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "BWPersonality",
+   "offset": 291,
+   "scope": "init",
+   "target": "eval",
+   "values": [
+    null
+   ]
+  },
+  {
+   "args": [
+    "'SHOConfig.xml'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 136,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "BWPersonality",
+   "offset": 30,
+   "scope": "enterGame",
+   "target": "ResMgr.openSection",
+   "values": [
+    "SHOConfig.xml"
+   ]
+  },
+  {
+   "args": [],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 160,
+   "literal": [],
+   "mentions_isOnline": false,
+   "module": "BWPersonality",
+   "offset": 43,
+   "scope": "fini",
+   "target": "BigWorld.player().user.avatar.base.logOff",
+   "values": []
+  },
+  {
+   "args": [],
+   "at_import": false,
+   "group": "game",
+   "kind": "network",
+   "kwargs": {},
+   "line": 164,
+   "literal": [],
+   "mentions_isOnline": false,
+   "module": "BWPersonality",
+   "offset": 91,
+   "scope": "fini",
+   "target": "BigWorld.disconnect",
+   "values": []
+  },
+  {
+   "args": [
+    "'player.dat'",
+    "'r'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 303,
+   "literal": [
+    true,
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "BWPersonality",
+   "offset": 21,
+   "scope": "save_character_data",
+   "target": "open",
+   "values": [
+    "player.dat",
+    "r"
+   ]
+  },
+  {
+   "args": [
+    "ln",
+    "{'__builtins__': {}}",
+    "{}"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "code",
+   "kwargs": {},
+   "line": 308,
+   "literal": [
+    false,
+    true,
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "BWPersonality",
+   "offset": 99,
+   "scope": "save_character_data",
+   "target": "eval",
+   "values": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "args": [
+    "'player.dat'",
+    "'w'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 358,
+   "literal": [
+    true,
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "BWPersonality",
+   "offset": 570,
+   "scope": "save_character_data",
+   "target": "open",
+   "values": [
+    "player.dat",
+    "w"
+   ]
+  },
+  {
+   "args": [],
+   "at_import": false,
+   "group": "game",
+   "kind": "network",
+   "kwargs": {},
+   "line": 99,
+   "literal": [],
+   "mentions_isOnline": false,
+   "module": "ConnectionManager",
+   "offset": 20,
+   "scope": "ConnectionManager.restartLogin",
+   "target": "BigWorld.disconnect",
+   "values": []
+  },
+  {
+   "args": [
+    "self.server",
+    "self",
+    "self.handleConnectionResponse"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "network",
+   "kwargs": {},
+   "line": 113,
+   "literal": [
+    false,
+    false,
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "ConnectionManager",
+   "offset": 21,
+   "scope": "ConnectionManager.connectToBigWorld.<lambda>",
+   "target": "BigWorld.connect",
+   "values": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "args": [
+    "'NetInfo.txt'",
+    "'a'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 20,
+   "literal": [
+    true,
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "NetInfo",
+   "offset": 15,
+   "scope": "initShowNetInfo",
+   "target": "open",
+   "values": [
+    "NetInfo.txt",
+    "a"
+   ]
+  },
+  {
+   "args": [
+    "name"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "dynamic_import",
+   "kwargs": {
+    "fromlist": "(name)"
+   },
+   "line": 8,
+   "literal": [
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "Physics",
+   "offset": 56,
+   "scope": "attach",
+   "target": "__import__",
+   "values": [
+    null
+   ]
+  },
+  {
+   "args": [
+    "collectorEntity.id"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 111,
+   "literal": [
+    false
+   ],
+   "mentions_isOnline": true,
+   "module": "Race_Boost",
+   "offset": 106,
+   "scope": "Race_Boost.hitItemPot",
+   "target": "self.cell.collect",
+   "values": [
+    null
+   ]
+  },
+  {
+   "args": [
+    "self.id"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 101,
+   "literal": [
+    false
+   ],
+   "mentions_isOnline": true,
+   "module": "Race_Crystal",
+   "offset": 174,
+   "scope": "Race_Crystal.hitItemPot",
+   "target": "BigWorld.player().user.avatar.cell.attemptToCollect",
+   "values": [
+    null
+   ]
+  },
+  {
+   "args": [
+    "'player.dat'",
+    "'r'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 58,
+   "literal": [
+    true,
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "RaceInfo",
+   "offset": 18,
+   "scope": "_reload_character_data",
+   "target": "open",
+   "values": [
+    "player.dat",
+    "r"
+   ]
+  },
+  {
+   "args": [
+    "ln",
+    "{'__builtins__': {}}",
+    "{}"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "code",
+   "kwargs": {},
+   "line": 63,
+   "literal": [
+    false,
+    true,
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "RaceInfo",
+   "offset": 102,
+   "scope": "_reload_character_data",
+   "target": "eval",
+   "values": [
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "args": [
+    "('race_' + trackName(trackID))",
+    "opponent"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 257,
+   "literal": [
+    false,
+    false
+   ],
+   "mentions_isOnline": true,
+   "module": "RaceInfo",
+   "offset": 69,
+   "scope": "RaceInfo.beginHeadToHead",
+   "target": "BigWorld.player().cell.proposeActionTo",
+   "values": [
+    null,
+    null
+   ]
+  },
+  {
+   "args": [
+    "trackName(trackID)"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 285,
+   "literal": [
+    false
+   ],
+   "mentions_isOnline": true,
+   "module": "RaceInfo",
+   "offset": 184,
+   "scope": "RaceInfo.beginSolo",
+   "target": "old_player.base.startTimeTrial",
+   "values": [
+    null
+   ]
+  },
+  {
+   "args": [
+    "'Physics'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "dynamic_import",
+   "kwargs": {},
+   "line": 336,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "RaceInfo",
+   "offset": 9,
+   "scope": "RaceInfo.acknowledge",
+   "target": "__import__",
+   "values": [
+    "Physics"
+   ]
+  },
+  {
+   "args": [],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 446,
+   "literal": [],
+   "mentions_isOnline": true,
+   "module": "RaceInfo",
+   "offset": 65,
+   "scope": "RaceInfo.showRace",
+   "target": "BigWorld.player().user.avatar.cell.readyToRace",
+   "values": []
+  },
+  {
+   "args": [],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 701,
+   "literal": [],
+   "mentions_isOnline": false,
+   "module": "RaceInfo",
+   "offset": 15,
+   "scope": "RaceInfo.cleanup",
+   "target": "BigWorld.player().cell.alight",
+   "values": []
+  },
+  {
+   "args": [],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 748,
+   "literal": [],
+   "mentions_isOnline": true,
+   "module": "RaceInfo",
+   "offset": 83,
+   "scope": "RaceInfo.postcleanup",
+   "target": "BigWorld.player().base.endTimeTrial",
+   "values": []
+  },
+  {
+   "args": [
+    "'SHOConfig.xml'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 15,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Sound",
+   "offset": 9,
+   "scope": "InitSound",
+   "target": "ResMgr.openSection",
+   "values": [
+    "SHOConfig.xml"
+   ]
+  },
+  {
+   "args": [
+    "'SHOConfig.xml'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 22,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "Sound",
+   "offset": 15,
+   "scope": "TurnSound",
+   "target": "ResMgr.openSection",
+   "values": [
+    "SHOConfig.xml"
+   ]
+  },
+  {
+   "args": [],
+   "at_import": false,
+   "group": "game",
+   "kind": "file",
+   "kwargs": {},
+   "line": 30,
+   "literal": [],
+   "mentions_isOnline": false,
+   "module": "Sound",
+   "offset": 108,
+   "scope": "TurnSound",
+   "target": "SoundConfigFile.save",
+   "values": []
+  },
+  {
+   "args": [
+    "actionName"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 50,
+   "literal": [
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "User",
+   "offset": 148,
+   "scope": "User.startGesture",
+   "target": "avatar.cell.startGesture",
+   "values": [
+    null
+   ]
+  },
+  {
+   "args": [],
+   "at_import": false,
+   "group": "game",
+   "kind": "server_rpc",
+   "kwargs": {},
+   "line": 62,
+   "literal": [],
+   "mentions_isOnline": false,
+   "module": "User",
+   "offset": 82,
+   "scope": "User.abortGesture",
+   "target": "avatar.cell.abortGesture",
+   "values": []
+  },
+  {
+   "args": [
+    "'Physics'"
+   ],
+   "at_import": false,
+   "group": "game",
+   "kind": "dynamic_import",
+   "kwargs": {},
+   "line": 92,
+   "literal": [
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "User",
+   "offset": 261,
+   "scope": "User.setVehicle",
+   "target": "__import__",
+   "values": [
+    "Physics"
+   ]
+  },
+  {
+   "args": [
+    "name"
+   ],
+   "at_import": false,
+   "group": "tool",
+   "kind": "file",
+   "kwargs": {},
+   "line": 5,
+   "literal": [
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "generate_xml",
+   "offset": 6,
+   "scope": "stream.__init__",
+   "target": "file",
+   "values": [
+    null
+   ]
+  },
+  {
+   "args": [],
+   "at_import": false,
+   "group": "tool",
+   "kind": "code",
+   "kwargs": {},
+   "line": 23,
+   "literal": [],
+   "mentions_isOnline": false,
+   "module": "generate_xml",
+   "offset": 38,
+   "scope": "classcontents",
+   "target": "input",
+   "values": []
+  },
+  {
+   "args": [],
+   "at_import": false,
+   "group": "tool",
+   "kind": "code",
+   "kwargs": {},
+   "line": 29,
+   "literal": [],
+   "mentions_isOnline": false,
+   "module": "generate_xml",
+   "offset": 88,
+   "scope": "classcontents",
+   "target": "input",
+   "values": []
+  },
+  {
+   "args": [
+    "'\\n'.join(())"
+   ],
+   "at_import": false,
+   "group": "tool",
+   "kind": "code",
+   "kwargs": {},
+   "line": 120,
+   "literal": [
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "generate_xml",
+   "offset": 140,
+   "scope": "info",
+   "target": "eval",
+   "values": [
+    null
+   ]
+  },
+  {
+   "args": [
+    "join('defs', (x + '.def'))",
+    "'w'"
+   ],
+   "at_import": false,
+   "group": "tool",
+   "kind": "file",
+   "kwargs": {},
+   "line": 191,
+   "literal": [
+    false,
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "generate_xml",
+   "offset": 148,
+   "scope": "main",
+   "target": "file",
+   "values": [
+    null,
+    "w"
+   ]
+  },
+  {
+   "args": [
+    "path"
+   ],
+   "at_import": false,
+   "group": "tool",
+   "kind": "file",
+   "kwargs": {},
+   "line": 196,
+   "literal": [
+    false
+   ],
+   "mentions_isOnline": false,
+   "module": "generate_xml",
+   "offset": 281,
+   "scope": "main",
+   "target": "file",
+   "values": [
+    null
+   ]
+  },
+  {
+   "args": [
+    "'entities.xml'",
+    "'w'"
+   ],
+   "at_import": false,
+   "group": "tool",
+   "kind": "file",
+   "kwargs": {},
+   "line": 199,
+   "literal": [
+    true,
+    true
+   ],
+   "mentions_isOnline": false,
+   "module": "generate_xml",
+   "offset": 387,
+   "scope": "main",
+   "target": "file",
+   "values": [
+    "entities.xml",
+    "w"
+   ]
+  }
+ ],
+ "input_digest": "092db417565143c1a941a38e8d2b528ff998957cea8c4764875b8744279c7a3f",
+ "layer_component_types": {
+  "button": 58,
+  "checkbox": 2,
+  "gauge": 2,
+  "image": 74,
+  "label": 10,
+  "slider": 9,
+  "textfield": 8,
+  "togglebutton": 2,
+  "viewport": 11
+ },
+ "layer_sprites": {
+  "": [
+   "AccountCreation",
+   "CharCreation",
+   "CharSelection",
+   "ChatConsole",
+   "Leaderboard",
+   "Login",
+   "MainMenu",
+   "Prelogin",
+   "RaceStatus",
+   "circle_menu",
+   "dialog",
+   "help",
+   "inventory",
+   "shop",
+   "target",
+   "target_npc",
+   "tos_pp",
+   "trade"
+  ],
+  "accept": [
+   "shop",
+   "summary",
+   "trade"
+  ],
+  "accepted": [
+   "trade"
+  ],
+  "account_creation": [
+   "AccountCreation"
+  ],
+  "amount": [
+   "inventory"
+  ],
+  "back": [
+   "AccountCreation",
+   "CharSelection"
+  ],
+  "banner": [
+   "branding"
+  ],
+  "cc_connector": [
+   "RaceStatus"
+  ],
+  "cc_holder": [
+   "RaceStatus"
+  ],
+  "char_creation": [
+   "CharCreation"
+  ],
+  "char_selection": [
+   "CharSelection"
+  ],
+  "checkbox": [
+   "AccountCreation"
+  ],
+  "clip": [
+   "RaceStatus"
+  ],
+  "console_bg": [
+   "ChatConsole"
+  ],
+  "console_bgfl": [
+   "ChatConsole"
+  ],
+  "console_chat": [
+   "ChatConsole"
+  ],
+  "console_fl": [
+   "ChatConsole"
+  ],
+  "dialog_bg": [
+   "dialog",
+   "tos_pp"
+  ],
+  "dialog_icons": [
+   "dialog"
+  ],
+  "dialog_panel": [
+   "dialog"
+  ],
+  "dialog_pipe": [
+   "dialog"
+  ],
+  "dialog_scroll": [
+   "tos_pp"
+  ],
+  "dot": [
+   "PlayerStatus"
+  ],
+  "down": [
+   "CharSelection",
+   "ChatConsole",
+   "tos_pp"
+  ],
+  "endscroll_knob": [
+   "ChatConsole",
+   "tos_pp"
+  ],
+  "exit": [
+   "Leaderboard",
+   "MainMenu",
+   "help",
+   "inventory",
+   "tos_pp"
+  ],
+  "health": [
+   "PlayerStatus"
+  ],
+  "help": [
+   "help"
+  ],
+  "inventory_bg": [
+   "inventory"
+  ],
+  "large_text": [
+   "AccountCreation",
+   "Login"
+  ],
+  "lb": [
+   "Leaderboard"
+  ],
+  "leaderboard": [
+   "Leaderboard"
+  ],
+  "left": [
+   "CharCreation",
+   "help"
+  ],
+  "leftgui_actions": [
+   "leftgui"
+  ],
+  "leftgui_chat": [
+   "leftgui"
+  ],
+  "leftgui_help": [
+   "leftgui"
+  ],
+  "leftgui_inventory": [
+   "leftgui"
+  ],
+  "leftgui_main": [
+   "leftgui"
+  ],
+  "lists_down": [
+   "Leaderboard"
+  ],
+  "lists_up": [
+   "Leaderboard"
+  ],
+  "loading": [
+   "Loading"
+  ],
+  "login": [
+   "Login"
+  ],
+  "logos_abc": [
+   "branding",
+   "branding_splash"
+  ],
+  "logos_bell": [
+   "branding",
+   "branding_splash"
+  ],
+  "logos_bigworld": [
+   "branding",
+   "branding_splash"
+  ],
+  "logos_bitcasters": [
+   "branding",
+   "branding_splash"
+  ],
+  "logos_copyright": [
+   "branding_splash"
+  ],
+  "logos_nerdcorps": [
+   "branding",
+   "branding_splash"
+  ],
+  "logos_telefilm": [
+   "branding",
+   "branding_splash"
+  ],
+  "mainmenu": [
+   "MainMenu"
+  ],
+  "male": [
+   "CharCreation"
+  ],
+  "map": [
+   "PlayerStatus"
+  ],
+  "medium_text": [
+   "CharCreation"
+  ],
+  "minimize": [
+   "ChatConsole"
+  ],
+  "notify_chat": [
+   "target"
+  ],
+  "notify_race_1": [
+   "target"
+  ],
+  "notify_race_2": [
+   "target"
+  ],
+  "notify_trade": [
+   "target"
+  ],
+  "prelogin": [
+   "Prelogin"
+  ],
+  "progress": [
+   "Loading"
+  ],
+  "race_bg": [
+   "RaceStatus"
+  ],
+  "race_summary": [
+   "summary"
+  ],
+  "right": [
+   "CharCreation",
+   "help"
+  ],
+  "scroll_knob": [
+   "CharSelection"
+  ],
+  "scrollbar": [
+   "CharSelection"
+  ],
+  "shop": [
+   "shop"
+  ],
+  "slider_knob": [
+   "CharCreation"
+  ],
+  "small_text": [
+   "CharCreation",
+   "ChatConsole"
+  ],
+  "thick_long": [
+   "Login",
+   "Prelogin"
+  ],
+  "thick_short": [
+   "AccountCreation",
+   "CharCreation",
+   "CharSelection",
+   "Login",
+   "Prelogin"
+  ],
+  "thin_long": [
+   "CharCreation",
+   "CharSelection"
+  ],
+  "thin_medium": [
+   "CharCreation",
+   "CharSelection"
+  ],
+  "thin_short": [
+   "ChatConsole"
+  ],
+  "thin_stub": [
+   "ChatConsole"
+  ],
+  "tooltip": [
+   "Tooltip"
+  ],
+  "toptitle": [
+   "Loading",
+   "Prelogin"
+  ],
+  "trading_bg": [
+   "trade"
+  ],
+  "up": [
+   "CharSelection",
+   "ChatConsole",
+   "tos_pp"
+  ],
+  "window": [
+   "Loading"
+  ],
+  "world_topleft": [
+   "PlayerStatus"
+  ]
+ },
+ "layer_tables": [
+  "AccountCreation",
+  "CharCreation",
+  "CharSelection",
+  "ChatConsole",
+  "Leaderboard",
+  "Loading",
+  "Login",
+  "MainMenu",
+  "PlayerStatus",
+  "Prelogin",
+  "RaceStatus",
+  "Tooltip",
+  "branding",
+  "branding_splash",
+  "circle_menu",
+  "dialog",
+  "help",
+  "inventory",
+  "leftgui",
+  "rectangle_menu",
+  "resizable_tooltip",
+  "shop",
+  "summary",
+  "target",
+  "target_npc",
+  "tos_pp",
+  "trade"
+ ],
+ "library": {
+  "builtin_of_direct": [
+   "math",
+   "sys"
+  ],
+  "closure_sites": [
+   {
+    "at_import": false,
+    "kind": "code",
+    "line": 513,
+    "module": "os",
+    "offset": 9,
+    "scope": "_exists",
+    "target": "eval"
+   },
+   {
+    "at_import": false,
+    "kind": "process",
+    "line": 663,
+    "module": "os",
+    "offset": 24,
+    "scope": "popen2",
+    "target": "popen2.popen2"
+   },
+   {
+    "at_import": false,
+    "kind": "process",
+    "line": 676,
+    "module": "os",
+    "offset": 24,
+    "scope": "popen3",
+    "target": "popen2.popen3"
+   },
+   {
+    "at_import": false,
+    "kind": "process",
+    "line": 689,
+    "module": "os",
+    "offset": 24,
+    "scope": "popen4",
+    "target": "popen2.popen4"
+   },
+   {
+    "at_import": false,
+    "kind": "process",
+    "line": 53,
+    "module": "popen2",
+    "offset": 87,
+    "scope": "Popen3.__init__",
+    "target": "os.fork"
+   },
+   {
+    "at_import": false,
+    "kind": "process",
+    "line": 88,
+    "module": "popen2",
+    "offset": 119,
+    "scope": "Popen3._run_child",
+    "target": "os.execvp"
+   },
+   {
+    "at_import": false,
+    "kind": "process",
+    "line": 90,
+    "module": "popen2",
+    "offset": 136,
+    "scope": "Popen3._run_child",
+    "target": "os._exit"
+   },
+   {
+    "at_import": false,
+    "kind": "process",
+    "line": 125,
+    "module": "popen2",
+    "offset": 58,
+    "scope": "Popen4.__init__",
+    "target": "os.fork"
+   },
+   {
+    "at_import": false,
+    "kind": "process",
+    "line": 149,
+    "module": "popen2",
+    "offset": 15,
+    "scope": "popen2",
+    "target": "os.popen2"
+   },
+   {
+    "at_import": false,
+    "kind": "process",
+    "line": 159,
+    "module": "popen2",
+    "offset": 15,
+    "scope": "popen3",
+    "target": "os.popen3"
+   },
+   {
+    "at_import": false,
+    "kind": "process",
+    "line": 169,
+    "module": "popen2",
+    "offset": 15,
+    "scope": "popen4",
+    "target": "os.popen4"
+   },
+   {
+    "at_import": false,
+    "kind": "code",
+    "line": 242,
+    "module": "warnings",
+    "offset": 55,
+    "scope": "_getcategory",
+    "target": "eval"
+   },
+   {
+    "at_import": false,
+    "kind": "dynamic_import",
+    "line": 250,
+    "module": "warnings",
+    "offset": 167,
+    "scope": "_getcategory",
+    "target": "__import__"
+   }
+  ],
+  "direct_from_game": [
+   "copy",
+   "math",
+   "random",
+   "shutil",
+   "sys",
+   "traceback"
+  ],
+  "first_importer": {
+   "UserDict": "os",
+   "__builtin__": "repr",
+   "_random": "random",
+   "_sre": "sre_compile",
+   "_types": "types",
+   "array": "sre_compile",
+   "binascii": "random",
+   "copy": "Bitcasters.layers.Factory",
+   "copy_reg": "copy",
+   "errno": "os",
+   "itertools": "repr",
+   "linecache": "traceback",
+   "macpath": "os",
+   "math": "keys",
+   "nt": "os",
+   "ntpath": "os",
+   "os": "linecache",
+   "os2emxpath": "os",
+   "popen2": "os",
+   "posixpath": "os",
+   "random": "CharCreationScene",
+   "re": "string",
+   "repr": "copy",
+   "shutil": "BWPersonality",
+   "sre_compile": "re",
+   "sre_constants": "re",
+   "sre_parse": "re",
+   "stat": "ntpath",
+   "string": "ntpath",
+   "strop": "string",
+   "sys": "BWPersonality",
+   "time": "random",
+   "traceback": "BWPersonality",
+   "types": "copy",
+   "warnings": "random"
+  },
+  "full_static_closure": [
+   "UserDict",
+   "__builtin__",
+   "_random",
+   "_sre",
+   "_types",
+   "array",
+   "binascii",
+   "copy",
+   "copy_reg",
+   "errno",
+   "itertools",
+   "linecache",
+   "macpath",
+   "math",
+   "nt",
+   "ntpath",
+   "os",
+   "os2emxpath",
+   "popen2",
+   "posixpath",
+   "random",
+   "re",
+   "repr",
+   "shutil",
+   "sre_compile",
+   "sre_constants",
+   "sre_parse",
+   "stat",
+   "string",
+   "strop",
+   "sys",
+   "time",
+   "traceback",
+   "types",
+   "warnings"
+  ],
+  "import_time_closure": [
+   "UserDict",
+   "_random",
+   "_types",
+   "binascii",
+   "copy_reg",
+   "errno",
+   "linecache",
+   "macpath",
+   "math",
+   "nt",
+   "ntpath",
+   "os",
+   "os2emxpath",
+   "posixpath",
+   "random",
+   "stat",
+   "sys",
+   "types",
+   "warnings"
+  ],
+  "network_c_modules_absent": [
+   "_ctypes",
+   "_socket",
+   "_ssl",
+   "select"
+  ],
+  "sinks_in_all_lib_counts": {
+   "code": 53,
+   "deserialize": 15,
+   "dynamic_import": 29,
+   "file": 156,
+   "native_load": 10,
+   "network": 41,
+   "process": 27
+  },
+  "sinks_in_full_closure": {
+   "code": [
+    "os",
+    "warnings"
+   ],
+   "deserialize": [],
+   "dynamic_import": [
+    "warnings"
+   ],
+   "file": [
+    "copy",
+    "linecache",
+    "os",
+    "shutil",
+    "sre_constants"
+   ],
+   "native_load": [],
+   "network": [],
+   "process": [
+    "os",
+    "popen2"
+   ]
+  },
+  "sinks_in_import_time_closure": {
+   "code": [
+    "os",
+    "warnings"
+   ],
+   "deserialize": [],
+   "dynamic_import": [
+    "warnings"
+   ],
+   "file": [
+    "linecache",
+    "os"
+   ],
+   "native_load": [],
+   "network": [],
+   "process": [
+    "os"
+   ]
+  },
+  "unresolved": {
+   "BigWorld": 76,
+   "Carbon.File": 2,
+   "GUI": 20,
+   "Math": 14,
+   "Pixie": 5,
+   "ResMgr": 10,
+   "_emx_link": 1,
+   "ce": 3,
+   "mac": 3,
+   "org.python.core": 1,
+   "os.path": 3,
+   "os2": 3,
+   "posix": 3,
+   "pwd": 2,
+   "riscos": 3,
+   "riscosenviron": 1,
+   "riscospath": 1
+  }
+ },
+ "modules": {
+  "game": 105,
+  "lib": 621,
+  "tool": 1
+ },
+ "native_eval_inputs": [
+  {
+   "file": "res/engine_config.xml",
+   "path": "personality",
+   "sink": "import 0x42c88e and \"import \" statement 0x42ce07",
+   "type": 1,
+   "value": "BWPersonality"
+  },
+  {
+   "default": [
+    "{}"
+   ],
+   "file": "res/entities/defs/Avatar.def",
+   "flags": [
+    "ALL_CLIENTS"
+   ],
+   "path": "Properties/proposals/Type",
+   "sink": "PythonDataType section 0x63c8d0 / stream 0x63c5b0",
+   "type": 1,
+   "value": "PYTHON"
+  },
+  {
+   "default": [],
+   "file": "res/entities/defs/Guard.def",
+   "flags": [
+    "ALL_CLIENTS"
+   ],
+   "path": "Properties/nodes/Type/of",
+   "sink": "PythonDataType section 0x63c8d0 / stream 0x63c5b0",
+   "type": 1,
+   "value": "PYTHON"
+  },
+  {
+   "default": [],
+   "file": "res/entities/defs/Guard.def",
+   "flags": [
+    "ALL_CLIENTS"
+   ],
+   "path": "Properties/target/Type",
+   "sink": "PythonDataType section 0x63c8d0 / stream 0x63c5b0",
+   "type": 1,
+   "value": "PYTHON"
+  },
+  {
+   "default": [],
+   "file": "res/entities/defs/RaceManager.def",
+   "flags": [
+    "BASE"
+   ],
+   "path": "Properties/races/Type/of",
+   "sink": "PythonDataType section 0x63c8d0 / stream 0x63c5b0",
+   "type": 1,
+   "value": "PYTHON"
+  },
+  {
+   "default": [
+    "{}"
+   ],
+   "file": "res/entities/defs/Racetrack.def",
+   "flags": [
+    "BASE"
+   ],
+   "path": "Properties/gates/Type",
+   "sink": "PythonDataType section 0x63c8d0 / stream 0x63c5b0",
+   "type": 1,
+   "value": "PYTHON"
+  },
+  {
+   "file": "res/gui/loading_screen.gui",
+   "path": "SimpleGUIComponent/script",
+   "sink": "SimpleGUIComponent::load 0x6b017d",
+   "type": 1,
+   "value": "\"Startup.Startup\""
+  }
+ ],
+ "revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+ "schema": 1
+}

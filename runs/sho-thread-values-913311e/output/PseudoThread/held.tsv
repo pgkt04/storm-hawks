@@ -1,0 +1,15 @@
+pcs	role	decision	basis
+0x451e1f,0x4bab3e	incoming E8 to parent owners	stop	call-unowned-resume; not accepted ordinary ancestry
+0x6269e1	GetCurrentThread import-value	stop	unowned MOV ESI,[8a4078]; no function-pointer receipt
+0x6269e9,0x6269f4	register-indirect calls	stop	unowned FF D6; no callable value or callback path
+0x6269ec,0x626a40	SetThreadAffinityMask	stop	no affinity; 626a40 is the first mandatory post-result cut
+0x6269f7	SetThreadPriority	stop	unowned; no scheduling authority
+0x626a67	CreateThread	stop	no thread, callback at 6269e0, or launch
+0x626a6d,0x626a7b	Sleep and QueryPerformanceCounter imports	stop	no callable pointer
+0x626a79,0x626a86,0x626a8d,0x626a94,0x626aa5,0x626aac,0x626ab3,0x626aba	indirect continuation calls	stop	no callable pointer or timing contract
+0x626a96,0x626abc	timestamp instructions	unchanged	no observation, counter input, profile change or new reachability
+0x626ad7	QueryPerformanceFrequency	unchanged	existing conditional service behind stops; not granted by this proposal
+0x626ae9	CloseHandle	stop	no raw handle authority or release
+0x74f4b6	InterlockedIncrement	stop	no live issued 12-byte object and pointer path
+0x74f581,0x74f640,0x74f781,0x74f88e	InterlockedDecrement	stop	no live issued 12-byte object and pointer path
+0x74f4c6,0x74f58f,0x74f64e,0x74f78f,0x74f89c	wait or SetEvent	stop	no branch or synchronization permission

@@ -1,0 +1,18 @@
+--- a/tools/lift/integer/machine.hpp
++++ b/tools/lift/integer/machine.hpp
+@@ -127,6 +127,15 @@
+         next.gpr_known |= gpr_mask(off, size);
+     }
+ 
++    template<unsigned off>
++        requires(off < 32 && off % 4 == 0)
++    void invalidate_gpr32() {
++        // Undefined numeric output cannot preserve or replace a live function identity.
++        if (!clears_opaque && machine.opaque.overlaps(off, 4))
++            throw Fault{Stop::unsupported, site.va};
++        next.gpr_known &= ~gpr_mask(off, 4);
++    }
++
+     void invalidate_volatile() noexcept {
+         // EAX, ECX and EDX occupy the first twelve register bytes.
+         next.gpr_known &= ~gpr_mask(0, 12);

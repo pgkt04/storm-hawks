@@ -1,0 +1,70 @@
+{
+  "inputs": {
+    "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz.widths": "dad95aeb16bec34ec919b5b23b73a62ea5be541dd79b3cf023ffd3239ba4ac6f",
+    "runs/sho-methods-913311e/approved/export/functions.tsv": "c09f51c817ecc91df5a06f6199f1b19700f0ddcf1c6512be8c2cbde896ca868b",
+    "runs/sho-methods-913311e/generated/sites.tsv": "deb05b76eb2bc12d22c1de560556a2e4f3b75cbbdc8b502c44e772bfca86f44e"
+  },
+  "instructions": 1422697,
+  "matcher": "5df24ccb647d00257d0b966d0e7e13e0a1a5de47882f9f7491e158abda24d844",
+  "sites_sha256": "97df53230c0a54c8b7bc2640e006ad5d150dbdb73418efc5f05ed280ed193266",
+  "accepted": 3834,
+  "refused": 0,
+  "forms": {
+    "FADD": 680,
+    "FADDP": 557,
+    "FMUL": 1433,
+    "FMULP": 418,
+    "FSUB": 532,
+    "FSUBP": 62,
+    "FSUBR": 64,
+    "FSUBRP": 88
+  },
+  "encodings": {
+    "d8/0 FADD m32": 483,
+    "d8/0 FADD st": 73,
+    "d8/1 FMUL m32": 549,
+    "d8/1 FMUL st": 436,
+    "d8/4 FSUB m32": 391,
+    "d8/4 FSUB st": 50,
+    "d8/5 FSUBR m32": 42,
+    "d8/5 FSUBR st": 14,
+    "dc/0 FADD m64": 54,
+    "dc/0 FADD st": 70,
+    "dc/1 FMUL m64": 60,
+    "dc/1 FMUL st": 388,
+    "dc/4 FSUB m64": 37,
+    "dc/5 FSUB st": 54,
+    "dc/5 FSUBR m64": 8,
+    "de/0 FADDP st": 557,
+    "de/1 FMULP st": 418,
+    "de/4 FSUBRP st": 88,
+    "de/5 FSUBP st": 62
+  },
+  "graphs": {
+    "m32 base fip=before-read": 977,
+    "m32 indexed fip=before-read": 6,
+    "m32 inline fip=before-read": 482,
+    "m64 base fip=before-read": 52,
+    "m64 base fip=last": 13,
+    "m64 indexed fip=last": 1,
+    "m64 inline fip=before-read": 47,
+    "m64 inline fip=last": 46,
+    "st st fip=before-read": 2210
+  },
+  "distinct_calls": 605,
+  "unowned": 93,
+  "owners": 488,
+  "w13_dispositions": {
+    "stop:instruction:FADD": 680,
+    "stop:instruction:FADDP": 557,
+    "stop:instruction:FMUL": 1433,
+    "stop:instruction:FMULP": 418,
+    "stop:instruction:FSUB": 532,
+    "stop:instruction:FSUBP": 62,
+    "stop:instruction:FSUBR": 64,
+    "stop:instruction:FSUBRP": 88
+  },
+  "scope": "static match only; no instruction executed; no success claimed for owners"
+}

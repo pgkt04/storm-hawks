@@ -1,0 +1,47 @@
+{
+ "totals": {
+  "regions": 1,
+  "instructions": 4,
+  "ops": 28,
+  "by_category": {
+   "emitted_exact": 22,
+   "host_memory": 3,
+   "coalesced_load": 2,
+   "transfer": 1
+  },
+  "x87_instructions": 0,
+  "instructions_with_omitted_effects": 1
+ },
+ "ops_round_tripped": 28,
+ "wrong_emissions_detected": 9,
+ "exports_refused": {
+  "store between repeated loads": "0x62ed9b ADD op 4 LOAD: host effect after a store cannot be rolled back",
+  "address recomputed between loads": "0x62ed9b ADD op 4 LOAD: repeated load is not provably the same read",
+  "address changed through an alias": "0x62ed9b ADD op 4 LOAD: repeated load is not provably the same read",
+  "loaded value changed between loads": "0x62ed9b ADD op 4 LOAD: repeated load is not provably the same read",
+  "load overwrites its own address": "0x62ed9b ADD op 3 LOAD: repeated load is not provably the same read",
+  "second load from another address": "0x62ed9b ADD op 3 LOAD: repeated load is not provably the same read",
+  "second load at another width": "0x62ed9b ADD op 3 LOAD: repeated load is not provably the same read",
+  "repeated load in an unreviewed form": "0x62ed90 MOVZX op 2 LOAD: repeated load needs a reviewed rule",
+  "carry on other operands": "0x62ed9b ADD: carry operands are not the added operands",
+  "partial read of a temporary": "0x62ed9b ADD op 9 INT_AND: unique read before definition",
+  "read of a temporary overwritten at another width": "0x62ed9b ADD op 3 INT_CARRY: unique read before definition",
+  "80-bit integer load": "0x62ed90 MOVZX op 1 LOAD: unsupported access width",
+  "extension that does not widen": "0x62ed90 MOVZX op 2 INT_ZEXT: not a widening",
+  "MOVZX with a sign extension": "0x62ed90 MOVZX: form does not end in a zero extension to a register",
+  "slice past its operand": "0x62ed95 IMUL op 4 SUBPIECE: slice exceeds its operand",
+  "variable slice offset": "0x62ed95 IMUL op 4 SUBPIECE: byte offset is not constant",
+  "multiply keeping the high half": "0x62ed95 IMUL: result is not the low half",
+  "unsigned multiply": "0x62ed95 IMUL: unreviewed multiply shape",
+  "multiply without OF": "0x62ed95 IMUL: unreviewed multiply shape",
+  "multiply writing OF then CF": "0x62ed95 IMUL: overflow does not set CF and OF",
+  "overflow against an operand": "0x62ed95 IMUL: overflow does not compare the result with the product",
+  "unlisted form": "0x62ed95 MUL: no reviewed form",
+  "unlisted opcode": "0x62ed95 IMUL op 2 INT_DIV: no emission rule"
+ },
+ "exports_accepted": [
+  "temporary reused at another width"
+ ],
+ "w1_x87_files_byte_identical": 3,
+ "warm_run_writes": 0
+}

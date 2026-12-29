@@ -1,0 +1,62 @@
+entry	witness	role	value	mnemonic	byte_count	literal_or_gap_sha256
+	0x65a6d1	store-descriptor	0x8cabd8	MOV	6	c706d8ab8c00
+	0x65a6da	store-flags	0x1	MOV	7	c7460c01000000
+0x41fe40	0x88f3c0	push-target	0x41fe40	PUSH	5	6840fe4100
+0x41fe40	0x88f3c5	push-member	0x8ab2bc	PUSH	5	68bcb28a00
+0x41fe40	0x88f3ca	push-module	0x8ab228	PUSH	5	6828b28a00
+0x41fe40	0x88f3cf	mov-receiver	0xa5464c	MOV	5	b94c46a500
+0x41fe40	0x88f3d4	call-method-registrar	0x65a6a0	CALL	5	e8c7b2dcff
+0x41fe40	0x88f3d9	push-cleanup	0x89cf30	PUSH	5	6830cf8900
+0x41fe40	0x88f3de	call-atexit	0x694c8c	CALL	5	e8a958e0ff
+0x43d430	0x88f750	push-target	0x43d430	PUSH	5	6830d44300
+0x43d430	0x88f755	push-member	0x8abd94	PUSH	5	6894bd8a00
+0x43d430	0x88f75a	push-module	0x8ab228	PUSH	5	6828b28a00
+0x43d430	0x88f75f	mov-receiver	0xa55830	MOV	5	b93058a500
+0x43d430	0x88f764	call-method-registrar	0x65a6a0	CALL	5	e837afdcff
+0x43d430	0x88f769	push-cleanup	0x89d390	PUSH	5	6890d38900
+0x43d430	0x88f76e	call-atexit	0x694c8c	CALL	5	e81955e0ff
+0x44ff10	0x890070	push-target	0x44ff10	PUSH	5	6810ff4400
+0x44ff10	0x890075	push-member	0x8accc4	PUSH	5	68c4cc8a00
+0x44ff10	0x89007a	push-module	0x8ab228	PUSH	5	6828b28a00
+0x44ff10	0x89007f	mov-receiver	0xa56188	MOV	5	b98861a500
+0x44ff10	0x890084	call-method-registrar	0x65a6a0	CALL	5	e817a6dcff
+0x44ff10	0x890089	push-cleanup	0x89d750	PUSH	5	6850d78900
+0x44ff10	0x89008e	call-atexit	0x694c8c	CALL	5	e8f94be0ff
+0x652000	0x898030	push-target	0x652000	PUSH	5	6800206500
+0x652000	0x898035	push-member	0x8c9fa0	PUSH	5	68a09f8c00
+0x652000	0x89803a	push-module	0x8ab228	PUSH	5	6828b28a00
+0x652000	0x89803f	mov-receiver	0xa6991c	MOV	5	b91c99a600
+0x652000	0x898044	call-method-registrar	0x65a6a0	CALL	5	e85726dcff
+0x652000	0x898049	push-cleanup	0x8a19a0	PUSH	5	68a0198a00
+0x652000	0x89804e	call-atexit	0x694c8c	CALL	5	e839ccdfff
+0x6521a0	0x8980c0	push-target	0x6521a0	PUSH	5	68a0216500
+0x6521a0	0x8980c5	push-member	0x8c9fc4	PUSH	5	68c49f8c00
+0x6521a0	0x8980ca	push-module	0x8ab228	PUSH	5	6828b28a00
+0x6521a0	0x8980cf	mov-receiver	0xa699a0	MOV	5	b9a099a600
+0x6521a0	0x8980d4	call-method-registrar	0x65a6a0	CALL	5	e8c725dcff
+0x6521a0	0x8980d9	push-cleanup	0x8a19d0	PUSH	5	68d0198a00
+0x6521a0	0x8980de	call-atexit	0x694c8c	CALL	5	e8a9cbdfff
+0x815110	0x89c810	push-target	0x815110	PUSH	5	6810518100
+0x815110	0x89c815	push-member	0x992400	PUSH	5	6800249900
+0x815110	0x89c81a	push-module	0x8ab228	PUSH	5	6828b28a00
+0x815110	0x89c81f	mov-receiver	0xa70c8c	MOV	5	b98c0ca700
+0x815110	0x89c824	call-method-registrar	0x65a6a0	CALL	5	e877dedbff
+0x815110	0x89c829	push-cleanup	0x8a3570	PUSH	5	6870358a00
+0x815110	0x89c82e	call-atexit	0x694c8c	CALL	5	e85984dfff
+0x41fe40	0x89cf30	mov-cleanup-receiver	0xa5464c	MOV	5	b94c46a500
+0x41fe40	0x89cf35	jmp-cleanup	0x657370	JMP	5	e936a4dbff
+0x43d430	0x89d390	mov-cleanup-receiver	0xa55830	MOV	5	b93058a500
+0x43d430	0x89d395	jmp-cleanup	0x657370	JMP	5	e9d69fdbff
+0x44ff10	0x89d750	mov-cleanup-receiver	0xa56188	MOV	5	b98861a500
+0x44ff10	0x89d755	jmp-cleanup	0x657370	JMP	5	e9169cdbff
+0x652000	0x8a19a0	mov-cleanup-receiver	0xa6991c	MOV	5	b91c99a600
+0x652000	0x8a19a5	jmp-cleanup	0x657370	JMP	5	e9c659dbff
+0x6521a0	0x8a19d0	mov-cleanup-receiver	0xa699a0	MOV	5	b9a099a600
+0x6521a0	0x8a19d5	jmp-cleanup	0x657370	JMP	5	e99659dbff
+0x815110	0x8a3570	mov-cleanup-receiver	0xa70c8c	MOV	5	b98c0ca700
+0x815110	0x8a3575	jmp-cleanup	0x657370	JMP	5	e9f63ddbff
+	0x8cabdc	raw-init-cell	0x6564c0		4	c0646500
+	0x6564d1	raw-init-call-in-gap	0x6e9610		5	e83a310900
+	0x6564b6	W38-gap-end-exclusive	0x656560		170	46139b8183db69d74db64146b3809e8b2da592d56e56e8cf356039c0d2e208de
+0x43d430	0x8b2643	alternate-string-without-raw-ref	player		7	706c6179657200
+0x43d430	0x8b3472	alternate-string-without-raw-ref	player		7	706c6179657200

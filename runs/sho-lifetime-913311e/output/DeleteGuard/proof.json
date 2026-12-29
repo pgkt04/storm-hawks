@@ -1,0 +1,291 @@
+{
+  "pins": {
+    "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "runs/sho-libraries-913311e/output/HeapReview/evidence.json": "8c41f876ca55641ae609ad5bfd7c4ff32a58210874103e20dddfee46ce233b43",
+    "runs/sho-init-913311e/export/indexed/index.json": "f4b1e4c2841d2c0109da733a18b7af217058ae1225cc90df31ba1d2d2139d4db",
+    "runs/sho-methods-913311e/approved/export/functions.tsv": "c09f51c817ecc91df5a06f6199f1b19700f0ddcf1c6512be8c2cbde896ca868b",
+    "runs/sho-machine-ops-913311e/INDEX.json": "55d084c52340d9687bc8769161ab65a27972d835e10198adadbc895cae3906df",
+    "runs/sho-machine-ops-913311e/generated/sites.tsv": "f0840ae302d126474ba7eb7bd94a0fe62f6f366d20f27198be79ff33eadf758a",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz.tsv": "5dd31e51dc43e13489598e831ee34329de9d257ef026e813966211cc1b34f665",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz.registers.tsv": "f55ddf30dea0278e2e7f678ef31e6e69b61ff152bd1d186a15e299e3696ce489",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz.widths": "dad95aeb16bec34ec919b5b23b73a62ea5be541dd79b3cf023ffd3239ba4ac6f"
+  },
+  "calls": {
+    "0x694fc6": 4231,
+    "0x69501a": 152
+  },
+  "rejections": {
+    "argument guard": 834,
+    "short movement": 57,
+    "owner gate": 1545,
+    "unsupported movement": 1161,
+    "no adjacent source": 274,
+    "stack register change": 53,
+    "argument push": 96,
+    "alternate arrival": 15,
+    "wrong argument register": 22,
+    "stack displacement": 31,
+    "outside source arrival": 12,
+    "W16 shape": 2,
+    "LEA index": 1,
+    "absolute load": 30,
+    "source effects": 25
+  },
+  "direct_references": {
+    "W6": 216063,
+    "W16": 215057,
+    "vetoes": 1006
+  },
+  "indexed_rows": 4346,
+  "eligible": 225,
+  "selected": {
+    "release_new": 2,
+    "release_array": 1
+  },
+  "evidence": [
+    {
+      "grant": [
+        "0x403b0a",
+        "0x403950",
+        "0x403b0f",
+        "0x694fc6",
+        "0x8a46a0",
+        "release_new"
+      ],
+      "source": "loaded-dword",
+      "origin": {
+        "dword_load": "0x403b06",
+        "bytes": "8b4604"
+      },
+      "arg_push": "0x403b09",
+      "arg_register": "EAX",
+      "cleanup": "0x403b0f",
+      "first_full_definitions": {
+        "EAX": "0x403b12",
+        "ECX": "0x403b15",
+        "EDX": "0x403b21"
+      },
+      "rows": [
+        [
+          "0x403b06",
+          "8b4604",
+          "MOV"
+        ],
+        [
+          "0x403b09",
+          "50",
+          "PUSH"
+        ],
+        [
+          "0x403b0a",
+          "e8b7142900",
+          "CALL"
+        ],
+        [
+          "0x403b0f",
+          "83c404",
+          "ADD"
+        ],
+        [
+          "0x403b12",
+          "8b45cc",
+          "MOV"
+        ],
+        [
+          "0x403b15",
+          "8d0cc500000000",
+          "LEA"
+        ],
+        [
+          "0x403b1c",
+          "2bc8",
+          "SUB"
+        ],
+        [
+          "0x403b1e",
+          "8b45c0",
+          "MOV"
+        ],
+        [
+          "0x403b21",
+          "8d1488",
+          "LEA"
+        ]
+      ]
+    },
+    {
+      "grant": [
+        "0x605e7b",
+        "0x605c90",
+        "0x605e80",
+        "0x69501a",
+        "0x8a4658",
+        "release_array"
+      ],
+      "source": "nonvolatile-push-before-sub",
+      "origin": {
+        "conditional_new_array_call": "0x605e10",
+        "save_result": "0x605e1d",
+        "branch_to_push": "0x605e31",
+        "closed_alternative": "0x605e65",
+        "callee": "0x604d60",
+        "mandatory_stop": "0x604d7e",
+        "reason": "import-value:KERNEL32.dll!WaitForSingleObject",
+        "checked_interval": [
+          "0x605e10",
+          "0x605e78"
+        ],
+        "tracked": [
+          "0x605e15",
+          "0x605e17",
+          "0x605e1a",
+          "0x605e1f",
+          "0x605e23",
+          "0x605e26",
+          "0x605e28",
+          "0x605e2b",
+          "0x605e2d",
+          "0x605e31",
+          "0x604d60",
+          "0x604d64",
+          "0x604d68",
+          "0x604d69",
+          "0x604d6a",
+          "0x604d6b",
+          "0x604d6c",
+          "0x604d6d",
+          "0x604d71",
+          "0x604d72",
+          "0x604d73",
+          "0x604d78",
+          "0x604d7e"
+        ]
+      },
+      "arg_push": "0x605e78",
+      "arg_register": "EBX",
+      "cleanup": "0x605e89",
+      "first_full_definitions": {
+        "EDX": "0x605e80",
+        "ECX": "0x605e84",
+        "EAX": "0x605e87"
+      },
+      "rows": [
+        [
+          "0x605e78",
+          "53",
+          "PUSH"
+        ],
+        [
+          "0x605e79",
+          "2be8",
+          "SUB"
+        ],
+        [
+          "0x605e7b",
+          "e89af10800",
+          "CALL"
+        ],
+        [
+          "0x605e80",
+          "8b54241c",
+          "MOV"
+        ],
+        [
+          "0x605e84",
+          "8b4a24",
+          "MOV"
+        ],
+        [
+          "0x605e87",
+          "8b01",
+          "MOV"
+        ],
+        [
+          "0x605e89",
+          "83c404",
+          "ADD"
+        ]
+      ]
+    },
+    {
+      "grant": [
+        "0x62236c",
+        "0x622230",
+        "0x622371",
+        "0x694fc6",
+        "0x8a46a0",
+        "release_new"
+      ],
+      "source": "tested-register",
+      "origin": {
+        "dword_load": "0x622351",
+        "bytes": "8b4e04",
+        "checked_interval": [
+          "0x622351",
+          "0x622367"
+        ],
+        "tracked": [
+          "0x622354",
+          "0x622356",
+          "0x622358",
+          "0x62235a",
+          "0x62235c",
+          "0x62235f",
+          "0x622361",
+          "0x622364"
+        ]
+      },
+      "arg_push": "0x62236b",
+      "arg_register": "ECX",
+      "cleanup": "0x622371",
+      "first_full_definitions": {
+        "ECX": "0x622374",
+        "EAX": "0x622377",
+        "EDX": "0x62237a"
+      },
+      "rows": [
+        [
+          "0x622367",
+          "85c9",
+          "TEST"
+        ],
+        [
+          "0x622369",
+          "7409",
+          "JZ"
+        ],
+        [
+          "0x62236b",
+          "51",
+          "PUSH"
+        ],
+        [
+          "0x62236c",
+          "e8552c0700",
+          "CALL"
+        ],
+        [
+          "0x622371",
+          "83c404",
+          "ADD"
+        ],
+        [
+          "0x622374",
+          "8b4dec",
+          "MOV"
+        ],
+        [
+          "0x622377",
+          "8d049f",
+          "LEA"
+        ],
+        [
+          "0x62237a",
+          "8d148f",
+          "LEA"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+phase	id	relation	record	site	target	evidence_needed
+startup	entry.seed	call	694faa	694faa	695766	Call and same-owner resume; frame, input and return effects not established by a call edge.
+startup	crt.entry	jump	694faa	694faf	694ce9	Exact tail transfer to the CRT entry; does not prove CRT state.
+startup	crt.c	callback	694ce9	694d78	695734	Fresh state, original three C slots, null skip, ordered calls and matched zero-result returns; no dispatch inferred from a thunk or service.
+startup	crt.cpp	callback	694ce9	694da1	69572e	Constructor effects, order, lifetime and guarded returns. Constructor dispatch remains denied.
+startup	crt.cell	indirect	694ce9	694ddc	-	Guarded writable cell; non-null value, provenance, ABI and receiver lifetime, not a direct target.
+startup	crt.winmain	call	694ce9	694e24	4014b0	Valid ordered initializer outcome, environment/command line and matching handoff.
+startup	winmain.resources	call	4014b0	4014e2	401080	Exact bounded argument token and VFS origin; successful local resource setup is unknown.
+startup	winmain.app	call	4014b0	401611	42f170	Prior configuration and window/App construction outcomes; native window access is not authorized.
+startup	app.root	indirect	42f170	42f2ce	-	Live group, receiver-specific slot and registration order; no generic vtable dispatch.
+startup	task.init	indirect	623010	6230d7	-	Copied list, per-object slot zero and each prior AL success; group names do not activate tasks.
+startup	add.strchr.load	load	623e00	623e3e	-	Exact imported value load, not authorization to expose a function pointer or invoke a host routine.
+startup	add.strchr.first	indirect	623e00	623e4f	-	Bounded string origin, exact import provenance, cdecl frame and same-owner resume.
+startup	add.strchr.second	indirect	623e00	623f00	-	Proven EBX preservation across intervening calls, bounded arguments and matching resume.
+startup	device.input	call	426650	426754	650ab0	Policy boundary before native DirectInput; a site or a later Winsock wrapper does not establish success here.
+startup	device.winsock	call	426650	42679c	7bfba0	Policy boundary; neither a wrapper nor a set flag proves the service succeeded. No networking.
+startup	device.connection	call	426650	4267b3	43efb0	First-use construction can cross transport boundaries before the later offline marker. Keep denied.
+startup	device.sound	call	426650	4273ea	813bc0	No sound/plugin factory or dynamic module access; a referenced routine is not an acquired device.
+startup	device.render	call	426650	426816	5a74f0	Prior device and network policy cuts, resource/device lifetime and actual rendering evidence; no host access.
+startup	script.jobs	indirect	65a770	65a7bf	-	Live registered job-specific vtable slot +4; stored job or method name is not dispatch.
+startup	provider.activation	callback	657380	657387	-	Provider argument installation, membership, order and delivery; never invoke a guessed pointer.
+startup	entity.import	call	47eb70	47ee19	6f92b0	Closed module identity, import-time side effects and binding outcomes before explicit personality startup.
+startup	personality.init	call	42c040	42cd90	657140	Actual resolved callable, arguments and successful safe handoff; no script execution here.
+startup	personality.start	call	42c040	42ce30	657140	Ordered successful init and start results, not just matching helper addresses.
+startup	first.update	call	4014b0	4016a4	42acf0	App returned success; time, input and task tick are distinct from site presence.
+menu	load.threshold	script-callback	LoadScreenController.pyc@485	108	self.callback	Actual threshold, same live controller and delivery; static callback reference is not completion.
+menu	load.enterGame	script-callback	BWPersonality.pyc@7c7	31	BigWorld.callback	Schedule and deliver enterGame, not only the other fade callback.
+menu	local.account	script-site	BWPersonality.pyc@1012	272	FakeAccount	Nonempty admitted offline marker selected the local path, not Login.
+menu	account.defer	script-callback	BWPersonality.pyc@1012	296	BigWorld.callback	Schedule and deliver loaded on this same offline account, not just enqueue it.
+menu	preview.entity	script-site	Bitcasters/Const.pyc@2e8	24	BigWorld.createEntity	Viewer is a preview entity; require corresponding scene and live model.
+menu	mode.select	script-indirect	BWPersonality.pyc@36a	38	getattr()	Actual factory selected CharSelection; a dynamic name does not identify an instantiated mode.
+menu	selection.load	script-site	Bitcasters/mode/CharSelection.pyc@9e6	53	_load_offline_characters	Admitted local profile and nonempty selectable row; empty/invalid branch is not menu success.
+menu	selection.layer	script-site	Bitcasters/mode/CharSelection.pyc@9e6	263	create	Live character layer, rendered and usable for this viewer and row; metadata is not a frame.
+menu	selection.click	script-callback	Bitcasters/mode/CharSelection.pyc@9e6	348	BigWorld.callback	Delivery to the surviving correct layer/index; the early and late registrations are distinct.
+world	select.local	script-site	Bitcasters/mode/CharSelection.pyc@148f	129	BWPersonality.EnterOfflineWorld	Selected offline record and transition; do not combine with the alternate online arm.
+world	spawn.space	script-site	BWPersonality.pyc@3bcb	45	BigWorld.createSpace	Fresh local space, approved mapped geometry and load completion.
+world	spawn.avatar	script-site	BWPersonality.pyc@3bcb	357	BigWorld.createEntity	Correct typed Avatar in this fresh space; preview entity or placeholder is insufficient.
+world	spawn.player	script-site	BWPersonality.pyc@3bcb	400	BigWorld.player	Designation of that same entity as the player, not a lookup or a distinct viewer.
+world	spawn.control	script-site	BWPersonality.pyc@3bcb	422	BigWorld.controlEntity	Explicit control of that same player; avoid conflating creation and ownership.
+world	spawn.lifecycle	script-indirect	BWPersonality.pyc@3bcb	937	BigWorld.player().enterWorld	Resolve specialization, correct receiver and single lifecycle delivery; a named lookup is not a class proof.
+world	world.transition	script-callback	Bitcasters/mode/Loading.pyc@3bf	59	BigWorld.callback	Progress reached threshold with WorldMode as next and transition delivered; initial Loading has no next mode.
+world	world.mailbox	script-indirect	Bitcasters/mode/WorldMode.pyc@1519	427	BigWorld.player().base.checkGold	Resolve required local behavior without fictional mailbox success, RPC or server contact.
+world	world.motion	script-site	Bitcasters/layers/PlayerStatus.pyc@1156	194	player.ph.setDirection	Usable HUD plus controlled movement in one space; a direction setter, two spawn positions or a teleport do not prove motion.

@@ -1,0 +1,110 @@
+[
+  {
+    "case": "reference_positive",
+    "decision": "review_candidate"
+  },
+  {
+    "case": "user_noreturn_override",
+    "decision": "preserve_metadata"
+  },
+  {
+    "case": "user_signature",
+    "decision": "preserve_metadata"
+  },
+  {
+    "case": "user_flow_override",
+    "decision": "preserve_metadata"
+  },
+  {
+    "case": "user_thunk_or_symbol",
+    "decision": "preserve_metadata"
+  },
+  {
+    "case": "user_data_at_successor",
+    "decision": "preserve_metadata"
+  },
+  {
+    "case": "flag_provenance_unavailable",
+    "decision": "preserve_metadata"
+  },
+  {
+    "case": "already_may_return_no_op",
+    "decision": "no_change"
+  },
+  {
+    "case": "call_register_even_if_named",
+    "decision": "not_direct_rel32"
+  },
+  {
+    "case": "call_memory_register",
+    "decision": "not_direct_rel32"
+  },
+  {
+    "case": "call_exact_delete_iat_slot_still_indirect",
+    "decision": "not_direct_rel32"
+  },
+  {
+    "case": "tail_jump_is_not_a_call",
+    "decision": "not_direct_rel32"
+  },
+  {
+    "case": "alias_to_exact_delete_thunk_not_import_entry",
+    "decision": "internal_alias"
+  },
+  {
+    "case": "local_named_operator_delete_no_import_edge",
+    "decision": "not_exact_iat_thunk"
+  },
+  {
+    "case": "interior_of_delete_thunk",
+    "decision": "not_exact_entry"
+  },
+  {
+    "case": "array_delete_distinct_raw_symbol",
+    "decision": "different_import"
+  },
+  {
+    "case": "abort_true_terminal",
+    "decision": "different_import"
+  },
+  {
+    "case": "exception_transfer_no_normal_return",
+    "decision": "different_import"
+  },
+  {
+    "case": "same_decoration_foreign_dll",
+    "decision": "different_import"
+  },
+  {
+    "case": "display_name_equals_wrong_import_spelling",
+    "decision": "different_import"
+  },
+  {
+    "case": "unresolved_or_ordinal_only_slot",
+    "decision": "unproven_import"
+  },
+  {
+    "case": "unmarked_local_entry_byte_match",
+    "decision": "not_exact_iat_thunk"
+  },
+  {
+    "case": "second_identically_named_and_encoded_thunk_not_canonical",
+    "decision": "noncanonical_stub"
+  },
+  {
+    "case": "user_owned_name_on_exact_import_thunk",
+    "decision": "preserve_metadata"
+  },
+  {
+    "case": "user_owned_body_on_canonical_caller",
+    "decision": "preserve_metadata"
+  },
+  {
+    "case": "ff25_prefix_in_longer_body",
+    "decision": "not_exact_iat_thunk"
+  },
+  {
+    "case": "other_delete_overload",
+    "decision": "different_import"
+  }
+]

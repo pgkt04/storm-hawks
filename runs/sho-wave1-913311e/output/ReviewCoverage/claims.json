@@ -1,0 +1,441 @@
+{
+ "inputs": {
+  "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "Storm Hawks Sky Race/dev/game/fmod_event.dll": "8ce7f1ed5a0dfadbfabeff7827210a6200e597dc41672456a5c0246bba95c1c5",
+  "runs/inspection/fmodex/image.bin": "c159b46f7bee75594f6a8c2980c79c866103815f4e59a2475b117ebf8da04a15",
+  "runs/inspection/umbra/image.bin": "38f29dcdbe74036e008db1a97a307ff8137a62a55f36141e41c6898a87532884"
+ },
+ "claims": [
+  {
+   "claim": "client Winsock imports",
+   "source": "OfflineG, LoginPath",
+   "verdict": "REPRODUCED",
+   "observed": {
+    "ordinals": [
+     1,
+     2,
+     3,
+     6,
+     8,
+     9,
+     10,
+     11,
+     12,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     23,
+     52,
+     57,
+     111,
+     112,
+     115,
+     151
+    ]
+   },
+   "limit": "direct imports only; ordinals 4 connect and 13 listen absent; send, sendto, gethostbyname present"
+  },
+  {
+   "claim": "automatic UDP broadcast before script or login",
+   "source": "LoginPath, WatcherNet",
+   "verdict": "REPRODUCED",
+   "observed": {
+    "chain": [
+     {
+      "function": "0x426650",
+      "call": "0x42679c",
+      "target": "0x7bfba0",
+      "meaning": "Winsock start helper",
+      "edge": true,
+      "exits_avoiding_call": 1,
+      "branches_away": [
+       "0x42675b"
+      ]
+     },
+     {
+      "function": "0x426650",
+      "call": "0x4267b3",
+      "target": "0x43efb0",
+      "meaning": "connection singleton",
+      "edge": true,
+      "exits_avoiding_call": 1,
+      "branches_away": [
+       "0x42675b"
+      ]
+     },
+     {
+      "function": "0x43efb0",
+      "call": "0x43eff0",
+      "target": "0x43ede0",
+      "meaning": "first-use constructor",
+      "edge": true,
+      "exits_avoiding_call": 1,
+      "branches_away": [
+       "0x43efdb"
+      ]
+     },
+     {
+      "function": "0x43ede0",
+      "call": "0x43ee9a",
+      "target": "0x43dfb0",
+      "meaning": "UDP socket",
+      "edge": true,
+      "exits_avoiding_call": 0,
+      "branches_away": []
+     },
+     {
+      "function": "0x43ede0",
+      "call": "0x43eea3",
+      "target": "0x43e020",
+      "meaning": "bind 0.0.0.0:0",
+      "edge": true,
+      "exits_avoiding_call": 0,
+      "branches_away": []
+     },
+     {
+      "function": "0x43ede0",
+      "call": "0x43ee2e",
+      "target": "0x457a80",
+      "meaning": "server connection",
+      "edge": true,
+      "exits_avoiding_call": 1,
+      "branches_away": [
+       "0x43ee2a"
+      ]
+     },
+     {
+      "function": "0x457a80",
+      "call": "0x457b74",
+      "target": "0x7bd760",
+      "meaning": "Mercury nub",
+      "edge": true,
+      "exits_avoiding_call": 0,
+      "branches_away": []
+     },
+     {
+      "function": "0x7bd760",
+      "call": "0x7bdd7b",
+      "target": "0x7bb1f0",
+      "meaning": "nub socket setup",
+      "edge": true,
+      "exits_avoiding_call": 0,
+      "branches_away": []
+     },
+     {
+      "function": "0x7bb1f0",
+      "call": "0x7bb28f",
+      "target": "0x43dfb0",
+      "meaning": "second UDP socket",
+      "edge": true,
+      "exits_avoiding_call": 0,
+      "branches_away": []
+     },
+     {
+      "function": "0x43ede0",
+      "call": "0x43ef3c",
+      "target": "0x7c2410",
+      "meaning": "logger forwarder",
+      "edge": true,
+      "exits_avoiding_call": 1,
+      "branches_away": [
+       "0x43eec2"
+      ]
+     },
+     {
+      "function": "0x7c2410",
+      "call": "0x7c24f8",
+      "target": "0x7c2180",
+      "meaning": "logger init",
+      "edge": true,
+      "exits_avoiding_call": 0,
+      "branches_away": []
+     },
+     {
+      "function": "0x7c2180",
+      "call": "0x7c2193",
+      "target": "0x7c0570",
+      "meaning": "find loggers",
+      "edge": true,
+      "exits_avoiding_call": 0,
+      "branches_away": []
+     },
+     {
+      "function": "0x7c0570",
+      "call": "0x7c05f8",
+      "target": "0x7cbf60",
+      "meaning": "query, address -1",
+      "edge": true,
+      "exits_avoiding_call": 0,
+      "branches_away": []
+     },
+     {
+      "function": "0x7cbf60",
+      "call": "0x7cc05d",
+      "target": "0x7cbc90",
+      "meaning": "send query, port 20018",
+      "edge": true,
+      "exits_avoiding_call": 0,
+      "branches_away": []
+     },
+     {
+      "function": "0x7cbc90",
+      "call": "0x7cbd68",
+      "target": "0x7b3900",
+      "meaning": "endpoint send",
+      "edge": true,
+      "exits_avoiding_call": 0,
+      "branches_away": []
+     },
+     {
+      "function": "0x7b3900",
+      "call": "0x7b39b8",
+      "target": "0x82ad9e",
+      "meaning": "sendto",
+      "edge": true,
+      "exits_avoiding_call": 1,
+      "branches_away": [
+       "0x7b390b"
+      ]
+     }
+    ],
+    "port": 20018
+   },
+   "limit": "Static path. Calls assumed to return, exceptions ignored. Delivery, reply and execution not observed."
+  },
+  {
+   "claim": "discovery enable has one direct path",
+   "source": "DiscoveryNet",
+   "verdict": "REPRODUCED",
+   "observed": {
+    "callers_of_enable": [
+     "0x48fc6e"
+    ]
+   },
+   "limit": "The setter is reached through an attribute map. Separate from the automatic logger broadcast on the same port."
+  },
+  {
+   "claim": "native eval entry callers",
+   "source": "ScriptSafety",
+   "verdict": "REPRODUCED",
+   "observed": {
+    "callers": [
+     "0x4bd85e",
+     "0x4bf7df",
+     "0x63c9ad",
+     "0x6b017d"
+    ]
+   },
+   "limit": "Caller count only; labels and input reachability are the peer finding"
+  },
+  {
+   "claim": "restart and update callers",
+   "source": "W0 network-paths.json (incomplete)",
+   "verdict": "REPRODUCED",
+   "observed": {
+    "callers": {
+     "0x4203f0": [
+      "0x44c429",
+      "0x4765f1",
+      "0x47847f",
+      "0x49670a"
+     ],
+     "0x47c1d0": [
+      "0x47cb70",
+      "0x47cc3e"
+     ],
+     "0x476550": [
+      "0x477bca",
+      "0x47c4bd"
+     ]
+    },
+    "argument_before_0x4203f0": {
+     "0x44c429": "1",
+     "0x4765f1": "1",
+     "0x47847f": "1",
+     "0x49670a": "0"
+    }
+   },
+   "limit": "Direct rel32 only. 0x49670a passes 0 (close, no relaunch). 0x47cc30 is stored as a callback at 0x47d561."
+  },
+  {
+   "claim": "CRT initializer coverage",
+   "source": "OfflineG, CrtRoots, CrtGroups",
+   "verdict": "REPRODUCED",
+   "observed": {
+    "targets": 1301,
+    "unowned": 1168
+   },
+   "limit": "coverage of the W0 census, not the current database"
+  },
+  {
+   "claim": "third registration form",
+   "source": "BindingIndex",
+   "verdict": "REPRODUCED",
+   "observed": {
+    "all_calls": {
+     "0x65a6a0": 136,
+     "0x65a6f0": 9,
+     "0x65a720": 93
+    },
+    "in_CRT_stub_area": {
+     "0x65a6a0": 136,
+     "0x65a6f0": 9,
+     "0x65a720": 93
+    }
+   },
+   "limit": "W0 binding table omits 0x65a720; registration does not prove availability at a given phase"
+  },
+  {
+   "claim": "FMOD Event scans the working directory for plugin DLLs",
+   "source": "DllBoundary",
+   "verdict": "REPRODUCED",
+   "observed": {
+    "strings": {
+     "0x10023690": ".\\",
+     "0x100237b0": "%s%s*.*",
+     "0x100237a8": ".dll"
+    },
+    "find": "_findfirst",
+    "load": "?loadPlugin@System@FMOD@@QAG?AW4FMOD_RESULT@@PBDPAW4FMOD_PLUGINTYPE@@PAH@Z",
+    "method_pointer": [
+     "0x1001b934"
+    ]
+   },
+   "limit": "Static route from audio startup 0x4273ea to 0x813d2b. Interface dispatch joined by one table slot, not observed."
+  },
+  {
+   "claim": "flat DLL address form and FMOD sockets",
+   "source": "DllBoundary, UmbraImports, FmodSockets",
+   "verdict": "REPRODUCED",
+   "observed": {
+    "fmodex": {
+     "indirect_import_sites": 292,
+     "slots_named_by_FF15_FF25": 145,
+     "slots": 150,
+     "little_endian_sites": 0,
+     "socket_thunks": {
+      "0x10074c6a": "#116",
+      "0x10074c70": "#115",
+      "0x10074c76": "#18",
+      "0x10074c7c": "#108",
+      "0x10074c82": "#3",
+      "0x10074c88": "#111",
+      "0x10074c8e": "#4",
+      "0x10074c94": "#12",
+      "0x10074c9a": "#9",
+      "0x10074ca0": "#103",
+      "0x10074ca6": "#10",
+      "0x10074cac": "#23",
+      "0x10074cb2": "#19",
+      "0x10074cb8": "#16"
+     },
+     "socket_thunk_calls": [
+      "0x10002f83",
+      "0x10002f9c",
+      "0x10002fd2",
+      "0x1000300a",
+      "0x10003034",
+      "0x10003082",
+      "0x100030f3",
+      "0x1000312b",
+      "0x10003137",
+      "0x10003141",
+      "0x10003151",
+      "0x1000315d",
+      "0x10003180",
+      "0x1000318a",
+      "0x1000319d",
+      "0x100031b4",
+      "0x100031e0",
+      "0x100031fb",
+      "0x1000323d",
+      "0x1000325a"
+     ]
+    },
+    "umbra": {
+     "indirect_import_sites": 326,
+     "slots_named_by_FF15_FF25": 89,
+     "slots": 89,
+     "little_endian_sites": 0,
+     "socket_thunks": {},
+     "socket_thunk_calls": []
+    }
+   },
+   "limit": "Stored operand is big-endian offset from RVA 0x1000. FMOD connect exists; no reachable network URL shown."
+  },
+  {
+   "claim": "script inventory and eval sites",
+   "source": "PythonO, ReviewEvidence",
+   "verdict": "REPRODUCED",
+   "observed": {
+    "read": {
+     "files": 105,
+     "records": 1364,
+     "bytes": 141705
+    },
+    "not_opened": [
+     "entities/client/keys"
+    ],
+    "eval_sites": [
+     "entities/client/Avatar.pyc:enterWorld@267",
+     "entities/client/Bitcasters/CharacterModel.pyc:__init__@27",
+     "entities/client/Bitcasters/CharCreationColours.pyc:<genexpr>@12",
+     "entities/client/Bitcasters/GUI/Component.pyc:loadSprites@30",
+     "entities/client/Bitcasters/mode/CharSelection.pyc:_load_offline_characters@98",
+     "entities/client/Bitcasters/mode/ShopMode.pyc:_safe_eval_line@3",
+     "entities/client/Bitcasters/OfflineSave.pyc:_safe_eval_line@3",
+     "entities/client/BWPersonality.pyc:init@281",
+     "entities/client/BWPersonality.pyc:save_character_data@78",
+     "entities/client/RaceInfo.pyc:_reload_character_data@81",
+     "entities/generate_xml.pyc:info@68"
+    ],
+    "BigWorld_loads": 340,
+    "cached_BigWorld_loads": 2,
+    "BigWorld_names": 46
+   },
+   "limit": "Own reader. Native eval sinks (ScriptSafety) are outside this count."
+  },
+  {
+   "claim": "scripts do not directly name update, restart, discovery or watcher functions",
+   "source": "DiscoveryNet (serverDiscovery)",
+   "verdict": "REPRODUCED",
+   "observed": {
+    "matches": {},
+    "connect_loads": 1
+   },
+   "limit": "Whole names or string constants in 105 dev/res modules (keys.pyc not opened). Built strings, native callbacks and console input not excluded."
+  },
+  {
+   "claim": "CharacterModel source is stale",
+   "source": "CharacterDelta, ScriptCompare",
+   "verdict": "REPRODUCED",
+   "observed": [
+    [
+     5,
+     [
+      "entity",
+      "hair",
+      "dyes",
+      "gender",
+      "clothes"
+     ]
+    ]
+   ],
+   "limit": "Pinned compiled record only; historical source comparison is in the peer reports"
+  }
+ ],
+ "controls": {
+  "script reader: truncated": "REJECTED",
+  "script reader: extra byte": "REJECTED",
+  "script reader: wrong magic": "REJECTED",
+  "path check finds the gate before 0x47cb70": "REJECTED",
+  "path check finds the gate before 0x48fc6e": "REJECTED",
+  "CRT table read one byte late": "REJECTED"
+ },
+ "scope": "static reproduction; no original code ran and no network activity was observed"
+}

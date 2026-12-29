@@ -1,0 +1,90 @@
+{
+  "audited_source": {
+    "guest_heap.hpp": "f443f40592a817b776a19d2ae238e8308e897e83de9b1ad1c6bf059497f5a742",
+    "guest_memory.hpp": "d457f469b478d474974bb1c760c580b0bca1b97f728f55a3d0dfde1d3280822c",
+    "integer/machine.hpp": "f769ac9a246c2a1bfc8f476edef503fc2edfbabf0c957cbc0bb0d2833529a43a",
+    "whole/app_strchr.hpp": "89d42c76d0c569a926c37cf6b1225e46d377ccbcaeadabcea1d2f46f71cd143b",
+    "whole/class_window.hpp": "332778c0198f6d7447eb2abc1cb79bbb55f2b23688a242673d919697e42a494b",
+    "whole/command_guard.hpp": "0ce9f5d3f72fab2c606153e41ea1049d6e4095343bf9e2f4714cc92d80bd0e02",
+    "whole/core_crt.hpp": "5746e7700371db26411e13194c5dbc4c2785b0e820aa3a302a454f188499c454",
+    "whole/cursor_resource.hpp": "9987063837ef491c9fcd6ff562242108d0bd8c9c5fbd4c9442d4f4b7f41f5821",
+    "whole/image.cpp": "7769346cfe26a8b3550fc909933f4354261f0f79b4526ab2e53ff8bfde99c4d6",
+    "whole/image_data.py": "bd1c8e11af2b56b7ff92a10786f7f084d419822ea5ae9eed49082786862c9a7e",
+    "whole/loader.cpp": "47fe8963e7fa739ad065ffa476729c73232399c4446ed87d6ce6b3e54f6793e8",
+    "whole/main.cpp": "42839677d1974cf01c09c3e5621d500a2ef174ba22dbe874587b5c156d0cf95b",
+    "whole/mutex_guest.hpp": "7f940a086d06fe68643567fb9a7b7c22dd6714dc469075314a8414aff22c228a",
+    "whole/program.cpp": "54c6507209715197c719228d9cbd8d97f15e5d2f93698cc8f9b84a326f7112d2",
+    "whole/program.hpp": "368eb06a3069fa6d7f0e1d8fe07709784d78871510b98c688480d5392810f43b",
+    "whole/stream_words.hpp": "e6f58b9dc8d375c74861b9b13a16581e03b6fbd136f00459ad2203a06ca3a6a0",
+    "whole/tls_layout.hpp": "9ebe4e29878a1301cc9b4dde0cecd0566688d5b9ecd5f066b335451b347e4f78"
+  },
+  "candidate_page": [
+    "0x301000",
+    "0x302000"
+  ],
+  "index": "56a1fa3836a4275a179de95297c1cb134abccd3dd10f1337778c2e5e0c9c9c70",
+  "limit": "Fixed placement and direct literal evidence only; no absence claim for computed addresses.",
+  "listing": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+  "literal_scan_inclusive": [
+    "0x300ff1",
+    "0x301007"
+  ],
+  "pe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "pe_le32_hits": 0,
+  "reservations_half_open": {
+    "adjust_page": [
+      "0x7ffd8000",
+      "0x7ffd9000"
+    ],
+    "all_accepted_stacks_envelope": [
+      "0x0",
+      "0x300000"
+    ],
+    "block_page": [
+      "0x7ffda000",
+      "0x7ffdb000"
+    ],
+    "command": [
+      "0x300000",
+      "0x301000"
+    ],
+    "cursor_window": [
+      "0x91000000",
+      "0x92000000"
+    ],
+    "fixed_image_including_text_and_padding": [
+      "0x400000",
+      "0xa79000"
+    ],
+    "heap": [
+      "0x20000000",
+      "0x21000000"
+    ],
+    "modes_page": [
+      "0x7ffd9000",
+      "0x7ffda000"
+    ],
+    "mutex_band": [
+      "0xd4000000",
+      "0xd5000000"
+    ],
+    "stack": [
+      "0x100000",
+      "0x200000"
+    ],
+    "stream_window": [
+      "0x90000000",
+      "0x91000000"
+    ],
+    "teb": [
+      "0x7ffde000",
+      "0x7ffdf000"
+    ],
+    "vector_page": [
+      "0x7ffdb000",
+      "0x7ffdc000"
+    ]
+  },
+  "run": "sho-sync-roots-913311e",
+  "w22_canonical_const_or_ram_hits": 0
+}

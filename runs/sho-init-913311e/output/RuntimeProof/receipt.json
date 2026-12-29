@@ -1,0 +1,121 @@
+{
+  "scope": "conditional static frame constraints only",
+  "grants": [],
+  "instructions": 116,
+  "client": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "index": "87ada2d5afdd7a49ee16db03969c08181fc8996d96db2f3b7edae0c3202a9265",
+  "functions": "e802a8a0960dc9f8bfb683ed6e2d5f61decf08660b5b3050b47f6c4fd9d1222e",
+  "imports": "95fcd62539f1e6bcf51b8edd17527e022d4dfec4c95a639463503ff78d000d63",
+  "pages": "a9d47ed1f6ba3c21ff24174dc4de3de5c4b16e15c80d85da29a4422d68f882f8",
+  "services": [
+    {
+      "pc": "0x69579b",
+      "service": "system_filetime",
+      "iat": "0x8a40d4",
+      "esp": "0x1fffd8",
+      "pending": "0x1fffd4",
+      "resume": "0x6957a1",
+      "pop": 4,
+      "after": "0x1fffdc",
+      "ceiling": "0x1ffffc",
+      "output": [
+        "0x1ffff0",
+        "0x1ffff8"
+      ],
+      "eax": "void"
+    },
+    {
+      "pc": "0x6957a7",
+      "service": "process_id",
+      "iat": "0x8a404c",
+      "esp": "0x1fffdc",
+      "pending": "0x1fffd8",
+      "resume": "0x6957ad",
+      "pop": 0,
+      "after": "0x1fffdc",
+      "ceiling": "0x1ffffc",
+      "output": null,
+      "eax": "u32"
+    },
+    {
+      "pc": "0x6957af",
+      "service": "thread_id",
+      "iat": "0x8a408c",
+      "esp": "0x1fffdc",
+      "pending": "0x1fffd8",
+      "resume": "0x6957b5",
+      "pop": 0,
+      "after": "0x1fffdc",
+      "ceiling": "0x1ffffc",
+      "output": null,
+      "eax": "u32"
+    },
+    {
+      "pc": "0x6957b7",
+      "service": "tick_count",
+      "iat": "0x8a4098",
+      "esp": "0x1fffdc",
+      "pending": "0x1fffd8",
+      "resume": "0x6957bd",
+      "pop": 0,
+      "after": "0x1fffdc",
+      "ceiling": "0x1ffffc",
+      "output": null,
+      "eax": "u32"
+    },
+    {
+      "pc": "0x6957c3",
+      "service": "performance_counter",
+      "iat": "0x8a4070",
+      "esp": "0x1fffd8",
+      "pending": "0x1fffd4",
+      "resume": "0x6957c9",
+      "pop": 4,
+      "after": "0x1fffdc",
+      "ceiling": "0x1ffffc",
+      "output": [
+        "0x1fffe8",
+        "0x1ffff0"
+      ],
+      "eax": "BOOL"
+    },
+    {
+      "pc": "0x694d01",
+      "service": "startup_info",
+      "iat": "0x8a4060",
+      "esp": "0x1fff80",
+      "pending": "0x1fff7c",
+      "resume": "0x694d07",
+      "pop": 4,
+      "after": "0x1fff84",
+      "ceiling": "0x200000",
+      "output": [
+        "0x1fff94",
+        "0x1fffd8"
+      ],
+      "eax": "void"
+    },
+    {
+      "pc": "0x694d27",
+      "service": "interlocked_compare_exchange",
+      "iat": "0x8a4064",
+      "esp": "0x1fff78",
+      "pending": "0x1fff74",
+      "resume": "0x694d2d",
+      "pop": 12,
+      "after": "0x1fff84",
+      "ceiling": "0x200000",
+      "output": [
+        "0xa74b14",
+        "0xa74b18"
+      ],
+      "eax": "old-dword"
+    }
+  ],
+  "open_shadow": "0x1ffff4",
+  "open_ret": "0x1fff80",
+  "close_shadow_if_balanced": "0x1fff80",
+  "close_ret_if_balanced": "0x1ffffc",
+  "root_ret_read_if_balanced": "0x200000",
+  "root_shadow": false
+}

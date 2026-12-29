@@ -1,0 +1,408 @@
+{
+  "inputs": {
+    "PythonO_modules.json": "d69b5cad8637da96ae9383ff52f8a2948bfd1a2bb33f57fe6fe250d85eb471cb",
+    "source-selection.tsv": "fd4bfcdd09bd15237e55456b9eb99adf286f25f7155fcb522d120efd6fdef33e",
+    "x87-registers.json": "dedcd8a3d57c1ebf113ab720e9732c030702b08ac12332d7f1d2e2e71375261c",
+    "x87-static-pilot.json": "5d6165061336a39a21f9cdc94fd652b8a06ac41dc5d9055811c4ae472a8b6f8c"
+  },
+  "pilot": {
+    "add_af_control": {
+      "authority": "SPEC_VECTOR: adding zero in low nibble cannot carry to bit 4",
+      "incoming_AF": 1,
+      "instruction": "ADD ESP,0x10",
+      "raw_ir_explicit_register_writes": [
+        "CF",
+        "ESP",
+        "OF",
+        "PF",
+        "SF",
+        "ZF"
+      ],
+      "unmodeled_preserve_outgoing_AF": 1,
+      "va": "0x6634eb",
+      "x86_defined_arithmetic_flags": [
+        "CF",
+        "PF",
+        "AF",
+        "ZF",
+        "SF",
+        "OF"
+      ],
+      "x86_spec_outgoing_AF": 0
+    },
+    "fp_site_ir_registers": [
+      "EAX",
+      "ECX",
+      "ESI",
+      "FPUInstructionPointer",
+      "ST0",
+      "ST1",
+      "ST2",
+      "ST3",
+      "ST4",
+      "ST5",
+      "ST6",
+      "ST7"
+    ],
+    "image_base": "0x400000",
+    "image_sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "order_control": {
+      "authority": "SPEC_VECTOR; not an observation",
+      "b32_A": [
+        "2^68",
+        "-2^68",
+        "1",
+        "1"
+      ],
+      "b32_B": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "per_precision": {
+        "24": {
+          "ascending": 2,
+          "descending": 0
+        },
+        "53": {
+          "ascending": 2,
+          "descending": 0
+        },
+        "64": {
+          "ascending": 2,
+          "descending": 0
+        }
+      },
+      "pseudocode_sha256": "b72ae35d00f908b965cc22a301a15e10d6af96fef2b283b42a8c1c6507777df5",
+      "rounding": "nearest-even, masked exceptions"
+    },
+    "units": [
+      {
+        "bytes": 35,
+        "containing_function": "006027a0",
+        "end_exclusive": "0x6027c3",
+        "file_offset": "0x2027a0",
+        "instructions": 13,
+        "mnemonics": {
+          "faddp": 3,
+          "fld": 4,
+          "fmul": 4,
+          "mov": 1,
+          "ret": 1
+        },
+        "raw_ir_op_classes": {
+          "COPY": 69,
+          "FLOAT2FLOAT": 8,
+          "FLOAT_ADD": 3,
+          "FLOAT_MULT": 4,
+          "INT_ADD": 9,
+          "LOAD": 10,
+          "RETURN": 1
+        },
+        "raw_ir_ops": 104,
+        "span_sha256": "1b8976a3094256813fb8510c91d651e4eef5ca93bc095c4e4210271b1dac3d1a",
+        "start": "0x6027a0"
+      },
+      {
+        "bytes": 31,
+        "containing_function": "00663370",
+        "end_exclusive": "0x6634f1",
+        "file_offset": "0x2634d2",
+        "instructions": 12,
+        "mnemonics": {
+          "add": 1,
+          "call": 1,
+          "fst": 3,
+          "fstp": 1,
+          "lea": 1,
+          "mov": 1,
+          "pop": 2,
+          "push": 1,
+          "ret": 1
+        },
+        "raw_ir_op_classes": {
+          "CALL": 1,
+          "COPY": 18,
+          "FLOAT2FLOAT": 4,
+          "INT_ADD": 9,
+          "INT_AND": 2,
+          "INT_CARRY": 1,
+          "INT_EQUAL": 2,
+          "INT_SCARRY": 1,
+          "INT_SLESS": 1,
+          "INT_SUB": 2,
+          "LOAD": 3,
+          "POPCOUNT": 1,
+          "RETURN": 1,
+          "STORE": 6
+        },
+        "raw_ir_ops": 52,
+        "span_sha256": "189eda8bf02754e2f1dbadbee4bc381838db3965ec20f546f7b4456c902bb7fa",
+        "start": "0x6634d2"
+      }
+    ]
+  },
+  "revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+  "script": {
+    "cached_ignored_docstring_counts": {
+      "entities/client/Bitcasters/GUI/Button.pyc": 4,
+      "entities/client/Bitcasters/GUI/Checkbox.pyc": 2,
+      "entities/client/Bitcasters/GUI/Clickable.pyc": 10,
+      "entities/client/Bitcasters/GUI/Draggable.pyc": 1,
+      "entities/client/Bitcasters/GUI/Gauge.pyc": 2,
+      "entities/client/Bitcasters/GUI/Label.pyc": 3,
+      "entities/client/Bitcasters/GUI/MouseEventHandler.pyc": 1,
+      "entities/client/Bitcasters/GUI/Slider.pyc": 2,
+      "entities/client/Bitcasters/GUI/TextField.pyc": 3,
+      "entities/client/Bitcasters/GUI/Tooltip.pyc": 1,
+      "entities/client/Bitcasters/GUI/Viewport.pyc": 13,
+      "entities/client/Bitcasters/RepeatedTask.pyc": 2,
+      "entities/client/Bitcasters/layers/Factory.pyc": 22,
+      "entities/client/Bitcasters/layers/PlayerStatus.pyc": 1,
+      "entities/client/Bitcasters/layers/circle_menu.pyc": 2,
+      "entities/client/Bitcasters/layers/inventory.pyc": 4,
+      "entities/client/Bitcasters/layers/rectangle_menu.pyc": 3,
+      "entities/client/LoadScreenController.pyc": 2,
+      "entities/client/Startup.pyc": 1,
+      "entities/client/keys.pyc": 2,
+      "entities/common/InventoryItem.pyc": 1,
+      "entities/common/prettyprint.pyc": 1
+    },
+    "duplicate_named_scopes": [
+      {
+        "occurrences": 2,
+        "pyc": "entities/client/Avatar.pyc",
+        "scope": "<module>.Avatar.unlock"
+      }
+    ],
+    "exact_docstring_control": {
+      "co_consts_index": 0,
+      "code_object_index_path": [
+        3,
+        1
+      ],
+      "code_object_offset": "0x2cb",
+      "exact_constant_equal": false,
+      "first_different_byte_index": 13,
+      "label": "CONSISTENT_LINES_DIFFER",
+      "original_byte": 9,
+      "original_constant_length": 209,
+      "original_constant_sha256": "cac55cbb3c98a8df21ee938845770c4887be106a73897be202c20f754b54c058",
+      "pyc": "entities/client/Bitcasters/GUI/Button.pyc",
+      "pyc_blob": "5d134aa760f612145264241738712a531bac4a0d",
+      "selected_source_blob": "27a68645764624ec3f424801d49da3cff2f27290",
+      "source_byte": 32,
+      "source_length": 265,
+      "source_line": 19,
+      "source_sha256": "4b8d1382c45e16c7f4337857f80cca2918a914f4c257e6b8011200688c28fd58",
+      "whitespace_token_sequence_equal": true
+    },
+    "excluded_body_paths": {
+      "entities/client/keys.pyc": {
+        "classes": 1,
+        "code_bytes": 1827,
+        "code_objects": 6,
+        "functions": 4
+      }
+    },
+    "independently_framed_objects": {
+      "anonymous": 102,
+      "bytecode_bytes": 141705,
+      "class": 109,
+      "distinct_named_scopes_including_root": 1261,
+      "function": 1048,
+      "module": 105
+    },
+    "other_dev_loose_paths": [],
+    "per_snapshot_against_pinned_selection": {
+      "7fdeec9101628ed7d3707bfc28f17f817704d607": {
+        "different_blob": [
+          {
+            "observed": "8ec59442331b5d93f80dc9a19e0fed0384a2abf0",
+            "pyc": "entities/client/Avatar.pyc",
+            "selected": "8bbe80ae0adec7a223bf46e4d744abd4e000625d"
+          },
+          {
+            "observed": "a7972a1b55c4644aa771fb6a50aedbc91126ff2b",
+            "pyc": "entities/client/BWPersonality.pyc",
+            "selected": "d9f3724f98aabbd452b8f1573283e438804e3d6f"
+          },
+          {
+            "observed": "40dc39eeaa1b8f6d5e5678b3f876f118359109f4",
+            "pyc": "entities/client/Bitcasters/GUI/Component.pyc",
+            "selected": "218994e576335eb446dc2d337366ade198eb90d6"
+          },
+          {
+            "observed": "105a0502e82a7ba2aa19e9dd61010db5ad90ec48",
+            "pyc": "entities/client/Bitcasters/GUI/Inventorybutton.pyc",
+            "selected": "c075ace1684790180346b3f5d930141458036b18"
+          },
+          {
+            "observed": "cc078b41b0ae64552e01ee6355487d2d958ab61b",
+            "pyc": "entities/client/Bitcasters/mode/CharCreation.pyc",
+            "selected": "8e66466db6e4ab452544c0e5262199ff206ca6f1"
+          },
+          {
+            "observed": "bf1ccefc6fa01ca61f393f96f82a3cf4ff3382ab",
+            "pyc": "entities/client/Bitcasters/mode/CharSelection.pyc",
+            "selected": "c17ce40ddce050f7c8a11303fbb30802cf84dc16"
+          },
+          {
+            "observed": "128cb0f889754e1c565f47578f0feab2b0a99cd8",
+            "pyc": "entities/client/Bitcasters/mode/Inventory.pyc",
+            "selected": "025db5ba4e828b0ca0d721d8d21fd9d3d04a21bf"
+          },
+          {
+            "observed": "d7a9c68ab6835af4925623c127894884c986eac9",
+            "pyc": "entities/client/Bitcasters/mode/Prelogin.pyc",
+            "selected": "2c74aad09770f80f68be7ad0b088697e51f330e0"
+          },
+          {
+            "observed": "16110f2ba2b35d2602c506581f96ae8e2e94d607",
+            "pyc": "entities/client/Bitcasters/mode/ShopMode.pyc",
+            "selected": "0cccf584c70198eec896db6e18a08b9313b24654"
+          },
+          {
+            "observed": "2efc4ed03351ed05bdc0c3c62a4297718929f857",
+            "pyc": "entities/client/Bitcasters/mode/WorldMode.pyc",
+            "selected": "bcef1fe88926ed93ed003d95651bca7352480908"
+          },
+          {
+            "observed": "cea76e786090bc1b5e7a8305e8b6542b99dcff0f",
+            "pyc": "entities/client/RaceInfo.pyc",
+            "selected": "6164da28099d9dd251761d741aa15f6c96a079c9"
+          },
+          {
+            "observed": "5f3b2ed5a34bc2ef640beff51902347c8af2bc93",
+            "pyc": "entities/client/Race_Boost.pyc",
+            "selected": "5a68fac9510b51504dc6fc1dc3d74a1801e2fb0d"
+          },
+          {
+            "observed": "6506ce53dfa6cb28ac323c2ff59fb46d4b5f6905",
+            "pyc": "entities/client/Race_Crystal.pyc",
+            "selected": "7fe2e5538dd1aecd9b12d823aef4b5ab987143a7"
+          },
+          {
+            "observed": "7d1e4c5039727e42244654de5001b1b0275682bc",
+            "pyc": "entities/client/User.pyc",
+            "selected": "94aba919a6aef8fdf8fd4be5edb872b8b06516fc"
+          }
+        ],
+        "missing": [
+          "entities/client/Bitcasters/OfflineSave.pyc"
+        ],
+        "path_hits": 105,
+        "selected_blob_at_path": 91
+      },
+      "8c50cf4b7f66793f8f9cbabc1172538b0a606980": {
+        "different_blob": [
+          {
+            "observed": "f7af3d3ab7753c7f14a820fa3b2597568b828326",
+            "pyc": "entities/client/BWPersonality.pyc",
+            "selected": "d9f3724f98aabbd452b8f1573283e438804e3d6f"
+          },
+          {
+            "observed": "984c99d39b9fa5b16adc5007abc4fcdecb0cda4a",
+            "pyc": "entities/client/RaceInfo.pyc",
+            "selected": "6164da28099d9dd251761d741aa15f6c96a079c9"
+          }
+        ],
+        "missing": [],
+        "path_hits": 106,
+        "selected_blob_at_path": 104
+      },
+      "913311e027f30ba27b887cb5a66569b8ffe7329d": {
+        "different_blob": [],
+        "missing": null,
+        "path_hits": 18,
+        "selected_blob_at_path": 18
+      }
+    },
+    "selection_matrix": [
+      {
+        "compiler_comparison": "NOT_TESTED",
+        "n": 78,
+        "projection": "CONSISTENT_LINES_DIFFER",
+        "revision": "8c50cf4"
+      },
+      {
+        "compiler_comparison": "NOT_TESTED",
+        "n": 9,
+        "projection": "CONSISTENT_WITH_LINES",
+        "revision": "8c50cf4"
+      },
+      {
+        "compiler_comparison": "NOT_TESTED",
+        "n": 1,
+        "projection": "SAME_DEFS_CONTENT_DIFFERS",
+        "revision": "8c50cf4"
+      },
+      {
+        "compiler_comparison": "NOT_TESTED",
+        "n": 18,
+        "projection": "CONSISTENT_WITH_LINES",
+        "revision": "913311e"
+      }
+    ],
+    "selection_paths": 106,
+    "stale_arity_control": {
+      "co_consts_index_path": [
+        28
+      ],
+      "pyc_argcount": 5,
+      "pyc_blob": "f3c556177f1e885ef1f76578f869ace9dcf65c99",
+      "pyc_code_object_offset": "0x376a",
+      "pyc_parameter_names": [
+        "entity",
+        "hair",
+        "dyes",
+        "gender",
+        "clothes"
+      ],
+      "selected_source_blob": "96aa56f858f26d837297c6eca0f7a1f5a3803b6d",
+      "selected_source_parameter_count": 4,
+      "selected_source_parameter_names": [
+        "entity",
+        "hair",
+        "dyes",
+        "gender"
+      ],
+      "source_line": 313
+    },
+    "tree_counts": {
+      "Storm Hawks Sky Race/dev/big_res_packed/": {
+        "exact_sibling_pairs": 0,
+        "py": 0,
+        "py_only": [],
+        "pyc": 621,
+        "pyc_only": 621
+      },
+      "Storm Hawks Sky Race/dev/res/": {
+        "exact_sibling_pairs": 18,
+        "py": 19,
+        "py_only": [
+          "entities/client/BWPersonalityOG.py"
+        ],
+        "pyc": 106,
+        "pyc_only": 88
+      }
+    },
+    "type_normalization_control_anchor": {
+      "authority": "synthetic scalar records only; not a package code edit or a compiler comparison",
+      "co_consts_index": 3,
+      "code_object_index_path": [],
+      "field_offset": "0x8f",
+      "input_tag": "i",
+      "pyc": "entities/client/Account.pyc",
+      "synthetic_alternate_tag": "l",
+      "type_projection_equal": true,
+      "typed_constant_equal": false,
+      "value": 15
+    },
+    "verified_pyc_body_sha256": 105,
+    "verified_pyc_tree_path_blob": 106,
+    "verified_selected_source_tree_path_blob": 106,
+    "verified_source_body_sha256": 105
+  }
+}

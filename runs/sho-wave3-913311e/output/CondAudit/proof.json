@@ -1,0 +1,269 @@
+{
+  "bands": [
+    "0x400000",
+    "0x410000",
+    "0x4a0000",
+    "0x620000",
+    "0x690000"
+  ],
+  "instruction_starts": 100435,
+  "inventory": {
+    "distinct_ram_slots": 152,
+    "forms": {
+      "BSR": 3,
+      "CMOVA": 10,
+      "CMOVC": 4,
+      "CMOVG": 26,
+      "CMOVGE": 1,
+      "CMOVL": 22,
+      "CMOVLE": 1,
+      "CMOVNZ": 5,
+      "CMOVZ": 9,
+      "CMPSB.REPE": 178,
+      "CMPXCHG.LOCK": 2,
+      "CPUID": 66,
+      "JMP": 5816,
+      "MOVSB.REP": 3,
+      "MOVSD.REP": 708,
+      "STOSD.REP": 29,
+      "STOSW.REP": 7
+    },
+    "indirect_spaces": {
+      "ram": 5508,
+      "register": 91,
+      "unique": 217
+    },
+    "op_rows": {
+      "BRANCH": 36409,
+      "BRANCHIND": 5816,
+      "CBRANCH": 95817
+    },
+    "owners": {
+      "indirect": 5605,
+      "interior": 619,
+      "local": 3
+    },
+    "rows_by_w2_owner_class": {
+      "indirect": {
+        "blocked": 5660,
+        "unowned": 156
+      },
+      "interior": {
+        "blocked": 949,
+        "unowned": 54
+      },
+      "local": {
+        "blocked": 71
+      }
+    },
+    "sites": {
+      "indirect": 5816,
+      "interior": 1003,
+      "local": 4
+    },
+    "slot_extrema": [
+      "0x8a4044",
+      "0x8a4a38"
+    ]
+  },
+  "matched_hazard_rows": 219,
+  "mutation_denials": {
+    "bool_width": "operand",
+    "computed_space": "operand",
+    "effect_after_jcc": "interior",
+    "indirect_even_with_listed_ram": "indirect",
+    "local_hidden_before_terminal": "local",
+    "local_space": "local",
+    "missing_false": "unlisted",
+    "missing_taken": "unlisted",
+    "narrow_target": "operand",
+    "slot_relabelled_direct": "encoding",
+    "wide_flag": "operand",
+    "wrong_displacement": "operand",
+    "wrong_flag": "operand",
+    "wrong_opcode": "unsupported"
+  },
+  "trapped_instructions": {
+    "indirect": 90,
+    "interior": 58,
+    "local": 4
+  },
+  "witnesses": {
+    "0040101d": {
+      "code": "7439",
+      "decision": "direct",
+      "local_taken_op": {},
+      "mnemonic": "JZ",
+      "native_edges": [
+        "0x401058",
+        "0x40101f"
+      ],
+      "op_count": 1
+    },
+    "0040102b": {
+      "code": "eb03",
+      "decision": "direct",
+      "local_taken_op": {},
+      "mnemonic": "JMP",
+      "native_edges": [
+        "0x401030"
+      ],
+      "op_count": 1
+    },
+    "004010f2": {
+      "code": "f3a6",
+      "decision": "interior",
+      "local_taken_op": {},
+      "mnemonic": "CMPSB.REPE",
+      "native_edges": [],
+      "op_count": 27
+    },
+    "004011f3": {
+      "code": "f3a5",
+      "decision": "interior",
+      "local_taken_op": {},
+      "mnemonic": "MOVSD.REP",
+      "native_edges": [],
+      "op_count": 17
+    },
+    "004012e2": {
+      "code": "ff248598144000",
+      "decision": "indirect",
+      "local_taken_op": {},
+      "mnemonic": "JMP",
+      "native_edges": [],
+      "op_count": 4
+    },
+    "00401be8": {
+      "code": "ff2570438a00",
+      "decision": "indirect",
+      "local_taken_op": {},
+      "mnemonic": "JMP",
+      "native_edges": [],
+      "op_count": 1
+    },
+    "00405621": {
+      "code": "f00fb15104",
+      "decision": "local",
+      "local_taken_op": {
+        "13": 16,
+        "15": 18
+      },
+      "mnemonic": "CMPXCHG.LOCK",
+      "native_edges": [],
+      "op_count": 19
+    },
+    "0041ba55": {
+      "code": "ffe0",
+      "decision": "indirect",
+      "local_taken_op": {},
+      "mnemonic": "JMP",
+      "native_edges": [],
+      "op_count": 1
+    },
+    "004ad152": {
+      "code": "0f44f3",
+      "decision": "interior",
+      "local_taken_op": {},
+      "mnemonic": "CMOVZ",
+      "native_edges": [],
+      "op_count": 4
+    },
+    "0062e115": {
+      "code": "0fbd442410",
+      "decision": "local",
+      "local_taken_op": {
+        "5": 12,
+        "9": 12,
+        "11": 6
+      },
+      "mnemonic": "BSR",
+      "native_edges": [],
+      "op_count": 13
+    },
+    "00695872": {
+      "code": "0fa2",
+      "decision": "local",
+      "local_taken_op": {
+        "2": 35,
+        "4": 37,
+        "6": 39,
+        "8": 41,
+        "10": 43,
+        "12": 45,
+        "14": 47,
+        "16": 49,
+        "18": 51,
+        "20": 53,
+        "22": 55,
+        "24": 57,
+        "26": 59,
+        "28": 61,
+        "30": 63,
+        "32": 65,
+        "34": 67,
+        "36": 67,
+        "38": 67,
+        "40": 67,
+        "42": 67,
+        "44": 67,
+        "46": 67,
+        "48": 67,
+        "50": 67,
+        "52": 67,
+        "54": 67,
+        "56": 67,
+        "58": 67,
+        "60": 67,
+        "62": 67,
+        "64": 67,
+        "66": 67
+      },
+      "mnemonic": "CPUID",
+      "native_edges": [],
+      "op_count": 74
+    },
+    "00695885": {
+      "code": "0fa2",
+      "decision": "local",
+      "local_taken_op": {
+        "2": 35,
+        "4": 37,
+        "6": 39,
+        "8": 41,
+        "10": 43,
+        "12": 45,
+        "14": 47,
+        "16": 49,
+        "18": 51,
+        "20": 53,
+        "22": 55,
+        "24": 57,
+        "26": 59,
+        "28": 61,
+        "30": 63,
+        "32": 65,
+        "34": 67,
+        "36": 67,
+        "38": 67,
+        "40": 67,
+        "42": 67,
+        "44": 67,
+        "46": 67,
+        "48": 67,
+        "50": 67,
+        "52": 67,
+        "54": 67,
+        "56": 67,
+        "58": 67,
+        "60": 67,
+        "62": 67,
+        "64": 67,
+        "66": 67
+      },
+      "mnemonic": "CPUID",
+      "native_edges": [],
+      "op_count": 74
+    }
+  }
+}

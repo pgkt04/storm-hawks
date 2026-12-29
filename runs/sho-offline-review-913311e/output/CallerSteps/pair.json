@@ -1,0 +1,67 @@
+{
+  "agreed": {
+    "active_definitions": 7858,
+    "all_case_kinds": {
+      "bind": 3,
+      "branch": 131013,
+      "call": 61463,
+      "data": 5,
+      "initializer": 1,
+      "invoke": 5,
+      "native": 1137689,
+      "ret": 31696,
+      "service": 1969,
+      "stop": 59259,
+      "switch": 2
+    },
+    "all_cases": 1423105,
+    "all_cases_without_owner": 94862,
+    "canonical bytes": 8745648,
+    "case_kinds": {
+      "branch": 5000,
+      "call": 3483,
+      "native": 44055,
+      "ret": 1421,
+      "service": 105,
+      "stop": 1164,
+      "switch": 2
+    },
+    "case_operations": 1437,
+    "case_receipt_sha256": "2bfa1eb6b8b2c3df0692c8fa2950d1ec5b6c43348d91a27d343dc9d589c31733",
+    "cut_causes": {
+      "emitted-stop": 7350,
+      "policy-gated": 5,
+      "wrong-parent": 2
+    },
+    "frontiers SHA-256": "8105b8435b88743375897c4f9fa9c427b789829cef2fab853e4bfd551a3a2d88",
+    "graph": {
+      "cuts": 7357,
+      "duplicate-cut-keys": 5121,
+      "repeated-state-edges": 75470,
+      "same-pc-different-stack": 475432,
+      "states": 905001,
+      "truncated-roots": 435
+    },
+    "inline_string_sites": 927,
+    "limit_edges": {
+      "depth": 1,
+      "states": 32759
+    },
+    "operation_sites": 1267775,
+    "original_functions": 34277,
+    "path_arcs": {
+      "branch": 40469,
+      "call": 33447,
+      "fallthrough": 502167,
+      "resume": 8243
+    },
+    "paths_with_repeated_pc": 271,
+    "pre only": "pre",
+    "program_blocks": 45821,
+    "root count": 997,
+    "unique_path_pcs": 36618
+  },
+  "caller_steps_receipt_sha256": "a2628c4d96f2e84e9a8f7aad840aac632b41cb820e55265dc7d376b22e77c7dd",
+  "verdict": "OK",
+  "walk_paths_receipt_sha256": "a5c25aea330ae82553cf98051821d2488b883ec54617d67433943cf03d0bcf3d"
+}

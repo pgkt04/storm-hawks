@@ -1,0 +1,6127 @@
+{
+  "schema": "sho.pilot.known-answer/1",
+  "reference": "SPEC_VECTOR + STATIC_INPUT; never original observation",
+  "revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+  "image": "Storm Hawks Sky Race/dev/game/sho.exe",
+  "image_sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "image_base": 4194304,
+  "extents": [
+    {
+      "start_va": 6301600,
+      "end_va_exclusive": 6301635,
+      "rva": 2107296,
+      "file_offset": 2107296,
+      "sha256": "1b8976a3094256813fb8510c91d651e4eef5ca93bc095c4e4210271b1dac3d1a"
+    },
+    {
+      "start_va": 6698194,
+      "end_va_exclusive": 6698225,
+      "rva": 2503890,
+      "file_offset": 2503890,
+      "sha256": "189eda8bf02754e2f1dbadbee4bc381838db3965ec20f546f7b4456c902bb7fa"
+    },
+    {
+      "start_va": 4322912,
+      "end_va_exclusive": 4322972,
+      "rva": 128608,
+      "file_offset": 128608,
+      "sha256": "f860ae9c14a977a169a4aefb78a2b400cb2dcd0c94cd283c5e99908e7ef62bad"
+    }
+  ],
+  "format": {
+    "data_access": "[instruction preferred VA, R|W, guest address, little-endian hex bytes]. Explicit architectural data/stack accesses in program order. Excludes instruction fetch, speculative/bus events, alignment splitting and environment saves. RET imm pops only the return address, not an argument read.",
+    "ram": "Sorted nonoverlapping finite spans; entry and expected-exit bytes, including guards. All addresses and flags unsigned integers. Require exact ordered data events, including same-value writes; no other architectural data writes allowed.",
+    "st80le_live": "ST(0) first, 10 bytes per live entry, explicit integer significand, sign/exponent in last two bytes. ftw_physical is the classic full 16-bit tag word indexed by physical R0..7, not FXSAVE abridged tags.",
+    "comparison": "Require all listed observables; input FSW exact, output FSW compare (actual & fsw_mask) to fsw_masked. Compare all declared live slots, full physical tags, FCW, GPRs, EIP, EFLAGS, trace and RAM exactly. For tail also compare inner_return immediately after inner RET (12 memory events, before first FST). No acceptance for missing fields/events/cases.",
+    "negative_controls": "Counterfactual observations at JSON pointers relative to the named expect object. Each must fail that field; no harness executed. These are not perturbed binaries.",
+    "not_admitted": "Each item starts from the complete input of its base case. Apply input_edits in order: replace uses a JSON pointer relative to input; ram_write overlays little-endian bytes within an existing RAM span. OUT_OF_DOMAIN is a specification decision: do not execute or compare a machine result."
+  },
+  "shared_inputs": {
+    "mode": "32-bit x86 little endian, flat ordinary mapped RAM; valid stack/access rights, no faults, interrupts, asynchronous changes, MMIO or callbacks; no execution at STOP.",
+    "float_domain": "Only normal finite binary32 operands and positive zero. All exception masks set, RC nearest-even. Precisely representable stated products/accumulators at specified PC. All m32 stores exact except the named midpoint. Contiguous logical live stack with no holes; empty tags above it.",
+    "xmm_u128_le_hex": [
+      "00000000000000000000000000000000",
+      "01010101010101010101010101010101",
+      "02020202020202020202020202020202",
+      "03030303030303030303030303030303",
+      "04040404040404040404040404040404",
+      "05050505050505050505050505050505",
+      "06060606060606060606060606060606",
+      "07070707070707070707070707070707"
+    ],
+    "mxcsr": 8064,
+    "sse_expect": "XMM0..7 and MXCSR preserved for all cases.",
+    "excluded_fields": [
+      "empty physical x87 register bytes",
+      "x87 C0/C1/C2/C3 and busy bit",
+      "FIP/FDP/FOP/segment selectors and reserved environment fields"
+    ]
+  },
+  "cases": [
+    {
+      "id": "leaf.ones",
+      "region_va": 6301600,
+      "diagnostic": "All four lanes required; two free slots exactly.",
+      "input": {
+        "eip": 6301600,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 127,
+          "ftw_physical": 61441,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0",
+            "0000000000000080fc3f",
+            "00000000000000c00140",
+            "000000000000009002c0",
+            "00000000000000d80140"
+          ],
+          "fsw": 0
+        },
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a50000803f0000803f0000803f0000803fa5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a50000803f0000803f0000803f0000803fa5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 855650416,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 127,
+          "ftw_physical": 12289,
+          "st80le_live": [
+            "00000000000000800140",
+            "00000000000000000000",
+            "00000000000000e000c0",
+            "0000000000000080fc3f",
+            "00000000000000c00140",
+            "000000000000009002c0",
+            "00000000000000d80140"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 14336
+        },
+        "data_access": [
+          [
+            6301600,
+            "R",
+            285216804,
+            "70300033"
+          ],
+          [
+            6301604,
+            "R",
+            855650428,
+            "0000803f"
+          ],
+          [
+            6301607,
+            "R",
+            570433612,
+            "0000803f"
+          ],
+          [
+            6301610,
+            "R",
+            855650424,
+            "0000803f"
+          ],
+          [
+            6301613,
+            "R",
+            570433608,
+            "0000803f"
+          ],
+          [
+            6301618,
+            "R",
+            855650420,
+            "0000803f"
+          ],
+          [
+            6301621,
+            "R",
+            570433604,
+            "0000803f"
+          ],
+          [
+            6301626,
+            "R",
+            855650416,
+            "0000803f"
+          ],
+          [
+            6301628,
+            "R",
+            570433600,
+            "0000803f"
+          ],
+          [
+            6301632,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a50000803f0000803f0000803f0000803fa5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a50000803f0000803f0000803f0000803fa5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 570433600,
+          "B": 855650416,
+          "S": 285216800
+        },
+        "alias": "disjoint",
+        "A_lanes": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "B_lanes": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "products_3_to_0": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "partial_sums_3_to_0": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "exact_ST0_at_leaf_exit": "4",
+        "ext80le_at_leaf_exit": "00000000000000800140",
+        "peak_additional_x87_slots": 2
+      }
+    },
+    {
+      "id": "leaf.basis_0",
+      "region_va": 6301600,
+      "diagnostic": "Single-lane coordinate probe.",
+      "input": {
+        "eip": 6301600,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 639,
+          "ftw_physical": 65535,
+          "st80le_live": [],
+          "fsw": 10240
+        },
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500000040000080400000004100008041a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a50000803f000000000000000000000000a5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 855650416,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 639,
+          "ftw_physical": 64767,
+          "st80le_live": [
+            "00000000000000800040"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 8192
+        },
+        "data_access": [
+          [
+            6301600,
+            "R",
+            285216804,
+            "70300033"
+          ],
+          [
+            6301604,
+            "R",
+            855650428,
+            "00000000"
+          ],
+          [
+            6301607,
+            "R",
+            570433612,
+            "00008041"
+          ],
+          [
+            6301610,
+            "R",
+            855650424,
+            "00000000"
+          ],
+          [
+            6301613,
+            "R",
+            570433608,
+            "00000041"
+          ],
+          [
+            6301618,
+            "R",
+            855650420,
+            "00000000"
+          ],
+          [
+            6301621,
+            "R",
+            570433604,
+            "00008040"
+          ],
+          [
+            6301626,
+            "R",
+            855650416,
+            "0000803f"
+          ],
+          [
+            6301628,
+            "R",
+            570433600,
+            "00000040"
+          ],
+          [
+            6301632,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500000040000080400000004100008041a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a50000803f000000000000000000000000a5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 570433600,
+          "B": 855650416,
+          "S": 285216800
+        },
+        "alias": "disjoint",
+        "A_lanes": [
+          "2",
+          "4",
+          "8",
+          "16"
+        ],
+        "B_lanes": [
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        "products_3_to_0": [
+          "0",
+          "0",
+          "0",
+          "2"
+        ],
+        "partial_sums_3_to_0": [
+          "0",
+          "0",
+          "0",
+          "2"
+        ],
+        "exact_ST0_at_leaf_exit": "2",
+        "ext80le_at_leaf_exit": "00000000000000800040",
+        "peak_additional_x87_slots": 2
+      }
+    },
+    {
+      "id": "leaf.basis_1",
+      "region_va": 6301600,
+      "diagnostic": "Single-lane coordinate probe.",
+      "input": {
+        "eip": 6301600,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 639,
+          "ftw_physical": 57343,
+          "st80le_live": [
+            "00000000000000000000"
+          ],
+          "fsw": 12288
+        },
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500000040000080400000004100008041a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a5000000000000803f0000000000000000a5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 855650416,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 639,
+          "ftw_physical": 54271,
+          "st80le_live": [
+            "00000000000000800140",
+            "00000000000000000000"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 10240
+        },
+        "data_access": [
+          [
+            6301600,
+            "R",
+            285216804,
+            "70300033"
+          ],
+          [
+            6301604,
+            "R",
+            855650428,
+            "00000000"
+          ],
+          [
+            6301607,
+            "R",
+            570433612,
+            "00008041"
+          ],
+          [
+            6301610,
+            "R",
+            855650424,
+            "00000000"
+          ],
+          [
+            6301613,
+            "R",
+            570433608,
+            "00000041"
+          ],
+          [
+            6301618,
+            "R",
+            855650420,
+            "0000803f"
+          ],
+          [
+            6301621,
+            "R",
+            570433604,
+            "00008040"
+          ],
+          [
+            6301626,
+            "R",
+            855650416,
+            "00000000"
+          ],
+          [
+            6301628,
+            "R",
+            570433600,
+            "00000040"
+          ],
+          [
+            6301632,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500000040000080400000004100008041a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a5000000000000803f0000000000000000a5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 570433600,
+          "B": 855650416,
+          "S": 285216800
+        },
+        "alias": "disjoint",
+        "A_lanes": [
+          "2",
+          "4",
+          "8",
+          "16"
+        ],
+        "B_lanes": [
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        "products_3_to_0": [
+          "0",
+          "0",
+          "4",
+          "0"
+        ],
+        "partial_sums_3_to_0": [
+          "0",
+          "0",
+          "4",
+          "4"
+        ],
+        "exact_ST0_at_leaf_exit": "4",
+        "ext80le_at_leaf_exit": "00000000000000800140",
+        "peak_additional_x87_slots": 2
+      }
+    },
+    {
+      "id": "leaf.basis_2",
+      "region_va": 6301600,
+      "diagnostic": "Single-lane coordinate probe.",
+      "input": {
+        "eip": 6301600,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 639,
+          "ftw_physical": 32764,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw": 14336
+        },
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500000040000080400000004100008041a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a500000000000000000000803f00000000a5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 855650416,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 639,
+          "ftw_physical": 20476,
+          "st80le_live": [
+            "00000000000000800240",
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 12288
+        },
+        "data_access": [
+          [
+            6301600,
+            "R",
+            285216804,
+            "70300033"
+          ],
+          [
+            6301604,
+            "R",
+            855650428,
+            "00000000"
+          ],
+          [
+            6301607,
+            "R",
+            570433612,
+            "00008041"
+          ],
+          [
+            6301610,
+            "R",
+            855650424,
+            "0000803f"
+          ],
+          [
+            6301613,
+            "R",
+            570433608,
+            "00000041"
+          ],
+          [
+            6301618,
+            "R",
+            855650420,
+            "00000000"
+          ],
+          [
+            6301621,
+            "R",
+            570433604,
+            "00008040"
+          ],
+          [
+            6301626,
+            "R",
+            855650416,
+            "00000000"
+          ],
+          [
+            6301628,
+            "R",
+            570433600,
+            "00000040"
+          ],
+          [
+            6301632,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500000040000080400000004100008041a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a500000000000000000000803f00000000a5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 570433600,
+          "B": 855650416,
+          "S": 285216800
+        },
+        "alias": "disjoint",
+        "A_lanes": [
+          "2",
+          "4",
+          "8",
+          "16"
+        ],
+        "B_lanes": [
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        "products_3_to_0": [
+          "0",
+          "8",
+          "0",
+          "0"
+        ],
+        "partial_sums_3_to_0": [
+          "0",
+          "8",
+          "8",
+          "8"
+        ],
+        "exact_ST0_at_leaf_exit": "8",
+        "ext80le_at_leaf_exit": "00000000000000800240",
+        "peak_additional_x87_slots": 2
+      }
+    },
+    {
+      "id": "leaf.basis_3",
+      "region_va": 6301600,
+      "diagnostic": "Single-lane coordinate probe.",
+      "input": {
+        "eip": 6301600,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 639,
+          "ftw_physical": 65473,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0",
+            "0000000000000080fc3f"
+          ],
+          "fsw": 0
+        },
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500000040000080400000004100008041a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a50000000000000000000000000000803fa5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 855650416,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 639,
+          "ftw_physical": 16321,
+          "st80le_live": [
+            "00000000000000800340",
+            "00000000000000000000",
+            "00000000000000e000c0",
+            "0000000000000080fc3f"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 14336
+        },
+        "data_access": [
+          [
+            6301600,
+            "R",
+            285216804,
+            "70300033"
+          ],
+          [
+            6301604,
+            "R",
+            855650428,
+            "0000803f"
+          ],
+          [
+            6301607,
+            "R",
+            570433612,
+            "00008041"
+          ],
+          [
+            6301610,
+            "R",
+            855650424,
+            "00000000"
+          ],
+          [
+            6301613,
+            "R",
+            570433608,
+            "00000041"
+          ],
+          [
+            6301618,
+            "R",
+            855650420,
+            "00000000"
+          ],
+          [
+            6301621,
+            "R",
+            570433604,
+            "00008040"
+          ],
+          [
+            6301626,
+            "R",
+            855650416,
+            "00000000"
+          ],
+          [
+            6301628,
+            "R",
+            570433600,
+            "00000040"
+          ],
+          [
+            6301632,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500000040000080400000004100008041a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a50000000000000000000000000000803fa5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 570433600,
+          "B": 855650416,
+          "S": 285216800
+        },
+        "alias": "disjoint",
+        "A_lanes": [
+          "2",
+          "4",
+          "8",
+          "16"
+        ],
+        "B_lanes": [
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "products_3_to_0": [
+          "16",
+          "0",
+          "0",
+          "0"
+        ],
+        "partial_sums_3_to_0": [
+          "16",
+          "16",
+          "16",
+          "16"
+        ],
+        "exact_ST0_at_leaf_exit": "16",
+        "ext80le_at_leaf_exit": "00000000000000800340",
+        "peak_additional_x87_slots": 2
+      }
+    },
+    {
+      "id": "leaf.order_pc24",
+      "region_va": 6301600,
+      "diagnostic": "Correct order has exact sums; forward order loses 1 at an RN-even tie and yields 0.",
+      "input": {
+        "eip": 6301600,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 127,
+          "ftw_physical": 65521,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw": 0
+        },
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a50000804b0000803f000080cb00000000a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a50000803f0000803f0000803f0000803fa5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 855650416,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 127,
+          "ftw_physical": 16369,
+          "st80le_live": [
+            "0000000000000080ff3f",
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 14336
+        },
+        "data_access": [
+          [
+            6301600,
+            "R",
+            285216804,
+            "70300033"
+          ],
+          [
+            6301604,
+            "R",
+            855650428,
+            "0000803f"
+          ],
+          [
+            6301607,
+            "R",
+            570433612,
+            "00000000"
+          ],
+          [
+            6301610,
+            "R",
+            855650424,
+            "0000803f"
+          ],
+          [
+            6301613,
+            "R",
+            570433608,
+            "000080cb"
+          ],
+          [
+            6301618,
+            "R",
+            855650420,
+            "0000803f"
+          ],
+          [
+            6301621,
+            "R",
+            570433604,
+            "0000803f"
+          ],
+          [
+            6301626,
+            "R",
+            855650416,
+            "0000803f"
+          ],
+          [
+            6301628,
+            "R",
+            570433600,
+            "0000804b"
+          ],
+          [
+            6301632,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a50000804b0000803f000080cb00000000a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a50000803f0000803f0000803f0000803fa5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 570433600,
+          "B": 855650416,
+          "S": 285216800
+        },
+        "alias": "disjoint",
+        "A_lanes": [
+          "16777216",
+          "1",
+          "-16777216",
+          "0"
+        ],
+        "B_lanes": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "products_3_to_0": [
+          "0",
+          "-16777216",
+          "1",
+          "16777216"
+        ],
+        "partial_sums_3_to_0": [
+          "0",
+          "-16777216",
+          "-16777215",
+          "1"
+        ],
+        "exact_ST0_at_leaf_exit": "1",
+        "ext80le_at_leaf_exit": "0000000000000080ff3f",
+        "peak_additional_x87_slots": 2
+      }
+    },
+    {
+      "id": "leaf.order_pc53",
+      "region_va": 6301600,
+      "diagnostic": "Correct order has exact sums; forward order loses 1 at an RN-even tie and yields 0.",
+      "input": {
+        "eip": 6301600,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 639,
+          "ftw_physical": 65521,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw": 0
+        },
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a50000005a0000803f000000da00000000a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a50000803f0000803f0000803f0000803fa5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 855650416,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 639,
+          "ftw_physical": 16369,
+          "st80le_live": [
+            "0000000000000080ff3f",
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 14336
+        },
+        "data_access": [
+          [
+            6301600,
+            "R",
+            285216804,
+            "70300033"
+          ],
+          [
+            6301604,
+            "R",
+            855650428,
+            "0000803f"
+          ],
+          [
+            6301607,
+            "R",
+            570433612,
+            "00000000"
+          ],
+          [
+            6301610,
+            "R",
+            855650424,
+            "0000803f"
+          ],
+          [
+            6301613,
+            "R",
+            570433608,
+            "000000da"
+          ],
+          [
+            6301618,
+            "R",
+            855650420,
+            "0000803f"
+          ],
+          [
+            6301621,
+            "R",
+            570433604,
+            "0000803f"
+          ],
+          [
+            6301626,
+            "R",
+            855650416,
+            "0000803f"
+          ],
+          [
+            6301628,
+            "R",
+            570433600,
+            "0000005a"
+          ],
+          [
+            6301632,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a50000005a0000803f000000da00000000a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a50000803f0000803f0000803f0000803fa5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 570433600,
+          "B": 855650416,
+          "S": 285216800
+        },
+        "alias": "disjoint",
+        "A_lanes": [
+          "9007199254740992",
+          "1",
+          "-9007199254740992",
+          "0"
+        ],
+        "B_lanes": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "products_3_to_0": [
+          "0",
+          "-9007199254740992",
+          "1",
+          "9007199254740992"
+        ],
+        "partial_sums_3_to_0": [
+          "0",
+          "-9007199254740992",
+          "-9007199254740991",
+          "1"
+        ],
+        "exact_ST0_at_leaf_exit": "1",
+        "ext80le_at_leaf_exit": "0000000000000080ff3f",
+        "peak_additional_x87_slots": 2
+      }
+    },
+    {
+      "id": "leaf.order_pc64",
+      "region_va": 6301600,
+      "diagnostic": "Correct order has exact sums; forward order loses 1 at an RN-even tie and yields 0.",
+      "input": {
+        "eip": 6301600,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 65521,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw": 0
+        },
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a50000805f0000803f000080df00000000a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a50000803f0000803f0000803f0000803fa5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 855650416,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 16369,
+          "st80le_live": [
+            "0000000000000080ff3f",
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 14336
+        },
+        "data_access": [
+          [
+            6301600,
+            "R",
+            285216804,
+            "70300033"
+          ],
+          [
+            6301604,
+            "R",
+            855650428,
+            "0000803f"
+          ],
+          [
+            6301607,
+            "R",
+            570433612,
+            "00000000"
+          ],
+          [
+            6301610,
+            "R",
+            855650424,
+            "0000803f"
+          ],
+          [
+            6301613,
+            "R",
+            570433608,
+            "000080df"
+          ],
+          [
+            6301618,
+            "R",
+            855650420,
+            "0000803f"
+          ],
+          [
+            6301621,
+            "R",
+            570433604,
+            "0000803f"
+          ],
+          [
+            6301626,
+            "R",
+            855650416,
+            "0000803f"
+          ],
+          [
+            6301628,
+            "R",
+            570433600,
+            "0000805f"
+          ],
+          [
+            6301632,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a50000805f0000803f000080df00000000a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a50000803f0000803f0000803f0000803fa5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 570433600,
+          "B": 855650416,
+          "S": 285216800
+        },
+        "alias": "disjoint",
+        "A_lanes": [
+          "18446744073709551616",
+          "1",
+          "-18446744073709551616",
+          "0"
+        ],
+        "B_lanes": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "products_3_to_0": [
+          "0",
+          "-18446744073709551616",
+          "1",
+          "18446744073709551616"
+        ],
+        "partial_sums_3_to_0": [
+          "0",
+          "-18446744073709551616",
+          "-18446744073709551615",
+          "1"
+        ],
+        "exact_ST0_at_leaf_exit": "1",
+        "ext80le_at_leaf_exit": "0000000000000080ff3f",
+        "peak_additional_x87_slots": 2
+      }
+    },
+    {
+      "id": "leaf.product_width",
+      "region_va": 6301600,
+      "diagnostic": "(1+2^-23)^2 is exact at PC53; m32 product rounding loses 2^-46.",
+      "input": {
+        "eip": 6301600,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 639,
+          "ftw_physical": 65521,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw": 0
+        },
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001040200022a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a50100803f000000000000000000000000a5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 570433600,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 639,
+          "ftw_physical": 16369,
+          "st80le_live": [
+            "0000020000020080ff3f",
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 14336
+        },
+        "data_access": [
+          [
+            6301600,
+            "R",
+            285216804,
+            "40200022"
+          ],
+          [
+            6301604,
+            "R",
+            570433612,
+            "00000000"
+          ],
+          [
+            6301607,
+            "R",
+            570433612,
+            "00000000"
+          ],
+          [
+            6301610,
+            "R",
+            570433608,
+            "00000000"
+          ],
+          [
+            6301613,
+            "R",
+            570433608,
+            "00000000"
+          ],
+          [
+            6301618,
+            "R",
+            570433604,
+            "00000000"
+          ],
+          [
+            6301621,
+            "R",
+            570433604,
+            "00000000"
+          ],
+          [
+            6301626,
+            "R",
+            570433600,
+            "0100803f"
+          ],
+          [
+            6301628,
+            "R",
+            570433600,
+            "0100803f"
+          ],
+          [
+            6301632,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001040200022a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a50100803f000000000000000000000000a5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 570433600,
+          "B": 570433600,
+          "S": 285216800
+        },
+        "alias": "same",
+        "A_lanes": [
+          "8388609/8388608",
+          "0",
+          "0",
+          "0"
+        ],
+        "B_lanes": [
+          "8388609/8388608",
+          "0",
+          "0",
+          "0"
+        ],
+        "products_3_to_0": [
+          "0",
+          "0",
+          "0",
+          "70368760954881/70368744177664"
+        ],
+        "partial_sums_3_to_0": [
+          "0",
+          "0",
+          "0",
+          "70368760954881/70368744177664"
+        ],
+        "exact_ST0_at_leaf_exit": "70368760954881/70368744177664",
+        "ext80le_at_leaf_exit": "0000020000020080ff3f",
+        "peak_additional_x87_slots": 2
+      }
+    },
+    {
+      "id": "leaf.high_exponent",
+      "region_va": 6301600,
+      "diagnostic": "PC24 limits precision, not the extended exponent range.",
+      "input": {
+        "eip": 6301600,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 127,
+          "ftw_physical": 65521,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw": 0
+        },
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001040200022a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500008071000000000000000000000000a5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 570433600,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 127,
+          "ftw_physical": 16369,
+          "st80le_live": [
+            "0000000000000080c740",
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 14336
+        },
+        "data_access": [
+          [
+            6301600,
+            "R",
+            285216804,
+            "40200022"
+          ],
+          [
+            6301604,
+            "R",
+            570433612,
+            "00000000"
+          ],
+          [
+            6301607,
+            "R",
+            570433612,
+            "00000000"
+          ],
+          [
+            6301610,
+            "R",
+            570433608,
+            "00000000"
+          ],
+          [
+            6301613,
+            "R",
+            570433608,
+            "00000000"
+          ],
+          [
+            6301618,
+            "R",
+            570433604,
+            "00000000"
+          ],
+          [
+            6301621,
+            "R",
+            570433604,
+            "00000000"
+          ],
+          [
+            6301626,
+            "R",
+            570433600,
+            "00008071"
+          ],
+          [
+            6301628,
+            "R",
+            570433600,
+            "00008071"
+          ],
+          [
+            6301632,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001040200022a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500008071000000000000000000000000a5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 570433600,
+          "B": 570433600,
+          "S": 285216800
+        },
+        "alias": "same",
+        "A_lanes": [
+          "1267650600228229401496703205376",
+          "0",
+          "0",
+          "0"
+        ],
+        "B_lanes": [
+          "1267650600228229401496703205376",
+          "0",
+          "0",
+          "0"
+        ],
+        "products_3_to_0": [
+          "0",
+          "0",
+          "0",
+          "1606938044258990275541962092341162602522202993782792835301376"
+        ],
+        "partial_sums_3_to_0": [
+          "0",
+          "0",
+          "0",
+          "1606938044258990275541962092341162602522202993782792835301376"
+        ],
+        "exact_ST0_at_leaf_exit": "1606938044258990275541962092341162602522202993782792835301376",
+        "ext80le_at_leaf_exit": "0000000000000080c740",
+        "peak_additional_x87_slots": 2
+      }
+    },
+    {
+      "id": "leaf.low_exponent",
+      "region_va": 6301600,
+      "diagnostic": "Two minimum-normal binary32 factors; extended product is normal even at PC24.",
+      "input": {
+        "eip": 6301600,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 127,
+          "ftw_physical": 65521,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw": 0
+        },
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001040200022a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500008000000000000000000000000000a5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 570433600,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 127,
+          "ftw_physical": 16369,
+          "st80le_live": [
+            "0000000000000080033f",
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 14336
+        },
+        "data_access": [
+          [
+            6301600,
+            "R",
+            285216804,
+            "40200022"
+          ],
+          [
+            6301604,
+            "R",
+            570433612,
+            "00000000"
+          ],
+          [
+            6301607,
+            "R",
+            570433612,
+            "00000000"
+          ],
+          [
+            6301610,
+            "R",
+            570433608,
+            "00000000"
+          ],
+          [
+            6301613,
+            "R",
+            570433608,
+            "00000000"
+          ],
+          [
+            6301618,
+            "R",
+            570433604,
+            "00000000"
+          ],
+          [
+            6301621,
+            "R",
+            570433604,
+            "00000000"
+          ],
+          [
+            6301626,
+            "R",
+            570433600,
+            "00008000"
+          ],
+          [
+            6301628,
+            "R",
+            570433600,
+            "00008000"
+          ],
+          [
+            6301632,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001040200022a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500008000000000000000000000000000a5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 570433600,
+          "B": 570433600,
+          "S": 285216800
+        },
+        "alias": "same",
+        "A_lanes": [
+          "1/85070591730234615865843651857942052864",
+          "0",
+          "0",
+          "0"
+        ],
+        "B_lanes": [
+          "1/85070591730234615865843651857942052864",
+          "0",
+          "0",
+          "0"
+        ],
+        "products_3_to_0": [
+          "0",
+          "0",
+          "0",
+          "1/7237005577332262213973186563042994240829374041602535252466099000494570602496"
+        ],
+        "partial_sums_3_to_0": [
+          "0",
+          "0",
+          "0",
+          "1/7237005577332262213973186563042994240829374041602535252466099000494570602496"
+        ],
+        "exact_ST0_at_leaf_exit": "1/7237005577332262213973186563042994240829374041602535252466099000494570602496",
+        "ext80le_at_leaf_exit": "0000000000000080033f",
+        "peak_additional_x87_slots": 2
+      }
+    },
+    {
+      "id": "leaf.negative",
+      "region_va": 6301600,
+      "diagnostic": "Mixed signs; negative result.",
+      "input": {
+        "eip": 6301600,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 65521,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw": 0
+        },
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500000040000040c00000a0400000e0c0a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a50000803f00008040000000c000000040a5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 855650416,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 16369,
+          "st80le_live": [
+            "000000000000008804c0",
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 14336
+        },
+        "data_access": [
+          [
+            6301600,
+            "R",
+            285216804,
+            "70300033"
+          ],
+          [
+            6301604,
+            "R",
+            855650428,
+            "00000040"
+          ],
+          [
+            6301607,
+            "R",
+            570433612,
+            "0000e0c0"
+          ],
+          [
+            6301610,
+            "R",
+            855650424,
+            "000000c0"
+          ],
+          [
+            6301613,
+            "R",
+            570433608,
+            "0000a040"
+          ],
+          [
+            6301618,
+            "R",
+            855650420,
+            "00008040"
+          ],
+          [
+            6301621,
+            "R",
+            570433604,
+            "000040c0"
+          ],
+          [
+            6301626,
+            "R",
+            855650416,
+            "0000803f"
+          ],
+          [
+            6301628,
+            "R",
+            570433600,
+            "00000040"
+          ],
+          [
+            6301632,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500000040000040c00000a0400000e0c0a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a50000803f00008040000000c000000040a5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 570433600,
+          "B": 855650416,
+          "S": 285216800
+        },
+        "alias": "disjoint",
+        "A_lanes": [
+          "2",
+          "-3",
+          "5",
+          "-7"
+        ],
+        "B_lanes": [
+          "1",
+          "4",
+          "-2",
+          "2"
+        ],
+        "products_3_to_0": [
+          "-14",
+          "-10",
+          "-12",
+          "2"
+        ],
+        "partial_sums_3_to_0": [
+          "-14",
+          "-24",
+          "-36",
+          "-34"
+        ],
+        "exact_ST0_at_leaf_exit": "-34",
+        "ext80le_at_leaf_exit": "000000000000008804c0",
+        "peak_additional_x87_slots": 2
+      }
+    },
+    {
+      "id": "leaf.dyadic",
+      "region_va": 6301600,
+      "diagnostic": "Fractional products and exact noninteger result.",
+      "input": {
+        "eip": 6301600,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 127,
+          "ftw_physical": 65521,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw": 0
+        },
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a50000c03e000080be000020400000003fa5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a5000000400000003f000080be00004040a5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 855650416,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 127,
+          "ftw_physical": 16369,
+          "st80le_live": [
+            "00000000000000c0ff3f",
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 14336
+        },
+        "data_access": [
+          [
+            6301600,
+            "R",
+            285216804,
+            "70300033"
+          ],
+          [
+            6301604,
+            "R",
+            855650428,
+            "00004040"
+          ],
+          [
+            6301607,
+            "R",
+            570433612,
+            "0000003f"
+          ],
+          [
+            6301610,
+            "R",
+            855650424,
+            "000080be"
+          ],
+          [
+            6301613,
+            "R",
+            570433608,
+            "00002040"
+          ],
+          [
+            6301618,
+            "R",
+            855650420,
+            "0000003f"
+          ],
+          [
+            6301621,
+            "R",
+            570433604,
+            "000080be"
+          ],
+          [
+            6301626,
+            "R",
+            855650416,
+            "00000040"
+          ],
+          [
+            6301628,
+            "R",
+            570433600,
+            "0000c03e"
+          ],
+          [
+            6301632,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a50000c03e000080be000020400000003fa5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a5000000400000003f000080be00004040a5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 570433600,
+          "B": 855650416,
+          "S": 285216800
+        },
+        "alias": "disjoint",
+        "A_lanes": [
+          "3/8",
+          "-1/4",
+          "5/2",
+          "1/2"
+        ],
+        "B_lanes": [
+          "2",
+          "1/2",
+          "-1/4",
+          "3"
+        ],
+        "products_3_to_0": [
+          "3/2",
+          "-5/8",
+          "-1/8",
+          "3/4"
+        ],
+        "partial_sums_3_to_0": [
+          "3/2",
+          "7/8",
+          "3/4",
+          "3/2"
+        ],
+        "exact_ST0_at_leaf_exit": "3/2",
+        "ext80le_at_leaf_exit": "00000000000000c0ff3f",
+        "peak_additional_x87_slots": 2
+      }
+    },
+    {
+      "id": "leaf.cancel",
+      "region_va": 6301600,
+      "diagnostic": "Exact cancellation under RN gives +0 and zero tag.",
+      "input": {
+        "eip": 6301600,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 65521,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw": 0
+        },
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500008841000088c100001041000010c1a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a50000803f0000803f0000803f0000803fa5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 855650416,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 32753,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 14336
+        },
+        "data_access": [
+          [
+            6301600,
+            "R",
+            285216804,
+            "70300033"
+          ],
+          [
+            6301604,
+            "R",
+            855650428,
+            "0000803f"
+          ],
+          [
+            6301607,
+            "R",
+            570433612,
+            "000010c1"
+          ],
+          [
+            6301610,
+            "R",
+            855650424,
+            "0000803f"
+          ],
+          [
+            6301613,
+            "R",
+            570433608,
+            "00001041"
+          ],
+          [
+            6301618,
+            "R",
+            855650420,
+            "0000803f"
+          ],
+          [
+            6301621,
+            "R",
+            570433604,
+            "000088c1"
+          ],
+          [
+            6301626,
+            "R",
+            855650416,
+            "0000803f"
+          ],
+          [
+            6301628,
+            "R",
+            570433600,
+            "00008841"
+          ],
+          [
+            6301632,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500008841000088c100001041000010c1a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a50000803f0000803f0000803f0000803fa5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 570433600,
+          "B": 855650416,
+          "S": 285216800
+        },
+        "alias": "disjoint",
+        "A_lanes": [
+          "17",
+          "-17",
+          "9",
+          "-9"
+        ],
+        "B_lanes": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "products_3_to_0": [
+          "-9",
+          "9",
+          "-17",
+          "17"
+        ],
+        "partial_sums_3_to_0": [
+          "-9",
+          "0",
+          "-17",
+          "0"
+        ],
+        "exact_ST0_at_leaf_exit": "0",
+        "ext80le_at_leaf_exit": "00000000000000000000",
+        "peak_additional_x87_slots": 2
+      }
+    },
+    {
+      "id": "leaf.full_alias",
+      "region_va": 6301600,
+      "diagnostic": "Self dot with a single input span.",
+      "input": {
+        "eip": 6301600,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 65521,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw": 0
+        },
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001040200022a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500000040000040c00000803f00008040a5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 570433600,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 16369,
+          "st80le_live": [
+            "00000000000000f00340",
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 14336
+        },
+        "data_access": [
+          [
+            6301600,
+            "R",
+            285216804,
+            "40200022"
+          ],
+          [
+            6301604,
+            "R",
+            570433612,
+            "00008040"
+          ],
+          [
+            6301607,
+            "R",
+            570433612,
+            "00008040"
+          ],
+          [
+            6301610,
+            "R",
+            570433608,
+            "0000803f"
+          ],
+          [
+            6301613,
+            "R",
+            570433608,
+            "0000803f"
+          ],
+          [
+            6301618,
+            "R",
+            570433604,
+            "000040c0"
+          ],
+          [
+            6301621,
+            "R",
+            570433604,
+            "000040c0"
+          ],
+          [
+            6301626,
+            "R",
+            570433600,
+            "00000040"
+          ],
+          [
+            6301628,
+            "R",
+            570433600,
+            "00000040"
+          ],
+          [
+            6301632,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001040200022a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500000040000040c00000803f00008040a5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 570433600,
+          "B": 570433600,
+          "S": 285216800
+        },
+        "alias": "same",
+        "A_lanes": [
+          "2",
+          "-3",
+          "1",
+          "4"
+        ],
+        "B_lanes": [
+          "2",
+          "-3",
+          "1",
+          "4"
+        ],
+        "products_3_to_0": [
+          "16",
+          "1",
+          "9",
+          "4"
+        ],
+        "partial_sums_3_to_0": [
+          "16",
+          "17",
+          "26",
+          "30"
+        ],
+        "exact_ST0_at_leaf_exit": "30",
+        "ext80le_at_leaf_exit": "00000000000000f00340",
+        "peak_additional_x87_slots": 2
+      }
+    },
+    {
+      "id": "leaf.shift_right",
+      "region_va": 6301600,
+      "diagnostic": "Forward overlap, lane values differ.",
+      "input": {
+        "eip": 6301600,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 65521,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw": 0
+        },
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001044200022a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a50000803f0000004000004040000080400000a040a5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 570433604,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 16369,
+          "st80le_live": [
+            "00000000000000a00440",
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 14336
+        },
+        "data_access": [
+          [
+            6301600,
+            "R",
+            285216804,
+            "44200022"
+          ],
+          [
+            6301604,
+            "R",
+            570433616,
+            "0000a040"
+          ],
+          [
+            6301607,
+            "R",
+            570433612,
+            "00008040"
+          ],
+          [
+            6301610,
+            "R",
+            570433612,
+            "00008040"
+          ],
+          [
+            6301613,
+            "R",
+            570433608,
+            "00004040"
+          ],
+          [
+            6301618,
+            "R",
+            570433608,
+            "00004040"
+          ],
+          [
+            6301621,
+            "R",
+            570433604,
+            "00000040"
+          ],
+          [
+            6301626,
+            "R",
+            570433604,
+            "00000040"
+          ],
+          [
+            6301628,
+            "R",
+            570433600,
+            "0000803f"
+          ],
+          [
+            6301632,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001044200022a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a50000803f0000004000004040000080400000a040a5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 570433600,
+          "B": 570433604,
+          "S": 285216800
+        },
+        "alias": "B=A+4",
+        "A_lanes": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "B_lanes": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "products_3_to_0": [
+          "20",
+          "12",
+          "6",
+          "2"
+        ],
+        "partial_sums_3_to_0": [
+          "20",
+          "32",
+          "38",
+          "40"
+        ],
+        "exact_ST0_at_leaf_exit": "40",
+        "ext80le_at_leaf_exit": "00000000000000a00440",
+        "peak_additional_x87_slots": 2
+      }
+    },
+    {
+      "id": "leaf.shift_left",
+      "region_va": 6301600,
+      "diagnostic": "Backward overlap.",
+      "input": {
+        "eip": 6301600,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 65521,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw": 0
+        },
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f000103c200022a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433592,
+            "le_hex": "a5a5a5a50000803f0000004000004040000080400000a040a5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 570433596,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 16369,
+          "st80le_live": [
+            "00000000000000a00440",
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 14336
+        },
+        "data_access": [
+          [
+            6301600,
+            "R",
+            285216804,
+            "3c200022"
+          ],
+          [
+            6301604,
+            "R",
+            570433608,
+            "00008040"
+          ],
+          [
+            6301607,
+            "R",
+            570433612,
+            "0000a040"
+          ],
+          [
+            6301610,
+            "R",
+            570433604,
+            "00004040"
+          ],
+          [
+            6301613,
+            "R",
+            570433608,
+            "00008040"
+          ],
+          [
+            6301618,
+            "R",
+            570433600,
+            "00000040"
+          ],
+          [
+            6301621,
+            "R",
+            570433604,
+            "00004040"
+          ],
+          [
+            6301626,
+            "R",
+            570433596,
+            "0000803f"
+          ],
+          [
+            6301628,
+            "R",
+            570433600,
+            "00000040"
+          ],
+          [
+            6301632,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f000103c200022a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433592,
+            "le_hex": "a5a5a5a50000803f0000004000004040000080400000a040a5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 570433600,
+          "B": 570433596,
+          "S": 285216800
+        },
+        "alias": "B=A-4",
+        "A_lanes": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "B_lanes": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "products_3_to_0": [
+          "20",
+          "12",
+          "6",
+          "2"
+        ],
+        "partial_sums_3_to_0": [
+          "20",
+          "32",
+          "38",
+          "40"
+        ],
+        "exact_ST0_at_leaf_exit": "40",
+        "ext80le_at_leaf_exit": "00000000000000a00440",
+        "peak_additional_x87_slots": 2
+      }
+    },
+    {
+      "id": "leaf.beyond_f64",
+      "region_va": 6301600,
+      "diagnostic": "Exact PC64 1+2^-63; truncating to binary64 at any seam loses the low bit.",
+      "input": {
+        "eip": 6301600,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 65521,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw": 0
+        },
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a50000803f000000200000000000000000a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a50000803f0000803f0000803f0000803fa5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 855650416,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 16369,
+          "st80le_live": [
+            "0100000000000080ff3f",
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 14336
+        },
+        "data_access": [
+          [
+            6301600,
+            "R",
+            285216804,
+            "70300033"
+          ],
+          [
+            6301604,
+            "R",
+            855650428,
+            "0000803f"
+          ],
+          [
+            6301607,
+            "R",
+            570433612,
+            "00000000"
+          ],
+          [
+            6301610,
+            "R",
+            855650424,
+            "0000803f"
+          ],
+          [
+            6301613,
+            "R",
+            570433608,
+            "00000000"
+          ],
+          [
+            6301618,
+            "R",
+            855650420,
+            "0000803f"
+          ],
+          [
+            6301621,
+            "R",
+            570433604,
+            "00000020"
+          ],
+          [
+            6301626,
+            "R",
+            855650416,
+            "0000803f"
+          ],
+          [
+            6301628,
+            "R",
+            570433600,
+            "0000803f"
+          ],
+          [
+            6301632,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a50000803f000000200000000000000000a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a50000803f0000803f0000803f0000803fa5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 570433600,
+          "B": 855650416,
+          "S": 285216800
+        },
+        "alias": "disjoint",
+        "A_lanes": [
+          "1",
+          "1/9223372036854775808",
+          "0",
+          "0"
+        ],
+        "B_lanes": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "products_3_to_0": [
+          "0",
+          "0",
+          "1/9223372036854775808",
+          "1"
+        ],
+        "partial_sums_3_to_0": [
+          "0",
+          "0",
+          "1/9223372036854775808",
+          "9223372036854775809/9223372036854775808"
+        ],
+        "exact_ST0_at_leaf_exit": "9223372036854775809/9223372036854775808",
+        "ext80le_at_leaf_exit": "0100000000000080ff3f",
+        "peak_additional_x87_slots": 2
+      }
+    },
+    {
+      "id": "tail.narrow_tie",
+      "region_va": 6698194,
+      "diagnostic": "Exact extended sum; four RN-even binary32 stores of 1, precision sticky set only at store.",
+      "input": {
+        "eip": 6698194,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 38177486,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 570433600,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 65521,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw": 0
+        },
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a508040201804020100000803f0000803f0000803f0000803f00f0001036271809a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a50000803f000080330000000000000000a5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 285216808,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216832,
+          "EBP": 26363520,
+          "ESI": 16909320,
+          "EDI": 270549120
+        },
+        "eflags": 514,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 65521,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 32
+        },
+        "data_access": [
+          [
+            6698198,
+            "W",
+            285216796,
+            "28100011"
+          ],
+          [
+            6698201,
+            "W",
+            285216792,
+            "de346600"
+          ],
+          [
+            6301600,
+            "R",
+            285216796,
+            "28100011"
+          ],
+          [
+            6301604,
+            "R",
+            285216820,
+            "0000803f"
+          ],
+          [
+            6301607,
+            "R",
+            570433612,
+            "00000000"
+          ],
+          [
+            6301610,
+            "R",
+            285216816,
+            "0000803f"
+          ],
+          [
+            6301613,
+            "R",
+            570433608,
+            "00000000"
+          ],
+          [
+            6301618,
+            "R",
+            285216812,
+            "0000803f"
+          ],
+          [
+            6301621,
+            "R",
+            570433604,
+            "00008033"
+          ],
+          [
+            6301626,
+            "R",
+            285216808,
+            "0000803f"
+          ],
+          [
+            6301628,
+            "R",
+            570433600,
+            "0000803f"
+          ],
+          [
+            6301632,
+            "R",
+            285216792,
+            "de346600"
+          ],
+          [
+            6698206,
+            "W",
+            570433600,
+            "0000803f"
+          ],
+          [
+            6698208,
+            "W",
+            570433604,
+            "0000803f"
+          ],
+          [
+            6698211,
+            "W",
+            570433608,
+            "0000803f"
+          ],
+          [
+            6698214,
+            "W",
+            570433612,
+            "0000803f"
+          ],
+          [
+            6698217,
+            "R",
+            285216800,
+            "08040201"
+          ],
+          [
+            6698218,
+            "R",
+            285216804,
+            "80402010"
+          ],
+          [
+            6698222,
+            "R",
+            285216824,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5de3466002810001108040201804020100000803f0000803f0000803f0000803f00f0001036271809a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a50000803f0000803f0000803f0000803fa5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 570433600,
+          "B": 285216808,
+          "S": 285216800
+        },
+        "alias": "disjoint",
+        "A_lanes": [
+          "1",
+          "1/16777216",
+          "0",
+          "0"
+        ],
+        "B_lanes": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "products_3_to_0": [
+          "0",
+          "0",
+          "1/16777216",
+          "1"
+        ],
+        "partial_sums_3_to_0": [
+          "0",
+          "0",
+          "1/16777216",
+          "16777217/16777216"
+        ],
+        "exact_ST0_at_leaf_exit": "16777217/16777216",
+        "ext80le_at_leaf_exit": "0000000080000080ff3f",
+        "peak_additional_x87_slots": 2,
+        "inner_return": {
+          "eip": 6698206,
+          "gpr": {
+            "EAX": 285216808,
+            "ECX": 570433600,
+            "EDX": 270611011,
+            "EBX": 1415935623,
+            "ESP": 285216800,
+            "EBP": 26363520,
+            "ESI": 570433600,
+            "EDI": 2557891634
+          },
+          "eflags": 2775,
+          "x87": {
+            "fcw": 895,
+            "ftw_physical": 16369,
+            "st80le_live": [
+              "0000000080000080ff3f",
+              "00000000000000000000",
+              "00000000000000e000c0"
+            ],
+            "fsw_mask": 14591,
+            "fsw_masked": 14336
+          },
+          "data_access_prefix_count": 12
+        }
+      }
+    },
+    {
+      "id": "tail.same_value",
+      "region_va": 6698194,
+      "diagnostic": "All four result stores leave their destination bytes unchanged; write events still mandatory.",
+      "input": {
+        "eip": 6698194,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 38177486,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216804,
+          "EBP": 26363520,
+          "ESI": 570433600,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 127,
+          "ftw_physical": 31744,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0",
+            "0000000000000080fc3f",
+            "00000000000000c00140",
+            "000000000000009002c0",
+            "00000000000000d80140"
+          ],
+          "fsw": 14336
+        },
+        "ram": [
+          {
+            "address": 285216792,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a508040201804020100000803f00000000000000000000000000f0001036271809a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a50000803f0000803f0000803f0000803fa5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 285216812,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216836,
+          "EBP": 26363520,
+          "ESI": 16909320,
+          "EDI": 270549120
+        },
+        "eflags": 518,
+        "x87": {
+          "fcw": 127,
+          "ftw_physical": 31744,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0",
+            "0000000000000080fc3f",
+            "00000000000000c00140",
+            "000000000000009002c0",
+            "00000000000000d80140"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 14336
+        },
+        "data_access": [
+          [
+            6698198,
+            "W",
+            285216800,
+            "2c100011"
+          ],
+          [
+            6698201,
+            "W",
+            285216796,
+            "de346600"
+          ],
+          [
+            6301600,
+            "R",
+            285216800,
+            "2c100011"
+          ],
+          [
+            6301604,
+            "R",
+            285216824,
+            "00000000"
+          ],
+          [
+            6301607,
+            "R",
+            570433612,
+            "0000803f"
+          ],
+          [
+            6301610,
+            "R",
+            285216820,
+            "00000000"
+          ],
+          [
+            6301613,
+            "R",
+            570433608,
+            "0000803f"
+          ],
+          [
+            6301618,
+            "R",
+            285216816,
+            "00000000"
+          ],
+          [
+            6301621,
+            "R",
+            570433604,
+            "0000803f"
+          ],
+          [
+            6301626,
+            "R",
+            285216812,
+            "0000803f"
+          ],
+          [
+            6301628,
+            "R",
+            570433600,
+            "0000803f"
+          ],
+          [
+            6301632,
+            "R",
+            285216796,
+            "de346600"
+          ],
+          [
+            6698206,
+            "W",
+            570433600,
+            "0000803f"
+          ],
+          [
+            6698208,
+            "W",
+            570433604,
+            "0000803f"
+          ],
+          [
+            6698211,
+            "W",
+            570433608,
+            "0000803f"
+          ],
+          [
+            6698214,
+            "W",
+            570433612,
+            "0000803f"
+          ],
+          [
+            6698217,
+            "R",
+            285216804,
+            "08040201"
+          ],
+          [
+            6698218,
+            "R",
+            285216808,
+            "80402010"
+          ],
+          [
+            6698222,
+            "R",
+            285216828,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216792,
+            "le_hex": "a5a5a5a5de3466002c10001108040201804020100000803f00000000000000000000000000f0001036271809a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a50000803f0000803f0000803f0000803fa5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 570433600,
+          "B": 285216812,
+          "S": 285216804
+        },
+        "alias": "disjoint",
+        "A_lanes": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "B_lanes": [
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        "products_3_to_0": [
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "partial_sums_3_to_0": [
+          "0",
+          "0",
+          "0",
+          "1"
+        ],
+        "exact_ST0_at_leaf_exit": "1",
+        "ext80le_at_leaf_exit": "0000000000000080ff3f",
+        "peak_additional_x87_slots": 2,
+        "inner_return": {
+          "eip": 6698206,
+          "gpr": {
+            "EAX": 285216812,
+            "ECX": 570433600,
+            "EDX": 270611011,
+            "EBX": 1415935623,
+            "ESP": 285216804,
+            "EBP": 26363520,
+            "ESI": 570433600,
+            "EDI": 2557891634
+          },
+          "eflags": 2775,
+          "x87": {
+            "fcw": 127,
+            "ftw_physical": 19456,
+            "st80le_live": [
+              "0000000000000080ff3f",
+              "00000000000000000000",
+              "00000000000000e000c0",
+              "0000000000000080fc3f",
+              "00000000000000c00140",
+              "000000000000009002c0",
+              "00000000000000d80140"
+            ],
+            "fsw_mask": 14591,
+            "fsw_masked": 12288
+          },
+          "data_access_prefix_count": 12
+        }
+      }
+    },
+    {
+      "id": "tail.self",
+      "region_va": 6698194,
+      "diagnostic": "ESI points into the local input itself (S+8); all operand reads precede all result stores.",
+      "input": {
+        "eip": 6698194,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 38177486,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 285216808,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 65521,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw": 0
+        },
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a5080402018040201000000040000040c00000803f0000804000f0001036271809a5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 285216808,
+          "ECX": 285216808,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216832,
+          "EBP": 26363520,
+          "ESI": 16909320,
+          "EDI": 270549120
+        },
+        "eflags": 514,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 65521,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 0
+        },
+        "data_access": [
+          [
+            6698198,
+            "W",
+            285216796,
+            "28100011"
+          ],
+          [
+            6698201,
+            "W",
+            285216792,
+            "de346600"
+          ],
+          [
+            6301600,
+            "R",
+            285216796,
+            "28100011"
+          ],
+          [
+            6301604,
+            "R",
+            285216820,
+            "00008040"
+          ],
+          [
+            6301607,
+            "R",
+            285216820,
+            "00008040"
+          ],
+          [
+            6301610,
+            "R",
+            285216816,
+            "0000803f"
+          ],
+          [
+            6301613,
+            "R",
+            285216816,
+            "0000803f"
+          ],
+          [
+            6301618,
+            "R",
+            285216812,
+            "000040c0"
+          ],
+          [
+            6301621,
+            "R",
+            285216812,
+            "000040c0"
+          ],
+          [
+            6301626,
+            "R",
+            285216808,
+            "00000040"
+          ],
+          [
+            6301628,
+            "R",
+            285216808,
+            "00000040"
+          ],
+          [
+            6301632,
+            "R",
+            285216792,
+            "de346600"
+          ],
+          [
+            6698206,
+            "W",
+            285216808,
+            "0000f041"
+          ],
+          [
+            6698208,
+            "W",
+            285216812,
+            "0000f041"
+          ],
+          [
+            6698211,
+            "W",
+            285216816,
+            "0000f041"
+          ],
+          [
+            6698214,
+            "W",
+            285216820,
+            "0000f041"
+          ],
+          [
+            6698217,
+            "R",
+            285216800,
+            "08040201"
+          ],
+          [
+            6698218,
+            "R",
+            285216804,
+            "80402010"
+          ],
+          [
+            6698222,
+            "R",
+            285216824,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5de3466002810001108040201804020100000f0410000f0410000f0410000f04100f0001036271809a5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 285216808,
+          "B": 285216808,
+          "S": 285216800
+        },
+        "alias": "same",
+        "A_lanes": [
+          "2",
+          "-3",
+          "1",
+          "4"
+        ],
+        "B_lanes": [
+          "2",
+          "-3",
+          "1",
+          "4"
+        ],
+        "products_3_to_0": [
+          "16",
+          "1",
+          "9",
+          "4"
+        ],
+        "partial_sums_3_to_0": [
+          "16",
+          "17",
+          "26",
+          "30"
+        ],
+        "exact_ST0_at_leaf_exit": "30",
+        "ext80le_at_leaf_exit": "00000000000000f00340",
+        "peak_additional_x87_slots": 2,
+        "inner_return": {
+          "eip": 6698206,
+          "gpr": {
+            "EAX": 285216808,
+            "ECX": 285216808,
+            "EDX": 270611011,
+            "EBX": 1415935623,
+            "ESP": 285216800,
+            "EBP": 26363520,
+            "ESI": 285216808,
+            "EDI": 2557891634
+          },
+          "eflags": 2775,
+          "x87": {
+            "fcw": 895,
+            "ftw_physical": 16369,
+            "st80le_live": [
+              "00000000000000f00340",
+              "00000000000000000000",
+              "00000000000000e000c0"
+            ],
+            "fsw_mask": 14591,
+            "fsw_masked": 14336
+          },
+          "data_access_prefix_count": 12
+        }
+      }
+    },
+    {
+      "id": "tail.cancel",
+      "region_va": 6698194,
+      "diagnostic": "Output +0, check 4 stores, restored prior live tags.",
+      "input": {
+        "eip": 6698194,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 38177486,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 570433600,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 65535,
+          "st80le_live": [],
+          "fsw": 0
+        },
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a508040201804020100000803f0000803f0000803f0000803f00f0001036271809a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500008841000088c100001041000010c1a5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 285216808,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216832,
+          "EBP": 26363520,
+          "ESI": 16909320,
+          "EDI": 270549120
+        },
+        "eflags": 514,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 65535,
+          "st80le_live": [],
+          "fsw_mask": 14591,
+          "fsw_masked": 0
+        },
+        "data_access": [
+          [
+            6698198,
+            "W",
+            285216796,
+            "28100011"
+          ],
+          [
+            6698201,
+            "W",
+            285216792,
+            "de346600"
+          ],
+          [
+            6301600,
+            "R",
+            285216796,
+            "28100011"
+          ],
+          [
+            6301604,
+            "R",
+            285216820,
+            "0000803f"
+          ],
+          [
+            6301607,
+            "R",
+            570433612,
+            "000010c1"
+          ],
+          [
+            6301610,
+            "R",
+            285216816,
+            "0000803f"
+          ],
+          [
+            6301613,
+            "R",
+            570433608,
+            "00001041"
+          ],
+          [
+            6301618,
+            "R",
+            285216812,
+            "0000803f"
+          ],
+          [
+            6301621,
+            "R",
+            570433604,
+            "000088c1"
+          ],
+          [
+            6301626,
+            "R",
+            285216808,
+            "0000803f"
+          ],
+          [
+            6301628,
+            "R",
+            570433600,
+            "00008841"
+          ],
+          [
+            6301632,
+            "R",
+            285216792,
+            "de346600"
+          ],
+          [
+            6698206,
+            "W",
+            570433600,
+            "00000000"
+          ],
+          [
+            6698208,
+            "W",
+            570433604,
+            "00000000"
+          ],
+          [
+            6698211,
+            "W",
+            570433608,
+            "00000000"
+          ],
+          [
+            6698214,
+            "W",
+            570433612,
+            "00000000"
+          ],
+          [
+            6698217,
+            "R",
+            285216800,
+            "08040201"
+          ],
+          [
+            6698218,
+            "R",
+            285216804,
+            "80402010"
+          ],
+          [
+            6698222,
+            "R",
+            285216824,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5de3466002810001108040201804020100000803f0000803f0000803f0000803f00f0001036271809a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500000000000000000000000000000000a5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 570433600,
+          "B": 285216808,
+          "S": 285216800
+        },
+        "alias": "disjoint",
+        "A_lanes": [
+          "17",
+          "-17",
+          "9",
+          "-9"
+        ],
+        "B_lanes": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "products_3_to_0": [
+          "-9",
+          "9",
+          "-17",
+          "17"
+        ],
+        "partial_sums_3_to_0": [
+          "-9",
+          "0",
+          "-17",
+          "0"
+        ],
+        "exact_ST0_at_leaf_exit": "0",
+        "ext80le_at_leaf_exit": "00000000000000000000",
+        "peak_additional_x87_slots": 2,
+        "inner_return": {
+          "eip": 6698206,
+          "gpr": {
+            "EAX": 285216808,
+            "ECX": 570433600,
+            "EDX": 270611011,
+            "EBX": 1415935623,
+            "ESP": 285216800,
+            "EBP": 26363520,
+            "ESI": 570433600,
+            "EDI": 2557891634
+          },
+          "eflags": 2775,
+          "x87": {
+            "fcw": 895,
+            "ftw_physical": 32767,
+            "st80le_live": [
+              "00000000000000000000"
+            ],
+            "fsw_mask": 14591,
+            "fsw_masked": 14336
+          },
+          "data_access_prefix_count": 12
+        }
+      }
+    },
+    {
+      "id": "chain.producer",
+      "region_va": 6698194,
+      "diagnostic": "Produces four 4s and retains prior live x87 stack.",
+      "input": {
+        "eip": 6698194,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 38177486,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 570433600,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 51199,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw": 10272
+        },
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a508040201804020100000803f0000803f0000803f0000803f00f0001036271809a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a50000803f0000803f0000803f0000803fa5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 285216808,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216832,
+          "EBP": 26363520,
+          "ESI": 16909320,
+          "EDI": 270549120
+        },
+        "eflags": 514,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 51199,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 10272
+        },
+        "data_access": [
+          [
+            6698198,
+            "W",
+            285216796,
+            "28100011"
+          ],
+          [
+            6698201,
+            "W",
+            285216792,
+            "de346600"
+          ],
+          [
+            6301600,
+            "R",
+            285216796,
+            "28100011"
+          ],
+          [
+            6301604,
+            "R",
+            285216820,
+            "0000803f"
+          ],
+          [
+            6301607,
+            "R",
+            570433612,
+            "0000803f"
+          ],
+          [
+            6301610,
+            "R",
+            285216816,
+            "0000803f"
+          ],
+          [
+            6301613,
+            "R",
+            570433608,
+            "0000803f"
+          ],
+          [
+            6301618,
+            "R",
+            285216812,
+            "0000803f"
+          ],
+          [
+            6301621,
+            "R",
+            570433604,
+            "0000803f"
+          ],
+          [
+            6301626,
+            "R",
+            285216808,
+            "0000803f"
+          ],
+          [
+            6301628,
+            "R",
+            570433600,
+            "0000803f"
+          ],
+          [
+            6301632,
+            "R",
+            285216792,
+            "de346600"
+          ],
+          [
+            6698206,
+            "W",
+            570433600,
+            "00008040"
+          ],
+          [
+            6698208,
+            "W",
+            570433604,
+            "00008040"
+          ],
+          [
+            6698211,
+            "W",
+            570433608,
+            "00008040"
+          ],
+          [
+            6698214,
+            "W",
+            570433612,
+            "00008040"
+          ],
+          [
+            6698217,
+            "R",
+            285216800,
+            "08040201"
+          ],
+          [
+            6698218,
+            "R",
+            285216804,
+            "80402010"
+          ],
+          [
+            6698222,
+            "R",
+            285216824,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5de3466002810001108040201804020100000803f0000803f0000803f0000803f00f0001036271809a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500008040000080400000804000008040a5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 570433600,
+          "B": 285216808,
+          "S": 285216800
+        },
+        "alias": "disjoint",
+        "A_lanes": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "B_lanes": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "products_3_to_0": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "partial_sums_3_to_0": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "exact_ST0_at_leaf_exit": "4",
+        "ext80le_at_leaf_exit": "00000000000000800140",
+        "peak_additional_x87_slots": 2,
+        "inner_return": {
+          "eip": 6698206,
+          "gpr": {
+            "EAX": 285216808,
+            "ECX": 570433600,
+            "EDX": 270611011,
+            "EBX": 1415935623,
+            "ESP": 285216800,
+            "EBP": 26363520,
+            "ESI": 570433600,
+            "EDI": 2557891634
+          },
+          "eflags": 2775,
+          "x87": {
+            "fcw": 895,
+            "ftw_physical": 50431,
+            "st80le_live": [
+              "00000000000000800140",
+              "00000000000000000000",
+              "00000000000000e000c0"
+            ],
+            "fsw_mask": 14591,
+            "fsw_masked": 8224
+          },
+          "data_access_prefix_count": 12
+        }
+      }
+    },
+    {
+      "id": "chain.consumer",
+      "region_va": 6301600,
+      "diagnostic": "Uses prior producer RAM and live x87 state.",
+      "input": {
+        "eip": 6301600,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 51199,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw": 10272
+        },
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500008040000080400000804000008040a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a50000803f000000c00000404000008040a5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 855650416,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 50431,
+          "st80le_live": [
+            "00000000000000c00340",
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 8224
+        },
+        "data_access": [
+          [
+            6301600,
+            "R",
+            285216804,
+            "70300033"
+          ],
+          [
+            6301604,
+            "R",
+            855650428,
+            "00008040"
+          ],
+          [
+            6301607,
+            "R",
+            570433612,
+            "00008040"
+          ],
+          [
+            6301610,
+            "R",
+            855650424,
+            "00004040"
+          ],
+          [
+            6301613,
+            "R",
+            570433608,
+            "00008040"
+          ],
+          [
+            6301618,
+            "R",
+            855650420,
+            "000000c0"
+          ],
+          [
+            6301621,
+            "R",
+            570433604,
+            "00008040"
+          ],
+          [
+            6301626,
+            "R",
+            855650416,
+            "0000803f"
+          ],
+          [
+            6301628,
+            "R",
+            570433600,
+            "00008040"
+          ],
+          [
+            6301632,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500008040000080400000804000008040a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a50000803f000000c00000404000008040a5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 570433600,
+          "B": 855650416,
+          "S": 285216800
+        },
+        "alias": "disjoint",
+        "A_lanes": [
+          "4",
+          "4",
+          "4",
+          "4"
+        ],
+        "B_lanes": [
+          "1",
+          "-2",
+          "3",
+          "4"
+        ],
+        "products_3_to_0": [
+          "16",
+          "12",
+          "-8",
+          "4"
+        ],
+        "partial_sums_3_to_0": [
+          "16",
+          "28",
+          "20",
+          "24"
+        ],
+        "exact_ST0_at_leaf_exit": "24",
+        "ext80le_at_leaf_exit": "00000000000000c00340",
+        "peak_additional_x87_slots": 2
+      }
+    },
+    {
+      "id": "chain.live_below",
+      "region_va": 6301600,
+      "diagnostic": "Push result above prior live ST(0)=24.",
+      "input": {
+        "eip": 6301600,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 50431,
+          "st80le_live": [
+            "00000000000000c00340",
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw": 8224
+        },
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500008040000080400000804000008040a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a5000000400000803f000080bf00000000a5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 855650416,
+          "ECX": 570433600,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 50239,
+          "st80le_live": [
+            "00000000000000800240",
+            "00000000000000c00340",
+            "00000000000000000000",
+            "00000000000000e000c0"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 6176
+        },
+        "data_access": [
+          [
+            6301600,
+            "R",
+            285216804,
+            "70300033"
+          ],
+          [
+            6301604,
+            "R",
+            855650428,
+            "00000000"
+          ],
+          [
+            6301607,
+            "R",
+            570433612,
+            "00008040"
+          ],
+          [
+            6301610,
+            "R",
+            855650424,
+            "000080bf"
+          ],
+          [
+            6301613,
+            "R",
+            570433608,
+            "00008040"
+          ],
+          [
+            6301618,
+            "R",
+            855650420,
+            "0000803f"
+          ],
+          [
+            6301621,
+            "R",
+            570433604,
+            "00008040"
+          ],
+          [
+            6301626,
+            "R",
+            855650416,
+            "00000040"
+          ],
+          [
+            6301628,
+            "R",
+            570433600,
+            "00008040"
+          ],
+          [
+            6301632,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216788,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a500f0001070300033a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a500008040000080400000804000008040a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a5000000400000803f000080bf00000000a5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "A": 570433600,
+          "B": 855650416,
+          "S": 285216800
+        },
+        "alias": "disjoint",
+        "A_lanes": [
+          "4",
+          "4",
+          "4",
+          "4"
+        ],
+        "B_lanes": [
+          "2",
+          "1",
+          "-1",
+          "0"
+        ],
+        "products_3_to_0": [
+          "0",
+          "-4",
+          "4",
+          "8"
+        ],
+        "partial_sums_3_to_0": [
+          "0",
+          "-4",
+          "0",
+          "8"
+        ],
+        "exact_ST0_at_leaf_exit": "8",
+        "ext80le_at_leaf_exit": "00000000000000800240",
+        "peak_additional_x87_slots": 2
+      }
+    },
+    {
+      "id": "copy.disjoint",
+      "region_va": 4322912,
+      "diagnostic": "Interleaved 5 normal m32 transfers, then late AL byte read/write.",
+      "input": {
+        "eip": 4322912,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 570433404,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 49153,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0",
+            "0000000000000080fc3f",
+            "00000000000000c00140",
+            "000000000000009002c0",
+            "00000000000000d80140",
+            "00000000000000840440"
+          ],
+          "fsw": 0
+        },
+        "ram": [
+          {
+            "address": 285216796,
+            "le_hex": "a5a5a5a500f0001070300033a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a5ad00803fbe0040c0cf00003ed100a040e200204179a5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 855650425,
+          "ECX": 570433404,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 49153,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0",
+            "0000000000000080fc3f",
+            "00000000000000c00140",
+            "000000000000009002c0",
+            "00000000000000d80140",
+            "00000000000000840440"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 0
+        },
+        "data_access": [
+          [
+            4322912,
+            "R",
+            285216804,
+            "70300033"
+          ],
+          [
+            4322916,
+            "R",
+            855650416,
+            "ad00803f"
+          ],
+          [
+            4322918,
+            "W",
+            570433600,
+            "ad00803f"
+          ],
+          [
+            4322924,
+            "R",
+            855650420,
+            "be0040c0"
+          ],
+          [
+            4322927,
+            "W",
+            570433604,
+            "be0040c0"
+          ],
+          [
+            4322933,
+            "R",
+            855650424,
+            "cf00003e"
+          ],
+          [
+            4322936,
+            "W",
+            570433608,
+            "cf00003e"
+          ],
+          [
+            4322942,
+            "R",
+            855650428,
+            "d100a040"
+          ],
+          [
+            4322945,
+            "W",
+            570433612,
+            "d100a040"
+          ],
+          [
+            4322951,
+            "R",
+            855650432,
+            "e2002041"
+          ],
+          [
+            4322954,
+            "W",
+            570433616,
+            "e2002041"
+          ],
+          [
+            4322960,
+            "R",
+            855650436,
+            "79"
+          ],
+          [
+            4322963,
+            "W",
+            570433620,
+            "79"
+          ],
+          [
+            4322969,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216796,
+            "le_hex": "a5a5a5a500f0001070300033a5a5a5a5"
+          },
+          {
+            "address": 570433596,
+            "le_hex": "a5a5a5a5ad00803fbe0040c0cf00003ed100a040e200204179a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a5ad00803fbe0040c0cf00003ed100a040e200204179a5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "S": 285216800,
+          "B": 855650416,
+          "D": 570433600
+        },
+        "initial_src_u32": [
+          1065353389,
+          3225419966,
+          1040187599,
+          1084227793,
+          1092616418
+        ],
+        "store_word_origin_indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "late_byte_read": 121,
+        "peak_additional_x87_slots": 1
+      }
+    },
+    {
+      "id": "copy.self",
+      "region_va": 4322912,
+      "diagnostic": "Interleaved 5 normal m32 transfers, then late AL byte read/write.",
+      "input": {
+        "eip": 4322912,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 855650220,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 49159,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0",
+            "0000000000000080fc3f",
+            "00000000000000c00140",
+            "000000000000009002c0",
+            "00000000000000d80140"
+          ],
+          "fsw": 2048
+        },
+        "ram": [
+          {
+            "address": 285216796,
+            "le_hex": "a5a5a5a500f0001070300033a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a5ad00803fbe0040c0cf00003ed100a040e200204179a5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 855650425,
+          "ECX": 855650220,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 49159,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0",
+            "0000000000000080fc3f",
+            "00000000000000c00140",
+            "000000000000009002c0",
+            "00000000000000d80140"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 2048
+        },
+        "data_access": [
+          [
+            4322912,
+            "R",
+            285216804,
+            "70300033"
+          ],
+          [
+            4322916,
+            "R",
+            855650416,
+            "ad00803f"
+          ],
+          [
+            4322918,
+            "W",
+            855650416,
+            "ad00803f"
+          ],
+          [
+            4322924,
+            "R",
+            855650420,
+            "be0040c0"
+          ],
+          [
+            4322927,
+            "W",
+            855650420,
+            "be0040c0"
+          ],
+          [
+            4322933,
+            "R",
+            855650424,
+            "cf00003e"
+          ],
+          [
+            4322936,
+            "W",
+            855650424,
+            "cf00003e"
+          ],
+          [
+            4322942,
+            "R",
+            855650428,
+            "d100a040"
+          ],
+          [
+            4322945,
+            "W",
+            855650428,
+            "d100a040"
+          ],
+          [
+            4322951,
+            "R",
+            855650432,
+            "e2002041"
+          ],
+          [
+            4322954,
+            "W",
+            855650432,
+            "e2002041"
+          ],
+          [
+            4322960,
+            "R",
+            855650436,
+            "79"
+          ],
+          [
+            4322963,
+            "W",
+            855650436,
+            "79"
+          ],
+          [
+            4322969,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216796,
+            "le_hex": "a5a5a5a500f0001070300033a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a5ad00803fbe0040c0cf00003ed100a040e200204179a5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "S": 285216800,
+          "B": 855650416,
+          "D": 855650416
+        },
+        "initial_src_u32": [
+          1065353389,
+          3225419966,
+          1040187599,
+          1084227793,
+          1092616418
+        ],
+        "store_word_origin_indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "late_byte_read": 121,
+        "peak_additional_x87_slots": 1
+      }
+    },
+    {
+      "id": "copy.preceding_word",
+      "region_va": 4322912,
+      "diagnostic": "Interleaved 5 normal m32 transfers, then late AL byte read/write.",
+      "input": {
+        "eip": 4322912,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 855650216,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 49183,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0",
+            "0000000000000080fc3f",
+            "00000000000000c00140",
+            "000000000000009002c0"
+          ],
+          "fsw": 4096
+        },
+        "ram": [
+          {
+            "address": 285216796,
+            "le_hex": "a5a5a5a500f0001070300033a5a5a5a5"
+          },
+          {
+            "address": 855650408,
+            "le_hex": "a5a5a5a5a5a5a5a5ad00803fbe0040c0cf00003ed100a040e200204179a5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 855650425,
+          "ECX": 855650216,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 49183,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0",
+            "0000000000000080fc3f",
+            "00000000000000c00140",
+            "000000000000009002c0"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 4096
+        },
+        "data_access": [
+          [
+            4322912,
+            "R",
+            285216804,
+            "70300033"
+          ],
+          [
+            4322916,
+            "R",
+            855650416,
+            "ad00803f"
+          ],
+          [
+            4322918,
+            "W",
+            855650412,
+            "ad00803f"
+          ],
+          [
+            4322924,
+            "R",
+            855650420,
+            "be0040c0"
+          ],
+          [
+            4322927,
+            "W",
+            855650416,
+            "be0040c0"
+          ],
+          [
+            4322933,
+            "R",
+            855650424,
+            "cf00003e"
+          ],
+          [
+            4322936,
+            "W",
+            855650420,
+            "cf00003e"
+          ],
+          [
+            4322942,
+            "R",
+            855650428,
+            "d100a040"
+          ],
+          [
+            4322945,
+            "W",
+            855650424,
+            "d100a040"
+          ],
+          [
+            4322951,
+            "R",
+            855650432,
+            "e2002041"
+          ],
+          [
+            4322954,
+            "W",
+            855650428,
+            "e2002041"
+          ],
+          [
+            4322960,
+            "R",
+            855650436,
+            "79"
+          ],
+          [
+            4322963,
+            "W",
+            855650432,
+            "79"
+          ],
+          [
+            4322969,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216796,
+            "le_hex": "a5a5a5a500f0001070300033a5a5a5a5"
+          },
+          {
+            "address": 855650408,
+            "le_hex": "a5a5a5a5ad00803fbe0040c0cf00003ed100a040e20020417900204179a5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "S": 285216800,
+          "B": 855650416,
+          "D": 855650412
+        },
+        "initial_src_u32": [
+          1065353389,
+          3225419966,
+          1040187599,
+          1084227793,
+          1092616418
+        ],
+        "store_word_origin_indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "late_byte_read": 121,
+        "peak_additional_x87_slots": 1
+      }
+    },
+    {
+      "id": "copy.following_word",
+      "region_va": 4322912,
+      "diagnostic": "Interleaved 5 normal m32 transfers, then late AL byte read/write.",
+      "input": {
+        "eip": 4322912,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 855650224,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 49279,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0",
+            "0000000000000080fc3f",
+            "00000000000000c00140"
+          ],
+          "fsw": 6144
+        },
+        "ram": [
+          {
+            "address": 285216796,
+            "le_hex": "a5a5a5a500f0001070300033a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a5ad00803fbe0040c0cf00003ed100a040e200204179a5a5a5a5a5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 855650477,
+          "ECX": 855650224,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 49279,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0",
+            "0000000000000080fc3f",
+            "00000000000000c00140"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 6144
+        },
+        "data_access": [
+          [
+            4322912,
+            "R",
+            285216804,
+            "70300033"
+          ],
+          [
+            4322916,
+            "R",
+            855650416,
+            "ad00803f"
+          ],
+          [
+            4322918,
+            "W",
+            855650420,
+            "ad00803f"
+          ],
+          [
+            4322924,
+            "R",
+            855650420,
+            "ad00803f"
+          ],
+          [
+            4322927,
+            "W",
+            855650424,
+            "ad00803f"
+          ],
+          [
+            4322933,
+            "R",
+            855650424,
+            "ad00803f"
+          ],
+          [
+            4322936,
+            "W",
+            855650428,
+            "ad00803f"
+          ],
+          [
+            4322942,
+            "R",
+            855650428,
+            "ad00803f"
+          ],
+          [
+            4322945,
+            "W",
+            855650432,
+            "ad00803f"
+          ],
+          [
+            4322951,
+            "R",
+            855650432,
+            "ad00803f"
+          ],
+          [
+            4322954,
+            "W",
+            855650436,
+            "ad00803f"
+          ],
+          [
+            4322960,
+            "R",
+            855650436,
+            "ad"
+          ],
+          [
+            4322963,
+            "W",
+            855650440,
+            "ad"
+          ],
+          [
+            4322969,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216796,
+            "le_hex": "a5a5a5a500f0001070300033a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a5ad00803fad00803fad00803fad00803fad00803fad00803fada5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "S": 285216800,
+          "B": 855650416,
+          "D": 855650420
+        },
+        "initial_src_u32": [
+          1065353389,
+          3225419966,
+          1040187599,
+          1084227793,
+          1092616418
+        ],
+        "store_word_origin_indices": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "late_byte_read": 173,
+        "peak_additional_x87_slots": 1
+      }
+    },
+    {
+      "id": "copy.following_two_words",
+      "region_va": 4322912,
+      "diagnostic": "Interleaved 5 normal m32 transfers, then late AL byte read/write.",
+      "input": {
+        "eip": 4322912,
+        "gpr": {
+          "EAX": 3188864086,
+          "ECX": 855650228,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216800,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 49663,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0",
+            "0000000000000080fc3f"
+          ],
+          "fsw": 8192
+        },
+        "ram": [
+          {
+            "address": 285216796,
+            "le_hex": "a5a5a5a500f0001070300033a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a5ad00803fbe0040c0cf00003ed100a040e200204179a5a5a5a5a5a5a5a5a5a5a5a5"
+          }
+        ]
+      },
+      "expect": {
+        "eip": 268496896,
+        "gpr": {
+          "EAX": 855650494,
+          "ECX": 855650228,
+          "EDX": 270611011,
+          "EBX": 1415935623,
+          "ESP": 285216808,
+          "EBP": 26363520,
+          "ESI": 1079009392,
+          "EDI": 2557891634
+        },
+        "eflags": 2775,
+        "x87": {
+          "fcw": 895,
+          "ftw_physical": 49663,
+          "st80le_live": [
+            "00000000000000000000",
+            "00000000000000e000c0",
+            "0000000000000080fc3f"
+          ],
+          "fsw_mask": 14591,
+          "fsw_masked": 8192
+        },
+        "data_access": [
+          [
+            4322912,
+            "R",
+            285216804,
+            "70300033"
+          ],
+          [
+            4322916,
+            "R",
+            855650416,
+            "ad00803f"
+          ],
+          [
+            4322918,
+            "W",
+            855650424,
+            "ad00803f"
+          ],
+          [
+            4322924,
+            "R",
+            855650420,
+            "be0040c0"
+          ],
+          [
+            4322927,
+            "W",
+            855650428,
+            "be0040c0"
+          ],
+          [
+            4322933,
+            "R",
+            855650424,
+            "ad00803f"
+          ],
+          [
+            4322936,
+            "W",
+            855650432,
+            "ad00803f"
+          ],
+          [
+            4322942,
+            "R",
+            855650428,
+            "be0040c0"
+          ],
+          [
+            4322945,
+            "W",
+            855650436,
+            "be0040c0"
+          ],
+          [
+            4322951,
+            "R",
+            855650432,
+            "ad00803f"
+          ],
+          [
+            4322954,
+            "W",
+            855650440,
+            "ad00803f"
+          ],
+          [
+            4322960,
+            "R",
+            855650436,
+            "be"
+          ],
+          [
+            4322963,
+            "W",
+            855650444,
+            "be"
+          ],
+          [
+            4322969,
+            "R",
+            285216800,
+            "00f00010"
+          ]
+        ],
+        "ram": [
+          {
+            "address": 285216796,
+            "le_hex": "a5a5a5a500f0001070300033a5a5a5a5"
+          },
+          {
+            "address": 855650412,
+            "le_hex": "a5a5a5a5ad00803fbe0040c0ad00803fbe0040c0ad00803fbe0040c0ad00803fbea5a5a5a5"
+          }
+        ]
+      },
+      "constraints": {
+        "addresses": {
+          "S": 285216800,
+          "B": 855650416,
+          "D": 855650424
+        },
+        "initial_src_u32": [
+          1065353389,
+          3225419966,
+          1040187599,
+          1084227793,
+          1092616418
+        ],
+        "store_word_origin_indices": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "late_byte_read": 190,
+        "peak_additional_x87_slots": 1
+      }
+    }
+  ],
+  "dependencies": [
+    {
+      "from": "chain.producer",
+      "to": "chain.consumer",
+      "carry": {
+        "ram_spans": [
+          [
+            570433600,
+            16
+          ]
+        ],
+        "live_x87": true
+      },
+      "constraint": "Consumer A is four binary32 4s from producer stores, not its original four 1s."
+    },
+    {
+      "from": "chain.consumer",
+      "to": "chain.live_below",
+      "carry": {
+        "ram_spans": [
+          [
+            570433600,
+            16
+          ]
+        ],
+        "live_x87": true
+      },
+      "constraint": "Consumer result 24 survives as ST(1) below new 8. Carry live values, FCW/FTW and masked FSW, not excluded status fields."
+    }
+  ],
+  "dependency_boundary": "Deliberate synthetic re-entry, not a code path. Supply each next input as specified, except declared carry facets must come from prior exit and equal next input. No execution at boundary or implied naturally successive calls.",
+  "negative_controls": [
+    {
+      "id": "omit_one_product",
+      "case": "leaf.ones",
+      "pointer_in_expect": "/x87/st80le_live/0",
+      "counterexample_value": "00000000000000c00040",
+      "required_verdict_for_this_field": "MISMATCH"
+    },
+    {
+      "id": "ret_without_imm",
+      "case": "leaf.ones",
+      "pointer_in_expect": "/gpr/ESP",
+      "counterexample_value": 285216804,
+      "required_verdict_for_this_field": "MISMATCH"
+    },
+    {
+      "id": "binary64_transport",
+      "case": "leaf.beyond_f64",
+      "pointer_in_expect": "/x87/st80le_live/0",
+      "counterexample_value": "0000000000000080ff3f",
+      "required_verdict_for_this_field": "MISMATCH"
+    },
+    {
+      "id": "eax_not_set",
+      "case": "leaf.ones",
+      "pointer_in_expect": "/gpr/EAX",
+      "counterexample_value": 3188864086,
+      "required_verdict_for_this_field": "MISMATCH"
+    },
+    {
+      "id": "logical_not_physical_tags",
+      "case": "leaf.ones",
+      "pointer_in_expect": "/x87/ftw_physical",
+      "counterexample_value": 49156,
+      "required_verdict_for_this_field": "MISMATCH"
+    },
+    {
+      "id": "reverse_accumulation",
+      "case": "leaf.order_pc64",
+      "pointer_in_expect": "/x87/st80le_live/0",
+      "counterexample_value": "00000000000000000000",
+      "required_verdict_for_this_field": "MISMATCH"
+    },
+    {
+      "id": "narrow_product",
+      "case": "leaf.product_width",
+      "pointer_in_expect": "/x87/st80le_live/0",
+      "counterexample_value": "0000000000020080ff3f",
+      "required_verdict_for_this_field": "MISMATCH"
+    },
+    {
+      "id": "flush_normal_extended_product",
+      "case": "leaf.low_exponent",
+      "pointer_in_expect": "/x87/st80le_live/0",
+      "counterexample_value": "00000000000000000000",
+      "required_verdict_for_this_field": "MISMATCH"
+    },
+    {
+      "id": "reverse_stack_writes",
+      "case": "tail.self",
+      "pointer_in_expect": "/data_access/0/2",
+      "counterexample_value": 285216792,
+      "required_verdict_for_this_field": "MISMATCH"
+    },
+    {
+      "id": "omit_call_write",
+      "case": "tail.self",
+      "pointer_in_expect": "/data_access/1/1",
+      "counterexample_value": "R",
+      "required_verdict_for_this_field": "MISMATCH"
+    },
+    {
+      "id": "store_before_operand_reads",
+      "case": "tail.self",
+      "pointer_in_expect": "/data_access/3/1",
+      "counterexample_value": "W",
+      "required_verdict_for_this_field": "MISMATCH"
+    },
+    {
+      "id": "nonpopping_last_store",
+      "case": "tail.same_value",
+      "pointer_in_expect": "/x87/fsw_masked",
+      "counterexample_value": 12288,
+      "required_verdict_for_this_field": "MISMATCH"
+    },
+    {
+      "id": "drop_same_value_stores",
+      "case": "tail.same_value",
+      "pointer_in_expect": "/data_access",
+      "counterexample_value": [
+        [
+          6698198,
+          "W",
+          285216800,
+          "2c100011"
+        ],
+        [
+          6698201,
+          "W",
+          285216796,
+          "de346600"
+        ],
+        [
+          6301600,
+          "R",
+          285216800,
+          "2c100011"
+        ],
+        [
+          6301604,
+          "R",
+          285216824,
+          "00000000"
+        ],
+        [
+          6301607,
+          "R",
+          570433612,
+          "0000803f"
+        ],
+        [
+          6301610,
+          "R",
+          285216820,
+          "00000000"
+        ],
+        [
+          6301613,
+          "R",
+          570433608,
+          "0000803f"
+        ],
+        [
+          6301618,
+          "R",
+          285216816,
+          "00000000"
+        ],
+        [
+          6301621,
+          "R",
+          570433604,
+          "0000803f"
+        ],
+        [
+          6301626,
+          "R",
+          285216812,
+          "0000803f"
+        ],
+        [
+          6301628,
+          "R",
+          570433600,
+          "0000803f"
+        ],
+        [
+          6301632,
+          "R",
+          285216796,
+          "de346600"
+        ],
+        [
+          6698217,
+          "R",
+          285216804,
+          "08040201"
+        ],
+        [
+          6698218,
+          "R",
+          285216808,
+          "80402010"
+        ],
+        [
+          6698222,
+          "R",
+          285216828,
+          "00f00010"
+        ]
+      ],
+      "required_verdict_for_this_field": "MISMATCH"
+    },
+    {
+      "id": "miss_store_rounding_flag",
+      "case": "tail.narrow_tie",
+      "pointer_in_expect": "/x87/fsw_masked",
+      "counterexample_value": 0,
+      "required_verdict_for_this_field": "MISMATCH"
+    },
+    {
+      "id": "round_tie_up",
+      "case": "tail.narrow_tie",
+      "pointer_in_expect": "/data_access/12/3",
+      "counterexample_value": "0100803f",
+      "required_verdict_for_this_field": "MISMATCH"
+    },
+    {
+      "id": "ignore_add_flags",
+      "case": "tail.self",
+      "pointer_in_expect": "/eflags",
+      "counterexample_value": 2775,
+      "required_verdict_for_this_field": "MISMATCH"
+    },
+    {
+      "id": "snapshot_all_input_words",
+      "case": "copy.following_word",
+      "pointer_in_expect": "/data_access/4/3",
+      "counterexample_value": "be0040c0",
+      "required_verdict_for_this_field": "MISMATCH"
+    },
+    {
+      "id": "snapshot_tail_byte",
+      "case": "copy.following_two_words",
+      "pointer_in_expect": "/data_access/12/3",
+      "counterexample_value": "79",
+      "required_verdict_for_this_field": "MISMATCH"
+    },
+    {
+      "id": "replace_eax_instead_of_al",
+      "case": "copy.following_word",
+      "pointer_in_expect": "/gpr/EAX",
+      "counterexample_value": 173,
+      "required_verdict_for_this_field": "MISMATCH"
+    },
+    {
+      "id": "reset_stack_between_vectors",
+      "case": "chain.live_below",
+      "pointer_in_expect": "/x87/st80le_live/1",
+      "counterexample_value": "00000000000000000000",
+      "required_verdict_for_this_field": "MISMATCH"
+    }
+  ],
+  "not_admitted": [
+    {
+      "id": "two_free_required",
+      "base": "leaf.ones",
+      "input_edits": [
+        {
+          "op": "replace",
+          "path": "/x87",
+          "value": {
+            "fcw": 127,
+            "ftw_physical": 49153,
+            "st80le_live": [
+              "00000000000000000000",
+              "00000000000000e000c0",
+              "0000000000000080fc3f",
+              "00000000000000c00140",
+              "000000000000009002c0",
+              "00000000000000d80140",
+              "00000000000000840440"
+            ],
+            "fsw": 0
+          }
+        }
+      ],
+      "expected": "OUT_OF_DOMAIN",
+      "reason": "Seven live entries; second simultaneously live product cannot be admitted."
+    },
+    {
+      "id": "copy_one_free_required",
+      "base": "copy.self",
+      "input_edits": [
+        {
+          "op": "replace",
+          "path": "/x87",
+          "value": {
+            "fcw": 895,
+            "ftw_physical": 4,
+            "st80le_live": [
+              "00000000000000000000",
+              "00000000000000e000c0",
+              "0000000000000080fc3f",
+              "00000000000000c00140",
+              "000000000000009002c0",
+              "00000000000000d80140",
+              "00000000000000840440",
+              "00000000000000b002c0"
+            ],
+            "fsw": 2048
+          }
+        }
+      ],
+      "expected": "OUT_OF_DOMAIN",
+      "reason": "Eight live entries; temporary FLD has no empty slot."
+    },
+    {
+      "id": "special_input",
+      "base": "leaf.ones",
+      "input_edits": [
+        {
+          "op": "ram_write",
+          "address": 570433600,
+          "le_hex": "3412c07f"
+        }
+      ],
+      "expected": "OUT_OF_DOMAIN",
+      "reason": "Unqualified NaN handling, payload and exceptions."
+    },
+    {
+      "id": "unmasked_midpoint",
+      "base": "tail.narrow_tie",
+      "input_edits": [
+        {
+          "op": "replace",
+          "path": "/x87/fcw",
+          "value": 863
+        }
+      ],
+      "expected": "OUT_OF_DOMAIN",
+      "reason": "Unmasked precision exception is outside masked completion."
+    },
+    {
+      "id": "normal_function_frame",
+      "base": "tail.self",
+      "input_edits": [
+        {
+          "op": "replace",
+          "path": "/ram",
+          "value": [
+            {
+              "address": 285216792,
+              "le_hex": "a5a5a5a5a5a5a5a500f0001070300033"
+            }
+          ]
+        }
+      ],
+      "expected": "OUT_OF_DOMAIN",
+      "reason": "Ordinary return/arg-only frame; tail requires saved regs, mapped local at S+8 and outer return at S+24."
+    }
+  ],
+  "reference_limits": "No executable oracle, interpreter, emulator, FP implementation, candidate observation, full x87 state proof, hardware timing, exception/fault coverage, runtime reachability, game mechanic or fidelity claim. SPEC_VECTOR describes the required projection only. Exclude alternative modes except listed PC/RC; signed-zero subtleties, subnormals, infinities, NaNs, unmasked exceptions, alias into control fields or code, unmapped/wrapping accesses and the containing dispatcher. Original parity NOT_RUN/BLOCKED without authorized independent reference."
+}

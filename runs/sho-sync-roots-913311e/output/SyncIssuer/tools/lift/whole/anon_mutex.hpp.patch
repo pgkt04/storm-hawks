@@ -1,0 +1,20 @@
+--- a/tools/lift/whole/anon_mutex.hpp
++++ b/tools/lift/whole/anon_mutex.hpp
+@@ -5,6 +5,8 @@
+ #include <cstdint>
+ #include <variant>
+ 
++namespace whole::mutex_guest { class Semaphore; }
++
+ namespace whole::anon_mutex {
+ 
+ using Word = std::uint32_t;
+@@ -14,7 +16,8 @@
+ // Single writer by construction of the caller's execution context; never a host lock.
+ // All tables and provenance receipts must die before their issuer.
+ class WordSpace {
+     template<std::uint8_t> friend class detail::Ledger;
++    friend class whole::mutex_guest::Semaphore;
+     Word issued_{};
+     [[nodiscard]] Word issue() noexcept {
+         return issued_ == lifetime_limit ? 0 : band_begin + 4u * ++issued_;

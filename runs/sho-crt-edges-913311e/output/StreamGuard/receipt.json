@@ -1,0 +1,54 @@
+{
+ "large_address_aware": false,
+ "stream_band": [
+  "0x90000000",
+  "0x91000000"
+ ],
+ "disjoint_from": {
+  "image": [
+   "0x400000",
+   "0xa79000"
+  ],
+  "stack": [
+   "0x100000",
+   "0x200000"
+  ],
+  "command": [
+   "0x300000",
+   "0x301000"
+  ],
+  "heap": [
+   "0x20000000",
+   "0x21000000"
+  ],
+  "loader/thread": [
+   "0x7ffd8000",
+   "0x7ffdf000"
+  ],
+  "mutex words": [
+   "0xd4000000",
+   "0xd5000000"
+  ]
+ },
+ "w12_stops": {
+  "419c0e": "import:MSVCR80.dll!fopen",
+  "41a0bf": "not-near-direct-call",
+  "41a0e4": "not-near-direct-call",
+  "41a0e7": "import:MSVCR80.dll!ftell",
+  "41a0f8": "not-near-direct-call",
+  "41a23e": "import:MSVCR80.dll!fread",
+  "41a115": "import:MSVCR80.dll!fclose",
+  "41a193": "import:MSVCR80.dll!fclose",
+  "41a27a": "import:MSVCR80.dll!fclose",
+  "404371": "not-near-direct-call",
+  "4043ab": "not-near-direct-call",
+  "419ec4": "import:KERNEL32.dll!GetFileAttributesExA",
+  "41a0d9": "import-value:MSVCR80.dll!fseek"
+ },
+ "fclose_eax": {
+  "41a115": "replaced at 41a11b MOV",
+  "41a193": "undetermined",
+  "41a27a": "replaced at 41a284 MOV"
+ },
+ "grants": []
+}

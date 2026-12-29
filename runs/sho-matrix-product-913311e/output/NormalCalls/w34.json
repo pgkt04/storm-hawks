@@ -1,0 +1,6795 @@
+{
+  "W22": {
+    "functions.tsv": "42998fd3f741f6bf46bfbaa357699abaa569f3b851b399992d660914f93b9226",
+    "indexed/sho.text.jsonl.gz": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "indexed/sho.text.jsonl.gz.tsv": "5dd31e51dc43e13489598e831ee34329de9d257ef026e813966211cc1b34f665",
+    "indexed/sho.text.jsonl.gz.widths": "dad95aeb16bec34ec919b5b23b73a62ea5be541dd79b3cf023ffd3239ba4ac6f",
+    "pe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd"
+  },
+  "adjacent_held": {
+    "base": "EBX before 0x60dda1",
+    "held": "zero deltas do not enforce the same live object and +12 relation",
+    "input": "B+8",
+    "join": 6348189,
+    "next_pushes": [
+      6348207,
+      6348208
+    ],
+    "next_stop": 6348209,
+    "nominal": {
+      "F_local_end": 92,
+      "F_local_lower": 24,
+      "owner": 6348112,
+      "reserve": 68,
+      "reserve_at": 6348118,
+      "saves": [
+        6348121,
+        6348122,
+        6348123
+      ]
+    },
+    "normal_return": 6348207,
+    "output": "B+20",
+    "receiver_copy": 6348133,
+    "right": 28
+  },
+  "allowed": [
+    5264098,
+    5264122,
+    5264448,
+    5264469,
+    5467845,
+    5596275,
+    5596479,
+    8446138,
+    8446283,
+    8446533
+  ],
+  "baseline": [
+    "cbca3958a93c3f7e96fba2196b7460948bf6c2a884543ce404bb86ebc13538fc",
+    "0edcb231753d6911aa38c65f05d5da77ad9d7df4e95a661486d955f06ce4f190"
+  ],
+  "continuations": {
+    "4402887": {
+      "boundaries": [
+        [
+          4416073,
+          "stop"
+        ],
+        [
+          4417463,
+          "stop"
+        ],
+        [
+          4435670,
+          "stop"
+        ],
+        [
+          4436341,
+          "stop"
+        ],
+        [
+          4862933,
+          "stop"
+        ],
+        [
+          6245367,
+          "stop"
+        ]
+      ],
+      "calls": [
+        [
+          4345882,
+          4201168,
+          4345887
+        ],
+        [
+          4499888,
+          4499504,
+          4499893
+        ],
+        [
+          4834796,
+          7208224,
+          4834801
+        ],
+        [
+          4854360,
+          6245312,
+          4854365
+        ],
+        [
+          4862895,
+          4345856,
+          4862900
+        ],
+        [
+          4862912,
+          4201184,
+          4862917
+        ],
+        [
+          4862960,
+          4834752,
+          4862965
+        ],
+        [
+          4863003,
+          4499824,
+          4863008
+        ],
+        [
+          4863010,
+          4474080,
+          4863015
+        ],
+        [
+          4863812,
+          4854304,
+          4863817
+        ],
+        [
+          4863826,
+          4854304,
+          4863831
+        ],
+        [
+          4863855,
+          4857072,
+          4863860
+        ],
+        [
+          4863980,
+          4854304,
+          4863985
+        ],
+        [
+          4863994,
+          4854304,
+          4863999
+        ],
+        [
+          4864054,
+          4863040,
+          4864059
+        ],
+        [
+          4865552,
+          4863744,
+          4865557
+        ],
+        [
+          4873194,
+          4862880,
+          4873199
+        ],
+        [
+          4873271,
+          6245312,
+          4873276
+        ],
+        [
+          4873322,
+          4470368,
+          4873327
+        ],
+        [
+          4873661,
+          4862880,
+          4873666
+        ],
+        [
+          4873703,
+          4470368,
+          4873708
+        ],
+        [
+          7208240,
+          7216576,
+          7208245
+        ],
+        [
+          7216598,
+          7214544,
+          7216603
+        ]
+      ],
+      "hold": "cross-owner/unclosed continuation 0x6dfe13",
+      "nodes": 885,
+      "parents": [
+        [
+          4402927,
+          4405349,
+          4405354
+        ],
+        [
+          4402927,
+          4863218,
+          4863223
+        ],
+        [
+          4405355,
+          4416025,
+          4416030
+        ],
+        [
+          4405355,
+          4417425,
+          4417430
+        ],
+        [
+          4405355,
+          4435616,
+          4435621
+        ],
+        [
+          4405355,
+          4436304,
+          4436309
+        ],
+        [
+          4863226,
+          4864295,
+          4864300
+        ],
+        [
+          4863226,
+          4865039,
+          4865044
+        ],
+        [
+          4864310,
+          4865225,
+          4865230
+        ],
+        [
+          4864310,
+          4865450,
+          4865455
+        ],
+        [
+          4864310,
+          4865552,
+          4865557
+        ],
+        [
+          4865775,
+          4873128,
+          4873133
+        ],
+        [
+          4865775,
+          4873643,
+          4873648
+        ]
+      ],
+      "result_uses": []
+    },
+    "5264098": {
+      "boundaries": [
+        [
+          5264122,
+          "stop"
+        ]
+      ],
+      "calls": [],
+      "hold": null,
+      "nodes": 7,
+      "parents": [],
+      "result_uses": []
+    },
+    "5264122": {
+      "boundaries": [
+        [
+          5264143,
+          "stop"
+        ]
+      ],
+      "calls": [],
+      "hold": null,
+      "nodes": 7,
+      "parents": [],
+      "result_uses": []
+    },
+    "5264143": {
+      "boundaries": [],
+      "calls": [],
+      "hold": "stale-read 0x505318 PUSH 0x4,0x5,0x6,0x7",
+      "nodes": 2,
+      "parents": [],
+      "result_uses": []
+    },
+    "5264448": {
+      "boundaries": [
+        [
+          5264469,
+          "stop"
+        ]
+      ],
+      "calls": [],
+      "hold": null,
+      "nodes": 7,
+      "parents": [],
+      "result_uses": []
+    },
+    "5264469": {
+      "boundaries": [
+        [
+          5264503,
+          "stop"
+        ]
+      ],
+      "calls": [],
+      "hold": null,
+      "nodes": 7,
+      "parents": [],
+      "result_uses": []
+    },
+    "5467362": {
+      "boundaries": [],
+      "calls": [],
+      "hold": "stale-read 0x536ceb PUSH 0x4,0x5,0x6,0x7",
+      "nodes": 2,
+      "parents": [],
+      "result_uses": []
+    },
+    "5467845": {
+      "boundaries": [
+        [
+          5467878,
+          "stop"
+        ]
+      ],
+      "calls": [],
+      "hold": null,
+      "nodes": 8,
+      "parents": [],
+      "result_uses": []
+    },
+    "5471276": {
+      "boundaries": [],
+      "calls": [],
+      "hold": "stale-read 0x537c3c PUSH 0x4,0x5,0x6,0x7",
+      "nodes": 3,
+      "parents": [],
+      "result_uses": []
+    },
+    "5471468": {
+      "boundaries": [
+        [
+          5471524,
+          "stop"
+        ]
+      ],
+      "calls": [],
+      "hold": null,
+      "nodes": 15,
+      "parents": [],
+      "result_uses": []
+    },
+    "5596275": {
+      "boundaries": [
+        [
+          4322522,
+          "stop"
+        ]
+      ],
+      "calls": [
+        [
+          5596395,
+          4322144,
+          5596400
+        ]
+      ],
+      "hold": null,
+      "nodes": 166,
+      "parents": [],
+      "result_uses": []
+    },
+    "5596479": {
+      "boundaries": [
+        [
+          5596634,
+          "stop"
+        ],
+        [
+          5596658,
+          "no published parent"
+        ]
+      ],
+      "calls": [],
+      "hold": null,
+      "nodes": 38,
+      "parents": [],
+      "result_uses": []
+    },
+    "6348202": {
+      "boundaries": [
+        [
+          6348209,
+          "stop"
+        ]
+      ],
+      "calls": [],
+      "hold": null,
+      "nodes": 3,
+      "parents": [],
+      "result_uses": []
+    },
+    "8446138": {
+      "boundaries": [
+        [
+          8446283,
+          "stop"
+        ]
+      ],
+      "calls": [],
+      "hold": null,
+      "nodes": 26,
+      "parents": [],
+      "result_uses": []
+    },
+    "8446283": {
+      "boundaries": [
+        [
+          8446412,
+          "stop"
+        ]
+      ],
+      "calls": [],
+      "hold": null,
+      "nodes": 23,
+      "parents": [],
+      "result_uses": []
+    },
+    "8446533": {
+      "boundaries": [
+        [
+          8446034,
+          "service"
+        ],
+        [
+          8446584,
+          "no published parent"
+        ]
+      ],
+      "calls": [
+        [
+          8440651,
+          8439440,
+          8440656
+        ],
+        [
+          8446000,
+          8440544,
+          8446005
+        ],
+        [
+          8446545,
+          8236896,
+          8446550
+        ],
+        [
+          8446573,
+          8440960,
+          8446578
+        ]
+      ],
+      "hold": null,
+      "nodes": 239,
+      "parents": [],
+      "result_uses": []
+    }
+  },
+  "earlier_normal_contacts": [
+    6348202
+  ],
+  "frame_count": 83,
+  "frames": {
+    "4400900": {
+      "args": [
+        24,
+        "nonlocal",
+        "nonlocal"
+      ],
+      "definitions": [
+        [
+          0,
+          4400895,
+          "edx",
+          "stack",
+          20
+        ],
+        [
+          1,
+          4400890,
+          "ecx",
+          "other",
+          "MOV 8b4b10"
+        ],
+        [
+          2,
+          4400883,
+          "eax",
+          "other",
+          "MOV 8b4314"
+        ]
+      ],
+      "first": 4400883,
+      "hold": [
+        "arg1 ecx from 0x4326fa MOV 8b4b10",
+        "arg2 eax from 0x4326f3 MOV 8b4314"
+      ],
+      "owner": 4400480,
+      "pc": 4400900,
+      "pushes": [
+        4400899,
+        4400894,
+        4400893
+      ],
+      "resume": 4400905,
+      "stores": []
+    },
+    "4402695": {
+      "args": [
+        32,
+        "nonlocal",
+        44
+      ],
+      "definitions": [
+        [
+          0,
+          4402690,
+          "eax",
+          "stack",
+          28
+        ],
+        [
+          2,
+          4402684,
+          "edx",
+          "stack",
+          32
+        ],
+        [
+          1,
+          4402681,
+          "edi",
+          "other",
+          "MOV 8b7d08"
+        ]
+      ],
+      "first": 4402681,
+      "hold": [
+        "arg1 edi from 0x432df9 MOV 8b7d08"
+      ],
+      "owner": 4402624,
+      "pc": 4402695,
+      "pushes": [
+        4402694,
+        4402689,
+        4402688
+      ],
+      "resume": 4402700,
+      "stores": []
+    },
+    "4402887": {
+      "args": [
+        32,
+        20,
+        44
+      ],
+      "definitions": [
+        [
+          0,
+          4402862,
+          "eax",
+          "stack",
+          28
+        ],
+        [
+          1,
+          4402853,
+          "edx",
+          "stack",
+          12
+        ],
+        [
+          2,
+          4402845,
+          "ecx",
+          "stack",
+          32
+        ]
+      ],
+      "first": 4402845,
+      "hold": [],
+      "owner": 4402784,
+      "pc": 4402887,
+      "pushes": [
+        4402869,
+        4402857,
+        4402852
+      ],
+      "resume": 4402892,
+      "stores": [
+        [
+          4402883,
+          28,
+          4
+        ],
+        [
+          4402873,
+          24,
+          4
+        ],
+        [
+          4402858,
+          20,
+          4
+        ]
+      ]
+    },
+    "4580795": {
+      "args": [
+        16,
+        "nonlocal",
+        "nonlocal"
+      ],
+      "definitions": [
+        [
+          0,
+          4580790,
+          "ecx",
+          "stack",
+          12
+        ],
+        [
+          1,
+          4580785,
+          "eax",
+          "other",
+          "MOV 8b442418"
+        ],
+        [
+          2,
+          4580781,
+          "eax",
+          "other",
+          "ADD 83c070"
+        ]
+      ],
+      "first": 4580781,
+      "hold": [
+        "arg1 eax from 0x45e5b1 MOV 8b442418",
+        "arg2 eax from 0x45e5ad ADD 83c070"
+      ],
+      "owner": 4580768,
+      "pc": 4580795,
+      "pushes": [
+        4580794,
+        4580789,
+        4580784
+      ],
+      "resume": 4580800,
+      "stores": []
+    },
+    "4631261": {
+      "args": [
+        48,
+        28,
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          4631221,
+          "eax",
+          "stack",
+          44
+        ],
+        [
+          1,
+          4631209,
+          "edx",
+          "stack",
+          20
+        ]
+      ],
+      "first": 4631151,
+      "hold": [
+        "arg2 ebx unresolved before 0x46aa6f"
+      ],
+      "owner": 4630960,
+      "pc": 4631261,
+      "pushes": [
+        4631229,
+        4631217,
+        4631205
+      ],
+      "resume": 4631266,
+      "stores": [
+        [
+          4631257,
+          36,
+          4
+        ],
+        [
+          4631236,
+          32,
+          4
+        ],
+        [
+          4631232,
+          28,
+          4
+        ]
+      ]
+    },
+    "4729143": {
+      "args": [
+        32,
+        "nonlocal",
+        "nonlocal"
+      ],
+      "definitions": [
+        [
+          0,
+          4729138,
+          "edx",
+          "stack",
+          28
+        ],
+        [
+          1,
+          4729134,
+          "eax",
+          "other",
+          "ADD 83c030"
+        ],
+        [
+          2,
+          4729127,
+          "ecx",
+          "other",
+          "ADD 81c1b0010000"
+        ]
+      ],
+      "first": 4729127,
+      "hold": [
+        "arg1 eax from 0x48292e ADD 83c030",
+        "arg2 ecx from 0x482927 ADD 81c1b0010000"
+      ],
+      "owner": 4726960,
+      "pc": 4729143,
+      "pushes": [
+        4729142,
+        4729137,
+        4729133
+      ],
+      "resume": 4729148,
+      "stores": []
+    },
+    "5264098": {
+      "args": [
+        76,
+        76,
+        156
+      ],
+      "definitions": [
+        [
+          0,
+          5264095,
+          "edx",
+          "copy",
+          4
+        ],
+        [
+          0,
+          5264090,
+          "ecx",
+          "stack",
+          68
+        ],
+        [
+          1,
+          5264090,
+          "ecx",
+          "stack",
+          68
+        ],
+        [
+          2,
+          5264082,
+          "eax",
+          "stack",
+          144
+        ]
+      ],
+      "first": 5264082,
+      "hold": [],
+      "owner": 5263392,
+      "pc": 5264098,
+      "pushes": [
+        5264097,
+        5264094,
+        5264089
+      ],
+      "resume": 5264103,
+      "stores": []
+    },
+    "5264122": {
+      "args": [
+        144,
+        144,
+        156
+      ],
+      "definitions": [
+        [
+          0,
+          5264119,
+          "edx",
+          "copy",
+          4
+        ],
+        [
+          0,
+          5264111,
+          "ecx",
+          "stack",
+          136
+        ],
+        [
+          1,
+          5264111,
+          "ecx",
+          "stack",
+          136
+        ],
+        [
+          2,
+          5264103,
+          "eax",
+          "stack",
+          144
+        ]
+      ],
+      "first": 5264103,
+      "hold": [],
+      "owner": 5263392,
+      "pc": 5264122,
+      "pushes": [
+        5264121,
+        5264118,
+        5264110
+      ],
+      "resume": 5264127,
+      "stores": []
+    },
+    "5264143": {
+      "args": [
+        88,
+        88,
+        156
+      ],
+      "definitions": [
+        [
+          0,
+          5264140,
+          "edx",
+          "copy",
+          4
+        ],
+        [
+          0,
+          5264135,
+          "ecx",
+          "stack",
+          80
+        ],
+        [
+          1,
+          5264135,
+          "ecx",
+          "stack",
+          80
+        ],
+        [
+          2,
+          5264127,
+          "eax",
+          "stack",
+          144
+        ]
+      ],
+      "first": 5264127,
+      "hold": [],
+      "owner": 5263392,
+      "pc": 5264143,
+      "pushes": [
+        5264142,
+        5264139,
+        5264134
+      ],
+      "resume": 5264148,
+      "stores": []
+    },
+    "5264448": {
+      "args": [
+        76,
+        76,
+        156
+      ],
+      "definitions": [
+        [
+          0,
+          5264445,
+          "eax",
+          "copy",
+          8
+        ],
+        [
+          0,
+          5264440,
+          "edx",
+          "stack",
+          68
+        ],
+        [
+          1,
+          5264440,
+          "edx",
+          "stack",
+          68
+        ],
+        [
+          2,
+          5264432,
+          "ecx",
+          "stack",
+          144
+        ]
+      ],
+      "first": 5264432,
+      "hold": [],
+      "owner": 5263392,
+      "pc": 5264448,
+      "pushes": [
+        5264447,
+        5264444,
+        5264439
+      ],
+      "resume": 5264453,
+      "stores": []
+    },
+    "5264469": {
+      "args": [
+        88,
+        88,
+        156
+      ],
+      "definitions": [
+        [
+          0,
+          5264466,
+          "eax",
+          "copy",
+          8
+        ],
+        [
+          0,
+          5264461,
+          "edx",
+          "stack",
+          80
+        ],
+        [
+          1,
+          5264461,
+          "edx",
+          "stack",
+          80
+        ],
+        [
+          2,
+          5264453,
+          "ecx",
+          "stack",
+          144
+        ]
+      ],
+      "first": 5264453,
+      "hold": [],
+      "owner": 5263392,
+      "pc": 5264469,
+      "pushes": [
+        5264468,
+        5264465,
+        5264460
+      ],
+      "resume": 5264474,
+      "stores": []
+    },
+    "5408722": {
+      "args": [
+        24,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          5408717,
+          "edx",
+          "stack",
+          20
+        ],
+        [
+          1,
+          5408712,
+          "ecx",
+          "other",
+          "MOV 8b4d10"
+        ]
+      ],
+      "first": 5408712,
+      "hold": [
+        "arg1 ecx from 0x5287c8 MOV 8b4d10",
+        "arg2 eax unresolved before 0x5287c8"
+      ],
+      "owner": 5408656,
+      "pc": 5408722,
+      "pushes": [
+        5408721,
+        5408716,
+        5408715
+      ],
+      "resume": 5408727,
+      "stores": []
+    },
+    "5458431": {
+      "args": [
+        132,
+        92,
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          5458402,
+          "edx",
+          "stack",
+          128
+        ],
+        [
+          1,
+          5458397,
+          "ecx",
+          "stack",
+          84
+        ]
+      ],
+      "first": 5458393,
+      "hold": [
+        "arg2 ebp unresolved before 0x5349d9"
+      ],
+      "owner": 5456784,
+      "pc": 5458431,
+      "pushes": [
+        5458418,
+        5458401,
+        5458396
+      ],
+      "resume": 5458436,
+      "stores": [
+        [
+          5458425,
+          100,
+          4
+        ],
+        [
+          5458419,
+          96,
+          4
+        ],
+        [
+          5458409,
+          92,
+          4
+        ]
+      ]
+    },
+    "5467362": {
+      "args": [
+        112,
+        76,
+        204
+      ],
+      "definitions": [
+        [
+          0,
+          5467357,
+          "ecx",
+          "stack",
+          108
+        ],
+        [
+          1,
+          5467352,
+          "eax",
+          "stack",
+          68
+        ],
+        [
+          2,
+          5467344,
+          "edx",
+          "stack",
+          192
+        ]
+      ],
+      "first": 5467344,
+      "hold": [],
+      "owner": 5466656,
+      "pc": 5467362,
+      "pushes": [
+        5467361,
+        5467356,
+        5467351
+      ],
+      "resume": 5467367,
+      "stores": []
+    },
+    "5467845": {
+      "args": [
+        40,
+        76,
+        204
+      ],
+      "definitions": [
+        [
+          0,
+          5467840,
+          "eax",
+          "stack",
+          36
+        ],
+        [
+          1,
+          5467835,
+          "edx",
+          "stack",
+          68
+        ],
+        [
+          2,
+          5467827,
+          "ecx",
+          "stack",
+          192
+        ]
+      ],
+      "first": 5467827,
+      "hold": [],
+      "owner": 5466656,
+      "pc": 5467845,
+      "pushes": [
+        5467844,
+        5467839,
+        5467834
+      ],
+      "resume": 5467850,
+      "stores": []
+    },
+    "5471276": {
+      "args": [
+        48,
+        64,
+        92
+      ],
+      "definitions": [
+        [
+          0,
+          5471271,
+          "edx",
+          "stack",
+          44
+        ],
+        [
+          1,
+          5471266,
+          "ecx",
+          "stack",
+          56
+        ],
+        [
+          2,
+          5471261,
+          "eax",
+          "stack",
+          80
+        ]
+      ],
+      "first": 5471261,
+      "hold": [],
+      "owner": 5470944,
+      "pc": 5471276,
+      "pushes": [
+        5471275,
+        5471270,
+        5471265
+      ],
+      "resume": 5471281,
+      "stores": []
+    },
+    "5471468": {
+      "args": [
+        28,
+        64,
+        92
+      ],
+      "definitions": [
+        [
+          0,
+          5471463,
+          "ecx",
+          "stack",
+          24
+        ],
+        [
+          1,
+          5471458,
+          "eax",
+          "stack",
+          56
+        ],
+        [
+          2,
+          5471453,
+          "edx",
+          "stack",
+          80
+        ]
+      ],
+      "first": 5471453,
+      "hold": [],
+      "owner": 5470944,
+      "pc": 5471468,
+      "pushes": [
+        5471467,
+        5471462,
+        5471457
+      ],
+      "resume": 5471473,
+      "stores": []
+    },
+    "5596275": {
+      "args": [
+        108,
+        44,
+        460
+      ],
+      "definitions": [
+        [
+          0,
+          5596270,
+          "edx",
+          "stack",
+          104
+        ],
+        [
+          1,
+          5596265,
+          "ecx",
+          "stack",
+          36
+        ],
+        [
+          2,
+          5596257,
+          "eax",
+          "stack",
+          448
+        ]
+      ],
+      "first": 5596257,
+      "hold": [],
+      "owner": 5594304,
+      "pc": 5596275,
+      "pushes": [
+        5596274,
+        5596269,
+        5596264
+      ],
+      "resume": 5596280,
+      "stores": []
+    },
+    "5596479": {
+      "args": [
+        84,
+        44,
+        124
+      ],
+      "definitions": [
+        [
+          0,
+          5596474,
+          "eax",
+          "stack",
+          80
+        ],
+        [
+          1,
+          5596469,
+          "edx",
+          "stack",
+          36
+        ],
+        [
+          2,
+          5596464,
+          "ecx",
+          "stack",
+          112
+        ]
+      ],
+      "first": 5596464,
+      "hold": [],
+      "owner": 5594304,
+      "pc": 5596479,
+      "pushes": [
+        5596478,
+        5596473,
+        5596468
+      ],
+      "resume": 5596484,
+      "stores": []
+    },
+    "5675427": {
+      "args": [
+        52,
+        "nonlocal",
+        "nonlocal"
+      ],
+      "definitions": [
+        [
+          0,
+          5675422,
+          "ecx",
+          "stack",
+          48
+        ],
+        [
+          1,
+          5675418,
+          "eax",
+          "other",
+          "ADD 83c030"
+        ],
+        [
+          2,
+          5675411,
+          "edi",
+          "other",
+          "ADD 81c7b0010000"
+        ]
+      ],
+      "first": 5675411,
+      "hold": [
+        "arg1 eax from 0x56999a ADD 83c030",
+        "arg2 edi from 0x569993 ADD 81c7b0010000"
+      ],
+      "owner": 5675296,
+      "pc": 5675427,
+      "pushes": [
+        5675426,
+        5675421,
+        5675417
+      ],
+      "resume": 5675432,
+      "stores": []
+    },
+    "5675587": {
+      "args": [
+        52,
+        "nonlocal",
+        "nonlocal"
+      ],
+      "definitions": [
+        [
+          0,
+          5675582,
+          "ecx",
+          "stack",
+          48
+        ],
+        [
+          2,
+          5675574,
+          "edi",
+          "other",
+          "ADD 81c7b0010000"
+        ],
+        [
+          1,
+          5675568,
+          "eax",
+          "other",
+          "ADD 83c030"
+        ]
+      ],
+      "first": 5675568,
+      "hold": [
+        "arg2 edi from 0x569a36 ADD 81c7b0010000",
+        "arg1 eax from 0x569a30 ADD 83c030"
+      ],
+      "owner": 5675296,
+      "pc": 5675587,
+      "pushes": [
+        5675586,
+        5675581,
+        5675580
+      ],
+      "resume": 5675592,
+      "stores": []
+    },
+    "5725071": {
+      "args": [
+        84,
+        "nonlocal",
+        "nonlocal"
+      ],
+      "definitions": [
+        [
+          0,
+          5725066,
+          "eax",
+          "stack",
+          80
+        ],
+        [
+          1,
+          5725062,
+          "esi",
+          "other",
+          "LEA 8d7554"
+        ],
+        [
+          2,
+          5725058,
+          "ebx",
+          "other",
+          "ADD 83c330"
+        ]
+      ],
+      "first": 5725058,
+      "hold": [
+        "arg1 esi from 0x575b86 LEA 8d7554",
+        "arg2 ebx from 0x575b82 ADD 83c330"
+      ],
+      "owner": 5723568,
+      "pc": 5725071,
+      "pushes": [
+        5725070,
+        5725065,
+        5725061
+      ],
+      "resume": 5725076,
+      "stores": []
+    },
+    "5827046": {
+      "args": [
+        192,
+        144,
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          5827022,
+          "edx",
+          "stack",
+          188
+        ],
+        [
+          1,
+          5827014,
+          "ecx",
+          "stack",
+          136
+        ]
+      ],
+      "first": 5826988,
+      "hold": [
+        "arg2 edi unresolved before 0x58e9ac"
+      ],
+      "owner": 5825872,
+      "pc": 5827046,
+      "pushes": [
+        5827033,
+        5827021,
+        5827013
+      ],
+      "resume": 5827051,
+      "stores": [
+        [
+          5827040,
+          48,
+          4
+        ],
+        [
+          5827034,
+          52,
+          4
+        ]
+      ]
+    },
+    "5842207": {
+      "args": [
+        72,
+        "nonlocal",
+        "nonlocal"
+      ],
+      "definitions": [
+        [
+          0,
+          5842202,
+          "eax",
+          "stack",
+          68
+        ],
+        [
+          1,
+          5842198,
+          "edx",
+          "other",
+          "LEA 8d5754"
+        ],
+        [
+          2,
+          5842194,
+          "ecx",
+          "other",
+          "ADD 83c130"
+        ]
+      ],
+      "first": 5842194,
+      "hold": [
+        "arg1 edx from 0x592516 LEA 8d5754",
+        "arg2 ecx from 0x592512 ADD 83c130"
+      ],
+      "owner": 5841776,
+      "pc": 5842207,
+      "pushes": [
+        5842206,
+        5842201,
+        5842197
+      ],
+      "resume": 5842212,
+      "stores": []
+    },
+    "5853541": {
+      "args": [
+        40,
+        null,
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          5853536,
+          "eax",
+          "stack",
+          36
+        ]
+      ],
+      "first": 5853534,
+      "hold": [
+        "arg1 esi unresolved before 0x59515e",
+        "arg2 ebp unresolved before 0x59515e"
+      ],
+      "owner": 5853360,
+      "pc": 5853541,
+      "pushes": [
+        5853540,
+        5853535,
+        5853534
+      ],
+      "resume": 5853546,
+      "stores": []
+    },
+    "5863175": {
+      "args": [
+        64,
+        "nonlocal",
+        "nonlocal"
+      ],
+      "definitions": [
+        [
+          0,
+          5863170,
+          "ecx",
+          "stack",
+          60
+        ],
+        [
+          1,
+          5863162,
+          "eax",
+          "other",
+          "LEA 8d4354"
+        ],
+        [
+          2,
+          5863158,
+          "ecx",
+          "other",
+          "LEA 8d4f30"
+        ]
+      ],
+      "first": 5863158,
+      "hold": [
+        "arg1 eax from 0x5976fa LEA 8d4354",
+        "arg2 ecx from 0x5976f6 LEA 8d4f30"
+      ],
+      "owner": 5862928,
+      "pc": 5863175,
+      "pushes": [
+        5863174,
+        5863169,
+        5863161
+      ],
+      "resume": 5863180,
+      "stores": [
+        [
+          5863165,
+          128,
+          4
+        ]
+      ]
+    },
+    "5863289": {
+      "args": [
+        112,
+        228,
+        "nonlocal"
+      ],
+      "definitions": [
+        [
+          0,
+          5863238,
+          "eax",
+          "stack",
+          108
+        ],
+        [
+          1,
+          5863223,
+          "edx",
+          "stack",
+          220
+        ],
+        [
+          2,
+          5863219,
+          "edi",
+          "other",
+          "LEA 8d7e70"
+        ]
+      ],
+      "first": 5863219,
+      "hold": [
+        "arg2 edi from 0x597733 LEA 8d7e70"
+      ],
+      "owner": 5862928,
+      "pc": 5863289,
+      "pushes": [
+        5863254,
+        5863237,
+        5863222
+      ],
+      "resume": 5863294,
+      "stores": [
+        [
+          5863282,
+          140,
+          4
+        ],
+        [
+          5863273,
+          236,
+          4
+        ],
+        [
+          5863264,
+          232,
+          4
+        ],
+        [
+          5863255,
+          228,
+          4
+        ],
+        [
+          5863230,
+          136,
+          4
+        ]
+      ]
+    },
+    "6059458": {
+      "args": [
+        "non-register",
+        "nonlocal",
+        "nonlocal"
+      ],
+      "definitions": [
+        [
+          1,
+          6059449,
+          "eax",
+          "other",
+          "ADD 83c014"
+        ],
+        [
+          2,
+          6059444,
+          "ecx",
+          "other",
+          "MOV 8b4c2424"
+        ]
+      ],
+      "first": 6059444,
+      "hold": [
+        "nonregister argument 0x5c75bd",
+        "arg1 eax from 0x5c75b9 ADD 83c014",
+        "arg2 ecx from 0x5c75b4 MOV 8b4c2424"
+      ],
+      "owner": 6059104,
+      "pc": 6059458,
+      "pushes": [
+        6059453,
+        6059452,
+        6059448
+      ],
+      "resume": 6059463,
+      "stores": []
+    },
+    "6060787": {
+      "args": [
+        72,
+        "nonlocal",
+        "nonlocal"
+      ],
+      "definitions": [
+        [
+          0,
+          6060782,
+          "edx",
+          "stack",
+          68
+        ],
+        [
+          1,
+          6060778,
+          "eax",
+          "other",
+          "ADD 83c048"
+        ],
+        [
+          2,
+          6060760,
+          "ecx",
+          "other",
+          "MOV 8b4c2414"
+        ]
+      ],
+      "first": 6060760,
+      "hold": [
+        "arg1 eax from 0x5c7aea ADD 83c048",
+        "arg2 ecx from 0x5c7ad8 MOV 8b4c2414"
+      ],
+      "owner": 6060400,
+      "pc": 6060787,
+      "pushes": [
+        6060786,
+        6060781,
+        6060777
+      ],
+      "resume": 6060792,
+      "stores": []
+    },
+    "6064919": {
+      "args": [
+        null,
+        "nonlocal",
+        "nonlocal"
+      ],
+      "definitions": [
+        [
+          1,
+          6064914,
+          "eax",
+          "other",
+          "ADD 83c014"
+        ],
+        [
+          2,
+          6064902,
+          "ecx",
+          "other",
+          "MOV 8b4c2424"
+        ]
+      ],
+      "first": 6064889,
+      "hold": [
+        "arg1 eax from 0x5c8b12 ADD 83c014",
+        "arg2 ecx from 0x5c8b06 MOV 8b4c2424",
+        "arg0 esi unresolved before 0x5c8af9"
+      ],
+      "owner": 6064576,
+      "pc": 6064919,
+      "pushes": [
+        6064918,
+        6064917,
+        6064913
+      ],
+      "resume": 6064924,
+      "stores": []
+    },
+    "6066157": {
+      "args": [
+        72,
+        "nonlocal",
+        "nonlocal"
+      ],
+      "definitions": [
+        [
+          0,
+          6066152,
+          "edx",
+          "stack",
+          68
+        ],
+        [
+          1,
+          6066148,
+          "eax",
+          "other",
+          "ADD 83c048"
+        ],
+        [
+          2,
+          6066133,
+          "ecx",
+          "other",
+          "MOV 8b4c2414"
+        ]
+      ],
+      "first": 6066133,
+      "hold": [
+        "arg1 eax from 0x5c8fe4 ADD 83c048",
+        "arg2 ecx from 0x5c8fd5 MOV 8b4c2414"
+      ],
+      "owner": 6065776,
+      "pc": 6066157,
+      "pushes": [
+        6066156,
+        6066151,
+        6066147
+      ],
+      "resume": 6066162,
+      "stores": []
+    },
+    "6194880": {
+      "args": [
+        24,
+        "nonlocal",
+        "nonlocal"
+      ],
+      "definitions": [
+        [
+          0,
+          6194872,
+          "eax",
+          "stack",
+          20
+        ],
+        [
+          1,
+          6194868,
+          "edx",
+          "other",
+          "LEA 8d570c"
+        ],
+        [
+          2,
+          6194854,
+          "ebx",
+          "other",
+          "MOV 8b5c2428"
+        ]
+      ],
+      "first": 6194854,
+      "hold": [
+        "arg1 edx from 0x5e86b4 LEA 8d570c",
+        "arg2 ebx from 0x5e86a6 MOV 8b5c2428",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6194816,
+      "pc": 6194880,
+      "pushes": [
+        6194876,
+        6194871,
+        6194864
+      ],
+      "resume": 6194885,
+      "stores": [
+        [
+          6194877,
+          null,
+          4
+        ],
+        [
+          6194865,
+          null,
+          4
+        ]
+      ]
+    },
+    "6194937": {
+      "args": [
+        24,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6194929,
+          "edx",
+          "stack",
+          20
+        ],
+        [
+          1,
+          6194925,
+          "ecx",
+          "other",
+          "LEA 8d4f20"
+        ]
+      ],
+      "first": 6194915,
+      "hold": [
+        "arg1 ecx from 0x5e86ed LEA 8d4f20",
+        "arg2 ebx unresolved before 0x5e86e3",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6194816,
+      "pc": 6194937,
+      "pushes": [
+        6194933,
+        6194928,
+        6194918
+      ],
+      "resume": 6194942,
+      "stores": [
+        [
+          6194934,
+          null,
+          4
+        ],
+        [
+          6194919,
+          null,
+          4
+        ]
+      ]
+    },
+    "6194982": {
+      "args": [
+        24,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6194977,
+          "edx",
+          "stack",
+          20
+        ],
+        [
+          1,
+          6194973,
+          "edi",
+          "other",
+          "ADD 83c72c"
+        ]
+      ],
+      "first": 6194972,
+      "hold": [
+        "arg1 edi from 0x5e871d ADD 83c72c",
+        "arg2 ebx unresolved before 0x5e871c"
+      ],
+      "owner": 6194816,
+      "pc": 6194982,
+      "pushes": [
+        6194981,
+        6194976,
+        6194972
+      ],
+      "resume": 6194987,
+      "stores": []
+    },
+    "6241924": {
+      "args": [
+        "nonlocal",
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          1,
+          6241893,
+          "esi",
+          "other",
+          "ADD 83c614"
+        ],
+        [
+          0,
+          6241884,
+          "ebx",
+          "other",
+          "LEA 8d5e48"
+        ]
+      ],
+      "first": 6241879,
+      "hold": [
+        "arg1 esi from 0x5f3e65 ADD 83c614",
+        "arg0 ebx from 0x5f3e5c LEA 8d5e48",
+        "arg2 edi unresolved before 0x5f3e57",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6241856,
+      "pc": 6241924,
+      "pushes": [
+        6241901,
+        6241898,
+        6241890
+      ],
+      "resume": 6241929,
+      "stores": [
+        [
+          6241921,
+          null,
+          4
+        ],
+        [
+          6241915,
+          null,
+          4
+        ]
+      ]
+    },
+    "6276480": {
+      "args": [
+        24,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6276472,
+          "edx",
+          "stack",
+          20
+        ],
+        [
+          1,
+          6276468,
+          "ecx",
+          "other",
+          "LEA 8d4f0c"
+        ]
+      ],
+      "first": 6276446,
+      "hold": [
+        "arg1 ecx from 0x5fc574 LEA 8d4f0c",
+        "arg2 ebx unresolved before 0x5fc55e",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6276416,
+      "pc": 6276480,
+      "pushes": [
+        6276476,
+        6276471,
+        6276464
+      ],
+      "resume": 6276485,
+      "stores": [
+        [
+          6276477,
+          null,
+          4
+        ],
+        [
+          6276465,
+          null,
+          4
+        ]
+      ]
+    },
+    "6276613": {
+      "args": [
+        36,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6276605,
+          "edx",
+          "stack",
+          32
+        ],
+        [
+          1,
+          6276601,
+          "ecx",
+          "other",
+          "LEA 8d4f0c"
+        ]
+      ],
+      "first": 6276579,
+      "hold": [
+        "arg1 ecx from 0x5fc5f9 LEA 8d4f0c",
+        "arg2 ebx unresolved before 0x5fc5e3",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6276528,
+      "pc": 6276613,
+      "pushes": [
+        6276609,
+        6276604,
+        6276597
+      ],
+      "resume": 6276618,
+      "stores": [
+        [
+          6276610,
+          null,
+          4
+        ],
+        [
+          6276598,
+          null,
+          4
+        ]
+      ]
+    },
+    "6276793": {
+      "args": [
+        36,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6276785,
+          "eax",
+          "stack",
+          32
+        ],
+        [
+          1,
+          6276781,
+          "edx",
+          "other",
+          "LEA 8d530c"
+        ]
+      ],
+      "first": 6276759,
+      "hold": [
+        "arg1 edx from 0x5fc6ad LEA 8d530c",
+        "arg2 edi unresolved before 0x5fc697",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6276704,
+      "pc": 6276793,
+      "pushes": [
+        6276789,
+        6276784,
+        6276777
+      ],
+      "resume": 6276798,
+      "stores": [
+        [
+          6276790,
+          null,
+          4
+        ],
+        [
+          6276778,
+          null,
+          4
+        ]
+      ]
+    },
+    "6277259": {
+      "args": [
+        36,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6277251,
+          "edx",
+          "stack",
+          32
+        ],
+        [
+          1,
+          6277247,
+          "ecx",
+          "other",
+          "LEA 8d4f0c"
+        ]
+      ],
+      "first": 6277225,
+      "hold": [
+        "arg1 ecx from 0x5fc87f LEA 8d4f0c",
+        "arg2 ebx unresolved before 0x5fc869",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6277168,
+      "pc": 6277259,
+      "pushes": [
+        6277255,
+        6277250,
+        6277243
+      ],
+      "resume": 6277264,
+      "stores": [
+        [
+          6277256,
+          null,
+          4
+        ],
+        [
+          6277244,
+          null,
+          4
+        ]
+      ]
+    },
+    "6277439": {
+      "args": [
+        36,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6277431,
+          "eax",
+          "stack",
+          32
+        ],
+        [
+          1,
+          6277427,
+          "edx",
+          "other",
+          "LEA 8d570c"
+        ]
+      ],
+      "first": 6277405,
+      "hold": [
+        "arg1 edx from 0x5fc933 LEA 8d570c",
+        "arg2 ebx unresolved before 0x5fc91d",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6277344,
+      "pc": 6277439,
+      "pushes": [
+        6277435,
+        6277430,
+        6277423
+      ],
+      "resume": 6277444,
+      "stores": [
+        [
+          6277436,
+          null,
+          4
+        ],
+        [
+          6277424,
+          null,
+          4
+        ]
+      ]
+    },
+    "6279634": {
+      "args": [
+        84,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6279626,
+          "eax",
+          "stack",
+          80
+        ],
+        [
+          1,
+          6279612,
+          "edx",
+          "other",
+          "LEA 8d570c"
+        ]
+      ],
+      "first": 6279511,
+      "hold": [
+        "arg1 edx from 0x5fd1bc LEA 8d570c",
+        "arg2 ebx unresolved before 0x5fd157",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6279312,
+      "pc": 6279634,
+      "pushes": [
+        6279633,
+        6279625,
+        6279608
+      ],
+      "resume": 6279639,
+      "stores": [
+        [
+          6279630,
+          null,
+          4
+        ],
+        [
+          6279615,
+          32,
+          4
+        ],
+        [
+          6279609,
+          null,
+          4
+        ]
+      ]
+    },
+    "6280039": {
+      "args": [
+        88,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6280034,
+          "eax",
+          "stack",
+          84
+        ],
+        [
+          1,
+          6280024,
+          "edx",
+          "other",
+          "LEA 8d570c"
+        ]
+      ],
+      "first": 6279916,
+      "hold": [
+        "arg1 edx from 0x5fd358 LEA 8d570c",
+        "arg2 ebx unresolved before 0x5fd2ec",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6279712,
+      "pc": 6280039,
+      "pushes": [
+        6280038,
+        6280033,
+        6280023
+      ],
+      "resume": 6280044,
+      "stores": [
+        [
+          6280030,
+          null,
+          4
+        ],
+        [
+          6280027,
+          null,
+          4
+        ]
+      ]
+    },
+    "6280723": {
+      "args": [
+        72,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6280715,
+          "ecx",
+          "stack",
+          68
+        ],
+        [
+          1,
+          6280701,
+          "eax",
+          "other",
+          "LEA 8d460c"
+        ]
+      ],
+      "first": 6280600,
+      "hold": [
+        "arg1 eax from 0x5fd5fd LEA 8d460c",
+        "arg2 ebx unresolved before 0x5fd598",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6280416,
+      "pc": 6280723,
+      "pushes": [
+        6280719,
+        6280714,
+        6280697
+      ],
+      "resume": 6280728,
+      "stores": [
+        [
+          6280720,
+          null,
+          4
+        ],
+        [
+          6280704,
+          32,
+          4
+        ],
+        [
+          6280698,
+          null,
+          4
+        ]
+      ]
+    },
+    "6281112": {
+      "args": [
+        84,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6281107,
+          "ecx",
+          "stack",
+          80
+        ],
+        [
+          1,
+          6281100,
+          "eax",
+          "other",
+          "LEA 8d470c"
+        ]
+      ],
+      "first": 6280989,
+      "hold": [
+        "arg1 eax from 0x5fd78c LEA 8d470c",
+        "arg2 ebx unresolved before 0x5fd71d",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6280784,
+      "pc": 6281112,
+      "pushes": [
+        6281111,
+        6281106,
+        6281099
+      ],
+      "resume": 6281117,
+      "stores": [
+        [
+          6281103,
+          null,
+          4
+        ]
+      ]
+    },
+    "6281512": {
+      "args": [
+        76,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6281504,
+          "ecx",
+          "stack",
+          72
+        ],
+        [
+          1,
+          6281490,
+          "eax",
+          "other",
+          "LEA 8d460c"
+        ]
+      ],
+      "first": 6281389,
+      "hold": [
+        "arg1 eax from 0x5fd912 LEA 8d460c",
+        "arg2 ebx unresolved before 0x5fd8ad",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6281200,
+      "pc": 6281512,
+      "pushes": [
+        6281508,
+        6281503,
+        6281486
+      ],
+      "resume": 6281517,
+      "stores": [
+        [
+          6281509,
+          null,
+          4
+        ],
+        [
+          6281493,
+          36,
+          4
+        ],
+        [
+          6281487,
+          null,
+          4
+        ]
+      ]
+    },
+    "6281901": {
+      "args": [
+        88,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6281896,
+          "ecx",
+          "stack",
+          84
+        ],
+        [
+          1,
+          6281892,
+          "eax",
+          "other",
+          "LEA 8d470c"
+        ]
+      ],
+      "first": 6281778,
+      "hold": [
+        "arg1 eax from 0x5fdaa4 LEA 8d470c",
+        "arg2 ebx unresolved before 0x5fda32"
+      ],
+      "owner": 6281568,
+      "pc": 6281901,
+      "pushes": [
+        6281900,
+        6281895,
+        6281891
+      ],
+      "resume": 6281906,
+      "stores": []
+    },
+    "6284077": {
+      "args": [
+        72,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6284069,
+          "eax",
+          "stack",
+          68
+        ],
+        [
+          1,
+          6284055,
+          "edx",
+          "other",
+          "LEA 8d560c"
+        ]
+      ],
+      "first": 6283954,
+      "hold": [
+        "arg1 edx from 0x5fe317 LEA 8d560c",
+        "arg2 ebx unresolved before 0x5fe2b2",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6283776,
+      "pc": 6284077,
+      "pushes": [
+        6284073,
+        6284068,
+        6284051
+      ],
+      "resume": 6284082,
+      "stores": [
+        [
+          6284074,
+          null,
+          4
+        ],
+        [
+          6284058,
+          32,
+          4
+        ],
+        [
+          6284052,
+          null,
+          4
+        ]
+      ]
+    },
+    "6284429": {
+      "args": [
+        72,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6284421,
+          "eax",
+          "stack",
+          68
+        ],
+        [
+          1,
+          6284407,
+          "edx",
+          "other",
+          "LEA 8d560c"
+        ]
+      ],
+      "first": 6284306,
+      "hold": [
+        "arg1 edx from 0x5fe477 LEA 8d560c",
+        "arg2 ebx unresolved before 0x5fe412",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6284128,
+      "pc": 6284429,
+      "pushes": [
+        6284425,
+        6284420,
+        6284403
+      ],
+      "resume": 6284434,
+      "stores": [
+        [
+          6284426,
+          null,
+          4
+        ],
+        [
+          6284410,
+          32,
+          4
+        ],
+        [
+          6284404,
+          null,
+          4
+        ]
+      ]
+    },
+    "6284477": {
+      "args": [
+        72,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6284469,
+          "ecx",
+          "stack",
+          68
+        ],
+        [
+          1,
+          6284465,
+          "eax",
+          "other",
+          "LEA 8d4638"
+        ]
+      ],
+      "first": 6284434,
+      "hold": [
+        "arg1 eax from 0x5fe4b1 LEA 8d4638",
+        "arg2 ebx unresolved before 0x5fe492",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6284128,
+      "pc": 6284477,
+      "pushes": [
+        6284473,
+        6284468,
+        6284458
+      ],
+      "resume": 6284482,
+      "stores": [
+        [
+          6284474,
+          null,
+          4
+        ],
+        [
+          6284459,
+          null,
+          4
+        ]
+      ]
+    },
+    "6284513": {
+      "args": [
+        72,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6284502,
+          "edx",
+          "stack",
+          68
+        ],
+        [
+          1,
+          6284498,
+          "esi",
+          "other",
+          "ADD 83c644"
+        ]
+      ],
+      "first": 6284482,
+      "hold": [
+        "arg1 esi from 0x5fe4d2 ADD 83c644",
+        "arg2 ebx unresolved before 0x5fe4c2",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6284128,
+      "pc": 6284513,
+      "pushes": [
+        6284509,
+        6284501,
+        6284497
+      ],
+      "resume": 6284518,
+      "stores": [
+        [
+          6284510,
+          null,
+          4
+        ],
+        [
+          6284506,
+          null,
+          4
+        ]
+      ]
+    },
+    "6284866": {
+      "args": [
+        76,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6284858,
+          "eax",
+          "stack",
+          72
+        ],
+        [
+          1,
+          6284844,
+          "edx",
+          "other",
+          "LEA 8d560c"
+        ]
+      ],
+      "first": 6284743,
+      "hold": [
+        "arg1 edx from 0x5fe62c LEA 8d560c",
+        "arg2 ebx unresolved before 0x5fe5c7",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6284560,
+      "pc": 6284866,
+      "pushes": [
+        6284862,
+        6284857,
+        6284840
+      ],
+      "resume": 6284871,
+      "stores": [
+        [
+          6284863,
+          null,
+          4
+        ],
+        [
+          6284847,
+          36,
+          4
+        ],
+        [
+          6284841,
+          null,
+          4
+        ]
+      ]
+    },
+    "6285234": {
+      "args": [
+        76,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6285226,
+          "eax",
+          "stack",
+          72
+        ],
+        [
+          1,
+          6285212,
+          "edx",
+          "other",
+          "LEA 8d570c"
+        ]
+      ],
+      "first": 6285111,
+      "hold": [
+        "arg1 edx from 0x5fe79c LEA 8d570c",
+        "arg2 ebx unresolved before 0x5fe737",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6284928,
+      "pc": 6285234,
+      "pushes": [
+        6285230,
+        6285225,
+        6285208
+      ],
+      "resume": 6285239,
+      "stores": [
+        [
+          6285231,
+          null,
+          4
+        ],
+        [
+          6285215,
+          36,
+          4
+        ],
+        [
+          6285209,
+          null,
+          4
+        ]
+      ]
+    },
+    "6285282": {
+      "args": [
+        76,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6285274,
+          "ecx",
+          "stack",
+          72
+        ],
+        [
+          1,
+          6285270,
+          "eax",
+          "other",
+          "LEA 8d4738"
+        ]
+      ],
+      "first": 6285239,
+      "hold": [
+        "arg1 eax from 0x5fe7d6 LEA 8d4738",
+        "arg2 ebx unresolved before 0x5fe7b7",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6284928,
+      "pc": 6285282,
+      "pushes": [
+        6285278,
+        6285273,
+        6285263
+      ],
+      "resume": 6285287,
+      "stores": [
+        [
+          6285279,
+          null,
+          4
+        ],
+        [
+          6285264,
+          null,
+          4
+        ]
+      ]
+    },
+    "6285318": {
+      "args": [
+        76,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6285307,
+          "edx",
+          "stack",
+          72
+        ],
+        [
+          1,
+          6285303,
+          "edi",
+          "other",
+          "ADD 83c744"
+        ]
+      ],
+      "first": 6285287,
+      "hold": [
+        "arg1 edi from 0x5fe7f7 ADD 83c744",
+        "arg2 ebx unresolved before 0x5fe7e7",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6284928,
+      "pc": 6285318,
+      "pushes": [
+        6285314,
+        6285306,
+        6285302
+      ],
+      "resume": 6285323,
+      "stores": [
+        [
+          6285315,
+          null,
+          4
+        ],
+        [
+          6285311,
+          null,
+          4
+        ]
+      ]
+    },
+    "6286227": {
+      "args": [
+        72,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6286219,
+          "ecx",
+          "stack",
+          68
+        ],
+        [
+          1,
+          6286205,
+          "eax",
+          "other",
+          "LEA 8d460c"
+        ]
+      ],
+      "first": 6286104,
+      "hold": [
+        "arg1 eax from 0x5feb7d LEA 8d460c",
+        "arg2 ebx unresolved before 0x5feb18",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6285920,
+      "pc": 6286227,
+      "pushes": [
+        6286223,
+        6286218,
+        6286201
+      ],
+      "resume": 6286232,
+      "stores": [
+        [
+          6286224,
+          null,
+          4
+        ],
+        [
+          6286208,
+          32,
+          4
+        ],
+        [
+          6286202,
+          null,
+          4
+        ]
+      ]
+    },
+    "6286275": {
+      "args": [
+        72,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6286267,
+          "edx",
+          "stack",
+          68
+        ],
+        [
+          1,
+          6286263,
+          "ecx",
+          "other",
+          "LEA 8d4e38"
+        ]
+      ],
+      "first": 6286232,
+      "hold": [
+        "arg1 ecx from 0x5febb7 LEA 8d4e38",
+        "arg2 ebx unresolved before 0x5feb98",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6285920,
+      "pc": 6286275,
+      "pushes": [
+        6286271,
+        6286266,
+        6286256
+      ],
+      "resume": 6286280,
+      "stores": [
+        [
+          6286272,
+          null,
+          4
+        ],
+        [
+          6286257,
+          null,
+          4
+        ]
+      ]
+    },
+    "6286311": {
+      "args": [
+        72,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6286300,
+          "eax",
+          "stack",
+          68
+        ],
+        [
+          1,
+          6286296,
+          "esi",
+          "other",
+          "ADD 83c644"
+        ]
+      ],
+      "first": 6286280,
+      "hold": [
+        "arg1 esi from 0x5febd8 ADD 83c644",
+        "arg2 ebx unresolved before 0x5febc8",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6285920,
+      "pc": 6286311,
+      "pushes": [
+        6286307,
+        6286299,
+        6286295
+      ],
+      "resume": 6286316,
+      "stores": [
+        [
+          6286308,
+          null,
+          4
+        ],
+        [
+          6286304,
+          null,
+          4
+        ]
+      ]
+    },
+    "6286664": {
+      "args": [
+        76,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6286656,
+          "ecx",
+          "stack",
+          72
+        ],
+        [
+          1,
+          6286642,
+          "eax",
+          "other",
+          "LEA 8d470c"
+        ]
+      ],
+      "first": 6286541,
+      "hold": [
+        "arg1 eax from 0x5fed32 LEA 8d470c",
+        "arg2 ebx unresolved before 0x5feccd",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6286352,
+      "pc": 6286664,
+      "pushes": [
+        6286660,
+        6286655,
+        6286638
+      ],
+      "resume": 6286669,
+      "stores": [
+        [
+          6286661,
+          null,
+          4
+        ],
+        [
+          6286645,
+          36,
+          4
+        ],
+        [
+          6286639,
+          null,
+          4
+        ]
+      ]
+    },
+    "6286712": {
+      "args": [
+        76,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6286704,
+          "edx",
+          "stack",
+          72
+        ],
+        [
+          1,
+          6286700,
+          "ecx",
+          "other",
+          "LEA 8d4f38"
+        ]
+      ],
+      "first": 6286669,
+      "hold": [
+        "arg1 ecx from 0x5fed6c LEA 8d4f38",
+        "arg2 ebx unresolved before 0x5fed4d",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6286352,
+      "pc": 6286712,
+      "pushes": [
+        6286708,
+        6286703,
+        6286693
+      ],
+      "resume": 6286717,
+      "stores": [
+        [
+          6286709,
+          null,
+          4
+        ],
+        [
+          6286694,
+          null,
+          4
+        ]
+      ]
+    },
+    "6286748": {
+      "args": [
+        76,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6286737,
+          "eax",
+          "stack",
+          72
+        ],
+        [
+          1,
+          6286733,
+          "edi",
+          "other",
+          "ADD 83c744"
+        ]
+      ],
+      "first": 6286717,
+      "hold": [
+        "arg1 edi from 0x5fed8d ADD 83c744",
+        "arg2 ebx unresolved before 0x5fed7d",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6286352,
+      "pc": 6286748,
+      "pushes": [
+        6286744,
+        6286736,
+        6286732
+      ],
+      "resume": 6286753,
+      "stores": [
+        [
+          6286745,
+          null,
+          4
+        ],
+        [
+          6286741,
+          null,
+          4
+        ]
+      ]
+    },
+    "6288576": {
+      "args": [
+        24,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6288568,
+          "edx",
+          "stack",
+          20
+        ],
+        [
+          1,
+          6288564,
+          "ecx",
+          "other",
+          "LEA 8d4f0c"
+        ]
+      ],
+      "first": 6288542,
+      "hold": [
+        "arg1 ecx from 0x5ff4b4 LEA 8d4f0c",
+        "arg2 ebx unresolved before 0x5ff49e",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6288512,
+      "pc": 6288576,
+      "pushes": [
+        6288572,
+        6288567,
+        6288560
+      ],
+      "resume": 6288581,
+      "stores": [
+        [
+          6288573,
+          null,
+          4
+        ],
+        [
+          6288561,
+          null,
+          4
+        ]
+      ]
+    },
+    "6288624": {
+      "args": [
+        24,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6288616,
+          "eax",
+          "stack",
+          20
+        ],
+        [
+          1,
+          6288612,
+          "edx",
+          "other",
+          "LEA 8d5724"
+        ]
+      ],
+      "first": 6288581,
+      "hold": [
+        "arg1 edx from 0x5ff4e4 LEA 8d5724",
+        "arg2 ebx unresolved before 0x5ff4c5",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6288512,
+      "pc": 6288624,
+      "pushes": [
+        6288620,
+        6288615,
+        6288605
+      ],
+      "resume": 6288629,
+      "stores": [
+        [
+          6288621,
+          null,
+          4
+        ],
+        [
+          6288606,
+          null,
+          4
+        ]
+      ]
+    },
+    "6288660": {
+      "args": [
+        24,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6288649,
+          "ecx",
+          "stack",
+          20
+        ],
+        [
+          1,
+          6288645,
+          "edi",
+          "other",
+          "ADD 83c730"
+        ]
+      ],
+      "first": 6288629,
+      "hold": [
+        "arg1 edi from 0x5ff505 ADD 83c730",
+        "arg2 ebx unresolved before 0x5ff4f5",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6288512,
+      "pc": 6288660,
+      "pushes": [
+        6288656,
+        6288648,
+        6288644
+      ],
+      "resume": 6288665,
+      "stores": [
+        [
+          6288657,
+          null,
+          4
+        ],
+        [
+          6288653,
+          null,
+          4
+        ]
+      ]
+    },
+    "6288772": {
+      "args": [
+        24,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6288764,
+          "eax",
+          "stack",
+          20
+        ],
+        [
+          1,
+          6288760,
+          "edx",
+          "other",
+          "LEA 8d530c"
+        ]
+      ],
+      "first": 6288738,
+      "hold": [
+        "arg1 edx from 0x5ff578 LEA 8d530c",
+        "arg2 edi unresolved before 0x5ff562",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6288704,
+      "pc": 6288772,
+      "pushes": [
+        6288768,
+        6288763,
+        6288756
+      ],
+      "resume": 6288777,
+      "stores": [
+        [
+          6288769,
+          null,
+          4
+        ],
+        [
+          6288757,
+          null,
+          4
+        ]
+      ]
+    },
+    "6288900": {
+      "args": [
+        24,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6288892,
+          "eax",
+          "stack",
+          20
+        ],
+        [
+          1,
+          6288888,
+          "edx",
+          "other",
+          "LEA 8d530c"
+        ]
+      ],
+      "first": 6288866,
+      "hold": [
+        "arg1 edx from 0x5ff5f8 LEA 8d530c",
+        "arg2 edi unresolved before 0x5ff5e2",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6288832,
+      "pc": 6288900,
+      "pushes": [
+        6288896,
+        6288891,
+        6288884
+      ],
+      "resume": 6288905,
+      "stores": [
+        [
+          6288897,
+          null,
+          4
+        ],
+        [
+          6288885,
+          null,
+          4
+        ]
+      ]
+    },
+    "6288948": {
+      "args": [
+        24,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6288940,
+          "ecx",
+          "stack",
+          20
+        ],
+        [
+          1,
+          6288936,
+          "eax",
+          "other",
+          "LEA 8d4324"
+        ]
+      ],
+      "first": 6288905,
+      "hold": [
+        "arg1 eax from 0x5ff628 LEA 8d4324",
+        "arg2 edi unresolved before 0x5ff609",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6288832,
+      "pc": 6288948,
+      "pushes": [
+        6288944,
+        6288939,
+        6288929
+      ],
+      "resume": 6288953,
+      "stores": [
+        [
+          6288945,
+          null,
+          4
+        ],
+        [
+          6288930,
+          null,
+          4
+        ]
+      ]
+    },
+    "6288984": {
+      "args": [
+        24,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6288973,
+          "edx",
+          "stack",
+          20
+        ],
+        [
+          1,
+          6288969,
+          "ebx",
+          "other",
+          "ADD 83c330"
+        ]
+      ],
+      "first": 6288953,
+      "hold": [
+        "arg1 ebx from 0x5ff649 ADD 83c330",
+        "arg2 edi unresolved before 0x5ff639",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6288832,
+      "pc": 6288984,
+      "pushes": [
+        6288980,
+        6288972,
+        6288968
+      ],
+      "resume": 6288989,
+      "stores": [
+        [
+          6288981,
+          null,
+          4
+        ],
+        [
+          6288977,
+          null,
+          4
+        ]
+      ]
+    },
+    "6289382": {
+      "args": [
+        24,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6289374,
+          "edx",
+          "stack",
+          20
+        ],
+        [
+          1,
+          6289370,
+          "ecx",
+          "other",
+          "LEA 8d4f0c"
+        ]
+      ],
+      "first": 6289348,
+      "hold": [
+        "arg1 ecx from 0x5ff7da LEA 8d4f0c",
+        "arg2 ebx unresolved before 0x5ff7c4",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6289312,
+      "pc": 6289382,
+      "pushes": [
+        6289378,
+        6289373,
+        6289366
+      ],
+      "resume": 6289387,
+      "stores": [
+        [
+          6289379,
+          null,
+          4
+        ],
+        [
+          6289367,
+          null,
+          4
+        ]
+      ]
+    },
+    "6289510": {
+      "args": [
+        24,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6289502,
+          "edx",
+          "stack",
+          20
+        ],
+        [
+          1,
+          6289498,
+          "ecx",
+          "other",
+          "LEA 8d4f0c"
+        ]
+      ],
+      "first": 6289476,
+      "hold": [
+        "arg1 ecx from 0x5ff85a LEA 8d4f0c",
+        "arg2 ebx unresolved before 0x5ff844",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6289440,
+      "pc": 6289510,
+      "pushes": [
+        6289506,
+        6289501,
+        6289494
+      ],
+      "resume": 6289515,
+      "stores": [
+        [
+          6289507,
+          null,
+          4
+        ],
+        [
+          6289495,
+          null,
+          4
+        ]
+      ]
+    },
+    "6289558": {
+      "args": [
+        24,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6289550,
+          "eax",
+          "stack",
+          20
+        ],
+        [
+          1,
+          6289546,
+          "edx",
+          "other",
+          "LEA 8d5724"
+        ]
+      ],
+      "first": 6289515,
+      "hold": [
+        "arg1 edx from 0x5ff88a LEA 8d5724",
+        "arg2 ebx unresolved before 0x5ff86b",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6289440,
+      "pc": 6289558,
+      "pushes": [
+        6289554,
+        6289549,
+        6289539
+      ],
+      "resume": 6289563,
+      "stores": [
+        [
+          6289555,
+          null,
+          4
+        ],
+        [
+          6289540,
+          null,
+          4
+        ]
+      ]
+    },
+    "6289594": {
+      "args": [
+        24,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6289583,
+          "ecx",
+          "stack",
+          20
+        ],
+        [
+          1,
+          6289579,
+          "edi",
+          "other",
+          "ADD 83c730"
+        ]
+      ],
+      "first": 6289563,
+      "hold": [
+        "arg1 edi from 0x5ff8ab ADD 83c730",
+        "arg2 ebx unresolved before 0x5ff89b",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6289440,
+      "pc": 6289594,
+      "pushes": [
+        6289590,
+        6289582,
+        6289578
+      ],
+      "resume": 6289599,
+      "stores": [
+        [
+          6289591,
+          null,
+          4
+        ],
+        [
+          6289587,
+          null,
+          4
+        ]
+      ]
+    },
+    "6289706": {
+      "args": [
+        24,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6289698,
+          "eax",
+          "stack",
+          20
+        ],
+        [
+          1,
+          6289694,
+          "edx",
+          "other",
+          "LEA 8d570c"
+        ]
+      ],
+      "first": 6289672,
+      "hold": [
+        "arg1 edx from 0x5ff91e LEA 8d570c",
+        "arg2 ebx unresolved before 0x5ff908",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6289632,
+      "pc": 6289706,
+      "pushes": [
+        6289702,
+        6289697,
+        6289690
+      ],
+      "resume": 6289711,
+      "stores": [
+        [
+          6289703,
+          null,
+          4
+        ],
+        [
+          6289691,
+          null,
+          4
+        ]
+      ]
+    },
+    "6289834": {
+      "args": [
+        24,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6289826,
+          "eax",
+          "stack",
+          20
+        ],
+        [
+          1,
+          6289822,
+          "edx",
+          "other",
+          "LEA 8d570c"
+        ]
+      ],
+      "first": 6289800,
+      "hold": [
+        "arg1 edx from 0x5ff99e LEA 8d570c",
+        "arg2 ebx unresolved before 0x5ff988",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6289760,
+      "pc": 6289834,
+      "pushes": [
+        6289830,
+        6289825,
+        6289818
+      ],
+      "resume": 6289839,
+      "stores": [
+        [
+          6289831,
+          null,
+          4
+        ],
+        [
+          6289819,
+          null,
+          4
+        ]
+      ]
+    },
+    "6289882": {
+      "args": [
+        24,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6289874,
+          "ecx",
+          "stack",
+          20
+        ],
+        [
+          1,
+          6289870,
+          "eax",
+          "other",
+          "LEA 8d4724"
+        ]
+      ],
+      "first": 6289839,
+      "hold": [
+        "arg1 eax from 0x5ff9ce LEA 8d4724",
+        "arg2 ebx unresolved before 0x5ff9af",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6289760,
+      "pc": 6289882,
+      "pushes": [
+        6289878,
+        6289873,
+        6289863
+      ],
+      "resume": 6289887,
+      "stores": [
+        [
+          6289879,
+          null,
+          4
+        ],
+        [
+          6289864,
+          null,
+          4
+        ]
+      ]
+    },
+    "6289918": {
+      "args": [
+        24,
+        "nonlocal",
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          6289907,
+          "edx",
+          "stack",
+          20
+        ],
+        [
+          1,
+          6289903,
+          "edi",
+          "other",
+          "ADD 83c730"
+        ]
+      ],
+      "first": 6289887,
+      "hold": [
+        "arg1 edi from 0x5ff9ef ADD 83c730",
+        "arg2 ebx unresolved before 0x5ff9df",
+        "interleaved STORE not proved disjoint from arg words"
+      ],
+      "owner": 6289760,
+      "pc": 6289918,
+      "pushes": [
+        6289914,
+        6289906,
+        6289902
+      ],
+      "resume": 6289923,
+      "stores": [
+        [
+          6289915,
+          null,
+          4
+        ],
+        [
+          6289911,
+          null,
+          4
+        ]
+      ]
+    },
+    "6348202": {
+      "args": [
+        "nonlocal",
+        "nonlocal",
+        28
+      ],
+      "definitions": [
+        [
+          1,
+          6348197,
+          "ebx",
+          "other",
+          "ADD 83c308"
+        ],
+        [
+          0,
+          6348193,
+          "esi",
+          "other",
+          "LEA 8d7314"
+        ],
+        [
+          2,
+          6348189,
+          "ecx",
+          "stack",
+          16
+        ]
+      ],
+      "first": 6348189,
+      "hold": [
+        "arg1 ebx from 0x60dda5 ADD 83c308",
+        "arg0 esi from 0x60dda1 LEA 8d7314"
+      ],
+      "owner": 6348112,
+      "pc": 6348202,
+      "pushes": [
+        6348201,
+        6348200,
+        6348196
+      ],
+      "resume": 6348207,
+      "stores": []
+    },
+    "8186053": {
+      "args": [
+        40,
+        "nonlocal",
+        "non-register"
+      ],
+      "definitions": [
+        [
+          0,
+          8186048,
+          "edx",
+          "stack",
+          36
+        ],
+        [
+          1,
+          8186044,
+          "esi",
+          "other",
+          "ADD 83c66c"
+        ]
+      ],
+      "first": 8186039,
+      "hold": [
+        "arg1 esi from 0x7ce8bc ADD 83c66c",
+        "nonregister argument 0x7ce8b7"
+      ],
+      "owner": 8185856,
+      "pc": 8186053,
+      "pushes": [
+        8186052,
+        8186047,
+        8186039
+      ],
+      "resume": 8186058,
+      "stores": []
+    },
+    "8243253": {
+      "args": [
+        76,
+        128,
+        null
+      ],
+      "definitions": [
+        [
+          0,
+          8243248,
+          "ecx",
+          "stack",
+          72
+        ],
+        [
+          1,
+          8243243,
+          "eax",
+          "stack",
+          120
+        ]
+      ],
+      "first": 8243242,
+      "hold": [
+        "arg2 edi unresolved before 0x7dc82a"
+      ],
+      "owner": 8242704,
+      "pc": 8243253,
+      "pushes": [
+        8243252,
+        8243247,
+        8243242
+      ],
+      "resume": 8243258,
+      "stores": []
+    },
+    "8446138": {
+      "args": [
+        100,
+        112,
+        124
+      ],
+      "definitions": [
+        [
+          0,
+          8446123,
+          "edx",
+          "stack",
+          96
+        ],
+        [
+          1,
+          8446106,
+          "ecx",
+          "stack",
+          104
+        ],
+        [
+          2,
+          8446097,
+          "eax",
+          "stack",
+          112
+        ]
+      ],
+      "first": 8446097,
+      "hold": [],
+      "owner": 8445632,
+      "pc": 8446138,
+      "pushes": [
+        8446131,
+        8446122,
+        8446105
+      ],
+      "resume": 8446143,
+      "stores": [
+        [
+          8446132,
+          120,
+          4
+        ],
+        [
+          8446110,
+          116,
+          4
+        ]
+      ]
+    },
+    "8446283": {
+      "args": [
+        88,
+        76,
+        124
+      ],
+      "definitions": [
+        [
+          0,
+          8446268,
+          "edx",
+          "stack",
+          84
+        ],
+        [
+          1,
+          8446252,
+          "ecx",
+          "stack",
+          68
+        ],
+        [
+          2,
+          8446243,
+          "eax",
+          "stack",
+          112
+        ]
+      ],
+      "first": 8446243,
+      "hold": [],
+      "owner": 8445632,
+      "pc": 8446283,
+      "pushes": [
+        8446276,
+        8446267,
+        8446251
+      ],
+      "resume": 8446288,
+      "stores": [
+        [
+          8446277,
+          84,
+          4
+        ],
+        [
+          8446256,
+          80,
+          4
+        ]
+      ]
+    },
+    "8446533": {
+      "args": [
+        60,
+        60,
+        124
+      ],
+      "definitions": [
+        [
+          0,
+          8446530,
+          "eax",
+          "copy",
+          8
+        ],
+        [
+          0,
+          8446521,
+          "edx",
+          "stack",
+          52
+        ],
+        [
+          1,
+          8446521,
+          "edx",
+          "stack",
+          52
+        ],
+        [
+          2,
+          8446512,
+          "ecx",
+          "stack",
+          112
+        ]
+      ],
+      "first": 8446512,
+      "hold": [],
+      "owner": 8445632,
+      "pc": 8446533,
+      "pushes": [
+        8446532,
+        8446529,
+        8446520
+      ],
+      "resume": 8446538,
+      "stores": [
+        [
+          8446525,
+          68,
+          4
+        ]
+      ]
+    },
+    "8539840": {
+      "args": [
+        36,
+        null,
+        204
+      ],
+      "definitions": [
+        [
+          0,
+          8539835,
+          "edx",
+          "stack",
+          32
+        ],
+        [
+          2,
+          8539826,
+          "ecx",
+          "stack",
+          192
+        ]
+      ],
+      "first": 8539826,
+      "hold": [
+        "arg1 esi unresolved before 0x824eb2"
+      ],
+      "owner": 8538368,
+      "pc": 8539840,
+      "pushes": [
+        8539839,
+        8539834,
+        8539833
+      ],
+      "resume": 8539845,
+      "stores": []
+    },
+    "8540018": {
+      "args": [
+        36,
+        null,
+        204
+      ],
+      "definitions": [
+        [
+          0,
+          8540013,
+          "ecx",
+          "stack",
+          32
+        ],
+        [
+          2,
+          8540004,
+          "eax",
+          "stack",
+          192
+        ]
+      ],
+      "first": 8540004,
+      "hold": [
+        "arg1 esi unresolved before 0x824f64"
+      ],
+      "owner": 8538368,
+      "pc": 8540018,
+      "pushes": [
+        8540017,
+        8540012,
+        8540011
+      ],
+      "resume": 8540023,
+      "stores": []
+    }
+  },
+  "import_evidence": [
+    9062872,
+    6319508,
+    10516512,
+    10531620
+  ],
+  "ingress": {
+    "coverage": {
+      "4402887": {
+        "begin": 4402845,
+        "end": 4402896,
+        "first_relative_entries": [],
+        "partition": [
+          [
+            4402784,
+            4402930
+          ]
+        ]
+      },
+      "5264098": {
+        "begin": 5264082,
+        "end": 5264110,
+        "first_relative_entries": [],
+        "partition": [
+          [
+            5263392,
+            5264426
+          ]
+        ]
+      },
+      "5264122": {
+        "begin": 5264103,
+        "end": 5264134,
+        "first_relative_entries": [],
+        "partition": [
+          [
+            5263392,
+            5264426
+          ]
+        ]
+      },
+      "5264143": {
+        "begin": 5264127,
+        "end": 5264152,
+        "first_relative_entries": [],
+        "partition": [
+          [
+            5263392,
+            5264426
+          ]
+        ]
+      },
+      "5264448": {
+        "begin": 5264432,
+        "end": 5264460,
+        "first_relative_entries": [
+          5264424,
+          5265592
+        ],
+        "partition": [
+          [
+            5264432,
+            5265649
+          ]
+        ]
+      },
+      "5264469": {
+        "begin": 5264453,
+        "end": 5264480,
+        "first_relative_entries": [],
+        "partition": [
+          [
+            5264432,
+            5265649
+          ]
+        ]
+      },
+      "5467362": {
+        "begin": 5467344,
+        "end": 5467371,
+        "first_relative_entries": [],
+        "partition": [
+          [
+            5466656,
+            5467955
+          ]
+        ]
+      },
+      "5467845": {
+        "begin": 5467827,
+        "end": 5467854,
+        "first_relative_entries": [],
+        "partition": [
+          [
+            5466656,
+            5467955
+          ]
+        ]
+      },
+      "5471276": {
+        "begin": 5471261,
+        "end": 5471286,
+        "first_relative_entries": [],
+        "partition": [
+          [
+            5470944,
+            5471816
+          ]
+        ]
+      },
+      "5471468": {
+        "begin": 5471453,
+        "end": 5471477,
+        "first_relative_entries": [],
+        "partition": [
+          [
+            5470944,
+            5471816
+          ]
+        ]
+      },
+      "5596275": {
+        "begin": 5596257,
+        "end": 5596284,
+        "first_relative_entries": [],
+        "partition": [
+          [
+            5594304,
+            5596386
+          ]
+        ]
+      },
+      "5596479": {
+        "begin": 5596464,
+        "end": 5596490,
+        "first_relative_entries": [],
+        "partition": [
+          [
+            5596386,
+            5596661
+          ]
+        ]
+      },
+      "6348202": {
+        "begin": 6348189,
+        "end": 6348208,
+        "first_relative_entries": [
+          6348176
+        ],
+        "partition": [
+          [
+            6348112,
+            6348223
+          ]
+        ]
+      },
+      "8446138": {
+        "begin": 8446097,
+        "end": 8446152,
+        "first_relative_entries": [],
+        "partition": [
+          [
+            8445728,
+            8446605
+          ]
+        ]
+      },
+      "8446283": {
+        "begin": 8446243,
+        "end": 8446297,
+        "first_relative_entries": [],
+        "partition": [
+          [
+            8445728,
+            8446605
+          ]
+        ]
+      },
+      "8446533": {
+        "begin": 8446512,
+        "end": 8446542,
+        "first_relative_entries": [],
+        "partition": [
+          [
+            8445728,
+            8446605
+          ]
+        ]
+      }
+    },
+    "embedded_sources": 15,
+    "overlapping_bytes": 470,
+    "switch_arms": 10,
+    "typed_call_saves": 16,
+    "x87_self_metadata": 10
+  },
+  "ingress_holds": {
+    "4402887": [
+      "absolute file word 0x5937e8->0x432eab"
+    ],
+    "5471468": [
+      "absolute file word 0x2e4c1f->0x537ce8"
+    ]
+  },
+  "nominal_frames": {
+    "4402887": {
+      "F_local_end": 108,
+      "F_local_lower": 20,
+      "owner": 4402784,
+      "reserve": 88,
+      "reserve_at": 4402790,
+      "saves": [
+        4402793,
+        4402794
+      ]
+    },
+    "5264098": {
+      "F_local_end": 220,
+      "F_local_lower": 24,
+      "owner": 5263392,
+      "reserve": 196,
+      "reserve_at": 5263398,
+      "saves": [
+        5263404,
+        5263405,
+        5263416
+      ]
+    },
+    "5264122": {
+      "F_local_end": 220,
+      "F_local_lower": 24,
+      "owner": 5263392,
+      "reserve": 196,
+      "reserve_at": 5263398,
+      "saves": [
+        5263404,
+        5263405,
+        5263416
+      ]
+    },
+    "5264143": {
+      "F_local_end": 220,
+      "F_local_lower": 24,
+      "owner": 5263392,
+      "reserve": 196,
+      "reserve_at": 5263398,
+      "saves": [
+        5263404,
+        5263405,
+        5263416
+      ]
+    },
+    "5264448": {
+      "F_local_end": 220,
+      "F_local_lower": 24,
+      "owner": 5263392,
+      "reserve": 196,
+      "reserve_at": 5263398,
+      "saves": [
+        5263404,
+        5263405,
+        5263416
+      ]
+    },
+    "5264469": {
+      "F_local_end": 220,
+      "F_local_lower": 24,
+      "owner": 5263392,
+      "reserve": 196,
+      "reserve_at": 5263398,
+      "saves": [
+        5263404,
+        5263405,
+        5263416
+      ]
+    },
+    "5467362": {
+      "F_local_end": 540,
+      "F_local_lower": 24,
+      "owner": 5466656,
+      "reserve": 516,
+      "reserve_at": 5466662,
+      "saves": [
+        5466668,
+        5466669,
+        5466675
+      ]
+    },
+    "5467845": {
+      "F_local_end": 540,
+      "F_local_lower": 24,
+      "owner": 5466656,
+      "reserve": 516,
+      "reserve_at": 5466662,
+      "saves": [
+        5466668,
+        5466669,
+        5466675
+      ]
+    },
+    "5471276": {
+      "F_local_end": 284,
+      "F_local_lower": 24,
+      "owner": 5470944,
+      "reserve": 260,
+      "reserve_at": 5470950,
+      "saves": [
+        5470961,
+        5470962,
+        5471017
+      ]
+    },
+    "5471468": {
+      "F_local_end": 284,
+      "F_local_lower": 24,
+      "owner": 5470944,
+      "reserve": 260,
+      "reserve_at": 5470950,
+      "saves": [
+        5470961,
+        5470962,
+        5471017
+      ]
+    },
+    "5596275": {
+      "F_local_end": 524,
+      "F_local_lower": 24,
+      "owner": 5594304,
+      "reserve": 500,
+      "reserve_at": 5594313,
+      "saves": [
+        5594319,
+        5594326,
+        5594327
+      ]
+    },
+    "5596479": {
+      "F_local_end": 524,
+      "F_local_lower": 24,
+      "owner": 5594304,
+      "reserve": 500,
+      "reserve_at": 5594313,
+      "saves": [
+        5594319,
+        5594326,
+        5594327
+      ]
+    },
+    "8446138": {
+      "F_local_end": 204,
+      "F_local_lower": 24,
+      "owner": 8445632,
+      "reserve": 180,
+      "reserve_at": 8445638,
+      "saves": [
+        8445644,
+        8445645,
+        8445666
+      ]
+    },
+    "8446283": {
+      "F_local_end": 204,
+      "F_local_lower": 24,
+      "owner": 8445632,
+      "reserve": 180,
+      "reserve_at": 8445638,
+      "saves": [
+        8445644,
+        8445645,
+        8445666
+      ]
+    },
+    "8446533": {
+      "F_local_end": 204,
+      "F_local_lower": 24,
+      "owner": 8445632,
+      "reserve": 180,
+      "reserve_at": 8445638,
+      "saves": [
+        8445644,
+        8445645,
+        8445666
+      ]
+    }
+  },
+  "nonlocal_holds": {
+    "computed_matrix": {
+      "6276480": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "data-dependent index << 6 plus borrowed base",
+        "owner": 6276416,
+        "parents": [
+          [
+            6278151,
+            6278156
+          ],
+          [
+            6290604,
+            6290609
+          ]
+        ],
+        "producers": [
+          [
+            6276424,
+            "8b5f20",
+            "MOV"
+          ],
+          [
+            6276427,
+            "c1e306",
+            "SHL"
+          ],
+          [
+            6276430,
+            "035c2420",
+            "ADD"
+          ]
+        ],
+        "push": 6276464,
+        "register": "ebx"
+      },
+      "6276613": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "data-dependent index << 6 plus borrowed base",
+        "owner": 6276528,
+        "parents": [
+          [
+            6278375,
+            6278380
+          ]
+        ],
+        "producers": [
+          [
+            6276539,
+            "8b5f20",
+            "MOV"
+          ],
+          [
+            6276542,
+            "c1e306",
+            "SHL"
+          ],
+          [
+            6276545,
+            "035c242c",
+            "ADD"
+          ]
+        ],
+        "push": 6276597,
+        "register": "ebx"
+      },
+      "6276793": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "data-dependent index << 6 plus borrowed base",
+        "owner": 6276704,
+        "parents": [
+          [
+            6278336,
+            6278341
+          ]
+        ],
+        "producers": [
+          [
+            6276719,
+            "8b7b20",
+            "MOV"
+          ],
+          [
+            6276722,
+            "c1e706",
+            "SHL"
+          ],
+          [
+            6276725,
+            "037c242c",
+            "ADD"
+          ]
+        ],
+        "push": 6276777,
+        "register": "edi"
+      },
+      "6277259": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "indexed pointer LOAD + 0x50",
+        "owner": 6277168,
+        "parents": [
+          [
+            6277927,
+            6277932
+          ]
+        ],
+        "producers": [
+          [
+            6277189,
+            "8b1c82",
+            "MOV"
+          ],
+          [
+            6277192,
+            "83c350",
+            "ADD"
+          ]
+        ],
+        "push": 6277243,
+        "register": "ebx"
+      },
+      "6277439": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "indexed pointer LOAD + 0x50",
+        "owner": 6277344,
+        "parents": [
+          [
+            6277888,
+            6277893
+          ]
+        ],
+        "producers": [
+          [
+            6277365,
+            "8b1c82",
+            "MOV"
+          ],
+          [
+            6277372,
+            "83c350",
+            "ADD"
+          ]
+        ],
+        "push": 6277423,
+        "register": "ebx"
+      },
+      "6279634": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "data-dependent index << 6 plus borrowed base",
+        "owner": 6279312,
+        "parents": [
+          [
+            6282844,
+            6282849
+          ]
+        ],
+        "producers": [
+          [
+            6279330,
+            "8b5f20",
+            "MOV"
+          ],
+          [
+            6279347,
+            "c1e306",
+            "SHL"
+          ],
+          [
+            6279372,
+            "03d8",
+            "ADD"
+          ]
+        ],
+        "push": 6279608,
+        "register": "ebx"
+      },
+      "6280039": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "data-dependent index << 6 plus borrowed base",
+        "owner": 6279712,
+        "parents": [
+          [
+            6282812,
+            6282817
+          ]
+        ],
+        "producers": [
+          [
+            6279735,
+            "8b5f20",
+            "MOV"
+          ],
+          [
+            6279752,
+            "c1e306",
+            "SHL"
+          ],
+          [
+            6279777,
+            "03d8",
+            "ADD"
+          ]
+        ],
+        "push": 6280023,
+        "register": "ebx"
+      },
+      "6280723": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "indexed pointer LOAD + 0x50",
+        "owner": 6280416,
+        "parents": [
+          [
+            6282172,
+            6282177
+          ],
+          [
+            6286972,
+            6286977
+          ]
+        ],
+        "producers": [
+          [
+            6280433,
+            "8b1c88",
+            "MOV"
+          ],
+          [
+            6280459,
+            "83c350",
+            "ADD"
+          ]
+        ],
+        "push": 6280697,
+        "register": "ebx"
+      },
+      "6281112": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "indexed pointer LOAD + 0x50",
+        "owner": 6280784,
+        "parents": [
+          [
+            6282396,
+            6282401
+          ]
+        ],
+        "producers": [
+          [
+            6280805,
+            "8b1c88",
+            "MOV"
+          ],
+          [
+            6280848,
+            "83c350",
+            "ADD"
+          ]
+        ],
+        "push": 6281099,
+        "register": "ebx"
+      },
+      "6281512": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "indexed pointer LOAD + 0x50",
+        "owner": 6281200,
+        "parents": [
+          [
+            6282140,
+            6282145
+          ],
+          [
+            6286940,
+            6286945
+          ]
+        ],
+        "producers": [
+          [
+            6281218,
+            "8b1c88",
+            "MOV"
+          ],
+          [
+            6281248,
+            "83c350",
+            "ADD"
+          ]
+        ],
+        "push": 6281486,
+        "register": "ebx"
+      },
+      "6281901": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "indexed pointer LOAD + 0x50",
+        "owner": 6281568,
+        "parents": [
+          [
+            6282364,
+            6282369
+          ]
+        ],
+        "producers": [
+          [
+            6281594,
+            "8b1c88",
+            "MOV"
+          ],
+          [
+            6281637,
+            "83c350",
+            "ADD"
+          ]
+        ],
+        "push": 6281891,
+        "register": "ebx"
+      },
+      "6284077": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "data-dependent index << 6 plus borrowed base",
+        "owner": 6283776,
+        "parents": [
+          [
+            6282620,
+            6282625
+          ],
+          [
+            6287420,
+            6287425
+          ]
+        ],
+        "producers": [
+          [
+            6283790,
+            "8b5e20",
+            "MOV"
+          ],
+          [
+            6283808,
+            "c1e306",
+            "SHL"
+          ],
+          [
+            6283815,
+            "03d8",
+            "ADD"
+          ]
+        ],
+        "push": 6284051,
+        "register": "ebx"
+      },
+      "6284429": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "data-dependent index << 6 plus borrowed base",
+        "owner": 6284128,
+        "parents": [
+          [
+            6287644,
+            6287649
+          ]
+        ],
+        "producers": [
+          [
+            6284142,
+            "8b5e20",
+            "MOV"
+          ],
+          [
+            6284160,
+            "c1e306",
+            "SHL"
+          ],
+          [
+            6284167,
+            "03d8",
+            "ADD"
+          ]
+        ],
+        "push": 6284403,
+        "register": "ebx"
+      },
+      "6284477": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "data-dependent index << 6 plus borrowed base",
+        "owner": 6284128,
+        "parents": [
+          [
+            6287644,
+            6287649
+          ]
+        ],
+        "producers": [
+          [
+            6284142,
+            "8b5e20",
+            "MOV"
+          ],
+          [
+            6284160,
+            "c1e306",
+            "SHL"
+          ],
+          [
+            6284167,
+            "03d8",
+            "ADD"
+          ]
+        ],
+        "push": 6284458,
+        "register": "ebx"
+      },
+      "6284513": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "data-dependent index << 6 plus borrowed base",
+        "owner": 6284128,
+        "parents": [
+          [
+            6287644,
+            6287649
+          ]
+        ],
+        "producers": [
+          [
+            6284142,
+            "8b5e20",
+            "MOV"
+          ],
+          [
+            6284160,
+            "c1e306",
+            "SHL"
+          ],
+          [
+            6284167,
+            "03d8",
+            "ADD"
+          ]
+        ],
+        "push": 6284497,
+        "register": "ebx"
+      },
+      "6284866": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "data-dependent index << 6 plus borrowed base",
+        "owner": 6284560,
+        "parents": [
+          [
+            6282588,
+            6282593
+          ],
+          [
+            6287388,
+            6287393
+          ]
+        ],
+        "producers": [
+          [
+            6284579,
+            "8b5e20",
+            "MOV"
+          ],
+          [
+            6284597,
+            "c1e306",
+            "SHL"
+          ],
+          [
+            6284604,
+            "03d8",
+            "ADD"
+          ]
+        ],
+        "push": 6284840,
+        "register": "ebx"
+      },
+      "6285234": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "data-dependent index << 6 plus borrowed base",
+        "owner": 6284928,
+        "parents": [
+          [
+            6287612,
+            6287617
+          ]
+        ],
+        "producers": [
+          [
+            6284948,
+            "8b5f20",
+            "MOV"
+          ],
+          [
+            6284965,
+            "c1e306",
+            "SHL"
+          ],
+          [
+            6284972,
+            "03d8",
+            "ADD"
+          ]
+        ],
+        "push": 6285208,
+        "register": "ebx"
+      },
+      "6285282": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "data-dependent index << 6 plus borrowed base",
+        "owner": 6284928,
+        "parents": [
+          [
+            6287612,
+            6287617
+          ]
+        ],
+        "producers": [
+          [
+            6284948,
+            "8b5f20",
+            "MOV"
+          ],
+          [
+            6284965,
+            "c1e306",
+            "SHL"
+          ],
+          [
+            6284972,
+            "03d8",
+            "ADD"
+          ]
+        ],
+        "push": 6285263,
+        "register": "ebx"
+      },
+      "6285318": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "data-dependent index << 6 plus borrowed base",
+        "owner": 6284928,
+        "parents": [
+          [
+            6287612,
+            6287617
+          ]
+        ],
+        "producers": [
+          [
+            6284948,
+            "8b5f20",
+            "MOV"
+          ],
+          [
+            6284965,
+            "c1e306",
+            "SHL"
+          ],
+          [
+            6284972,
+            "03d8",
+            "ADD"
+          ]
+        ],
+        "push": 6285302,
+        "register": "ebx"
+      },
+      "6286227": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "indexed pointer LOAD + 0x50",
+        "owner": 6285920,
+        "parents": [
+          [
+            6287196,
+            6287201
+          ]
+        ],
+        "producers": [
+          [
+            6285937,
+            "8b1c88",
+            "MOV"
+          ],
+          [
+            6285963,
+            "83c350",
+            "ADD"
+          ]
+        ],
+        "push": 6286201,
+        "register": "ebx"
+      },
+      "6286275": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "indexed pointer LOAD + 0x50",
+        "owner": 6285920,
+        "parents": [
+          [
+            6287196,
+            6287201
+          ]
+        ],
+        "producers": [
+          [
+            6285937,
+            "8b1c88",
+            "MOV"
+          ],
+          [
+            6285963,
+            "83c350",
+            "ADD"
+          ]
+        ],
+        "push": 6286256,
+        "register": "ebx"
+      },
+      "6286311": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "indexed pointer LOAD + 0x50",
+        "owner": 6285920,
+        "parents": [
+          [
+            6287196,
+            6287201
+          ]
+        ],
+        "producers": [
+          [
+            6285937,
+            "8b1c88",
+            "MOV"
+          ],
+          [
+            6285963,
+            "83c350",
+            "ADD"
+          ]
+        ],
+        "push": 6286295,
+        "register": "ebx"
+      },
+      "6286664": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "indexed pointer LOAD + 0x50",
+        "owner": 6286352,
+        "parents": [
+          [
+            6287164,
+            6287169
+          ]
+        ],
+        "producers": [
+          [
+            6286375,
+            "8b1c88",
+            "MOV"
+          ],
+          [
+            6286400,
+            "83c350",
+            "ADD"
+          ]
+        ],
+        "push": 6286638,
+        "register": "ebx"
+      },
+      "6286712": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "indexed pointer LOAD + 0x50",
+        "owner": 6286352,
+        "parents": [
+          [
+            6287164,
+            6287169
+          ]
+        ],
+        "producers": [
+          [
+            6286375,
+            "8b1c88",
+            "MOV"
+          ],
+          [
+            6286400,
+            "83c350",
+            "ADD"
+          ]
+        ],
+        "push": 6286693,
+        "register": "ebx"
+      },
+      "6286748": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "indexed pointer LOAD + 0x50",
+        "owner": 6286352,
+        "parents": [
+          [
+            6287164,
+            6287169
+          ]
+        ],
+        "producers": [
+          [
+            6286375,
+            "8b1c88",
+            "MOV"
+          ],
+          [
+            6286400,
+            "83c350",
+            "ADD"
+          ]
+        ],
+        "push": 6286732,
+        "register": "ebx"
+      },
+      "6288576": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "data-dependent index << 6 plus borrowed base",
+        "owner": 6288512,
+        "parents": [
+          [
+            6290828,
+            6290833
+          ]
+        ],
+        "producers": [
+          [
+            6288520,
+            "8b5f20",
+            "MOV"
+          ],
+          [
+            6288523,
+            "c1e306",
+            "SHL"
+          ],
+          [
+            6288526,
+            "035c2420",
+            "ADD"
+          ]
+        ],
+        "push": 6288560,
+        "register": "ebx"
+      },
+      "6288624": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "data-dependent index << 6 plus borrowed base",
+        "owner": 6288512,
+        "parents": [
+          [
+            6290828,
+            6290833
+          ]
+        ],
+        "producers": [
+          [
+            6288520,
+            "8b5f20",
+            "MOV"
+          ],
+          [
+            6288523,
+            "c1e306",
+            "SHL"
+          ],
+          [
+            6288526,
+            "035c2420",
+            "ADD"
+          ]
+        ],
+        "push": 6288605,
+        "register": "ebx"
+      },
+      "6288660": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "data-dependent index << 6 plus borrowed base",
+        "owner": 6288512,
+        "parents": [
+          [
+            6290828,
+            6290833
+          ]
+        ],
+        "producers": [
+          [
+            6288520,
+            "8b5f20",
+            "MOV"
+          ],
+          [
+            6288523,
+            "c1e306",
+            "SHL"
+          ],
+          [
+            6288526,
+            "035c2420",
+            "ADD"
+          ]
+        ],
+        "push": 6288644,
+        "register": "ebx"
+      },
+      "6288772": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "data-dependent index << 6 plus borrowed base",
+        "owner": 6288704,
+        "parents": [
+          [
+            6278112,
+            6278117
+          ],
+          [
+            6290572,
+            6290577
+          ]
+        ],
+        "producers": [
+          [
+            6288716,
+            "8b7b20",
+            "MOV"
+          ],
+          [
+            6288719,
+            "c1e706",
+            "SHL"
+          ],
+          [
+            6288722,
+            "037c2420",
+            "ADD"
+          ]
+        ],
+        "push": 6288756,
+        "register": "edi"
+      },
+      "6288900": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "data-dependent index << 6 plus borrowed base",
+        "owner": 6288832,
+        "parents": [
+          [
+            6290796,
+            6290801
+          ]
+        ],
+        "producers": [
+          [
+            6288844,
+            "8b7b20",
+            "MOV"
+          ],
+          [
+            6288847,
+            "c1e706",
+            "SHL"
+          ],
+          [
+            6288850,
+            "037c2420",
+            "ADD"
+          ]
+        ],
+        "push": 6288884,
+        "register": "edi"
+      },
+      "6288948": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "data-dependent index << 6 plus borrowed base",
+        "owner": 6288832,
+        "parents": [
+          [
+            6290796,
+            6290801
+          ]
+        ],
+        "producers": [
+          [
+            6288844,
+            "8b7b20",
+            "MOV"
+          ],
+          [
+            6288847,
+            "c1e706",
+            "SHL"
+          ],
+          [
+            6288850,
+            "037c2420",
+            "ADD"
+          ]
+        ],
+        "push": 6288929,
+        "register": "edi"
+      },
+      "6288984": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "data-dependent index << 6 plus borrowed base",
+        "owner": 6288832,
+        "parents": [
+          [
+            6290796,
+            6290801
+          ]
+        ],
+        "producers": [
+          [
+            6288844,
+            "8b7b20",
+            "MOV"
+          ],
+          [
+            6288847,
+            "c1e706",
+            "SHL"
+          ],
+          [
+            6288850,
+            "037c2420",
+            "ADD"
+          ]
+        ],
+        "push": 6288968,
+        "register": "edi"
+      },
+      "6289382": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "indexed pointer LOAD + 0x50",
+        "owner": 6289312,
+        "parents": [
+          [
+            6277703,
+            6277708
+          ],
+          [
+            6290156,
+            6290161
+          ]
+        ],
+        "producers": [
+          [
+            6289330,
+            "8b1c82",
+            "MOV"
+          ],
+          [
+            6289333,
+            "83c350",
+            "ADD"
+          ]
+        ],
+        "push": 6289366,
+        "register": "ebx"
+      },
+      "6289510": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "indexed pointer LOAD + 0x50",
+        "owner": 6289440,
+        "parents": [
+          [
+            6290380,
+            6290385
+          ]
+        ],
+        "producers": [
+          [
+            6289458,
+            "8b1c82",
+            "MOV"
+          ],
+          [
+            6289461,
+            "83c350",
+            "ADD"
+          ]
+        ],
+        "push": 6289494,
+        "register": "ebx"
+      },
+      "6289558": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "indexed pointer LOAD + 0x50",
+        "owner": 6289440,
+        "parents": [
+          [
+            6290380,
+            6290385
+          ]
+        ],
+        "producers": [
+          [
+            6289458,
+            "8b1c82",
+            "MOV"
+          ],
+          [
+            6289461,
+            "83c350",
+            "ADD"
+          ]
+        ],
+        "push": 6289539,
+        "register": "ebx"
+      },
+      "6289594": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "indexed pointer LOAD + 0x50",
+        "owner": 6289440,
+        "parents": [
+          [
+            6290380,
+            6290385
+          ]
+        ],
+        "producers": [
+          [
+            6289458,
+            "8b1c82",
+            "MOV"
+          ],
+          [
+            6289461,
+            "83c350",
+            "ADD"
+          ]
+        ],
+        "push": 6289578,
+        "register": "ebx"
+      },
+      "6289706": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "indexed pointer LOAD + 0x50",
+        "owner": 6289632,
+        "parents": [
+          [
+            6277664,
+            6277669
+          ],
+          [
+            6290124,
+            6290129
+          ]
+        ],
+        "producers": [
+          [
+            6289650,
+            "8b1c82",
+            "MOV"
+          ],
+          [
+            6289657,
+            "83c350",
+            "ADD"
+          ]
+        ],
+        "push": 6289690,
+        "register": "ebx"
+      },
+      "6289834": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "indexed pointer LOAD + 0x50",
+        "owner": 6289760,
+        "parents": [
+          [
+            6290348,
+            6290353
+          ]
+        ],
+        "producers": [
+          [
+            6289778,
+            "8b1c82",
+            "MOV"
+          ],
+          [
+            6289785,
+            "83c350",
+            "ADD"
+          ]
+        ],
+        "push": 6289818,
+        "register": "ebx"
+      },
+      "6289882": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "indexed pointer LOAD + 0x50",
+        "owner": 6289760,
+        "parents": [
+          [
+            6290348,
+            6290353
+          ]
+        ],
+        "producers": [
+          [
+            6289778,
+            "8b1c82",
+            "MOV"
+          ],
+          [
+            6289785,
+            "83c350",
+            "ADD"
+          ]
+        ],
+        "push": 6289863,
+        "register": "ebx"
+      },
+      "6289918": {
+        "hold": "no proved origin/extent of either indexed or borrowed parent object; zero is not arbitrary readable storage",
+        "hypothesis": "indexed pointer LOAD + 0x50",
+        "owner": 6289760,
+        "parents": [
+          [
+            6290348,
+            6290353
+          ]
+        ],
+        "producers": [
+          [
+            6289778,
+            "8b1c82",
+            "MOV"
+          ],
+          [
+            6289785,
+            "83c350",
+            "ADD"
+          ]
+        ],
+        "push": 6289902,
+        "register": "ebx"
+      }
+    },
+    "counterexamples": {
+      "5408722": {
+        "hold": "unpublished caller argument; neither live allocation origin nor proved local",
+        "issuer": [
+          5412070
+        ],
+        "left": "MOV ECX,[EBP+0x10] at 0x5287c8; then PUSH ECX 0x5287cc",
+        "out_delta": 24,
+        "published_parents": [],
+        "right_delta": 60
+      },
+      "6194880": {
+        "hold": "4th caller argument is an enclosing stack local, not heap or current positive delta",
+        "out_delta": 24,
+        "parent": 6195725,
+        "parent_F_delta": 96,
+        "parent_producer": 6195713,
+        "right": "EBX from [ESP+0x28] = [owner entry ESP+16] after 12 saved + 12 local and prior stdcall"
+      },
+      "6194937": {
+        "hold": "4th caller argument is an enclosing stack local, not heap or current positive delta",
+        "out_delta": 24,
+        "parent": 6195725,
+        "parent_F_delta": 96,
+        "parent_producer": 6195713,
+        "right": "EBX from [ESP+0x28] = [owner entry ESP+16] after 12 saved + 12 local and prior stdcall"
+      },
+      "6194982": {
+        "hold": "4th caller argument is an enclosing stack local, not heap or current positive delta",
+        "out_delta": 24,
+        "parent": 6195725,
+        "parent_F_delta": 96,
+        "parent_producer": 6195713,
+        "right": "EBX from [ESP+0x28] = [owner entry ESP+16] after 12 saved + 12 local and prior stdcall"
+      },
+      "6241924": {
+        "hold": "exact same receiver and out-left=0x34 cannot be encoded by two zero deltas",
+        "left": "receiver+0x14",
+        "out": "receiver+0x48",
+        "right": "borrowed [entry ESP+4]; one parent LOAD from global cell 0xa538f0"
+      },
+      "8243253": {
+        "hold": "second word in parent call comes from LEA EDX,[ESP+0x48] after two of four pushes; enclosing local, not proved heap",
+        "left_delta": 128,
+        "out_delta": 76,
+        "parent": 8245542,
+        "parent_F_delta": 80,
+        "right": "EDI from [ESP+0xf4]; branch 0x7dc64b -> 0x7dc6c8 skips optional calls, entry ESP-0xec, gives borrowed arg [entry ESP+8]"
+      }
+    }
+  },
+  "normal_after_owner_words": [],
+  "operand_uses": {
+    "4402887": {
+      "first_operand_contacts": {
+        "0": [
+          4402892,
+          "LOAD",
+          32,
+          4
+        ]
+      },
+      "linear_cut": [
+        4402924,
+        "stack expression"
+      ]
+    },
+    "5264098": {
+      "first_operand_contacts": {
+        "2": [
+          5264103,
+          "LEA",
+          156,
+          64
+        ]
+      },
+      "linear_cut": [
+        5264122,
+        "stop"
+      ]
+    },
+    "5264122": {
+      "first_operand_contacts": {
+        "2": [
+          5264127,
+          "LEA",
+          156,
+          64
+        ]
+      },
+      "linear_cut": [
+        5264143,
+        "stop"
+      ]
+    },
+    "5264143": {
+      "first_operand_contacts": {
+        "2": [
+          5264153,
+          "LEA",
+          156,
+          64
+        ]
+      },
+      "linear_cut": [
+        5264164,
+        "stop"
+      ]
+    },
+    "5264448": {
+      "first_operand_contacts": {
+        "2": [
+          5264453,
+          "LEA",
+          156,
+          64
+        ]
+      },
+      "linear_cut": [
+        5264469,
+        "stop"
+      ]
+    },
+    "5264469": {
+      "first_operand_contacts": {},
+      "linear_cut": [
+        5264486,
+        "branch"
+      ]
+    },
+    "5467362": {
+      "first_operand_contacts": {
+        "0": [
+          5467375,
+          "LEA",
+          112,
+          12
+        ]
+      },
+      "linear_cut": [
+        5467385,
+        "stop"
+      ]
+    },
+    "5467845": {
+      "first_operand_contacts": {
+        "0": [
+          5467850,
+          "LOAD",
+          40,
+          4
+        ]
+      },
+      "linear_cut": [
+        5467878,
+        "stop"
+      ]
+    },
+    "5471276": {
+      "first_operand_contacts": {
+        "0": [
+          5471298,
+          "LEA",
+          48,
+          12
+        ]
+      },
+      "linear_cut": [
+        5471308,
+        "stop"
+      ]
+    },
+    "5471468": {
+      "first_operand_contacts": {
+        "0": [
+          5471473,
+          "LOAD",
+          36,
+          4
+        ]
+      },
+      "linear_cut": [
+        5471524,
+        "stop"
+      ]
+    },
+    "5596275": {
+      "first_operand_contacts": {
+        "0": [
+          5596280,
+          "LOAD",
+          112,
+          4
+        ],
+        "1": [
+          5596300,
+          "STORE",
+          48,
+          4
+        ]
+      },
+      "linear_cut": [
+        5596330,
+        "branch"
+      ]
+    },
+    "5596479": {
+      "first_operand_contacts": {
+        "0": [
+          5596490,
+          "LOAD",
+          84,
+          4
+        ],
+        "1": [
+          5596520,
+          "STORE",
+          44,
+          4
+        ],
+        "2": [
+          5596582,
+          "STORE",
+          172,
+          4
+        ]
+      },
+      "linear_cut": [
+        5596619,
+        "branch"
+      ]
+    },
+    "8446138": {
+      "first_operand_contacts": {
+        "0": [
+          8446152,
+          "LOAD",
+          100,
+          4
+        ],
+        "2": [
+          8446143,
+          "LOAD",
+          172,
+          4
+        ]
+      },
+      "linear_cut": [
+        8446283,
+        "stop"
+      ]
+    },
+    "8446283": {
+      "first_operand_contacts": {
+        "0": [
+          8446297,
+          "LOAD",
+          88,
+          4
+        ],
+        "2": [
+          8446288,
+          "LOAD",
+          172,
+          4
+        ]
+      },
+      "linear_cut": [
+        8446412,
+        "stop"
+      ]
+    },
+    "8446533": {
+      "first_operand_contacts": {
+        "0": [
+          8446538,
+          "LEA",
+          60,
+          12
+        ],
+        "1": [
+          8446538,
+          "LEA",
+          60,
+          12
+        ]
+      },
+      "linear_cut": [
+        8446545,
+        "call"
+      ]
+    }
+  },
+  "owner_word_holds": {
+    "5264098": [
+      [
+        2723774,
+        5264194
+      ],
+      [
+        2723798,
+        5264194
+      ],
+      [
+        5021724,
+        5264716
+      ],
+      [
+        5021891,
+        5264708
+      ],
+      [
+        5022201,
+        5264711
+      ],
+      [
+        5022285,
+        5264709
+      ],
+      [
+        5035624,
+        5264194
+      ],
+      [
+        5044148,
+        5264735
+      ],
+      [
+        5044396,
+        5264735
+      ],
+      [
+        5796818,
+        5263445
+      ],
+      [
+        5797479,
+        5263445
+      ],
+      [
+        6489532,
+        5263439
+      ]
+    ],
+    "5264122": [
+      [
+        2723774,
+        5264194
+      ],
+      [
+        2723798,
+        5264194
+      ],
+      [
+        5021724,
+        5264716
+      ],
+      [
+        5021891,
+        5264708
+      ],
+      [
+        5022201,
+        5264711
+      ],
+      [
+        5022285,
+        5264709
+      ],
+      [
+        5035624,
+        5264194
+      ],
+      [
+        5044148,
+        5264735
+      ],
+      [
+        5044396,
+        5264735
+      ],
+      [
+        5796818,
+        5263445
+      ],
+      [
+        5797479,
+        5263445
+      ],
+      [
+        6489532,
+        5263439
+      ]
+    ],
+    "5264448": [
+      [
+        2723774,
+        5264194
+      ],
+      [
+        2723798,
+        5264194
+      ],
+      [
+        5021724,
+        5264716
+      ],
+      [
+        5021891,
+        5264708
+      ],
+      [
+        5022201,
+        5264711
+      ],
+      [
+        5022285,
+        5264709
+      ],
+      [
+        5035624,
+        5264194
+      ],
+      [
+        5044148,
+        5264735
+      ],
+      [
+        5044396,
+        5264735
+      ],
+      [
+        5796818,
+        5263445
+      ],
+      [
+        5797479,
+        5263445
+      ],
+      [
+        6489532,
+        5263439
+      ]
+    ],
+    "5264469": [
+      [
+        2723774,
+        5264194
+      ],
+      [
+        2723798,
+        5264194
+      ],
+      [
+        5021724,
+        5264716
+      ],
+      [
+        5021891,
+        5264708
+      ],
+      [
+        5022201,
+        5264711
+      ],
+      [
+        5022285,
+        5264709
+      ],
+      [
+        5035624,
+        5264194
+      ],
+      [
+        5044148,
+        5264735
+      ],
+      [
+        5044396,
+        5264735
+      ],
+      [
+        5796818,
+        5263445
+      ],
+      [
+        5797479,
+        5263445
+      ],
+      [
+        6489532,
+        5263439
+      ]
+    ],
+    "5467845": [
+      [
+        4961324,
+        5466656
+      ]
+    ],
+    "5596275": [
+      [
+        2905182,
+        5594600
+      ],
+      [
+        4966372,
+        5594304
+      ]
+    ],
+    "5596479": [
+      [
+        2905182,
+        5594600
+      ],
+      [
+        4966372,
+        5594304
+      ]
+    ],
+    "8446138": [
+      [
+        1168645,
+        8446593
+      ],
+      [
+        1713915,
+        8446337
+      ],
+      [
+        5825892,
+        8445632
+      ]
+    ],
+    "8446283": [
+      [
+        1168645,
+        8446593
+      ],
+      [
+        1713915,
+        8446337
+      ],
+      [
+        5825892,
+        8445632
+      ]
+    ],
+    "8446533": [
+      [
+        1168645,
+        8446593
+      ],
+      [
+        1713915,
+        8446337
+      ],
+      [
+        5825892,
+        8445632
+      ]
+    ]
+  },
+  "previous_matrix_prefixes": {
+    "4848331": {
+      "boundaries": [
+        [
+          4848348,
+          "stop"
+        ]
+      ],
+      "calls": [],
+      "hold": null,
+      "nodes": 7,
+      "parents": [],
+      "result_uses": []
+    },
+    "5254321": {
+      "boundaries": [
+        [
+          5254339,
+          "stop"
+        ]
+      ],
+      "calls": [],
+      "hold": null,
+      "nodes": 6,
+      "parents": [],
+      "result_uses": []
+    },
+    "5408625": {
+      "boundaries": [
+        [
+          5408649,
+          "stop"
+        ],
+        [
+          5408655,
+          "no published parent"
+        ]
+      ],
+      "calls": [],
+      "hold": null,
+      "nodes": 12,
+      "parents": [],
+      "result_uses": []
+    },
+    "5410603": {
+      "boundaries": [
+        [
+          5410617,
+          "service"
+        ]
+      ],
+      "calls": [],
+      "hold": null,
+      "nodes": 5,
+      "parents": [],
+      "result_uses": []
+    },
+    "5410750": {
+      "boundaries": [
+        [
+          5410771,
+          "stop"
+        ]
+      ],
+      "calls": [],
+      "hold": null,
+      "nodes": 7,
+      "parents": [],
+      "result_uses": []
+    },
+    "5980902": {
+      "boundaries": [
+        [
+          5980914,
+          "stop"
+        ]
+      ],
+      "calls": [],
+      "hold": null,
+      "nodes": 5,
+      "parents": [],
+      "result_uses": []
+    },
+    "6195688": {
+      "boundaries": [
+        [
+          6194837,
+          "stop"
+        ],
+        [
+          8485937,
+          "stop"
+        ]
+      ],
+      "calls": [
+        [
+          6195725,
+          6194816,
+          6195730
+        ],
+        [
+          6216475,
+          8485872,
+          6216480
+        ]
+      ],
+      "hold": null,
+      "nodes": 70,
+      "parents": [
+        [
+          6195764,
+          6216401,
+          6216406
+        ]
+      ],
+      "result_uses": []
+    },
+    "6348171": {
+      "boundaries": [
+        [
+          6348202,
+          "stop"
+        ]
+      ],
+      "calls": [],
+      "hold": null,
+      "nodes": 8,
+      "parents": [],
+      "result_uses": []
+    }
+  },
+  "proposal_sha": "7dbf0a706f94f9e7306189de74c80b1a4162ef36141961ba58491e3f31cf6814",
+  "raw_only": [
+    6667246
+  ],
+  "scope_veto_sha": "aa4150741bfd178ad8d32ed409d0b9a502f17d5ca0c59a44ba80b744b9b40e94",
+  "selection": [],
+  "signatures": {
+    "4402887": {
+      "band_sha": "ca58b7a478de422301ec97f0fb5e65d44f5dc26ef35f968bcdc3ac67a3b75c04",
+      "count": 16,
+      "end": 4402896,
+      "first": 4402845,
+      "last": 4402892,
+      "raw": "dd1c752c4470d0bedfff4e197514f1c2b5758934ecbcbf3f40ce5b1e9e747376",
+      "selectors": "04080804040804040404040804",
+      "typed": "491bd761fc3e5777ec8dae23f65dd0dad58d088823f20734547c23a4a33c85c6"
+    },
+    "5264098": {
+      "band_sha": "4c90a785665350f84ce4cb2f7888460ffee1e0a7cfc36ef259bd77d7358050dd",
+      "count": 8,
+      "end": 5264110,
+      "first": 5264082,
+      "last": 5264103,
+      "raw": "edc71e642bc93b266bb09183ad75eb152eda0ca903c861fae0f19ffeb0c37dc4",
+      "selectors": "08080808",
+      "typed": "1ad470edfd71d6873da559250f1caec75f464fb2b2c9e34e4a8ecef0e90686ee"
+    },
+    "5264122": {
+      "band_sha": "4c90a785665350f84ce4cb2f7888460ffee1e0a7cfc36ef259bd77d7358050dd",
+      "count": 8,
+      "end": 5264134,
+      "first": 5264103,
+      "last": 5264127,
+      "raw": "032ecb69d102bd9653428e4a7a0c2b468deb8947a1db0cecf485c4b32528b64a",
+      "selectors": "08080808",
+      "typed": "957be8626e3a4597deec2d19b20fb9a5cba957bf5bb587afb27a59bc1aef30ff"
+    },
+    "5264143": {
+      "band_sha": "4c90a785665350f84ce4cb2f7888460ffee1e0a7cfc36ef259bd77d7358050dd",
+      "count": 8,
+      "end": 5264152,
+      "first": 5264127,
+      "last": 5264148,
+      "raw": "2362d5e82d76a9fe81c2421d09724d356d23b995ba194c365972d9202b219db9",
+      "selectors": "0808080804",
+      "typed": "4e828259937be59b70a4d2c1728d6b5c6eb93a8a322ef353eb871f72694b58e2"
+    },
+    "5264448": {
+      "band_sha": "4c90a785665350f84ce4cb2f7888460ffee1e0a7cfc36ef259bd77d7358050dd",
+      "count": 8,
+      "end": 5264460,
+      "first": 5264432,
+      "last": 5264453,
+      "raw": "edd7f3a04fe6a0a6b79cf6db9a8e15b947dd42342e39d3e7c116538407a17a3d",
+      "selectors": "08080808",
+      "typed": "e0d094badf73b0393465e854501c2632ce0ea49ea51dd39a0fb8cde62a435e65"
+    },
+    "5264469": {
+      "band_sha": "4c90a785665350f84ce4cb2f7888460ffee1e0a7cfc36ef259bd77d7358050dd",
+      "count": 8,
+      "end": 5264480,
+      "first": 5264453,
+      "last": 5264474,
+      "raw": "b277330c3dccf56ca3f244f0d22507757c3a5dad9387dc2c53e1a914cda4e096",
+      "selectors": "0808080804",
+      "typed": "6911d6dafa6e0d443d064b63540151f1d12a7bbec53227be3a6ee52dfa2c2f28"
+    },
+    "5467362": {
+      "band_sha": "2bb430057dec9717a02cae3ad64407f598320915f56fef055fd8a2abd584f21a",
+      "count": 8,
+      "end": 5467371,
+      "first": 5467344,
+      "last": 5467367,
+      "raw": "e81b8ce0785da99d40cb257c01f4d7c466b7e4bc397fc3149f8f5c0ae30d0680",
+      "selectors": "0808080804",
+      "typed": "c0d1b0e478078bf31d6ea90f5c2ed7ae47f637f87b073036b249d32ebc68d3b3"
+    },
+    "5467845": {
+      "band_sha": "2bb430057dec9717a02cae3ad64407f598320915f56fef055fd8a2abd584f21a",
+      "count": 8,
+      "end": 5467854,
+      "first": 5467827,
+      "last": 5467850,
+      "raw": "04b01bf624dbca50faeb1995e0892651afa18f8426987567b7fe66f0733f1078",
+      "selectors": "0808080804",
+      "typed": "605f9d8721b70add39b81d08fea75f2f8f82effe6610b517e4e05ba39c816a8a"
+    },
+    "5471276": {
+      "band_sha": "2bb430057dec9717a02cae3ad64407f598320915f56fef055fd8a2abd584f21a",
+      "count": 8,
+      "end": 5471286,
+      "first": 5471261,
+      "last": 5471281,
+      "raw": "ba742da38ec6c8570a9199c91025811d931704e014974f6154aa0b1dea0f0e39",
+      "selectors": "0808080804",
+      "typed": "8dcf2cc554a66d1d9412283909a37806f94e3651bf97f167193c9797d6e14d4a"
+    },
+    "5471468": {
+      "band_sha": "2bb430057dec9717a02cae3ad64407f598320915f56fef055fd8a2abd584f21a",
+      "count": 8,
+      "end": 5471477,
+      "first": 5471453,
+      "last": 5471473,
+      "raw": "529fb40a51c123838b444ca01b8d51b89987b5a0b52666ad263b097180b65d60",
+      "selectors": "0808080804",
+      "typed": "73d952b06fb3bfcb1669e52d274940835f9ea019fd3f5f48401817ca737f5b5e"
+    },
+    "5596275": {
+      "band_sha": "92e16faca37d0814e0890600b978f80f39aef4596c01cb276b677876eb79b38e",
+      "count": 8,
+      "end": 5596284,
+      "first": 5596257,
+      "last": 5596280,
+      "raw": "6d2a71e5ffeea35789e8de7974d6c17ed5674a7da8599e994bbd2edd08eb4b4f",
+      "selectors": "0808080804",
+      "typed": "aa7a1dff930855732631f05a1448f82ba8306b816a0de42e24626bad1e7bdc27"
+    },
+    "5596479": {
+      "band_sha": "92e16faca37d0814e0890600b978f80f39aef4596c01cb276b677876eb79b38e",
+      "count": 8,
+      "end": 5596490,
+      "first": 5596464,
+      "last": 5596484,
+      "raw": "6ffc9d0f4c0a1a22e7aa51d23ece87a97531eefd7e1028d94469052fda15e179",
+      "selectors": "0808080804",
+      "typed": "a2189cc0b15d4546c2d0700ce4775a7bbcc9345fc889392194dd94b62552bdc5"
+    },
+    "6348202": {
+      "band_sha": "a2e05211b1fa174b4f2c2de18783aa6879af2fdbd255da36502152ce9af51722",
+      "count": 8,
+      "end": 6348208,
+      "first": 6348189,
+      "last": 6348207,
+      "raw": "1c989008cad184f1b63bdf1d999d4c119ddf71dde9a7bd2db9c3493741b6e861",
+      "selectors": "0808080808",
+      "typed": "6ee1f1e6c72cbe6839a3e7f3f8e1fc10ceaa2da5552859212bac8b3d0823b027"
+    },
+    "8446138": {
+      "band_sha": "c72a256785ca99fdb25fe23f5dd6b9cca170ab2acc9874eaafa8fa6abdc6ab70",
+      "count": 13,
+      "end": 8446152,
+      "first": 8446097,
+      "last": 8446143,
+      "raw": "c0de069ef0e165ab2863051a0a96629c22264af0bab823070affa73069734183",
+      "selectors": "0804040808040804",
+      "typed": "9830b66a87aa978b6fa03a179e22607e9f95e4cf4de8b89808f7b081a7d10103"
+    },
+    "8446283": {
+      "band_sha": "c72a256785ca99fdb25fe23f5dd6b9cca170ab2acc9874eaafa8fa6abdc6ab70",
+      "count": 13,
+      "end": 8446297,
+      "first": 8446243,
+      "last": 8446288,
+      "raw": "338ef9654d5497fc5cc6b941eb8ff5565a52cb0ffc1df34a43163f8128b37f4b",
+      "selectors": "0804040808040804",
+      "typed": "6c003c837d828d07fb6d3baec647eb2efbbcc8897659a11d5bd6b2f6c348ded5"
+    },
+    "8446533": {
+      "band_sha": "c72a256785ca99fdb25fe23f5dd6b9cca170ab2acc9874eaafa8fa6abdc6ab70",
+      "count": 10,
+      "end": 8446542,
+      "first": 8446512,
+      "last": 8446538,
+      "raw": "fdcd773b3b24f19a508ec515efd2a2746560a713be6937d17c20520611754d46",
+      "selectors": "040804080808",
+      "typed": "89d1957b3cba9dfb0fc3d3b7df222dc0d022f9562d210db344b1e750d54fa800"
+    }
+  },
+  "windows_sha": "02da4a9856449188880a2ed0321c6d41f5b001be0a1310384a50fb9a3650b460"
+}

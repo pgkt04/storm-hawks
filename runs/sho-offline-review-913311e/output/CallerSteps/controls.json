@@ -1,0 +1,115 @@
+{
+  "negative_fixtures": [
+    {
+      "fixture": "unmatched sibling resume",
+      "reason": "no continuous original label edge 0x2006 -> 0x1015"
+    },
+    {
+      "fixture": "return pops two frames",
+      "reason": "no continuous original label edge 0x3000 -> 0x1006"
+    },
+    {
+      "fixture": "pending resume substitution",
+      "reason": "wrong final caller labels"
+    },
+    {
+      "fixture": "missing root label",
+      "reason": "claimed endpoints or count"
+    },
+    {
+      "fixture": "instruction interior is not a label",
+      "reason": "no continuous original label edge 0x1000 -> 0x1002"
+    },
+    {
+      "fixture": "unrelated cut cause",
+      "reason": "not an original barrier at 0x2008"
+    },
+    {
+      "fixture": "changed original source reason",
+      "reason": "raw stop receipt changed 0x2008"
+    },
+    {
+      "fixture": "fabricated checkpoint",
+      "reason": "checkpoint mismatch"
+    },
+    {
+      "fixture": "continues through a cut",
+      "reason": "path continues through original barrier 0x2008"
+    },
+    {
+      "fixture": "noncanonical path label",
+      "reason": "noncanonical path label"
+    },
+    {
+      "fixture": "later equal-length predecessor rejected from publication",
+      "reason": "different ordered predecessor"
+    },
+    {
+      "fixture": "switch has no implicit default edge",
+      "reason": "no continuous original label edge 0x5001 -> 0x5030"
+    },
+    {
+      "fixture": "switch has no sequential edge",
+      "reason": "no continuous original label edge 0x5001 -> 0x5002"
+    },
+    {
+      "fixture": "zero state budget is not a truncated root",
+      "reason": "nonpositive search bounds"
+    },
+    {
+      "fixture": "zero depth budget is not a truncated root",
+      "reason": "nonpositive search bounds"
+    },
+    {
+      "fixture": "different case PC",
+      "reason": "operation PC 0x100"
+    },
+    {
+      "fixture": "missing operand",
+      "reason": "missing or wrong operation definition 0x100"
+    },
+    {
+      "fixture": "unknown signature",
+      "reason": "missing or wrong operation definition 0x100"
+    },
+    {
+      "fixture": "extra executable text",
+      "reason": "literal operation/branch statement 0x100"
+    },
+    {
+      "fixture": "source owner incorrectly substituted in tail transfer",
+      "reason": "literal operation/branch statement 0x100"
+    },
+    {
+      "fixture": "duplicate switch ordinal erased",
+      "reason": "physical switch at 0x200: return table_branch<0x301,0x310>(m,0x200,0x200,0x0);"
+    }
+  ],
+  "positive": 23,
+  "positive_fixtures": [
+    "nested and duplicate-stack return paths",
+    "first cut per key preserves first frame not later caller",
+    "all ranks and roots retain original kind",
+    "equal length alternatives are locally continuous",
+    "fallthrough has first-discovery precedence",
+    "ordered duplicate switch labels and independent default",
+    "switch ordinal chooses first available state slot",
+    "non-admitted duplicate targets each count as limit edges",
+    "stack/depth limit precedes state limit; not a game cut",
+    "self-loop dedup and root return has no fabricated edge",
+    "invalid arcs cut at source and retain separate causes",
+    "direct call to interior stopped at original source",
+    "tail JMP to original entry retains empty caller labels",
+    "policy outranks emitted stop at same PC",
+    "timestamp source reason and no fallthrough",
+    "null call destination is not guessed",
+    "exact structural parent permits only labelled fallthrough",
+    "caller identity not inferred from resume alone",
+    "no parent at independent root",
+    "paired constructor requires both exact labelled callers",
+    "initializer callback label and matched alternative",
+    "literal operation identity and operand spellings",
+    "cross-owner JMP first operand is destination owner"
+  ],
+  "rejected": 21
+}

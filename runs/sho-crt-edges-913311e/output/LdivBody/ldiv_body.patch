@@ -1,0 +1,102 @@
+--- a/tools/lift/whole/service.hpp
++++ b/tools/lift/whole/service.hpp
+@@ -11,7 +11,7 @@
+     startup_info, interlocked_compare_exchange, interlocked_exchange, command_line,
+     string_length, string_compare, string_token, memory_copy, memory_move, memory_set,
+     lead_byte, set_app, get_fmode, get_commode, control_precision, module_file_name,
+-    allocate_new, allocate_array, canonicalize_path, resource_environment
++    allocate_new, allocate_array, canonicalize_path, resource_environment, long_divide
+ };
+ 
+ // Fused stdcall/cdecl boundary. The guest ESP has not yet been adjusted for
+@@ -19,6 +19,7 @@
+ class Frame {
+     u32 pointer;
+     std::optional<u32> returned;
++    std::optional<u32> returned_edx;
+ 
+     void check(Status status) const {
+         if (status != Status::ok) throw Fault{Stop::memory, site.va, status};
+@@ -66,9 +67,12 @@
+         non_aliasing(address, sizeof(value));
+         check(ram.store(site, address, value));
+     }
+-    void set_result(u32 value) { returned = value; }
++    void set_result(u32 value) { returned = value; returned_edx.reset(); }
++    void set_result_pair(u32 low, u32 high) { returned = low; returned_edx = high; }
+     bool has_result() const { return returned.has_value(); }
+     u32 result() const { return returned.value(); }
++    bool has_high_result() const { return returned_edx.has_value(); }
++    u32 high_result() const { return returned_edx.value(); }
+ };
+ 
+ LocalInput sample_input();
+--- a/tools/lift/whole/service.cpp
++++ b/tools/lift/whole/service.cpp
+@@ -4,6 +4,7 @@
+ #include "core_crt.hpp"
+ #include "control_precision.hpp"
+ #include "lead_byte_ascii.hpp"
++#include "long_divide.hpp"
+ #include "string_services.hpp"
+ #include "text_calls.hpp"
+ #include "win_paths.hpp"
+@@ -16,6 +17,7 @@
+     u32 arguments;
+     bool cdecl;
+     bool returns;
++    bool returns_edx = false;
+ };
+ 
+ Signature signature(u32 pc, Service service) {
+@@ -31,6 +33,7 @@
+     case Service::interlocked_compare_exchange: return {3, false, true};
+     case Service::interlocked_exchange: return {2, false, true};
+     case Service::string_token: return {2, true, true};
++    case Service::long_divide: return {2, true, true, true};
+     case Service::lead_byte: return {1, true, true};
+     case Service::set_app: return {1, true, false};
+     case Service::module_file_name: return {3, false, true};
+@@ -103,6 +106,9 @@
+     case Service::lead_byte:
+         lead_byte_service(frame);
+         break;
++    case Service::long_divide:
++        long_divide(frame);
++        break;
+     case Service::startup_info:  // A constant record; no host state is involved.
+         clock_service(frame, service);
+         break;
+@@ -110,9 +116,11 @@
+         m.environment.input = sample_input();
+         clock_service(frame, service);
+     }
+-    if (frame.has_result() != abi.returns) frame.reject("result does not match the service signature");
++    if (frame.has_result() != abi.returns || frame.has_high_result() != abi.returns_edx)
++        frame.reject("result does not match the service signature");
+     if (!abi.cdecl) step.put(esp, 4, pointer + bytes);
+     if (frame.has_result()) step.put(0, 4, frame.result());
++    if (frame.has_high_result()) step.put(8, 4, frame.high_result());
+     for (const unsigned off : {512u, 514u, 516u, 518u, 519u, 523u}) step.invalidate(off);
+     step.retire();
+     m.xmm = {};
+--- a/tools/lift/CMakeLists.txt
++++ b/tools/lift/CMakeLists.txt
+@@ -30,7 +30,7 @@
+                  StartupC CommandGuard TlsShape RuntimeProof InitProof VirtualTime CoreCrt ShadowReview VfsReview
+                  FlagPair CpuView PrecisionHost PrecisionHostCall ByteControl FrameIntegration
+                  SseSingle SseCases ModeFlags SimdCompare WinPaths Allocation StringStep CommandCrt
+-                 PathScope PathRules PathMirror FileOpen CarryOps FpMemory FpRegister)
++                 PathScope PathRules PathMirror FileOpen CarryOps FpMemory FpRegister LdivBody)
+         if(case STREQUAL "GprSse")
+             set(group integer)
+         else()
+@@ -44,7 +44,7 @@
+     target_sources(test_CommandGuard PRIVATE whole/program.cpp whole/loader.cpp)
+     target_sources(test_FrameIntegration PRIVATE whole/program.cpp)
+     target_sources(test_PathMirror PRIVATE whole/service.cpp whole/loader.cpp whole/program.cpp)
+-    foreach(case PrecisionHostCall Allocation PathScope PathRules)
++    foreach(case PrecisionHostCall Allocation PathScope PathRules LdivBody)
+         target_sources(test_${case} PRIVATE whole/service.cpp)
+     endforeach()
+     target_include_directories(test_ByteControl PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/lift/whole/synthetic")

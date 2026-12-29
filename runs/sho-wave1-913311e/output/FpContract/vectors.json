@@ -1,0 +1,2968 @@
+{
+  "authority": "SPEC_VECTOR",
+  "modes_by_fcw": {
+    "007f": [
+      24,
+      "nearest_even"
+    ],
+    "047f": [
+      24,
+      "down"
+    ],
+    "087f": [
+      24,
+      "up"
+    ],
+    "0c7f": [
+      24,
+      "toward_zero"
+    ],
+    "027f": [
+      53,
+      "nearest_even"
+    ],
+    "067f": [
+      53,
+      "down"
+    ],
+    "0a7f": [
+      53,
+      "up"
+    ],
+    "0e7f": [
+      53,
+      "toward_zero"
+    ],
+    "037f": [
+      64,
+      "nearest_even"
+    ],
+    "077f": [
+      64,
+      "down"
+    ],
+    "0b7f": [
+      64,
+      "up"
+    ],
+    "0f7f": [
+      64,
+      "toward_zero"
+    ]
+  },
+  "encoding": "Hex words MSB first, lanes in increasing address order. leaf_st0/partial_sums: 16-bit sign/exponent then explicit 64-bit significand. store_each: binary32 at all four offsets. Reverse bytes per word for memory.",
+  "scope": "Numeric only. p_i = R_PC_RC(A_i * B_i); s32 = R(p3 + p2); s321 = R(s32 + p1); total = R(s321 + p0). Round total independently to m32 under RC for each store. No exception/status, ABI or execution oracle.",
+  "minimal_separating_subsets": {
+    "leaf_st0": [
+      "cancel_64",
+      "coarse_residue",
+      "fine_residue",
+      "opposite_cancel"
+    ],
+    "store_each": [
+      "cancel_24",
+      "fine_residue",
+      "negative_odd_midpoint"
+    ]
+  },
+  "cases": {
+    "cancel_24": {
+      "A": [
+        "3f800000",
+        "cb800000",
+        "3f800000",
+        "4b800000"
+      ],
+      "B": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ],
+      "by_fcw": {
+        "007f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "40178000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "047f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "40178000000000000000",
+            "80000000000000000000"
+          ]
+        },
+        "087f": {
+          "leaf_st0": "4000c000000000000000",
+          "store_each": "40400000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "40178000010000000000",
+            "40008000000000000000"
+          ]
+        },
+        "0c7f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "40178000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "027f": {
+          "leaf_st0": "40008000000000000000",
+          "store_each": "40000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "40178000008000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "067f": {
+          "leaf_st0": "40008000000000000000",
+          "store_each": "40000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "40178000008000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "0a7f": {
+          "leaf_st0": "40008000000000000000",
+          "store_each": "40000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "40178000008000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "0e7f": {
+          "leaf_st0": "40008000000000000000",
+          "store_each": "40000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "40178000008000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "037f": {
+          "leaf_st0": "40008000000000000000",
+          "store_each": "40000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "40178000008000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "077f": {
+          "leaf_st0": "40008000000000000000",
+          "store_each": "40000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "40178000008000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "0b7f": {
+          "leaf_st0": "40008000000000000000",
+          "store_each": "40000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "40178000008000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "0f7f": {
+          "leaf_st0": "40008000000000000000",
+          "store_each": "40000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "40178000008000000000",
+            "3fff8000000000000000"
+          ]
+        }
+      }
+    },
+    "cancel_53": {
+      "A": [
+        "3f800000",
+        "da000000",
+        "3f800000",
+        "5a000000"
+      ],
+      "B": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ],
+      "by_fcw": {
+        "007f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "40348000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "047f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "40348000000000000000",
+            "80000000000000000000"
+          ]
+        },
+        "087f": {
+          "leaf_st0": "401d8000010000000000",
+          "store_each": "4e800001",
+          "inexact_arithmetic": [
+            "s32",
+            "total"
+          ],
+          "partial_sums": [
+            "40348000010000000000",
+            "401d8000000000000000"
+          ]
+        },
+        "0c7f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "40348000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "027f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "40348000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "067f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "40348000000000000000",
+            "80000000000000000000"
+          ]
+        },
+        "0a7f": {
+          "leaf_st0": "4000c000000000000000",
+          "store_each": "40400000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "40348000000000000800",
+            "40008000000000000000"
+          ]
+        },
+        "0e7f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "40348000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "037f": {
+          "leaf_st0": "40008000000000000000",
+          "store_each": "40000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "40348000000000000400",
+            "3fff8000000000000000"
+          ]
+        },
+        "077f": {
+          "leaf_st0": "40008000000000000000",
+          "store_each": "40000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "40348000000000000400",
+            "3fff8000000000000000"
+          ]
+        },
+        "0b7f": {
+          "leaf_st0": "40008000000000000000",
+          "store_each": "40000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "40348000000000000400",
+            "3fff8000000000000000"
+          ]
+        },
+        "0f7f": {
+          "leaf_st0": "40008000000000000000",
+          "store_each": "40000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "40348000000000000400",
+            "3fff8000000000000000"
+          ]
+        }
+      }
+    },
+    "cancel_64": {
+      "A": [
+        "3f800000",
+        "df800000",
+        "3f800000",
+        "5f800000"
+      ],
+      "B": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ],
+      "by_fcw": {
+        "007f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "047f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000000000000000",
+            "80000000000000000000"
+          ]
+        },
+        "087f": {
+          "leaf_st0": "40288000010000000000",
+          "store_each": "54000001",
+          "inexact_arithmetic": [
+            "s32",
+            "total"
+          ],
+          "partial_sums": [
+            "403f8000010000000000",
+            "40288000000000000000"
+          ]
+        },
+        "0c7f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "027f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "067f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000000000000000",
+            "80000000000000000000"
+          ]
+        },
+        "0a7f": {
+          "leaf_st0": "400b8008000000000000",
+          "store_each": "45800800",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000000000000800",
+            "400b8000000000000000"
+          ]
+        },
+        "0e7f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "037f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "077f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000000000000000",
+            "80000000000000000000"
+          ]
+        },
+        "0b7f": {
+          "leaf_st0": "4000c000000000000000",
+          "store_each": "40400000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000000000000001",
+            "40008000000000000000"
+          ]
+        },
+        "0f7f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000000000000000",
+            "00000000000000000000"
+          ]
+        }
+      }
+    },
+    "coarse_residue": {
+      "A": [
+        "00000000",
+        "df800000",
+        "53c00000",
+        "5f800000"
+      ],
+      "B": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ],
+      "by_fcw": {
+        "007f": {
+          "leaf_st0": "40288000000000000000",
+          "store_each": "54000000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000010000000000",
+            "40288000000000000000"
+          ]
+        },
+        "047f": {
+          "leaf_st0": "80000000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000000000000000",
+            "80000000000000000000"
+          ]
+        },
+        "087f": {
+          "leaf_st0": "40288000000000000000",
+          "store_each": "54000000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000010000000000",
+            "40288000000000000000"
+          ]
+        },
+        "0c7f": {
+          "leaf_st0": "00000000000000000000",
+          "store_each": "00000000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "027f": {
+          "leaf_st0": "4027c000000000000000",
+          "store_each": "53c00000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "403f800000c000000000",
+            "4027c000000000000000"
+          ]
+        },
+        "067f": {
+          "leaf_st0": "4027c000000000000000",
+          "store_each": "53c00000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "403f800000c000000000",
+            "4027c000000000000000"
+          ]
+        },
+        "0a7f": {
+          "leaf_st0": "4027c000000000000000",
+          "store_each": "53c00000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "403f800000c000000000",
+            "4027c000000000000000"
+          ]
+        },
+        "0e7f": {
+          "leaf_st0": "4027c000000000000000",
+          "store_each": "53c00000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "403f800000c000000000",
+            "4027c000000000000000"
+          ]
+        },
+        "037f": {
+          "leaf_st0": "4027c000000000000000",
+          "store_each": "53c00000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "403f800000c000000000",
+            "4027c000000000000000"
+          ]
+        },
+        "077f": {
+          "leaf_st0": "4027c000000000000000",
+          "store_each": "53c00000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "403f800000c000000000",
+            "4027c000000000000000"
+          ]
+        },
+        "0b7f": {
+          "leaf_st0": "4027c000000000000000",
+          "store_each": "53c00000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "403f800000c000000000",
+            "4027c000000000000000"
+          ]
+        },
+        "0f7f": {
+          "leaf_st0": "4027c000000000000000",
+          "store_each": "53c00000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "403f800000c000000000",
+            "4027c000000000000000"
+          ]
+        }
+      }
+    },
+    "fine_residue": {
+      "A": [
+        "00000000",
+        "df800000",
+        "45003000",
+        "5f800000"
+      ],
+      "B": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ],
+      "by_fcw": {
+        "007f": {
+          "leaf_st0": "00000000000000000000",
+          "store_each": "00000000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "047f": {
+          "leaf_st0": "80000000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000000000000000",
+            "80000000000000000000"
+          ]
+        },
+        "087f": {
+          "leaf_st0": "40288000000000000000",
+          "store_each": "54000000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000010000000000",
+            "40288000000000000000"
+          ]
+        },
+        "0c7f": {
+          "leaf_st0": "00000000000000000000",
+          "store_each": "00000000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "027f": {
+          "leaf_st0": "400b8000000000000000",
+          "store_each": "45800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000000000000800",
+            "400b8000000000000000"
+          ]
+        },
+        "067f": {
+          "leaf_st0": "80000000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000000000000000",
+            "80000000000000000000"
+          ]
+        },
+        "0a7f": {
+          "leaf_st0": "400b8000000000000000",
+          "store_each": "45800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000000000000800",
+            "400b8000000000000000"
+          ]
+        },
+        "0e7f": {
+          "leaf_st0": "00000000000000000000",
+          "store_each": "00000000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "037f": {
+          "leaf_st0": "400a8040000000000000",
+          "store_each": "45004000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000000000000402",
+            "400a8040000000000000"
+          ]
+        },
+        "077f": {
+          "leaf_st0": "400a8020000000000000",
+          "store_each": "45002000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000000000000401",
+            "400a8020000000000000"
+          ]
+        },
+        "0b7f": {
+          "leaf_st0": "400a8040000000000000",
+          "store_each": "45004000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000000000000402",
+            "400a8040000000000000"
+          ]
+        },
+        "0f7f": {
+          "leaf_st0": "400a8020000000000000",
+          "store_each": "45002000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "403f8000000000000401",
+            "400a8020000000000000"
+          ]
+        }
+      }
+    },
+    "product_residue": {
+      "A": [
+        "00000000",
+        "00000000",
+        "3f800001",
+        "bf800000"
+      ],
+      "B": [
+        "3f800000",
+        "3f800000",
+        "3f7ffffe",
+        "3f800000"
+      ],
+      "by_fcw": {
+        "007f": {
+          "leaf_st0": "00000000000000000000",
+          "store_each": "00000000",
+          "inexact_arithmetic": [
+            "p2"
+          ],
+          "partial_sums": [
+            "00000000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "047f": {
+          "leaf_st0": "bfe78000000000000000",
+          "store_each": "b3800000",
+          "inexact_arithmetic": [
+            "p2"
+          ],
+          "partial_sums": [
+            "bfe78000000000000000",
+            "bfe78000000000000000"
+          ]
+        },
+        "087f": {
+          "leaf_st0": "00000000000000000000",
+          "store_each": "00000000",
+          "inexact_arithmetic": [
+            "p2"
+          ],
+          "partial_sums": [
+            "00000000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "0c7f": {
+          "leaf_st0": "bfe78000000000000000",
+          "store_each": "b3800000",
+          "inexact_arithmetic": [
+            "p2"
+          ],
+          "partial_sums": [
+            "bfe78000000000000000",
+            "bfe78000000000000000"
+          ]
+        },
+        "027f": {
+          "leaf_st0": "bfd18000000000000000",
+          "store_each": "a8800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bfd18000000000000000",
+            "bfd18000000000000000"
+          ]
+        },
+        "067f": {
+          "leaf_st0": "bfd18000000000000000",
+          "store_each": "a8800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bfd18000000000000000",
+            "bfd18000000000000000"
+          ]
+        },
+        "0a7f": {
+          "leaf_st0": "bfd18000000000000000",
+          "store_each": "a8800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bfd18000000000000000",
+            "bfd18000000000000000"
+          ]
+        },
+        "0e7f": {
+          "leaf_st0": "bfd18000000000000000",
+          "store_each": "a8800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bfd18000000000000000",
+            "bfd18000000000000000"
+          ]
+        },
+        "037f": {
+          "leaf_st0": "bfd18000000000000000",
+          "store_each": "a8800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bfd18000000000000000",
+            "bfd18000000000000000"
+          ]
+        },
+        "077f": {
+          "leaf_st0": "bfd18000000000000000",
+          "store_each": "a8800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bfd18000000000000000",
+            "bfd18000000000000000"
+          ]
+        },
+        "0b7f": {
+          "leaf_st0": "bfd18000000000000000",
+          "store_each": "a8800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bfd18000000000000000",
+            "bfd18000000000000000"
+          ]
+        },
+        "0f7f": {
+          "leaf_st0": "bfd18000000000000000",
+          "store_each": "a8800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bfd18000000000000000",
+            "bfd18000000000000000"
+          ]
+        }
+      }
+    },
+    "positive_odd_midpoint": {
+      "A": [
+        "00000000",
+        "00000000",
+        "34400000",
+        "3f800000"
+      ],
+      "B": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ],
+      "by_fcw": {
+        "007f": {
+          "leaf_st0": "3fff8000020000000000",
+          "store_each": "3f800002",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "3fff8000020000000000",
+            "3fff8000020000000000"
+          ]
+        },
+        "047f": {
+          "leaf_st0": "3fff8000010000000000",
+          "store_each": "3f800001",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "3fff8000010000000000",
+            "3fff8000010000000000"
+          ]
+        },
+        "087f": {
+          "leaf_st0": "3fff8000020000000000",
+          "store_each": "3f800002",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "3fff8000020000000000",
+            "3fff8000020000000000"
+          ]
+        },
+        "0c7f": {
+          "leaf_st0": "3fff8000010000000000",
+          "store_each": "3f800001",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "3fff8000010000000000",
+            "3fff8000010000000000"
+          ]
+        },
+        "027f": {
+          "leaf_st0": "3fff8000018000000000",
+          "store_each": "3f800002",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3fff8000018000000000",
+            "3fff8000018000000000"
+          ]
+        },
+        "067f": {
+          "leaf_st0": "3fff8000018000000000",
+          "store_each": "3f800001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3fff8000018000000000",
+            "3fff8000018000000000"
+          ]
+        },
+        "0a7f": {
+          "leaf_st0": "3fff8000018000000000",
+          "store_each": "3f800002",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3fff8000018000000000",
+            "3fff8000018000000000"
+          ]
+        },
+        "0e7f": {
+          "leaf_st0": "3fff8000018000000000",
+          "store_each": "3f800001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3fff8000018000000000",
+            "3fff8000018000000000"
+          ]
+        },
+        "037f": {
+          "leaf_st0": "3fff8000018000000000",
+          "store_each": "3f800002",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3fff8000018000000000",
+            "3fff8000018000000000"
+          ]
+        },
+        "077f": {
+          "leaf_st0": "3fff8000018000000000",
+          "store_each": "3f800001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3fff8000018000000000",
+            "3fff8000018000000000"
+          ]
+        },
+        "0b7f": {
+          "leaf_st0": "3fff8000018000000000",
+          "store_each": "3f800002",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3fff8000018000000000",
+            "3fff8000018000000000"
+          ]
+        },
+        "0f7f": {
+          "leaf_st0": "3fff8000018000000000",
+          "store_each": "3f800001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3fff8000018000000000",
+            "3fff8000018000000000"
+          ]
+        }
+      }
+    },
+    "positive_even_midpoint": {
+      "A": [
+        "00000000",
+        "00000000",
+        "33800000",
+        "3f800000"
+      ],
+      "B": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ],
+      "by_fcw": {
+        "007f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "3fff8000000000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "047f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "3fff8000000000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "087f": {
+          "leaf_st0": "3fff8000010000000000",
+          "store_each": "3f800001",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "3fff8000010000000000",
+            "3fff8000010000000000"
+          ]
+        },
+        "0c7f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "3fff8000000000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "027f": {
+          "leaf_st0": "3fff8000008000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3fff8000008000000000",
+            "3fff8000008000000000"
+          ]
+        },
+        "067f": {
+          "leaf_st0": "3fff8000008000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3fff8000008000000000",
+            "3fff8000008000000000"
+          ]
+        },
+        "0a7f": {
+          "leaf_st0": "3fff8000008000000000",
+          "store_each": "3f800001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3fff8000008000000000",
+            "3fff8000008000000000"
+          ]
+        },
+        "0e7f": {
+          "leaf_st0": "3fff8000008000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3fff8000008000000000",
+            "3fff8000008000000000"
+          ]
+        },
+        "037f": {
+          "leaf_st0": "3fff8000008000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3fff8000008000000000",
+            "3fff8000008000000000"
+          ]
+        },
+        "077f": {
+          "leaf_st0": "3fff8000008000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3fff8000008000000000",
+            "3fff8000008000000000"
+          ]
+        },
+        "0b7f": {
+          "leaf_st0": "3fff8000008000000000",
+          "store_each": "3f800001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3fff8000008000000000",
+            "3fff8000008000000000"
+          ]
+        },
+        "0f7f": {
+          "leaf_st0": "3fff8000008000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3fff8000008000000000",
+            "3fff8000008000000000"
+          ]
+        }
+      }
+    },
+    "positive_half_min_sub": {
+      "A": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "1a000000"
+      ],
+      "B": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "1a000000"
+      ],
+      "by_fcw": {
+        "007f": {
+          "leaf_st0": "3f698000000000000000",
+          "store_each": "00000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f698000000000000000",
+            "3f698000000000000000"
+          ]
+        },
+        "047f": {
+          "leaf_st0": "3f698000000000000000",
+          "store_each": "00000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f698000000000000000",
+            "3f698000000000000000"
+          ]
+        },
+        "087f": {
+          "leaf_st0": "3f698000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f698000000000000000",
+            "3f698000000000000000"
+          ]
+        },
+        "0c7f": {
+          "leaf_st0": "3f698000000000000000",
+          "store_each": "00000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f698000000000000000",
+            "3f698000000000000000"
+          ]
+        },
+        "027f": {
+          "leaf_st0": "3f698000000000000000",
+          "store_each": "00000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f698000000000000000",
+            "3f698000000000000000"
+          ]
+        },
+        "067f": {
+          "leaf_st0": "3f698000000000000000",
+          "store_each": "00000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f698000000000000000",
+            "3f698000000000000000"
+          ]
+        },
+        "0a7f": {
+          "leaf_st0": "3f698000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f698000000000000000",
+            "3f698000000000000000"
+          ]
+        },
+        "0e7f": {
+          "leaf_st0": "3f698000000000000000",
+          "store_each": "00000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f698000000000000000",
+            "3f698000000000000000"
+          ]
+        },
+        "037f": {
+          "leaf_st0": "3f698000000000000000",
+          "store_each": "00000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f698000000000000000",
+            "3f698000000000000000"
+          ]
+        },
+        "077f": {
+          "leaf_st0": "3f698000000000000000",
+          "store_each": "00000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f698000000000000000",
+            "3f698000000000000000"
+          ]
+        },
+        "0b7f": {
+          "leaf_st0": "3f698000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f698000000000000000",
+            "3f698000000000000000"
+          ]
+        },
+        "0f7f": {
+          "leaf_st0": "3f698000000000000000",
+          "store_each": "00000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f698000000000000000",
+            "3f698000000000000000"
+          ]
+        }
+      }
+    },
+    "positive_overflow": {
+      "A": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "7f000000"
+      ],
+      "B": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "7f000000"
+      ],
+      "by_fcw": {
+        "007f": {
+          "leaf_st0": "40fd8000000000000000",
+          "store_each": "7f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "40fd8000000000000000",
+            "40fd8000000000000000"
+          ]
+        },
+        "047f": {
+          "leaf_st0": "40fd8000000000000000",
+          "store_each": "7f7fffff",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "40fd8000000000000000",
+            "40fd8000000000000000"
+          ]
+        },
+        "087f": {
+          "leaf_st0": "40fd8000000000000000",
+          "store_each": "7f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "40fd8000000000000000",
+            "40fd8000000000000000"
+          ]
+        },
+        "0c7f": {
+          "leaf_st0": "40fd8000000000000000",
+          "store_each": "7f7fffff",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "40fd8000000000000000",
+            "40fd8000000000000000"
+          ]
+        },
+        "027f": {
+          "leaf_st0": "40fd8000000000000000",
+          "store_each": "7f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "40fd8000000000000000",
+            "40fd8000000000000000"
+          ]
+        },
+        "067f": {
+          "leaf_st0": "40fd8000000000000000",
+          "store_each": "7f7fffff",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "40fd8000000000000000",
+            "40fd8000000000000000"
+          ]
+        },
+        "0a7f": {
+          "leaf_st0": "40fd8000000000000000",
+          "store_each": "7f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "40fd8000000000000000",
+            "40fd8000000000000000"
+          ]
+        },
+        "0e7f": {
+          "leaf_st0": "40fd8000000000000000",
+          "store_each": "7f7fffff",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "40fd8000000000000000",
+            "40fd8000000000000000"
+          ]
+        },
+        "037f": {
+          "leaf_st0": "40fd8000000000000000",
+          "store_each": "7f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "40fd8000000000000000",
+            "40fd8000000000000000"
+          ]
+        },
+        "077f": {
+          "leaf_st0": "40fd8000000000000000",
+          "store_each": "7f7fffff",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "40fd8000000000000000",
+            "40fd8000000000000000"
+          ]
+        },
+        "0b7f": {
+          "leaf_st0": "40fd8000000000000000",
+          "store_each": "7f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "40fd8000000000000000",
+            "40fd8000000000000000"
+          ]
+        },
+        "0f7f": {
+          "leaf_st0": "40fd8000000000000000",
+          "store_each": "7f7fffff",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "40fd8000000000000000",
+            "40fd8000000000000000"
+          ]
+        }
+      }
+    },
+    "negative_odd_midpoint": {
+      "A": [
+        "00000000",
+        "00000000",
+        "b4400000",
+        "bf800000"
+      ],
+      "B": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ],
+      "by_fcw": {
+        "007f": {
+          "leaf_st0": "bfff8000020000000000",
+          "store_each": "bf800002",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "bfff8000020000000000",
+            "bfff8000020000000000"
+          ]
+        },
+        "047f": {
+          "leaf_st0": "bfff8000020000000000",
+          "store_each": "bf800002",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "bfff8000020000000000",
+            "bfff8000020000000000"
+          ]
+        },
+        "087f": {
+          "leaf_st0": "bfff8000010000000000",
+          "store_each": "bf800001",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "bfff8000010000000000",
+            "bfff8000010000000000"
+          ]
+        },
+        "0c7f": {
+          "leaf_st0": "bfff8000010000000000",
+          "store_each": "bf800001",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "bfff8000010000000000",
+            "bfff8000010000000000"
+          ]
+        },
+        "027f": {
+          "leaf_st0": "bfff8000018000000000",
+          "store_each": "bf800002",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bfff8000018000000000",
+            "bfff8000018000000000"
+          ]
+        },
+        "067f": {
+          "leaf_st0": "bfff8000018000000000",
+          "store_each": "bf800002",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bfff8000018000000000",
+            "bfff8000018000000000"
+          ]
+        },
+        "0a7f": {
+          "leaf_st0": "bfff8000018000000000",
+          "store_each": "bf800001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bfff8000018000000000",
+            "bfff8000018000000000"
+          ]
+        },
+        "0e7f": {
+          "leaf_st0": "bfff8000018000000000",
+          "store_each": "bf800001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bfff8000018000000000",
+            "bfff8000018000000000"
+          ]
+        },
+        "037f": {
+          "leaf_st0": "bfff8000018000000000",
+          "store_each": "bf800002",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bfff8000018000000000",
+            "bfff8000018000000000"
+          ]
+        },
+        "077f": {
+          "leaf_st0": "bfff8000018000000000",
+          "store_each": "bf800002",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bfff8000018000000000",
+            "bfff8000018000000000"
+          ]
+        },
+        "0b7f": {
+          "leaf_st0": "bfff8000018000000000",
+          "store_each": "bf800001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bfff8000018000000000",
+            "bfff8000018000000000"
+          ]
+        },
+        "0f7f": {
+          "leaf_st0": "bfff8000018000000000",
+          "store_each": "bf800001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bfff8000018000000000",
+            "bfff8000018000000000"
+          ]
+        }
+      }
+    },
+    "negative_even_midpoint": {
+      "A": [
+        "00000000",
+        "00000000",
+        "b3800000",
+        "bf800000"
+      ],
+      "B": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ],
+      "by_fcw": {
+        "007f": {
+          "leaf_st0": "bfff8000000000000000",
+          "store_each": "bf800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "bfff8000000000000000",
+            "bfff8000000000000000"
+          ]
+        },
+        "047f": {
+          "leaf_st0": "bfff8000010000000000",
+          "store_each": "bf800001",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "bfff8000010000000000",
+            "bfff8000010000000000"
+          ]
+        },
+        "087f": {
+          "leaf_st0": "bfff8000000000000000",
+          "store_each": "bf800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "bfff8000000000000000",
+            "bfff8000000000000000"
+          ]
+        },
+        "0c7f": {
+          "leaf_st0": "bfff8000000000000000",
+          "store_each": "bf800000",
+          "inexact_arithmetic": [
+            "s32"
+          ],
+          "partial_sums": [
+            "bfff8000000000000000",
+            "bfff8000000000000000"
+          ]
+        },
+        "027f": {
+          "leaf_st0": "bfff8000008000000000",
+          "store_each": "bf800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bfff8000008000000000",
+            "bfff8000008000000000"
+          ]
+        },
+        "067f": {
+          "leaf_st0": "bfff8000008000000000",
+          "store_each": "bf800001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bfff8000008000000000",
+            "bfff8000008000000000"
+          ]
+        },
+        "0a7f": {
+          "leaf_st0": "bfff8000008000000000",
+          "store_each": "bf800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bfff8000008000000000",
+            "bfff8000008000000000"
+          ]
+        },
+        "0e7f": {
+          "leaf_st0": "bfff8000008000000000",
+          "store_each": "bf800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bfff8000008000000000",
+            "bfff8000008000000000"
+          ]
+        },
+        "037f": {
+          "leaf_st0": "bfff8000008000000000",
+          "store_each": "bf800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bfff8000008000000000",
+            "bfff8000008000000000"
+          ]
+        },
+        "077f": {
+          "leaf_st0": "bfff8000008000000000",
+          "store_each": "bf800001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bfff8000008000000000",
+            "bfff8000008000000000"
+          ]
+        },
+        "0b7f": {
+          "leaf_st0": "bfff8000008000000000",
+          "store_each": "bf800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bfff8000008000000000",
+            "bfff8000008000000000"
+          ]
+        },
+        "0f7f": {
+          "leaf_st0": "bfff8000008000000000",
+          "store_each": "bf800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bfff8000008000000000",
+            "bfff8000008000000000"
+          ]
+        }
+      }
+    },
+    "negative_half_min_sub": {
+      "A": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "9a000000"
+      ],
+      "B": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "1a000000"
+      ],
+      "by_fcw": {
+        "007f": {
+          "leaf_st0": "bf698000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bf698000000000000000",
+            "bf698000000000000000"
+          ]
+        },
+        "047f": {
+          "leaf_st0": "bf698000000000000000",
+          "store_each": "80000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bf698000000000000000",
+            "bf698000000000000000"
+          ]
+        },
+        "087f": {
+          "leaf_st0": "bf698000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bf698000000000000000",
+            "bf698000000000000000"
+          ]
+        },
+        "0c7f": {
+          "leaf_st0": "bf698000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bf698000000000000000",
+            "bf698000000000000000"
+          ]
+        },
+        "027f": {
+          "leaf_st0": "bf698000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bf698000000000000000",
+            "bf698000000000000000"
+          ]
+        },
+        "067f": {
+          "leaf_st0": "bf698000000000000000",
+          "store_each": "80000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bf698000000000000000",
+            "bf698000000000000000"
+          ]
+        },
+        "0a7f": {
+          "leaf_st0": "bf698000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bf698000000000000000",
+            "bf698000000000000000"
+          ]
+        },
+        "0e7f": {
+          "leaf_st0": "bf698000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bf698000000000000000",
+            "bf698000000000000000"
+          ]
+        },
+        "037f": {
+          "leaf_st0": "bf698000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bf698000000000000000",
+            "bf698000000000000000"
+          ]
+        },
+        "077f": {
+          "leaf_st0": "bf698000000000000000",
+          "store_each": "80000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bf698000000000000000",
+            "bf698000000000000000"
+          ]
+        },
+        "0b7f": {
+          "leaf_st0": "bf698000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bf698000000000000000",
+            "bf698000000000000000"
+          ]
+        },
+        "0f7f": {
+          "leaf_st0": "bf698000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "bf698000000000000000",
+            "bf698000000000000000"
+          ]
+        }
+      }
+    },
+    "negative_overflow": {
+      "A": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "ff000000"
+      ],
+      "B": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "7f000000"
+      ],
+      "by_fcw": {
+        "007f": {
+          "leaf_st0": "c0fd8000000000000000",
+          "store_each": "ff800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "c0fd8000000000000000",
+            "c0fd8000000000000000"
+          ]
+        },
+        "047f": {
+          "leaf_st0": "c0fd8000000000000000",
+          "store_each": "ff800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "c0fd8000000000000000",
+            "c0fd8000000000000000"
+          ]
+        },
+        "087f": {
+          "leaf_st0": "c0fd8000000000000000",
+          "store_each": "ff7fffff",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "c0fd8000000000000000",
+            "c0fd8000000000000000"
+          ]
+        },
+        "0c7f": {
+          "leaf_st0": "c0fd8000000000000000",
+          "store_each": "ff7fffff",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "c0fd8000000000000000",
+            "c0fd8000000000000000"
+          ]
+        },
+        "027f": {
+          "leaf_st0": "c0fd8000000000000000",
+          "store_each": "ff800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "c0fd8000000000000000",
+            "c0fd8000000000000000"
+          ]
+        },
+        "067f": {
+          "leaf_st0": "c0fd8000000000000000",
+          "store_each": "ff800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "c0fd8000000000000000",
+            "c0fd8000000000000000"
+          ]
+        },
+        "0a7f": {
+          "leaf_st0": "c0fd8000000000000000",
+          "store_each": "ff7fffff",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "c0fd8000000000000000",
+            "c0fd8000000000000000"
+          ]
+        },
+        "0e7f": {
+          "leaf_st0": "c0fd8000000000000000",
+          "store_each": "ff7fffff",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "c0fd8000000000000000",
+            "c0fd8000000000000000"
+          ]
+        },
+        "037f": {
+          "leaf_st0": "c0fd8000000000000000",
+          "store_each": "ff800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "c0fd8000000000000000",
+            "c0fd8000000000000000"
+          ]
+        },
+        "077f": {
+          "leaf_st0": "c0fd8000000000000000",
+          "store_each": "ff800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "c0fd8000000000000000",
+            "c0fd8000000000000000"
+          ]
+        },
+        "0b7f": {
+          "leaf_st0": "c0fd8000000000000000",
+          "store_each": "ff7fffff",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "c0fd8000000000000000",
+            "c0fd8000000000000000"
+          ]
+        },
+        "0f7f": {
+          "leaf_st0": "c0fd8000000000000000",
+          "store_each": "ff7fffff",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "c0fd8000000000000000",
+            "c0fd8000000000000000"
+          ]
+        }
+      }
+    },
+    "midpoint_plus_2m54": {
+      "A": [
+        "00000000",
+        "24800000",
+        "33800000",
+        "3f800000"
+      ],
+      "B": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ],
+      "by_fcw": {
+        "007f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32",
+            "s321"
+          ],
+          "partial_sums": [
+            "3fff8000000000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "047f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32",
+            "s321"
+          ],
+          "partial_sums": [
+            "3fff8000000000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "087f": {
+          "leaf_st0": "3fff8000020000000000",
+          "store_each": "3f800002",
+          "inexact_arithmetic": [
+            "s32",
+            "s321"
+          ],
+          "partial_sums": [
+            "3fff8000010000000000",
+            "3fff8000020000000000"
+          ]
+        },
+        "0c7f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32",
+            "s321"
+          ],
+          "partial_sums": [
+            "3fff8000000000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "027f": {
+          "leaf_st0": "3fff8000008000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s321"
+          ],
+          "partial_sums": [
+            "3fff8000008000000000",
+            "3fff8000008000000000"
+          ]
+        },
+        "067f": {
+          "leaf_st0": "3fff8000008000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s321"
+          ],
+          "partial_sums": [
+            "3fff8000008000000000",
+            "3fff8000008000000000"
+          ]
+        },
+        "0a7f": {
+          "leaf_st0": "3fff8000008000000800",
+          "store_each": "3f800001",
+          "inexact_arithmetic": [
+            "s321"
+          ],
+          "partial_sums": [
+            "3fff8000008000000000",
+            "3fff8000008000000800"
+          ]
+        },
+        "0e7f": {
+          "leaf_st0": "3fff8000008000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s321"
+          ],
+          "partial_sums": [
+            "3fff8000008000000000",
+            "3fff8000008000000000"
+          ]
+        },
+        "037f": {
+          "leaf_st0": "3fff8000008000000200",
+          "store_each": "3f800001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3fff8000008000000000",
+            "3fff8000008000000200"
+          ]
+        },
+        "077f": {
+          "leaf_st0": "3fff8000008000000200",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3fff8000008000000000",
+            "3fff8000008000000200"
+          ]
+        },
+        "0b7f": {
+          "leaf_st0": "3fff8000008000000200",
+          "store_each": "3f800001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3fff8000008000000000",
+            "3fff8000008000000200"
+          ]
+        },
+        "0f7f": {
+          "leaf_st0": "3fff8000008000000200",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3fff8000008000000000",
+            "3fff8000008000000200"
+          ]
+        }
+      }
+    },
+    "midpoint_plus_2m65": {
+      "A": [
+        "00000000",
+        "1f000000",
+        "33800000",
+        "3f800000"
+      ],
+      "B": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ],
+      "by_fcw": {
+        "007f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32",
+            "s321"
+          ],
+          "partial_sums": [
+            "3fff8000000000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "047f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32",
+            "s321"
+          ],
+          "partial_sums": [
+            "3fff8000000000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "087f": {
+          "leaf_st0": "3fff8000020000000000",
+          "store_each": "3f800002",
+          "inexact_arithmetic": [
+            "s32",
+            "s321"
+          ],
+          "partial_sums": [
+            "3fff8000010000000000",
+            "3fff8000020000000000"
+          ]
+        },
+        "0c7f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s32",
+            "s321"
+          ],
+          "partial_sums": [
+            "3fff8000000000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "027f": {
+          "leaf_st0": "3fff8000008000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s321"
+          ],
+          "partial_sums": [
+            "3fff8000008000000000",
+            "3fff8000008000000000"
+          ]
+        },
+        "067f": {
+          "leaf_st0": "3fff8000008000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s321"
+          ],
+          "partial_sums": [
+            "3fff8000008000000000",
+            "3fff8000008000000000"
+          ]
+        },
+        "0a7f": {
+          "leaf_st0": "3fff8000008000000800",
+          "store_each": "3f800001",
+          "inexact_arithmetic": [
+            "s321"
+          ],
+          "partial_sums": [
+            "3fff8000008000000000",
+            "3fff8000008000000800"
+          ]
+        },
+        "0e7f": {
+          "leaf_st0": "3fff8000008000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s321"
+          ],
+          "partial_sums": [
+            "3fff8000008000000000",
+            "3fff8000008000000000"
+          ]
+        },
+        "037f": {
+          "leaf_st0": "3fff8000008000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s321"
+          ],
+          "partial_sums": [
+            "3fff8000008000000000",
+            "3fff8000008000000000"
+          ]
+        },
+        "077f": {
+          "leaf_st0": "3fff8000008000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s321"
+          ],
+          "partial_sums": [
+            "3fff8000008000000000",
+            "3fff8000008000000000"
+          ]
+        },
+        "0b7f": {
+          "leaf_st0": "3fff8000008000000001",
+          "store_each": "3f800001",
+          "inexact_arithmetic": [
+            "s321"
+          ],
+          "partial_sums": [
+            "3fff8000008000000000",
+            "3fff8000008000000001"
+          ]
+        },
+        "0f7f": {
+          "leaf_st0": "3fff8000008000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [
+            "s321"
+          ],
+          "partial_sums": [
+            "3fff8000008000000000",
+            "3fff8000008000000000"
+          ]
+        }
+      }
+    },
+    "wide_cancel": {
+      "A": [
+        "00000000",
+        "3f800000",
+        "ff000000",
+        "7f000000"
+      ],
+      "B": [
+        "3f800000",
+        "3f800000",
+        "7f000000",
+        "7f000000"
+      ],
+      "by_fcw": {
+        "007f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "00000000000000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "047f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "80000000000000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "087f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "00000000000000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "0c7f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "00000000000000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "027f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "00000000000000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "067f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "80000000000000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "0a7f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "00000000000000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "0e7f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "00000000000000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "037f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "00000000000000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "077f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "80000000000000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "0b7f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "00000000000000000000",
+            "3fff8000000000000000"
+          ]
+        },
+        "0f7f": {
+          "leaf_st0": "3fff8000000000000000",
+          "store_each": "3f800000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "00000000000000000000",
+            "3fff8000000000000000"
+          ]
+        }
+      }
+    },
+    "negative_zero": {
+      "A": [
+        "80000000",
+        "80000000",
+        "80000000",
+        "80000000"
+      ],
+      "B": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ],
+      "by_fcw": {
+        "007f": {
+          "leaf_st0": "80000000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "80000000000000000000",
+            "80000000000000000000"
+          ]
+        },
+        "047f": {
+          "leaf_st0": "80000000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "80000000000000000000",
+            "80000000000000000000"
+          ]
+        },
+        "087f": {
+          "leaf_st0": "80000000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "80000000000000000000",
+            "80000000000000000000"
+          ]
+        },
+        "0c7f": {
+          "leaf_st0": "80000000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "80000000000000000000",
+            "80000000000000000000"
+          ]
+        },
+        "027f": {
+          "leaf_st0": "80000000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "80000000000000000000",
+            "80000000000000000000"
+          ]
+        },
+        "067f": {
+          "leaf_st0": "80000000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "80000000000000000000",
+            "80000000000000000000"
+          ]
+        },
+        "0a7f": {
+          "leaf_st0": "80000000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "80000000000000000000",
+            "80000000000000000000"
+          ]
+        },
+        "0e7f": {
+          "leaf_st0": "80000000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "80000000000000000000",
+            "80000000000000000000"
+          ]
+        },
+        "037f": {
+          "leaf_st0": "80000000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "80000000000000000000",
+            "80000000000000000000"
+          ]
+        },
+        "077f": {
+          "leaf_st0": "80000000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "80000000000000000000",
+            "80000000000000000000"
+          ]
+        },
+        "0b7f": {
+          "leaf_st0": "80000000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "80000000000000000000",
+            "80000000000000000000"
+          ]
+        },
+        "0f7f": {
+          "leaf_st0": "80000000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "80000000000000000000",
+            "80000000000000000000"
+          ]
+        }
+      }
+    },
+    "opposite_cancel": {
+      "A": [
+        "00000000",
+        "00000000",
+        "bf800000",
+        "3f800000"
+      ],
+      "B": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ],
+      "by_fcw": {
+        "007f": {
+          "leaf_st0": "00000000000000000000",
+          "store_each": "00000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "00000000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "047f": {
+          "leaf_st0": "80000000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "80000000000000000000",
+            "80000000000000000000"
+          ]
+        },
+        "087f": {
+          "leaf_st0": "00000000000000000000",
+          "store_each": "00000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "00000000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "0c7f": {
+          "leaf_st0": "00000000000000000000",
+          "store_each": "00000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "00000000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "027f": {
+          "leaf_st0": "00000000000000000000",
+          "store_each": "00000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "00000000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "067f": {
+          "leaf_st0": "80000000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "80000000000000000000",
+            "80000000000000000000"
+          ]
+        },
+        "0a7f": {
+          "leaf_st0": "00000000000000000000",
+          "store_each": "00000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "00000000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "0e7f": {
+          "leaf_st0": "00000000000000000000",
+          "store_each": "00000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "00000000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "037f": {
+          "leaf_st0": "00000000000000000000",
+          "store_each": "00000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "00000000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "077f": {
+          "leaf_st0": "80000000000000000000",
+          "store_each": "80000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "80000000000000000000",
+            "80000000000000000000"
+          ]
+        },
+        "0b7f": {
+          "leaf_st0": "00000000000000000000",
+          "store_each": "00000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "00000000000000000000",
+            "00000000000000000000"
+          ]
+        },
+        "0f7f": {
+          "leaf_st0": "00000000000000000000",
+          "store_each": "00000000",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "00000000000000000000",
+            "00000000000000000000"
+          ]
+        }
+      }
+    },
+    "exact_min_sub": {
+      "A": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "1a800000"
+      ],
+      "B": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "1a000000"
+      ],
+      "by_fcw": {
+        "007f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "047f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "087f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "0c7f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "027f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "067f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "0a7f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "0e7f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "037f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "077f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "0b7f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "0f7f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        }
+      }
+    },
+    "subnormal_load": {
+      "A": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ],
+      "B": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000001"
+      ],
+      "by_fcw": {
+        "007f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "047f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "087f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "0c7f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "027f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "067f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "0a7f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "0e7f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "037f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "077f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "0b7f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "0f7f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        }
+      }
+    },
+    "subnormal_factor": {
+      "A": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000001"
+      ],
+      "B": [
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800000"
+      ],
+      "by_fcw": {
+        "007f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "047f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "087f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "0c7f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "027f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "067f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "0a7f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "0e7f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "037f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "077f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "0b7f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        },
+        "0f7f": {
+          "leaf_st0": "3f6a8000000000000000",
+          "store_each": "00000001",
+          "inexact_arithmetic": [],
+          "partial_sums": [
+            "3f6a8000000000000000",
+            "3f6a8000000000000000"
+          ]
+        }
+      }
+    }
+  }
+}

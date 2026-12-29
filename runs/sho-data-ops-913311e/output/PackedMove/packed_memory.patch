@@ -1,0 +1,87 @@
+--- a/tools/lift/guest_memory.hpp
++++ b/tools/lift/guest_memory.hpp
+@@ -20,6 +20,8 @@
+ // external backing, callbacks, implicit mappings, or effects on reads.
+ class GuestMemory {
+ public:
++    using Bytes16 = std::array<u8, 16>;
++    static_assert(sizeof(Bytes16) == 16);
+     static constexpr u32 page_size = 4096;
+     enum class Rights : u8 { read = 1, write = 2, read_write = 3 };
+     enum class Access : u8 { map, load, store, heap };
+@@ -176,6 +178,10 @@
+         return transfer<Access::load>(site, address, out);
+     }
+ 
++    [[nodiscard]] Status load(Site site, u32 address, Bytes16& out) noexcept {
++        return transfer<Access::load>(site, address, out);
++    }
++
+     [[nodiscard]] Status check_word_store(Site site, u32 address) noexcept {
+         u32 value{};
+         return transfer<Access::store, u32, true>(site, address, value);
+@@ -206,7 +212,7 @@
+ 
+         std::size_t readable_prefix(std::size_t offset, std::size_t width) const noexcept {
+             if (!known.empty()) {
+-                for (std::size_t i = 0; i < width; ++i) { // word load: at most eight bits
++                for (std::size_t i = 0; i < width; ++i) { // at most 16 guest bytes
+                     const auto bit = offset + i;
+                     if (!(known[bit / 64] & (std::uint64_t{1} << (bit % 64)))) return i;
+                 }
+@@ -281,7 +287,8 @@
+         return Status::ok;
+     }
+ 
+-    template <Access op, GuestMemoryWord T, bool validate_only = false>
++    template <Access op, class T, bool validate_only = false>
++        requires (GuestMemoryWord<T> || (op == Access::load && std::same_as<T, Bytes16>))
+     Status transfer(Site site, u32 address, T& value) noexcept {
+         constexpr bool writing = op == Access::store;
+         constexpr Rights needed = writing ? Rights::write : Rights::read;
+--- a/tools/lift/integer/machine.hpp
++++ b/tools/lift/integer/machine.hpp
+@@ -182,6 +182,14 @@
+         }
+     }
+ 
++    // A scalar pending write cannot be forwarded as a 16-byte operand.
++    void load(Word where, GuestMemory::Bytes16& out) {
++        if (where > UINT32_MAX) throw Fault{Stop::memory, site.va, GuestMemory::wrap};
++        if (width) throw Fault{Stop::unsupported, site.va};
++        const auto status = machine.ram.load(site, u32(where), out);
++        if (status != Status::ok) throw Fault{Stop::memory, site.va, status};
++    }
++
+     void store(Word where, unsigned size, Word word) {
+         if (width || where > UINT32_MAX) throw Fault{Stop::unsupported, site.va};
+         address = u32(where);
+@@ -205,6 +213,17 @@
+         --machine.remaining;
+     }
+ 
++    // Keep a packed write local to its instruction, not in every Step. RAM
++    // checks the entire write before publishing it. With no pending scalar
++    // store, the ordinary retirement below cannot fail.
++    void retire(Word where, const GuestMemory::Bytes16& bytes) {
++        if (width) throw Fault{Stop::unsupported, site.va};
++        if (where > UINT32_MAX) throw Fault{Stop::memory, site.va, GuestMemory::wrap};
++        const auto status = machine.ram.store_bytes(site, u32(where), bytes);
++        if (status != Status::ok) throw Fault{Stop::memory, site.va, status};
++        retire();
++    }
++
+     Transfer call(u32 owner, u32 target, u32 resume) {
+         if (machine.opaque.owner) throw Fault{Stop::unsupported, site.va};
+         const Word pointer = reg(esp, 4);
+--- a/tools/lift/integer/xmm_ops.hpp
++++ b/tools/lift/integer/xmm_ops.hpp
+@@ -27,7 +27,7 @@
+     return to;
+ }
+ 
+-// The only place an unknown lane could leave the register file.
++// A scalar numeric consumer requires the low lane, independent of upper-lane validity.
+ [[nodiscard]] inline u32 xmm_scalar(const XmmRegister& from, u32 pc) {
+     if (!(from.known & xmm_low_lane)) throw Fault{Stop::unsupported, pc};
+     return from.lanes[0];

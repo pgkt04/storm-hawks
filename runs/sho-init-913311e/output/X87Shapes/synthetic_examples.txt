@@ -1,0 +1,22 @@
+// Synthetic fldz
+constexpr pcode::Insn insn{0x00001000u, 2u};
+return host.fldz(insn, pcode::u16{0u}, pcode::u16{1u});
+// Synthetic fld1
+constexpr pcode::Insn insn{0x00001000u, 2u};
+return host.fld1(insn, pcode::u16{0u}, pcode::u16{1u});
+// Synthetic fld_m32
+constexpr pcode::Insn insn{0x00001000u, 6u};
+const pcode::u32 ea = pcode::u32{0x00002001u};
+return host.fld_m32(insn, pcode::u16{0u}, pcode::u16{10u}, pcode::u16{10u}, ea);
+// Synthetic fld_m64
+constexpr pcode::Insn insn{0x00001000u, 6u};
+const pcode::u32 ea = pcode::u32{0xfffffcf0u} + static_cast<pcode::u32>(s.reg(4u, 4u));
+return host.fld_m64(insn, pcode::u16{1u}, pcode::u16{12u}, pcode::u16{11u}, ea);
+// Synthetic fstp_m32
+constexpr pcode::Insn insn{0x00001000u, 3u};
+const pcode::u32 ea = pcode::u32{0x00000000u} + static_cast<pcode::u32>(s.reg(16u, 4u));
+return host.fstp_m32(insn, pcode::u16{0u}, pcode::u16{1u}, pcode::u16{2u}, ea);
+// Synthetic fstp_m64
+constexpr pcode::Insn insn{0x00001000u, 4u};
+const pcode::u32 ea = pcode::u32{0xfffffffcu} + static_cast<pcode::u32>(s.reg(24u, 4u)) + static_cast<pcode::u32>(s.reg(4u, 4u)) * pcode::u32{4u};
+return host.fstp_m64(insn, pcode::u16{3u}, pcode::u16{4u}, pcode::u16{5u}, ea);

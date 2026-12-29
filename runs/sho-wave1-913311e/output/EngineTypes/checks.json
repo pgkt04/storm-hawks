@@ -1,0 +1,155 @@
+{
+  "revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+  "image": "Storm Hawks Sky Race/dev/game/sho.exe",
+  "sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "address_convention": "PE preferred VA except file_offset",
+  "type_objects": 211,
+  "excluded_null_tp_name_va": "0x00a51a10",
+  "focus_types": [
+    "ActionMatcher",
+    "ActionQueuer",
+    "AutoAim",
+    "AvatarDropFilter",
+    "AvatarFilter",
+    "BaseCamera",
+    "BoidsFilter",
+    "CameraSpeed",
+    "CursorCamera",
+    "DiffDirProvider",
+    "DirectionCursor",
+    "DumbFilter",
+    "Entity",
+    "EntityDirProvider",
+    "EntityMProv",
+    "Filter",
+    "FlexiCam",
+    "FreeCamera",
+    "Math.Vector2",
+    "Math.Vector3",
+    "Math.Vector4",
+    "MatrixAnimation",
+    "MatrixProduct",
+    "MatrixProvider",
+    "MatrixProviderLiaison",
+    "Motor",
+    "Physics",
+    "PlayerAvatarFilter",
+    "PlayerMProv",
+    "ProjectionAccess",
+    "PyAttachment",
+    "PyChunkModel",
+    "PyColour",
+    "PyEntities",
+    "PyFashion",
+    "PyMatrix",
+    "PyModel",
+    "PyModelNode",
+    "PyModelObstacle",
+    "PyModelRenderer",
+    "PyObjectPlus",
+    "PyTarget",
+    "ScanDirProvider",
+    "Servo",
+    "Targeting",
+    "Vector4Animation",
+    "Vector4Basic",
+    "Vector4Combiner",
+    "Vector4LFO",
+    "Vector4MatrixAdaptor",
+    "Vector4Product",
+    "Vector4Provider",
+    "Vector4Register",
+    "Vector4Shader",
+    "Vector4Swizzle",
+    "Vector4TimeManipulator"
+  ],
+  "explicit_nonnull_base_edges": 146,
+  "nonnull_direct_function_slots": 1190,
+  "focused_protocol_entries": 47,
+  "focus_nonnull_method_member_getset_tables": {
+    "tp_methods": [],
+    "tp_members": [],
+    "tp_getset": []
+  },
+  "dispatcher_rows": 112,
+  "dispatcher_rows_with_validated_map": 110,
+  "maps_with_dispatch_evidence": 48,
+  "registered_pairs": 520,
+  "pairs_with_both_literal_callbacks": 520,
+  "paired_methoddescs": 120,
+  "read_only_diagnostic_rows": 296,
+  "registry_class_counts": {
+    "no_duplicate_name_witness": 96,
+    "attribute_registry": 304,
+    "method_registry": 120
+  },
+  "raw_map_xref_exclusions": {
+    "no_containing_function": 2,
+    "no_map_instruction_from_bounded_entry": 48,
+    "noninsert_or_lookup": 140
+  },
+  "partial_rows_or_unresolved_candidates": [],
+  "layout_controls": {
+    "list": {
+      "table_va": "0x00a1b9a8",
+      "stride": 16,
+      "first": [
+        "__getitem__",
+        "0x6f53b0",
+        "0x48",
+        "0xa1b700"
+      ],
+      "rows_before_null": 11
+    },
+    "complex": {
+      "table_va": "0x00a26ff0",
+      "stride": 20,
+      "first": [
+        "real",
+        "0x4",
+        "0x8",
+        "0x1"
+      ],
+      "rows_before_null": 2
+    },
+    "object": {
+      "table_va": "0x00a15440",
+      "stride": 20,
+      "first": [
+        "__class__",
+        "0x6d6430",
+        "0x6d6630",
+        "0x8d0c44"
+      ],
+      "rows_before_null": 1
+    }
+  },
+  "checks": [
+    "Reproduced 211 names from independent aligned PE scan and matched W0 records/name VAs/size/flags/offsets. Rejected unnamed header.",
+    "Every nonzero direct type callback and focused protocol callback points to file-backed .text. All nonzero base fields end in named, acyclic anchor chains.",
+    "Separate CPython method/member/getset tables have coherent strides and null-name terminators.",
+    "Entity.id getter/setter, AvatarFilter.callback method descriptor, AvatarDropFilter base chain/shared slots/distinct new; no native Avatar or PlayerAvatar record."
+  ],
+  "normalized_slot_w0_coverage": {
+    "absent": 1001,
+    "entry": 189
+  },
+  "unique_direct_target_w0_coverage": {
+    "absent": 600,
+    "entry": 86
+  },
+  "registry_base_comparisons": {
+    "explicit_immediate_base": 34,
+    "not_comparable": 14
+  },
+  "method_descriptors_unique": 118,
+  "method_targets_unique": 116,
+  "named_lifecycle_sites": 10,
+  "focus_adjacent_type_exports": 26,
+  "independent_name_helper_sites_matched": 424,
+  "pair_layouts": {
+    "pointer_with_adjustment": 445,
+    "plain_pointer": 75
+  },
+  "explicit_zero_receiver_bias_pairs": 445
+}

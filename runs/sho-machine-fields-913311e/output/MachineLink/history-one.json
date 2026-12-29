@@ -1,0 +1,169 @@
+{
+  "mode": "sealed_history_only",
+  "sha256": "d27ed7b6721fbf033d7e2782738fffc73a81fa9d800d83a55496e2cb82ef4f6a",
+  "members": {
+    "fn_005e9760": {
+      "cases": 69,
+      "header": "06967f6d56338d4923115261ff6279e2cd95dac207456378d7b998ab718af1bd",
+      "default": true
+    },
+    "orphan_007fa550": {
+      "cases": 419,
+      "header": "e84f0b2db3c85e5d1e96a10ac1ab080accec4f5dc584905d0fc7e93f567a02aa",
+      "default": true
+    }
+  },
+  "covered_cases": 488,
+  "bound_prior_operations": 7853,
+  "aligned_family": {
+    "op_MOVUPS_30d3dd59f5bf5dbb": {
+      "fields": [
+        4,
+        2,
+        4
+      ],
+      "relocations": [
+        "pcode::integer::Step::Step(pcode::integer::Machine&, unsigned int, unsigned char)",
+        "pcode::integer::Step::reg(unsigned int, unsigned int) const",
+        "whole::packed_move::load(pcode::integer::Machine&, pcode::integer::Step&, unsigned int, unsigned int, unsigned long long)"
+      ]
+    },
+    "op_MOVUPS_9b05c35046e84c42": {
+      "fields": [
+        5,
+        0,
+        16
+      ],
+      "relocations": [
+        "pcode::integer::Step::Step(pcode::integer::Machine&, unsigned int, unsigned char)",
+        "pcode::integer::Step::reg(unsigned int, unsigned int) const",
+        "whole::packed_move::load(pcode::integer::Machine&, pcode::integer::Step&, unsigned int, unsigned int, unsigned long long)"
+      ]
+    },
+    "op_MOVUPS_efb32b0cb666cd48": {
+      "fields": [
+        4,
+        0,
+        0
+      ],
+      "relocations": [
+        "pcode::integer::Step::Step(pcode::integer::Machine&, unsigned int, unsigned char)",
+        "pcode::integer::Step::reg(unsigned int, unsigned int) const",
+        "whole::packed_move::load(pcode::integer::Machine&, pcode::integer::Step&, unsigned int, unsigned int, unsigned long long)"
+      ]
+    }
+  },
+  "runtime_TUs": {
+    "CMakeFiles/skyrace-offline.dir/whole/main.cpp.obj": {
+      "primary_text": 1126,
+      "relocations": 48
+    },
+    "CMakeFiles/skyrace-offline.dir/whole/program.cpp.obj": {
+      "primary_text": 6309,
+      "relocations": 188
+    },
+    "CMakeFiles/skyrace-offline.dir/whole/image.cpp.obj": {
+      "primary_text": 604,
+      "relocations": 19
+    },
+    "CMakeFiles/skyrace-offline.dir/whole/loader.cpp.obj": {
+      "primary_text": 1680,
+      "relocations": 53
+    },
+    "CMakeFiles/skyrace-offline.dir/whole/local_input.cpp.obj": {
+      "primary_text": 232,
+      "relocations": 9
+    },
+    "CMakeFiles/skyrace-offline.dir/whole/service.cpp.obj": {
+      "primary_text": 6200,
+      "relocations": 151
+    }
+  },
+  "TLS_kernels": {
+    "op_MOV_63d1d4bb1f42ebaf": {
+      "step_bytes": 3,
+      "helper": "tls_block",
+      "source_register_offsets": [
+        4,
+        0
+      ],
+      "destination_register_offset": 20,
+      "ordered_calls": [
+        "pcode::integer::Step::Step",
+        "pcode::integer::Step::reg",
+        "pcode::integer::Step::reg",
+        "whole::tls_block",
+        "pcode::integer::Step::put",
+        "pcode::integer::Step::retire"
+      ]
+    },
+    "op_MOV_befc6a1cce19c2f5": {
+      "step_bytes": 5,
+      "helper": "tls_index",
+      "source_register_offsets": [],
+      "destination_register_offset": 0,
+      "ordered_calls": [
+        "pcode::integer::Step::Step",
+        "whole::tls_index",
+        "pcode::integer::Step::put",
+        "pcode::integer::Step::retire"
+      ]
+    },
+    "op_MOV_e39e715636a997a1": {
+      "step_bytes": 7,
+      "helper": "tls_vector",
+      "source_register_offsets": [],
+      "destination_register_offset": 4,
+      "ordered_calls": [
+        "pcode::integer::Step::Step",
+        "whole::tls_vector",
+        "pcode::integer::Step::put",
+        "pcode::integer::Step::retire"
+      ]
+    }
+  },
+  "loader_controls": {
+    "crt_inputs": [
+      [
+        "lib64_libmingw32_a-cinitexe.o",
+        ".CRT$XCA",
+        8
+      ],
+      [
+        "lib64_libmingw32_a-cinitexe.o",
+        ".CRT$XCZ",
+        8
+      ],
+      [
+        "lib64_libmingw32_a-cinitexe.o",
+        ".CRT$XIA",
+        8
+      ],
+      [
+        "lib64_libmingw32_a-cinitexe.o",
+        ".CRT$XIZ",
+        8
+      ],
+      [
+        "lib64_libmingw32_a-tlssup.o",
+        ".CRT$XLA",
+        8
+      ],
+      [
+        "lib64_libmingw32_a-tlssup.o",
+        ".CRT$XLZ",
+        8
+      ],
+      [
+        "lib64_libmingw32_a-tlssup.o",
+        ".CRT$XLZZ",
+        40
+      ]
+    ],
+    "tls_template_bytes": 24,
+    "IAT_bytes": 840
+  },
+  "retained_client_machine_COMDATs": 2204,
+  "retained_COMDAT_bytes": 284887,
+  "retained_COMDAT_relocations": 6603
+}

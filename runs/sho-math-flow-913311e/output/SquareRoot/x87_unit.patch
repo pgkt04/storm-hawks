@@ -1,0 +1,36 @@
+--- a/tools/lift/whole/x87_unit.hpp
++++ b/tools/lift/whole/x87_unit.hpp
+@@ -1,4 +1,5 @@
+ #pragma once
+ 
+ #include "fp64_codec.hpp"
++#include "fp_sqrt.hpp"
+ #include "fp_arith.hpp"
+@@ -148,6 +149,27 @@
+         [[nodiscard]] Status fabs(Insn insn, u16 fip) noexcept {
+             return reg_op(insn, fip, 0, RegOp::absolute);
+         }
++        [[nodiscard]] Status fsqrt(Insn insn, u16 fip, u16 calc) noexcept {
++            const Site where = insn.at(Site::whole_instruction);
++            if (insn.length != 2 || fip != 0 || calc != 1)
++                return refuse(where, pcode::FpStack::unsupported_shape);
++            Ledger next = unit_.fp_;
++            u8 t;
++            if (auto s = begin(insn, next, false, t); s != Status::ok) return s;
++            if (next.rounding() != Ledger::Rounding::nearest_even)
++                return refuse(insn.at(calc), Ledger::unsupported);
++            pcode::F80 result{};
++            bool inexact, up;
++            if (auto s = pcode::fp_sqrt_rne(next.precision_bits(), unit_.physical_[t], result, inexact, up);
++                s != Status::ok) return refuse(insn.at(calc), s);
++            const auto admit = inexact ? next.admit_inexact(up) : next.admit_exact_result();
++            if (admit != Status::ok) return refuse(insn.at(calc), admit);
++            if (auto s = next.commit(); s != Status::ok) return refuse(where, s);
++
++            unit_.physical_[t] = result;
++            publish(next, insn.at(fip), unit_.occupied_);
++            return Status::ok;
++        }
+         [[nodiscard]] Status fldz(Insn insn, u16 fip, u16 cvt) noexcept {
+             return literal(insn, fip, cvt, pcode::F32{0});
+         }

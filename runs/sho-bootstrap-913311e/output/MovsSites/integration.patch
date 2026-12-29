@@ -1,0 +1,72 @@
+--- a/tools/lift/whole/generate.py
++++ b/tools/lift/whole/generate.py
+@@ -23,3 +23,4 @@
+ import frame_rules
+ import repe_cmpsb
++import rep_string
+ import x87_shapes
+@@ -291,3 +292,7 @@
+             if form == repe_cmpsb.FORM:
+                 return 'branch', repe_cmpsb.lower(row, owner, self.image), ''
++            if form in rep_string.FORMS:
++                require(self.layout.owner(resume) == owner, 'rep-string-cross-owner-exit')
++                raw = self.image[va-integer.BASE:resume-integer.BASE]
++                return 'branch', rep_string.lower(row, raw, widths, owner), ''
+             if form in flag_pair.FORMS:
+@@ -376,1 +381,1 @@
+-        text = '#include "repe_cmpsb.hpp"\n#include "service.hpp"\nnamespace whole {\n' + decls + ''.join(self.code) + '}\n'
++        text = '#include "repe_cmpsb.hpp"\n#include "string_step.hpp"\n#include "service.hpp"\nnamespace whole {\n' + decls + ''.join(self.code) + '}\n'
+@@ -466,1 +471,1 @@
+-               boot, x87_shapes, image_headers, repe_cmpsb, boot.tls_shape, flag_pair, cpu_view, vfs_descriptor]
++               boot, x87_shapes, image_headers, repe_cmpsb, rep_string, boot.tls_shape, flag_pair, cpu_view, vfs_descriptor]
+--- a/tools/lift/audit_whole.py
++++ b/tools/lift/audit_whole.py
+@@ -24,2 +24,4 @@
+ DIRECT = {'BRANCH': 'branch', 'CBRANCH': 'branch', 'CALL': 'call'}
++REP_STRING = {'MOVSB.REP': 'move_string<1>', 'MOVSD.REP': 'move_string<4>',
++              'STOSW.REP': 'store_string<2>', 'STOSD.REP': 'store_string<4>'}
+ OP_PC = re.compile(r'op_\w+\(m,(0x[0-9a-f]+)[,)]', re.ASCII)
+@@ -201,3 +203,6 @@
+     elif kind == 'branch' and mnemonic == 'CMPSB.REPE':
+         valid = code == f'return branch({owner},{address},{va + size:#x},compare_string_byte(m,{address}));'
++    elif kind == 'branch' and mnemonic in REP_STRING:
++        valid = target == address and code == (
++            f'return branch({owner},{address},{va + size:#x},{REP_STRING[mnemonic]}(m,{address}));')
+     elif kind == 'call':
+--- a/tools/lift/sitefast.py
++++ b/tools/lift/sitefast.py
+@@ -29,2 +29,4 @@
+ RET = re.compile(rb'return ret\(m,' + ADDR + rb',([0-9]+),[0-9]+\);')
+ BRANCH = re.compile(rb'return branch\(0x[0-9a-f]+,' + ADDR + b',' + ADDR + b',' + OP + rb'\);')
++REP_STRING = {b'MOVSB.REP': b'move_string<1>', b'MOVSD.REP': b'move_string<4>',
++              b'STOSW.REP': b'store_string<2>', b'STOSD.REP': b'store_string<4>'}
+@@ -78,3 +80,7 @@
+     elif kind == b'initializer':
+         ok = m[5] == b'return initialize_c(m,%s,%s,%s,0x%x);' % (f[3], pc, f[6], va+size)
++    elif kind == b'branch' and f[4] in REP_STRING:
++        expected = b'return branch(%s,%s,0x%x,%s(m,%s));' % (
++            f[3] or b'0x0', pc, va+size, REP_STRING[f[4]], pc)
++        ok = f[6] == pc and m[5] == expected
+     else:  # branch; the first operand names the destination owner, not necessarily this owner.
+--- a/tools/lift/startup.py
++++ b/tools/lift/startup.py
+@@ -37,2 +37,2 @@
+     JNBE JNC JNE JNG JNGE JNL JNLE JNO JNP JNS JNZ JO JP JPE JPO JS JZ LOOP CMPSB.REPE
+-    LOOPE LOOPNE LOOPNZ LOOPZ'''.split())
++    MOVSB.REP MOVSD.REP STOSW.REP STOSD.REP LOOPE LOOPNE LOOPNZ LOOPZ'''.split())
+--- a/tests/test_startup.py
++++ b/tests/test_startup.py
+@@ -59,6 +59,8 @@
+-    def test_repeating_comparison_has_a_finite_exit(self):
+-        result = self.review(site(E, 'branch', E, mnemonic='CMPSB.REPE', size=2),
+-                             site(E+2, 'data', size=5), site(E+7, 'stop', reason='after'))
+-        stop, = result['frontier']['first_stops']
+-        self.assertEqual((stop['reason'], stop['steps']), ('after', 2))
++    def test_repeating_string_has_a_finite_exit(self):
++        for name in ('CMPSB.REPE', 'MOVSB.REP', 'MOVSD.REP', 'STOSW.REP', 'STOSD.REP'):
++            size = 3 if name == 'STOSW.REP' else 2
++            result = self.review(site(E, 'branch', E, mnemonic=name, size=size),
++                                 site(E+size, 'data', size=5), site(E+size+5, 'stop', reason='after'))
++            stop, = result['frontier']['first_stops']
++            self.assertEqual((stop['reason'], stop['steps']), ('after', 2), name)
+ 

@@ -1,0 +1,1665 @@
+{
+  "corrected_ranges": {
+    "components": 35703,
+    "entries": 34054
+  },
+  "crt_table_inventory": {
+    "C": {
+      "activation": "UNKNOWN; slot values do not dispatch callbacks",
+      "body_holes_half_open": [],
+      "local_stop_counts": {
+        "import": 3,
+        "import-value": 1
+      },
+      "local_stop_examples": [
+        [
+          "0x694ec8",
+          "0x694f37",
+          "import:MSVCR80.dll!_encode_pointer"
+        ],
+        [
+          "0x694ec8",
+          "0x694f65",
+          "import-value:MSVCR80.dll!_adjust_fdiv"
+        ],
+        [
+          "0x694ec8",
+          "0x694f89",
+          "import:MSVCR80.dll!__setusermatherr"
+        ],
+        [
+          "0x694ec8",
+          "0x694fa0",
+          "import:MSVCR80.dll!_configthreadlocale"
+        ]
+      ],
+      "missing_nonthunk_entries": [],
+      "nonnull_distinct": 2,
+      "nulls": 1,
+      "slots": 3,
+      "unlisted_starts": []
+    },
+    "C++": {
+      "activation": "UNKNOWN; slot values do not dispatch callbacks",
+      "body_holes_half_open": [],
+      "local_stop_counts": {
+        "call-thunk": 11,
+        "import": 296,
+        "import-value": 1,
+        "instruction": 145,
+        "not-near-direct-call": 19
+      },
+      "local_stop_examples": [
+        [
+          "0x694c9e",
+          "0x694cce",
+          "import:MSVCR80.dll!__getmainargs"
+        ],
+        [
+          "0x694c9e",
+          "0x694ce2",
+          "call-thunk"
+        ],
+        [
+          "0x88e820",
+          "0x88e82a",
+          "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+        ],
+        [
+          "0x88e840",
+          "0x88e845",
+          "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+        ],
+        [
+          "0x88e860",
+          "0x88e866",
+          "import:KERNEL32.dll!CreateMutexA"
+        ]
+      ],
+      "missing_nonthunk_entries": [],
+      "nonnull_distinct": 1301,
+      "nulls": 653,
+      "slots": 1954,
+      "unlisted_starts": []
+    }
+  },
+  "launch_clearance": false,
+  "limits": [
+    "Only pe_entry is the process entry. All other roots are independent review seeds, never bypasses.",
+    "Walk: 8192 states/20 calls per root, both conditional arms (including explicit REPE self+next), matched abstract returns. Typed data/services have conditional fallthrough only. Initializers do not fall through. No values, exceptions, lifetime, frame validity, or temporal delivery.",
+    "Callback and indirect classifications are exclusive reviewed witness roles. Unclassified non-near/indirect-or-local emitted stops keep the generator reason; they are not invented callbacks.",
+    "Only selected route offsets, metadata inputs and queried owner joins are checked. Missing route rows and unknown effects are not observations. No loader, guest content, compiler, run, or host action."
+  ],
+  "metadata_sha256": {
+    "callbacks": "75f7b5fc105828a2001fc8d94e7021dd068e0f800371d5aee43c1641a5160a88",
+    "checkpoints": "9b0cd8fb2deb2e2ca2c9b75de64826c1306bded8fe12b07887fd9a8df99711dc",
+    "generated_receipt": "bed6a70d965d72d5c6f6b84740f42701e22885be06dac8316dbe2930eedad2e0",
+    "ranges": "d60d2f5078df36870fa1a2d9294481a1f49fd261d4bc41744ba7a2001b9c81b3",
+    "repair": "3804611f3aac3ed499fb58f0aecee6b85972ee5d024c910b09789099779824f1",
+    "resolved": "466f9c4e5f6b34d43c2061cca66f9f371d9cfb2dab00ee3628ae573cd36088ea",
+    "routes": "47ab5e647be1e6234ad882aadeb914995aad12ab8c05c5cf6e1d63554349054d",
+    "sites": "62738a69afb48174ea38128af439b2f31772a0d85388d504dbdc72a9817f0ff0",
+    "witnesses": "4ba62f68b44b6ac4276400132361cbed47404d49fab9a2ad08d14d909bde5a2d"
+  },
+  "milestones": {
+    "menu": {
+      "callback_activation_unknown": [
+        "load.threshold",
+        "load.enterGame",
+        "account.defer",
+        "selection.click"
+      ],
+      "evidence": [
+        {
+          "actual": "self.callback",
+          "evidence_needed": "Actual threshold, same live controller and delivery; static callback reference is not completion.",
+          "id": "load.threshold",
+          "offset": 108,
+          "record": "LoadScreenController.pyc@485",
+          "relation": "script-callback",
+          "status": "route-metadata-only",
+          "target": "self.callback",
+          "witness": true
+        },
+        {
+          "actual": "BigWorld.callback",
+          "evidence_needed": "Schedule and deliver enterGame, not only the other fade callback.",
+          "id": "load.enterGame",
+          "offset": 31,
+          "record": "BWPersonality.pyc@7c7",
+          "relation": "script-callback",
+          "status": "route-metadata-only",
+          "target": "BigWorld.callback",
+          "witness": true
+        },
+        {
+          "actual": "FakeAccount",
+          "evidence_needed": "Nonempty admitted offline marker selected the local path, not Login.",
+          "id": "local.account",
+          "offset": 272,
+          "record": "BWPersonality.pyc@1012",
+          "relation": "script-site",
+          "status": "route-metadata-only",
+          "target": "FakeAccount",
+          "witness": true
+        },
+        {
+          "actual": "BigWorld.callback",
+          "evidence_needed": "Schedule and deliver loaded on this same offline account, not just enqueue it.",
+          "id": "account.defer",
+          "offset": 296,
+          "record": "BWPersonality.pyc@1012",
+          "relation": "script-callback",
+          "status": "route-metadata-only",
+          "target": "BigWorld.callback",
+          "witness": true
+        },
+        {
+          "actual": "BigWorld.createEntity",
+          "evidence_needed": "Viewer is a preview entity; require corresponding scene and live model.",
+          "id": "preview.entity",
+          "offset": 24,
+          "record": "Bitcasters/Const.pyc@2e8",
+          "relation": "script-site",
+          "status": "route-metadata-only",
+          "target": "BigWorld.createEntity",
+          "witness": true
+        },
+        {
+          "actual": "getattr()",
+          "evidence_needed": "Actual factory selected CharSelection; a dynamic name does not identify an instantiated mode.",
+          "id": "mode.select",
+          "offset": 38,
+          "record": "BWPersonality.pyc@36a",
+          "relation": "script-indirect",
+          "status": "route-metadata-only",
+          "target": "getattr()",
+          "witness": true
+        },
+        {
+          "actual": "_load_offline_characters",
+          "evidence_needed": "Admitted local profile and nonempty selectable row; empty/invalid branch is not menu success.",
+          "id": "selection.load",
+          "offset": 53,
+          "record": "Bitcasters/mode/CharSelection.pyc@9e6",
+          "relation": "script-site",
+          "status": "route-metadata-only",
+          "target": "_load_offline_characters",
+          "witness": true
+        },
+        {
+          "actual": "create",
+          "evidence_needed": "Live character layer, rendered and usable for this viewer and row; metadata is not a frame.",
+          "id": "selection.layer",
+          "offset": 263,
+          "record": "Bitcasters/mode/CharSelection.pyc@9e6",
+          "relation": "script-site",
+          "status": "route-metadata-only",
+          "target": "create",
+          "witness": true
+        },
+        {
+          "actual": "BigWorld.callback",
+          "evidence_needed": "Delivery to the surviving correct layer/index; the early and late registrations are distinct.",
+          "id": "selection.click",
+          "offset": 348,
+          "record": "Bitcasters/mode/CharSelection.pyc@9e6",
+          "relation": "script-callback",
+          "status": "route-metadata-only",
+          "target": "BigWorld.callback",
+          "witness": true
+        }
+      ],
+      "indirect_resolution_unproved": [
+        "mode.select"
+      ],
+      "missed_edges": [],
+      "requires_phase": "startup",
+      "runtime_status": "NOT_OBSERVED",
+      "score": {
+        "expected_witnesses": 9,
+        "local_service_instead_of_direct": 0,
+        "matched": 9,
+        "represented_direct": 0,
+        "required_direct": 0,
+        "unmeasured": 0
+      },
+      "selected_native_stops": null,
+      "unmeasured_native_witnesses": []
+    },
+    "startup": {
+      "callback_activation_unknown": [
+        "crt.c",
+        "crt.cpp",
+        "provider.activation"
+      ],
+      "evidence": [
+        {
+          "actual_target": "0x695766",
+          "direct_lowered": true,
+          "evidence_needed": "Call and same-owner resume; frame, input and return effects not established by a call edge.",
+          "expected_target": "0x695766",
+          "id": "entry.seed",
+          "kind": "call",
+          "owner": "0x694faa",
+          "reason": "",
+          "relation": "call",
+          "site": "0x694faa",
+          "source_owned": true,
+          "status": "represented-direct-edge",
+          "target_owned_entry": true,
+          "witness": true
+        },
+        {
+          "actual_target": "0x694ce9",
+          "direct_lowered": true,
+          "evidence_needed": "Exact tail transfer to the CRT entry; does not prove CRT state.",
+          "expected_target": "0x694ce9",
+          "id": "crt.entry",
+          "kind": "branch",
+          "owner": "0x694faa",
+          "reason": "",
+          "relation": "jump",
+          "site": "0x694faf",
+          "source_owned": true,
+          "status": "represented-direct-edge",
+          "target_owned_entry": true,
+          "witness": true
+        },
+        {
+          "actual_target": "0x695734",
+          "direct_lowered": null,
+          "evidence_needed": "Fresh state, original three C slots, null skip, ordered calls and matched zero-result returns; no dispatch inferred from a thunk or service.",
+          "expected_target": "0x695734",
+          "id": "crt.c",
+          "kind": "initializer",
+          "owner": "0x694ce9",
+          "reason": "",
+          "relation": "callback",
+          "site": "0x694d78",
+          "source_owned": true,
+          "status": "guarded-initializer-shape-only",
+          "target_owned_entry": true,
+          "witness": true
+        },
+        {
+          "actual_target": "0x69572e",
+          "direct_lowered": null,
+          "evidence_needed": "Constructor effects, order, lifetime and guarded returns. Constructor dispatch remains denied.",
+          "expected_target": "0x69572e",
+          "id": "crt.cpp",
+          "kind": "stop",
+          "owner": "0x694ce9",
+          "policy": "unsupported:crt.constructor_dispatch",
+          "reason": "offline:crt.constructor_dispatch",
+          "relation": "callback",
+          "site": "0x694da1",
+          "source_owned": true,
+          "status": "policy-boundary",
+          "target_owned_entry": true,
+          "witness": true
+        },
+        {
+          "actual_target": null,
+          "direct_lowered": null,
+          "evidence_needed": "Guarded writable cell; non-null value, provenance, ABI and receiver lifetime, not a direct target.",
+          "expected_target": null,
+          "id": "crt.cell",
+          "kind": "stop",
+          "owner": "0x694ce9",
+          "reason": "not-near-direct-call",
+          "relation": "indirect",
+          "site": "0x694ddc",
+          "source_owned": true,
+          "status": "emitted-stop",
+          "target_owned_entry": null,
+          "witness": true
+        },
+        {
+          "actual_target": "0x4014b0",
+          "direct_lowered": true,
+          "evidence_needed": "Valid ordered initializer outcome, environment/command line and matching handoff.",
+          "expected_target": "0x4014b0",
+          "id": "crt.winmain",
+          "kind": "call",
+          "owner": "0x694ce9",
+          "reason": "",
+          "relation": "call",
+          "site": "0x694e24",
+          "source_owned": true,
+          "status": "represented-direct-edge",
+          "target_owned_entry": true,
+          "witness": true
+        },
+        {
+          "actual_target": "0x401080",
+          "direct_lowered": true,
+          "evidence_needed": "Exact bounded argument token and VFS origin; successful local resource setup is unknown.",
+          "expected_target": "0x401080",
+          "id": "winmain.resources",
+          "kind": "call",
+          "owner": "0x4014b0",
+          "reason": "",
+          "relation": "call",
+          "site": "0x4014e2",
+          "source_owned": true,
+          "status": "represented-direct-edge",
+          "target_owned_entry": true,
+          "witness": true
+        },
+        {
+          "actual_target": "0x42f170",
+          "direct_lowered": true,
+          "evidence_needed": "Prior configuration and window/App construction outcomes; native window access is not authorized.",
+          "expected_target": "0x42f170",
+          "id": "winmain.app",
+          "kind": "call",
+          "owner": "0x4014b0",
+          "reason": "",
+          "relation": "call",
+          "site": "0x401611",
+          "source_owned": true,
+          "status": "represented-direct-edge",
+          "target_owned_entry": true,
+          "witness": true
+        },
+        {
+          "actual_target": null,
+          "direct_lowered": null,
+          "evidence_needed": "Live group, receiver-specific slot and registration order; no generic vtable dispatch.",
+          "expected_target": null,
+          "id": "app.root",
+          "kind": "stop",
+          "owner": "0x42f170",
+          "policy": "unsupported:app.root_init",
+          "reason": "offline:app.root_init",
+          "relation": "indirect",
+          "site": "0x42f2ce",
+          "source_owned": true,
+          "status": "policy-boundary",
+          "target_owned_entry": null,
+          "witness": true
+        },
+        {
+          "actual_target": null,
+          "direct_lowered": null,
+          "evidence_needed": "Copied list, per-object slot zero and each prior AL success; group names do not activate tasks.",
+          "expected_target": null,
+          "id": "task.init",
+          "kind": "stop",
+          "owner": "0x623010",
+          "reason": "not-near-direct-call",
+          "relation": "indirect",
+          "site": "0x6230d7",
+          "source_owned": true,
+          "status": "emitted-stop",
+          "target_owned_entry": null,
+          "witness": true
+        },
+        {
+          "actual_target": null,
+          "direct_lowered": null,
+          "evidence_needed": "Exact imported value load, not authorization to expose a function pointer or invoke a host routine.",
+          "expected_target": null,
+          "id": "add.strchr.load",
+          "kind": "stop",
+          "owner": "0x623e00",
+          "reason": "import-value:MSVCR80.dll!strchr",
+          "relation": "load",
+          "site": "0x623e3e",
+          "source_owned": true,
+          "status": "emitted-stop",
+          "target_owned_entry": null,
+          "witness": true
+        },
+        {
+          "actual_target": null,
+          "direct_lowered": null,
+          "evidence_needed": "Bounded string origin, exact import provenance, cdecl frame and same-owner resume.",
+          "expected_target": null,
+          "id": "add.strchr.first",
+          "kind": "stop",
+          "owner": "0x623e00",
+          "reason": "not-near-direct-call",
+          "relation": "indirect",
+          "site": "0x623e4f",
+          "source_owned": true,
+          "status": "emitted-stop",
+          "target_owned_entry": null,
+          "witness": true
+        },
+        {
+          "actual_target": null,
+          "direct_lowered": null,
+          "evidence_needed": "Proven EBX preservation across intervening calls, bounded arguments and matching resume.",
+          "expected_target": null,
+          "id": "add.strchr.second",
+          "kind": "stop",
+          "owner": "0x623e00",
+          "reason": "not-near-direct-call",
+          "relation": "indirect",
+          "site": "0x623f00",
+          "source_owned": true,
+          "status": "emitted-stop",
+          "target_owned_entry": null,
+          "witness": true
+        },
+        {
+          "actual_target": "0x650ab0",
+          "direct_lowered": false,
+          "evidence_needed": "Policy boundary before native DirectInput; a site or a later Winsock wrapper does not establish success here.",
+          "expected_target": "0x650ab0",
+          "id": "device.input",
+          "kind": "stop",
+          "owner": "0x426650",
+          "policy": "gated:device.direct_input",
+          "reason": "offline:device.direct_input",
+          "relation": "call",
+          "site": "0x426754",
+          "source_owned": true,
+          "status": "policy-boundary",
+          "target_owned_entry": true,
+          "witness": true
+        },
+        {
+          "actual_target": "0x7bfba0",
+          "direct_lowered": false,
+          "evidence_needed": "Policy boundary; neither a wrapper nor a set flag proves the service succeeded. No networking.",
+          "expected_target": "0x7bfba0",
+          "id": "device.winsock",
+          "kind": "stop",
+          "owner": "0x426650",
+          "policy": "gated:winsock.start",
+          "reason": "offline:winsock.start",
+          "relation": "call",
+          "site": "0x42679c",
+          "source_owned": true,
+          "status": "policy-boundary",
+          "target_owned_entry": true,
+          "witness": true
+        },
+        {
+          "actual_target": "0x43efb0",
+          "direct_lowered": false,
+          "evidence_needed": "First-use construction can cross transport boundaries before the later offline marker. Keep denied.",
+          "expected_target": "0x43efb0",
+          "id": "device.connection",
+          "kind": "stop",
+          "owner": "0x426650",
+          "policy": "gated:connection.first_use",
+          "reason": "offline:connection.first_use",
+          "relation": "call",
+          "site": "0x4267b3",
+          "source_owned": true,
+          "status": "policy-boundary",
+          "target_owned_entry": true,
+          "witness": true
+        },
+        {
+          "actual_target": "0x813bc0",
+          "direct_lowered": false,
+          "evidence_needed": "No sound/plugin factory or dynamic module access; a referenced routine is not an acquired device.",
+          "expected_target": "0x813bc0",
+          "id": "device.sound",
+          "kind": "stop",
+          "owner": "0x426650",
+          "policy": "gated:plugins.sound_init",
+          "reason": "offline:plugins.sound_init",
+          "relation": "call",
+          "site": "0x4273ea",
+          "source_owned": true,
+          "status": "policy-boundary",
+          "target_owned_entry": true,
+          "witness": true
+        },
+        {
+          "actual_target": "0x5a74f0",
+          "direct_lowered": true,
+          "evidence_needed": "Prior device and network policy cuts, resource/device lifetime and actual rendering evidence; no host access.",
+          "expected_target": "0x5a74f0",
+          "id": "device.render",
+          "kind": "call",
+          "owner": "0x426650",
+          "reason": "",
+          "relation": "call",
+          "site": "0x426816",
+          "source_owned": true,
+          "status": "represented-direct-edge",
+          "target_owned_entry": true,
+          "witness": true
+        },
+        {
+          "actual_target": null,
+          "direct_lowered": null,
+          "evidence_needed": "Live registered job-specific vtable slot +4; stored job or method name is not dispatch.",
+          "expected_target": null,
+          "id": "script.jobs",
+          "kind": "stop",
+          "owner": "0x65a770",
+          "policy": "unsupported:script.jobs_dispatch",
+          "reason": "offline:script.jobs_dispatch",
+          "relation": "indirect",
+          "site": "0x65a7bf",
+          "source_owned": true,
+          "status": "policy-boundary",
+          "target_owned_entry": null,
+          "witness": true
+        },
+        {
+          "actual_target": null,
+          "direct_lowered": null,
+          "evidence_needed": "Provider argument installation, membership, order and delivery; never invoke a guessed pointer.",
+          "expected_target": null,
+          "id": "provider.activation",
+          "kind": "stop",
+          "owner": "0x657380",
+          "reason": "not-near-direct-call",
+          "relation": "callback",
+          "site": "0x657387",
+          "source_owned": true,
+          "status": "emitted-stop",
+          "target_owned_entry": null,
+          "witness": true
+        },
+        {
+          "actual_target": "0x6f92b0",
+          "direct_lowered": true,
+          "evidence_needed": "Closed module identity, import-time side effects and binding outcomes before explicit personality startup.",
+          "expected_target": "0x6f92b0",
+          "id": "entity.import",
+          "kind": "call",
+          "owner": "0x47eb70",
+          "reason": "",
+          "relation": "call",
+          "site": "0x47ee19",
+          "source_owned": true,
+          "status": "represented-direct-edge",
+          "target_owned_entry": true,
+          "witness": true
+        },
+        {
+          "actual_target": "0x657140",
+          "direct_lowered": true,
+          "evidence_needed": "Actual resolved callable, arguments and successful safe handoff; no script execution here.",
+          "expected_target": "0x657140",
+          "id": "personality.init",
+          "kind": "call",
+          "owner": "0x42c040",
+          "reason": "",
+          "relation": "call",
+          "site": "0x42cd90",
+          "source_owned": true,
+          "status": "represented-direct-edge",
+          "target_owned_entry": true,
+          "witness": true
+        },
+        {
+          "actual_target": "0x657140",
+          "direct_lowered": true,
+          "evidence_needed": "Ordered successful init and start results, not just matching helper addresses.",
+          "expected_target": "0x657140",
+          "id": "personality.start",
+          "kind": "call",
+          "owner": "0x42c040",
+          "reason": "",
+          "relation": "call",
+          "site": "0x42ce30",
+          "source_owned": true,
+          "status": "represented-direct-edge",
+          "target_owned_entry": true,
+          "witness": true
+        },
+        {
+          "actual_target": "0x42acf0",
+          "direct_lowered": true,
+          "evidence_needed": "App returned success; time, input and task tick are distinct from site presence.",
+          "expected_target": "0x42acf0",
+          "id": "first.update",
+          "kind": "call",
+          "owner": "0x4014b0",
+          "reason": "",
+          "relation": "call",
+          "site": "0x4016a4",
+          "source_owned": true,
+          "status": "represented-direct-edge",
+          "target_owned_entry": true,
+          "witness": true
+        },
+        {
+          "actual_target": "0x6955fe",
+          "direct_lowered": true,
+          "evidence_needed": "Corrected direct target, non-thunk body, valid resume and callee effects. An entry alone is not a returning callback.",
+          "expected_target": "0x6955fe",
+          "id": "crt.repair.694f71",
+          "kind": "call",
+          "owner": "0x694ec8",
+          "reason": "",
+          "relation": "call",
+          "site": "0x694f71",
+          "source_owned": true,
+          "status": "represented-direct-edge",
+          "target_owned_entry": true,
+          "witness": true
+        },
+        {
+          "actual_target": "0x695763",
+          "direct_lowered": true,
+          "evidence_needed": "Corrected direct target, non-thunk body, valid resume and callee effects. An entry alone is not a returning callback.",
+          "expected_target": "0x695763",
+          "id": "crt.repair.694f76",
+          "kind": "call",
+          "owner": "0x694ec8",
+          "reason": "",
+          "relation": "call",
+          "site": "0x694f76",
+          "source_owned": true,
+          "status": "represented-direct-edge",
+          "target_owned_entry": true,
+          "witness": true
+        },
+        {
+          "actual_target": "0x69573a",
+          "direct_lowered": true,
+          "evidence_needed": "Corrected direct target, non-thunk body, valid resume and callee effects. An entry alone is not a returning callback.",
+          "expected_target": "0x69573a",
+          "id": "crt.repair.694f90",
+          "kind": "call",
+          "owner": "0x694ec8",
+          "reason": "",
+          "relation": "call",
+          "site": "0x694f90",
+          "source_owned": true,
+          "status": "represented-direct-edge",
+          "target_owned_entry": true,
+          "witness": true
+        },
+        {
+          "actual_target": "0x6958d6",
+          "direct_lowered": false,
+          "evidence_needed": "Corrected direct target, non-thunk body, valid resume and callee effects. An entry alone is not a returning callback.",
+          "expected_target": "0x6958d6",
+          "id": "crt.repair.695748",
+          "kind": "service",
+          "owner": "0x69573a",
+          "reason": "",
+          "relation": "call",
+          "site": "0x695748",
+          "source_owned": true,
+          "status": "not-lowered-to-owned-nonthunk-entry",
+          "target_owned_entry": true,
+          "witness": true
+        },
+        {
+          "actual_target": "0x6958d0",
+          "direct_lowered": false,
+          "evidence_needed": "Corrected direct target, non-thunk body, valid resume and callee effects. An entry alone is not a returning callback.",
+          "expected_target": "0x6958d0",
+          "id": "crt.repair.695759",
+          "kind": "stop",
+          "owner": "0x69573a",
+          "reason": "import-noreturn:MSVCR80.dll!_invoke_watson",
+          "relation": "call",
+          "site": "0x695759",
+          "source_owned": true,
+          "status": "emitted-stop",
+          "target_owned_entry": true,
+          "witness": true
+        }
+      ],
+      "indirect_resolution_unproved": [
+        "crt.cell",
+        "app.root",
+        "task.init",
+        "add.strchr.first",
+        "add.strchr.second",
+        "script.jobs"
+      ],
+      "missed_edges": [
+        "device.input",
+        "device.winsock",
+        "device.connection",
+        "device.sound",
+        "crt.repair.695748",
+        "crt.repair.695759"
+      ],
+      "requires_phase": null,
+      "runtime_status": "NOT_OBSERVED",
+      "score": {
+        "expected_witnesses": 29,
+        "local_service_instead_of_direct": 0,
+        "matched": 29,
+        "represented_direct": 13,
+        "required_direct": 19,
+        "unmeasured": 0
+      },
+      "selected_native_stops": [
+        "crt.cpp",
+        "crt.cell",
+        "app.root",
+        "task.init",
+        "add.strchr.load",
+        "add.strchr.first",
+        "add.strchr.second",
+        "device.input",
+        "device.winsock",
+        "device.connection",
+        "device.sound",
+        "script.jobs",
+        "provider.activation",
+        "crt.repair.695759"
+      ],
+      "unmeasured_native_witnesses": []
+    },
+    "world": {
+      "callback_activation_unknown": [
+        "world.transition"
+      ],
+      "evidence": [
+        {
+          "actual": "BWPersonality.EnterOfflineWorld",
+          "evidence_needed": "Selected offline record and transition; do not combine with the alternate online arm.",
+          "id": "select.local",
+          "offset": 129,
+          "record": "Bitcasters/mode/CharSelection.pyc@148f",
+          "relation": "script-site",
+          "status": "route-metadata-only",
+          "target": "BWPersonality.EnterOfflineWorld",
+          "witness": true
+        },
+        {
+          "actual": "BigWorld.createSpace",
+          "evidence_needed": "Fresh local space, approved mapped geometry and load completion.",
+          "id": "spawn.space",
+          "offset": 45,
+          "record": "BWPersonality.pyc@3bcb",
+          "relation": "script-site",
+          "status": "route-metadata-only",
+          "target": "BigWorld.createSpace",
+          "witness": true
+        },
+        {
+          "actual": "BigWorld.createEntity",
+          "evidence_needed": "Correct typed Avatar in this fresh space; preview entity or placeholder is insufficient.",
+          "id": "spawn.avatar",
+          "offset": 357,
+          "record": "BWPersonality.pyc@3bcb",
+          "relation": "script-site",
+          "status": "route-metadata-only",
+          "target": "BigWorld.createEntity",
+          "witness": true
+        },
+        {
+          "actual": "BigWorld.player",
+          "evidence_needed": "Designation of that same entity as the player, not a lookup or a distinct viewer.",
+          "id": "spawn.player",
+          "offset": 400,
+          "record": "BWPersonality.pyc@3bcb",
+          "relation": "script-site",
+          "status": "route-metadata-only",
+          "target": "BigWorld.player",
+          "witness": true
+        },
+        {
+          "actual": "BigWorld.controlEntity",
+          "evidence_needed": "Explicit control of that same player; avoid conflating creation and ownership.",
+          "id": "spawn.control",
+          "offset": 422,
+          "record": "BWPersonality.pyc@3bcb",
+          "relation": "script-site",
+          "status": "route-metadata-only",
+          "target": "BigWorld.controlEntity",
+          "witness": true
+        },
+        {
+          "actual": "BigWorld.player().enterWorld",
+          "evidence_needed": "Resolve specialization, correct receiver and single lifecycle delivery; a named lookup is not a class proof.",
+          "id": "spawn.lifecycle",
+          "offset": 937,
+          "record": "BWPersonality.pyc@3bcb",
+          "relation": "script-indirect",
+          "status": "route-metadata-only",
+          "target": "BigWorld.player().enterWorld",
+          "witness": true
+        },
+        {
+          "actual": "BigWorld.callback",
+          "evidence_needed": "Progress reached threshold with WorldMode as next and transition delivered; initial Loading has no next mode.",
+          "id": "world.transition",
+          "offset": 59,
+          "record": "Bitcasters/mode/Loading.pyc@3bf",
+          "relation": "script-callback",
+          "status": "route-metadata-only",
+          "target": "BigWorld.callback",
+          "witness": true
+        },
+        {
+          "actual": "BigWorld.player().base.checkGold",
+          "evidence_needed": "Resolve required local behavior without fictional mailbox success, RPC or server contact.",
+          "id": "world.mailbox",
+          "offset": 427,
+          "record": "Bitcasters/mode/WorldMode.pyc@1519",
+          "relation": "script-indirect",
+          "status": "route-metadata-only",
+          "target": "BigWorld.player().base.checkGold",
+          "witness": true
+        },
+        {
+          "actual": "player.ph.setDirection",
+          "evidence_needed": "Usable HUD plus controlled movement in one space; a direction setter, two spawn positions or a teleport do not prove motion.",
+          "id": "world.motion",
+          "offset": 194,
+          "record": "Bitcasters/layers/PlayerStatus.pyc@1156",
+          "relation": "script-site",
+          "status": "route-metadata-only",
+          "target": "player.ph.setDirection",
+          "witness": true
+        }
+      ],
+      "indirect_resolution_unproved": [
+        "spawn.lifecycle",
+        "world.mailbox"
+      ],
+      "missed_edges": [],
+      "requires_phase": "menu",
+      "runtime_status": "NOT_OBSERVED",
+      "score": {
+        "expected_witnesses": 9,
+        "local_service_instead_of_direct": 0,
+        "matched": 9,
+        "represented_direct": 0,
+        "required_direct": 0,
+        "unmeasured": 0
+      },
+      "selected_native_stops": null,
+      "unmeasured_native_witnesses": []
+    }
+  },
+  "mode": "paired-sites",
+  "observations": 0,
+  "reference_direct_repairs": {
+    "edges": [
+      {
+        "actual_target": "0x46a2c0",
+        "direct_lowered": true,
+        "expected_target": "0x46a2c0",
+        "kind": "call",
+        "owner": "0x46a5e0",
+        "reason": "",
+        "site": "0x46a5e9",
+        "source_owned": true,
+        "status": "represented-direct-edge",
+        "target_owned_entry": true,
+        "witness": true
+      },
+      {
+        "actual_target": "0x6048e0",
+        "direct_lowered": true,
+        "expected_target": "0x6048e0",
+        "kind": "call",
+        "owner": "0x5f1250",
+        "reason": "",
+        "site": "0x5f16a8",
+        "source_owned": true,
+        "status": "represented-direct-edge",
+        "target_owned_entry": true,
+        "witness": true
+      },
+      {
+        "actual_target": "0x64e950",
+        "direct_lowered": true,
+        "expected_target": "0x64e950",
+        "kind": "call",
+        "owner": "0x64eaf0",
+        "reason": "",
+        "site": "0x64eaf9",
+        "source_owned": true,
+        "status": "represented-direct-edge",
+        "target_owned_entry": true,
+        "witness": true
+      },
+      {
+        "actual_target": "0x6955fe",
+        "direct_lowered": true,
+        "expected_target": "0x6955fe",
+        "kind": "call",
+        "owner": "0x694ec8",
+        "reason": "",
+        "site": "0x694f71",
+        "source_owned": true,
+        "status": "represented-direct-edge",
+        "target_owned_entry": true,
+        "witness": true
+      },
+      {
+        "actual_target": "0x695763",
+        "direct_lowered": true,
+        "expected_target": "0x695763",
+        "kind": "call",
+        "owner": "0x694ec8",
+        "reason": "",
+        "site": "0x694f76",
+        "source_owned": true,
+        "status": "represented-direct-edge",
+        "target_owned_entry": true,
+        "witness": true
+      },
+      {
+        "actual_target": "0x69573a",
+        "direct_lowered": true,
+        "expected_target": "0x69573a",
+        "kind": "call",
+        "owner": "0x694ec8",
+        "reason": "",
+        "site": "0x694f90",
+        "source_owned": true,
+        "status": "represented-direct-edge",
+        "target_owned_entry": true,
+        "witness": true
+      },
+      {
+        "actual_target": "0x6d9bd0",
+        "direct_lowered": true,
+        "expected_target": "0x6d9bd0",
+        "kind": "call",
+        "owner": "0x6d9c90",
+        "reason": "",
+        "site": "0x6d9c9c",
+        "source_owned": true,
+        "status": "represented-direct-edge",
+        "target_owned_entry": true,
+        "witness": true
+      },
+      {
+        "actual_target": "0x6d9a30",
+        "direct_lowered": true,
+        "expected_target": "0x6d9a30",
+        "kind": "call",
+        "owner": "0x6d9c90",
+        "reason": "",
+        "site": "0x6d9ce1",
+        "source_owned": true,
+        "status": "represented-direct-edge",
+        "target_owned_entry": true,
+        "witness": true
+      },
+      {
+        "actual_target": "0x6e08e0",
+        "direct_lowered": true,
+        "expected_target": "0x6e08e0",
+        "kind": "call",
+        "owner": "0x6e0800",
+        "reason": "",
+        "site": "0x6e081e",
+        "source_owned": true,
+        "status": "represented-direct-edge",
+        "target_owned_entry": true,
+        "witness": true
+      },
+      {
+        "actual_target": "0x6f0860",
+        "direct_lowered": true,
+        "expected_target": "0x6f0860",
+        "kind": "call",
+        "owner": "0x6f07f0",
+        "reason": "",
+        "site": "0x6f080e",
+        "source_owned": true,
+        "status": "represented-direct-edge",
+        "target_owned_entry": true,
+        "witness": true
+      },
+      {
+        "actual_target": "0x6fd990",
+        "direct_lowered": true,
+        "expected_target": "0x6fd990",
+        "kind": "call",
+        "owner": "0x6fdee0",
+        "reason": "",
+        "site": "0x6fdeeb",
+        "source_owned": true,
+        "status": "represented-direct-edge",
+        "target_owned_entry": true,
+        "witness": true
+      },
+      {
+        "actual_target": "0x700990",
+        "direct_lowered": true,
+        "expected_target": "0x700990",
+        "kind": "call",
+        "owner": "0x700900",
+        "reason": "",
+        "site": "0x70091e",
+        "source_owned": true,
+        "status": "represented-direct-edge",
+        "target_owned_entry": true,
+        "witness": true
+      },
+      {
+        "actual_target": "0x70dde0",
+        "direct_lowered": true,
+        "expected_target": "0x70dde0",
+        "kind": "call",
+        "owner": "0x70dec0",
+        "reason": "",
+        "site": "0x70dedd",
+        "source_owned": true,
+        "status": "represented-direct-edge",
+        "target_owned_entry": true,
+        "witness": true
+      },
+      {
+        "actual_target": "0x703ef0",
+        "direct_lowered": true,
+        "expected_target": "0x703ef0",
+        "kind": "call",
+        "owner": "0x70e660",
+        "reason": "",
+        "site": "0x70e6bd",
+        "source_owned": true,
+        "status": "represented-direct-edge",
+        "target_owned_entry": true,
+        "witness": true
+      },
+      {
+        "actual_target": "0x717310",
+        "direct_lowered": true,
+        "expected_target": "0x717310",
+        "kind": "call",
+        "owner": "0x717620",
+        "reason": "",
+        "site": "0x717640",
+        "source_owned": true,
+        "status": "represented-direct-edge",
+        "target_owned_entry": true,
+        "witness": true
+      },
+      {
+        "actual_target": "0x723da0",
+        "direct_lowered": true,
+        "expected_target": "0x723da0",
+        "kind": "call",
+        "owner": "0x723f80",
+        "reason": "",
+        "site": "0x723f92",
+        "source_owned": true,
+        "status": "represented-direct-edge",
+        "target_owned_entry": true,
+        "witness": true
+      },
+      {
+        "actual_target": "0x7240a0",
+        "direct_lowered": true,
+        "expected_target": "0x7240a0",
+        "kind": "call",
+        "owner": "0x724120",
+        "reason": "",
+        "site": "0x724130",
+        "source_owned": true,
+        "status": "represented-direct-edge",
+        "target_owned_entry": true,
+        "witness": true
+      },
+      {
+        "actual_target": "0x724af0",
+        "direct_lowered": true,
+        "expected_target": "0x724af0",
+        "kind": "call",
+        "owner": "0x724e20",
+        "reason": "",
+        "site": "0x724e46",
+        "source_owned": true,
+        "status": "represented-direct-edge",
+        "target_owned_entry": true,
+        "witness": true
+      },
+      {
+        "actual_target": "0x719830",
+        "direct_lowered": true,
+        "expected_target": "0x719830",
+        "kind": "call",
+        "owner": "0x730260",
+        "reason": "",
+        "site": "0x7302c6",
+        "source_owned": true,
+        "status": "represented-direct-edge",
+        "target_owned_entry": true,
+        "witness": true
+      },
+      {
+        "actual_target": "0x74f510",
+        "direct_lowered": true,
+        "expected_target": "0x74f510",
+        "kind": "call",
+        "owner": "0x78da50",
+        "reason": "",
+        "site": "0x78da6d",
+        "source_owned": true,
+        "status": "represented-direct-edge",
+        "target_owned_entry": true,
+        "witness": true
+      },
+      {
+        "actual_target": "0x816600",
+        "direct_lowered": true,
+        "expected_target": "0x816600",
+        "kind": "call",
+        "owner": "0x816b00",
+        "reason": "",
+        "site": "0x816b0b",
+        "source_owned": true,
+        "status": "represented-direct-edge",
+        "target_owned_entry": true,
+        "witness": true
+      },
+      {
+        "actual_target": "0x47ea40",
+        "direct_lowered": true,
+        "expected_target": "0x47ea40",
+        "kind": "call",
+        "owner": "0x89e020",
+        "reason": "",
+        "site": "0x89e034",
+        "source_owned": true,
+        "status": "represented-direct-edge",
+        "target_owned_entry": true,
+        "witness": true
+      },
+      {
+        "actual_target": "0x6958d6",
+        "direct_lowered": false,
+        "expected_target": "0x6958d6",
+        "kind": "service",
+        "owner": "0x69573a",
+        "reason": "",
+        "site": "0x695748",
+        "source_owned": true,
+        "status": "not-lowered-to-owned-nonthunk-entry",
+        "target_owned_entry": true,
+        "witness": true
+      },
+      {
+        "actual_target": "0x6958d0",
+        "direct_lowered": false,
+        "expected_target": "0x6958d0",
+        "kind": "stop",
+        "owner": "0x69573a",
+        "reason": "import-noreturn:MSVCR80.dll!_invoke_watson",
+        "site": "0x695759",
+        "source_owned": true,
+        "status": "emitted-stop",
+        "target_owned_entry": true,
+        "witness": true
+      },
+      {
+        "actual_target": "0x723c30",
+        "direct_lowered": true,
+        "expected_target": "0x723c30",
+        "kind": "call",
+        "owner": "0x723da0",
+        "reason": "",
+        "site": "0x723dd9",
+        "source_owned": true,
+        "status": "represented-direct-edge",
+        "target_owned_entry": true,
+        "witness": true
+      }
+    ],
+    "local_service_instead_of_direct": 0,
+    "represented": 23,
+    "source_in_declared_owner": 25,
+    "target_entries": 25,
+    "total": 25
+  },
+  "schema": "sho.static-phase-score/1",
+  "score_definition": "Independent reference-witness and represented direct-edge counts, not an execution percentage.",
+  "site_rows": 1422697,
+  "structural_frontiers": {
+    "app": {
+      "conditional_data_fallthroughs": [],
+      "conditional_service_fallthroughs": [
+        "0x62317e",
+        "0x623193"
+      ],
+      "cuts": {},
+      "frontier": [
+        {
+          "category": "emitted_stop",
+          "cause": "import-value:MSVCR80.dll!strchr",
+          "destination": null,
+          "distance": 53,
+          "emitted_kind": "stop",
+          "emitted_reason": "import-value:MSVCR80.dll!strchr",
+          "owner": "0x623e00",
+          "site": "0x623e3e"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+          "destination": null,
+          "distance": 127,
+          "emitted_kind": "stop",
+          "emitted_reason": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+          "owner": "0x621490",
+          "site": "0x6214bc"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "instruction:DIV",
+          "destination": null,
+          "distance": 145,
+          "emitted_kind": "stop",
+          "emitted_reason": "instruction:DIV",
+          "owner": "0x7b2480",
+          "site": "0x7b24a6"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "call-thunk",
+          "destination": null,
+          "distance": 146,
+          "emitted_kind": "stop",
+          "emitted_reason": "call-thunk",
+          "owner": "0x7b2480",
+          "site": "0x7b2495"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "import-value:MSVCR80.dll!_decode_pointer",
+          "destination": null,
+          "distance": 147,
+          "emitted_kind": "stop",
+          "emitted_reason": "import-value:MSVCR80.dll!_decode_pointer",
+          "owner": "0x694bed",
+          "site": "0x694bff"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "import:MSVCR80.dll!memmove_s",
+          "destination": null,
+          "distance": 150,
+          "emitted_kind": "stop",
+          "emitted_reason": "import:MSVCR80.dll!memmove_s",
+          "owner": "0x7b2800",
+          "site": "0x7b2822"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "import:MSVCR80.dll!memmove_s",
+          "destination": null,
+          "distance": 169,
+          "emitted_kind": "stop",
+          "emitted_reason": "import:MSVCR80.dll!memmove_s",
+          "owner": "0x50aaa0",
+          "site": "0x50aac3"
+        }
+      ],
+      "root_return_shapes": 0,
+      "states": 461
+    },
+    "c_first": {
+      "conditional_data_fallthroughs": [],
+      "conditional_service_fallthroughs": [
+        "0x694f2f"
+      ],
+      "cuts": {},
+      "frontier": [
+        {
+          "category": "emitted_stop",
+          "cause": "import:MSVCR80.dll!_encode_pointer",
+          "destination": null,
+          "distance": 8,
+          "emitted_kind": "stop",
+          "emitted_reason": "import:MSVCR80.dll!_encode_pointer",
+          "owner": "0x694ec8",
+          "site": "0x694f37"
+        }
+      ],
+      "root_return_shapes": 0,
+      "states": 28
+    },
+    "c_second": {
+      "conditional_data_fallthroughs": [],
+      "conditional_service_fallthroughs": [],
+      "cuts": {},
+      "frontier": [],
+      "root_return_shapes": 1,
+      "states": 91
+    },
+    "finale": {
+      "conditional_data_fallthroughs": [],
+      "conditional_service_fallthroughs": [],
+      "cuts": {},
+      "frontier": [
+        {
+          "category": "emitted_stop",
+          "cause": "instruction:ADD.LOCK",
+          "destination": null,
+          "distance": 39,
+          "emitted_kind": "stop",
+          "emitted_reason": "instruction:ADD.LOCK",
+          "owner": "0x401ad0",
+          "site": "0x401ad0"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+          "destination": null,
+          "distance": 46,
+          "emitted_kind": "stop",
+          "emitted_reason": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+          "owner": "0x42c040",
+          "site": "0x42c0a9"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "import-value:MSVCR80.dll!_decode_pointer",
+          "destination": null,
+          "distance": 57,
+          "emitted_kind": "stop",
+          "emitted_reason": "import-value:MSVCR80.dll!_decode_pointer",
+          "owner": "0x694bed",
+          "site": "0x694bff"
+        }
+      ],
+      "root_return_shapes": 0,
+      "states": 81
+    },
+    "pe_entry": {
+      "conditional_data_fallthroughs": [
+        "0x694de2"
+      ],
+      "conditional_service_fallthroughs": [
+        "0x4010c3",
+        "0x401247",
+        "0x694d01",
+        "0x694d27",
+        "0x694db8",
+        "0x694e51",
+        "0x69579b",
+        "0x6957a7",
+        "0x6957af",
+        "0x6957b7",
+        "0x6957c3"
+      ],
+      "cuts": {},
+      "frontier": [
+        {
+          "category": "emitted_stop",
+          "cause": "import:KERNEL32.dll!Sleep",
+          "destination": null,
+          "distance": 67,
+          "emitted_kind": "stop",
+          "emitted_reason": "import:KERNEL32.dll!Sleep",
+          "owner": "0x694ce9",
+          "site": "0x694d41"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "call-thunk",
+          "destination": null,
+          "distance": 70,
+          "emitted_kind": "stop",
+          "emitted_reason": "call-thunk",
+          "owner": "0x694ce9",
+          "site": "0x694d57"
+        },
+        {
+          "category": "callback_activation_unknown",
+          "cause": "callback effects and return not proved",
+          "destination": null,
+          "distance": 75,
+          "emitted_kind": "initializer",
+          "emitted_reason": "",
+          "owner": "0x694ce9",
+          "site": "0x694d78"
+        },
+        {
+          "category": "callback_activation_unknown",
+          "cause": "unsupported:crt.constructor_dispatch",
+          "destination": null,
+          "distance": 78,
+          "emitted_kind": "stop",
+          "emitted_reason": "offline:crt.constructor_dispatch",
+          "owner": "0x694ce9",
+          "site": "0x694da1"
+        },
+        {
+          "category": "indirect_target_unknown",
+          "cause": "not-near-direct-call",
+          "destination": null,
+          "distance": 139,
+          "emitted_kind": "stop",
+          "emitted_reason": "not-near-direct-call",
+          "owner": "0x694ce9",
+          "site": "0x694ddc"
+        },
+        {
+          "category": "opaque_transfer",
+          "cause": "bind:MOV",
+          "destination": null,
+          "distance": 149,
+          "emitted_kind": "bind",
+          "emitted_reason": "",
+          "owner": "0x401080",
+          "site": "0x40111e"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+          "destination": null,
+          "distance": 174,
+          "emitted_kind": "stop",
+          "emitted_reason": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+          "owner": "0x4046d0",
+          "site": "0x40485d"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+          "destination": null,
+          "distance": 180,
+          "emitted_kind": "stop",
+          "emitted_reason": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+          "owner": "0x4046d0",
+          "site": "0x404760"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "import:USER32.dll!LoadCursorA",
+          "destination": null,
+          "distance": 182,
+          "emitted_kind": "stop",
+          "emitted_reason": "import:USER32.dll!LoadCursorA",
+          "owner": "0x4014b0",
+          "site": "0x4014fb"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "register-class",
+          "destination": null,
+          "distance": 183,
+          "emitted_kind": "stop",
+          "emitted_reason": "register-class",
+          "owner": "0x695465",
+          "site": "0x695491"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "import:MSVCR80.dll!exit",
+          "destination": null,
+          "distance": 193,
+          "emitted_kind": "stop",
+          "emitted_reason": "import:MSVCR80.dll!exit",
+          "owner": "0x694ce9",
+          "site": "0x694e38"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "import:MSVCR80.dll!_cexit",
+          "destination": null,
+          "distance": 194,
+          "emitted_kind": "stop",
+          "emitted_reason": "import:MSVCR80.dll!_cexit",
+          "owner": "0x694ce9",
+          "site": "0x694e9b"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+          "destination": null,
+          "distance": 199,
+          "emitted_kind": "stop",
+          "emitted_reason": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+          "owner": "0x4046d0",
+          "site": "0x4047ff"
+        }
+      ],
+      "root_return_shapes": 1,
+      "states": 502
+    },
+    "update": {
+      "conditional_data_fallthroughs": [],
+      "conditional_service_fallthroughs": [
+        "0x41f14f",
+        "0x621386"
+      ],
+      "cuts": {},
+      "frontier": [
+        {
+          "category": "emitted_stop",
+          "cause": "instruction:FMUL",
+          "destination": null,
+          "distance": 53,
+          "emitted_kind": "stop",
+          "emitted_reason": "instruction:FMUL",
+          "owner": "0x621380",
+          "site": "0x621393"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+          "destination": null,
+          "distance": 60,
+          "emitted_kind": "stop",
+          "emitted_reason": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+          "owner": "0x42acf0",
+          "site": "0x42ad2e"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "import:KERNEL32.dll!GetCurrentThread",
+          "destination": null,
+          "distance": 61,
+          "emitted_kind": "stop",
+          "emitted_reason": "import:KERNEL32.dll!GetCurrentThread",
+          "owner": "0x626a30",
+          "site": "0x626a39"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "instruction:FADDP",
+          "destination": null,
+          "distance": 65,
+          "emitted_kind": "stop",
+          "emitted_reason": "instruction:FADDP",
+          "owner": "0x626b50",
+          "site": "0x626bb5"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "import-value:MSVCR80.dll!fprintf",
+          "destination": null,
+          "distance": 66,
+          "emitted_kind": "stop",
+          "emitted_reason": "import-value:MSVCR80.dll!fprintf",
+          "owner": "0x620fc0",
+          "site": "0x620fe1"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "instruction:FADDP",
+          "destination": null,
+          "distance": 70,
+          "emitted_kind": "stop",
+          "emitted_reason": "instruction:FADDP",
+          "owner": "0x621250",
+          "site": "0x6212ca"
+        }
+      ],
+      "root_return_shapes": 0,
+      "states": 184
+    },
+    "winmain": {
+      "conditional_data_fallthroughs": [],
+      "conditional_service_fallthroughs": [
+        "0x4010c3",
+        "0x401247"
+      ],
+      "cuts": {},
+      "frontier": [
+        {
+          "category": "opaque_transfer",
+          "cause": "bind:MOV",
+          "destination": null,
+          "distance": 49,
+          "emitted_kind": "bind",
+          "emitted_reason": "",
+          "owner": "0x401080",
+          "site": "0x40111e"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+          "destination": null,
+          "distance": 74,
+          "emitted_kind": "stop",
+          "emitted_reason": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+          "owner": "0x4046d0",
+          "site": "0x40485d"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+          "destination": null,
+          "distance": 80,
+          "emitted_kind": "stop",
+          "emitted_reason": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+          "owner": "0x4046d0",
+          "site": "0x404760"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "import:USER32.dll!LoadCursorA",
+          "destination": null,
+          "distance": 82,
+          "emitted_kind": "stop",
+          "emitted_reason": "import:USER32.dll!LoadCursorA",
+          "owner": "0x4014b0",
+          "site": "0x4014fb"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "register-class",
+          "destination": null,
+          "distance": 83,
+          "emitted_kind": "stop",
+          "emitted_reason": "register-class",
+          "owner": "0x695465",
+          "site": "0x695491"
+        },
+        {
+          "category": "emitted_stop",
+          "cause": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+          "destination": null,
+          "distance": 99,
+          "emitted_kind": "stop",
+          "emitted_reason": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+          "owner": "0x4046d0",
+          "site": "0x4047ff"
+        }
+      ],
+      "root_return_shapes": 1,
+      "states": 189
+    }
+  }
+}

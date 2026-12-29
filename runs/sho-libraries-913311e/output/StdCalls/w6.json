@@ -1,0 +1,2866 @@
+{
+  "scope": "static-review-only: no service, execution, permission, or path feasibility",
+  "pins": {
+    "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "runs/sho-init-913311e/export/functions.tsv": "d60d2f5078df36870fa1a2d9294481a1f49fd261d4bc41744ba7a2001b9c81b3",
+    "runs/sho-init-913311e/generated/sites.tsv": "be33506f6d394e3ffdaecf958d3ffe174bc66e99c4ae833b3432c3c345191c20",
+    "runs/sho-init-913311e/checks/startup.json": "5edda2562e2d95b6ba204f3ef331129fd85e5a2303cfc13c3717dd091aef4a0c"
+  },
+  "slot_identity_only": {
+    "0x8a4334": {
+      "name": "MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+      "id": "ctor_z"
+    },
+    "0x8a4338": {
+      "name": "MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ",
+      "id": "dtor"
+    },
+    "0x8a433c": {
+      "name": "MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z",
+      "id": "ctor_copy"
+    },
+    "0x8a4344": {
+      "name": "MSVCP80.dll!?length@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ",
+      "id": "length"
+    },
+    "0x8a4354": {
+      "name": "MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ",
+      "id": "c_str"
+    },
+    "0x8a4358": {
+      "name": "MSVCP80.dll!??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z",
+      "id": "assign_ref"
+    },
+    "0x8a435c": {
+      "name": "MSVCP80.dll!?size@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ",
+      "id": "size"
+    },
+    "0x8a43b0": {
+      "name": "MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ",
+      "id": "ctor_empty"
+    },
+    "0x8a43b4": {
+      "name": "MSVCP80.dll!??$?8DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z",
+      "id": "eq_z"
+    },
+    "0x8a43b8": {
+      "name": "MSVCP80.dll!??Y?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PBD@Z",
+      "id": "plus_eq_z"
+    },
+    "0x8a43d4": {
+      "name": "MSVCP80.dll!??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z",
+      "id": "plus_z"
+    },
+    "0x8a43e0": {
+      "name": "MSVCP80.dll!??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PBD@Z",
+      "id": "assign_z"
+    },
+    "0x8a43e4": {
+      "name": "MSVCP80.dll!??$?9DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z",
+      "id": "ne_z"
+    },
+    "0x8a43e8": {
+      "name": "MSVCP80.dll!??$?9DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@0@Z",
+      "id": "ne_ref"
+    },
+    "0x8a4434": {
+      "name": "MSVCP80.dll!??$?8DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@0@Z",
+      "id": "eq_ref"
+    },
+    "0x8a4668": {
+      "name": "MSVCR80.dll!_putenv",
+      "id": "_putenv"
+    },
+    "0x8a4688": {
+      "name": "MSVCR80.dll!getenv",
+      "id": "getenv"
+    },
+    "0x8a46bc": {
+      "name": "MSVCR80.dll!strtok",
+      "id": "strtok"
+    }
+  },
+  "winmain_bounded_inputs": [
+    {
+      "rank": 3,
+      "steps": 74,
+      "pc": "0x40485d",
+      "owner": "0x4046d0",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x404863",
+      "input_only": {
+        "form": "outgoing-spilled",
+        "literal": "0x8a698f",
+        "length": 0,
+        "this_from_precall_esp": 4
+      },
+      "closed": false,
+      "pending_resumes": [
+        "0x4014e7",
+        "0x401267"
+      ]
+    },
+    {
+      "rank": 4,
+      "steps": 80,
+      "pc": "0x404760",
+      "owner": "0x4046d0",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x404766",
+      "input_only": {
+        "form": "esp-relative",
+        "literal": "0x8a698f",
+        "length": 0,
+        "this_from_precall_esp": 28
+      },
+      "closed": false,
+      "pending_resumes": [
+        "0x4014e7",
+        "0x401267"
+      ]
+    },
+    {
+      "rank": 6,
+      "steps": 99,
+      "pc": "0x4047ff",
+      "owner": "0x4046d0",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x404805",
+      "input_only": {
+        "form": "esp-relative",
+        "literal": "0x8a6cc0",
+        "length": 4,
+        "this_from_precall_esp": 84
+      },
+      "closed": false,
+      "pending_resumes": [
+        "0x4014e7",
+        "0x401267"
+      ]
+    }
+  ],
+  "winmain_closed_count": 0,
+  "all_closed_count": 0,
+  "closed": [],
+  "ranked_closed_uses": [],
+  "ctor_eax_reference_evidence_not_admitted": [
+    {
+      "ctor": "0x52f588",
+      "push_eax": "0x52f58f",
+      "consumer": "0x52f5a3",
+      "id": "plus_z",
+      "caller_cleanup": 12
+    },
+    {
+      "ctor": "0x52fe9f",
+      "push_eax": "0x52fea6",
+      "consumer": "0x52feba",
+      "id": "plus_z",
+      "caller_cleanup": 12
+    },
+    {
+      "ctor": "0x5a81e8",
+      "push_eax": "0x5a81ef",
+      "consumer": "0x5a81f5",
+      "id": "eq_ref",
+      "caller_cleanup": 8
+    }
+  ],
+  "ranked_input_setups_only": [
+    {
+      "count": 2418,
+      "name": "esp-relative"
+    },
+    {
+      "count": 10,
+      "name": "outgoing-spilled"
+    }
+  ],
+  "ranked_input_lengths_only": [
+    {
+      "count": 521,
+      "name": "18"
+    },
+    {
+      "count": 217,
+      "name": "16"
+    },
+    {
+      "count": 159,
+      "name": "0"
+    },
+    {
+      "count": 135,
+      "name": "19"
+    },
+    {
+      "count": 133,
+      "name": "5"
+    },
+    {
+      "count": 123,
+      "name": "27"
+    },
+    {
+      "count": 114,
+      "name": "7"
+    },
+    {
+      "count": 110,
+      "name": "6"
+    },
+    {
+      "count": 106,
+      "name": "9"
+    },
+    {
+      "count": 99,
+      "name": "10"
+    },
+    {
+      "count": 88,
+      "name": "11"
+    },
+    {
+      "count": 88,
+      "name": "4"
+    },
+    {
+      "count": 88,
+      "name": "8"
+    },
+    {
+      "count": 58,
+      "name": "12"
+    },
+    {
+      "count": 55,
+      "name": "14"
+    },
+    {
+      "count": 54,
+      "name": "3"
+    },
+    {
+      "count": 51,
+      "name": "1"
+    },
+    {
+      "count": 48,
+      "name": "13"
+    },
+    {
+      "count": 43,
+      "name": "15"
+    },
+    {
+      "count": 34,
+      "name": "2"
+    },
+    {
+      "count": 28,
+      "name": "17"
+    },
+    {
+      "count": 14,
+      "name": "20"
+    },
+    {
+      "count": 11,
+      "name": "21"
+    },
+    {
+      "count": 9,
+      "name": "23"
+    },
+    {
+      "count": 8,
+      "name": "22"
+    },
+    {
+      "count": 7,
+      "name": "24"
+    },
+    {
+      "count": 5,
+      "name": "28"
+    },
+    {
+      "count": 4,
+      "name": "26"
+    },
+    {
+      "count": 3,
+      "name": "29"
+    },
+    {
+      "count": 3,
+      "name": "35"
+    },
+    {
+      "count": 2,
+      "name": "25"
+    },
+    {
+      "count": 2,
+      "name": "30"
+    },
+    {
+      "count": 2,
+      "name": "55"
+    },
+    {
+      "count": 2,
+      "name": "57"
+    },
+    {
+      "count": 1,
+      "name": "31"
+    },
+    {
+      "count": 1,
+      "name": "34"
+    },
+    {
+      "count": 1,
+      "name": "36"
+    },
+    {
+      "count": 1,
+      "name": "37"
+    }
+  ],
+  "rejected_input_setups": {
+    "no-esp-relative-this": 1842,
+    "no-immediate-push": 499,
+    "incoming-edge": 14,
+    "stack-adjust": 9
+  },
+  "first_non_native_after_bounded_input_only": {
+    "call": 2190,
+    "stop:ctor_z": 60,
+    "stop:plus_eq_z": 1,
+    "branch": 49,
+    "stop:not-near-direct-call": 60,
+    "stop:plus_z": 6,
+    "stop:instruction": 33,
+    "stop:offline": 1,
+    "stop:import": 7,
+    "stop:import-value": 1,
+    "stop:assign_ref": 5,
+    "stop:call-thunk": 1,
+    "stop:ctor_copy": 14
+  },
+  "verified_identity_only": {
+    "length": 169,
+    "ctor_copy": 586,
+    "ctor_z": 4792,
+    "c_str": 789,
+    "size": 69,
+    "assign_ref": 340,
+    "dtor": 5765,
+    "ctor_empty": 363,
+    "plus_eq_z": 104,
+    "eq_z": 39,
+    "getenv": 9,
+    "ne_z": 32,
+    "assign_z": 63,
+    "plus_z": 76,
+    "ne_ref": 5,
+    "_putenv": 2,
+    "eq_ref": 34
+  },
+  "rejected_identity": {
+    "ctor_copy:unproved-iat-call-or-resume": 22,
+    "ctor_empty:unproved-iat-call-or-resume": 3,
+    "ctor_z:unproved-iat-call-or-resume": 10,
+    "assign_ref:unproved-iat-call-or-resume": 2,
+    "c_str:unproved-iat-call-or-resume": 12,
+    "assign_z:unproved-iat-call-or-resume": 1,
+    "plus_eq_z:unproved-iat-call-or-resume": 1,
+    "length:unproved-iat-call-or-resume": 3,
+    "dtor:unproved-iat-call-or-resume": 7,
+    "getenv:unproved-iat-call-or-resume": 1
+  },
+  "direct_and_boundary_evidence": [
+    {
+      "pc": "0x401262",
+      "owner": "0x401080",
+      "bytes": "e869340000",
+      "target": "0x4046d0",
+      "resume": "0x401267"
+    },
+    {
+      "pc": "0x4014e2",
+      "owner": "0x4014b0",
+      "bytes": "e899fbffff",
+      "target": "0x401080",
+      "resume": "0x4014e7"
+    },
+    {
+      "pc": "0x4017de",
+      "owner": "0x4017c0",
+      "bytes": "ff1548438a00",
+      "not_admitted": "import:MSVCP80.dll!?find_last_of@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDI@Z"
+    },
+    {
+      "pc": "0x4017fc",
+      "owner": "0x4017c0",
+      "bytes": "ff1540438a00",
+      "not_admitted": "import:MSVCP80.dll!?substr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV12@II@Z"
+    },
+    {
+      "pc": "0x401807",
+      "owner": "0x4017c0",
+      "bytes": "c3",
+      "ret_pop": 0
+    },
+    {
+      "pc": "0x40180f",
+      "owner": "0x4017c0",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x401815"
+    },
+    {
+      "pc": "0x40181a",
+      "owner": "0x4017c0",
+      "bytes": "c3",
+      "ret_pop": 0
+    },
+    {
+      "pc": "0x401c7a",
+      "owner": "0x401c70",
+      "bytes": "e8412c0000",
+      "target": "0x4048c0",
+      "resume": "0x401c7f"
+    },
+    {
+      "pc": "0x401cad",
+      "owner": "0x401c70",
+      "bytes": "e80e2c0000",
+      "target": "0x4048c0",
+      "resume": "0x401cb2"
+    },
+    {
+      "pc": "0x401cde",
+      "owner": "0x401c70",
+      "bytes": "e8dd2b0000",
+      "target": "0x4048c0",
+      "resume": "0x401ce3"
+    },
+    {
+      "pc": "0x401cfe",
+      "owner": "0x401c70",
+      "bytes": "ff153c438a00",
+      "identity": "ctor_copy",
+      "resume": "0x401d04"
+    },
+    {
+      "pc": "0x401d08",
+      "owner": "0x401c70",
+      "bytes": "c3",
+      "ret_pop": 0
+    },
+    {
+      "pc": "0x401d14",
+      "owner": "0x401c70",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x401d1a"
+    },
+    {
+      "pc": "0x401d1e",
+      "owner": "0x401c70",
+      "bytes": "c3",
+      "ret_pop": 0
+    },
+    {
+      "pc": "0x402401",
+      "owner": "0x4023a0",
+      "bytes": "e84ad82100",
+      "target": "0x61fc50",
+      "resume": "0x402406"
+    },
+    {
+      "pc": "0x402414",
+      "owner": "0x4023a0",
+      "bytes": "e8f7feffff",
+      "target": "0x402310",
+      "resume": "0x402419"
+    },
+    {
+      "pc": "0x40241b",
+      "owner": "0x4023a0",
+      "bytes": "e8b82b2900",
+      "not_admitted": "call-thunk"
+    },
+    {
+      "pc": "0x402434",
+      "owner": "0x4023a0",
+      "bytes": "e8d7710000",
+      "target": "0x409610",
+      "resume": "0x402439"
+    },
+    {
+      "pc": "0x402451",
+      "owner": "0x4023a0",
+      "bytes": "ff15b0438a00",
+      "identity": "ctor_empty",
+      "resume": "0x402457"
+    },
+    {
+      "pc": "0x40246f",
+      "owner": "0x4023a0",
+      "bytes": "e8fcf7ffff",
+      "target": "0x401c70",
+      "resume": "0x402474"
+    },
+    {
+      "pc": "0x402484",
+      "owner": "0x4023a0",
+      "bytes": "ff1558438a00",
+      "identity": "assign_ref",
+      "resume": "0x40248a"
+    },
+    {
+      "pc": "0x40249b",
+      "owner": "0x4023a0",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x4024a1"
+    },
+    {
+      "pc": "0x4024a8",
+      "owner": "0x4023a0",
+      "bytes": "ff1558438a00",
+      "identity": "assign_ref",
+      "resume": "0x4024ae"
+    },
+    {
+      "pc": "0x4024b7",
+      "owner": "0x4023a0",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x4024bd",
+      "input_only": {
+        "form": "esp-relative",
+        "literal": "0x8a698f",
+        "length": 0,
+        "this_from_precall_esp": 36
+      }
+    },
+    {
+      "pc": "0x4024ca",
+      "owner": "0x4023a0",
+      "bytes": "e8e16a0000",
+      "target": "0x408fb0",
+      "resume": "0x4024cf"
+    },
+    {
+      "pc": "0x4024e0",
+      "owner": "0x4023a0",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x4024e6"
+    },
+    {
+      "pc": "0x4024ff",
+      "owner": "0x4023a0",
+      "bytes": "ff153c438a00",
+      "identity": "ctor_copy",
+      "resume": "0x402505"
+    },
+    {
+      "pc": "0x402519",
+      "owner": "0x4023a0",
+      "bytes": "ff153c438a00",
+      "identity": "ctor_copy",
+      "resume": "0x40251f"
+    },
+    {
+      "pc": "0x402533",
+      "owner": "0x4023a0",
+      "bytes": "ff15c0438a00",
+      "not_admitted": "import:MSVCP80.dll!?rbegin@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$reverse_iterator@V?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@XZ"
+    },
+    {
+      "pc": "0x402555",
+      "owner": "0x4023a0",
+      "bytes": "ff15bc438a00",
+      "not_admitted": "import:MSVCP80.dll!?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD@Z"
+    },
+    {
+      "pc": "0x402567",
+      "owner": "0x4023a0",
+      "bytes": "ff15b8438a00",
+      "identity": "plus_eq_z",
+      "resume": "0x40256d"
+    },
+    {
+      "pc": "0x402579",
+      "owner": "0x4023a0",
+      "bytes": "ff15b8438a00",
+      "identity": "plus_eq_z",
+      "resume": "0x40257f"
+    },
+    {
+      "pc": "0x40258c",
+      "owner": "0x4023a0",
+      "bytes": "e82ff2ffff",
+      "target": "0x4017c0",
+      "resume": "0x402591"
+    },
+    {
+      "pc": "0x4025a4",
+      "owner": "0x4023a0",
+      "bytes": "ff15b4438a00",
+      "identity": "eq_z",
+      "resume": "0x4025aa"
+    },
+    {
+      "pc": "0x4025c2",
+      "owner": "0x4023a0",
+      "bytes": "ffd2",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x4025ea",
+      "owner": "0x4023a0",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x4025f0"
+    },
+    {
+      "pc": "0x4025fb",
+      "owner": "0x4023a0",
+      "bytes": "ff1554438a00",
+      "identity": "c_str",
+      "resume": "0x402601"
+    },
+    {
+      "pc": "0x402607",
+      "owner": "0x4023a0",
+      "bytes": "e874e61100",
+      "target": "0x520c80",
+      "resume": "0x40260c"
+    },
+    {
+      "pc": "0x40260e",
+      "owner": "0x4023a0",
+      "bytes": "e8c5292900",
+      "not_admitted": "call-thunk"
+    },
+    {
+      "pc": "0x402630",
+      "owner": "0x4023a0",
+      "bytes": "e8ebaf0000",
+      "target": "0x40d620",
+      "resume": "0x402635"
+    },
+    {
+      "pc": "0x402666",
+      "owner": "0x4023a0",
+      "bytes": "ffd2",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x402674",
+      "owner": "0x4023a0",
+      "bytes": "ff1554438a00",
+      "identity": "c_str",
+      "resume": "0x40267a"
+    },
+    {
+      "pc": "0x402680",
+      "owner": "0x4023a0",
+      "bytes": "e8fbe51100",
+      "target": "0x520c80",
+      "resume": "0x402685"
+    },
+    {
+      "pc": "0x402687",
+      "owner": "0x4023a0",
+      "bytes": "e84c292900",
+      "not_admitted": "call-thunk"
+    },
+    {
+      "pc": "0x4026a9",
+      "owner": "0x4023a0",
+      "bytes": "e872af0000",
+      "target": "0x40d620",
+      "resume": "0x4026ae"
+    },
+    {
+      "pc": "0x4026c8",
+      "owner": "0x4023a0",
+      "bytes": "ffd2",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x4026d8",
+      "owner": "0x4023a0",
+      "bytes": "ff15c0438a00",
+      "not_admitted": "import:MSVCP80.dll!?rbegin@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$reverse_iterator@V?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@XZ"
+    },
+    {
+      "pc": "0x4026f7",
+      "owner": "0x4023a0",
+      "bytes": "ff15bc438a00",
+      "not_admitted": "import:MSVCP80.dll!?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD@Z"
+    },
+    {
+      "pc": "0x402704",
+      "owner": "0x4023a0",
+      "bytes": "e8a7680000",
+      "target": "0x408fb0",
+      "resume": "0x402709"
+    },
+    {
+      "pc": "0x402710",
+      "owner": "0x4023a0",
+      "bytes": "e85b780000",
+      "target": "0x409f70",
+      "resume": "0x402715"
+    },
+    {
+      "pc": "0x40271b",
+      "owner": "0x4023a0",
+      "bytes": "e850f5ffff",
+      "target": "0x401c70",
+      "resume": "0x402720"
+    },
+    {
+      "pc": "0x402730",
+      "owner": "0x4023a0",
+      "bytes": "ff1558438a00",
+      "identity": "assign_ref",
+      "resume": "0x402736"
+    },
+    {
+      "pc": "0x402745",
+      "owner": "0x4023a0",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x40274b"
+    },
+    {
+      "pc": "0x40275a",
+      "owner": "0x4023a0",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x402760"
+    },
+    {
+      "pc": "0x40276f",
+      "owner": "0x4023a0",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x402775"
+    },
+    {
+      "pc": "0x40278f",
+      "owner": "0x4023a0",
+      "bytes": "ffd0",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x402796",
+      "owner": "0x4023a0",
+      "bytes": "ff1588468a00",
+      "identity": "getenv",
+      "resume": "0x40279c"
+    },
+    {
+      "pc": "0x4027a4",
+      "owner": "0x4023a0",
+      "bytes": "ff158c468a00",
+      "not_admitted": "import:MSVCR80.dll!atoi"
+    },
+    {
+      "pc": "0x4027b5",
+      "owner": "0x4023a0",
+      "bytes": "e886560000",
+      "target": "0x407e40",
+      "resume": "0x4027ba"
+    },
+    {
+      "pc": "0x4027bc",
+      "owner": "0x4023a0",
+      "bytes": "e85f460000",
+      "target": "0x406e20",
+      "resume": "0x4027c1"
+    },
+    {
+      "pc": "0x4027c1",
+      "owner": "0x4023a0",
+      "bytes": "e87a560000",
+      "target": "0x407e40",
+      "resume": "0x4027c6"
+    },
+    {
+      "pc": "0x4027c8",
+      "owner": "0x4023a0",
+      "bytes": "e8c3520000",
+      "target": "0x407a90",
+      "resume": "0x4027cd"
+    },
+    {
+      "pc": "0x4027cf",
+      "owner": "0x4023a0",
+      "bytes": "e804282900",
+      "not_admitted": "call-thunk"
+    },
+    {
+      "pc": "0x4027f2",
+      "owner": "0x4023a0",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x4027f8",
+      "input_only": {
+        "form": "esp-relative",
+        "literal": "0x8a698f",
+        "length": 0,
+        "this_from_precall_esp": 36
+      }
+    },
+    {
+      "pc": "0x402810",
+      "owner": "0x4023a0",
+      "bytes": "e80b5f0000",
+      "target": "0x408720",
+      "resume": "0x402815"
+    },
+    {
+      "pc": "0x402825",
+      "owner": "0x4023a0",
+      "bytes": "e8a6f2ffff",
+      "target": "0x401ad0",
+      "resume": "0x40282a"
+    },
+    {
+      "pc": "0x402845",
+      "owner": "0x4023a0",
+      "bytes": "e886f2ffff",
+      "target": "0x401ad0",
+      "resume": "0x40284a"
+    },
+    {
+      "pc": "0x402850",
+      "owner": "0x4023a0",
+      "bytes": "e88bf2ffff",
+      "target": "0x401ae0",
+      "resume": "0x402855"
+    },
+    {
+      "pc": "0x402862",
+      "owner": "0x4023a0",
+      "bytes": "ffd2",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x402872",
+      "owner": "0x4023a0",
+      "bytes": "e869f2ffff",
+      "target": "0x401ae0",
+      "resume": "0x402877"
+    },
+    {
+      "pc": "0x402884",
+      "owner": "0x4023a0",
+      "bytes": "ffd2",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x40289c",
+      "owner": "0x4023a0",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x4028a2"
+    },
+    {
+      "pc": "0x4028b1",
+      "owner": "0x4023a0",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x4028b7"
+    },
+    {
+      "pc": "0x4028d3",
+      "owner": "0x4023a0",
+      "bytes": "e8b6222900",
+      "target": "0x694b8e",
+      "resume": "0x4028d8"
+    },
+    {
+      "pc": "0x4028de",
+      "owner": "0x4023a0",
+      "bytes": "c3",
+      "ret_pop": 0
+    },
+    {
+      "pc": "0x402b8e",
+      "owner": "0x402b60",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x402b94",
+      "input_only": {
+        "form": "esp-relative",
+        "literal": "0x8a6afc",
+        "length": 11,
+        "this_from_precall_esp": 20
+      }
+    },
+    {
+      "pc": "0x402ba8",
+      "owner": "0x402b60",
+      "bytes": "e873feffff",
+      "target": "0x402a20",
+      "resume": "0x402bad"
+    },
+    {
+      "pc": "0x402bba",
+      "owner": "0x402b60",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x402bc0"
+    },
+    {
+      "pc": "0x402bd5",
+      "owner": "0x402b60",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x402bdb",
+      "input_only": {
+        "form": "esp-relative",
+        "literal": "0x8a6af4",
+        "length": 5,
+        "this_from_precall_esp": 48
+      }
+    },
+    {
+      "pc": "0x402be4",
+      "owner": "0x402b60",
+      "bytes": "e8a7d02100",
+      "target": "0x61fc90",
+      "resume": "0x402be9"
+    },
+    {
+      "pc": "0x402bf4",
+      "owner": "0x402b60",
+      "bytes": "e857c30000",
+      "target": "0x40ef50",
+      "resume": "0x402bf9"
+    },
+    {
+      "pc": "0x402bfa",
+      "owner": "0x402b60",
+      "bytes": "e841d12100",
+      "target": "0x61fd40",
+      "resume": "0x402bff"
+    },
+    {
+      "pc": "0x402c0a",
+      "owner": "0x402b60",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x402c10"
+    },
+    {
+      "pc": "0x402c19",
+      "owner": "0x402b60",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x402c1f",
+      "input_only": {
+        "form": "esp-relative",
+        "literal": "0x8a6aec",
+        "length": 5,
+        "this_from_precall_esp": 48
+      }
+    },
+    {
+      "pc": "0x402c28",
+      "owner": "0x402b60",
+      "bytes": "e873d02100",
+      "target": "0x61fca0",
+      "resume": "0x402c2d"
+    },
+    {
+      "pc": "0x402c38",
+      "owner": "0x402b60",
+      "bytes": "e813c30000",
+      "target": "0x40ef50",
+      "resume": "0x402c3d"
+    },
+    {
+      "pc": "0x402c3e",
+      "owner": "0x402b60",
+      "bytes": "e81dd12100",
+      "target": "0x61fd60",
+      "resume": "0x402c43"
+    },
+    {
+      "pc": "0x402c4e",
+      "owner": "0x402b60",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x402c54"
+    },
+    {
+      "pc": "0x402c5d",
+      "owner": "0x402b60",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x402c63",
+      "input_only": {
+        "form": "esp-relative",
+        "literal": "0x8a6ae4",
+        "length": 5,
+        "this_from_precall_esp": 48
+      }
+    },
+    {
+      "pc": "0x402c6c",
+      "owner": "0x402b60",
+      "bytes": "e83fd02100",
+      "target": "0x61fcb0",
+      "resume": "0x402c71"
+    },
+    {
+      "pc": "0x402c7c",
+      "owner": "0x402b60",
+      "bytes": "e8cfc20000",
+      "target": "0x40ef50",
+      "resume": "0x402c81"
+    },
+    {
+      "pc": "0x402c82",
+      "owner": "0x402b60",
+      "bytes": "e8f9d02100",
+      "target": "0x61fd80",
+      "resume": "0x402c87"
+    },
+    {
+      "pc": "0x402c92",
+      "owner": "0x402b60",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x402c98"
+    },
+    {
+      "pc": "0x402ca1",
+      "owner": "0x402b60",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x402ca7",
+      "input_only": {
+        "form": "esp-relative",
+        "literal": "0x8a6ad8",
+        "length": 8,
+        "this_from_precall_esp": 48
+      }
+    },
+    {
+      "pc": "0x402cb0",
+      "owner": "0x402b60",
+      "bytes": "e80bd02100",
+      "target": "0x61fcc0",
+      "resume": "0x402cb5"
+    },
+    {
+      "pc": "0x402cc0",
+      "owner": "0x402b60",
+      "bytes": "e88bc20000",
+      "target": "0x40ef50",
+      "resume": "0x402cc5"
+    },
+    {
+      "pc": "0x402cc6",
+      "owner": "0x402b60",
+      "bytes": "e8c5d02100",
+      "target": "0x61fd90",
+      "resume": "0x402ccb"
+    },
+    {
+      "pc": "0x402cd6",
+      "owner": "0x402b60",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x402cdc"
+    },
+    {
+      "pc": "0x402cee",
+      "owner": "0x402b60",
+      "bytes": "e8ededffff",
+      "target": "0x401ae0",
+      "resume": "0x402cf3"
+    },
+    {
+      "pc": "0x402d03",
+      "owner": "0x402b60",
+      "bytes": "ffd0",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x402d16",
+      "owner": "0x402b60",
+      "bytes": "c3",
+      "ret_pop": 0
+    },
+    {
+      "pc": "0x403479",
+      "owner": "0x403420",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x40347f"
+    },
+    {
+      "pc": "0x40349a",
+      "owner": "0x403420",
+      "bytes": "ff1504418a00",
+      "not_admitted": "import:KERNEL32.dll!GetModuleFileNameA"
+    },
+    {
+      "pc": "0x4034a9",
+      "owner": "0x403420",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x4034af"
+    },
+    {
+      "pc": "0x4034c0",
+      "owner": "0x403420",
+      "bytes": "e83bfdffff",
+      "target": "0x403200",
+      "resume": "0x4034c5"
+    },
+    {
+      "pc": "0x4034d3",
+      "owner": "0x403420",
+      "bytes": "ff1558438a00",
+      "identity": "assign_ref",
+      "resume": "0x4034d9"
+    },
+    {
+      "pc": "0x4034e5",
+      "owner": "0x403420",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x4034eb"
+    },
+    {
+      "pc": "0x4034fc",
+      "owner": "0x403420",
+      "bytes": "ff15d0438a00",
+      "not_admitted": "import:MSVCP80.dll!?end@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ"
+    },
+    {
+      "pc": "0x40350b",
+      "owner": "0x403420",
+      "bytes": "ff15cc438a00",
+      "not_admitted": "import:MSVCP80.dll!?begin@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ"
+    },
+    {
+      "pc": "0x403529",
+      "owner": "0x403420",
+      "bytes": "e802edffff",
+      "target": "0x402230",
+      "resume": "0x40352e"
+    },
+    {
+      "pc": "0x40353c",
+      "owner": "0x403420",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x403542"
+    },
+    {
+      "pc": "0x40355f",
+      "owner": "0x403420",
+      "bytes": "e82a162900",
+      "target": "0x694b8e",
+      "resume": "0x403564"
+    },
+    {
+      "pc": "0x40356a",
+      "owner": "0x403420",
+      "bytes": "c3",
+      "ret_pop": 0
+    },
+    {
+      "pc": "0x4035d6",
+      "owner": "0x403570",
+      "bytes": "ff1554438a00",
+      "identity": "c_str",
+      "resume": "0x4035dc"
+    },
+    {
+      "pc": "0x4035df",
+      "owner": "0x403570",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x4035e5"
+    },
+    {
+      "pc": "0x4035fd",
+      "owner": "0x403570",
+      "bytes": "ff15b0438a00",
+      "identity": "ctor_empty",
+      "resume": "0x403603"
+    },
+    {
+      "pc": "0x403610",
+      "owner": "0x403570",
+      "bytes": "ff15e4438a00",
+      "identity": "ne_z",
+      "resume": "0x403616"
+    },
+    {
+      "pc": "0x403622",
+      "owner": "0x403570",
+      "bytes": "ff1558438a00",
+      "identity": "assign_ref",
+      "resume": "0x403628"
+    },
+    {
+      "pc": "0x40362f",
+      "owner": "0x403570",
+      "bytes": "e8ecfdffff",
+      "target": "0x403420",
+      "resume": "0x403634"
+    },
+    {
+      "pc": "0x403644",
+      "owner": "0x403570",
+      "bytes": "ff1558438a00",
+      "identity": "assign_ref",
+      "resume": "0x40364a"
+    },
+    {
+      "pc": "0x403655",
+      "owner": "0x403570",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x40365b"
+    },
+    {
+      "pc": "0x40365d",
+      "owner": "0x403570",
+      "bytes": "ff155c438a00",
+      "identity": "size",
+      "resume": "0x403663"
+    },
+    {
+      "pc": "0x403672",
+      "owner": "0x403570",
+      "bytes": "ff15c8438a00",
+      "not_admitted": "import:MSVCP80.dll!??A?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAADU_Size_type_nosscl@01@@Z"
+    },
+    {
+      "pc": "0x403683",
+      "owner": "0x403570",
+      "bytes": "ff155c438a00",
+      "identity": "size",
+      "resume": "0x403689"
+    },
+    {
+      "pc": "0x4036a0",
+      "owner": "0x403570",
+      "bytes": "ff15c8438a00",
+      "not_admitted": "import:MSVCP80.dll!??A?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAADU_Size_type_nosscl@01@@Z"
+    },
+    {
+      "pc": "0x4036ba",
+      "owner": "0x403570",
+      "bytes": "ff1550438a00",
+      "not_admitted": "import:MSVCP80.dll!??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z"
+    },
+    {
+      "pc": "0x4036ce",
+      "owner": "0x403570",
+      "bytes": "ff1558438a00",
+      "identity": "assign_ref",
+      "resume": "0x4036d4"
+    },
+    {
+      "pc": "0x4036df",
+      "owner": "0x403570",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x4036e5"
+    },
+    {
+      "pc": "0x4036f6",
+      "owner": "0x403570",
+      "bytes": "ff15d0438a00",
+      "not_admitted": "import:MSVCP80.dll!?end@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ"
+    },
+    {
+      "pc": "0x403705",
+      "owner": "0x403570",
+      "bytes": "ff15cc438a00",
+      "not_admitted": "import:MSVCP80.dll!?begin@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ"
+    },
+    {
+      "pc": "0x403723",
+      "owner": "0x403570",
+      "bytes": "e808ebffff",
+      "target": "0x402230",
+      "resume": "0x403728"
+    },
+    {
+      "pc": "0x40372d",
+      "owner": "0x403570",
+      "bytes": "ff1554438a00",
+      "identity": "c_str",
+      "resume": "0x403733"
+    },
+    {
+      "pc": "0x403739",
+      "owner": "0x403570",
+      "bytes": "ff1538488a00",
+      "not_admitted": "import:SHLWAPI.dll!PathCanonicalizeA"
+    },
+    {
+      "pc": "0x40374e",
+      "owner": "0x403570",
+      "bytes": "ff15e0438a00",
+      "identity": "assign_z",
+      "resume": "0x403754"
+    },
+    {
+      "pc": "0x40376a",
+      "owner": "0x403570",
+      "bytes": "ff15d0438a00",
+      "not_admitted": "import:MSVCP80.dll!?end@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ"
+    },
+    {
+      "pc": "0x403779",
+      "owner": "0x403570",
+      "bytes": "ff15cc438a00",
+      "not_admitted": "import:MSVCP80.dll!?begin@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ"
+    },
+    {
+      "pc": "0x403797",
+      "owner": "0x403570",
+      "bytes": "e894eaffff",
+      "target": "0x402230",
+      "resume": "0x40379c"
+    },
+    {
+      "pc": "0x4037b0",
+      "owner": "0x403570",
+      "bytes": "ff1554438a00",
+      "identity": "c_str",
+      "resume": "0x4037b6"
+    },
+    {
+      "pc": "0x4037b7",
+      "owner": "0x403570",
+      "bytes": "ff1500418a00",
+      "not_admitted": "import:KERNEL32.dll!GetFullPathNameA"
+    },
+    {
+      "pc": "0x4037c8",
+      "owner": "0x403570",
+      "bytes": "ff15e0438a00",
+      "identity": "assign_z",
+      "resume": "0x4037ce"
+    },
+    {
+      "pc": "0x4037d4",
+      "owner": "0x403570",
+      "bytes": "e807e1ffff",
+      "target": "0x4018e0",
+      "resume": "0x4037d9"
+    },
+    {
+      "pc": "0x4037e7",
+      "owner": "0x403570",
+      "bytes": "ff1558438a00",
+      "identity": "assign_ref",
+      "resume": "0x4037ed"
+    },
+    {
+      "pc": "0x4037f8",
+      "owner": "0x403570",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x4037fe"
+    },
+    {
+      "pc": "0x40380f",
+      "owner": "0x403570",
+      "bytes": "ff15d0438a00",
+      "not_admitted": "import:MSVCP80.dll!?end@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ"
+    },
+    {
+      "pc": "0x40381e",
+      "owner": "0x403570",
+      "bytes": "ff15cc438a00",
+      "not_admitted": "import:MSVCP80.dll!?begin@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ"
+    },
+    {
+      "pc": "0x40383c",
+      "owner": "0x403570",
+      "bytes": "e8efe9ffff",
+      "target": "0x402230",
+      "resume": "0x403841"
+    },
+    {
+      "pc": "0x403846",
+      "owner": "0x403570",
+      "bytes": "ff155c438a00",
+      "identity": "size",
+      "resume": "0x40384c"
+    },
+    {
+      "pc": "0x403859",
+      "owner": "0x403570",
+      "bytes": "ff15c8438a00",
+      "not_admitted": "import:MSVCP80.dll!??A?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAADU_Size_type_nosscl@01@@Z"
+    },
+    {
+      "pc": "0x403866",
+      "owner": "0x403570",
+      "bytes": "ff155c438a00",
+      "identity": "size",
+      "resume": "0x40386c"
+    },
+    {
+      "pc": "0x403878",
+      "owner": "0x403570",
+      "bytes": "ff1540438a00",
+      "not_admitted": "import:MSVCP80.dll!?substr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV12@II@Z"
+    },
+    {
+      "pc": "0x403889",
+      "owner": "0x403570",
+      "bytes": "ff1558438a00",
+      "identity": "assign_ref",
+      "resume": "0x40388f"
+    },
+    {
+      "pc": "0x40389a",
+      "owner": "0x403570",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x4038a0"
+    },
+    {
+      "pc": "0x4038ac",
+      "owner": "0x403570",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x4038b2"
+    },
+    {
+      "pc": "0x4038cf",
+      "owner": "0x403570",
+      "bytes": "e8ba122900",
+      "target": "0x694b8e",
+      "resume": "0x4038d4"
+    },
+    {
+      "pc": "0x4038da",
+      "owner": "0x403570",
+      "bytes": "c3",
+      "ret_pop": 0
+    },
+    {
+      "pc": "0x403fc4",
+      "owner": "0x403f70",
+      "bytes": "ff153c438a00",
+      "identity": "ctor_copy",
+      "resume": "0x403fca"
+    },
+    {
+      "pc": "0x403fdc",
+      "owner": "0x403f70",
+      "bytes": "ff1554438a00",
+      "identity": "c_str",
+      "resume": "0x403fe2"
+    },
+    {
+      "pc": "0x403fe3",
+      "owner": "0x403f70",
+      "bytes": "ff15bc468a00",
+      "existing_w6_service": "strtok",
+      "resume": "0x403fe9"
+    },
+    {
+      "pc": "0x404004",
+      "owner": "0x403f70",
+      "bytes": "ffd5",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x404018",
+      "owner": "0x403f70",
+      "bytes": "ffd5",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x404044",
+      "owner": "0x403f70",
+      "bytes": "ffd5",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x404068",
+      "owner": "0x403f70",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x40406e"
+    },
+    {
+      "pc": "0x404085",
+      "owner": "0x403f70",
+      "bytes": "e8e6f4ffff",
+      "target": "0x403570",
+      "resume": "0x40408a"
+    },
+    {
+      "pc": "0x404099",
+      "owner": "0x403f70",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x40409f"
+    },
+    {
+      "pc": "0x40409f",
+      "owner": "0x403f70",
+      "bytes": "e81c080000",
+      "target": "0x4048c0",
+      "resume": "0x4040a4"
+    },
+    {
+      "pc": "0x4040b4",
+      "owner": "0x403f70",
+      "bytes": "ffd2",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x4040ca",
+      "owner": "0x403f70",
+      "bytes": "ff1554438a00",
+      "identity": "c_str",
+      "resume": "0x4040d0"
+    },
+    {
+      "pc": "0x4040db",
+      "owner": "0x403f70",
+      "bytes": "e870bb2100",
+      "target": "0x61fc50",
+      "resume": "0x4040e0"
+    },
+    {
+      "pc": "0x4040e3",
+      "owner": "0x403f70",
+      "bytes": "e8d8070000",
+      "target": "0x4048c0",
+      "resume": "0x4040e8"
+    },
+    {
+      "pc": "0x4040f2",
+      "owner": "0x403f70",
+      "bytes": "e8d9fdffff",
+      "target": "0x403ed0",
+      "resume": "0x4040f7"
+    },
+    {
+      "pc": "0x404100",
+      "owner": "0x403f70",
+      "bytes": "ff1554438a00",
+      "identity": "c_str",
+      "resume": "0x404106"
+    },
+    {
+      "pc": "0x40410c",
+      "owner": "0x403f70",
+      "bytes": "e86fcb1100",
+      "target": "0x520c80",
+      "resume": "0x404111"
+    },
+    {
+      "pc": "0x40411f",
+      "owner": "0x403f70",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x404125"
+    },
+    {
+      "pc": "0x40412b",
+      "owner": "0x403f70",
+      "bytes": "ff15bc468a00",
+      "existing_w6_service": "strtok",
+      "resume": "0x404131"
+    },
+    {
+      "pc": "0x40413e",
+      "owner": "0x403f70",
+      "bytes": "e87d070000",
+      "target": "0x4048c0",
+      "resume": "0x404143"
+    },
+    {
+      "pc": "0x40414a",
+      "owner": "0x403f70",
+      "bytes": "e871070000",
+      "target": "0x4048c0",
+      "resume": "0x40414f"
+    },
+    {
+      "pc": "0x404151",
+      "owner": "0x403f70",
+      "bytes": "e84ae2ffff",
+      "target": "0x4023a0",
+      "resume": "0x404156"
+    },
+    {
+      "pc": "0x404165",
+      "owner": "0x403f70",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x40416b"
+    },
+    {
+      "pc": "0x404181",
+      "owner": "0x403f70",
+      "bytes": "e8080a2900",
+      "target": "0x694b8e",
+      "resume": "0x404186"
+    },
+    {
+      "pc": "0x404189",
+      "owner": "0x403f70",
+      "bytes": "c3",
+      "ret_pop": 0
+    },
+    {
+      "pc": "0x404204",
+      "owner": "0x404190",
+      "bytes": "ff1588468a00",
+      "identity": "getenv",
+      "resume": "0x40420a"
+    },
+    {
+      "pc": "0x404218",
+      "owner": "0x404190",
+      "bytes": "e863ca1100",
+      "target": "0x520c80",
+      "resume": "0x40421d"
+    },
+    {
+      "pc": "0x404229",
+      "owner": "0x404190",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x40422f",
+      "input_only": {
+        "form": "esp-relative",
+        "literal": "0x8a698f",
+        "length": 0,
+        "this_from_precall_esp": 116
+      }
+    },
+    {
+      "pc": "0x40423f",
+      "owner": "0x404190",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x404245"
+    },
+    {
+      "pc": "0x40425f",
+      "owner": "0x404190",
+      "bytes": "e80cfdffff",
+      "target": "0x403f70",
+      "resume": "0x404264"
+    },
+    {
+      "pc": "0x404276",
+      "owner": "0x404190",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x40427c"
+    },
+    {
+      "pc": "0x404288",
+      "owner": "0x404190",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x40428e"
+    },
+    {
+      "pc": "0x4042b7",
+      "owner": "0x404190",
+      "bytes": "ff15b0438a00",
+      "identity": "ctor_empty",
+      "resume": "0x4042bd"
+    },
+    {
+      "pc": "0x4042d2",
+      "owner": "0x404190",
+      "bytes": "ff15b4438a00",
+      "identity": "eq_z",
+      "resume": "0x4042d8"
+    },
+    {
+      "pc": "0x4042e7",
+      "owner": "0x404190",
+      "bytes": "e834f1ffff",
+      "target": "0x403420",
+      "resume": "0x4042ec"
+    },
+    {
+      "pc": "0x4042fc",
+      "owner": "0x404190",
+      "bytes": "ff1558438a00",
+      "identity": "assign_ref",
+      "resume": "0x404302"
+    },
+    {
+      "pc": "0x404311",
+      "owner": "0x404190",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x404317"
+    },
+    {
+      "pc": "0x404325",
+      "owner": "0x404190",
+      "bytes": "ff1558438a00",
+      "identity": "assign_ref",
+      "resume": "0x40432b"
+    },
+    {
+      "pc": "0x404337",
+      "owner": "0x404190",
+      "bytes": "ff15e0438a00",
+      "identity": "assign_z",
+      "resume": "0x40433d"
+    },
+    {
+      "pc": "0x40434f",
+      "owner": "0x404190",
+      "bytes": "ff15d4438a00",
+      "identity": "plus_z",
+      "resume": "0x404355",
+      "no_ctor_eax_proof": "reference-signature"
+    },
+    {
+      "pc": "0x404371",
+      "owner": "0x404190",
+      "bytes": "ffd0",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x404382",
+      "owner": "0x404190",
+      "bytes": "ff1554438a00",
+      "identity": "c_str",
+      "resume": "0x404388"
+    },
+    {
+      "pc": "0x40438e",
+      "owner": "0x404190",
+      "bytes": "e8edc81100",
+      "target": "0x520c80",
+      "resume": "0x404393"
+    },
+    {
+      "pc": "0x4043ab",
+      "owner": "0x404190",
+      "bytes": "ffd2",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x4043be",
+      "owner": "0x404190",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x4043c4"
+    },
+    {
+      "pc": "0x4043ef",
+      "owner": "0x404190",
+      "bytes": "e84c490100",
+      "target": "0x418d40",
+      "resume": "0x4043f4"
+    },
+    {
+      "pc": "0x404403",
+      "owner": "0x404190",
+      "bytes": "e8c8d6ffff",
+      "target": "0x401ad0",
+      "resume": "0x404408"
+    },
+    {
+      "pc": "0x40441a",
+      "owner": "0x404190",
+      "bytes": "e8c1d6ffff",
+      "target": "0x401ae0",
+      "resume": "0x40441f"
+    },
+    {
+      "pc": "0x40442f",
+      "owner": "0x404190",
+      "bytes": "ffd0",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x404441",
+      "owner": "0x404190",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x404447"
+    },
+    {
+      "pc": "0x40445b",
+      "owner": "0x404190",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x404461",
+      "input_only": {
+        "form": "esp-relative",
+        "literal": "0x8a6c18",
+        "length": 5,
+        "this_from_precall_esp": 172
+      }
+    },
+    {
+      "pc": "0x404479",
+      "owner": "0x404190",
+      "bytes": "e802a30000",
+      "target": "0x40e780",
+      "resume": "0x40447e"
+    },
+    {
+      "pc": "0x4044a5",
+      "owner": "0x404190",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x4044ab",
+      "input_only": {
+        "form": "esp-relative",
+        "literal": "0x8a6c10",
+        "length": 4,
+        "this_from_precall_esp": 60
+      }
+    },
+    {
+      "pc": "0x4044c2",
+      "owner": "0x404190",
+      "bytes": "e859f50000",
+      "target": "0x413a20",
+      "resume": "0x4044c7"
+    },
+    {
+      "pc": "0x4044d3",
+      "owner": "0x404190",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x4044d9"
+    },
+    {
+      "pc": "0x4044fb",
+      "owner": "0x404190",
+      "bytes": "e870faffff",
+      "target": "0x403f70",
+      "resume": "0x404500"
+    },
+    {
+      "pc": "0x404528",
+      "owner": "0x404190",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x40452e"
+    },
+    {
+      "pc": "0x40453a",
+      "owner": "0x404190",
+      "bytes": "e8870a2900",
+      "not_admitted": "call-thunk"
+    },
+    {
+      "pc": "0x404564",
+      "owner": "0x404190",
+      "bytes": "e877d5ffff",
+      "target": "0x401ae0",
+      "resume": "0x404569"
+    },
+    {
+      "pc": "0x40457a",
+      "owner": "0x404190",
+      "bytes": "ffd2",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x40458f",
+      "owner": "0x404190",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x404595"
+    },
+    {
+      "pc": "0x40459c",
+      "owner": "0x404190",
+      "bytes": "e8dfc61100",
+      "target": "0x520c80",
+      "resume": "0x4045a1"
+    },
+    {
+      "pc": "0x4045b2",
+      "owner": "0x404190",
+      "bytes": "e829d5ffff",
+      "target": "0x401ae0",
+      "resume": "0x4045b7"
+    },
+    {
+      "pc": "0x4045c4",
+      "owner": "0x404190",
+      "bytes": "ffd2",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x4045e9",
+      "owner": "0x404190",
+      "bytes": "ffd2",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x4045fe",
+      "owner": "0x404190",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x404604"
+    },
+    {
+      "pc": "0x40460c",
+      "owner": "0x404190",
+      "bytes": "e80feeffff",
+      "target": "0x403420",
+      "resume": "0x404611"
+    },
+    {
+      "pc": "0x40461f",
+      "owner": "0x404190",
+      "bytes": "ff15e8438a00",
+      "identity": "ne_ref",
+      "resume": "0x404625"
+    },
+    {
+      "pc": "0x404639",
+      "owner": "0x404190",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x40463f"
+    },
+    {
+      "pc": "0x404652",
+      "owner": "0x404190",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x404658"
+    },
+    {
+      "pc": "0x404692",
+      "owner": "0x404190",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x404698"
+    },
+    {
+      "pc": "0x4046b6",
+      "owner": "0x404190",
+      "bytes": "e8d3042900",
+      "target": "0x694b8e",
+      "resume": "0x4046bb"
+    },
+    {
+      "pc": "0x4046c1",
+      "owner": "0x404190",
+      "bytes": "c21c00",
+      "ret_pop": 28
+    },
+    {
+      "pc": "0x404760",
+      "owner": "0x4046d0",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x404766",
+      "input_only": {
+        "form": "esp-relative",
+        "literal": "0x8a698f",
+        "length": 0,
+        "this_from_precall_esp": 28
+      }
+    },
+    {
+      "pc": "0x404777",
+      "owner": "0x4046d0",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x40477d"
+    },
+    {
+      "pc": "0x404794",
+      "owner": "0x4046d0",
+      "bytes": "e8d7f7ffff",
+      "target": "0x403f70",
+      "resume": "0x404799"
+    },
+    {
+      "pc": "0x4047a5",
+      "owner": "0x4046d0",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x4047ab"
+    },
+    {
+      "pc": "0x4047b7",
+      "owner": "0x4046d0",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x4047bd"
+    },
+    {
+      "pc": "0x4047ee",
+      "owner": "0x4046d0",
+      "bytes": "e88dc41100",
+      "target": "0x520c80",
+      "resume": "0x4047f3"
+    },
+    {
+      "pc": "0x4047ff",
+      "owner": "0x4046d0",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x404805",
+      "input_only": {
+        "form": "esp-relative",
+        "literal": "0x8a6cc0",
+        "length": 4,
+        "this_from_precall_esp": 84
+      }
+    },
+    {
+      "pc": "0x404816",
+      "owner": "0x4046d0",
+      "bytes": "ff15b8438a00",
+      "identity": "plus_eq_z",
+      "resume": "0x40481c"
+    },
+    {
+      "pc": "0x404820",
+      "owner": "0x4046d0",
+      "bytes": "ff1554438a00",
+      "identity": "c_str",
+      "resume": "0x404826"
+    },
+    {
+      "pc": "0x404827",
+      "owner": "0x4046d0",
+      "bytes": "ff1568468a00",
+      "identity": "_putenv",
+      "resume": "0x40482d"
+    },
+    {
+      "pc": "0x40483c",
+      "owner": "0x4046d0",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x404842"
+    },
+    {
+      "pc": "0x40485d",
+      "owner": "0x4046d0",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x404863",
+      "input_only": {
+        "form": "outgoing-spilled",
+        "literal": "0x8a698f",
+        "length": 0,
+        "this_from_precall_esp": 4
+      }
+    },
+    {
+      "pc": "0x40486e",
+      "owner": "0x4046d0",
+      "bytes": "e84d000000",
+      "target": "0x4048c0",
+      "resume": "0x404873"
+    },
+    {
+      "pc": "0x404880",
+      "owner": "0x4046d0",
+      "bytes": "e80bf9ffff",
+      "target": "0x404190",
+      "resume": "0x404885"
+    },
+    {
+      "pc": "0x404887",
+      "owner": "0x4046d0",
+      "bytes": "e834000000",
+      "target": "0x4048c0",
+      "resume": "0x40488c"
+    },
+    {
+      "pc": "0x40488e",
+      "owner": "0x4046d0",
+      "bytes": "e80ddbffff",
+      "target": "0x4023a0",
+      "resume": "0x404893"
+    },
+    {
+      "pc": "0x404897",
+      "owner": "0x4046d0",
+      "bytes": "e8c4e2ffff",
+      "target": "0x402b60",
+      "resume": "0x40489c"
+    },
+    {
+      "pc": "0x4048b4",
+      "owner": "0x4046d0",
+      "bytes": "e8d5022900",
+      "target": "0x694b8e",
+      "resume": "0x4048b9"
+    },
+    {
+      "pc": "0x4048bc",
+      "owner": "0x4046d0",
+      "bytes": "c3",
+      "ret_pop": 0
+    },
+    {
+      "pc": "0x404907",
+      "owner": "0x4048c0",
+      "bytes": "e844b32100",
+      "target": "0x61fc50",
+      "resume": "0x40490c"
+    },
+    {
+      "pc": "0x404910",
+      "owner": "0x4048c0",
+      "bytes": "e8bbfdffff",
+      "target": "0x4046d0",
+      "resume": "0x404915"
+    },
+    {
+      "pc": "0x404953",
+      "owner": "0x4048c0",
+      "bytes": "e808f5ffff",
+      "target": "0x403e60",
+      "resume": "0x404958"
+    },
+    {
+      "pc": "0x40495d",
+      "owner": "0x4048c0",
+      "bytes": "e82a032900",
+      "target": "0x694c8c",
+      "resume": "0x404962"
+    },
+    {
+      "pc": "0x404985",
+      "owner": "0x4048c0",
+      "bytes": "c3",
+      "ret_pop": 0
+    },
+    {
+      "pc": "0x408766",
+      "owner": "0x408720",
+      "bytes": "ff153c438a00",
+      "identity": "ctor_copy",
+      "resume": "0x40876c"
+    },
+    {
+      "pc": "0x408779",
+      "owner": "0x408720",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x40877f"
+    },
+    {
+      "pc": "0x4087bd",
+      "owner": "0x408720",
+      "bytes": "ffd0",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x4087d0",
+      "owner": "0x408720",
+      "bytes": "ffd2",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x4087da",
+      "owner": "0x408720",
+      "bytes": "e8c1fdffff",
+      "target": "0x4085a0",
+      "resume": "0x4087df"
+    },
+    {
+      "pc": "0x4087e8",
+      "owner": "0x408720",
+      "bytes": "e813b1ffff",
+      "target": "0x403900",
+      "resume": "0x4087ed"
+    },
+    {
+      "pc": "0x40882c",
+      "owner": "0x408720",
+      "bytes": "c20800",
+      "ret_pop": 8
+    },
+    {
+      "pc": "0x413a90",
+      "owner": "0x413a20",
+      "bytes": "ff15b0438a00",
+      "identity": "ctor_empty",
+      "resume": "0x413a96"
+    },
+    {
+      "pc": "0x413aaf",
+      "owner": "0x413a20",
+      "bytes": "e88cc4ffff",
+      "target": "0x40ff40",
+      "resume": "0x413ab4"
+    },
+    {
+      "pc": "0x413ac6",
+      "owner": "0x413a20",
+      "bytes": "e805e0feff",
+      "target": "0x401ad0",
+      "resume": "0x413acb"
+    },
+    {
+      "pc": "0x413ae3",
+      "owner": "0x413a20",
+      "bytes": "e8f8dffeff",
+      "target": "0x401ae0",
+      "resume": "0x413ae8"
+    },
+    {
+      "pc": "0x413af9",
+      "owner": "0x413a20",
+      "bytes": "ffd2",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x413b0e",
+      "owner": "0x413a20",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x413b14"
+    },
+    {
+      "pc": "0x413b20",
+      "owner": "0x413a20",
+      "bytes": "e80bb2ffff",
+      "target": "0x40ed30",
+      "resume": "0x413b25"
+    },
+    {
+      "pc": "0x413b39",
+      "owner": "0x413a20",
+      "bytes": "e892dffeff",
+      "target": "0x401ad0",
+      "resume": "0x413b3e"
+    },
+    {
+      "pc": "0x413b57",
+      "owner": "0x413a20",
+      "bytes": "e884dffeff",
+      "target": "0x401ae0",
+      "resume": "0x413b5c"
+    },
+    {
+      "pc": "0x413b6c",
+      "owner": "0x413a20",
+      "bytes": "ffd0",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x413b77",
+      "owner": "0x413a20",
+      "bytes": "e864b2ffff",
+      "target": "0x40ede0",
+      "resume": "0x413b7c"
+    },
+    {
+      "pc": "0x413b99",
+      "owner": "0x413a20",
+      "bytes": "e842dffeff",
+      "target": "0x401ae0",
+      "resume": "0x413b9e"
+    },
+    {
+      "pc": "0x413baf",
+      "owner": "0x413a20",
+      "bytes": "ffd2",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x413bca",
+      "owner": "0x413a20",
+      "bytes": "e8a1a7ffff",
+      "target": "0x40e370",
+      "resume": "0x413bcf"
+    },
+    {
+      "pc": "0x413be5",
+      "owner": "0x413a20",
+      "bytes": "ffd2",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x413bf8",
+      "owner": "0x413a20",
+      "bytes": "ff1534448a00",
+      "identity": "eq_ref",
+      "resume": "0x413bfe",
+      "no_ctor_eax_proof": "not-absolute-call"
+    },
+    {
+      "pc": "0x413c0f",
+      "owner": "0x413a20",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x413c15"
+    },
+    {
+      "pc": "0x413c22",
+      "owner": "0x413a20",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x413c28",
+      "input_only": {
+        "form": "esp-relative",
+        "literal": "0x8a698f",
+        "length": 0,
+        "this_from_precall_esp": 60
+      }
+    },
+    {
+      "pc": "0x413c47",
+      "owner": "0x413a20",
+      "bytes": "ffd2",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x413c56",
+      "owner": "0x413a20",
+      "bytes": "e87502ffff",
+      "target": "0x403ed0",
+      "resume": "0x413c5b"
+    },
+    {
+      "pc": "0x413c67",
+      "owner": "0x413a20",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x413c6d"
+    },
+    {
+      "pc": "0x413c79",
+      "owner": "0x413a20",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x413c7f"
+    },
+    {
+      "pc": "0x413c91",
+      "owner": "0x413a20",
+      "bytes": "e84adefeff",
+      "target": "0x401ae0",
+      "resume": "0x413c96"
+    },
+    {
+      "pc": "0x413ca7",
+      "owner": "0x413a20",
+      "bytes": "ffd2",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x413cbc",
+      "owner": "0x413a20",
+      "bytes": "e83fa8ffff",
+      "target": "0x40e500",
+      "resume": "0x413cc1"
+    },
+    {
+      "pc": "0x413ccb",
+      "owner": "0x413a20",
+      "bytes": "e810defeff",
+      "target": "0x401ae0",
+      "resume": "0x413cd0"
+    },
+    {
+      "pc": "0x413ce0",
+      "owner": "0x413a20",
+      "bytes": "ffd0",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x413d06",
+      "owner": "0x413a20",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x413d0c"
+    },
+    {
+      "pc": "0x413d1a",
+      "owner": "0x413a20",
+      "bytes": "e8c1ddfeff",
+      "target": "0x401ae0",
+      "resume": "0x413d1f"
+    },
+    {
+      "pc": "0x413d2b",
+      "owner": "0x413a20",
+      "bytes": "ffd0",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x413d3e",
+      "owner": "0x413a20",
+      "bytes": "e89dddfeff",
+      "target": "0x401ae0",
+      "resume": "0x413d43"
+    },
+    {
+      "pc": "0x413d4f",
+      "owner": "0x413a20",
+      "bytes": "ffd0",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x413d6c",
+      "owner": "0x413a20",
+      "bytes": "e81d0e2800",
+      "target": "0x694b8e",
+      "resume": "0x413d71"
+    },
+    {
+      "pc": "0x413d74",
+      "owner": "0x413a20",
+      "bytes": "c20c00",
+      "ret_pop": 12
+    },
+    {
+      "pc": "0x418da1",
+      "owner": "0x418d40",
+      "bytes": "e832c22700",
+      "not_admitted": "call-thunk"
+    },
+    {
+      "pc": "0x418dde",
+      "owner": "0x418d40",
+      "bytes": "e8f5c12700",
+      "not_admitted": "call-thunk"
+    },
+    {
+      "pc": "0x418e52",
+      "owner": "0x418d40",
+      "bytes": "ffd2",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x418e9e",
+      "owner": "0x418d40",
+      "bytes": "e88de1ffff",
+      "target": "0x417030",
+      "resume": "0x418ea3"
+    },
+    {
+      "pc": "0x418edc",
+      "owner": "0x418d40",
+      "bytes": "ffd2",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x418eed",
+      "owner": "0x418d40",
+      "bytes": "ff1554438a00",
+      "identity": "c_str",
+      "resume": "0x418ef3"
+    },
+    {
+      "pc": "0x418f2e",
+      "owner": "0x418d40",
+      "bytes": "e8dddaffff",
+      "target": "0x416a10",
+      "resume": "0x418f33"
+    },
+    {
+      "pc": "0x418f4f",
+      "owner": "0x418d40",
+      "bytes": "e83cdeffff",
+      "target": "0x416d90",
+      "resume": "0x418f54"
+    },
+    {
+      "pc": "0x418fb8",
+      "owner": "0x418d40",
+      "bytes": "e8c37c1000",
+      "target": "0x520c80",
+      "resume": "0x418fbd"
+    },
+    {
+      "pc": "0x419011",
+      "owner": "0x418d40",
+      "bytes": "e86a7c1000",
+      "target": "0x520c80",
+      "resume": "0x419016"
+    },
+    {
+      "pc": "0x419025",
+      "owner": "0x418d40",
+      "bytes": "e8d6eeffff",
+      "target": "0x417f00",
+      "resume": "0x41902a"
+    },
+    {
+      "pc": "0x419042",
+      "owner": "0x418d40",
+      "bytes": "e869f4ffff",
+      "target": "0x4184b0",
+      "resume": "0x419047"
+    },
+    {
+      "pc": "0x41905b",
+      "owner": "0x418d40",
+      "bytes": "e8708afeff",
+      "target": "0x401ad0",
+      "resume": "0x419060"
+    },
+    {
+      "pc": "0x419074",
+      "owner": "0x418d40",
+      "bytes": "e847601b00",
+      "target": "0x5cf0c0",
+      "resume": "0x419079"
+    },
+    {
+      "pc": "0x41908b",
+      "owner": "0x418d40",
+      "bytes": "e8508afeff",
+      "target": "0x401ae0",
+      "resume": "0x419090"
+    },
+    {
+      "pc": "0x4190a0",
+      "owner": "0x418d40",
+      "bytes": "ffd0",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x4190be",
+      "owner": "0x418d40",
+      "bytes": "ffd2",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x4190ce",
+      "owner": "0x418d40",
+      "bytes": "ff15e4438a00",
+      "identity": "ne_z",
+      "resume": "0x4190d4"
+    },
+    {
+      "pc": "0x4190e5",
+      "owner": "0x418d40",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x4190eb"
+    },
+    {
+      "pc": "0x419114",
+      "owner": "0x418d40",
+      "bytes": "ff1514468a00",
+      "not_admitted": "import:MSVCR80.dll!strncmp"
+    },
+    {
+      "pc": "0x41912e",
+      "owner": "0x418d40",
+      "bytes": "e86dcbffff",
+      "target": "0x415ca0",
+      "resume": "0x419133"
+    },
+    {
+      "pc": "0x419175",
+      "owner": "0x418d40",
+      "bytes": "e876f9ffff",
+      "target": "0x418af0",
+      "resume": "0x41917a"
+    },
+    {
+      "pc": "0x419198",
+      "owner": "0x418d40",
+      "bytes": "e8d3091100",
+      "target": "0x529b70",
+      "resume": "0x41919d"
+    },
+    {
+      "pc": "0x4191cf",
+      "owner": "0x418d40",
+      "bytes": "ffd2",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x4191dc",
+      "owner": "0x418d40",
+      "bytes": "ff1554438a00",
+      "identity": "c_str",
+      "resume": "0x4191e2"
+    },
+    {
+      "pc": "0x4191e8",
+      "owner": "0x418d40",
+      "bytes": "e8937a1000",
+      "target": "0x520c80",
+      "resume": "0x4191ed"
+    },
+    {
+      "pc": "0x4191fc",
+      "owner": "0x418d40",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x419202"
+    },
+    {
+      "pc": "0x41920b",
+      "owner": "0x418d40",
+      "bytes": "e8c088feff",
+      "target": "0x401ad0",
+      "resume": "0x419210"
+    },
+    {
+      "pc": "0x419217",
+      "owner": "0x418d40",
+      "bytes": "e8e4ecffff",
+      "target": "0x417f00",
+      "resume": "0x41921c"
+    },
+    {
+      "pc": "0x419234",
+      "owner": "0x418d40",
+      "bytes": "e877f2ffff",
+      "target": "0x4184b0",
+      "resume": "0x419239"
+    },
+    {
+      "pc": "0x419266",
+      "owner": "0x418d40",
+      "bytes": "e855edffff",
+      "target": "0x417fc0",
+      "resume": "0x41926b"
+    },
+    {
+      "pc": "0x4192c6",
+      "owner": "0x418d40",
+      "bytes": "ff15b0468a00",
+      "not_admitted": "import:MSVCR80.dll!strchr"
+    },
+    {
+      "pc": "0x4192e5",
+      "owner": "0x418d40",
+      "bytes": "e886081100",
+      "target": "0x529b70",
+      "resume": "0x4192ea"
+    },
+    {
+      "pc": "0x4192f2",
+      "owner": "0x418d40",
+      "bytes": "e889791000",
+      "target": "0x520c80",
+      "resume": "0x4192f7"
+    },
+    {
+      "pc": "0x419309",
+      "owner": "0x418d40",
+      "bytes": "e862081100",
+      "target": "0x529b70",
+      "resume": "0x41930e"
+    },
+    {
+      "pc": "0x41931f",
+      "owner": "0x418d40",
+      "bytes": "e89cecffff",
+      "target": "0x417fc0",
+      "resume": "0x419324"
+    },
+    {
+      "pc": "0x419359",
+      "owner": "0x418d40",
+      "bytes": "e822791000",
+      "target": "0x520c80",
+      "resume": "0x41935e"
+    },
+    {
+      "pc": "0x41938e",
+      "owner": "0x418d40",
+      "bytes": "e8ed781000",
+      "target": "0x520c80",
+      "resume": "0x419393"
+    },
+    {
+      "pc": "0x419420",
+      "owner": "0x418d40",
+      "bytes": "ff1534438a00",
+      "identity": "ctor_z",
+      "resume": "0x419426",
+      "input_only": {
+        "form": "esp-relative",
+        "literal": "0x8a698f",
+        "length": 0,
+        "this_from_precall_esp": 76
+      }
+    },
+    {
+      "pc": "0x419444",
+      "owner": "0x418d40",
+      "bytes": "ffd0",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x41945c",
+      "owner": "0x418d40",
+      "bytes": "ffd2",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x419475",
+      "owner": "0x418d40",
+      "bytes": "ff1554438a00",
+      "identity": "c_str",
+      "resume": "0x41947b"
+    },
+    {
+      "pc": "0x41947e",
+      "owner": "0x418d40",
+      "bytes": "ff1554438a00",
+      "identity": "c_str",
+      "resume": "0x419484"
+    },
+    {
+      "pc": "0x41948a",
+      "owner": "0x418d40",
+      "bytes": "e8f1771000",
+      "target": "0x520c80",
+      "resume": "0x41948f"
+    },
+    {
+      "pc": "0x41949e",
+      "owner": "0x418d40",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x4194a4"
+    },
+    {
+      "pc": "0x4194b3",
+      "owner": "0x418d40",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x4194b9"
+    },
+    {
+      "pc": "0x4194c5",
+      "owner": "0x418d40",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x4194cb"
+    },
+    {
+      "pc": "0x4194db",
+      "owner": "0x418d40",
+      "bytes": "e820590000",
+      "target": "0x41ee00",
+      "resume": "0x4194e0"
+    },
+    {
+      "pc": "0x4194f7",
+      "owner": "0x418d40",
+      "bytes": "ffd2",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x419508",
+      "owner": "0x418d40",
+      "bytes": "ff1554438a00",
+      "identity": "c_str",
+      "resume": "0x41950e"
+    },
+    {
+      "pc": "0x419514",
+      "owner": "0x418d40",
+      "bytes": "e867771000",
+      "target": "0x520c80",
+      "resume": "0x419519"
+    },
+    {
+      "pc": "0x41953a",
+      "owner": "0x418d40",
+      "bytes": "ff1538438a00",
+      "identity": "dtor",
+      "resume": "0x419540"
+    },
+    {
+      "pc": "0x4195c3",
+      "owner": "0x418d40",
+      "bytes": "e81885feff",
+      "target": "0x401ae0",
+      "resume": "0x4195c8"
+    },
+    {
+      "pc": "0x4195d4",
+      "owner": "0x418d40",
+      "bytes": "ffd0",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x419605",
+      "owner": "0x418d40",
+      "bytes": "ff1558438a00",
+      "identity": "assign_ref",
+      "resume": "0x41960b"
+    },
+    {
+      "pc": "0x419625",
+      "owner": "0x418d40",
+      "bytes": "ffd0",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x419641",
+      "owner": "0x418d40",
+      "bytes": "ffd0",
+      "not_admitted": "not-near-direct-call"
+    },
+    {
+      "pc": "0x41965e",
+      "owner": "0x418d40",
+      "bytes": "c3",
+      "ret_pop": 0
+    },
+    {
+      "pc": "0x520c80",
+      "owner": "0x520c80",
+      "bytes": "c3",
+      "ret_pop": 0
+    },
+    {
+      "pc": "0x694b96",
+      "owner": "0x694b8e",
+      "bytes": "f3c3",
+      "not_admitted": "return-encoding"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+0x00400000 19073 rows; 234 shift ops
+   INT_LEFT derived interior 3
+   INT_LEFT dynamic - 8
+   INT_LEFT literal interior 1
+   INT_RIGHT derived interior 92
+   INT_RIGHT literal interior 4
+   INT_SRIGHT derived interior 126
+  widths (op,value_bits,count_bits): {('INT_LEFT', 32, 8): 8, ('INT_LEFT', 32, 32): 3, ('INT_LEFT', 64, 32): 1, ('INT_RIGHT', 32, 32): 96, ('INT_SRIGHT', 32, 32): 126}
+  first witnesses (va:op_index,mnemonic,op,bits,known_count): {('derived', 'interior'): ('004011f0:2', 'SHR', 'INT_RIGHT', 32, 2), ('literal', 'interior'): ('00403a21:3', 'SHR', 'INT_RIGHT', 32, 1), ('dynamic', '-'): ('0040e0c4:2', 'SHL', 'INT_LEFT', 32, None)}
+0x00500000 18635 rows; 620 shift ops
+   INT_LEFT derived interior 78
+   INT_LEFT literal interior 38
+   INT_RIGHT derived interior 162
+   INT_RIGHT literal interior 13
+   INT_SRIGHT derived interior 310
+   INT_SRIGHT literal interior 19
+  widths (op,value_bits,count_bits): {('INT_LEFT', 8, 32): 24, ('INT_LEFT', 32, 32): 78, ('INT_LEFT', 64, 32): 14, ('INT_RIGHT', 32, 32): 175, ('INT_SRIGHT', 32, 32): 329}
+  first witnesses (va:op_index,mnemonic,op,bits,known_count): {('derived', 'interior'): ('0050028c:2', 'SAR', 'INT_SRIGHT', 32, 5), ('literal', 'interior'): ('005007ee:2', 'IDIV', 'INT_LEFT', 64, 32)}

@@ -1,0 +1,614 @@
+[
+  {
+    "pc": "0x6e072c",
+    "slot": {
+      "source": "slots",
+      "line": "619",
+      "scope": "tuple",
+      "name": "tp_richcompare",
+      "role": "slot",
+      "target": "0x6e0680",
+      "witness": "0xa165ec"
+    },
+    "name_va": "0x8cb92c",
+    "guard": [
+      [
+        "0x6e0723",
+        "w42-trial",
+        "0x6e0680",
+        "CMP",
+        "83f805",
+        ""
+      ],
+      [
+        "0x6e0726",
+        "w42-trial",
+        "0x6e0680",
+        "JA",
+        "0f87ad000000",
+        ""
+      ],
+      [
+        "0x6e072c",
+        "w42-trial",
+        "0x6e0680",
+        "JMP",
+        "ff2485e4076e00",
+        "04"
+      ]
+    ],
+    "default": [
+      "0x6e07d9",
+      "w46-trial",
+      "0x6e07d9",
+      "POP",
+      "5f",
+      "08"
+    ],
+    "arms": [
+      [
+        0,
+        "0x6e07e4",
+        "0x2e07e4",
+        "8e076e00",
+        [
+          "0x6e078e",
+          "w42-listed",
+          "",
+          "XOR",
+          "33c0",
+          null
+        ]
+      ],
+      [
+        1,
+        "0x6e07e8",
+        "0x2e07e8",
+        "97076e00",
+        [
+          "0x6e0797",
+          "w42-listed",
+          "",
+          "XOR",
+          "33c0",
+          null
+        ]
+      ],
+      [
+        2,
+        "0x6e07ec",
+        "0x2e07ec",
+        "a0076e00",
+        [
+          "0x6e07a0",
+          "w42-listed",
+          "",
+          "XOR",
+          "33c0",
+          null
+        ]
+      ],
+      [
+        3,
+        "0x6e07f0",
+        "0x2e07f0",
+        "a9076e00",
+        [
+          "0x6e07a9",
+          "w42-listed",
+          "",
+          "XOR",
+          "33c0",
+          null
+        ]
+      ],
+      [
+        4,
+        "0x6e07f4",
+        "0x2e07f4",
+        "b2076e00",
+        [
+          "0x6e07b2",
+          "w42-listed",
+          "",
+          "XOR",
+          "33c0",
+          null
+        ]
+      ],
+      [
+        5,
+        "0x6e07f8",
+        "0x2e07f8",
+        "bb076e00",
+        [
+          "0x6e07bb",
+          "w42-listed",
+          "",
+          "XOR",
+          "33c0",
+          null
+        ]
+      ]
+    ],
+    "groups": {
+      "0x6e078e": [
+        0
+      ],
+      "0x6e0797": [
+        1
+      ],
+      "0x6e07a0": [
+        2
+      ],
+      "0x6e07a9": [
+        3
+      ],
+      "0x6e07b2": [
+        4
+      ],
+      "0x6e07bb": [
+        5
+      ]
+    }
+  },
+  {
+    "pc": "0x6eadea",
+    "slot": {
+      "source": "slots",
+      "line": "639",
+      "scope": "str",
+      "name": "tp_richcompare",
+      "role": "slot",
+      "target": "0x6ead90",
+      "witness": "0xa1b4b4"
+    },
+    "name_va": "0x8d4628",
+    "guard": [
+      [
+        "0x6eade5",
+        "w42-trial",
+        "0x6ead90",
+        "CMP",
+        "83fa05",
+        ""
+      ],
+      [
+        "0x6eade8",
+        "w42-trial",
+        "0x6ead90",
+        "JA",
+        "771d",
+        ""
+      ],
+      [
+        "0x6eadea",
+        "w42-trial",
+        "0x6ead90",
+        "JMP",
+        "ff2495e8af6e00",
+        "04"
+      ]
+    ],
+    "default": [
+      "0x6eae07",
+      "w46-trial",
+      "0x6eae07",
+      "CMP",
+      "83fa02",
+      ""
+    ],
+    "arms": [
+      [
+        0,
+        "0x6eafe8",
+        "0x2eafe8",
+        "fcad6e00",
+        [
+          "0x6eadfc",
+          "w42-listed",
+          "",
+          "MOV",
+          "b8d891a100",
+          null
+        ]
+      ],
+      [
+        1,
+        "0x6eafec",
+        "0x2eafec",
+        "f1ad6e00",
+        [
+          "0x6eadf1",
+          "w42-listed",
+          "",
+          "MOV",
+          "b8e491a100",
+          null
+        ]
+      ],
+      [
+        2,
+        "0x6eaff0",
+        "0x2eaff0",
+        "f1ad6e00",
+        [
+          "0x6eadf1",
+          "w42-listed",
+          "",
+          "MOV",
+          "b8e491a100",
+          null
+        ]
+      ],
+      [
+        3,
+        "0x6eaff4",
+        "0x2eaff4",
+        "fcad6e00",
+        [
+          "0x6eadfc",
+          "w42-listed",
+          "",
+          "MOV",
+          "b8d891a100",
+          null
+        ]
+      ],
+      [
+        4,
+        "0x6eaff8",
+        "0x2eaff8",
+        "fcad6e00",
+        [
+          "0x6eadfc",
+          "w42-listed",
+          "",
+          "MOV",
+          "b8d891a100",
+          null
+        ]
+      ],
+      [
+        5,
+        "0x6eaffc",
+        "0x2eaffc",
+        "f1ad6e00",
+        [
+          "0x6eadf1",
+          "w42-listed",
+          "",
+          "MOV",
+          "b8e491a100",
+          null
+        ]
+      ]
+    ],
+    "groups": {
+      "0x6eadfc": [
+        0,
+        3,
+        4
+      ],
+      "0x6eadf1": [
+        1,
+        2,
+        5
+      ]
+    }
+  },
+  {
+    "pc": "0x6eaf90",
+    "slot": {
+      "source": "slots",
+      "line": "639",
+      "scope": "str",
+      "name": "tp_richcompare",
+      "role": "slot",
+      "target": "0x6ead90",
+      "witness": "0xa1b4b4"
+    },
+    "name_va": "0x8d4628",
+    "guard": [
+      [
+        "0x6eaf8a",
+        "w46-second",
+        "0x6eaec1",
+        "CMP",
+        "83fa05",
+        ""
+      ],
+      [
+        "0x6eaf8d",
+        "w46-second",
+        "0x6eaec1",
+        "POP",
+        "5b",
+        "08"
+      ],
+      [
+        "0x6eaf8e",
+        "w46-second",
+        "0x6eaec1",
+        "JA",
+        "774c",
+        ""
+      ],
+      [
+        "0x6eaf90",
+        "w46-second",
+        "0x6eaec1",
+        "JMP",
+        "ff249500b06e00",
+        "04"
+      ]
+    ],
+    "default": [
+      "0x6eafdc",
+      "w46-last",
+      "0x6eafdc",
+      "POP",
+      "5d",
+      "08"
+    ],
+    "arms": [
+      [
+        0,
+        "0x6eb000",
+        "0x2eb000",
+        "97af6e00",
+        [
+          "0x6eaf97",
+          "w42-listed",
+          "",
+          "XOR",
+          "33c0",
+          null
+        ]
+      ],
+      [
+        1,
+        "0x6eb004",
+        "0x2eb004",
+        "a0af6e00",
+        [
+          "0x6eafa0",
+          "w42-listed",
+          "",
+          "XOR",
+          "33d2",
+          null
+        ]
+      ],
+      [
+        2,
+        "0x6eb008",
+        "0x2eb008",
+        "c8af6e00",
+        [
+          "0x6eafc8",
+          "w42-listed",
+          "",
+          "TEST",
+          "85c9",
+          null
+        ]
+      ],
+      [
+        3,
+        "0x6eb00c",
+        "0x2eb00c",
+        "abaf6e00",
+        [
+          "0x6eafab",
+          "w42-listed",
+          "",
+          "XOR",
+          "33c0",
+          null
+        ]
+      ],
+      [
+        4,
+        "0x6eb010",
+        "0x2eb010",
+        "b4af6e00",
+        [
+          "0x6eafb4",
+          "w42-listed",
+          "",
+          "XOR",
+          "33d2",
+          null
+        ]
+      ],
+      [
+        5,
+        "0x6eb014",
+        "0x2eb014",
+        "bfaf6e00",
+        [
+          "0x6eafbf",
+          "w42-listed",
+          "",
+          "XOR",
+          "33c0",
+          null
+        ]
+      ]
+    ],
+    "groups": {
+      "0x6eaf97": [
+        0
+      ],
+      "0x6eafa0": [
+        1
+      ],
+      "0x6eafc8": [
+        2
+      ],
+      "0x6eafab": [
+        3
+      ],
+      "0x6eafb4": [
+        4
+      ],
+      "0x6eafbf": [
+        5
+      ]
+    }
+  },
+  {
+    "pc": "0x7210fb",
+    "slot": {
+      "source": "slots",
+      "line": "806",
+      "scope": "unicode",
+      "name": "tp_richcompare",
+      "role": "slot",
+      "target": "0x721040",
+      "witness": "0xa23b84"
+    },
+    "name_va": "0x8d38ac",
+    "guard": [
+      [
+        "0x7210f6",
+        "w42-trial",
+        "0x721040",
+        "CMP",
+        "83f805",
+        ""
+      ],
+      [
+        "0x7210f9",
+        "w42-trial",
+        "0x721040",
+        "JA",
+        "7776",
+        ""
+      ],
+      [
+        "0x7210fb",
+        "w42-trial",
+        "0x721040",
+        "JMP",
+        "ff24857c117200",
+        "04"
+      ]
+    ],
+    "default": [
+      "0x721171",
+      "w42-listed",
+      "",
+      "PUSH",
+      "56",
+      null
+    ],
+    "arms": [
+      [
+        0,
+        "0x72117c",
+        "0x32117c",
+        "52117200",
+        [
+          "0x721152",
+          "w42-listed",
+          "",
+          "XOR",
+          "33c9",
+          null
+        ]
+      ],
+      [
+        1,
+        "0x721180",
+        "0x321180",
+        "2a117200",
+        [
+          "0x72112a",
+          "w42-listed",
+          "",
+          "XOR",
+          "33d2",
+          null
+        ]
+      ],
+      [
+        2,
+        "0x721184",
+        "0x321184",
+        "02117200",
+        [
+          "0x721102",
+          "w42-listed",
+          "",
+          "XOR",
+          "33c0",
+          null
+        ]
+      ],
+      [
+        3,
+        "0x721188",
+        "0x321188",
+        "16117200",
+        [
+          "0x721116",
+          "w42-listed",
+          "",
+          "XOR",
+          "33c9",
+          null
+        ]
+      ],
+      [
+        4,
+        "0x72118c",
+        "0x32118c",
+        "67117200",
+        [
+          "0x721167",
+          "w42-listed",
+          "",
+          "XOR",
+          "33d2",
+          null
+        ]
+      ],
+      [
+        5,
+        "0x721190",
+        "0x321190",
+        "3e117200",
+        [
+          "0x72113e",
+          "w42-listed",
+          "",
+          "XOR",
+          "33c0",
+          null
+        ]
+      ]
+    ],
+    "groups": {
+      "0x721152": [
+        0
+      ],
+      "0x72112a": [
+        1
+      ],
+      "0x721102": [
+        2
+      ],
+      "0x721116": [
+        3
+      ],
+      "0x721167": [
+        4
+      ],
+      "0x72113e": [
+        5
+      ]
+    }
+  }
+]

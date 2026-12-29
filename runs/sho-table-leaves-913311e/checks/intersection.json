@@ -1,0 +1,32 @@
+{
+  "authority": "42998fd3f741f6bf46bfbaa357699abaa569f3b851b399992d660914f93b9226",
+  "discovery_roots": 260,
+  "agreed_cells": 50,
+  "agreed_leaves": 69,
+  "intersection": [
+    "0x41aad0",
+    "0x536200",
+    "0x537480",
+    "0x826d40",
+    "0x826db0"
+  ],
+  "holds": {
+    "TableAliases": {
+      "0x536200": "no-frozen-cell-majority;no-frozen-target-majority",
+      "0x826d40": "no-frozen-cell-majority;no-frozen-target-majority",
+      "0x537480": "no-frozen-cell-majority;no-frozen-target-majority",
+      "0x826db0": "no-frozen-cell-majority;no-frozen-target-majority",
+      "0x41aad0": "no-frozen-cell-majority"
+    },
+    "CellClosure": {
+      "0x536200": "no-cell-majority;no-distinct-majority;no-unique-owner-pair;shared-installer;table-base-word;table-operand",
+      "0x826d40": "no-cell-majority;no-distinct-majority",
+      "0x537480": "no-cell-majority;no-distinct-majority;no-unique-owner-pair;shared-installer;table-base-word;table-operand",
+      "0x826db0": "no-cell-majority;no-distinct-majority",
+      "0x41aad0": "no-cell-majority"
+    },
+    "LeafSafety": {}
+  },
+  "new_owners": 0,
+  "dispatch_authorized": false
+}

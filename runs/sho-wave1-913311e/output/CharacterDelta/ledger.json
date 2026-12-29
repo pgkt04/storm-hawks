@@ -1,0 +1,2967 @@
+{
+  "schema": "character-delta-1",
+  "inputs": {
+    "old": {
+      "path": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/CharacterModel.pyc",
+      "revision": "7fdeec9101628ed7d3707bfc28f17f817704d607",
+      "blob": "5a815ee0239784b7336f4ac9b990764c470c1dda",
+      "sha256": "4da916ddd5c53039318d487bf13255cd580f0068f494a5dafd11a1101a5f4339",
+      "size": 15056
+    },
+    "new": {
+      "path": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/CharacterModel.pyc",
+      "revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+      "blob": "f3c556177f1e885ef1f76578f869ace9dcf65c99",
+      "sha256": "ad5b0f86ec29df6f536571a4c9f63f026d1a2055642b759823f3f86e7a2ba128",
+      "size": 15319
+    },
+    "source": {
+      "path": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/CharacterModel.py",
+      "revision": "8c50cf4b7f66793f8f9cbabc1172538b0a606980",
+      "blob": "96aa56f858f26d837297c6eca0f7a1f5a3803b6d",
+      "sha256": "a514198b6c7409131443aa4d0566ee9ab07581310b07913e733c862deea84b57",
+      "size": 11334
+    }
+  },
+  "scope": "Static Python 2.5 data; no source equivalence or runtime test. Not approved for execution.",
+  "offsets": "All decimal. PC relative to code_start; source [byte_start,byte_end) in pinned source, apply descending.",
+  "comparison": "Local includes direct constants with child name only, not metadata or nested payloads. Children compared separately.",
+  "counts": {
+    "old": 51,
+    "new": 52,
+    "added": 1,
+    "changed_code": 3,
+    "changed_local": 4,
+    "edits": 4
+  },
+  "edits": [
+    {
+      "scope": "<module>.CharacterModel._fixClothes",
+      "kind": "replace",
+      "line": 246,
+      "byte_start": 8573,
+      "byte_end": 8616,
+      "source_anchor": "self.fix_dyes_for_bodyparts('body', 'head')",
+      "expected": "self.fix_dyes_for_bodyparts('body', 'head')",
+      "replacement": "BigWorld.callback(0.1, lambda: self.fix_dyes_for_bodyparts('body', 'head'))",
+      "old": {
+        "text": "self.fix_dyes_for_bodyparts('body', 'head')",
+        "instructions": [
+          {
+            "pc": 113,
+            "line": 263,
+            "opcode": 124,
+            "op": "LOAD_FAST",
+            "arg": 0,
+            "resolved": {
+              "bytes_latin1": "self"
+            }
+          },
+          {
+            "pc": 116,
+            "line": 263,
+            "opcode": 105,
+            "op": "LOAD_ATTR",
+            "arg": 8,
+            "resolved": {
+              "bytes_latin1": "fix_dyes_for_bodyparts"
+            }
+          },
+          {
+            "pc": 119,
+            "line": 263,
+            "opcode": 100,
+            "op": "LOAD_CONST",
+            "arg": 7,
+            "resolved": {
+              "bytes_latin1": "body"
+            }
+          },
+          {
+            "pc": 122,
+            "line": 263,
+            "opcode": 100,
+            "op": "LOAD_CONST",
+            "arg": 8,
+            "resolved": {
+              "bytes_latin1": "head"
+            }
+          },
+          {
+            "pc": 125,
+            "line": 263,
+            "opcode": 131,
+            "op": "CALL_FUNCTION",
+            "arg": 2,
+            "resolved": 2
+          },
+          {
+            "pc": 128,
+            "line": 263,
+            "opcode": 1,
+            "op": "POP_TOP"
+          }
+        ],
+        "nested": []
+      },
+      "new": {
+        "text": "BigWorld.callback(0.1, lambda: self.fix_dyes_for_bodyparts('body', 'head'))",
+        "instructions": [
+          {
+            "pc": 113,
+            "line": 247,
+            "opcode": 116,
+            "op": "LOAD_GLOBAL",
+            "arg": 8,
+            "resolved": {
+              "bytes_latin1": "BigWorld"
+            }
+          },
+          {
+            "pc": 116,
+            "line": 247,
+            "opcode": 105,
+            "op": "LOAD_ATTR",
+            "arg": 9,
+            "resolved": {
+              "bytes_latin1": "callback"
+            }
+          },
+          {
+            "pc": 119,
+            "line": 247,
+            "opcode": 100,
+            "op": "LOAD_CONST",
+            "arg": 7,
+            "resolved": {
+              "binary64_hex": "0x1.999999999999ap-4",
+              "decimal": "0.1"
+            }
+          },
+          {
+            "pc": 122,
+            "line": 247,
+            "opcode": 135,
+            "op": "LOAD_CLOSURE",
+            "arg": 0,
+            "resolved": {
+              "bytes_latin1": "self"
+            }
+          },
+          {
+            "pc": 125,
+            "line": 247,
+            "opcode": 102,
+            "op": "BUILD_TUPLE",
+            "arg": 1,
+            "resolved": 1
+          },
+          {
+            "pc": 128,
+            "line": 247,
+            "opcode": 100,
+            "op": "LOAD_CONST",
+            "arg": 8,
+            "resolved": {
+              "code": "<lambda>"
+            }
+          },
+          {
+            "pc": 131,
+            "line": 247,
+            "opcode": 134,
+            "op": "MAKE_CLOSURE",
+            "arg": 0,
+            "resolved": 0
+          },
+          {
+            "pc": 134,
+            "line": 247,
+            "opcode": 131,
+            "op": "CALL_FUNCTION",
+            "arg": 2,
+            "resolved": 2
+          },
+          {
+            "pc": 137,
+            "line": 247,
+            "opcode": 1,
+            "op": "POP_TOP"
+          }
+        ],
+        "nested": [
+          {
+            "code": {
+              "record": 11136,
+              "code_start": 11158,
+              "code_bytes": 16,
+              "code_sha256": "1580d7e19ef4de3b551d8ab044df0d36cbce4761b6613e34481891bde3517b67",
+              "instructions": 6,
+              "constants": 2,
+              "argc": 0,
+              "nlocals": 0,
+              "stack": 3,
+              "flags": 19,
+              "firstline": 247,
+              "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+              "lnotab_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "captured": [
+              "self"
+            ],
+            "instructions": [
+              {
+                "pc": 0,
+                "line": 247,
+                "opcode": 136,
+                "op": "LOAD_DEREF",
+                "arg": 0,
+                "resolved": {
+                  "bytes_latin1": "self"
+                }
+              },
+              {
+                "pc": 3,
+                "line": 247,
+                "opcode": 105,
+                "op": "LOAD_ATTR",
+                "arg": 0,
+                "resolved": {
+                  "bytes_latin1": "fix_dyes_for_bodyparts"
+                }
+              },
+              {
+                "pc": 6,
+                "line": 247,
+                "opcode": 100,
+                "op": "LOAD_CONST",
+                "arg": 0,
+                "resolved": {
+                  "bytes_latin1": "body"
+                }
+              },
+              {
+                "pc": 9,
+                "line": 247,
+                "opcode": 100,
+                "op": "LOAD_CONST",
+                "arg": 1,
+                "resolved": {
+                  "bytes_latin1": "head"
+                }
+              },
+              {
+                "pc": 12,
+                "line": 247,
+                "opcode": 131,
+                "op": "CALL_FUNCTION",
+                "arg": 2,
+                "resolved": 2
+              },
+              {
+                "pc": 15,
+                "line": 247,
+                "opcode": 83,
+                "op": "RETURN_VALUE"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "scope": "<module>",
+      "kind": "replace",
+      "line": 313,
+      "byte_start": 10666,
+      "byte_end": 10715,
+      "source_anchor": "def HumanCharacter(entity, hair, dyes, gender=1):",
+      "expected": "def HumanCharacter(entity, hair, dyes, gender=1):",
+      "replacement": "def HumanCharacter(entity, hair, dyes, gender=1, clothes=0):",
+      "old": {
+        "text": "def HumanCharacter(entity, hair, dyes, gender=1):",
+        "instructions": [
+          {
+            "pc": 216,
+            "line": 342,
+            "opcode": 100,
+            "op": "LOAD_CONST",
+            "arg": 26,
+            "resolved": 1
+          },
+          {
+            "pc": 219,
+            "line": 342,
+            "opcode": 100,
+            "op": "LOAD_CONST",
+            "arg": 27,
+            "resolved": {
+              "code": "HumanCharacter"
+            }
+          },
+          {
+            "pc": 222,
+            "line": 342,
+            "opcode": 132,
+            "op": "MAKE_FUNCTION",
+            "arg": 1,
+            "resolved": 1
+          },
+          {
+            "pc": 225,
+            "line": 342,
+            "opcode": 90,
+            "op": "STORE_NAME",
+            "arg": 17,
+            "resolved": {
+              "bytes_latin1": "HumanCharacter"
+            }
+          }
+        ],
+        "nested": [],
+        "params": [
+          "entity",
+          "hair",
+          "dyes",
+          "gender"
+        ],
+        "defaults": [
+          1
+        ]
+      },
+      "new": {
+        "text": "def HumanCharacter(entity, hair, dyes, gender=1, clothes=0):",
+        "instructions": [
+          {
+            "pc": 216,
+            "line": 314,
+            "opcode": 100,
+            "op": "LOAD_CONST",
+            "arg": 26,
+            "resolved": 1
+          },
+          {
+            "pc": 219,
+            "line": 314,
+            "opcode": 100,
+            "op": "LOAD_CONST",
+            "arg": 27,
+            "resolved": 0
+          },
+          {
+            "pc": 222,
+            "line": 314,
+            "opcode": 100,
+            "op": "LOAD_CONST",
+            "arg": 28,
+            "resolved": {
+              "code": "HumanCharacter"
+            }
+          },
+          {
+            "pc": 225,
+            "line": 314,
+            "opcode": 132,
+            "op": "MAKE_FUNCTION",
+            "arg": 2,
+            "resolved": 2
+          },
+          {
+            "pc": 228,
+            "line": 314,
+            "opcode": 90,
+            "op": "STORE_NAME",
+            "arg": 17,
+            "resolved": {
+              "bytes_latin1": "HumanCharacter"
+            }
+          }
+        ],
+        "nested": [],
+        "params": [
+          "entity",
+          "hair",
+          "dyes",
+          "gender",
+          "clothes"
+        ],
+        "defaults": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "scope": "<module>.HumanCharacter",
+      "kind": "insert",
+      "line": 314,
+      "byte_start": 10716,
+      "byte_end": 10716,
+      "source_anchor": "cm = CharacterModel(entity, 'human', gender, hair)",
+      "expected": "",
+      "replacement": "    print '[Character Model] Human Character Called', clothes\n",
+      "old": null,
+      "new": {
+        "text": "print '[Character Model] Human Character Called', clothes",
+        "instructions": [
+          {
+            "pc": 0,
+            "line": 315,
+            "opcode": 100,
+            "op": "LOAD_CONST",
+            "arg": 1,
+            "resolved": {
+              "bytes_latin1": "[Character Model] Human Character Called"
+            }
+          },
+          {
+            "pc": 3,
+            "line": 315,
+            "opcode": 71,
+            "op": "PRINT_ITEM"
+          },
+          {
+            "pc": 4,
+            "line": 315,
+            "opcode": 124,
+            "op": "LOAD_FAST",
+            "arg": 4,
+            "resolved": {
+              "bytes_latin1": "clothes"
+            }
+          },
+          {
+            "pc": 7,
+            "line": 315,
+            "opcode": 71,
+            "op": "PRINT_ITEM"
+          },
+          {
+            "pc": 8,
+            "line": 315,
+            "opcode": 72,
+            "op": "PRINT_NEWLINE"
+          }
+        ],
+        "nested": []
+      }
+    },
+    {
+      "scope": "<module>.HumanCharacter",
+      "kind": "replace",
+      "line": 316,
+      "byte_start": 10794,
+      "byte_end": 10808,
+      "source_anchor": "cm.clothes = 0",
+      "expected": "cm.clothes = 0",
+      "replacement": "cm.clothes = clothes",
+      "old": {
+        "text": "cm.clothes = 0",
+        "instructions": [
+          {
+            "pc": 30,
+            "line": 345,
+            "opcode": 100,
+            "op": "LOAD_CONST",
+            "arg": 2,
+            "resolved": 0
+          },
+          {
+            "pc": 33,
+            "line": 345,
+            "opcode": 124,
+            "op": "LOAD_FAST",
+            "arg": 4,
+            "resolved": {
+              "bytes_latin1": "cm"
+            }
+          },
+          {
+            "pc": 36,
+            "line": 345,
+            "opcode": 95,
+            "op": "STORE_ATTR",
+            "arg": 2,
+            "resolved": {
+              "bytes_latin1": "clothes"
+            }
+          }
+        ],
+        "nested": []
+      },
+      "new": {
+        "text": "cm.clothes = clothes",
+        "instructions": [
+          {
+            "pc": 39,
+            "line": 318,
+            "opcode": 124,
+            "op": "LOAD_FAST",
+            "arg": 4,
+            "resolved": {
+              "bytes_latin1": "clothes"
+            }
+          },
+          {
+            "pc": 42,
+            "line": 318,
+            "opcode": 124,
+            "op": "LOAD_FAST",
+            "arg": 5,
+            "resolved": {
+              "bytes_latin1": "cm"
+            }
+          },
+          {
+            "pc": 45,
+            "line": 318,
+            "opcode": 95,
+            "op": "STORE_ATTR",
+            "arg": 2,
+            "resolved": {
+              "bytes_latin1": "clothes"
+            }
+          }
+        ],
+        "nested": []
+      }
+    }
+  ],
+  "objects": {
+    "<module>": {
+      "new": {
+        "record": 8,
+        "code_start": 30,
+        "code_bytes": 235,
+        "code_sha256": "9a0ec7e25d6421dfc45d5a38873fcf3f89cb9356790b3d58dc92a70dc930c933",
+        "instructions": 83,
+        "constants": 31,
+        "argc": 0,
+        "nlocals": 0,
+        "stack": 11,
+        "flags": 64,
+        "firstline": 6,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "6ea901c0b72ea85ae1b2a878ffb825526184ed5aab1ad74e554509e6f8da64d4"
+      },
+      "old": {
+        "record": 8,
+        "code_start": 30,
+        "code_bytes": 232,
+        "code_sha256": "a7d541f8a9b1a39d9e115c7021190a094326df3b38e471648020ebd1cffa1143",
+        "instructions": 82,
+        "constants": 30,
+        "argc": 0,
+        "nlocals": 0,
+        "stack": 11,
+        "flags": 64,
+        "firstline": 1,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "af8c36280d8be2fa536a23bc1cd2d1e72410c2fd8aa2f3c7733e6350216cf2f7"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "local_change",
+      "changes": {
+        "consts": [
+          {
+            "old_start": 27,
+            "old_values": [],
+            "new_start": 27,
+            "new_values": [
+              0
+            ]
+          }
+        ],
+        "code": "see code_sha256 and change evidence"
+      },
+      "other_evidence": [],
+      "equal_operand_changed_index_or_target_count": 2
+    },
+    "<module>.<genexpr>": {
+      "new": {
+        "record": 302,
+        "code_start": 324,
+        "code_bytes": 40,
+        "code_sha256": "f84d180a25b7b07302b3e9fc9e99f7629c228a8911dc00c902dda27c5abd6f59",
+        "instructions": 16,
+        "constants": 1,
+        "argc": 1,
+        "nlocals": 2,
+        "stack": 5,
+        "flags": 99,
+        "firstline": 8,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "a2c4aed1cf757cd9a509734a267ffc7b1166b55f4c8f9c3e3550c56e743328fc"
+      },
+      "old": {
+        "record": 299,
+        "code_start": 321,
+        "code_bytes": 40,
+        "code_sha256": "f84d180a25b7b07302b3e9fc9e99f7629c228a8911dc00c902dda27c5abd6f59",
+        "instructions": 16,
+        "constants": 1,
+        "argc": 1,
+        "nlocals": 2,
+        "stack": 5,
+        "flags": 99,
+        "firstline": 8,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "1e41fa5a397c649fafed65eff53596d2a39f114b8142acb53a5cb5a7b564496e"
+      },
+      "metadata_changes": [
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.path": {
+      "new": {
+        "record": 612,
+        "code_start": 634,
+        "code_bytes": 21,
+        "code_sha256": "7dccc5f1723c1cac6114b87cad848d54fa6489a21e4d85faf53be66d1f425f89",
+        "instructions": 9,
+        "constants": 3,
+        "argc": 4,
+        "nlocals": 5,
+        "stack": 2,
+        "flags": 67,
+        "firstline": 13,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "6f2ce52926f1aa673d944a7b7d5d7b7551780e7ac8113364f344d1562b53b3d9"
+      },
+      "old": {
+        "record": 610,
+        "code_start": 632,
+        "code_bytes": 21,
+        "code_sha256": "7dccc5f1723c1cac6114b87cad848d54fa6489a21e4d85faf53be66d1f425f89",
+        "instructions": 9,
+        "constants": 3,
+        "argc": 4,
+        "nlocals": 5,
+        "stack": 2,
+        "flags": 67,
+        "firstline": 17,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "6f2ce52926f1aa673d944a7b7d5d7b7551780e7ac8113364f344d1562b53b3d9"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.FakeHair": {
+      "new": {
+        "record": 924,
+        "code_start": 946,
+        "code_bytes": 23,
+        "code_sha256": "dd5a521e0df8d3122b2f1d27fa3b68ab951d39b838a23497d5e60b007113480d",
+        "instructions": 9,
+        "constants": 2,
+        "argc": 0,
+        "nlocals": 0,
+        "stack": 1,
+        "flags": 66,
+        "firstline": 18,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "308332645563c4e0c1f53fafc50f9e736fa7035176d327180246ccf11639cfaa"
+      },
+      "old": {
+        "record": 923,
+        "code_start": 945,
+        "code_bytes": 23,
+        "code_sha256": "dd5a521e0df8d3122b2f1d27fa3b68ab951d39b838a23497d5e60b007113480d",
+        "instructions": 9,
+        "constants": 2,
+        "argc": 0,
+        "nlocals": 0,
+        "stack": 1,
+        "flags": 66,
+        "firstline": 22,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "55a5c0ef7ea48158ba2d67787f2c0bc7fc6387916fd2ae57c4994d0596b8a20b"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "local_change",
+      "changes": {
+        "consts": [
+          {
+            "old_start": 0,
+            "old_values": [
+              {
+                "bytes": 219,
+                "sha256": "eef104cf59c0fbd5e09a50aa1fd533ff03516d5f79cfea9e006a26d5ce229ab4"
+              }
+            ],
+            "new_start": 0,
+            "new_values": [
+              {
+                "bytes": 233,
+                "sha256": "8b59189078ca136487e68621ebb24cf74cae161ef5de53a3332e4e72f3bc68ca"
+              }
+            ]
+          }
+        ]
+      },
+      "other_evidence": [
+        {
+          "kind": "doc_already_matches_source",
+          "source_line": 19,
+          "tabs_expanded": 2,
+          "old": [
+            {
+              "pc": 6,
+              "line": 25,
+              "opcode": 100,
+              "op": "LOAD_CONST",
+              "arg": 0,
+              "resolved": {
+                "bytes": 219,
+                "sha256": "eef104cf59c0fbd5e09a50aa1fd533ff03516d5f79cfea9e006a26d5ce229ab4"
+              }
+            },
+            {
+              "pc": 9,
+              "line": 25,
+              "opcode": 90,
+              "op": "STORE_NAME",
+              "arg": 2,
+              "resolved": {
+                "bytes_latin1": "__doc__"
+              }
+            }
+          ],
+          "new": [
+            {
+              "pc": 6,
+              "line": 21,
+              "opcode": 100,
+              "op": "LOAD_CONST",
+              "arg": 0,
+              "resolved": {
+                "bytes": 233,
+                "sha256": "8b59189078ca136487e68621ebb24cf74cae161ef5de53a3332e4e72f3bc68ca"
+              }
+            },
+            {
+              "pc": 9,
+              "line": 21,
+              "opcode": 90,
+              "op": "STORE_NAME",
+              "arg": 2,
+              "resolved": {
+                "bytes_latin1": "__doc__"
+              }
+            }
+          ]
+        }
+      ],
+      "equal_operand_changed_index_or_target_count": 0
+    },
+    "<module>.FakeHair.__init__": {
+      "new": {
+        "record": 1212,
+        "code_start": 1234,
+        "code_bytes": 38,
+        "code_sha256": "23a82fc3a0cc49879338f1a0bd658267bfa458a4c92df9a286d0f2267322ee3e",
+        "instructions": 14,
+        "constants": 3,
+        "argc": 1,
+        "nlocals": 2,
+        "stack": 3,
+        "flags": 67,
+        "firstline": 23,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "83ba0d0062df410d96dfbd2ec17519f87adc8cb56a8b202759de219bb0749609"
+      },
+      "old": {
+        "record": 1197,
+        "code_start": 1219,
+        "code_bytes": 38,
+        "code_sha256": "23a82fc3a0cc49879338f1a0bd658267bfa458a4c92df9a286d0f2267322ee3e",
+        "instructions": 14,
+        "constants": 3,
+        "argc": 1,
+        "nlocals": 2,
+        "stack": 3,
+        "flags": 67,
+        "firstline": 26,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "0a911aa2240f15c4074e09230c90e1cdfc035277895881c20bfa1b7e5b1a2a72"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.FakeHair.__init__.FakeHairdye": {
+      "new": {
+        "record": 1294,
+        "code_start": 1316,
+        "code_bytes": 17,
+        "code_sha256": "2a5e426b6e39b719f6f5d0909a45f7549fa0c9e60700ef11412f576ba6d1df9b",
+        "instructions": 7,
+        "constants": 1,
+        "argc": 0,
+        "nlocals": 0,
+        "stack": 1,
+        "flags": 66,
+        "firstline": 25,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "f94d7226f46fe9ddfec9f135a4eda91558f9f4f0ed7ee6a0b8bcabd30ba62c53"
+      },
+      "old": {
+        "record": 1279,
+        "code_start": 1301,
+        "code_bytes": 17,
+        "code_sha256": "2a5e426b6e39b719f6f5d0909a45f7549fa0c9e60700ef11412f576ba6d1df9b",
+        "instructions": 7,
+        "constants": 1,
+        "argc": 0,
+        "nlocals": 0,
+        "stack": 1,
+        "flags": 66,
+        "firstline": 27,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "2347f5a2b07e8617c56ff8a8f88f2d970f977345034e04068c4644900393e2d4"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.FakeHair.__init__.FakeHairdye.__nonzero__": {
+      "new": {
+        "record": 1338,
+        "code_start": 1360,
+        "code_bytes": 4,
+        "code_sha256": "4420b0775389d7880be517293fbfbe42ae870d7c1dc39b76a9df6439b24ddcb4",
+        "instructions": 2,
+        "constants": 1,
+        "argc": 1,
+        "nlocals": 1,
+        "stack": 1,
+        "flags": 83,
+        "firstline": 27,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2"
+      },
+      "old": {
+        "record": 1323,
+        "code_start": 1345,
+        "code_bytes": 4,
+        "code_sha256": "4420b0775389d7880be517293fbfbe42ae870d7c1dc39b76a9df6439b24ddcb4",
+        "instructions": 2,
+        "constants": 1,
+        "argc": 1,
+        "nlocals": 1,
+        "stack": 1,
+        "flags": 83,
+        "firstline": 28,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.make_hair": {
+      "new": {
+        "record": 1850,
+        "code_start": 1872,
+        "code_bytes": 71,
+        "code_sha256": "0f63c844e2217932da489b2fc1292b01d4fcbe0c035783e6d5ee4dba75ccec5c",
+        "instructions": 27,
+        "constants": 5,
+        "argc": 3,
+        "nlocals": 4,
+        "stack": 7,
+        "flags": 67,
+        "firstline": 33,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "dd0f9baf32a8db9daba381390acba8bc5568eb0a476b6662309d1f7996285930"
+      },
+      "old": {
+        "record": 1837,
+        "code_start": 1859,
+        "code_bytes": 71,
+        "code_sha256": "0f63c844e2217932da489b2fc1292b01d4fcbe0c035783e6d5ee4dba75ccec5c",
+        "instructions": 27,
+        "constants": 5,
+        "argc": 3,
+        "nlocals": 4,
+        "stack": 7,
+        "flags": 67,
+        "firstline": 32,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "3ba9f4a63a36cd80857ebb1fc1f0fed0494cbbd2ce11ce6ce82cd905690c6ac4"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.make_armour": {
+      "new": {
+        "record": 2153,
+        "code_start": 2175,
+        "code_bytes": 28,
+        "code_sha256": "916e4b824b8187a0a483852b6e8af0d3950348f8b88b8d492a5c090ca5d48a90",
+        "instructions": 10,
+        "constants": 2,
+        "argc": 3,
+        "nlocals": 3,
+        "stack": 6,
+        "flags": 67,
+        "firstline": 41,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2"
+      },
+      "old": {
+        "record": 2141,
+        "code_start": 2163,
+        "code_bytes": 28,
+        "code_sha256": "916e4b824b8187a0a483852b6e8af0d3950348f8b88b8d492a5c090ca5d48a90",
+        "instructions": 10,
+        "constants": 2,
+        "argc": 3,
+        "nlocals": 3,
+        "stack": 6,
+        "flags": 67,
+        "firstline": 39,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.make_vehicle": {
+      "new": {
+        "record": 2357,
+        "code_start": 2379,
+        "code_bytes": 20,
+        "code_sha256": "24cdf0bdf8666d2171c8c5493d1b6946ec9a04866c6b4e7a586918506aad1c28",
+        "instructions": 8,
+        "constants": 2,
+        "argc": 2,
+        "nlocals": 2,
+        "stack": 3,
+        "flags": 67,
+        "firstline": 45,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2"
+      },
+      "old": {
+        "record": 2346,
+        "code_start": 2368,
+        "code_bytes": 20,
+        "code_sha256": "24cdf0bdf8666d2171c8c5493d1b6946ec9a04866c6b4e7a586918506aad1c28",
+        "instructions": 8,
+        "constants": 2,
+        "argc": 2,
+        "nlocals": 2,
+        "stack": 3,
+        "flags": 67,
+        "firstline": 43,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.takeModelFrom": {
+      "new": {
+        "record": 2599,
+        "code_start": 2621,
+        "code_bytes": 35,
+        "code_sha256": "e202d873072201ff1a1ff9adbc4a8f7e141f72a82d951e64f80eea4b83fc3084",
+        "instructions": 13,
+        "constants": 2,
+        "argc": 2,
+        "nlocals": 3,
+        "stack": 4,
+        "flags": 67,
+        "firstline": 49,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "3ad505627b2bb61447a081c87d32cc8e6ceed03cbc730e68bc668154ef6de5cd"
+      },
+      "old": {
+        "record": 2589,
+        "code_start": 2611,
+        "code_bytes": 35,
+        "code_sha256": "e202d873072201ff1a1ff9adbc4a8f7e141f72a82d951e64f80eea4b83fc3084",
+        "instructions": 13,
+        "constants": 2,
+        "argc": 2,
+        "nlocals": 3,
+        "stack": 4,
+        "flags": 67,
+        "firstline": 47,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "3ad505627b2bb61447a081c87d32cc8e6ceed03cbc730e68bc668154ef6de5cd"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.giveModelTo": {
+      "new": {
+        "record": 2915,
+        "code_start": 2937,
+        "code_bytes": 35,
+        "code_sha256": "cb246f83cca20320ca8030824fb52c9762c1bd7b2514ed559f31d911d359d395",
+        "instructions": 13,
+        "constants": 1,
+        "argc": 3,
+        "nlocals": 4,
+        "stack": 4,
+        "flags": 67,
+        "firstline": 56,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "3ad505627b2bb61447a081c87d32cc8e6ceed03cbc730e68bc668154ef6de5cd"
+      },
+      "old": {
+        "record": 2906,
+        "code_start": 2928,
+        "code_bytes": 35,
+        "code_sha256": "cb246f83cca20320ca8030824fb52c9762c1bd7b2514ed559f31d911d359d395",
+        "instructions": 13,
+        "constants": 1,
+        "argc": 3,
+        "nlocals": 4,
+        "stack": 4,
+        "flags": 67,
+        "firstline": 54,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "3ad505627b2bb61447a081c87d32cc8e6ceed03cbc730e68bc668154ef6de5cd"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.Vehicle": {
+      "new": {
+        "record": 3247,
+        "code_start": 3269,
+        "code_bytes": 50,
+        "code_sha256": "94bdc6b5e61943587189340ee6101dd42fcd7f5f021ef838a40da3ee35e183fb",
+        "instructions": 18,
+        "constants": 3,
+        "argc": 0,
+        "nlocals": 0,
+        "stack": 3,
+        "flags": 66,
+        "firstline": 63,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "58f93899029c543ee0786f52dbc00f71da1695ac71bad4ccb2a035db7924664d"
+      },
+      "old": {
+        "record": 3239,
+        "code_start": 3261,
+        "code_bytes": 50,
+        "code_sha256": "94bdc6b5e61943587189340ee6101dd42fcd7f5f021ef838a40da3ee35e183fb",
+        "instructions": 18,
+        "constants": 3,
+        "argc": 0,
+        "nlocals": 0,
+        "stack": 3,
+        "flags": 66,
+        "firstline": 61,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "2fa2e4166d2ff007ad1540b8e39ff32229d55ea701941fb94a2de11951f1422f"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.Vehicle.__init__": {
+      "new": {
+        "record": 3324,
+        "code_start": 3346,
+        "code_bytes": 31,
+        "code_sha256": "99540fb02d9b8064c1359933b33863276c8c51e8d5185d34eee36a19b902abbb",
+        "instructions": 11,
+        "constants": 1,
+        "argc": 4,
+        "nlocals": 4,
+        "stack": 3,
+        "flags": 67,
+        "firstline": 65,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "9bdf6642c2b23a38cba6f5491b35fc9655f6173b4a61ac52da09b9877c6a6956"
+      },
+      "old": {
+        "record": 3316,
+        "code_start": 3338,
+        "code_bytes": 31,
+        "code_sha256": "99540fb02d9b8064c1359933b33863276c8c51e8d5185d34eee36a19b902abbb",
+        "instructions": 11,
+        "constants": 1,
+        "argc": 4,
+        "nlocals": 4,
+        "stack": 3,
+        "flags": 67,
+        "firstline": 62,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "9bdf6642c2b23a38cba6f5491b35fc9655f6173b4a61ac52da09b9877c6a6956"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.Vehicle._getOn": {
+      "new": {
+        "record": 3509,
+        "code_start": 3531,
+        "code_bytes": 7,
+        "code_sha256": "2683932ea621d1377f64bf81c4d6c0ed6070c04cd796bb7b04acf8d6bdf5de23",
+        "instructions": 3,
+        "constants": 1,
+        "argc": 2,
+        "nlocals": 2,
+        "stack": 1,
+        "flags": 67,
+        "firstline": 69,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2"
+      },
+      "old": {
+        "record": 3502,
+        "code_start": 3524,
+        "code_bytes": 7,
+        "code_sha256": "2683932ea621d1377f64bf81c4d6c0ed6070c04cd796bb7b04acf8d6bdf5de23",
+        "instructions": 3,
+        "constants": 1,
+        "argc": 2,
+        "nlocals": 2,
+        "stack": 1,
+        "flags": 67,
+        "firstline": 67,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.Vehicle._setOn": {
+      "new": {
+        "record": 3658,
+        "code_start": 3680,
+        "code_bytes": 44,
+        "code_sha256": "17a77a2b21831e49e4f841ddb6545ba1a05c70b509c5164415c405ff4628d9fc",
+        "instructions": 18,
+        "constants": 1,
+        "argc": 2,
+        "nlocals": 2,
+        "stack": 2,
+        "flags": 67,
+        "firstline": 72,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "5c2112cdc97727da927e1d298f16ca235315c819969f45c1e2e0c610e3d3fa66"
+      },
+      "old": {
+        "record": 3650,
+        "code_start": 3672,
+        "code_bytes": 44,
+        "code_sha256": "17a77a2b21831e49e4f841ddb6545ba1a05c70b509c5164415c405ff4628d9fc",
+        "instructions": 18,
+        "constants": 1,
+        "argc": 2,
+        "nlocals": 2,
+        "stack": 2,
+        "flags": 67,
+        "firstline": 68,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "32dae20f2942b1136683cc5466b473961ca70233d85b711f9a20d237b6eadded"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.Skyride": {
+      "new": {
+        "record": 4015,
+        "code_start": 4037,
+        "code_bytes": 35,
+        "code_sha256": "829af63f4abe7a987000fd75575aa803bb0a484dd775198dce388749d54ab5f9",
+        "instructions": 13,
+        "constants": 3,
+        "argc": 0,
+        "nlocals": 0,
+        "stack": 1,
+        "flags": 66,
+        "firstline": 82,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "369b22aafc4f69c0a1cec487c52bc594af53b4e951a8daee8164b398a9612afa"
+      },
+      "old": {
+        "record": 4009,
+        "code_start": 4031,
+        "code_bytes": 35,
+        "code_sha256": "829af63f4abe7a987000fd75575aa803bb0a484dd775198dce388749d54ab5f9",
+        "instructions": 13,
+        "constants": 3,
+        "argc": 0,
+        "nlocals": 0,
+        "stack": 1,
+        "flags": 66,
+        "firstline": 75,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "d85a83108882c514222bbb9d209a3410cc3a238b417d55ea426847b491c259ae"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.Skyride.__init__": {
+      "new": {
+        "record": 4077,
+        "code_start": 4099,
+        "code_bytes": 120,
+        "code_sha256": "c342b239dd45215814ea41e17063277a54fd5c56d5fa854b04a2fab851807592",
+        "instructions": 44,
+        "constants": 15,
+        "argc": 1,
+        "nlocals": 5,
+        "stack": 7,
+        "flags": 67,
+        "firstline": 84,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "69311b04cc61b0b4fdb26fbeb08a14de739b612df1d8e4db7c7e3701ce688ba6"
+      },
+      "old": {
+        "record": 4071,
+        "code_start": 4093,
+        "code_bytes": 120,
+        "code_sha256": "c342b239dd45215814ea41e17063277a54fd5c56d5fa854b04a2fab851807592",
+        "instructions": 44,
+        "constants": 15,
+        "argc": 1,
+        "nlocals": 5,
+        "stack": 7,
+        "flags": 67,
+        "firstline": 76,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "c2192352b10bc8bf4650eb9f285c63d97ea7c923fd6a54307c3223efa27be969"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.Skyride._turnOn": {
+      "new": {
+        "record": 4650,
+        "code_start": 4672,
+        "code_bytes": 68,
+        "code_sha256": "e09866e9896f18592360c6eb35197e1146bbc359af760e5dada32ae357a8fbb8",
+        "instructions": 26,
+        "constants": 1,
+        "argc": 1,
+        "nlocals": 4,
+        "stack": 5,
+        "flags": 67,
+        "firstline": 93,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "4c0c99f7f0817aac7e484c37fedf883afe78de312b1c426c1c3ca58c02a6c309"
+      },
+      "old": {
+        "record": 4649,
+        "code_start": 4671,
+        "code_bytes": 68,
+        "code_sha256": "e09866e9896f18592360c6eb35197e1146bbc359af760e5dada32ae357a8fbb8",
+        "instructions": 26,
+        "constants": 1,
+        "argc": 1,
+        "nlocals": 4,
+        "stack": 5,
+        "flags": 67,
+        "firstline": 97,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "4c0c99f7f0817aac7e484c37fedf883afe78de312b1c426c1c3ca58c02a6c309"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.Skyride._turnOff": {
+      "new": {
+        "record": 4880,
+        "code_start": 4902,
+        "code_bytes": 47,
+        "code_sha256": "0b80db7753ef41a5891e20e450bf4099fc52e6fade9f2ca61525c79a8a0dd730",
+        "instructions": 19,
+        "constants": 2,
+        "argc": 1,
+        "nlocals": 2,
+        "stack": 5,
+        "flags": 67,
+        "firstline": 98,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "7444122fc3f56006eef65ffe5038a425194935d6db37a8cc0bc8d2def88cd9e4"
+      },
+      "old": {
+        "record": 4880,
+        "code_start": 4902,
+        "code_bytes": 47,
+        "code_sha256": "0b80db7753ef41a5891e20e450bf4099fc52e6fade9f2ca61525c79a8a0dd730",
+        "instructions": 19,
+        "constants": 2,
+        "argc": 1,
+        "nlocals": 2,
+        "stack": 5,
+        "flags": 67,
+        "firstline": 103,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "52ec5d655b2ef038984628fc046a60513fa33ff68c376d8f4d8e39c08d890f5b"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.translateColour": {
+      "new": {
+        "record": 5198,
+        "code_start": 5220,
+        "code_bytes": 132,
+        "code_sha256": "8f42c00646d9cbcca1f764a75af2817c6527852d2ced5cdf2a2d23179fb16e78",
+        "instructions": 52,
+        "constants": 7,
+        "argc": 2,
+        "nlocals": 3,
+        "stack": 5,
+        "flags": 3,
+        "firstline": 105,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "b835c670799f3dbc5d661aa886f4f2cec7a7e1dd5b6193d2a31a9123ba12b62d"
+      },
+      "old": {
+        "record": 5198,
+        "code_start": 5220,
+        "code_bytes": 132,
+        "code_sha256": "8f42c00646d9cbcca1f764a75af2817c6527852d2ced5cdf2a2d23179fb16e78",
+        "instructions": 52,
+        "constants": 7,
+        "argc": 2,
+        "nlocals": 3,
+        "stack": 5,
+        "flags": 3,
+        "firstline": 108,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "b835c670799f3dbc5d661aa886f4f2cec7a7e1dd5b6193d2a31a9123ba12b62d"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.translateColour.<genexpr>": {
+      "new": {
+        "record": 5372,
+        "code_start": 5394,
+        "code_bytes": 53,
+        "code_sha256": "ba1921f7748e7b3a011f81400cfeb72679ce3cf650c87772fad873b3f1618e14",
+        "instructions": 25,
+        "constants": 2,
+        "argc": 1,
+        "nlocals": 2,
+        "stack": 5,
+        "flags": 51,
+        "firstline": 111,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "a2c4aed1cf757cd9a509734a267ffc7b1166b55f4c8f9c3e3550c56e743328fc"
+      },
+      "old": {
+        "record": 5372,
+        "code_start": 5394,
+        "code_bytes": 53,
+        "code_sha256": "ba1921f7748e7b3a011f81400cfeb72679ce3cf650c87772fad873b3f1618e14",
+        "instructions": 25,
+        "constants": 2,
+        "argc": 1,
+        "nlocals": 2,
+        "stack": 5,
+        "flags": 51,
+        "firstline": 114,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "a2c4aed1cf757cd9a509734a267ffc7b1166b55f4c8f9c3e3550c56e743328fc"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel": {
+      "new": {
+        "record": 5835,
+        "code_start": 5857,
+        "code_bytes": 308,
+        "code_sha256": "480bb8c1f3c347454ef6f054b18113fad6496b851c596f2192134fbe8c7c3b74",
+        "instructions": 104,
+        "constants": 25,
+        "argc": 0,
+        "nlocals": 0,
+        "stack": 3,
+        "flags": 66,
+        "firstline": 114,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "fcdf9048366b7e85fdbb59050d2c478b1707087176c9afc0e104e55af0ecaf1f"
+      },
+      "old": {
+        "record": 5837,
+        "code_start": 5859,
+        "code_bytes": 308,
+        "code_sha256": "480bb8c1f3c347454ef6f054b18113fad6496b851c596f2192134fbe8c7c3b74",
+        "instructions": 104,
+        "constants": 25,
+        "argc": 0,
+        "nlocals": 0,
+        "stack": 3,
+        "flags": 66,
+        "firstline": 117,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "08f2b1cedea2f7197709877f831d2257ec10107a11bcd8984c1427914330beb8"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel.__init__": {
+      "new": {
+        "record": 6170,
+        "code_start": 6192,
+        "code_bytes": 113,
+        "code_sha256": "0c212a43190ad160d40520edeb68be6cbf5f9d536beb0fc3a4850acb59db07aa",
+        "instructions": 39,
+        "constants": 2,
+        "argc": 5,
+        "nlocals": 5,
+        "stack": 3,
+        "flags": 67,
+        "firstline": 116,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "5e901a213b51398750e9955a4ea40fbdbf0e93eb5525adcc92f8e442e004642f"
+      },
+      "old": {
+        "record": 6172,
+        "code_start": 6194,
+        "code_bytes": 113,
+        "code_sha256": "0c212a43190ad160d40520edeb68be6cbf5f9d536beb0fc3a4850acb59db07aa",
+        "instructions": 39,
+        "constants": 2,
+        "argc": 5,
+        "nlocals": 5,
+        "stack": 3,
+        "flags": 67,
+        "firstline": 118,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "a9e27d194fd93c653176812b1846460e7cf8a73150e5545f0e1b687600059001"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel.setVehicle": {
+      "new": {
+        "record": 6655,
+        "code_start": 6677,
+        "code_bytes": 70,
+        "code_sha256": "36423916bea9b21222c4cc2b83f7e384c5d6cc9c54b551051a6dc91bfe95e249",
+        "instructions": 26,
+        "constants": 1,
+        "argc": 2,
+        "nlocals": 4,
+        "stack": 2,
+        "flags": 67,
+        "firstline": 129,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "91276327324a1ffc248c4a034bccdbb422b447e266a71ce144010fbda5a447e0"
+      },
+      "old": {
+        "record": 6656,
+        "code_start": 6678,
+        "code_bytes": 70,
+        "code_sha256": "36423916bea9b21222c4cc2b83f7e384c5d6cc9c54b551051a6dc91bfe95e249",
+        "instructions": 26,
+        "constants": 1,
+        "argc": 2,
+        "nlocals": 4,
+        "stack": 2,
+        "flags": 67,
+        "firstline": 131,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "91276327324a1ffc248c4a034bccdbb422b447e266a71ce144010fbda5a447e0"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel._fixVehicle": {
+      "new": {
+        "record": 6941,
+        "code_start": 6963,
+        "code_bytes": 112,
+        "code_sha256": "18a28b96203cf69cd20a63d40fbda61d488d4b3928ceb69994fbc5adb949c552",
+        "instructions": 40,
+        "constants": 1,
+        "argc": 1,
+        "nlocals": 2,
+        "stack": 2,
+        "flags": 67,
+        "firstline": 139,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "3648dc27b1152484422d4aa9a9a44257e2c5315ab24197debc40f0dedd273a2f"
+      },
+      "old": {
+        "record": 6943,
+        "code_start": 6965,
+        "code_bytes": 112,
+        "code_sha256": "18a28b96203cf69cd20a63d40fbda61d488d4b3928ceb69994fbc5adb949c552",
+        "instructions": 40,
+        "constants": 1,
+        "argc": 1,
+        "nlocals": 2,
+        "stack": 2,
+        "flags": 67,
+        "firstline": 142,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "2c1cd54a2f13658c1d5410062f6ad559adb08db56832c9a6145764d3c5090772"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel._fixModel": {
+      "new": {
+        "record": 7251,
+        "code_start": 7273,
+        "code_bytes": 221,
+        "code_sha256": "c4ea4afc52266ff13ec2ad01c63bc1cd3413e616f2840f7bc188bf5b0e63ba7a",
+        "instructions": 81,
+        "constants": 10,
+        "argc": 1,
+        "nlocals": 3,
+        "stack": 7,
+        "flags": 67,
+        "firstline": 151,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "db2e091090935a9f907d12df4389d4f3629988795e2292edfd7513b806f48680"
+      },
+      "old": {
+        "record": 7252,
+        "code_start": 7274,
+        "code_bytes": 221,
+        "code_sha256": "c4ea4afc52266ff13ec2ad01c63bc1cd3413e616f2840f7bc188bf5b0e63ba7a",
+        "instructions": 81,
+        "constants": 10,
+        "argc": 1,
+        "nlocals": 3,
+        "stack": 7,
+        "flags": 67,
+        "firstline": 158,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "fbcad7da6b5b3f4e9b80a6a0a14a6b7a323e4e831f702e682aa50ff35c7ffef9"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel.translateColour": {
+      "new": {
+        "record": 7887,
+        "code_start": 7909,
+        "code_bytes": 70,
+        "code_sha256": "14b5c4e2395feda7a995ae41af16e89f0d823a6edf6b9144028bd7b0dd922e53",
+        "instructions": 26,
+        "constants": 2,
+        "argc": 2,
+        "nlocals": 4,
+        "stack": 3,
+        "flags": 67,
+        "firstline": 166,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "e34a3606958322d4b9ad5e48bc60f394f1a0e11ae7473c310e638e6a5bb9a161"
+      },
+      "old": {
+        "record": 7889,
+        "code_start": 7911,
+        "code_bytes": 70,
+        "code_sha256": "14b5c4e2395feda7a995ae41af16e89f0d823a6edf6b9144028bd7b0dd922e53",
+        "instructions": 26,
+        "constants": 2,
+        "argc": 2,
+        "nlocals": 4,
+        "stack": 3,
+        "flags": 67,
+        "firstline": 175,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "e34a3606958322d4b9ad5e48bc60f394f1a0e11ae7473c310e638e6a5bb9a161"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel.translateColour.<genexpr>": {
+      "new": {
+        "record": 7985,
+        "code_start": 8007,
+        "code_bytes": 33,
+        "code_sha256": "2cd49d4df643717ff5919dd58885474ff31ab4d18765719a6babf222f49f00a1",
+        "instructions": 15,
+        "constants": 3,
+        "argc": 1,
+        "nlocals": 2,
+        "stack": 3,
+        "flags": 115,
+        "firstline": 170,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "a2c4aed1cf757cd9a509734a267ffc7b1166b55f4c8f9c3e3550c56e743328fc"
+      },
+      "old": {
+        "record": 7987,
+        "code_start": 8009,
+        "code_bytes": 33,
+        "code_sha256": "2cd49d4df643717ff5919dd58885474ff31ab4d18765719a6babf222f49f00a1",
+        "instructions": 15,
+        "constants": 3,
+        "argc": 1,
+        "nlocals": 2,
+        "stack": 3,
+        "flags": 115,
+        "firstline": 179,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "a2c4aed1cf757cd9a509734a267ffc7b1166b55f4c8f9c3e3550c56e743328fc"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel.apply_dye": {
+      "new": {
+        "record": 8300,
+        "code_start": 8322,
+        "code_bytes": 298,
+        "code_sha256": "db5a9569c2aaf245167d4545104f2c062b6f7dff366eb8c4c631b5eea2e38633",
+        "instructions": 118,
+        "constants": 5,
+        "argc": 4,
+        "nlocals": 4,
+        "stack": 4,
+        "flags": 67,
+        "firstline": 173,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "8d2fd7e1f154792625bc271c9a7163725a067b49282d922b76119790b7e91bb6"
+      },
+      "old": {
+        "record": 8304,
+        "code_start": 8326,
+        "code_bytes": 298,
+        "code_sha256": "db5a9569c2aaf245167d4545104f2c062b6f7dff366eb8c4c631b5eea2e38633",
+        "instructions": 118,
+        "constants": 5,
+        "argc": 4,
+        "nlocals": 4,
+        "stack": 4,
+        "flags": 67,
+        "firstline": 183,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "484b0f2f55b1ba28b848e4819e2583f69e446f1a80843cfe491d0f9829ef8845"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel._getHighlight": {
+      "new": {
+        "record": 8909,
+        "code_start": 8931,
+        "code_bytes": 7,
+        "code_sha256": "2683932ea621d1377f64bf81c4d6c0ed6070c04cd796bb7b04acf8d6bdf5de23",
+        "instructions": 3,
+        "constants": 1,
+        "argc": 1,
+        "nlocals": 1,
+        "stack": 1,
+        "flags": 67,
+        "firstline": 188,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2"
+      },
+      "old": {
+        "record": 8926,
+        "code_start": 8948,
+        "code_bytes": 7,
+        "code_sha256": "2683932ea621d1377f64bf81c4d6c0ed6070c04cd796bb7b04acf8d6bdf5de23",
+        "instructions": 3,
+        "constants": 1,
+        "argc": 1,
+        "nlocals": 1,
+        "stack": 1,
+        "flags": 67,
+        "firstline": 207,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel._setHighlight": {
+      "new": {
+        "record": 9052,
+        "code_start": 9074,
+        "code_bytes": 32,
+        "code_sha256": "78e0bda7e00225d126968a98f8c8ac2dbe72eded8f70d341e954b374df55c3af",
+        "instructions": 12,
+        "constants": 4,
+        "argc": 2,
+        "nlocals": 2,
+        "stack": 4,
+        "flags": 67,
+        "firstline": 191,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "9bdf6642c2b23a38cba6f5491b35fc9655f6173b4a61ac52da09b9877c6a6956"
+      },
+      "old": {
+        "record": 9068,
+        "code_start": 9090,
+        "code_bytes": 32,
+        "code_sha256": "78e0bda7e00225d126968a98f8c8ac2dbe72eded8f70d341e954b374df55c3af",
+        "instructions": 12,
+        "constants": 4,
+        "argc": 2,
+        "nlocals": 2,
+        "stack": 4,
+        "flags": 67,
+        "firstline": 208,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "9bdf6642c2b23a38cba6f5491b35fc9655f6173b4a61ac52da09b9877c6a6956"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel.bindColour": {
+      "new": {
+        "record": 9247,
+        "code_start": 9269,
+        "code_bytes": 33,
+        "code_sha256": "c9ba1b51224730f49e18a27ffd507cc63eab0dcbf69c3af086659b584d6c2870",
+        "instructions": 13,
+        "constants": 1,
+        "argc": 3,
+        "nlocals": 4,
+        "stack": 3,
+        "flags": 71,
+        "firstline": 197,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "5ab5035e8c772a76a0649bbbd0e76eb7f6d987a0be5377daa9d16d37f5de2fe6"
+      },
+      "old": {
+        "record": 9264,
+        "code_start": 9286,
+        "code_bytes": 33,
+        "code_sha256": "c9ba1b51224730f49e18a27ffd507cc63eab0dcbf69c3af086659b584d6c2870",
+        "instructions": 13,
+        "constants": 1,
+        "argc": 3,
+        "nlocals": 4,
+        "stack": 3,
+        "flags": 71,
+        "firstline": 214,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "5ab5035e8c772a76a0649bbbd0e76eb7f6d987a0be5377daa9d16d37f5de2fe6"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel.__setattr__": {
+      "new": {
+        "record": 9471,
+        "code_start": 9493,
+        "code_bytes": 114,
+        "code_sha256": "b9b3552b32f8b3db51be5cacf64d5753e34d149bf05a9815a5a9c5b7d3c99f95",
+        "instructions": 44,
+        "constants": 2,
+        "argc": 3,
+        "nlocals": 6,
+        "stack": 5,
+        "flags": 67,
+        "firstline": 201,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "c7a99bf9919b7356021c8e6ec61a87e9055b4025aa01e1e845306d2894317f69"
+      },
+      "old": {
+        "record": 9489,
+        "code_start": 9511,
+        "code_bytes": 114,
+        "code_sha256": "b9b3552b32f8b3db51be5cacf64d5753e34d149bf05a9815a5a9c5b7d3c99f95",
+        "instructions": 44,
+        "constants": 2,
+        "argc": 3,
+        "nlocals": 6,
+        "stack": 5,
+        "flags": 67,
+        "firstline": 219,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "c7a99bf9919b7356021c8e6ec61a87e9055b4025aa01e1e845306d2894317f69"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel.fix_dyes_for_bodyparts": {
+      "new": {
+        "record": 9798,
+        "code_start": 9820,
+        "code_bytes": 96,
+        "code_sha256": "c65e6f80f1dfdd424a59ec6d2380fef0ec38ca89af3b731fd1952b38d3bbb73c",
+        "instructions": 38,
+        "constants": 1,
+        "argc": 1,
+        "nlocals": 6,
+        "stack": 6,
+        "flags": 71,
+        "firstline": 208,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "a8f6134067508545a82ffe10eb2b2fe23f6006232c3b9a1a5df693714fe6a2ab"
+      },
+      "old": {
+        "record": 9817,
+        "code_start": 9839,
+        "code_bytes": 96,
+        "code_sha256": "c65e6f80f1dfdd424a59ec6d2380fef0ec38ca89af3b731fd1952b38d3bbb73c",
+        "instructions": 38,
+        "constants": 1,
+        "argc": 1,
+        "nlocals": 6,
+        "stack": 6,
+        "flags": 71,
+        "firstline": 227,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "a8f6134067508545a82ffe10eb2b2fe23f6006232c3b9a1a5df693714fe6a2ab"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel._getHair": {
+      "new": {
+        "record": 10074,
+        "code_start": 10096,
+        "code_bytes": 7,
+        "code_sha256": "2683932ea621d1377f64bf81c4d6c0ed6070c04cd796bb7b04acf8d6bdf5de23",
+        "instructions": 3,
+        "constants": 1,
+        "argc": 1,
+        "nlocals": 1,
+        "stack": 1,
+        "flags": 67,
+        "firstline": 215,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2"
+      },
+      "old": {
+        "record": 10094,
+        "code_start": 10116,
+        "code_bytes": 7,
+        "code_sha256": "2683932ea621d1377f64bf81c4d6c0ed6070c04cd796bb7b04acf8d6bdf5de23",
+        "instructions": 3,
+        "constants": 1,
+        "argc": 1,
+        "nlocals": 1,
+        "stack": 1,
+        "flags": 67,
+        "firstline": 235,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel._setHair": {
+      "new": {
+        "record": 10212,
+        "code_start": 10234,
+        "code_bytes": 92,
+        "code_sha256": "e25c860a38603222d86ab82e420cd2355f347107171380e4ba137343db12c1c1",
+        "instructions": 34,
+        "constants": 5,
+        "argc": 2,
+        "nlocals": 3,
+        "stack": 4,
+        "flags": 67,
+        "firstline": 218,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "982cd9ee617f6dabde72ca1a0d36189c69427632766886fb0a7396246cd186c8"
+      },
+      "old": {
+        "record": 10231,
+        "code_start": 10253,
+        "code_bytes": 92,
+        "code_sha256": "e25c860a38603222d86ab82e420cd2355f347107171380e4ba137343db12c1c1",
+        "instructions": 34,
+        "constants": 5,
+        "argc": 2,
+        "nlocals": 3,
+        "stack": 4,
+        "flags": 67,
+        "firstline": 236,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "9a584df92e399c487e48500bf49322e58a8f12eb5af989a23f29433572740ebd"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel._getClothes": {
+      "new": {
+        "record": 10540,
+        "code_start": 10562,
+        "code_bytes": 7,
+        "code_sha256": "2683932ea621d1377f64bf81c4d6c0ed6070c04cd796bb7b04acf8d6bdf5de23",
+        "instructions": 3,
+        "constants": 1,
+        "argc": 1,
+        "nlocals": 1,
+        "stack": 1,
+        "flags": 67,
+        "firstline": 228,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2"
+      },
+      "old": {
+        "record": 10558,
+        "code_start": 10580,
+        "code_bytes": 7,
+        "code_sha256": "2683932ea621d1377f64bf81c4d6c0ed6070c04cd796bb7b04acf8d6bdf5de23",
+        "instructions": 3,
+        "constants": 1,
+        "argc": 1,
+        "nlocals": 1,
+        "stack": 1,
+        "flags": 67,
+        "firstline": 245,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel._setClothes": {
+      "new": {
+        "record": 10689,
+        "code_start": 10711,
+        "code_bytes": 23,
+        "code_sha256": "b1e32ff253c38898e39e1942cd9ed297e11a48e7979ed19745a0dcb2c7722c06",
+        "instructions": 9,
+        "constants": 1,
+        "argc": 2,
+        "nlocals": 2,
+        "stack": 2,
+        "flags": 67,
+        "firstline": 231,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "9bdf6642c2b23a38cba6f5491b35fc9655f6173b4a61ac52da09b9877c6a6956"
+      },
+      "old": {
+        "record": 10706,
+        "code_start": 10728,
+        "code_bytes": 23,
+        "code_sha256": "b1e32ff253c38898e39e1942cd9ed297e11a48e7979ed19745a0dcb2c7722c06",
+        "instructions": 9,
+        "constants": 1,
+        "argc": 2,
+        "nlocals": 2,
+        "stack": 2,
+        "flags": 67,
+        "firstline": 246,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "9bdf6642c2b23a38cba6f5491b35fc9655f6173b4a61ac52da09b9877c6a6956"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel._fixClothes": {
+      "new": {
+        "record": 10876,
+        "code_start": 10898,
+        "code_bytes": 142,
+        "code_sha256": "0a3c68b5f3701d42929ffd01650bc53ffff126a50ec30810f58a9de20374c6a6",
+        "instructions": 54,
+        "constants": 9,
+        "argc": 1,
+        "nlocals": 2,
+        "stack": 4,
+        "flags": 3,
+        "firstline": 237,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "6434bfe441fabda40459b9684ac7767a01e0abce4612649ae88f879032cdc3f0"
+      },
+      "old": {
+        "record": 10894,
+        "code_start": 10916,
+        "code_bytes": 133,
+        "code_sha256": "5ff9669d6e5f32b3ccf9e22b7313ce48ce7ded8d0abd315aa051f4b82eeab145",
+        "instructions": 51,
+        "constants": 9,
+        "argc": 1,
+        "nlocals": 2,
+        "stack": 3,
+        "flags": 67,
+        "firstline": 252,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "8e0f859e3e037ee346c6ffc7726a1a456147fbb4e43db18ba3a1a6930367f8e7"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "local_change",
+      "changes": {
+        "stack": {
+          "old": 3,
+          "new": 4
+        },
+        "flags": {
+          "old": 67,
+          "new": 3
+        },
+        "names": {
+          "old": {
+            "tuple": [
+              {
+                "bytes_latin1": "_clothes"
+              },
+              {
+                "bytes_latin1": "_gender"
+              },
+              {
+                "bytes_latin1": "_body"
+              },
+              {
+                "bytes_latin1": "bodytext_skinned"
+              },
+              {
+                "bytes_latin1": "shirt"
+              },
+              {
+                "bytes_latin1": "gloves"
+              },
+              {
+                "bytes_latin1": "pants"
+              },
+              {
+                "bytes_latin1": "boots"
+              },
+              {
+                "bytes_latin1": "fix_dyes_for_bodyparts"
+              }
+            ]
+          },
+          "new": {
+            "tuple": [
+              {
+                "bytes_latin1": "_clothes"
+              },
+              {
+                "bytes_latin1": "_gender"
+              },
+              {
+                "bytes_latin1": "_body"
+              },
+              {
+                "bytes_latin1": "bodytext_skinned"
+              },
+              {
+                "bytes_latin1": "shirt"
+              },
+              {
+                "bytes_latin1": "gloves"
+              },
+              {
+                "bytes_latin1": "pants"
+              },
+              {
+                "bytes_latin1": "boots"
+              },
+              {
+                "bytes_latin1": "BigWorld"
+              },
+              {
+                "bytes_latin1": "callback"
+              }
+            ]
+          }
+        },
+        "cells": {
+          "old": {
+            "tuple": []
+          },
+          "new": {
+            "tuple": [
+              {
+                "bytes_latin1": "self"
+              }
+            ]
+          }
+        },
+        "consts": [
+          {
+            "old_start": 7,
+            "old_values": [
+              {
+                "bytes_latin1": "body"
+              },
+              {
+                "bytes_latin1": "head"
+              }
+            ],
+            "new_start": 7,
+            "new_values": [
+              {
+                "binary64_hex": "0x1.999999999999ap-4",
+                "decimal": "0.1"
+              },
+              {
+                "code": "<lambda>"
+              }
+            ]
+          }
+        ],
+        "code": "see code_sha256 and change evidence"
+      },
+      "other_evidence": [
+        {
+          "kind": "parameter_now_in_cell",
+          "old": {
+            "pc": 0,
+            "line": 255,
+            "opcode": 124,
+            "op": "LOAD_FAST",
+            "arg": 0,
+            "resolved": {
+              "bytes_latin1": "self"
+            }
+          },
+          "new": {
+            "pc": 0,
+            "line": 238,
+            "opcode": 136,
+            "op": "LOAD_DEREF",
+            "arg": 0,
+            "resolved": {
+              "bytes_latin1": "self"
+            }
+          }
+        },
+        {
+          "kind": "parameter_now_in_cell",
+          "old": {
+            "pc": 13,
+            "line": 256,
+            "opcode": 124,
+            "op": "LOAD_FAST",
+            "arg": 0,
+            "resolved": {
+              "bytes_latin1": "self"
+            }
+          },
+          "new": {
+            "pc": 13,
+            "line": 239,
+            "opcode": 136,
+            "op": "LOAD_DEREF",
+            "arg": 0,
+            "resolved": {
+              "bytes_latin1": "self"
+            }
+          }
+        },
+        {
+          "kind": "parameter_now_in_cell",
+          "old": {
+            "pc": 36,
+            "line": 257,
+            "opcode": 124,
+            "op": "LOAD_FAST",
+            "arg": 0,
+            "resolved": {
+              "bytes_latin1": "self"
+            }
+          },
+          "new": {
+            "pc": 36,
+            "line": 240,
+            "opcode": 136,
+            "op": "LOAD_DEREF",
+            "arg": 0,
+            "resolved": {
+              "bytes_latin1": "self"
+            }
+          }
+        },
+        {
+          "kind": "parameter_now_in_cell",
+          "old": {
+            "pc": 56,
+            "line": 259,
+            "opcode": 124,
+            "op": "LOAD_FAST",
+            "arg": 0,
+            "resolved": {
+              "bytes_latin1": "self"
+            }
+          },
+          "new": {
+            "pc": 56,
+            "line": 242,
+            "opcode": 136,
+            "op": "LOAD_DEREF",
+            "arg": 0,
+            "resolved": {
+              "bytes_latin1": "self"
+            }
+          }
+        },
+        {
+          "kind": "parameter_now_in_cell",
+          "old": {
+            "pc": 72,
+            "line": 260,
+            "opcode": 124,
+            "op": "LOAD_FAST",
+            "arg": 0,
+            "resolved": {
+              "bytes_latin1": "self"
+            }
+          },
+          "new": {
+            "pc": 72,
+            "line": 243,
+            "opcode": 136,
+            "op": "LOAD_DEREF",
+            "arg": 0,
+            "resolved": {
+              "bytes_latin1": "self"
+            }
+          }
+        },
+        {
+          "kind": "parameter_now_in_cell",
+          "old": {
+            "pc": 88,
+            "line": 261,
+            "opcode": 124,
+            "op": "LOAD_FAST",
+            "arg": 0,
+            "resolved": {
+              "bytes_latin1": "self"
+            }
+          },
+          "new": {
+            "pc": 88,
+            "line": 244,
+            "opcode": 136,
+            "op": "LOAD_DEREF",
+            "arg": 0,
+            "resolved": {
+              "bytes_latin1": "self"
+            }
+          }
+        },
+        {
+          "kind": "parameter_now_in_cell",
+          "old": {
+            "pc": 104,
+            "line": 262,
+            "opcode": 124,
+            "op": "LOAD_FAST",
+            "arg": 0,
+            "resolved": {
+              "bytes_latin1": "self"
+            }
+          },
+          "new": {
+            "pc": 104,
+            "line": 245,
+            "opcode": 136,
+            "op": "LOAD_DEREF",
+            "arg": 0,
+            "resolved": {
+              "bytes_latin1": "self"
+            }
+          }
+        }
+      ],
+      "equal_operand_changed_index_or_target_count": 0
+    },
+    "<module>.CharacterModel._fixClothes.<lambda>": {
+      "new": {
+        "record": 11136,
+        "code_start": 11158,
+        "code_bytes": 16,
+        "code_sha256": "1580d7e19ef4de3b551d8ab044df0d36cbce4761b6613e34481891bde3517b67",
+        "instructions": 6,
+        "constants": 2,
+        "argc": 0,
+        "nlocals": 0,
+        "stack": 3,
+        "flags": 19,
+        "firstline": 247,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": "added"
+    },
+    "<module>.CharacterModel._getGender": {
+      "new": {
+        "record": 11462,
+        "code_start": 11484,
+        "code_bytes": 7,
+        "code_sha256": "2683932ea621d1377f64bf81c4d6c0ed6070c04cd796bb7b04acf8d6bdf5de23",
+        "instructions": 3,
+        "constants": 1,
+        "argc": 1,
+        "nlocals": 1,
+        "stack": 1,
+        "flags": 67,
+        "firstline": 249,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2"
+      },
+      "old": {
+        "record": 11301,
+        "code_start": 11323,
+        "code_bytes": 7,
+        "code_sha256": "2683932ea621d1377f64bf81c4d6c0ed6070c04cd796bb7b04acf8d6bdf5de23",
+        "instructions": 3,
+        "constants": 1,
+        "argc": 1,
+        "nlocals": 1,
+        "stack": 1,
+        "flags": 67,
+        "firstline": 266,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel._setGender": {
+      "new": {
+        "record": 11602,
+        "code_start": 11624,
+        "code_bytes": 72,
+        "code_sha256": "bced846b6fe21f827212a0fb2ed2cee1358b65a543e065f999e8c6328555b459",
+        "instructions": 28,
+        "constants": 4,
+        "argc": 2,
+        "nlocals": 2,
+        "stack": 4,
+        "flags": 67,
+        "firstline": 252,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "079d06e816893a17914311d6ade2f7ca1043b1569a7c0ace7ae1dd3b96d61447"
+      },
+      "old": {
+        "record": 11440,
+        "code_start": 11462,
+        "code_bytes": 72,
+        "code_sha256": "bced846b6fe21f827212a0fb2ed2cee1358b65a543e065f999e8c6328555b459",
+        "instructions": 28,
+        "constants": 4,
+        "argc": 2,
+        "nlocals": 2,
+        "stack": 4,
+        "flags": 67,
+        "firstline": 267,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "079d06e816893a17914311d6ade2f7ca1043b1569a7c0ace7ae1dd3b96d61447"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel._getArmour": {
+      "new": {
+        "record": 11884,
+        "code_start": 11906,
+        "code_bytes": 7,
+        "code_sha256": "2683932ea621d1377f64bf81c4d6c0ed6070c04cd796bb7b04acf8d6bdf5de23",
+        "instructions": 3,
+        "constants": 1,
+        "argc": 1,
+        "nlocals": 1,
+        "stack": 1,
+        "flags": 67,
+        "firstline": 262,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2"
+      },
+      "old": {
+        "record": 11723,
+        "code_start": 11745,
+        "code_bytes": 7,
+        "code_sha256": "2683932ea621d1377f64bf81c4d6c0ed6070c04cd796bb7b04acf8d6bdf5de23",
+        "instructions": 3,
+        "constants": 1,
+        "argc": 1,
+        "nlocals": 1,
+        "stack": 1,
+        "flags": 67,
+        "firstline": 280,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel._setArmour": {
+      "new": {
+        "record": 12024,
+        "code_start": 12046,
+        "code_bytes": 33,
+        "code_sha256": "95f30e68de0c331d2ad83dd7db2fafbfd2e6192dcd9279cebab2ca05e1ff373a",
+        "instructions": 13,
+        "constants": 1,
+        "argc": 2,
+        "nlocals": 2,
+        "stack": 2,
+        "flags": 67,
+        "firstline": 265,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "945b086e95a575eed15ef4245ac7f71bf08b5b452e0e41b8b8d76d29a7c95394"
+      },
+      "old": {
+        "record": 11862,
+        "code_start": 11884,
+        "code_bytes": 33,
+        "code_sha256": "95f30e68de0c331d2ad83dd7db2fafbfd2e6192dcd9279cebab2ca05e1ff373a",
+        "instructions": 13,
+        "constants": 1,
+        "argc": 2,
+        "nlocals": 2,
+        "stack": 2,
+        "flags": 67,
+        "firstline": 281,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "945b086e95a575eed15ef4245ac7f71bf08b5b452e0e41b8b8d76d29a7c95394"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel._stripArmour": {
+      "new": {
+        "record": 12209,
+        "code_start": 12231,
+        "code_bytes": 80,
+        "code_sha256": "3b371e9ab3d9e8eae2627fcfa50e988a8504812aabe15915bf911a81918d06eb",
+        "instructions": 34,
+        "constants": 1,
+        "argc": 1,
+        "nlocals": 3,
+        "stack": 9,
+        "flags": 67,
+        "firstline": 272,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "66ddec2eedcd4f412bd9d62a943dd5367ef3243dc2d622d5bc7c377d6732c786"
+      },
+      "old": {
+        "record": 12048,
+        "code_start": 12070,
+        "code_bytes": 80,
+        "code_sha256": "3b371e9ab3d9e8eae2627fcfa50e988a8504812aabe15915bf911a81918d06eb",
+        "instructions": 34,
+        "constants": 1,
+        "argc": 1,
+        "nlocals": 3,
+        "stack": 9,
+        "flags": 67,
+        "firstline": 288,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "5f81c228323815813c77a414b5ea0c1d02a392eb202c685a285f6b3179a5d851"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel._fixArmour": {
+      "new": {
+        "record": 12490,
+        "code_start": 12512,
+        "code_bytes": 158,
+        "code_sha256": "8d2651f9903858f5bd9bea5e6364128e83d97cdb7e92aad455262804305ab617",
+        "instructions": 62,
+        "constants": 5,
+        "argc": 1,
+        "nlocals": 6,
+        "stack": 10,
+        "flags": 67,
+        "firstline": 282,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "66e80744da1c06f9e1383156961eb8507572d96732eeb45a21c07091812d4cd6"
+      },
+      "old": {
+        "record": 12328,
+        "code_start": 12350,
+        "code_bytes": 158,
+        "code_sha256": "8d2651f9903858f5bd9bea5e6364128e83d97cdb7e92aad455262804305ab617",
+        "instructions": 62,
+        "constants": 5,
+        "argc": 1,
+        "nlocals": 6,
+        "stack": 10,
+        "flags": 67,
+        "firstline": 300,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "c29b653903d05fa3db7aa8a9fde40156cc6487dced413faf3aa17fb3a81add5a"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel.emoting": {
+      "new": {
+        "record": 12920,
+        "code_start": 12942,
+        "code_bytes": 13,
+        "code_sha256": "1c3327da50a73ce1a40a6032531e6438a0eb47dd65a4e4c82167cae346dc3f40",
+        "instructions": 5,
+        "constants": 2,
+        "argc": 1,
+        "nlocals": 1,
+        "stack": 3,
+        "flags": 67,
+        "firstline": 292,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2"
+      },
+      "old": {
+        "record": 12763,
+        "code_start": 12785,
+        "code_bytes": 13,
+        "code_sha256": "1c3327da50a73ce1a40a6032531e6438a0eb47dd65a4e4c82167cae346dc3f40",
+        "instructions": 5,
+        "constants": 2,
+        "argc": 1,
+        "nlocals": 1,
+        "stack": 3,
+        "flags": 67,
+        "firstline": 318,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel.emote": {
+      "new": {
+        "record": 13061,
+        "code_start": 13083,
+        "code_bytes": 98,
+        "code_sha256": "0e45378bf7edca9d6c9559a3afbc1c8e2db37a4a84d25240e5e9e836bd41a7c0",
+        "instructions": 36,
+        "constants": 3,
+        "argc": 3,
+        "nlocals": 4,
+        "stack": 4,
+        "flags": 3,
+        "firstline": 295,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "e7c79eb4a30aea7d74657da00b79a16ddc70b9bdb1529da53e94b8fd6108079e"
+      },
+      "old": {
+        "record": 12905,
+        "code_start": 12927,
+        "code_bytes": 98,
+        "code_sha256": "0e45378bf7edca9d6c9559a3afbc1c8e2db37a4a84d25240e5e9e836bd41a7c0",
+        "instructions": 36,
+        "constants": 3,
+        "argc": 3,
+        "nlocals": 4,
+        "stack": 4,
+        "flags": 3,
+        "firstline": 322,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "e6fa433447ed2b099a519b19820e24f1d1792769ec4967e7dfb5b15fcd4164bc"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel.emote.stopEmoting": {
+      "new": {
+        "record": 13187,
+        "code_start": 13209,
+        "code_bytes": 35,
+        "code_sha256": "e689dc2cbd4b5743d52241d8f2507b2388e2c1e8686356aa226be5560ed622a8",
+        "instructions": 13,
+        "constants": 3,
+        "argc": 0,
+        "nlocals": 0,
+        "stack": 2,
+        "flags": 19,
+        "firstline": 297,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "36c04f64fec4367c1b1481a6e49217130d89547a6497bc79a7af0c1921e8fe74"
+      },
+      "old": {
+        "record": 13031,
+        "code_start": 13053,
+        "code_bytes": 35,
+        "code_sha256": "e689dc2cbd4b5743d52241d8f2507b2388e2c1e8686356aa226be5560ed622a8",
+        "instructions": 13,
+        "constants": 3,
+        "argc": 0,
+        "nlocals": 0,
+        "stack": 2,
+        "flags": 19,
+        "firstline": 323,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "36c04f64fec4367c1b1481a6e49217130d89547a6497bc79a7af0c1921e8fe74"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.CharacterModel.gesture": {
+      "new": {
+        "record": 13566,
+        "code_start": 13588,
+        "code_bytes": 55,
+        "code_sha256": "1b659a5c26b077eccead05dc4fe90c99e0de60aab14a05add4a5caae18f15be4",
+        "instructions": 25,
+        "constants": 6,
+        "argc": 2,
+        "nlocals": 2,
+        "stack": 8,
+        "flags": 67,
+        "firstline": 308,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "2db200c72db8161ebbeef4a4c8688a69a1d29cca917a2d4e2ff4c1a5d678e0a5"
+      },
+      "old": {
+        "record": 13420,
+        "code_start": 13442,
+        "code_bytes": 55,
+        "code_sha256": "1b659a5c26b077eccead05dc4fe90c99e0de60aab14a05add4a5caae18f15be4",
+        "instructions": 25,
+        "constants": 6,
+        "argc": 2,
+        "nlocals": 2,
+        "stack": 8,
+        "flags": 67,
+        "firstline": 335,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "ba211c307eee81b18859a1299b3a7f59724cb1721ce0cb44f802e9bbc688260e"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "same_local_fields",
+      "changes": {}
+    },
+    "<module>.HumanCharacter": {
+      "new": {
+        "record": 14186,
+        "code_start": 14208,
+        "code_bytes": 217,
+        "code_sha256": "b0bb4b9cb7eef92b78aac6610faa2b6b5fcbcf5e4454c963b326f3a1c8c11660",
+        "instructions": 81,
+        "constants": 23,
+        "argc": 5,
+        "nlocals": 8,
+        "stack": 6,
+        "flags": 67,
+        "firstline": 314,
+        "filename_sha256": "d634f034023ed7d93ee8e290e6287427e67271a7ac204935763a07dec9a2d48e",
+        "lnotab_sha256": "036cd7a80c9e11deacdd3af7032400689e9e1aa6ec19b58e5334c75d4823da0f"
+      },
+      "old": {
+        "record": 14037,
+        "code_start": 14059,
+        "code_bytes": 208,
+        "code_sha256": "c77e54ac854a85ca61302f259443f023ffe75283dad2e143ff13c01ecb236b72",
+        "instructions": 76,
+        "constants": 23,
+        "argc": 4,
+        "nlocals": 7,
+        "stack": 6,
+        "flags": 67,
+        "firstline": 342,
+        "filename_sha256": "327cd7a942635252c6035d3fe1ca94099a717c0e9640a96006d1589e77203db0",
+        "lnotab_sha256": "f2abf92c3dd5db8924513580d1df5820bbb81b1bb35ced73f9fb44cfb903b382"
+      },
+      "metadata_changes": [
+        "firstline",
+        "filename",
+        "lines"
+      ],
+      "status": "local_change",
+      "changes": {
+        "argc": {
+          "old": 4,
+          "new": 5
+        },
+        "nlocals": {
+          "old": 7,
+          "new": 8
+        },
+        "locals": {
+          "old": {
+            "tuple": [
+              {
+                "bytes_latin1": "entity"
+              },
+              {
+                "bytes_latin1": "hair"
+              },
+              {
+                "bytes_latin1": "dyes"
+              },
+              {
+                "bytes_latin1": "gender"
+              },
+              {
+                "bytes_latin1": "cm"
+              },
+              {
+                "bytes_latin1": "colour"
+              },
+              {
+                "bytes_latin1": "value"
+              }
+            ]
+          },
+          "new": {
+            "tuple": [
+              {
+                "bytes_latin1": "entity"
+              },
+              {
+                "bytes_latin1": "hair"
+              },
+              {
+                "bytes_latin1": "dyes"
+              },
+              {
+                "bytes_latin1": "gender"
+              },
+              {
+                "bytes_latin1": "clothes"
+              },
+              {
+                "bytes_latin1": "cm"
+              },
+              {
+                "bytes_latin1": "colour"
+              },
+              {
+                "bytes_latin1": "value"
+              }
+            ]
+          }
+        },
+        "consts": [
+          {
+            "old_start": 1,
+            "old_values": [],
+            "new_start": 1,
+            "new_values": [
+              {
+                "bytes_latin1": "[Character Model] Human Character Called"
+              }
+            ]
+          },
+          {
+            "old_start": 2,
+            "old_values": [
+              0
+            ],
+            "new_start": 3,
+            "new_values": []
+          }
+        ],
+        "code": "see code_sha256 and change evidence"
+      },
+      "other_evidence": [],
+      "equal_operand_changed_index_or_target_count": 16
+    }
+  }
+}

@@ -1,0 +1,841 @@
+{
+  "baseline": {
+    "catalog": "d489b379ce00546dae3168bddfa6fcdd0e27c126bc54d7993a03823d9332548d",
+    "continuation": {
+      "holds": {
+        "0x753dc3": [
+          {
+            "matched_return": true,
+            "path": [
+              "0x753dc9",
+              "0x753dcc",
+              "0x753dce",
+              "0x753dd0",
+              "0x75407f",
+              "0x754080",
+              "0x754081",
+              "0x754088",
+              "0x75408b",
+              "0x75408c",
+              "0x75408f",
+              "0x7547e7",
+              "0x7547e9",
+              "0x7547ec",
+              "0x7547f2",
+              "0x7547f5",
+              "0x7547fb",
+              "0x7547fe",
+              "0x754804",
+              "0x754807",
+              "0x75480d",
+              "0x754810",
+              "0x754816",
+              "0x754818",
+              "0x75481b",
+              "0x75481d"
+            ],
+            "undefined_bytes": [
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      "labels": 961,
+      "typed": 860
+    },
+    "dispatch": "7a077c0a28426c49264cb9425807ccbc4afee5ad7c718559e3be13a3f2db41de",
+    "hold_counts": {
+      "import-value": 7,
+      "no-adjacent-literal": 61,
+      "not-immediate-cleanup": 11,
+      "tail-jump": 1,
+      "unlisted-CALL": 10,
+      "unlisted-MOV": 1
+    },
+    "holds": {
+      "0x496ae4": "no-adjacent-literal",
+      "0x5a282a": "no-adjacent-literal",
+      "0x5dbf69": "no-adjacent-literal",
+      "0x5dceec": "not-immediate-cleanup",
+      "0x5f1613": "no-adjacent-literal",
+      "0x5f292f": "no-adjacent-literal",
+      "0x6d5a51": "no-adjacent-literal",
+      "0x6dece1": "tail-jump",
+      "0x6e33ed": "unlisted-CALL",
+      "0x6e6841": "no-adjacent-literal",
+      "0x6e693b": "no-adjacent-literal",
+      "0x6f26d2": "no-adjacent-literal",
+      "0x6f334c": "no-adjacent-literal",
+      "0x6f566b": "no-adjacent-literal",
+      "0x6f580c": "no-adjacent-literal",
+      "0x6f5b73": "no-adjacent-literal",
+      "0x6fbc61": "no-adjacent-literal",
+      "0x705673": "no-adjacent-literal",
+      "0x706847": "import-value",
+      "0x70dd85": "no-adjacent-literal",
+      "0x7125a3": "no-adjacent-literal",
+      "0x7155c4": "not-immediate-cleanup",
+      "0x715c44": "not-immediate-cleanup",
+      "0x7177ab": "no-adjacent-literal",
+      "0x7177e7": "no-adjacent-literal",
+      "0x71f302": "unlisted-CALL",
+      "0x720364": "no-adjacent-literal",
+      "0x7237f9": "no-adjacent-literal",
+      "0x7239b0": "no-adjacent-literal",
+      "0x725ac3": "no-adjacent-literal",
+      "0x72ff5b": "no-adjacent-literal",
+      "0x736ce4": "no-adjacent-literal",
+      "0x7378db": "no-adjacent-literal",
+      "0x73804a": "no-adjacent-literal",
+      "0x740c79": "no-adjacent-literal",
+      "0x740cc1": "import-value",
+      "0x749b91": "no-adjacent-literal",
+      "0x749c4c": "import-value",
+      "0x74a220": "no-adjacent-literal",
+      "0x74b3f6": "no-adjacent-literal",
+      "0x74f13e": "no-adjacent-literal",
+      "0x74f6b6": "not-immediate-cleanup",
+      "0x74f749": "not-immediate-cleanup",
+      "0x752ea5": "not-immediate-cleanup",
+      "0x752f8e": "no-adjacent-literal",
+      "0x7531d2": "import-value",
+      "0x75520a": "not-immediate-cleanup",
+      "0x755783": "not-immediate-cleanup",
+      "0x75e888": "no-adjacent-literal",
+      "0x768ffc": "no-adjacent-literal",
+      "0x769d42": "no-adjacent-literal",
+      "0x769deb": "no-adjacent-literal",
+      "0x769efd": "no-adjacent-literal",
+      "0x769fee": "no-adjacent-literal",
+      "0x76a0df": "no-adjacent-literal",
+      "0x77d239": "not-immediate-cleanup",
+      "0x77d2b3": "not-immediate-cleanup",
+      "0x77f5e1": "no-adjacent-literal",
+      "0x7800a3": "no-adjacent-literal",
+      "0x783c99": "import-value",
+      "0x784616": "no-adjacent-literal",
+      "0x784aff": "no-adjacent-literal",
+      "0x786101": "no-adjacent-literal",
+      "0x786ca5": "no-adjacent-literal",
+      "0x786f25": "no-adjacent-literal",
+      "0x787119": "no-adjacent-literal",
+      "0x78733b": "no-adjacent-literal",
+      "0x7892a5": "no-adjacent-literal",
+      "0x78d76b": "no-adjacent-literal",
+      "0x78e19b": "not-immediate-cleanup",
+      "0x78e9bf": "import-value",
+      "0x79102e": "no-adjacent-literal",
+      "0x79c7a2": "unlisted-CALL",
+      "0x79c7b3": "unlisted-CALL",
+      "0x79c7c2": "unlisted-CALL",
+      "0x79cbdb": "unlisted-CALL",
+      "0x79ce4e": "unlisted-MOV",
+      "0x79e709": "unlisted-CALL",
+      "0x79f5ba": "unlisted-CALL",
+      "0x7a024e": "unlisted-CALL",
+      "0x7a0460": "no-adjacent-literal",
+      "0x7a04ed": "no-adjacent-literal",
+      "0x7a0660": "no-adjacent-literal",
+      "0x7a0824": "unlisted-CALL",
+      "0x7a0a8c": "no-adjacent-literal",
+      "0x7a0b1a": "no-adjacent-literal",
+      "0x7a0cb7": "no-adjacent-literal",
+      "0x7a1a7e": "no-adjacent-literal",
+      "0x7a9c40": "import-value",
+      "0x7ab051": "no-adjacent-literal",
+      "0x7af69c": "no-adjacent-literal"
+    },
+    "nested_relative": {
+      "0x6ff011": [
+        "0x6ff010",
+        "0x6ff016"
+      ],
+      "0x753db2": [
+        "0x753db1",
+        "0x753dc4"
+      ],
+      "0x769c6d": [
+        "0x769c6b",
+        "0x769c66"
+      ]
+    },
+    "owner_direct_calls": {
+      "0x6ff010": 10,
+      "0x705050": 1,
+      "0x71f870": 1,
+      "0x720180": 1,
+      "0x720770": 1,
+      "0x753c30": 24,
+      "0x755140": 1,
+      "0x769c10": 1,
+      "0x790fb0": 1
+    },
+    "push_arrivals": [
+      [
+        "0x6ff069",
+        "0x6ff010"
+      ],
+      [
+        "0x6ffbe3",
+        "0x6ff010"
+      ],
+      [
+        "0x6ffcc3",
+        "0x6ff010"
+      ],
+      [
+        "0x6ffda3",
+        "0x6ff010"
+      ],
+      [
+        "0x6ffeb2",
+        "0x6ff010"
+      ],
+      [
+        "0x6fffe6",
+        "0x6ff010"
+      ],
+      [
+        "0x70013f",
+        "0x6ff010"
+      ],
+      [
+        "0x700618",
+        "0x6ff010"
+      ],
+      [
+        "0x700676",
+        "0x6ff010"
+      ],
+      [
+        "0x7006c8",
+        "0x6ff010"
+      ],
+      [
+        "0x70081b",
+        "0x6ff010"
+      ],
+      [
+        "0x7050c4",
+        "0x705050"
+      ],
+      [
+        "0x71f8e6",
+        "0x71f8ec"
+      ],
+      [
+        "0x720223",
+        "0x720255"
+      ],
+      [
+        "0x720815",
+        "0x720844"
+      ],
+      [
+        "0x720872",
+        "0x72087b"
+      ],
+      [
+        "0x769c3c",
+        "0x769c5a"
+      ],
+      [
+        "0x769c46",
+        "0x769c5a"
+      ],
+      [
+        "0x77d567",
+        "0x77d595"
+      ]
+    ],
+    "services": [],
+    "sites": "399daf68fc1c7c8110b3120f9edf27bd8423d8f3d0a6bb98172dc4b9e2ae8bbb"
+  },
+  "consumers": {
+    "0x6ff015": "TEST",
+    "0x705055": "TEST",
+    "0x71f8ee": "CMP",
+    "0x720257": "MOV",
+    "0x720287": "MOV",
+    "0x720846": "MOV",
+    "0x72087d": "MOV",
+    "0x753dc3": "TEST",
+    "0x755151": "TEST",
+    "0x769c5c": "TEST",
+    "0x77d597": "TEST",
+    "0x784bcd": "TEST",
+    "0x791011": "TEST"
+  },
+  "imports": {
+    "0x8a45bc": [
+      "0xa06d44",
+      "0xa07404",
+      "0xa0ae4e",
+      "MSVCR80.dll!malloc"
+    ],
+    "0x8a4624": [
+      "0xa06d44",
+      "0xa0746c",
+      "0xa0ad44",
+      "MSVCR80.dll!_aligned_malloc"
+    ]
+  },
+  "interior_bytes": 172,
+  "owner_word_file_offsets": [
+    [
+      "0x38a5f2",
+      "0x784bc0"
+    ],
+    [
+      "0x623bbc",
+      "0x720180"
+    ]
+  ],
+  "owners": 11,
+  "pins": {
+    "client": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "functions": "42998fd3f741f6bf46bfbaa357699abaa569f3b851b399992d660914f93b9226",
+    "listing": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "policy": "9b0cd8fb2deb2e2ca2c9b75de64826c1306bded8fe12b07887fd9a8df99711dc",
+    "widths": "dad95aeb16bec34ec919b5b23b73a62ea5be541dd79b3cf023ffd3239ba4ac6f"
+  },
+  "post": {
+    "catalog": "f43e72cf768a66da4c36a00513373fcd0e6b9cefa2c7d7741b2c93b696597d11",
+    "continuation": {
+      "holds": {
+        "0x753dc3": [
+          {
+            "matched_return": true,
+            "path": [
+              "0x753dc9",
+              "0x753dcc",
+              "0x753dce",
+              "0x753dd0",
+              "0x75407f",
+              "0x754080",
+              "0x754081",
+              "0x754088",
+              "0x75408b",
+              "0x75408c",
+              "0x75408f",
+              "0x7547e7",
+              "0x7547e9",
+              "0x7547ec",
+              "0x7547f2",
+              "0x7547f5",
+              "0x7547fb",
+              "0x7547fe",
+              "0x754804",
+              "0x754807",
+              "0x75480d",
+              "0x754810",
+              "0x754816",
+              "0x754818",
+              "0x75481b",
+              "0x75481d"
+            ],
+            "undefined_bytes": [
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      "labels": 961,
+      "typed": 860
+    },
+    "dispatch": "7a077c0a28426c49264cb9425807ccbc4afee5ad7c718559e3be13a3f2db41de",
+    "hold_counts": {
+      "import-value": 7,
+      "no-adjacent-literal": 61,
+      "not-immediate-cleanup": 11,
+      "tail-jump": 1,
+      "unlisted-CALL": 10,
+      "unlisted-MOV": 1
+    },
+    "holds": {
+      "0x496ae4": "no-adjacent-literal",
+      "0x5a282a": "no-adjacent-literal",
+      "0x5dbf69": "no-adjacent-literal",
+      "0x5dceec": "not-immediate-cleanup",
+      "0x5f1613": "no-adjacent-literal",
+      "0x5f292f": "no-adjacent-literal",
+      "0x6d5a51": "no-adjacent-literal",
+      "0x6dece1": "tail-jump",
+      "0x6e33ed": "unlisted-CALL",
+      "0x6e6841": "no-adjacent-literal",
+      "0x6e693b": "no-adjacent-literal",
+      "0x6f26d2": "no-adjacent-literal",
+      "0x6f334c": "no-adjacent-literal",
+      "0x6f566b": "no-adjacent-literal",
+      "0x6f580c": "no-adjacent-literal",
+      "0x6f5b73": "no-adjacent-literal",
+      "0x6fbc61": "no-adjacent-literal",
+      "0x705673": "no-adjacent-literal",
+      "0x706847": "import-value",
+      "0x70dd85": "no-adjacent-literal",
+      "0x7125a3": "no-adjacent-literal",
+      "0x7155c4": "not-immediate-cleanup",
+      "0x715c44": "not-immediate-cleanup",
+      "0x7177ab": "no-adjacent-literal",
+      "0x7177e7": "no-adjacent-literal",
+      "0x71f302": "unlisted-CALL",
+      "0x720364": "no-adjacent-literal",
+      "0x7237f9": "no-adjacent-literal",
+      "0x7239b0": "no-adjacent-literal",
+      "0x725ac3": "no-adjacent-literal",
+      "0x72ff5b": "no-adjacent-literal",
+      "0x736ce4": "no-adjacent-literal",
+      "0x7378db": "no-adjacent-literal",
+      "0x73804a": "no-adjacent-literal",
+      "0x740c79": "no-adjacent-literal",
+      "0x740cc1": "import-value",
+      "0x749b91": "no-adjacent-literal",
+      "0x749c4c": "import-value",
+      "0x74a220": "no-adjacent-literal",
+      "0x74b3f6": "no-adjacent-literal",
+      "0x74f13e": "no-adjacent-literal",
+      "0x74f6b6": "not-immediate-cleanup",
+      "0x74f749": "not-immediate-cleanup",
+      "0x752ea5": "not-immediate-cleanup",
+      "0x752f8e": "no-adjacent-literal",
+      "0x7531d2": "import-value",
+      "0x75520a": "not-immediate-cleanup",
+      "0x755783": "not-immediate-cleanup",
+      "0x75e888": "no-adjacent-literal",
+      "0x768ffc": "no-adjacent-literal",
+      "0x769d42": "no-adjacent-literal",
+      "0x769deb": "no-adjacent-literal",
+      "0x769efd": "no-adjacent-literal",
+      "0x769fee": "no-adjacent-literal",
+      "0x76a0df": "no-adjacent-literal",
+      "0x77d239": "not-immediate-cleanup",
+      "0x77d2b3": "not-immediate-cleanup",
+      "0x77f5e1": "no-adjacent-literal",
+      "0x7800a3": "no-adjacent-literal",
+      "0x783c99": "import-value",
+      "0x784616": "no-adjacent-literal",
+      "0x784aff": "no-adjacent-literal",
+      "0x786101": "no-adjacent-literal",
+      "0x786ca5": "no-adjacent-literal",
+      "0x786f25": "no-adjacent-literal",
+      "0x787119": "no-adjacent-literal",
+      "0x78733b": "no-adjacent-literal",
+      "0x7892a5": "no-adjacent-literal",
+      "0x78d76b": "no-adjacent-literal",
+      "0x78e19b": "not-immediate-cleanup",
+      "0x78e9bf": "import-value",
+      "0x79102e": "no-adjacent-literal",
+      "0x79c7a2": "unlisted-CALL",
+      "0x79c7b3": "unlisted-CALL",
+      "0x79c7c2": "unlisted-CALL",
+      "0x79cbdb": "unlisted-CALL",
+      "0x79ce4e": "unlisted-MOV",
+      "0x79e709": "unlisted-CALL",
+      "0x79f5ba": "unlisted-CALL",
+      "0x7a024e": "unlisted-CALL",
+      "0x7a0460": "no-adjacent-literal",
+      "0x7a04ed": "no-adjacent-literal",
+      "0x7a0660": "no-adjacent-literal",
+      "0x7a0824": "unlisted-CALL",
+      "0x7a0a8c": "no-adjacent-literal",
+      "0x7a0b1a": "no-adjacent-literal",
+      "0x7a0cb7": "no-adjacent-literal",
+      "0x7a1a7e": "no-adjacent-literal",
+      "0x7a9c40": "import-value",
+      "0x7ab051": "no-adjacent-literal",
+      "0x7af69c": "no-adjacent-literal"
+    },
+    "nested_relative": {
+      "0x6ff011": [
+        "0x6ff010",
+        "0x6ff016"
+      ],
+      "0x753db2": [
+        "0x753db1",
+        "0x753dc4"
+      ],
+      "0x769c6d": [
+        "0x769c6b",
+        "0x769c66"
+      ]
+    },
+    "owner_direct_calls": {
+      "0x6ff010": 10,
+      "0x705050": 1,
+      "0x71f870": 1,
+      "0x720180": 1,
+      "0x720770": 1,
+      "0x753c30": 24,
+      "0x755140": 1,
+      "0x769c10": 1,
+      "0x790fb0": 1
+    },
+    "push_arrivals": [
+      [
+        "0x6ff069",
+        "0x6ff010"
+      ],
+      [
+        "0x6ffbe3",
+        "0x6ff010"
+      ],
+      [
+        "0x6ffcc3",
+        "0x6ff010"
+      ],
+      [
+        "0x6ffda3",
+        "0x6ff010"
+      ],
+      [
+        "0x6ffeb2",
+        "0x6ff010"
+      ],
+      [
+        "0x6fffe6",
+        "0x6ff010"
+      ],
+      [
+        "0x70013f",
+        "0x6ff010"
+      ],
+      [
+        "0x700618",
+        "0x6ff010"
+      ],
+      [
+        "0x700676",
+        "0x6ff010"
+      ],
+      [
+        "0x7006c8",
+        "0x6ff010"
+      ],
+      [
+        "0x70081b",
+        "0x6ff010"
+      ],
+      [
+        "0x7050c4",
+        "0x705050"
+      ],
+      [
+        "0x71f8e6",
+        "0x71f8ec"
+      ],
+      [
+        "0x720223",
+        "0x720255"
+      ],
+      [
+        "0x720815",
+        "0x720844"
+      ],
+      [
+        "0x720872",
+        "0x72087b"
+      ],
+      [
+        "0x769c3c",
+        "0x769c5a"
+      ],
+      [
+        "0x769c46",
+        "0x769c5a"
+      ],
+      [
+        "0x77d567",
+        "0x77d595"
+      ]
+    ],
+    "services": [
+      "0x720846\tc_allocate\tMSVCR80.dll!malloc",
+      "0x72087d\tc_allocate\tMSVCR80.dll!malloc",
+      "0x755151\tc_allocate\tMSVCR80.dll!malloc",
+      "0x769c5c\tc_allocate\tMSVCR80.dll!malloc",
+      "0x77d597\tc_allocate\tMSVCR80.dll!malloc",
+      "0x791011\tc_allocate\tMSVCR80.dll!malloc"
+    ],
+    "sites": "e8fc25188f24009182966044559e013e6611b6488508717e328ba3f81357a380"
+  },
+  "proposal_sha256": "a629a08d53bf04ba444ab2687ca2d8571e827469c6075d0b6b27c358da7328ff",
+  "raw_inventory": {
+    "CALL": 95,
+    "JMP": 1,
+    "MOV": 8
+  },
+  "selection": {
+    "aligned": 14,
+    "plain": [
+      "0x720846",
+      "0x72087d",
+      "0x755151",
+      "0x769c5c",
+      "0x77d597",
+      "0x791011"
+    ],
+    "sha256": "5a3e48b7bc5e1a9508e312ceaef81362bbdba924db0b35febf93da2a8f165c84"
+  },
+  "typed_rows": 52,
+  "w28": {
+    "catalog": "23fe5dcd456c40df6f88bffbb32dca73e116ee47e6954952d8350aefec7b8de1",
+    "continuation": {
+      "holds": {
+        "0x753dc3": [
+          {
+            "matched_return": true,
+            "path": [
+              "0x753dc9",
+              "0x753dcc",
+              "0x753dce",
+              "0x753dd0",
+              "0x75407f",
+              "0x754080",
+              "0x754081",
+              "0x754088",
+              "0x75408b",
+              "0x75408c",
+              "0x75408f",
+              "0x7547e7",
+              "0x7547e9",
+              "0x7547ec",
+              "0x7547f2",
+              "0x7547f5",
+              "0x7547fb",
+              "0x7547fe",
+              "0x754804",
+              "0x754807",
+              "0x75480d",
+              "0x754810",
+              "0x754816",
+              "0x754818",
+              "0x75481b",
+              "0x75481d"
+            ],
+            "undefined_bytes": [
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      "labels": 961,
+      "typed": 860
+    },
+    "dispatch": "7a077c0a28426c49264cb9425807ccbc4afee5ad7c718559e3be13a3f2db41de",
+    "hold_counts": {
+      "import-value": 7,
+      "no-adjacent-literal": 61,
+      "not-immediate-cleanup": 11,
+      "tail-jump": 1,
+      "unlisted-CALL": 10,
+      "unlisted-MOV": 1
+    },
+    "holds": {
+      "0x496ae4": "no-adjacent-literal",
+      "0x5a282a": "no-adjacent-literal",
+      "0x5dbf69": "no-adjacent-literal",
+      "0x5dceec": "not-immediate-cleanup",
+      "0x5f1613": "no-adjacent-literal",
+      "0x5f292f": "no-adjacent-literal",
+      "0x6d5a51": "no-adjacent-literal",
+      "0x6dece1": "tail-jump",
+      "0x6e33ed": "unlisted-CALL",
+      "0x6e6841": "no-adjacent-literal",
+      "0x6e693b": "no-adjacent-literal",
+      "0x6f26d2": "no-adjacent-literal",
+      "0x6f334c": "no-adjacent-literal",
+      "0x6f566b": "no-adjacent-literal",
+      "0x6f580c": "no-adjacent-literal",
+      "0x6f5b73": "no-adjacent-literal",
+      "0x6fbc61": "no-adjacent-literal",
+      "0x705673": "no-adjacent-literal",
+      "0x706847": "import-value",
+      "0x70dd85": "no-adjacent-literal",
+      "0x7125a3": "no-adjacent-literal",
+      "0x7155c4": "not-immediate-cleanup",
+      "0x715c44": "not-immediate-cleanup",
+      "0x7177ab": "no-adjacent-literal",
+      "0x7177e7": "no-adjacent-literal",
+      "0x71f302": "unlisted-CALL",
+      "0x720364": "no-adjacent-literal",
+      "0x7237f9": "no-adjacent-literal",
+      "0x7239b0": "no-adjacent-literal",
+      "0x725ac3": "no-adjacent-literal",
+      "0x72ff5b": "no-adjacent-literal",
+      "0x736ce4": "no-adjacent-literal",
+      "0x7378db": "no-adjacent-literal",
+      "0x73804a": "no-adjacent-literal",
+      "0x740c79": "no-adjacent-literal",
+      "0x740cc1": "import-value",
+      "0x749b91": "no-adjacent-literal",
+      "0x749c4c": "import-value",
+      "0x74a220": "no-adjacent-literal",
+      "0x74b3f6": "no-adjacent-literal",
+      "0x74f13e": "no-adjacent-literal",
+      "0x74f6b6": "not-immediate-cleanup",
+      "0x74f749": "not-immediate-cleanup",
+      "0x752ea5": "not-immediate-cleanup",
+      "0x752f8e": "no-adjacent-literal",
+      "0x7531d2": "import-value",
+      "0x75520a": "not-immediate-cleanup",
+      "0x755783": "not-immediate-cleanup",
+      "0x75e888": "no-adjacent-literal",
+      "0x768ffc": "no-adjacent-literal",
+      "0x769d42": "no-adjacent-literal",
+      "0x769deb": "no-adjacent-literal",
+      "0x769efd": "no-adjacent-literal",
+      "0x769fee": "no-adjacent-literal",
+      "0x76a0df": "no-adjacent-literal",
+      "0x77d239": "not-immediate-cleanup",
+      "0x77d2b3": "not-immediate-cleanup",
+      "0x77f5e1": "no-adjacent-literal",
+      "0x7800a3": "no-adjacent-literal",
+      "0x783c99": "import-value",
+      "0x784616": "no-adjacent-literal",
+      "0x784aff": "no-adjacent-literal",
+      "0x786101": "no-adjacent-literal",
+      "0x786ca5": "no-adjacent-literal",
+      "0x786f25": "no-adjacent-literal",
+      "0x787119": "no-adjacent-literal",
+      "0x78733b": "no-adjacent-literal",
+      "0x7892a5": "no-adjacent-literal",
+      "0x78d76b": "no-adjacent-literal",
+      "0x78e19b": "not-immediate-cleanup",
+      "0x78e9bf": "import-value",
+      "0x79102e": "no-adjacent-literal",
+      "0x79c7a2": "unlisted-CALL",
+      "0x79c7b3": "unlisted-CALL",
+      "0x79c7c2": "unlisted-CALL",
+      "0x79cbdb": "unlisted-CALL",
+      "0x79ce4e": "unlisted-MOV",
+      "0x79e709": "unlisted-CALL",
+      "0x79f5ba": "unlisted-CALL",
+      "0x7a024e": "unlisted-CALL",
+      "0x7a0460": "no-adjacent-literal",
+      "0x7a04ed": "no-adjacent-literal",
+      "0x7a0660": "no-adjacent-literal",
+      "0x7a0824": "unlisted-CALL",
+      "0x7a0a8c": "no-adjacent-literal",
+      "0x7a0b1a": "no-adjacent-literal",
+      "0x7a0cb7": "no-adjacent-literal",
+      "0x7a1a7e": "no-adjacent-literal",
+      "0x7a9c40": "import-value",
+      "0x7ab051": "no-adjacent-literal",
+      "0x7af69c": "no-adjacent-literal"
+    },
+    "nested_relative": {
+      "0x6ff011": [
+        "0x6ff010",
+        "0x6ff016"
+      ],
+      "0x753db2": [
+        "0x753db1",
+        "0x753dc4"
+      ],
+      "0x769c6d": [
+        "0x769c6b",
+        "0x769c66"
+      ]
+    },
+    "owner_direct_calls": {
+      "0x6ff010": 10,
+      "0x705050": 1,
+      "0x71f870": 1,
+      "0x720180": 1,
+      "0x720770": 1,
+      "0x753c30": 24,
+      "0x755140": 1,
+      "0x769c10": 1,
+      "0x790fb0": 1
+    },
+    "push_arrivals": [
+      [
+        "0x6ff069",
+        "0x6ff010"
+      ],
+      [
+        "0x6ffbe3",
+        "0x6ff010"
+      ],
+      [
+        "0x6ffcc3",
+        "0x6ff010"
+      ],
+      [
+        "0x6ffda3",
+        "0x6ff010"
+      ],
+      [
+        "0x6ffeb2",
+        "0x6ff010"
+      ],
+      [
+        "0x6fffe6",
+        "0x6ff010"
+      ],
+      [
+        "0x70013f",
+        "0x6ff010"
+      ],
+      [
+        "0x700618",
+        "0x6ff010"
+      ],
+      [
+        "0x700676",
+        "0x6ff010"
+      ],
+      [
+        "0x7006c8",
+        "0x6ff010"
+      ],
+      [
+        "0x70081b",
+        "0x6ff010"
+      ],
+      [
+        "0x7050c4",
+        "0x705050"
+      ],
+      [
+        "0x71f8e6",
+        "0x71f8ec"
+      ],
+      [
+        "0x720223",
+        "0x720255"
+      ],
+      [
+        "0x720815",
+        "0x720844"
+      ],
+      [
+        "0x720872",
+        "0x72087b"
+      ],
+      [
+        "0x769c3c",
+        "0x769c5a"
+      ],
+      [
+        "0x769c46",
+        "0x769c5a"
+      ],
+      [
+        "0x77d567",
+        "0x77d595"
+      ]
+    ],
+    "services": [],
+    "sites": "f8672ad92e2534bece855ca34156a01cedcdfa834fb5e3020db3fe76c448be93"
+  }
+}

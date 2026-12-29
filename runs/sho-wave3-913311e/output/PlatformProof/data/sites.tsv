@@ -1,0 +1,202 @@
+site	disposition	reasons	roles	bytes	instruction	owner_kind	owner_entry	owner_fragment	owner_w1_status	w1_exact	listing	flow_relation	flow_site	steps	flow_lines	flow_ops	target_state	targets	pinned_edge	gap_label	gap_range	cut_entry_hint
+sho:0x401585	joined	-	app.init	ff1548488a00	call dword ptr [0x8a4848]	w0	004014b0	004014b0-0040165a	no_w1_record	-	listed_start	exact	00401585	0	107	3:CALLIND	computed-unknown	-	slot_read_agrees	-	-	-
+sho:0x401600	joined	-	app.init	e80b9d0200	call 0x42b310	w0	004014b0	004014b0-0040165a	no_w1_record	-	listed_start	exact	00401600	0	117	2:CALL	direct-ram	0042b310	direct_agrees	-	-	-
+sho:0x401611	joined	-	app.init*	e85adb0200	call 0x42f170	w0	004014b0	004014b0-0040165a	no_w1_record	-	listed_start	exact	00401611	0	118	2:CALL	direct-ram	0042f170	direct_agrees	-	-	-
+sho:0x4203f3	joined	-	process.create	807c245800	cmp byte ptr [esp + 0x58], 0	w0	004203f0	004203f0-00420461	no_w1_record	-	listed_start	next_contiguous	004203fb	3	7935	0:CBRANCH	direct-ram	00420447	-	-	-	-
+sho:0x4203fb	joined	-	process.create	744a	je 0x420447	w0	004203f0	004203f0-00420461	no_w1_record	-	listed_start	exact	004203fb	0	7935	0:CBRANCH	direct-ram	00420447	-	-	-	-
+sho:0x420438	joined	-	updater.direct_restart	ff15bc408a00	call dword ptr [0x8a40bc]	w0	004203f0	004203f0-00420461	no_w1_record	-	listed_start	exact	00420438	0	7937	3:CALLIND	computed-unknown	-	slot_read_agrees	-	-	-
+sho:0x42043f	joined	-	process.create	6a00	push 0	w0	004203f0	004203f0-00420461	no_w1_record	-	listed_start	next_contiguous	00420441	1	7938	3:CALLIND	computed-unknown	-	-	-	-	-
+sho:0x420441	joined	-	updater.direct_restart,process.create*	ff15c0408a00	call dword ptr [0x8a40c0]	w0	004203f0	004203f0-00420461	no_w1_record	-	listed_start	exact	00420441	0	7938	3:CALLIND	computed-unknown	-	slot_read_agrees	-	-	-
+sho:0x420454	joined	-	updater.direct_restart	ff1560488a00	call dword ptr [0x8a4860]	w0	004203f0	004203f0-00420461	no_w1_record	-	listed_start	exact	00420454	0	7939	3:CALLIND	computed-unknown	-	slot_read_agrees	-	-	-
+sho:0x422f06	joined	-	watcher.receive	e8c50a3900	call 0x7b39d0	w0	00422e70	00422e70-00422f32	no_w1_record	-	listed_start	exact	00422f06	0	8528	2:CALL	direct-ram	007b39d0	direct_agrees	-	-	-
+sho:0x426650	joined	-	device.init*	55	push ebp	w0	00426650	00426650-00427583	no_w1_record	-	listed_start	next_contiguous	0042669d	22	9461	1:CBRANCH	direct-ram	004266ac	-	-	-	-
+sho:0x4266ac	joined	-	device.optional_module	8b0d7843a500	mov ecx, dword ptr [0xa54378]	w0	00426650	00426650-00427583	no_w1_record	-	listed_start	next_contiguous	004266b4	2	9462	1:CBRANCH	direct-ram	004266ba	-	-	-	-
+sho:0x4266ba	joined	-	device.optional_module	e851790300	call 0x45e010	w0	00426650	00426650-00427583	no_w1_record	-	listed_start	exact	004266ba	0	9464	2:CALL	direct-ram	0045e010	direct_agrees	-	-	-
+sho:0x426754	joined	-	device.init,device.direct_input*	e857a32200	call 0x650ab0	w0	00426650	00426650-00427583	no_w1_record	-	listed_start	exact	00426754	0	9472	2:CALL	direct-ram	00650ab0	direct_agrees	-	-	-
+sho:0x42675b	joined	-	device.init	7538	jne 0x426795	w0	00426650	00426650-00427583	no_w1_record	-	listed_start	exact	0042675b	0	9473	1:CBRANCH	direct-ram	00426795	-	-	-	-
+sho:0x42679c	joined	-	winsock.start*	e8ff933900	call 0x7bfba0	w0	00426650	00426650-00427583	no_w1_record	-	listed_start	exact	0042679c	0	9480	2:CALL	direct-ram	007bfba0	direct_agrees	-	-	-
+sho:0x4267a1	joined	-	updater.construct*	e81a0b0500	call 0x4772c0	w0	00426650	00426650-00427583	no_w1_record	-	listed_start	exact	004267a1	0	9481	2:CALL	direct-ram	004772c0	direct_agrees	-	-	-
+sho:0x4267a8	joined	-	updater.device_root	e853870400	call 0x46ef00	w0	00426650	00426650-00427583	no_w1_record	-	listed_start	exact	004267a8	0	9482	2:CALL	direct-ram	0046ef00	direct_agrees	-	-	-
+sho:0x4267b3	joined	-	connection.first_use*	e8f8870100	call 0x43efb0	w0	00426650	00426650-00427583	no_w1_record	-	listed_start	exact	004267b3	0	9483	2:CALL	direct-ram	0043efb0	direct_agrees	-	-	-
+sho:0x4273ea	joined	-	plugins.sound_init*	e8d1c73e00	call 0x813bc0	w0	00426650	00426650-00427583	no_w1_record	-	listed_start	exact	004273ea	0	9683	2:CALL	direct-ram	00813bc0	direct_agrees	-	-	-
+sho:0x42f2c3	joined	-	app.root_init	e8e8401f00	call 0x6233b0	w0	0042f170	0042f170-0042f344	no_w1_record	-	listed_start	exact	0042f2c3	0	11866	2:CALL	direct-ram	006233b0	direct_agrees	-	-	-
+sho:0x42f2ce	joined	-	app.root_init*	ffd0	call eax	w0	0042f170	0042f170-0042f344	no_w1_record	-	listed_start	exact	0042f2ce	0	11867	3:CALLIND	computed-unknown	-	-	-	-	-
+sho:0x42f8a6	joined	-	script.jobs_dispatch	e8e5d20100	call 0x44cb90	w0	0042f830	0042f830-0042fced	no_w1_record	-	listed_start	exact	0042f8a6	0	11953	2:CALL	direct-ram	0044cb90	direct_agrees	-	-	-
+sho:0x42fc99	joined	-	updater.stocktake	e882d00400	call 0x47cd20	w0	0042f830	0042f830-0042fced	no_w1_record	-	listed_start	exact	0042fc99	0	12019	2:CALL	direct-ram	0047cd20	direct_agrees	-	-	-
+sho:0x43dfbe	joined	-	logger.socket	e82b792500	call 0x6958ee	w0	0043dfb0	0043dfb0-0043e01b	no_w1_record	-	listed_start	exact	0043dfbe	0	14756	2:CALL	direct-ram	006958ee	direct_agrees	-	-	-
+sho:0x43e02e	joined	-	logger.bind	833da8eca60000	cmp dword ptr [0xa6eca8], 0	w0	0043e020	0043e020-0043e0c4	no_w1_record	-	listed_start	next_contiguous	0043e038	3	14769	0:CBRANCH	direct-ram	0043e08a	-	-	-	-
+sho:0x43e071	joined	-	logger.bind	e87e782500	call 0x6958f4	w0	0043e020	0043e020-0043e0c4	no_w1_record	-	listed_start	exact	0043e071	0	14772	2:CALL	direct-ram	006958f4	direct_agrees	-	-	-
+sho:0x43eb38	joined	-	updater.traversal	e803db0300	call 0x47c640	w0	0043e9d0	0043e9d0-0043ec4a	no_w1_record	-	listed_start	exact	0043eb38	0	14960	2:CALL	direct-ram	0047c640	direct_agrees	-	-	-
+sho:0x43ee2e	joined	-	network.mercury_socket*	e84d8c0100	call 0x457a80	w0	0043ede0	0043ede0-0043efb0	no_w1_record	-	listed_start	exact	0043ee2e	0	15012	2:CALL	direct-ram	00457a80	direct_agrees	-	-	-
+sho:0x43ee9a	joined	-	logger.socket*	e811f1ffff	call 0x43dfb0	w0	0043ede0	0043ede0-0043efb0	no_w1_record	-	listed_start	exact	0043ee9a	0	15016	2:CALL	direct-ram	0043dfb0	direct_agrees	-	-	-
+sho:0x43eea3	joined	-	logger.bind*	e878f1ffff	call 0x43e020	w0	0043ede0	0043ede0-0043efb0	no_w1_record	-	listed_start	exact	0043eea3	0	15017	2:CALL	direct-ram	0043e020	direct_agrees	-	-	-
+sho:0x43ef3c	joined	-	logger.find*	e8cf343800	call 0x7c2410	w0	0043ede0	0043ede0-0043efb0	no_w1_record	-	listed_start	exact	0043ef3c	0	15025	2:CALL	direct-ram	007c2410	direct_agrees	-	-	-
+sho:0x43efd5	joined	-	connection.first_use	84053459a500	test byte ptr [0xa55934], al	w0	0043efb0	0043efb0-0043f017	no_w1_record	-	listed_start	next_contiguous	0043efdb	1	15036	1:CBRANCH	direct-ram	0043f002	-	-	-	-
+sho:0x43efdb	joined	-	connection.first_use	7525	jne 0x43f002	w0	0043efb0	0043efb0-0043f017	no_w1_record	-	listed_start	exact	0043efdb	0	15036	1:CBRANCH	direct-ram	0043f002	-	-	-	-
+sho:0x43eff0	joined	-	connection.first_use	e8ebfdffff	call 0x43ede0	w0	0043efb0	0043efb0-0043f017	no_w1_record	-	listed_start	exact	0043eff0	0	15037	2:CALL	direct-ram	0043ede0	direct_agrees	-	-	-
+sho:0x44296c	missing	missing:no_containing_entry_record	updater.server_order*	e85f960300	call 0x47bfd0	-	-	-	-	-	listed_start	exact	0044296c	0	15935	2:CALL	direct-ram	0047bfd0	direct_agrees	residual	00442960-00442974	-
+sho:0x44c429	joined	-	updater.direct_restart*	e8c23ffdff	call 0x4203f0	w1	0044c410	0044c410-0044c44d	span_proven	-	listed_start	exact	0044c429	0	18588	2:CALL	direct-ram	004203f0	direct_agrees	-	-	-
+sho:0x44cc2c	joined	-	script.jobs_dispatch	e81fdd2000	call 0x65a950	w0	0044cb90	0044cb90-0044ce95	no_w1_record	-	listed_start	exact	0044cc2c	0	18692	2:CALL	direct-ram	0065a950	direct_agrees	-	-	-
+sho:0x45216b	missing	missing:no_containing_entry_record;missing:instruction_not_listed	updater.server_order	8b5044	mov edx, dword ptr [eax + 0x44]	-	-	-	-	-	not_listed	unavailable	-	-	-	-	-	-	-	residual	00452140-004521aa	-
+sho:0x457b74	joined	-	network.mercury_socket	e8e75b3600	call 0x7bd760	w0	00457a80	00457a80-00457db6	no_w1_record	-	listed_start	exact	00457b74	0	21531	2:CALL	direct-ram	007bd760	direct_agrees	-	-	-
+sho:0x45c4f6	joined	-	updater.server_order	80bea206000000	cmp byte ptr [esi + 0x6a2], 0	w0	0045c4f0	0045c4f0-0045c615	no_w1_record	-	listed_start	next_contiguous	0045c4fd	1	22320	1:CBRANCH	direct-ram	0045c528	-	-	-	-
+sho:0x45de41	joined	-	device.optional_module*	ff1590408a00	call dword ptr [0x8a4090]	w0	0045de30	0045de30-0045df11	no_w1_record	-	listed_start	exact	0045de41	0	22659	3:CALLIND	computed-unknown	-	slot_read_agrees	-	-	-
+sho:0x45de53	joined	-	device.optional_module	ff1594408a00	call dword ptr [0x8a4094]	w0	0045de30	0045de30-0045df11	no_w1_record	-	listed_start	exact	0045de53	0	22660	3:CALLIND	computed-unknown	-	slot_read_agrees	-	-	-
+sho:0x46ef30	joined	-	updater.device_root*	80791c00	cmp byte ptr [ecx + 0x1c], 0	w0	0046ef00	0046ef00-0046f041	no_w1_record	-	listed_start	next_contiguous	0046ef34	1	26184	0:CBRANCH	direct-ram	0046f024	-	-	-	-
+sho:0x46ef34	joined	-	updater.device_root	0f84ea000000	je 0x46f024	w0	0046ef00	0046ef00-0046f041	no_w1_record	-	listed_start	exact	0046ef34	0	26184	0:CBRANCH	direct-ram	0046f024	-	-	-	-
+sho:0x4765c3	joined	-	updater.script_install	e8f8f6ffff	call 0x475cc0	w0	00476550	00476550-0047660b	no_w1_record	-	listed_start	exact	004765c3	0	28117	2:CALL	direct-ram	00475cc0	direct_agrees	-	-	-
+sho:0x4765f1	joined	-	updater.script_install	e8fa9dfaff	call 0x4203f0	w0	00476550	00476550-0047660b	no_w1_record	-	listed_start	exact	004765f1	0	28120	2:CALL	direct-ram	004203f0	direct_agrees	-	-	-
+sho:0x4771a8	joined	-	updater.construct	33db	xor ebx, ebx	w0	00477180	00477180-004772b6	no_w1_record	-	listed_start	next_contiguous	004771b7	6	28299	2:CALL	direct-ram	00694fd8	-	-	-	-
+sho:0x4771f3	joined	-	updater.construct	6838038b00	push 0x8b0338	w0	00477180	00477180-004772b6	no_w1_record	-	listed_start	next_contiguous	00477211	6	28303	3:CALLIND	computed-unknown	-	-	-	-	-
+sho:0x477232	joined	-	updater.construct	53	push ebx	w0	00477180	00477180-004772b6	no_w1_record	-	listed_start	next_contiguous	0047723f	5	28306	2:CALL	direct-ram	0040eea0	-	-	-	-
+sho:0x47723f	joined	-	updater.construct	e85c7cf9ff	call 0x40eea0	w0	00477180	00477180-004772b6	no_w1_record	-	listed_start	exact	0047723f	0	28306	2:CALL	direct-ram	0040eea0	direct_agrees	-	-	-
+sho:0x47724a	joined	-	updater.construct	88461c	mov byte ptr [esi + 0x1c], al	w0	00477180	00477180-004772b6	no_w1_record	-	listed_start	next_contiguous	00477252	2	28307	0:CBRANCH	direct-ram	0047726d	-	-	-	-
+sho:0x477bca	missing	missing:instruction_not_listed	updater.script_install*	e881e9ffff	call 0x476550	w1	00477bb0	00477bb0-00477bec	span_proven	-	not_listed	unavailable	-	-	-	-	-	-	-	-	-	-
+sho:0x478406	joined	-	updater.pending_relaunch	747e	je 0x478486	w0	004783d0	004783d0-0047841e	no_w1_record	-	listed_start	exact	00478406	0	28553	0:CBRANCH	direct-ram	00478486	-	-	-	-
+sho:0x47847f	missing	missing:no_containing_entry_record;missing:instruction_not_listed	updater.pending_relaunch*	e86c7ffaff	call 0x4203f0	-	-	-	-	-	not_listed	unavailable	-	-	-	-	-	-	-	cont_body	0047841e-00478486	004783d0
+sho:0x47bf06	joined	-	updater.pending_relaunch	894720	mov dword ptr [edi + 0x20], eax	w0	0047be60	0047be60-0047bf15	no_w1_record	-	listed_start	next_contiguous	0047bf09	1	29418	3:CALLIND	computed-unknown	-	-	-	-	-
+sho:0x47c0b6	joined	-	updater.server_order	e87540ffff	call 0x470130	w0	0047bfd0	0047bfd0-0047c1c6	no_w1_record	-	listed_start	exact	0047c0b6	0	29439	2:CALL	direct-ram	00470130	direct_agrees	-	-	-
+sho:0x47c188	joined	-	updater.server_order	e8339bffff	call 0x475cc0	w0	0047bfd0	0047bfd0-0047c1c6	no_w1_record	-	listed_start	exact	0047c188	0	29454	2:CALL	direct-ram	00475cc0	direct_agrees	-	-	-
+sho:0x47c67b	joined	-	updater.traversal*	80791c00	cmp byte ptr [ecx + 0x1c], 0	w0	0047c640	0047c640-0047cc30	no_w1_record	-	listed_start	next_contiguous	0047c683	2	29527	0:CBRANCH	direct-ram	0047cc06	-	-	-	-
+sho:0x47c683	joined	-	updater.traversal	0f847d050000	je 0x47cc06	w0	0047c640	0047c640-0047cc30	no_w1_record	-	listed_start	exact	0047c683	0	29527	0:CBRANCH	direct-ram	0047cc06	-	-	-	-
+sho:0x47cd5f	joined	-	updater.stocktake*	385f1c	cmp byte ptr [edi + 0x1c], bl	w0	0047cd20	0047cd20-0047cfe8	no_w1_record	-	listed_start	next_contiguous	0047cd66	2	29617	0:CBRANCH	direct-ram	0047d678	-	-	-	-
+sho:0x47cd66	joined	-	updater.stocktake	0f840c090000	je 0x47d678	w0	0047cd20	0047cd20-0047cfe8	no_w1_record	-	listed_start	exact	0047cd66	0	29617	0:CBRANCH	direct-ram	0047d678	-	-	-	-
+sho:0x48c4a7	joined	-	discovery.query	68a4e28a00	push 0x8ae2a4	w0	0048c460	0048c460-0048c519	no_w1_record	-	listed_start	next_contiguous	0048c4c2	5	33095	3:CALLIND	computed-unknown	-	-	-	-	-
+sho:0x48c4ca	joined	-	discovery.query	6aff	push -1	w0	0048c460	0048c460-0048c519	no_w1_record	-	listed_start	next_contiguous	0048c4d1	2	33096	2:CALL	direct-ram	00695906	-	-	-	-
+sho:0x48c4cc	joined	-	discovery.query	68324e0000	push 0x4e32	w0	0048c460	0048c460-0048c519	no_w1_record	-	listed_start	next_contiguous	0048c4d1	1	33096	2:CALL	direct-ram	00695906	-	-	-	-
+sho:0x48c4df	joined	-	discovery.query	e8acf73300	call 0x7cbc90	w0	0048c460	0048c460-0048c519	no_w1_record	-	listed_start	exact	0048c4df	0	33097	2:CALL	direct-ram	007cbc90	direct_agrees	-	-	-
+sho:0x48c841	joined	-	shared.recvfrom,discovery.receive	a1aceca600	mov eax, dword ptr [0xa6ecac]	w0	0048c840	0048c840-0048c90c	no_w1_record	-	listed_start	next_contiguous	0048c848	2	33132	0:CBRANCH	direct-ram	0048c8c9	-	-	-	-
+sho:0x48c8c9	joined	-	shared.recvfrom,discovery.receive	833da4eca60000	cmp dword ptr [0xa6eca4], 0	w0	0048c840	0048c840-0048c90c	no_w1_record	-	listed_start	next_contiguous	0048c8d0	1	33142	0:CBRANCH	direct-ram	0048c8e3	-	-	-	-
+sho:0x48c903	joined	-	shared.recvfrom*,logger.wait_reply,discovery.receive,watcher.receive	e810902000	call 0x695918	w0	0048c840	0048c840-0048c90c	no_w1_record	-	listed_start	exact	0048c903	0	33145	2:CALL	direct-ram	00695918	direct_agrees	-	-	-
+sho:0x48f92e	joined	-	discovery.provider	33db	xor ebx, ebx	w0	0048f900	0048f900-0048f9bd	no_w1_record	-	listed_start	next_contiguous	0048f941	7	33805	2:CALL	direct-ram	0068a970	-	-	-	-
+sho:0x48f981	joined	-	discovery.provider	885e4c	mov byte ptr [esi + 0x4c], bl	w0	0048f900	0048f900-0048f9bd	no_w1_record	-	listed_start	next_contiguous	0048f998	7	33806	2:CALL	direct-ram	006233b0	-	-	-	-
+sho:0x48f99e	joined	-	discovery.provider	e85d441900	call 0x623e00	w0	0048f900	0048f900-0048f9bd	no_w1_record	-	listed_start	exact	0048f99e	0	33807	2:CALL	direct-ram	00623e00	direct_agrees	-	-	-
+sho:0x48f9c7	joined	-	discovery.enable	38464c	cmp byte ptr [esi + 0x4c], al	w0	0048f9c0	0048f9c0-0048fa13	no_w1_record	-	listed_start	next_contiguous	0048f9ca	1	33809	0:CBRANCH	direct-ram	0048fafe	-	-	-	-
+sho:0x48f9ca	joined	-	discovery.enable	0f842e010000	je 0x48fafe	w0	0048f9c0	0048f9c0-0048fa13	no_w1_record	-	listed_start	exact	0048f9ca	0	33809	0:CBRANCH	direct-ram	0048fafe	-	-	-	-
+sho:0x48f9d3	joined	-	discovery.enable	88464c	mov byte ptr [esi + 0x4c], al	w0	0048f9c0	0048f9c0-0048fa13	no_w1_record	-	listed_start	next_contiguous	0048f9d6	1	33810	1:CBRANCH	direct-ram	0048fa22	-	-	-	-
+sho:0x48f9d6	joined	-	discovery.enable	754a	jne 0x48fa22	w0	0048f9c0	0048f9c0-0048fa13	no_w1_record	-	listed_start	exact	0048f9d6	0	33810	1:CBRANCH	direct-ram	0048fa22	-	-	-	-
+sho:0x48fa56	joined	-	discovery.enable	e855e5faff	call 0x43dfb0	w0	0048f9c0	0048fa16-0048fad8	no_w1_record	-	listed_start	exact	0048fa56	0	33823	2:CALL	direct-ram	0043dfb0	direct_agrees	-	-	-
+sho:0x48fa60	joined	-	discovery.enable	e8bbe5faff	call 0x43e020	w0	0048f9c0	0048fa16-0048fad8	no_w1_record	-	listed_start	exact	0048fa60	0	33824	2:CALL	direct-ram	0043e020	direct_agrees	-	-	-
+sho:0x48fa7e	joined	-	discovery.enable	e88f5e2000	call 0x695912	w0	0048f9c0	0048fa16-0048fad8	no_w1_record	-	listed_start	exact	0048fa7e	0	33825	2:CALL	direct-ram	00695912	direct_agrees	-	-	-
+sho:0x48faf7	joined	-	discovery.query*	e864c9ffff	call 0x48c460	w0	0048f9c0	0048fadb-0048fb02	no_w1_record	-	listed_start	exact	0048faf7	0	33837	2:CALL	direct-ram	0048c460	direct_agrees	-	-	-
+sho:0x48fb52	joined	-	discovery.provider	e8a9fdffff	call 0x48f900	w0	0048fb10	0048fb10-0048fb80	w0_same_size	-	listed_start	exact	0048fb52	0	33841	2:CALL	direct-ram	0048f900	direct_agrees	-	-	-
+sho:0x48fc6e	missing	missing:no_containing_entry_record	discovery.enable*	e84dfdffff	call 0x48f9c0	-	-	-	-	-	listed_start	exact	0048fc6e	0	33856	2:CALL	direct-ram	0048f9c0	direct_agrees	residual	0048fc40-0048fc7b	-
+sho:0x48ff34	joined	-	discovery.destroy	385e4c	cmp byte ptr [esi + 0x4c], bl	w0	0048ff00	0048ff00-0048ff7f	no_w1_record	-	listed_start	next_contiguous	0048ff3f	2	33877	0:CBRANCH	direct-ram	0048ff85	-	-	-	-
+sho:0x48ff56	joined	-	discovery.destroy*	e8a5592000	call 0x695900	w0	0048ff00	0048ff00-0048ff7f	no_w1_record	-	listed_start	exact	0048ff56	0	33880	2:CALL	direct-ram	00695900	direct_agrees	-	-	-
+sho:0x48ff92	joined	-	discovery.destroy	e899411900	call 0x624130	w0	0048ff00	0048ff82-0048ffe5	no_w1_record	-	listed_start	exact	0048ff92	0	33887	2:CALL	direct-ram	00624130	direct_agrees	-	-	-
+sho:0x490023	missing	missing:no_containing_entry_record	discovery.finish	807f4c00	cmp byte ptr [edi + 0x4c], 0	-	-	-	-	-	listed_start	next_contiguous	00490027	1	33896	0:CBRANCH	direct-ram	00490074	-	residual	00490020-00490076	-
+sho:0x49002d	missing	missing:no_containing_entry_record	discovery.finish	c6474c00	mov byte ptr [edi + 0x4c], 0	-	-	-	-	-	listed_start	next_contiguous	00490031	1	33897	2:CALL	direct-ram	0048f560	-	residual	00490020-00490076	-
+sho:0x490040	missing	missing:no_containing_entry_record	discovery.finish*	e8bb582000	call 0x695900	-	-	-	-	-	listed_start	exact	00490040	0	33899	2:CALL	direct-ram	00695900	direct_agrees	residual	00490020-00490076	-
+sho:0x49006c	missing	missing:no_containing_entry_record	discovery.finish	c7471000000000	mov dword ptr [edi + 0x10], 0	-	-	-	-	-	listed_start	next_contiguous	00490075	3	33905	2:RETURN	computed-unknown	-	-	residual	00490020-00490076	-
+sho:0x4901d1	joined	-	discovery.receive*	e86ac6ffff	call 0x48c840	w0	00490170	00490170-00490411	no_w1_record	-	listed_start	exact	004901d1	0	33920	2:CALL	direct-ram	0048c840	direct_agrees	-	-	-
+sho:0x49037c	joined	-	discovery.probe	e8cfcdffff	call 0x48d150	w0	00490170	00490170-00490411	no_w1_record	-	listed_start	exact	0049037c	0	33946	2:CALL	direct-ram	0048d150	direct_agrees	-	-	-
+sho:0x490399	joined	-	discovery.probe	8b159c63a500	mov edx, dword ptr [0xa5639c]	w0	00490170	00490170-00490411	no_w1_record	-	listed_start	next_contiguous	004903a8	4	33948	2:CALL	direct-ram	007c4980	-	-	-	-
+sho:0x4903c6	joined	-	discovery.probe*	e8b5df3200	call 0x7be380	w0	00490170	00490170-00490411	no_w1_record	-	listed_start	exact	004903c6	0	33950	2:CALL	direct-ram	007be380	direct_agrees	-	-	-
+sho:0x490453	joined	-	discovery.tick_guard*	807e4c00	cmp byte ptr [esi + 0x4c], 0	w0	00490450	00490450-004904bd	no_w1_record	-	listed_start	next_contiguous	00490457	1	33956	0:CBRANCH	direct-ram	004904b9	-	-	-	-
+sho:0x490457	joined	-	discovery.tick_guard,discovery.receive	7460	je 0x4904b9	w0	00490450	00490450-004904bd	no_w1_record	-	listed_start	exact	00490457	0	33956	0:CBRANCH	direct-ram	004904b9	-	-	-	-
+sho:0x490472	joined	-	discovery.tick_guard,discovery.receive	e8f9fcffff	call 0x490170	w0	00490450	00490450-004904bd	no_w1_record	-	listed_start	exact	00490472	0	33959	2:CALL	direct-ram	00490170	direct_agrees	-	-	-
+sho:0x496708	joined	-	process.create	6a00	push 0	w0	004966b0	004966b0-0049673d	no_w1_record	-	listed_start	next_contiguous	0049670a	1	35321	2:CALL	direct-ram	004203f0	-	-	-	-
+sho:0x49670a	joined	-	process.create	e8e19cf8ff	call 0x4203f0	w0	004966b0	004966b0-0049673d	no_w1_record	-	listed_start	exact	0049670a	0	35321	2:CALL	direct-ram	004203f0	direct_agrees	-	-	-
+sho:0x650aca	joined	-	device.direct_input	e8d1610400	call 0x696ca0	w0	00650ab0	00650ab0-00650c12	no_w1_record	-	listed_start	exact	00650aca	0	135134	2:CALL	direct-ram	00696ca0	direct_agrees	-	-	-
+sho:0x65a7bf	joined	-	script.jobs_dispatch*	ffd2	call edx	w0	0065a770	0065a770-0065a835	no_w1_record	-	listed_start	exact	0065a7bf	0	137405	3:CALLIND	computed-unknown	-	-	-	-	-
+sho:0x65ab79	joined	-	script.jobs_dispatch	e8f2fbffff	call 0x65a770	w0	0065a950	0065aa10-0065adc1	no_w1_record	-	listed_start	exact	0065ab79	0	137472	2:CALL	direct-ram	0065a770	direct_agrees	-	-	-
+sho:0x694d97	joined	-	crt.constructor_dispatch	68d0688a00	push 0x8a68d0	w0	00694ce9	00694ce9-00694e63	no_w1_record	-	listed_start	next_contiguous	00694da1	2	149682	2:CALL	direct-ram	0069572e	-	-	-	-
+sho:0x694d9c	joined	-	crt.constructor_dispatch	68484a8a00	push 0x8a4a48	w0	00694ce9	00694ce9-00694e63	no_w1_record	-	listed_start	next_contiguous	00694da1	1	149682	2:CALL	direct-ram	0069572e	-	-	-	-
+sho:0x694da1	joined	-	crt.constructor_dispatch*	e888090000	call 0x69572e	w0	00694ce9	00694ce9-00694e63	no_w1_record	-	listed_start	exact	00694da1	0	149682	2:CALL	direct-ram	0069572e	direct_agrees	-	-	-
+sho:0x694faa	joined	-	crt.entry*	e8b7070000	call 0x695766	w0	00694faa	00694faa-00694fb4	no_w1_record	-	listed_start	exact	00694faa	0	149709	2:CALL	direct-ram	00695766	direct_agrees	-	-	-
+sho:0x6958ee	joined	-	logger.socket	ff251c498a00	jmp dword ptr [0x8a491c]	w0	006958ee	006958ee-006958f4	no_w1_record	-	listed_start	exact	006958ee	0	149968	0:BRANCHIND	computed-unknown	-	slot_read_agrees	-	-	-
+sho:0x6958f4	joined	-	logger.bind	ff2520498a00	jmp dword ptr [0x8a4920]	w0	006958f4	006958f4-006958fa	no_w1_record	-	listed_start	exact	006958f4	0	149969	0:BRANCHIND	computed-unknown	-	slot_read_agrees	-	-	-
+sho:0x695900	joined	-	watcher.close	ff2528498a00	jmp dword ptr [0x8a4928]	w0	00695900	00695900-00695906	no_w1_record	-	listed_start	exact	00695900	0	149971	0:BRANCHIND	computed-unknown	-	slot_read_agrees	-	-	-
+sho:0x695918	joined	-	shared.recvfrom,logger.wait_reply	ff2538498a00	jmp dword ptr [0x8a4938]	w0	00695918	00695918-0069591e	no_w1_record	-	listed_start	exact	00695918	0	149975	0:BRANCHIND	computed-unknown	-	slot_read_agrees	-	-	-
+sho:0x696ca0	joined	-	device.direct_input	ff2544408a00	jmp dword ptr [0x8a4044]	w0	00696ca0	00696ca0-00696ca6	no_w1_record	-	listed_start	exact	00696ca0	0	149982	0:BRANCHIND	computed-unknown	-	slot_read_agrees	-	-	-
+sho:0x7b36d1	joined	-	network.own_host_lookup*	e80622eeff	call 0x6958dc	w0	007b3690	007b3690-007b3730	no_w1_record	-	listed_start	exact	007b36d1	0	217976	2:CALL	direct-ram	006958dc	direct_agrees	-	-	-
+sho:0x7b36db	joined	-	network.own_host_lookup	e8b8760700	call 0x82ad98	w0	007b3690	007b3690-007b3730	no_w1_record	-	listed_start	exact	007b36db	0	217977	2:CALL	direct-ram	0082ad98	direct_agrees	-	-	-
+sho:0x7b380f	joined	-	watcher.exit_notify	680100007f	push 0x7f000001	w0	007b3730	007b3730-007b386c	no_w1_record	-	listed_start	next_contiguous	007b3814	1	217999	2:CALL	direct-ram	006958fa	-	-	-	-
+sho:0x7b3822	joined	-	watcher.exit_notify	e8298d0100	call 0x7cc550	w0	007b3730	007b3730-007b386c	no_w1_record	-	listed_start	exact	007b3822	0	218000	2:CALL	direct-ram	007cc550	direct_agrees	-	-	-
+sho:0x7b3906	joined	-	shared.sendto	8b460c	mov eax, dword ptr [esi + 0xc]	w0	007b3900	007b3900-007b39c4	no_w1_record	-	listed_start	next_contiguous	007b390b	2	218018	0:CBRANCH	direct-ram	007b39a2	-	-	-	-
+sho:0x7b390b	joined	-	shared.sendto	0f8491000000	je 0x7b39a2	w0	007b3900	007b3900-007b39c4	no_w1_record	-	listed_start	exact	007b390b	0	218018	0:CBRANCH	direct-ram	007b39a2	-	-	-	-
+sho:0x7b39b8	joined	-	shared.sendto*	e8e1730700	call 0x82ad9e	w0	007b3900	007b3900-007b39c4	no_w1_record	-	listed_start	exact	007b39b8	0	218026	2:CALL	direct-ram	0082ad9e	direct_agrees	-	-	-
+sho:0x7b39e1	joined	-	watcher.receive	807e2000	cmp byte ptr [esi + 0x20], 0	w0	007b39d0	007b39d0-007b3b4d	no_w1_record	-	listed_start	next_contiguous	007b39e5	1	218028	1:CBRANCH	direct-ram	007b39f9	-	-	-	-
+sho:0x7b3a5b	joined	-	watcher.receive*	e8e08dcdff	call 0x48c840	w0	007b39d0	007b39d0-007b3b4d	no_w1_record	-	listed_start	exact	007b3a5b	0	218039	2:CALL	direct-ram	0048c840	direct_agrees	-	-	-
+sho:0x7b3c58	joined	-	watcher.exit_control	e8b51ceeff	call 0x695912	w0	007b3c20	007b3c20-007b3d97	no_w1_record	-	listed_start	exact	007b3c58	0	218077	2:CALL	direct-ram	00695912	direct_agrees	-	-	-
+sho:0x7b3d04	joined	-	watcher.exit_control	68314e0000	push 0x4e31	w0	007b3c20	007b3c20-007b3d97	no_w1_record	-	listed_start	next_contiguous	007b3d10	2	218091	2:CALL	direct-ram	00695906	-	-	-	-
+sho:0x7b3d28	joined	-	watcher.exit_control	c7442424ffffffff	mov dword ptr [esp + 0x24], 0xffffffff	w0	007b3c20	007b3c20-007b3d97	no_w1_record	-	listed_start	next_contiguous	007b3d30	1	218092	2:CALL	direct-ram	007b3900	-	-	-	-
+sho:0x7b3d30	joined	-	watcher.exit_control	e8cbfbffff	call 0x7b3900	w0	007b3c20	007b3c20-007b3d97	no_w1_record	-	listed_start	exact	007b3d30	0	218092	2:CALL	direct-ram	007b3900	direct_agrees	-	-	-
+sho:0x7b3db1	joined	-	watcher.exit_control	885e04	mov byte ptr [esi + 4], bl	w0	007b3da0	007b3da0-007b3df7	no_w1_record	-	listed_start	next_contiguous	007b3dba	3	218101	2:CALL	direct-ram	00694b89	-	-	-	-
+sho:0x7b3dd5	joined	-	watcher.receive	885e20	mov byte ptr [esi + 0x20], bl	w0	007b3da0	007b3da0-007b3df7	no_w1_record	-	listed_start	next_contiguous	007b3df6	11	218103	2:RETURN	computed-unknown	-	-	-	-	-
+sho:0x7b3e2c	joined	-	watcher.exit_control	385e04	cmp byte ptr [esi + 4], bl	w0	007b3e00	007b3e00-007b3eda	no_w1_record	-	listed_start	next_contiguous	007b3e33	2	218104	0:CBRANCH	direct-ram	007b3e4c	-	-	-	-
+sho:0x7b3e33	joined	-	watcher.exit_control	7417	je 0x7b3e4c	w0	007b3e00	007b3e00-007b3eda	no_w1_record	-	listed_start	exact	007b3e33	0	218104	0:CBRANCH	direct-ram	007b3e4c	-	-	-	-
+sho:0x7b3e39	joined	-	watcher.exit_control*	e8e2fdffff	call 0x7b3c20	w0	007b3e00	007b3e00-007b3eda	no_w1_record	-	listed_start	exact	007b3e39	0	218105	2:CALL	direct-ram	007b3c20	direct_agrees	-	-	-
+sho:0x7b3e40	joined	-	watcher.exit_notify	750a	jne 0x7b3e4c	w0	007b3e00	007b3e00-007b3eda	no_w1_record	-	listed_start	exact	007b3e40	0	218106	1:CBRANCH	direct-ram	007b3e4c	-	-	-	-
+sho:0x7b3e47	joined	-	watcher.exit_notify*	e8e4f8ffff	call 0x7b3730	w0	007b3e00	007b3e00-007b3eda	no_w1_record	-	listed_start	exact	007b3e47	0	218107	2:CALL	direct-ram	007b3730	direct_agrees	-	-	-
+sho:0x7b3e4c	joined	-	watcher.close	837e24ff	cmp dword ptr [esi + 0x24], -1	w0	007b3e00	007b3e00-007b3eda	no_w1_record	-	listed_start	next_contiguous	007b3e53	2	218108	0:CBRANCH	direct-ram	007b3e7b	-	-	-	-
+sho:0x7b3e53	joined	-	watcher.close	7426	je 0x7b3e7b	w0	007b3e00	007b3e00-007b3eda	no_w1_record	-	listed_start	exact	007b3e53	0	218108	0:CBRANCH	direct-ram	007b3e7b	-	-	-	-
+sho:0x7b3e58	joined	-	watcher.close	e8a31aeeff	call 0x695900	w0	007b3e00	007b3e00-007b3eda	no_w1_record	-	listed_start	exact	007b3e58	0	218109	2:CALL	direct-ram	00695900	direct_agrees	-	-	-
+sho:0x7b3e75	joined	-	watcher.close	c707ffffffff	mov dword ptr [edi], 0xffffffff	w0	007b3e00	007b3e00-007b3eda	no_w1_record	-	listed_start	next_contiguous	007b3e80	3	218114	0:CBRANCH	direct-ram	007b3e8e	-	-	-	-
+sho:0x7b3ea4	joined	-	watcher.close*	e8571aeeff	call 0x695900	w0	007b3e00	007b3e00-007b3eda	no_w1_record	-	listed_start	exact	007b3ea4	0	218118	2:CALL	direct-ram	00695900	direct_agrees	-	-	-
+sho:0x7b4015	joined	-	watcher.exit_registration	68b02a8a00	push 0x8a2ab0	w0	007b3fd0	007b3fd0-007b4037	no_w1_record	-	listed_start	next_contiguous	007b401a	1	218138	2:CALL	direct-ram	00694c8c	-	-	-	-
+sho:0x7b401a	joined	-	watcher.exit_registration*	e86d0ceeff	call 0x694c8c	w0	007b3fd0	007b3fd0-007b4037	no_w1_record	-	listed_start	exact	007b401a	0	218138	2:CALL	direct-ram	00694c8c	direct_agrees	-	-	-
+sho:0x7bb28f	joined	-	network.mercury_socket	e81c2dc8ff	call 0x43dfb0	w0	007bb1f0	007bb1f0-007bb530	no_w1_record	-	listed_start	exact	007bb28f	0	220206	2:CALL	direct-ram	0043dfb0	direct_agrees	-	-	-
+sho:0x7bb3ac	joined	-	network.mercury_socket	e86f2cc8ff	call 0x43e020	w0	007bb1f0	007bb1f0-007bb530	no_w1_record	-	listed_start	exact	007bb3ac	0	220234	2:CALL	direct-ram	0043e020	direct_agrees	-	-	-
+sho:0x7bb45d	joined	-	network.own_host_lookup	833b00	cmp dword ptr [ebx], 0	w0	007bb1f0	007bb1f0-007bb530	no_w1_record	-	listed_start	next_contiguous	007bb460	1	220251	1:CBRANCH	direct-ram	007bb4a1	-	-	-	-
+sho:0x7bb47e	joined	-	network.own_host_lookup	e80d82ffff	call 0x7b3690	w0	007bb1f0	007bb1f0-007bb530	no_w1_record	-	listed_start	exact	007bb47e	0	220254	2:CALL	direct-ram	007b3690	direct_agrees	-	-	-
+sho:0x7bdd7b	joined	-	network.mercury_socket	e870d4ffff	call 0x7bb1f0	w0	007bd760	007bdd40-007bdf54	no_w1_record	-	listed_start	exact	007bdd7b	0	220824	2:CALL	direct-ram	007bb1f0	direct_agrees	-	-	-
+sho:0x7bfbb4	joined	-	winsock.api_start	803db0eca60000	cmp byte ptr [0xa6ecb0], 0	w0	007bfba0	007bfba0-007bfbe7	no_w1_record	-	listed_start	next_contiguous	007bfbbb	1	221356	1:CBRANCH	direct-ram	007bfbd2	-	-	-	-
+sho:0x7bfbbb	joined	-	winsock.api_start	7515	jne 0x7bfbd2	w0	007bfba0	007bfba0-007bfbe7	no_w1_record	-	listed_start	exact	007bfbbb	0	221356	1:CBRANCH	direct-ram	007bfbd2	-	-	-	-
+sho:0x7bfbc1	joined	-	winsock.api_start	6802020000	push 0x202	w0	007bfba0	007bfba0-007bfbe7	no_w1_record	-	listed_start	next_contiguous	007bfbcd	2	221357	2:CALL	direct-ram	0082adbc	-	-	-	-
+sho:0x7bfbc6	joined	-	winsock.api_start	c605b0eca60001	mov byte ptr [0xa6ecb0], 1	w0	007bfba0	007bfba0-007bfbe7	no_w1_record	-	listed_start	next_contiguous	007bfbcd	1	221357	2:CALL	direct-ram	0082adbc	-	-	-	-
+sho:0x7bfbcd	joined	-	winsock.start,winsock.api_start*	e8eab10600	call 0x82adbc	w0	007bfba0	007bfba0-007bfbe7	no_w1_record	-	listed_start	exact	007bfbcd	0	221357	2:CALL	direct-ram	0082adbc	direct_agrees	-	-	-
+sho:0x7c05b7	joined	-	logger.find	68f8b19800	push 0x98b1f8	w0	007c0570	007c0570-007c0652	no_w1_record	-	listed_start	next_contiguous	007c05d2	5	221536	3:CALLIND	computed-unknown	-	-	-	-	-
+sho:0x7c05ec	joined	-	logger.find	6aff	push -1	w0	007c0570	007c0570-007c0652	no_w1_record	-	listed_start	next_contiguous	007c05f8	4	221537	2:CALL	direct-ram	007cbf60	-	-	-	-
+sho:0x7c05f8	joined	-	logger.find	e863b90000	call 0x7cbf60	w0	007c0570	007c0570-007c0652	no_w1_record	-	listed_start	exact	007c05f8	0	221537	2:CALL	direct-ram	007cbf60	direct_agrees	-	-	-
+sho:0x7c088d	joined	-	logger.accept_destination	e86e30ffff	call 0x7b3900	w0	007c07f0	007c07f0-007c08f7	no_w1_record	-	listed_start	exact	007c088d	0	221568	2:CALL	direct-ram	007b3900	direct_agrees	-	-	-
+sho:0x7c213c	missing	missing:no_containing_entry_record	logger.accept_destination*	e8effdffff	call 0x7c1f30	-	-	-	-	-	listed_start	exact	007c213c	0	221968	2:CALL	direct-ram	007c1f30	direct_agrees	residual	007c2110-007c2149	-
+sho:0x7c2182	joined	-	logger.find	6808b79800	push 0x98b708	w0	007c2180	007c2180-007c2404	no_w1_record	-	listed_start	next_contiguous	007c2189	2	221976	2:CALL	direct-ram	00520c80	-	-	-	-
+sho:0x7c2193	joined	-	logger.find	e8d8e3ffff	call 0x7c0570	w0	007c2180	007c2180-007c2404	no_w1_record	-	listed_start	exact	007c2193	0	221977	2:CALL	direct-ram	007c0570	direct_agrees	-	-	-
+sho:0x7c24f8	joined	-	logger.find	e883fcffff	call 0x7c2180	w0	007c2410	007c2410-007c2526	no_w1_record	-	listed_start	exact	007c24f8	0	222028	2:CALL	direct-ram	007c2180	direct_agrees	-	-	-
+sho:0x7cbd68	joined	-	logger.broadcast,discovery.query	e8937bfeff	call 0x7b3900	w0	007cbc90	007cbc90-007cbde5	no_w1_record	-	listed_start	exact	007cbd68	0	224313	2:CALL	direct-ram	007b3900	direct_agrees	-	-	-
+sho:0x7cbfa5	joined	-	logger.broadcast	837d0cff	cmp dword ptr [ebp + 0xc], -1	w0	007cbf60	007cbf60-007cc38d	no_w1_record	-	listed_start	next_contiguous	007cbfbb	6	224342	1:CBRANCH	direct-ram	007cbfd8	-	-	-	-
+sho:0x7cbfbb	joined	-	logger.broadcast	751b	jne 0x7cbfd8	w0	007cbf60	007cbf60-007cc38d	no_w1_record	-	listed_start	exact	007cbfbb	0	224342	1:CBRANCH	direct-ram	007cbfd8	-	-	-	-
+sho:0x7cbfd3	joined	-	logger.broadcast	e83a99ecff	call 0x695912	w0	007cbf60	007cbf60-007cc38d	no_w1_record	-	listed_start	exact	007cbfd3	0	224343	2:CALL	direct-ram	00695912	direct_agrees	-	-	-
+sho:0x7cc03b	joined	-	logger.broadcast	bf03000000	mov edi, 3	w0	007cbf60	007cbf60-007cc38d	no_w1_record	-	listed_start	next_contiguous	007cc052	7	224346	2:CALL	direct-ram	00695906	-	-	-	-
+sho:0x7cc049	joined	-	logger.broadcast	68324e0000	push 0x4e32	w0	007cbf60	007cbf60-007cc38d	no_w1_record	-	listed_start	next_contiguous	007cc052	2	224346	2:CALL	direct-ram	00695906	-	-	-	-
+sho:0x7cc052	joined	-	logger.broadcast	e8af98ecff	call 0x695906	w0	007cbf60	007cbf60-007cc38d	no_w1_record	-	listed_start	exact	007cc052	0	224346	2:CALL	direct-ram	00695906	direct_agrees	-	-	-
+sho:0x7cc05d	joined	-	logger.broadcast*	e82efcffff	call 0x7cbc90	w0	007cbf60	007cbf60-007cc38d	no_w1_record	-	listed_start	exact	007cc05d	0	224347	2:CALL	direct-ram	007cbc90	direct_agrees	-	-	-
+sho:0x7cc0b9	joined	-	logger.wait_reply*	e8f2ec0500	call 0x82adb0	w0	007cbf60	007cbf60-007cc38d	no_w1_record	-	listed_start	exact	007cc0b9	0	224351	2:CALL	direct-ram	0082adb0	direct_agrees	-	-	-
+sho:0x7cc0de	joined	-	logger.wait_reply	e85d07ccff	call 0x48c840	w0	007cbf60	007cbf60-007cc38d	no_w1_record	-	listed_start	exact	007cc0de	0	224353	2:CALL	direct-ram	0048c840	direct_agrees	-	-	-
+sho:0x7cc5a1	joined	-	watcher.exit_notify	e80a1ac7ff	call 0x43dfb0	w0	007cc550	007cc550-007cc652	no_w1_record	-	listed_start	exact	007cc5a1	0	224427	2:CALL	direct-ram	0043dfb0	direct_agrees	-	-	-
+sho:0x7cc5b6	joined	-	watcher.exit_notify	e8651ac7ff	call 0x43e020	w0	007cc550	007cc550-007cc652	no_w1_record	-	listed_start	exact	007cc5b6	0	224429	2:CALL	direct-ram	0043e020	direct_agrees	-	-	-
+sho:0x7cc5d0	joined	-	watcher.exit_notify	e88bf9ffff	call 0x7cbf60	w0	007cc550	007cc550-007cc652	no_w1_record	-	listed_start	exact	007cc5d0	0	224431	2:CALL	direct-ram	007cbf60	direct_agrees	-	-	-
+sho:0x813acb	joined	-	plugins.event_release*	ffd2	call edx	w0	00813a80	00813a80-00813b70	no_w1_record	-	listed_start	exact	00813acb	0	239535	3:CALLIND	computed-unknown	-	-	-	-	-
+sho:0x813d16	joined	-	plugins.sound_init,plugins.event_dispatch	e83d3c0000	call 0x817958	w0	00813bc0	00813bc0-0081411c	no_w1_record	-	listed_start	exact	00813d16	0	239569	2:CALL	direct-ram	00817958	direct_agrees	-	-	-
+sho:0x813d2b	joined	-	plugins.event_dispatch*	ffd2	call edx	w0	00813bc0	00813bc0-0081411c	no_w1_record	-	listed_start	exact	00813d2b	0	239571	3:CALLIND	computed-unknown	-	-	-	-	-
+sho:0x817958	joined	-	plugins.sound_init	ff25f4498a00	jmp dword ptr [0x8a49f4]	w0	00817958	00817958-0081795e	no_w1_record	-	listed_start	exact	00817958	0	240441	0:BRANCHIND	computed-unknown	-	slot_read_agrees	-	-	-
+sho:0x82ad9e	joined	-	shared.sendto	ff2504498a00	jmp dword ptr [0x8a4904]	w0	0082ad9e	0082ad9e-0082ada4	no_w1_record	-	listed_start	exact	0082ad9e	0	243744	0:BRANCHIND	computed-unknown	-	slot_read_agrees	-	-	-
+sho:0x82adbc	joined	-	winsock.start,winsock.api_start	ff25f0488a00	jmp dword ptr [0x8a48f0]	w0	0082adbc	0082adbc-0082adc2	no_w1_record	-	listed_start	exact	0082adbc	0	243749	0:BRANCHIND	computed-unknown	-	slot_read_agrees	-	-	-
+sho:0x891920	joined	-	discovery.provider*	6810fb4800	push 0x48fb10	w1	00891920	00891920-00891945	span_proven	span_proven	listed_start	next_contiguous	00891934	4	275063	2:CALL	direct-ram	0065a6f0	-	-	-	-
+sho:0x891934	joined	-	discovery.provider	e8b78ddcff	call 0x65a6f0	w1	00891920	00891920-00891945	span_proven	-	listed_start	exact	00891934	0	275063	2:CALL	direct-ram	0065a6f0	direct_agrees	-	-	-
+sho:0x8a2ac9	missing	missing:no_containing_entry_record	watcher.exit_registration,watcher.exit_control	e93213f1ff	jmp 0x7b3e00	-	-	-	-	-	listed_start	exact	008a2ac9	0	278889	0:BRANCH	direct-ram	007b3e00	direct_agrees	residual	008a2ab0-008a2ace	-
+core:0x10002efe	refused	refused:other_image_namespace	plugins.os_loader*	ff15000840a0	call dword ptr [0xa0400800]	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+core:0x10002f83	refused	refused:other_image_namespace	plugins.winsock_cleanup	e8e81c0700	call 0x10074c70	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+core:0x10002fb6	refused	refused:other_image_namespace	plugins.winsock_cleanup	803d000a2e9c00	cmp byte ptr [0x9c2e0a00], 0	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+core:0x10002fbd	refused	refused:other_image_namespace	plugins.winsock_cleanup	741f	je 0x10002fde	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+core:0x10002fd2	refused	refused:other_image_namespace	plugins.winsock_cleanup*	e8931c0700	call 0x10074c6a	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+core:0x1001d477	refused	refused:other_image_namespace	plugins.os_loader	e857340500	call 0x100708d3	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+core:0x100653bb	refused	refused:other_image_namespace	plugins.os_loader	e82adbf9ff	call 0x10002eea	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+core:0x100653cd	refused	refused:other_image_namespace	plugins.os_loader	e818dbf9ff	call 0x10002eea	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+core:0x10065404	refused	refused:other_image_namespace	plugins.os_loader	e814dbf9ff	call 0x10002f1d	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+core:0x100708f9	refused	refused:other_image_namespace	plugins.os_loader	e8c549ffff	call 0x100652c3	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+core:0x10074c6a	refused	refused:other_image_namespace	plugins.winsock_cleanup	ff2500084240	jmp dword ptr [0x40420800]	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+event:0x10002d87	refused	refused:other_image_namespace	plugins.default_path	e8a4040100	call 0x10013230	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+event:0x100132e4	refused	refused:other_image_namespace	plugins.default_path*	6890360210	push 0x10023690	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+event:0x100132e9	refused	refused:other_image_namespace	plugins.default_path	e8e2f8feff	call 0x10002bd0	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+event:0x10015e93	refused	refused:other_image_namespace	plugins.scan_dispatch*	ff9294000000	call dword ptr [edx + 0x94]	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+event:0x10015eb0	refused	refused:other_image_namespace	plugins.scan_dispatch	e8ed430000	call 0x1001a2a2	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+event:0x10016279	refused	refused:other_image_namespace	plugins.enumerate	68b0370210	push 0x100237b0	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+event:0x1001628e	refused	refused:other_image_namespace	plugins.enumerate*	ff156cb00110	call dword ptr [0x1001b06c]	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+event:0x100162bf	refused	refused:other_image_namespace	plugins.enumerate	68a8370210	push 0x100237a8	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+event:0x100162ff	refused	refused:other_image_namespace	plugins.enumerate	68a0370210	push 0x100237a0	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+event:0x10016320	refused	refused:other_image_namespace	plugins.load*	e89b3f0000	call 0x1001a2c0	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+event:0x1001a2c0	refused	refused:other_image_namespace	plugins.load	ff2528b10110	jmp dword ptr [0x1001b128]	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+event:0x1001b8a0	refused	refused:data_cell_not_instruction	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+event:0x1001b934	refused	refused:data_cell_not_instruction	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-

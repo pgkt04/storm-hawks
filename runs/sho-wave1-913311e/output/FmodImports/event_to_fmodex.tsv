@@ -1,0 +1,106 @@
+api	decorated	event_iat_va	fmodex_export_rva	load_required	direct_phase	possible_phase	direct_phases	possible_phases	event_sites	fmodex_os_direct	fmodex_wsock_direct
+setCallback@Channel	?setCallback@Channel@FMOD@@QAG?AW4FMOD_RESULT@@W4FMOD_CHANNEL_CALLBACKTYPE@@P6G?AW43@PAUFMOD_CHANNEL@@0HII@ZH@Z	0x1001b0b4	0x1b0c0	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a212		
+getNumSyncPoints@Sound	?getNumSyncPoints@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAH@Z	0x1001b0b8	0x1cbbe	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a218		
+playDSP@System	?playDSP@System@FMOD@@QAG?AW4FMOD_RESULT@@W4FMOD_CHANNELINDEX@@PAVDSP@2@_NPAPAVChannel@2@@Z	0x1001b0bc	0x1dac1	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a21e	KERNEL32.DLL;MSVCRT.dll	
+setDefaults@DSP	?setDefaults@DSP@FMOD@@QAG?AW4FMOD_RESULT@@MMMH@Z	0x1001b0c0	0x1c0b9	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a224		
+setLoopCount@Channel	?setLoopCount@Channel@FMOD@@QAG?AW4FMOD_RESULT@@H@Z	0x1001b0c4	0x1b69f	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a22a		
+playSound@System	?playSound@System@FMOD@@QAG?AW4FMOD_RESULT@@W4FMOD_CHANNELINDEX@@PAVSound@2@_NPAPAVChannel@2@@Z	0x1001b0c8	0x1da94	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a230	KERNEL32.DLL;MSVCRT.dll	
+setDefaults@Sound	?setDefaults@Sound@FMOD@@QAG?AW4FMOD_RESULT@@MMMH@Z	0x1001b0cc	0x1c69d	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a236		
+setPaused@Channel	?setPaused@Channel@FMOD@@QAG?AW4FMOD_RESULT@@_N@Z	0x1001b0d0	0x1abae	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a23c		
+set3DPanLevel@Channel	?set3DPanLevel@Channel@FMOD@@QAG?AW4FMOD_RESULT@@M@Z	0x1001b0d4	0x1b3e3	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a19a	KERNEL32.DLL;MSVCRT.dll	
+overrideSpeakerMix@ChannelGroup	?overrideSpeakerMix@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@MMMMMMMM@Z	0x1001b0d8	0x1b9c0	True	-	startup		startup;frame;script;engine-only;shutdown	0x1001a248		
+set3DOcclusion@Channel	?set3DOcclusion@Channel@FMOD@@QAG?AW4FMOD_RESULT@@MM@Z	0x1001b0dc	0x1b31b	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a24e	KERNEL32.DLL;MSVCRT.dll	
+getAudibility@Channel	?getAudibility@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAM@Z	0x1001b0e0	0x1b549	True	script	startup	script	startup;frame;script;engine-only;shutdown	0x1001a254		
+getChannel@ChannelGroup	?getChannel@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@HPAPAVChannel@2@@Z	0x1001b0e4	0x1bb1d	True	script	startup	script	startup;frame;script;engine-only;shutdown	0x1001a25a		
+getNumChannels@ChannelGroup	?getNumChannels@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@PAH@Z	0x1001b0e8	0x1baf9	True	script	startup	script	startup;frame;script;engine-only;shutdown	0x1001a260		
+get3DSettings@System	?get3DSettings@System@FMOD@@QAG?AW4FMOD_RESULT@@PAM00@Z	0x1001b0ec	0x1d60e	True	script	startup	script	startup;frame;script;engine-only;shutdown	0x1001a266		
+get3DListenerAttributes@System	?get3DListenerAttributes@System@FMOD@@QAG?AW4FMOD_RESULT@@HPAUFMOD_VECTOR@@000@Z	0x1001b0f0	0x1d6b0	True	script	startup	script	startup;frame;script;engine-only;shutdown	0x1001a26c		
+get3DNumListeners@System	?get3DNumListeners@System@FMOD@@QAG?AW4FMOD_RESULT@@PAH@Z	0x1001b0f4	0x1d65c	True	script	startup	script	startup;frame;script;engine-only;shutdown	0x1001a272		
+FMOD_System_Create	FMOD_System_Create	0x1001b0f8	0x55d4a	True	startup	startup	startup	startup	0x1001a278	KERNEL32.DLL;MSVCRT.dll	
+getGlobals@SystemI	?getGlobals@SystemI@FMOD@@SG?AW4FMOD_RESULT@@PAPAVGlobal@2@@Z	0x1001b0fc	0x73a74	True	startup	startup	startup	startup	0x1001a27e		
+FMOD_Sound_GetSyncPointInfo	FMOD_Sound_GetSyncPointInfo	0x1001b100	0x56f93	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a284		
+FMOD_Sound_GetSyncPoint	FMOD_Sound_GetSyncPoint	0x1001b104	0x56f81	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a28a		
+FMOD_Channel_GetCurrentSound	FMOD_Channel_GetCurrentSound	0x1001b108	0x5762d	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a290		
+FMOD_Channel_GetUserData	FMOD_Channel_GetUserData	0x1001b10c	0x57740	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a296		
+createDSPByIndex@System	?createDSPByIndex@System@FMOD@@QAG?AW4FMOD_RESULT@@HPAPAVDSP@2@@Z	0x1001b110	0x1d9fb	True	script	startup	script;engine-only	startup;frame;script;engine-only;shutdown	0x1001a29c	KERNEL32.DLL;MSVCRT.dll	
+init@System	?init@System@FMOD@@QAG?AW4FMOD_RESULT@@HIPAX@Z	0x1001b114	0x1d56a	True	startup	startup	startup	startup;frame;script;engine-only;shutdown	0x1001a2a2	KERNEL32.DLL;MSVCRT.dll;WINMM.dll;WSOCK32.dll	#116
+release@System	?release@System@FMOD@@QAG?AW4FMOD_RESULT@@XZ	0x1001b118	0x1d0e2	True	-	startup		startup;frame;script;engine-only;shutdown	0x1001a2a8	KERNEL32.DLL;MSVCRT.dll;WINMM.dll;WSOCK32.dll	#116
+update@System	?update@System@FMOD@@QAG?AW4FMOD_RESULT@@XZ	0x1001b11c	0x1d5b5	True	frame	startup	frame	startup;frame;script;engine-only;shutdown	0x1001a2ae	KERNEL32.DLL;MSVCRT.dll;WINMM.dll	
+getPluginInfo@System	?getPluginInfo@System@FMOD@@QAG?AW4FMOD_RESULT@@W4FMOD_PLUGINTYPE@@HPADHPAI@Z	0x1001b120	0x1d4a7	True	startup	startup	startup	startup;frame;script;engine-only;shutdown	0x1001a2b4	KERNEL32.DLL;MSVCRT.dll	
+getNumPlugins@System	?getNumPlugins@System@FMOD@@QAG?AW4FMOD_RESULT@@W4FMOD_PLUGINTYPE@@PAH@Z	0x1001b124	0x1d480	True	startup	startup	startup	startup;frame;script;engine-only;shutdown	0x1001a2ba	KERNEL32.DLL;MSVCRT.dll	
+loadPlugin@System	?loadPlugin@System@FMOD@@QAG?AW4FMOD_RESULT@@PBDPAW4FMOD_PLUGINTYPE@@PAH@Z	0x1001b128	0x1d456	True	startup	startup	startup	startup;frame;script;engine-only;shutdown	0x1001a2c0	KERNEL32.DLL;MSVCRT.dll	
+createFile@SystemI	?createFile@SystemI@FMOD@@SG?AW4FMOD_RESULT@@PAPAVFile@2@@Z	0x1001b12c	0x739b5	True	startup	startup	startup	startup;engine-only	0x1001a2c6	KERNEL32.DLL;MSVCRT.dll	
+createReverb@System	?createReverb@System@FMOD@@QAG?AW4FMOD_RESULT@@PAPAVReverb@2@@Z	0x1001b130	0x1da70	True	-	-				KERNEL32.DLL;MSVCRT.dll	
+setReverbAmbientProperties@System	?setReverbAmbientProperties@System@FMOD@@QAG?AW4FMOD_RESULT@@PAUFMOD_REVERB_PROPERTIES@@@Z	0x1001b134	0x1dba6	True	-	-				MSVCRT.dll	
+getReverbAmbientProperties@System	?getReverbAmbientProperties@System@FMOD@@QAG?AW4FMOD_RESULT@@PAUFMOD_REVERB_PROPERTIES@@@Z	0x1001b138	0x1dbca	True	-	-				MSVCRT.dll	
+setReverbProperties@System	?setReverbProperties@System@FMOD@@QAG?AW4FMOD_RESULT@@PBUFMOD_REVERB_PROPERTIES@@@Z	0x1001b13c	0x1db5d	True	-	-				KERNEL32.DLL;MSVCRT.dll	
+getReverbProperties@System	?getReverbProperties@System@FMOD@@QAG?AW4FMOD_RESULT@@PAUFMOD_REVERB_PROPERTIES@@@Z	0x1001b140	0x1db82	True	-	startup		startup;frame;script;engine-only;shutdown	0x1001a2e4		
+set3DNumListeners@System	?set3DNumListeners@System@FMOD@@QAG?AW4FMOD_RESULT@@H@Z	0x1001b144	0x1d638	True	-	-					
+set3DListenerAttributes@System	?set3DListenerAttributes@System@FMOD@@QAG?AW4FMOD_RESULT@@HPBUFMOD_VECTOR@@000@Z	0x1001b148	0x1d680	True	frame	startup	frame	startup;frame;script;engine-only;shutdown	0x1001a2f0		
+set3DConeSettings@Channel	?set3DConeSettings@Channel@FMOD@@QAG?AW4FMOD_RESULT@@MMM@Z	0x1001b14c	0x1b1d3	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a194		
+addDSP@ChannelGroup	?addDSP@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@PAVDSP@2@@Z	0x1001b150	0x1baae	True	script	startup	script;engine-only	startup;frame;script;engine-only;shutdown	0x1001a18e	KERNEL32.DLL	
+setActive@DSP	?setActive@DSP@FMOD@@QAG?AW4FMOD_RESULT@@_N@Z	0x1001b154	0x1bea8	True	script	startup	script;engine-only	startup;frame;script;engine-only;shutdown	0x1001a188		
+setUserData@Channel	?setUserData@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAX@Z	0x1001b158	0x1b763	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a20c		
+getType@DSP	?getType@DSP@FMOD@@QAG?AW4FMOD_RESULT@@PAW4FMOD_DSP_TYPE@@@Z	0x1001b15c	0x1c095	True	frame	startup	frame;script;engine-only	startup;frame;script;engine-only;shutdown	0x1001a17c		
+getParameterInfo@DSP	?getParameterInfo@DSP@FMOD@@QAG?AW4FMOD_RESULT@@HPAD00HPAM1@Z	0x1001b160	0x1c008	True	frame	startup	frame;script;engine-only	startup;frame;script;engine-only;shutdown	0x1001a176		
+getActive@Reverb	?getActive@Reverb@FMOD@@QAG?AW4FMOD_RESULT@@PA_N@Z	0x1001b164	0x1c570	True	-	-					
+setActive@Reverb	?setActive@Reverb@FMOD@@QAG?AW4FMOD_RESULT@@_N@Z	0x1001b168	0x1c54c	True	-	-					
+get3DAttributes@Reverb	?get3DAttributes@Reverb@FMOD@@QAG?AW4FMOD_RESULT@@PAUFMOD_VECTOR@@PAM1@Z	0x1001b16c	0x1c4da	True	-	-					
+set3DAttributes@Reverb	?set3DAttributes@Reverb@FMOD@@QAG?AW4FMOD_RESULT@@PBUFMOD_VECTOR@@MM@Z	0x1001b170	0x1c4a7	True	-	-					
+getProperties@Reverb	?getProperties@Reverb@FMOD@@QAG?AW4FMOD_RESULT@@PAUFMOD_REVERB_PROPERTIES@@@Z	0x1001b174	0x1c528	True	-	-					
+setProperties@Reverb	?setProperties@Reverb@FMOD@@QAG?AW4FMOD_RESULT@@PBUFMOD_REVERB_PROPERTIES@@@Z	0x1001b178	0x1c504	True	-	-				MSVCRT.dll	
+release@Reverb	?release@Reverb@FMOD@@QAG?AW4FMOD_RESULT@@XZ	0x1001b17c	0x1c484	True	-	-				KERNEL32.DLL;MSVCRT.dll	
+stop@Channel	?stop@Channel@FMOD@@QAG?AW4FMOD_RESULT@@XZ	0x1001b180	0x1ab8d	True	frame	startup	frame;script;engine-only;shutdown	startup;frame;script;engine-only;shutdown	0x1001a146	KERNEL32.DLL;MSVCRT.dll	
+isPlaying@Channel	?isPlaying@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PA_N@Z	0x1001b184	0x1b4e9	True	frame	startup	frame;script;engine-only;shutdown	startup;frame;script;engine-only;shutdown	0x1001a140		
+getMode@Channel	?getMode@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAI@Z	0x1001b188	0x1b66f	True	frame	startup	frame;script;engine-only;shutdown	startup;frame;script;engine-only;shutdown	0x1001a13a		
+setMode@Channel	?setMode@Channel@FMOD@@QAG?AW4FMOD_RESULT@@I@Z	0x1001b18c	0x1b64b	True	frame	startup	frame;script;engine-only;shutdown	startup;frame;script;engine-only;shutdown	0x1001a134	KERNEL32.DLL;MSVCRT.dll	
+setVolume@Channel	?setVolume@Channel@FMOD@@QAG?AW4FMOD_RESULT@@M@Z	0x1001b190	0x1ac02	True	frame	startup	frame;script;engine-only;shutdown	startup;frame;script;engine-only;shutdown	0x1001a12e	KERNEL32.DLL;MSVCRT.dll	
+getUserData@Sound	?getUserData@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAPAX@Z	0x1001b194	0x1ce4f	True	frame	startup	frame;script;engine-only;shutdown	startup;frame;script;engine-only;shutdown	0x1001a128		
+getHardwareChannels@System	?getHardwareChannels@System@FMOD@@QAG?AW4FMOD_RESULT@@PAH00@Z	0x1001b198	0x1d821	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a122	KERNEL32.DLL;MSVCRT.dll	
+createDSPByType@System	?createDSPByType@System@FMOD@@QAG?AW4FMOD_RESULT@@W4FMOD_DSP_TYPE@@PAPAVDSP@2@@Z	0x1001b19c	0x1d9d4	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a11c	KERNEL32.DLL;MSVCRT.dll	
+setParameter@DSP	?setParameter@DSP@FMOD@@QAG?AW4FMOD_RESULT@@HM@Z	0x1001b1a0	0x1bf8c	True	frame	startup	frame;script;engine-only	startup;frame;script;engine-only;shutdown	0x1001a116		
+release@DSP	?release@DSP@FMOD@@QAG?AW4FMOD_RESULT@@XZ	0x1001b1a4	0x1bbe3	True	frame	startup	frame;script;engine-only;shutdown	startup;frame;script;engine-only;shutdown	0x1001a110		
+removeCallback@AsyncThread	?removeCallback@AsyncThread@FMOD@@SG?AW4FMOD_RESULT@@P6G?AW43@XZ@Z	0x1001b1a8	0x5845a	True	-	startup		startup;frame;script;engine-only;shutdown	0x1001a10a	KERNEL32.DLL	
+addCallback@AsyncThread	?addCallback@AsyncThread@FMOD@@SG?AW4FMOD_RESULT@@P6G?AW43@XZPAPAV12@@Z	0x1001b1ac	0x583b2	True	script	startup	script;engine-only	startup;frame;script;engine-only;shutdown	0x1001a104	KERNEL32.DLL;MSVCRT.dll	
+getAdvancedSettings@System	?getAdvancedSettings@System@FMOD@@QAG?AW4FMOD_RESULT@@PAUFMOD_ADVANCEDSETTINGS@@@Z	0x1001b1b0	0x1d3b8	True	script	startup	script;engine-only	startup;frame;script;engine-only;shutdown	0x1001a0fe	MSVCRT.dll	
+wakeupThread@AsyncThread	?wakeupThread@AsyncThread@FMOD@@QAG?AW4FMOD_RESULT@@XZ	0x1001b1b4	0x585f8	True	script	startup	script;engine-only	startup;frame;script;engine-only;shutdown	0x1001a0f8	KERNEL32.DLL	
+getSubSound@Sound	?getSubSound@Sound@FMOD@@QAG?AW4FMOD_RESULT@@HPAPAV12@@Z	0x1001b1b8	0x1c924	True	frame	startup	frame;script;engine-only	startup;frame;script;engine-only;shutdown	0x1001a0f2		
+createSound@System	?createSound@System@FMOD@@QAG?AW4FMOD_RESULT@@PBDIPAUFMOD_CREATESOUNDEXINFO@@PAPAVSound@2@@Z	0x1001b1bc	0x1d953	True	script	startup	script;engine-only	startup;frame;script;engine-only;shutdown	0x1001a0ec	KERNEL32.DLL;MSVCRT.dll	
+setSubSound@Sound	?setSubSound@Sound@FMOD@@QAG?AW4FMOD_RESULT@@HPAV12@@Z	0x1001b1c0	0x1c8f0	True	script	startup	script;engine-only	startup;frame;script;engine-only;shutdown	0x1001a0e6		
+getNumSubSounds@Sound	?getNumSubSounds@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAH@Z	0x1001b1c4	0x1ca2e	True	script	startup	script;engine-only	startup;frame;script;engine-only;shutdown	0x1001a0e0		
+setUserData@Sound	?setUserData@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAX@Z	0x1001b1c8	0x1ce1b	True	script	startup	script;engine-only	startup;frame;script;engine-only;shutdown	0x1001a0da		
+getMode@Sound	?getMode@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAI@Z	0x1001b1cc	0x1cd05	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a0d4		
+setMode@Sound	?setMode@Sound@FMOD@@QAG?AW4FMOD_RESULT@@I@Z	0x1001b1d0	0x1ccd1	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a0ce		
+getOpenState@Sound	?getOpenState@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAW4FMOD_OPENSTATE@@PAIPA_N@Z	0x1001b1d4	0x1caca	True	startup	startup	startup;frame;script;engine-only;shutdown	startup;frame;script;engine-only;shutdown	0x1001a0c8		
+release@Sound	?release@Sound@FMOD@@QAG?AW4FMOD_RESULT@@XZ	0x1001b1d8	0x1c5dc	True	startup	startup	startup;script;engine-only;shutdown	startup;frame;script;engine-only;shutdown	0x1001a0c2		
+getGroup@ChannelGroup	?getGroup@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@HPAPAV12@@Z	0x1001b1dc	0x1ba63	True	-	-					
+getDSPHead@ChannelGroup	?getDSPHead@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@PAPAVDSP@2@@Z	0x1001b1e0	0x1d0be	True	script	startup	script;engine-only	startup;frame;script;engine-only;shutdown	0x1001a0b6		
+disconnectAll@DSP	?disconnectAll@DSP@FMOD@@QAG?AW4FMOD_RESULT@@_N0@Z	0x1001b1e4	0x1bc72	True	script	startup	script	startup;frame;script;engine-only;shutdown	0x1001a0b0	KERNEL32.DLL	
+getParentGroup@ChannelGroup	?getParentGroup@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@PAPAV12@@Z	0x1001b1e8	0x1ba8a	True	-	-					
+setMute@ChannelGroup	?setMute@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@_N@Z	0x1001b1ec	0x1b894	True	-	startup		startup;engine-only	0x1001a0a4	KERNEL32.DLL;MSVCRT.dll	
+setPaused@ChannelGroup	?setPaused@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@_N@Z	0x1001b1f0	0x1b84c	True	-	-					
+release@ChannelGroup	?release@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@XZ	0x1001b1f4	0x1b7b7	True	startup	startup	startup;engine-only;shutdown	startup;frame;script;engine-only;shutdown	0x1001a098	KERNEL32.DLL;MSVCRT.dll	
+createChannelGroup@System	?createChannelGroup@System@FMOD@@QAG?AW4FMOD_RESULT@@PBDPAPAVChannelGroup@2@@Z	0x1001b1f8	0x1da22	True	startup	startup	startup;script;engine-only	startup;frame;script;engine-only;shutdown	0x1001a092	KERNEL32.DLL;MSVCRT.dll	
+addGroup@ChannelGroup	?addGroup@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@PAV12@@Z	0x1001b1fc	0x1ba1b	True	startup	startup	startup;script;engine-only	startup;frame;script;engine-only;shutdown	0x1001a08c	KERNEL32.DLL;MSVCRT.dll	
+setVolume@ChannelGroup	?setVolume@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@M@Z	0x1001b200	0x1b7d8	True	startup	startup	startup;frame;script;engine-only	startup;frame;script;engine-only;shutdown	0x1001a086	KERNEL32.DLL;MSVCRT.dll	
+setPitch@ChannelGroup	?setPitch@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@M@Z	0x1001b204	0x1b800	True	startup	startup	startup;frame;script;engine-only	startup;frame;script;engine-only;shutdown	0x1001a080		
+setChannelGroup@Channel	?setChannelGroup@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAVChannelGroup@2@@Z	0x1001b208	0x1b06c	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a206	KERNEL32.DLL;MSVCRT.dll	
+setMute@Channel	?setMute@Channel@FMOD@@QAG?AW4FMOD_RESULT@@_N@Z	0x1001b20c	0x1af22	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a200	KERNEL32.DLL;MSVCRT.dll	
+set3DMinMaxDistance@Channel	?set3DMinMaxDistance@Channel@FMOD@@QAG?AW4FMOD_RESULT@@MM@Z	0x1001b210	0x1b164	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a1fa	KERNEL32.DLL;MSVCRT.dll	
+set3DConeOrientation@Channel	?set3DConeOrientation@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAUFMOD_VECTOR@@@Z	0x1001b214	0x1b258	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a1f4		
+set3DDopplerLevel@Channel	?set3DDopplerLevel@Channel@FMOD@@QAG?AW4FMOD_RESULT@@M@Z	0x1001b218	0x1b43c	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a1ee		
+set3DAttributes@Channel	?set3DAttributes@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PBUFMOD_VECTOR@@0@Z	0x1001b21c	0x1b0ea	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a1e8	KERNEL32.DLL;MSVCRT.dll	
+getLength@Sound	?getLength@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAII@Z	0x1001b220	0x1c9c0	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a1e2		
+setPosition@Channel	?setPosition@Channel@FMOD@@QAG?AW4FMOD_RESULT@@II@Z	0x1001b224	0x1afca	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a1dc		
+getDefaults@Sound	?getDefaults@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAM00PAH@Z	0x1001b228	0x1c6e5	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a1d6		
+getDefaults@DSP	?getDefaults@DSP@FMOD@@QAG?AW4FMOD_RESULT@@PAM00PAH@Z	0x1001b22c	0x1c0f4	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a1d0		
+setInputChannelMix@Channel	?setInputChannelMix@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAMH@Z	0x1001b230	0x1aec7	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a1ca	KERNEL32.DLL;MSVCRT.dll	
+getSpeakerMode@System	?getSpeakerMode@System@FMOD@@QAG?AW4FMOD_RESULT@@PAW4FMOD_SPEAKERMODE@@@Z	0x1001b234	0x1d400	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a1c4		
+setSpeakerMix@Channel	?setSpeakerMix@Channel@FMOD@@QAG?AW4FMOD_RESULT@@MMMMMMMM@Z	0x1001b238	0x1ad74	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a1be		
+setFrequency@Channel	?setFrequency@Channel@FMOD@@QAG?AW4FMOD_RESULT@@M@Z	0x1001b23c	0x1ac5c	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a1b8		
+setPan@Channel	?setPan@Channel@FMOD@@QAG?AW4FMOD_RESULT@@M@Z	0x1001b240	0x1acb5	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a1b2		
+getReverbProperties@Channel	?getReverbProperties@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAUFMOD_REVERB_CHANNELPROPERTIES@@@Z	0x1001b244	0x1b048	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a1ac		
+setReverbProperties@Channel	?setReverbProperties@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PBUFMOD_REVERB_CHANNELPROPERTIES@@@Z	0x1001b248	0x1b024	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a1a6		
+setBypass@DSP	?setBypass@DSP@FMOD@@QAG?AW4FMOD_RESULT@@_N@Z	0x1001b24c	0x1bf09	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a182		
+set3DSpread@Channel	?set3DSpread@Channel@FMOD@@QAG?AW4FMOD_RESULT@@M@Z	0x1001b250	0x1b38a	True	frame	startup	frame;script	startup;frame;script;engine-only;shutdown	0x1001a1a0		
+disconnectFrom@DSP	?disconnectFrom@DSP@FMOD@@QAG?AW4FMOD_RESULT@@PAV12@@Z	0x1001b254	0x1bc4e	True	script	startup	script;engine-only	startup;frame;script;engine-only;shutdown	0x1001a242	KERNEL32.DLL	

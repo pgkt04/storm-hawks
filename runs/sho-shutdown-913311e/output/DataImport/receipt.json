@@ -1,0 +1,21 @@
+{
+  "client_sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "functions_sha256": "e802a8a0960dc9f8bfb683ed6e2d5f61decf08660b5b3050b47f6c4fd9d1222e",
+  "match": {
+    "import": "MSVCR80.dll!_acmdln",
+    "pc": "0x694de2",
+    "resume": "0x694de7",
+    "slot": "0x8a453c",
+    "owner": "0x694ce9",
+    "bytes": "a13c458a00",
+    "dereference": "8b30"
+  },
+  "controls": {
+    "refused": 41,
+    "reasons": {
+      "not-direct-eax-load": 41
+    },
+    "imports": 8,
+    "unowned_byte_patterns": 9
+  }
+}

@@ -1,0 +1,68 @@
+--- a/tools/lift/whole/service.hpp
++++ b/tools/lift/whole/service.hpp
+@@ -9,7 +9,8 @@
+ enum class Service {
+     system_filetime, process_id, thread_id, tick_count, performance_counter, performance_frequency,
+     startup_info, interlocked_compare_exchange, interlocked_exchange, command_line,
+-    string_length, string_compare, string_token, memory_copy, memory_move, memory_set
++    string_length, string_compare, string_token, memory_copy, memory_move, memory_set,
++    lead_byte
+ };
+ 
+ // Fused stdcall/cdecl boundary. The guest ESP has not yet been adjusted for
+--- a/tools/lift/whole/service.cpp
++++ b/tools/lift/whole/service.cpp
+@@ -1,5 +1,6 @@
+ #include "atomic_abi.hpp"
+ #include "clock_boundary.hpp"
++#include "lead_byte_ascii.hpp"
+ #include "string_services.hpp"
+ 
+ namespace whole {
+@@ -23,6 +24,7 @@
+     case Service::interlocked_compare_exchange: return {3, false, true};
+     case Service::interlocked_exchange: return {2, false, true};
+     case Service::string_token: return {2, true, true};
++    case Service::lead_byte: return {1, true, true};
+     case Service::memory_move: return {3, true, true};
+     default: throw Blocked{pc, "service", "not a declared direct import"};
+     }
+@@ -57,6 +59,9 @@
+     case Service::string_token:
+         string_service(frame, service);
+         break;
++    case Service::lead_byte:
++        lead_byte_service(frame);
++        break;
+     default:
+         m.environment.input = sample_input();
+         clock_service(frame, service);
+--- a/tools/lift/whole/services.tsv
++++ b/tools/lift/whole/services.tsv
+@@ -11,3 +11,4 @@
+ command_line	KERNEL32.dll	GetCommandLineA	0x008a40bc
+ string_token	MSVCR80.dll	strtok	0x008a46bc
+ memory_move	MSVCR80.dll	memmove	0x008a4590
++lead_byte	MSVCR80.dll	_ismbblead	0x008a4540
+--- a/tools/lift/whole/abi.py
++++ b/tools/lift/whole/abi.py
+@@ -7,7 +7,7 @@
+ import emit as integer
+ 
+ SERVICES = Path(__file__).with_name('services.tsv')
+-EXPECTED = '2fefc7871db433350102be614c2cde9077ef450dcf0bc50aa3fe3676925386d5'
++EXPECTED = 'eb7c4de1d4afdabfa54d225a39f6663d281f7899045ff3ba9a0facbfd81488a9'
+ 
+ 
+ def table(imports):
+--- a/tools/lift/CMakeLists.txt
++++ b/tools/lift/CMakeLists.txt
+@@ -24,7 +24,7 @@
+         target_link_libraries(test_${case} PRIVATE lift)
+         add_test(NAME ${case} COMMAND test_${case})
+     endforeach()
+-    foreach(case GprSse AtomicAbi ClockBoundary StringServices VfsGate ReturnFrame HostAudit HostAudit_shift InitOrder X87Codec)
++    foreach(case GprSse AtomicAbi ClockBoundary StringServices VfsGate ReturnFrame HostAudit HostAudit_shift InitOrder X87Codec LeadByteAscii)
+         if(case STREQUAL "GprSse")
+             set(group integer)
+         else()

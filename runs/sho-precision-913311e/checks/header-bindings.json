@@ -1,0 +1,170 @@
+{
+  "ok": true,
+  "scope": "static byte/P-code/C++ text agreement; nothing executed or compiled",
+  "complete_generation": true,
+  "listing_instructions": 1422697,
+  "reads": [
+    {
+      "site": "0x694ec8",
+      "va": "0x400000",
+      "width": 2,
+      "value": "0x5a4d",
+      "field": "e_magic",
+      "bytes": "4d5a",
+      "address": "absolute"
+    },
+    {
+      "site": "0x694ed7",
+      "va": "0x40003c",
+      "width": 4,
+      "value": "0x108",
+      "field": "e_lfanew",
+      "bytes": "08010000",
+      "address": "absolute"
+    },
+    {
+      "site": "0x694edc",
+      "va": "0x400108",
+      "width": 4,
+      "value": "0x4550",
+      "field": "Signature",
+      "bytes": "50450000",
+      "address": "e_lfanew+disp"
+    },
+    {
+      "site": "0x694ee8",
+      "va": "0x400120",
+      "width": 2,
+      "value": "0x10b",
+      "field": "OptionalHeader.Magic",
+      "bytes": "0b01",
+      "address": "e_lfanew+disp"
+    },
+    {
+      "site": "0x694f12",
+      "va": "0x40017c",
+      "width": 4,
+      "value": "0x10",
+      "field": "NumberOfRvaAndSizes",
+      "bytes": "10000000",
+      "address": "e_lfanew+disp"
+    },
+    {
+      "site": "0x694f1d",
+      "va": "0x4001f0",
+      "width": 4,
+      "value": "0x0",
+      "field": "DataDirectory[COM_DESCRIPTOR].VirtualAddress",
+      "bytes": "00000000",
+      "address": "e_lfanew+disp"
+    }
+  ],
+  "unlowered_header_reads": [
+    {
+      "site": "0x694eff",
+      "va": "0x40018c",
+      "width": 4,
+      "why": "PE32+ branch, unreachable for magic 0x10b; ordinary Step, header page unmapped"
+    },
+    {
+      "site": "0x694f0a",
+      "va": "0x400200",
+      "width": 4,
+      "why": "PE32+ branch, unreachable for magic 0x10b; ordinary Step, header page unmapped"
+    }
+  ],
+  "guard_instructions": 23,
+  "body_instructions": 56,
+  "emitted_effects_compared": 45,
+  "kinds": {
+    "native": 35,
+    "branch": 10,
+    "service": 3,
+    "stop": 4,
+    "call": 3,
+    "ret": 1
+  },
+  "typed_import_boundaries": [
+    {
+      "site": "0x694f2f",
+      "kind": "service",
+      "imported": "__set_app_type",
+      "statement": "local_call(m,0x694f2f,Service::set_app);"
+    },
+    {
+      "site": "0x694f49",
+      "kind": "service",
+      "imported": "__p__fmode",
+      "statement": "local_call(m,0x694f49,Service::get_fmode);"
+    },
+    {
+      "site": "0x694f57",
+      "kind": "service",
+      "imported": "__p__commode",
+      "statement": "local_call(m,0x694f57,Service::get_commode);"
+    }
+  ],
+  "rejected_lookup_inputs": 1805,
+  "initializer_bodies": [
+    "0x694ec8",
+    "0x69557c",
+    "0x6955c1",
+    "0x6955fe",
+    "0x69573a",
+    "0x695763",
+    "0x6957fa",
+    "0x69584a",
+    "0x6958aa",
+    "0x6958d0",
+    "0x6958d6"
+  ],
+  "import_transfers_not_followed": [
+    "0x694f2f",
+    "0x694f37",
+    "0x694f49",
+    "0x694f57",
+    "0x694f89",
+    "0x694fa0",
+    "0x695616",
+    "0x6958d0",
+    "0x6958d6"
+  ],
+  "image_base_escapes": [
+    {
+      "site": "0x427fc8",
+      "form": "PUSH",
+      "owner": "0x427660"
+    },
+    {
+      "site": "0x428003",
+      "form": "PUSH",
+      "owner": "0x427660"
+    },
+    {
+      "site": "0x428079",
+      "form": "PUSH",
+      "owner": "0x427660"
+    },
+    {
+      "site": "0x694e1f",
+      "form": "PUSH",
+      "owner": "0x694ce9"
+    },
+    {
+      "site": "0x6956d2",
+      "form": "MOV",
+      "owner": "0x6956c2"
+    }
+  ],
+  "inputs_sha256": {
+    "tools/lift/whole/generate.py": "788404bea5b6139ddeb24246c60ecdb33223d43ec8356e94277ce21bf3ac61e4",
+    "tools/lift/whole/header_access.hpp": "98d628c5baa6955c371123ad9a9cd58e935364bce0b37dbb2ea7ee9729822626",
+    "tools/lift/whole/header_field_view.hpp": "cf35a8950b998f435e49cfaa285ec73b889c4ac6d376b2ffbfa72d383d10ae3f",
+    "tools/lift/whole/image_headers.py": "b18b57a5f62398ecf430300c81238f934b4e751f8174a25457f90b602fad1fa9",
+    "tools/lift/whole/services.tsv": "4af12da5c428781439542575db3956e8c22365664fac212b1d520fef85e4b799",
+    "tools/lift/integer/emit.py": "e2634f3cb0ca863f08fb011baa1c3d8acf1cc861fbc2c29ff2f3faa3247e1617",
+    "tools/lift/integer/machine.hpp": "621caed806678beae12d42058d2781085575106dc7f75784aa60b9769e37cf1d"
+  },
+  "hostile_controls": 63,
+  "control_failures": []
+}

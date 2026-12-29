@@ -1,0 +1,432 @@
+{
+  "contacts": {
+    "active/branch": 131013,
+    "active/call": 61463,
+    "active/initializer": 1,
+    "active/service": 1687,
+    "active/stop": 20975,
+    "active/switch": 12,
+    "helpers/branch": 127,
+    "helpers/stop": 90,
+    "methods/branch": 292,
+    "methods/stop": 304,
+    "mixed/branch": 120,
+    "mixed/held-table": 28,
+    "mixed/stop": 40
+  },
+  "controls": [
+    "deduplicated",
+    "sorted",
+    "fake_ret",
+    "drop_self",
+    "activated",
+    "default_number",
+    "wrong_domain",
+    "crlf",
+    "no_final_lf",
+    "leading_zero",
+    "site_order",
+    "missing_table_site",
+    "duplicate_site"
+  ],
+  "exact_named": {
+    "active/branch/entry": 3,
+    "active/call/entry": 199,
+    "active/stop/entry": 18,
+    "active/stop/gap": 1
+  },
+  "examples": {
+    "helpers/branch/helpers/-": [
+      "helpers",
+      "0x43158d",
+      "branch",
+      "0x4315e5",
+      ""
+    ],
+    "helpers/stop/helpers/-": [
+      "helpers",
+      "0x52d1e2",
+      "stop",
+      "0x52c930",
+      ""
+    ],
+    "helpers/stop/owned/-": [
+      "helpers",
+      "0x431583",
+      "stop",
+      "0x6e7c80",
+      ""
+    ],
+    "methods/branch/methods+mixed/-": [
+      "methods",
+      "0x6e068f",
+      "branch",
+      "0x6e06a3",
+      ""
+    ],
+    "methods/branch/methods/-": [
+      "methods",
+      "0x431f5c",
+      "branch",
+      "0x431f63",
+      ""
+    ],
+    "methods/branch/mixed/-": [
+      "methods",
+      "0x488b7e",
+      "branch",
+      "0x68a9b0",
+      ""
+    ],
+    "methods/stop/helpers/-": [
+      "methods",
+      "0x431ff2",
+      "stop",
+      "0x4314f0",
+      ""
+    ],
+    "methods/stop/owned/-": [
+      "methods",
+      "0x431f6a",
+      "stop",
+      "0x6dfe20",
+      ""
+    ],
+    "mixed/branch/methods+mixed/-": [
+      "mixed",
+      "0x6e068f",
+      "branch",
+      "0x6e06a3",
+      ""
+    ],
+    "mixed/branch/mixed/-": [
+      "mixed",
+      "0x64ec35",
+      "branch",
+      "0x64ec3c",
+      ""
+    ],
+    "mixed/branch/unowned+mixed/-": [
+      "mixed",
+      "0x6e0795",
+      "branch",
+      "0x6e07c2",
+      ""
+    ],
+    "mixed/held-table/mixed/-": [
+      "mixed",
+      "0x6e072c",
+      "held-table",
+      "0x6e07d9",
+      "default"
+    ],
+    "mixed/held-table/unowned+mixed/-": [
+      "mixed",
+      "0x6e072c",
+      "held-table",
+      "0x6e078e",
+      "0"
+    ],
+    "mixed/stop/mixed/-": [
+      "mixed",
+      "0x721008",
+      "stop",
+      "0x71e4f0",
+      ""
+    ],
+    "mixed/stop/owned/-": [
+      "mixed",
+      "0x64ec45",
+      "stop",
+      "0x64eb50",
+      ""
+    ],
+    "orphan/branch/orphan/-": [
+      "active",
+      "0x4318b6",
+      "branch",
+      "0x4318ed",
+      ""
+    ],
+    "orphan/stop/owned/-": [
+      "active",
+      "0x43090e",
+      "stop",
+      "0x656570",
+      ""
+    ],
+    "owned/branch/owned/-": [
+      "active",
+      "0x40101d",
+      "branch",
+      "0x401058",
+      ""
+    ],
+    "owned/branch/owned/entry": [
+      "active",
+      "0x6521b0",
+      "branch",
+      "0x6f7690",
+      ""
+    ],
+    "owned/call/owned/-": [
+      "active",
+      "0x401262",
+      "call",
+      "0x4046d0",
+      ""
+    ],
+    "owned/call/owned/entry": [
+      "active",
+      "0x47e13d",
+      "call",
+      "0x6d5160",
+      ""
+    ],
+    "owned/initializer/owned/-": [
+      "active",
+      "0x694d78",
+      "initializer",
+      "0x695734",
+      ""
+    ],
+    "owned/service/owned/-": [
+      "active",
+      "0x401212",
+      "service",
+      "0x694b89",
+      ""
+    ],
+    "owned/stop/absent/-": [
+      "active",
+      "0x746233",
+      "stop",
+      "0x74634e",
+      ""
+    ],
+    "owned/stop/methods/gap": [
+      "active",
+      "0x65c100",
+      "stop",
+      "0x65b8c0",
+      ""
+    ],
+    "owned/stop/mixed/-": [
+      "active",
+      "0x68fce4",
+      "stop",
+      "0x68a9b0",
+      ""
+    ],
+    "owned/stop/owned/-": [
+      "active",
+      "0x4019c7",
+      "stop",
+      "0x694fc6",
+      ""
+    ],
+    "owned/switch/owned/-": [
+      "active",
+      "0x72a846",
+      "switch",
+      "0x72a86f",
+      "0"
+    ],
+    "unowned/branch/unowned+mixed/-": [
+      "active",
+      "0x6e0795",
+      "branch",
+      "0x6e07c2",
+      ""
+    ],
+    "unowned/branch/unowned/-": [
+      "active",
+      "0x407f35",
+      "branch",
+      "0x407f38",
+      ""
+    ],
+    "unowned/stop/owned/-": [
+      "active",
+      "0x409051",
+      "stop",
+      "0x694fc6",
+      ""
+    ],
+    "unowned/stop/owned/entry": [
+      "active",
+      "0x70f66a",
+      "stop",
+      "0x70f250",
+      ""
+    ]
+  },
+  "length": 6969807,
+  "named_coverage": {
+    "data/none": 97,
+    "entry/hit": 26,
+    "entry/none": 971,
+    "gap/hit": 1,
+    "gap/none": 95,
+    "unowned/none": 653
+  },
+  "named_starts": {
+    "data/absent": 97,
+    "entry/owned": 997,
+    "gap/methods": 93,
+    "gap/methods+mixed": 2,
+    "gap/mixed": 1,
+    "unowned/orphan": 653
+  },
+  "orphan_destination": {
+    "orphan/branch/nonentry/same": 251
+  },
+  "orphan_extents_touched": 194,
+  "orphan_sites": {
+    "branch/-": 251,
+    "native/-": 4723,
+    "ret/-": 697,
+    "stop/CALL": 749,
+    "stop/JMP": 96
+  },
+  "physical_starts": {
+    "1": 1328243,
+    "16": 536,
+    "18": 134,
+    "2": 94728,
+    "20": 135,
+    "4": 3183,
+    "8": 1440
+  },
+  "projection": {
+    "helpers/branch/helpers": 127,
+    "helpers/stop/helpers": 1,
+    "helpers/stop/owned": 89,
+    "methods/branch/methods": 264,
+    "methods/branch/methods+mixed": 17,
+    "methods/branch/mixed": 11,
+    "methods/stop/helpers": 45,
+    "methods/stop/owned": 259,
+    "mixed/branch/methods+mixed": 17,
+    "mixed/branch/mixed": 88,
+    "mixed/branch/unowned+mixed": 15,
+    "mixed/held-table/mixed": 3,
+    "mixed/held-table/unowned+mixed": 25,
+    "mixed/stop/mixed": 2,
+    "mixed/stop/owned": 38,
+    "orphan/branch/orphan": 251,
+    "orphan/stop/owned": 825,
+    "owned/branch/owned": 120986,
+    "owned/call/owned": 61463,
+    "owned/initializer/owned": 1,
+    "owned/service/owned": 1687,
+    "owned/stop/absent": 6,
+    "owned/stop/methods": 1,
+    "owned/stop/mixed": 5,
+    "owned/stop/owned": 9628,
+    "owned/switch/owned": 12,
+    "unowned/branch/unowned": 9765,
+    "unowned/branch/unowned+mixed": 11,
+    "unowned/stop/owned": 10510
+  },
+  "records": 216152,
+  "self": {
+    "active/branch": 927,
+    "helpers/branch": 1,
+    "methods/branch": 1
+  },
+  "sha256": "bb040cb82e9127c8155f40dfb0ed0f74e64d3c754d5d37dfe6a1a377cebc3579",
+  "shared_literal": {
+    "active/mixed": 17,
+    "methods/mixed": 27
+  },
+  "site_cells": {
+    "active/bind/empty": 3,
+    "active/branch/literal": 131013,
+    "active/call/literal": 61463,
+    "active/data/empty": 5,
+    "active/initializer/literal": 1,
+    "active/invoke/empty": 5,
+    "active/native/empty": 1137689,
+    "active/ret/empty": 31696,
+    "active/service/empty": 282,
+    "active/service/literal": 1687,
+    "active/stop/empty": 38284,
+    "active/stop/literal": 20975,
+    "active/switch/empty": 2,
+    "helpers/branch/literal": 127,
+    "helpers/native/empty": 1140,
+    "helpers/ret/empty": 50,
+    "helpers/stop/empty": 33,
+    "helpers/stop/literal": 90,
+    "methods/branch/literal": 292,
+    "methods/native/empty": 2509,
+    "methods/ret/empty": 187,
+    "methods/stop/empty": 26,
+    "methods/stop/literal": 304,
+    "mixed/branch/literal": 120,
+    "mixed/native/empty": 598,
+    "mixed/ret/empty": 32,
+    "mixed/stop/empty": 15,
+    "mixed/stop/literal": 40
+  },
+  "table_literals": {
+    "active/0x72a846/arm": 5,
+    "active/0x72a846/default": 1,
+    "active/0x72aad2/arm": 5,
+    "active/0x72aad2/default": 1,
+    "mixed/0x6e072c/arm": 6,
+    "mixed/0x6e072c/default": 1,
+    "mixed/0x6eadea/arm": 6,
+    "mixed/0x6eadea/default": 1,
+    "mixed/0x6eaf90/arm": 6,
+    "mixed/0x6eaf90/default": 1,
+    "mixed/0x7210fb/arm": 6,
+    "mixed/0x7210fb/default": 1
+  },
+  "withheld": {
+    "active/call-thunk": 8230,
+    "active/call-unowned-resume": 10575,
+    "active/import-noreturn:MSVCR80.dll!_invoke_watson": 1,
+    "active/offline:connection.first_use": 1,
+    "active/offline:crt.constructor_dispatch": 1,
+    "active/offline:device.direct_input": 1,
+    "active/offline:discovery.destroy": 1,
+    "active/offline:discovery.enable": 1,
+    "active/offline:discovery.finish": 1,
+    "active/offline:discovery.probe": 1,
+    "active/offline:discovery.query": 1,
+    "active/offline:discovery.receive": 1,
+    "active/offline:logger.accept_destination": 1,
+    "active/offline:logger.bind": 1,
+    "active/offline:logger.broadcast": 1,
+    "active/offline:logger.find": 1,
+    "active/offline:logger.socket": 1,
+    "active/offline:logger.wait_reply": 1,
+    "active/offline:network.mercury_socket": 1,
+    "active/offline:network.own_host_lookup": 1,
+    "active/offline:plugins.sound_init": 1,
+    "active/offline:shared.recvfrom": 1,
+    "active/offline:shared.sendto": 1,
+    "active/offline:updater.direct_restart": 1,
+    "active/offline:updater.pending_relaunch": 1,
+    "active/offline:updater.script_install": 1,
+    "active/offline:updater.server_order": 1,
+    "active/offline:watcher.close": 1,
+    "active/offline:watcher.exit_control": 1,
+    "active/offline:watcher.exit_notify": 1,
+    "active/offline:watcher.receive": 1,
+    "active/offline:winsock.api_start": 1,
+    "active/offline:winsock.start": 1,
+    "active/out-of-body-branch": 2139,
+    "helpers/call-thunk": 6,
+    "helpers/call-unowned-resume": 83,
+    "helpers/call-unresolved-entry": 1,
+    "methods/call-thunk": 12,
+    "methods/call-unowned-resume": 238,
+    "methods/call-unresolved-entry": 45,
+    "methods/out-of-body-branch": 9,
+    "mixed/call-unowned-resume": 38,
+    "mixed/call-unresolved-entry": 2
+  }
+}

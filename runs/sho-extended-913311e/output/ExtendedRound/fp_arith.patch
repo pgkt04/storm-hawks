@@ -1,0 +1,130 @@
+--- a/tools/lift/fp_arith.hpp
++++ b/tools/lift/fp_arith.hpp
+@@ -8,6 +8,9 @@
+ #include <utility>
+ 
+ namespace pcode {
++
++enum class FpOp { add, subtract, multiply };
++
+ namespace fp_arith_detail {
+ 
+ using Word = std::uint64_t;
+@@ -82,11 +85,18 @@
+     }
+ }
+ 
+-[[nodiscard]] inline Status finish(Wide w, int exp, bool negative, F80& out,
+-                                   bool& inexact, bool& incremented) noexcept {
++[[nodiscard]] inline Status finish(Wide w, int exp, bool negative, unsigned bits,
++                                   F80& out, bool& inexact, bool& incremented) noexcept {
+     if (exp <= 0) return tiny;  // refuse before rounding into the normal range
+-    const bool up = w.lo > unit || (w.lo == unit && (w.hi & 1));
+-    if (up && ++w.hi == 0) {
++    const Word step = Word{1} << (64 - bits);
++    if (bits != 64) {
++        // Move the target guard bit to bit 63 of lo. Everything below the
++        // original hi word contributes sticky, not a separate rounding.
++        w.lo = (w.hi << bits) | (w.lo != 0);
++        w.hi &= ~(step - 1);
++    }
++    const bool up = w.lo > unit || (w.lo == unit && (w.hi & step));
++    if (up && (w.hi += step) == 0) {
+         w.hi = unit;
+         ++exp;
+     }
+@@ -97,27 +107,19 @@
+     return Status::ok;
+ }
+ 
+-}  // namespace fp_arith_detail
+-
+-// Numerical backend only: 64-bit significand, nearest/even. Both inputs
+-// must be canonical normals or signed zeros. Failure leaves all outputs
+-// unchanged. The two distinct bool outputs report a nonzero discarded tail
+-// and an increase in magnitude relative to truncation, not x87 status bits.
+-[[nodiscard]] inline Status fp_add_rne(F80 a, F80 b, F80& out, bool& inexact,
+-                                       bool& incremented) noexcept {
+-    using namespace fp_arith_detail;
+-    Value x = unpack(a), y = unpack(b);
+-    if (!x.accepted() || !y.accepted()) return unsupported;
++[[nodiscard]] inline Status add(Value x, Value y, unsigned bits, F80& out,
++                                bool& inexact, bool& incremented) noexcept {
+     if (x.exp < y.exp || (x.exp == y.exp && x.sig < y.sig)) std::swap(x, y);
+     const bool subtract = x.negative != y.negative;
+-    if (!y.sig || (subtract && x.exp == y.exp && x.sig == y.sig)) {
+-        // Opposite equal magnitudes, including +0 plus -0, give +0.
+-        // Like-signed zeros keep their common sign.
+-        if (subtract && x.exp == y.exp && x.sig == y.sig) x = {};
++    // Exact cancellation gives +0; like-signed zeros keep their sign.
++    if (subtract && x.exp == y.exp && x.sig == y.sig) x = {};
++    if (!x.sig) {
+         pack(x, out);
+         inexact = incremented = false;
+         return Status::ok;
+     }
++    // Zero doesn't affect the sum but the other operand may need rounding.
++    if (!y.sig) return finish({x.sig, 0}, x.exp, x.negative, bits, out, inexact, incremented);
+     Wide w = align_right(y.sig, x.exp - y.exp);
+     if (subtract) {
+         w.hi = x.sig - w.hi - (w.lo != 0);
+@@ -132,14 +134,11 @@
+             ++x.exp;
+         }
+     }
+-    return finish(w, x.exp, x.negative, out, inexact, incremented);
++    return finish(w, x.exp, x.negative, bits, out, inexact, incremented);
+ }
+ 
+-[[nodiscard]] inline Status fp_mul_rne(F80 a, F80 b, F80& out, bool& inexact,
+-                                       bool& incremented) noexcept {
+-    using namespace fp_arith_detail;
+-    const Value x = unpack(a), y = unpack(b);
+-    if (!x.accepted() || !y.accepted()) return unsupported;
++[[nodiscard]] inline Status multiply(Value x, Value y, unsigned bits, F80& out,
++                                     bool& inexact, bool& incremented) noexcept {
+     const bool negative = x.negative != y.negative;
+     if (!x.sig || !y.sig) {
+         pack({0, 0, negative}, out);
+@@ -150,7 +149,40 @@
+     // xy in [1,4): bit 127 has weight two, bit 126 has weight one.
+     int exp = x.exp + y.exp - bias + 1;
+     normalize_left(w, exp);
+-    return finish(w, exp, negative, out, inexact, incremented);
++    return finish(w, exp, negative, bits, out, inexact, incremented);
++}
++
++}  // namespace fp_arith_detail
++
++// Numerical backend only: round once to bits significant bits, preserving
++// the extended exponent range. Inputs must be canonical normals or signed
++// zeros. On success the two distinct bools report bits discarded and an
++// increase in magnitude over truncation. Failure leaves all outputs unchanged.
++[[nodiscard]] inline Status fp_calculate_rne(FpOp op, unsigned bits, F80 left, F80 right,
++                                             F80& out, bool& inexact, bool& incremented) noexcept {
++    using namespace fp_arith_detail;
++    if (bits != 64 && bits != 53 && bits != 24) return unsupported;
++    const Value x = unpack(left);
++    Value y = unpack(right);
++    if (!x.accepted() || !y.accepted()) return unsupported;
++    switch (op) {
++    case FpOp::subtract:
++        y.negative = !y.negative;
++        [[fallthrough]];
++    case FpOp::add:      return add(x, y, bits, out, inexact, incremented);
++    case FpOp::multiply: return multiply(x, y, bits, out, inexact, incremented);
++    }
++    return unsupported;
++}
++
++[[nodiscard]] inline Status fp_add_rne(F80 a, F80 b, F80& out, bool& inexact,
++                                       bool& incremented) noexcept {
++    return fp_calculate_rne(FpOp::add, 64, a, b, out, inexact, incremented);
++}
++
++[[nodiscard]] inline Status fp_mul_rne(F80 a, F80 b, F80& out, bool& inexact,
++                                       bool& incremented) noexcept {
++    return fp_calculate_rne(FpOp::multiply, 64, a, b, out, inexact, incremented);
+ }
+ 
+ [[nodiscard]] inline Status fp_add(F80 a, F80 b, F80& out) noexcept {

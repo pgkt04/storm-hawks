@@ -1,0 +1,65 @@
+--- a/tools/lift/whole/x87_unit.hpp
++++ b/tools/lift/whole/x87_unit.hpp
+@@ -102,6 +102,25 @@
+             if (read != Status::ok) return read;
+             return calculate(insn, fip, calc, next, op, t, source, reverse, false);
+         }
++        // FI arithmetic: EA, FIP, m32int read, exact widening, ST(0) op source.
++        [[nodiscard]] Status binary_int_mem(Insn insn, u16 fip, u16 calc, u16 cvt, u16 mem,
++                                            u32 ea, unsigned bytes, pcode::FpOp op) noexcept {
++            using pcode::FpOp;
++            const bool form =
++                (insn.length == 4 && (op == FpOp::add || op == FpOp::subtract)) ||
++                (op == FpOp::multiply && (insn.length == 3 || insn.length == 4 || insn.length == 6)) ||
++                (insn.length == 3 && op == FpOp::divide);
++            if (!form || bytes != 4 || fip != 1 || calc != 4 || cvt != 3 || mem != 2)
++                return refuse(insn.at(Site::whole_instruction), pcode::FpStack::unsupported_shape);
++            Ledger next = unit_.fp_;
++            u8 t;
++            if (auto s = begin(insn, next, false, t); s != Status::ok) return s;
++            if (next.rounding() != Ledger::Rounding::nearest_even)
++                return refuse(insn.at(calc), Ledger::unsupported);
++            pcode::F80 source;
++            if (auto s = read_integer<u32>(insn, mem, ea, source); s != Status::ok) return s;
++            return calculate(insn, fip, calc, next, op, t, source, false, false);
++        }
+         // flags == nullptr selects the status-word forms. Otherwise return the
+         // three x86 result bits CF/PF/ZF; no caller-visible output on refusal.
+         [[nodiscard]] Status compare(Insn insn, u16 fip, u16 calc, unsigned src, unsigned pops,
+@@ -461,24 +480,28 @@
+             Ledger next = unit_.fp_;
+             u8 slot;
+             if (auto s = begin(insn, next, true, slot); s != Status::ok) return s;
++            pcode::F80 value;
++            if (auto s = read_integer<Word>(insn, mem, ea, value); s != Status::ok) return s;
++            return push_exact(insn, fip, cvt, next, slot, value);
++        }
++        template<pcode::GuestMemoryWord Word>
++        [[nodiscard]] Status read_integer(Insn insn, u16 mem, u32 ea, pcode::F80& value) noexcept {
+             Word raw{};
+             if (auto s = ram_.load(insn.at(mem), ea, raw); s != Status::ok)
+                 return refuse(insn.at(mem), s);
+ 
+-            // FILD is exact regardless of PC/RC. Take the magnitude modulo the
++            // Exact regardless of PC/RC. Take the magnitude modulo the
+             // source width (including INT64_MIN), then normalize without loss.
+-            pcode::F80 value{};
+             if (raw != 0) {
+                 const bool negative = (raw >> (8 * sizeof(Word) - 1)) != 0;
+                 const std::uint64_t mag = negative ? pcode::int_sub(Word{}, raw) : raw;
+                 const int shift = std::countl_zero(mag);
+-                const auto sig = mag << shift;
+-                const int exp = 16383 + 63 - shift;
+-                for (unsigned i = 0; i < 8; ++i) value.bytes[i] = static_cast<u8>(sig >> (8 * i));
+-                value.bytes[8] = static_cast<u8>(exp);
+-                value.bytes[9] = static_cast<u8>((exp >> 8) | (negative ? 0x80 : 0));
++                const int exp = pcode::fp_arith_detail::bias + 63 - shift;
++                pcode::fp_arith_detail::pack({mag << shift, exp, negative}, value);
++            } else {
++                value = {};
+             }
+-            return push_exact(insn, fip, cvt, next, slot, value);
++            return Status::ok;
+         }
+         template<class Word>
+         [[nodiscard]] Status store_integer(Insn insn, u16 fip, u16 cvt, u16 mem, u32 ea) noexcept {

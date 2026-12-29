@@ -1,0 +1,2416 @@
+{
+  "scope": "reference-only",
+  "runtime_authority": false,
+  "linked": false,
+  "post": false,
+  "tables_sha256": "8ce3c653fdd2f7864b611895e8d5aec24b3f5915b1a70b69b113cb25e7a70965",
+  "references": 4,
+  "dwords": 24,
+  "distinct_arm_pcs": 20,
+  "defaults": [
+    "0x6e07d9",
+    "0x6eae07",
+    "0x6eafdc",
+    "0x721171"
+  ],
+  "tables": [
+    {
+      "reference": {
+        "pc": "0x6e072c",
+        "entry": "0x6e0680",
+        "cmp": "0x6e0723",
+        "ja": "0x6e0726",
+        "default": "0x6e07d9",
+        "reg": "0x0",
+        "table": "0x6e07e4",
+        "targets": "0x6e078e,0x6e0797,0x6e07a0,0x6e07a9,0x6e07b2,0x6e07bb"
+      },
+      "table_offset": "0x2e07e4",
+      "table_bytes": "8e076e0097076e00a0076e00a9076e00b2076e00bb076e00",
+      "guard": [
+        {
+          "pc": "0x6e0723",
+          "source": "w42-trial",
+          "origin": "0x6e0680",
+          "entry": "0x6e0680",
+          "size": 3,
+          "mnemonic": "CMP",
+          "pe_offset": "0x2e0723",
+          "bytes": "83f805",
+          "widths": "",
+          "opcodes": [
+            "COPY",
+            "INT_LESS",
+            "INT_SBORROW",
+            "INT_SUB",
+            "INT_SLESS",
+            "INT_EQUAL",
+            "INT_AND",
+            "POPCOUNT",
+            "INT_AND",
+            "INT_EQUAL"
+          ],
+          "typed": [
+            [
+              "COPY",
+              [
+                "unique",
+                400128,
+                4
+              ],
+              [
+                [
+                  "register",
+                  0,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_LESS",
+              [
+                "register",
+                512,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  400128,
+                  4
+                ],
+                [
+                  "const",
+                  5,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_SBORROW",
+              [
+                "register",
+                523,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  400128,
+                  4
+                ],
+                [
+                  "const",
+                  5,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_SUB",
+              [
+                "unique",
+                400640,
+                4
+              ],
+              [
+                [
+                  "unique",
+                  400128,
+                  4
+                ],
+                [
+                  "const",
+                  5,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_SLESS",
+              [
+                "register",
+                519,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  400640,
+                  4
+                ],
+                [
+                  "const",
+                  0,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_EQUAL",
+              [
+                "register",
+                518,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  400640,
+                  4
+                ],
+                [
+                  "const",
+                  0,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_AND",
+              [
+                "unique",
+                301056,
+                4
+              ],
+              [
+                [
+                  "unique",
+                  400640,
+                  4
+                ],
+                [
+                  "const",
+                  255,
+                  4
+                ]
+              ]
+            ],
+            [
+              "POPCOUNT",
+              [
+                "unique",
+                301312,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  301056,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_AND",
+              [
+                "unique",
+                301568,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  301312,
+                  1
+                ],
+                [
+                  "const",
+                  1,
+                  1
+                ]
+              ]
+            ],
+            [
+              "INT_EQUAL",
+              [
+                "register",
+                514,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  301568,
+                  1
+                ],
+                [
+                  "const",
+                  0,
+                  1
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "pc": "0x6e0726",
+          "source": "w42-trial",
+          "origin": "0x6e0680",
+          "entry": "0x6e0680",
+          "size": 6,
+          "mnemonic": "JA",
+          "pe_offset": "0x2e0726",
+          "bytes": "0f87ad000000",
+          "widths": "",
+          "opcodes": [
+            "BOOL_OR",
+            "BOOL_NEGATE",
+            "CBRANCH"
+          ],
+          "typed": [
+            [
+              "BOOL_OR",
+              [
+                "unique",
+                98048,
+                1
+              ],
+              [
+                [
+                  "register",
+                  512,
+                  1
+                ],
+                [
+                  "register",
+                  518,
+                  1
+                ]
+              ]
+            ],
+            [
+              "BOOL_NEGATE",
+              [
+                "unique",
+                98560,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  98048,
+                  1
+                ]
+              ]
+            ],
+            [
+              "CBRANCH",
+              null,
+              [
+                [
+                  "ram",
+                  7210969,
+                  4
+                ],
+                [
+                  "unique",
+                  98560,
+                  1
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "pc": "0x6e072c",
+          "source": "w42-trial",
+          "origin": "0x6e0680",
+          "entry": "0x6e0680",
+          "size": 7,
+          "mnemonic": "JMP",
+          "pe_offset": "0x2e072c",
+          "bytes": "ff2485e4076e00",
+          "widths": "04",
+          "opcodes": [
+            "INT_MULT",
+            "INT_ADD",
+            "LOAD",
+            "BRANCHIND"
+          ],
+          "typed": [
+            [
+              "INT_MULT",
+              [
+                "unique",
+                27904,
+                4
+              ],
+              [
+                [
+                  "register",
+                  0,
+                  4
+                ],
+                [
+                  "const",
+                  4,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_ADD",
+              [
+                "unique",
+                28416,
+                4
+              ],
+              [
+                [
+                  "const",
+                  7210980,
+                  4
+                ],
+                [
+                  "unique",
+                  27904,
+                  4
+                ]
+              ]
+            ],
+            [
+              "LOAD",
+              [
+                "unique",
+                94720,
+                4
+              ],
+              [
+                [
+                  "space",
+                  "ram",
+                  0
+                ],
+                [
+                  "unique",
+                  28416,
+                  4
+                ]
+              ]
+            ],
+            [
+              "BRANCHIND",
+              null,
+              [
+                [
+                  "unique",
+                  94720,
+                  4
+                ]
+              ]
+            ]
+          ]
+        }
+      ],
+      "default": {
+        "pc": "0x6e07d9",
+        "source": "w46-trial",
+        "origin": "0x6e07d9",
+        "entry": "0x6e0680",
+        "size": 1,
+        "mnemonic": "POP",
+        "pe_offset": "0x2e07d9",
+        "bytes": "5f",
+        "widths": "08",
+        "opcodes": [
+          "COPY",
+          "LOAD",
+          "INT_ADD",
+          "COPY"
+        ]
+      },
+      "arms": [
+        {
+          "index": 0,
+          "cell": "0x6e07e4",
+          "file_offset": "0x2e07e4",
+          "bytes": "8e076e00",
+          "landing": {
+            "pc": "0x6e078e",
+            "source": "w42-listed",
+            "origin": "",
+            "entry": "0x6e0680",
+            "size": 2,
+            "mnemonic": "XOR",
+            "pe_offset": "0x2e078e",
+            "bytes": "33c0",
+            "widths": "",
+            "opcodes": [
+              "COPY",
+              "COPY",
+              "INT_XOR",
+              "INT_SLESS",
+              "INT_EQUAL",
+              "INT_AND",
+              "POPCOUNT",
+              "INT_AND",
+              "INT_EQUAL"
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "cell": "0x6e07e8",
+          "file_offset": "0x2e07e8",
+          "bytes": "97076e00",
+          "landing": {
+            "pc": "0x6e0797",
+            "source": "w42-listed",
+            "origin": "",
+            "entry": "0x6e0680",
+            "size": 2,
+            "mnemonic": "XOR",
+            "pe_offset": "0x2e0797",
+            "bytes": "33c0",
+            "widths": "",
+            "opcodes": [
+              "COPY",
+              "COPY",
+              "INT_XOR",
+              "INT_SLESS",
+              "INT_EQUAL",
+              "INT_AND",
+              "POPCOUNT",
+              "INT_AND",
+              "INT_EQUAL"
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "cell": "0x6e07ec",
+          "file_offset": "0x2e07ec",
+          "bytes": "a0076e00",
+          "landing": {
+            "pc": "0x6e07a0",
+            "source": "w42-listed",
+            "origin": "",
+            "entry": "0x6e0680",
+            "size": 2,
+            "mnemonic": "XOR",
+            "pe_offset": "0x2e07a0",
+            "bytes": "33c0",
+            "widths": "",
+            "opcodes": [
+              "COPY",
+              "COPY",
+              "INT_XOR",
+              "INT_SLESS",
+              "INT_EQUAL",
+              "INT_AND",
+              "POPCOUNT",
+              "INT_AND",
+              "INT_EQUAL"
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "cell": "0x6e07f0",
+          "file_offset": "0x2e07f0",
+          "bytes": "a9076e00",
+          "landing": {
+            "pc": "0x6e07a9",
+            "source": "w42-listed",
+            "origin": "",
+            "entry": "0x6e0680",
+            "size": 2,
+            "mnemonic": "XOR",
+            "pe_offset": "0x2e07a9",
+            "bytes": "33c0",
+            "widths": "",
+            "opcodes": [
+              "COPY",
+              "COPY",
+              "INT_XOR",
+              "INT_SLESS",
+              "INT_EQUAL",
+              "INT_AND",
+              "POPCOUNT",
+              "INT_AND",
+              "INT_EQUAL"
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "cell": "0x6e07f4",
+          "file_offset": "0x2e07f4",
+          "bytes": "b2076e00",
+          "landing": {
+            "pc": "0x6e07b2",
+            "source": "w42-listed",
+            "origin": "",
+            "entry": "0x6e0680",
+            "size": 2,
+            "mnemonic": "XOR",
+            "pe_offset": "0x2e07b2",
+            "bytes": "33c0",
+            "widths": "",
+            "opcodes": [
+              "COPY",
+              "COPY",
+              "INT_XOR",
+              "INT_SLESS",
+              "INT_EQUAL",
+              "INT_AND",
+              "POPCOUNT",
+              "INT_AND",
+              "INT_EQUAL"
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "cell": "0x6e07f8",
+          "file_offset": "0x2e07f8",
+          "bytes": "bb076e00",
+          "landing": {
+            "pc": "0x6e07bb",
+            "source": "w42-listed",
+            "origin": "",
+            "entry": "0x6e0680",
+            "size": 2,
+            "mnemonic": "XOR",
+            "pe_offset": "0x2e07bb",
+            "bytes": "33c0",
+            "widths": "",
+            "opcodes": [
+              "COPY",
+              "COPY",
+              "INT_XOR",
+              "INT_SLESS",
+              "INT_EQUAL",
+              "INT_AND",
+              "POPCOUNT",
+              "INT_AND",
+              "INT_EQUAL"
+            ]
+          }
+        }
+      ],
+      "slot": {
+        "scope": "tuple",
+        "field": "tp_richcompare",
+        "slot_line": 619,
+        "header": "0xa16588",
+        "name_pointer": "0x8cb92c",
+        "cell": "0xa165ec",
+        "file_offset": "0x6165ec",
+        "bytes": "80066e00",
+        "target": "0x6e0680"
+      }
+    },
+    {
+      "reference": {
+        "pc": "0x6eadea",
+        "entry": "0x6ead90",
+        "cmp": "0x6eade5",
+        "ja": "0x6eade8",
+        "default": "0x6eae07",
+        "reg": "0x8",
+        "table": "0x6eafe8",
+        "targets": "0x6eadfc,0x6eadf1,0x6eadf1,0x6eadfc,0x6eadfc,0x6eadf1"
+      },
+      "table_offset": "0x2eafe8",
+      "table_bytes": "fcad6e00f1ad6e00f1ad6e00fcad6e00fcad6e00f1ad6e00",
+      "guard": [
+        {
+          "pc": "0x6eade5",
+          "source": "w42-trial",
+          "origin": "0x6ead90",
+          "entry": "0x6ead90",
+          "size": 3,
+          "mnemonic": "CMP",
+          "pe_offset": "0x2eade5",
+          "bytes": "83fa05",
+          "widths": "",
+          "opcodes": [
+            "COPY",
+            "INT_LESS",
+            "INT_SBORROW",
+            "INT_SUB",
+            "INT_SLESS",
+            "INT_EQUAL",
+            "INT_AND",
+            "POPCOUNT",
+            "INT_AND",
+            "INT_EQUAL"
+          ],
+          "typed": [
+            [
+              "COPY",
+              [
+                "unique",
+                400128,
+                4
+              ],
+              [
+                [
+                  "register",
+                  8,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_LESS",
+              [
+                "register",
+                512,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  400128,
+                  4
+                ],
+                [
+                  "const",
+                  5,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_SBORROW",
+              [
+                "register",
+                523,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  400128,
+                  4
+                ],
+                [
+                  "const",
+                  5,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_SUB",
+              [
+                "unique",
+                400640,
+                4
+              ],
+              [
+                [
+                  "unique",
+                  400128,
+                  4
+                ],
+                [
+                  "const",
+                  5,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_SLESS",
+              [
+                "register",
+                519,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  400640,
+                  4
+                ],
+                [
+                  "const",
+                  0,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_EQUAL",
+              [
+                "register",
+                518,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  400640,
+                  4
+                ],
+                [
+                  "const",
+                  0,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_AND",
+              [
+                "unique",
+                301056,
+                4
+              ],
+              [
+                [
+                  "unique",
+                  400640,
+                  4
+                ],
+                [
+                  "const",
+                  255,
+                  4
+                ]
+              ]
+            ],
+            [
+              "POPCOUNT",
+              [
+                "unique",
+                301312,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  301056,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_AND",
+              [
+                "unique",
+                301568,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  301312,
+                  1
+                ],
+                [
+                  "const",
+                  1,
+                  1
+                ]
+              ]
+            ],
+            [
+              "INT_EQUAL",
+              [
+                "register",
+                514,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  301568,
+                  1
+                ],
+                [
+                  "const",
+                  0,
+                  1
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "pc": "0x6eade8",
+          "source": "w42-trial",
+          "origin": "0x6ead90",
+          "entry": "0x6ead90",
+          "size": 2,
+          "mnemonic": "JA",
+          "pe_offset": "0x2eade8",
+          "bytes": "771d",
+          "widths": "",
+          "opcodes": [
+            "BOOL_OR",
+            "BOOL_NEGATE",
+            "CBRANCH"
+          ],
+          "typed": [
+            [
+              "BOOL_OR",
+              [
+                "unique",
+                98048,
+                1
+              ],
+              [
+                [
+                  "register",
+                  512,
+                  1
+                ],
+                [
+                  "register",
+                  518,
+                  1
+                ]
+              ]
+            ],
+            [
+              "BOOL_NEGATE",
+              [
+                "unique",
+                98560,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  98048,
+                  1
+                ]
+              ]
+            ],
+            [
+              "CBRANCH",
+              null,
+              [
+                [
+                  "ram",
+                  7253511,
+                  4
+                ],
+                [
+                  "unique",
+                  98560,
+                  1
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "pc": "0x6eadea",
+          "source": "w42-trial",
+          "origin": "0x6ead90",
+          "entry": "0x6ead90",
+          "size": 7,
+          "mnemonic": "JMP",
+          "pe_offset": "0x2eadea",
+          "bytes": "ff2495e8af6e00",
+          "widths": "04",
+          "opcodes": [
+            "INT_MULT",
+            "INT_ADD",
+            "LOAD",
+            "BRANCHIND"
+          ],
+          "typed": [
+            [
+              "INT_MULT",
+              [
+                "unique",
+                27904,
+                4
+              ],
+              [
+                [
+                  "register",
+                  8,
+                  4
+                ],
+                [
+                  "const",
+                  4,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_ADD",
+              [
+                "unique",
+                28416,
+                4
+              ],
+              [
+                [
+                  "const",
+                  7253992,
+                  4
+                ],
+                [
+                  "unique",
+                  27904,
+                  4
+                ]
+              ]
+            ],
+            [
+              "LOAD",
+              [
+                "unique",
+                94720,
+                4
+              ],
+              [
+                [
+                  "space",
+                  "ram",
+                  0
+                ],
+                [
+                  "unique",
+                  28416,
+                  4
+                ]
+              ]
+            ],
+            [
+              "BRANCHIND",
+              null,
+              [
+                [
+                  "unique",
+                  94720,
+                  4
+                ]
+              ]
+            ]
+          ]
+        }
+      ],
+      "default": {
+        "pc": "0x6eae07",
+        "source": "w46-trial",
+        "origin": "0x6eae07",
+        "entry": "0x6ead90",
+        "size": 3,
+        "mnemonic": "CMP",
+        "pe_offset": "0x2eae07",
+        "bytes": "83fa02",
+        "widths": "",
+        "opcodes": [
+          "COPY",
+          "INT_LESS",
+          "INT_SBORROW",
+          "INT_SUB",
+          "INT_SLESS",
+          "INT_EQUAL",
+          "INT_AND",
+          "POPCOUNT",
+          "INT_AND",
+          "INT_EQUAL"
+        ]
+      },
+      "arms": [
+        {
+          "index": 0,
+          "cell": "0x6eafe8",
+          "file_offset": "0x2eafe8",
+          "bytes": "fcad6e00",
+          "landing": {
+            "pc": "0x6eadfc",
+            "source": "w42-listed",
+            "origin": "",
+            "entry": "0x6ead90",
+            "size": 5,
+            "mnemonic": "MOV",
+            "pe_offset": "0x2eadfc",
+            "bytes": "b8d891a100",
+            "widths": "",
+            "opcodes": [
+              "COPY"
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "cell": "0x6eafec",
+          "file_offset": "0x2eafec",
+          "bytes": "f1ad6e00",
+          "landing": {
+            "pc": "0x6eadf1",
+            "source": "w42-listed",
+            "origin": "",
+            "entry": "0x6ead90",
+            "size": 5,
+            "mnemonic": "MOV",
+            "pe_offset": "0x2eadf1",
+            "bytes": "b8e491a100",
+            "widths": "",
+            "opcodes": [
+              "COPY"
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "cell": "0x6eaff0",
+          "file_offset": "0x2eaff0",
+          "bytes": "f1ad6e00",
+          "landing": {
+            "pc": "0x6eadf1",
+            "source": "w42-listed",
+            "origin": "",
+            "entry": "0x6ead90",
+            "size": 5,
+            "mnemonic": "MOV",
+            "pe_offset": "0x2eadf1",
+            "bytes": "b8e491a100",
+            "widths": "",
+            "opcodes": [
+              "COPY"
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "cell": "0x6eaff4",
+          "file_offset": "0x2eaff4",
+          "bytes": "fcad6e00",
+          "landing": {
+            "pc": "0x6eadfc",
+            "source": "w42-listed",
+            "origin": "",
+            "entry": "0x6ead90",
+            "size": 5,
+            "mnemonic": "MOV",
+            "pe_offset": "0x2eadfc",
+            "bytes": "b8d891a100",
+            "widths": "",
+            "opcodes": [
+              "COPY"
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "cell": "0x6eaff8",
+          "file_offset": "0x2eaff8",
+          "bytes": "fcad6e00",
+          "landing": {
+            "pc": "0x6eadfc",
+            "source": "w42-listed",
+            "origin": "",
+            "entry": "0x6ead90",
+            "size": 5,
+            "mnemonic": "MOV",
+            "pe_offset": "0x2eadfc",
+            "bytes": "b8d891a100",
+            "widths": "",
+            "opcodes": [
+              "COPY"
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "cell": "0x6eaffc",
+          "file_offset": "0x2eaffc",
+          "bytes": "f1ad6e00",
+          "landing": {
+            "pc": "0x6eadf1",
+            "source": "w42-listed",
+            "origin": "",
+            "entry": "0x6ead90",
+            "size": 5,
+            "mnemonic": "MOV",
+            "pe_offset": "0x2eadf1",
+            "bytes": "b8e491a100",
+            "widths": "",
+            "opcodes": [
+              "COPY"
+            ]
+          }
+        }
+      ],
+      "slot": {
+        "scope": "str",
+        "field": "tp_richcompare",
+        "slot_line": 639,
+        "header": "0xa1b450",
+        "name_pointer": "0x8d4628",
+        "cell": "0xa1b4b4",
+        "file_offset": "0x61b4b4",
+        "bytes": "90ad6e00",
+        "target": "0x6ead90"
+      }
+    },
+    {
+      "reference": {
+        "pc": "0x6eaf90",
+        "entry": "0x6ead90",
+        "cmp": "0x6eaf8a",
+        "ja": "0x6eaf8e",
+        "default": "0x6eafdc",
+        "reg": "0x8",
+        "table": "0x6eb000",
+        "targets": "0x6eaf97,0x6eafa0,0x6eafc8,0x6eafab,0x6eafb4,0x6eafbf"
+      },
+      "table_offset": "0x2eb000",
+      "table_bytes": "97af6e00a0af6e00c8af6e00abaf6e00b4af6e00bfaf6e00",
+      "guard": [
+        {
+          "pc": "0x6eaf8a",
+          "source": "w46-second",
+          "origin": "0x6eaec1",
+          "entry": "0x6ead90",
+          "size": 3,
+          "mnemonic": "CMP",
+          "pe_offset": "0x2eaf8a",
+          "bytes": "83fa05",
+          "widths": "",
+          "opcodes": [
+            "COPY",
+            "INT_LESS",
+            "INT_SBORROW",
+            "INT_SUB",
+            "INT_SLESS",
+            "INT_EQUAL",
+            "INT_AND",
+            "POPCOUNT",
+            "INT_AND",
+            "INT_EQUAL"
+          ],
+          "typed": [
+            [
+              "COPY",
+              [
+                "unique",
+                400128,
+                4
+              ],
+              [
+                [
+                  "register",
+                  8,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_LESS",
+              [
+                "register",
+                512,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  400128,
+                  4
+                ],
+                [
+                  "const",
+                  5,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_SBORROW",
+              [
+                "register",
+                523,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  400128,
+                  4
+                ],
+                [
+                  "const",
+                  5,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_SUB",
+              [
+                "unique",
+                400640,
+                4
+              ],
+              [
+                [
+                  "unique",
+                  400128,
+                  4
+                ],
+                [
+                  "const",
+                  5,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_SLESS",
+              [
+                "register",
+                519,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  400640,
+                  4
+                ],
+                [
+                  "const",
+                  0,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_EQUAL",
+              [
+                "register",
+                518,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  400640,
+                  4
+                ],
+                [
+                  "const",
+                  0,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_AND",
+              [
+                "unique",
+                301056,
+                4
+              ],
+              [
+                [
+                  "unique",
+                  400640,
+                  4
+                ],
+                [
+                  "const",
+                  255,
+                  4
+                ]
+              ]
+            ],
+            [
+              "POPCOUNT",
+              [
+                "unique",
+                301312,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  301056,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_AND",
+              [
+                "unique",
+                301568,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  301312,
+                  1
+                ],
+                [
+                  "const",
+                  1,
+                  1
+                ]
+              ]
+            ],
+            [
+              "INT_EQUAL",
+              [
+                "register",
+                514,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  301568,
+                  1
+                ],
+                [
+                  "const",
+                  0,
+                  1
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "pc": "0x6eaf8d",
+          "source": "w46-second",
+          "origin": "0x6eaec1",
+          "entry": "0x6ead90",
+          "size": 1,
+          "mnemonic": "POP",
+          "pe_offset": "0x2eaf8d",
+          "bytes": "5b",
+          "widths": "08",
+          "opcodes": [
+            "COPY",
+            "LOAD",
+            "INT_ADD",
+            "COPY"
+          ],
+          "typed": [
+            [
+              "COPY",
+              [
+                "unique",
+                541440,
+                4
+              ],
+              [
+                [
+                  "const",
+                  0,
+                  4
+                ]
+              ]
+            ],
+            [
+              "LOAD",
+              [
+                "unique",
+                541440,
+                4
+              ],
+              [
+                [
+                  "space",
+                  "ram",
+                  0
+                ],
+                [
+                  "register",
+                  16,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_ADD",
+              [
+                "register",
+                16,
+                4
+              ],
+              [
+                [
+                  "register",
+                  16,
+                  4
+                ],
+                [
+                  "const",
+                  4,
+                  4
+                ]
+              ]
+            ],
+            [
+              "COPY",
+              [
+                "register",
+                12,
+                4
+              ],
+              [
+                [
+                  "unique",
+                  541440,
+                  4
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "pc": "0x6eaf8e",
+          "source": "w46-second",
+          "origin": "0x6eaec1",
+          "entry": "0x6ead90",
+          "size": 2,
+          "mnemonic": "JA",
+          "pe_offset": "0x2eaf8e",
+          "bytes": "774c",
+          "widths": "",
+          "opcodes": [
+            "BOOL_OR",
+            "BOOL_NEGATE",
+            "CBRANCH"
+          ],
+          "typed": [
+            [
+              "BOOL_OR",
+              [
+                "unique",
+                98048,
+                1
+              ],
+              [
+                [
+                  "register",
+                  512,
+                  1
+                ],
+                [
+                  "register",
+                  518,
+                  1
+                ]
+              ]
+            ],
+            [
+              "BOOL_NEGATE",
+              [
+                "unique",
+                98560,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  98048,
+                  1
+                ]
+              ]
+            ],
+            [
+              "CBRANCH",
+              null,
+              [
+                [
+                  "ram",
+                  7253980,
+                  4
+                ],
+                [
+                  "unique",
+                  98560,
+                  1
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "pc": "0x6eaf90",
+          "source": "w46-second",
+          "origin": "0x6eaec1",
+          "entry": "0x6ead90",
+          "size": 7,
+          "mnemonic": "JMP",
+          "pe_offset": "0x2eaf90",
+          "bytes": "ff249500b06e00",
+          "widths": "04",
+          "opcodes": [
+            "INT_MULT",
+            "INT_ADD",
+            "LOAD",
+            "BRANCHIND"
+          ],
+          "typed": [
+            [
+              "INT_MULT",
+              [
+                "unique",
+                27904,
+                4
+              ],
+              [
+                [
+                  "register",
+                  8,
+                  4
+                ],
+                [
+                  "const",
+                  4,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_ADD",
+              [
+                "unique",
+                28416,
+                4
+              ],
+              [
+                [
+                  "const",
+                  7254016,
+                  4
+                ],
+                [
+                  "unique",
+                  27904,
+                  4
+                ]
+              ]
+            ],
+            [
+              "LOAD",
+              [
+                "unique",
+                94720,
+                4
+              ],
+              [
+                [
+                  "space",
+                  "ram",
+                  0
+                ],
+                [
+                  "unique",
+                  28416,
+                  4
+                ]
+              ]
+            ],
+            [
+              "BRANCHIND",
+              null,
+              [
+                [
+                  "unique",
+                  94720,
+                  4
+                ]
+              ]
+            ]
+          ]
+        }
+      ],
+      "default": {
+        "pc": "0x6eafdc",
+        "source": "w46-last",
+        "origin": "0x6eafdc",
+        "entry": "0x6ead90",
+        "size": 1,
+        "mnemonic": "POP",
+        "pe_offset": "0x2eafdc",
+        "bytes": "5d",
+        "widths": "08",
+        "opcodes": [
+          "COPY",
+          "LOAD",
+          "INT_ADD",
+          "COPY"
+        ]
+      },
+      "arms": [
+        {
+          "index": 0,
+          "cell": "0x6eb000",
+          "file_offset": "0x2eb000",
+          "bytes": "97af6e00",
+          "landing": {
+            "pc": "0x6eaf97",
+            "source": "w42-listed",
+            "origin": "",
+            "entry": "0x6ead90",
+            "size": 2,
+            "mnemonic": "XOR",
+            "pe_offset": "0x2eaf97",
+            "bytes": "33c0",
+            "widths": "",
+            "opcodes": [
+              "COPY",
+              "COPY",
+              "INT_XOR",
+              "INT_SLESS",
+              "INT_EQUAL",
+              "INT_AND",
+              "POPCOUNT",
+              "INT_AND",
+              "INT_EQUAL"
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "cell": "0x6eb004",
+          "file_offset": "0x2eb004",
+          "bytes": "a0af6e00",
+          "landing": {
+            "pc": "0x6eafa0",
+            "source": "w42-listed",
+            "origin": "",
+            "entry": "0x6ead90",
+            "size": 2,
+            "mnemonic": "XOR",
+            "pe_offset": "0x2eafa0",
+            "bytes": "33d2",
+            "widths": "",
+            "opcodes": [
+              "COPY",
+              "COPY",
+              "INT_XOR",
+              "INT_SLESS",
+              "INT_EQUAL",
+              "INT_AND",
+              "POPCOUNT",
+              "INT_AND",
+              "INT_EQUAL"
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "cell": "0x6eb008",
+          "file_offset": "0x2eb008",
+          "bytes": "c8af6e00",
+          "landing": {
+            "pc": "0x6eafc8",
+            "source": "w42-listed",
+            "origin": "",
+            "entry": "0x6ead90",
+            "size": 2,
+            "mnemonic": "TEST",
+            "pe_offset": "0x2eafc8",
+            "bytes": "85c9",
+            "widths": "",
+            "opcodes": [
+              "COPY",
+              "COPY",
+              "INT_AND",
+              "INT_SLESS",
+              "INT_EQUAL",
+              "INT_AND",
+              "POPCOUNT",
+              "INT_AND",
+              "INT_EQUAL"
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "cell": "0x6eb00c",
+          "file_offset": "0x2eb00c",
+          "bytes": "abaf6e00",
+          "landing": {
+            "pc": "0x6eafab",
+            "source": "w42-listed",
+            "origin": "",
+            "entry": "0x6ead90",
+            "size": 2,
+            "mnemonic": "XOR",
+            "pe_offset": "0x2eafab",
+            "bytes": "33c0",
+            "widths": "",
+            "opcodes": [
+              "COPY",
+              "COPY",
+              "INT_XOR",
+              "INT_SLESS",
+              "INT_EQUAL",
+              "INT_AND",
+              "POPCOUNT",
+              "INT_AND",
+              "INT_EQUAL"
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "cell": "0x6eb010",
+          "file_offset": "0x2eb010",
+          "bytes": "b4af6e00",
+          "landing": {
+            "pc": "0x6eafb4",
+            "source": "w42-listed",
+            "origin": "",
+            "entry": "0x6ead90",
+            "size": 2,
+            "mnemonic": "XOR",
+            "pe_offset": "0x2eafb4",
+            "bytes": "33d2",
+            "widths": "",
+            "opcodes": [
+              "COPY",
+              "COPY",
+              "INT_XOR",
+              "INT_SLESS",
+              "INT_EQUAL",
+              "INT_AND",
+              "POPCOUNT",
+              "INT_AND",
+              "INT_EQUAL"
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "cell": "0x6eb014",
+          "file_offset": "0x2eb014",
+          "bytes": "bfaf6e00",
+          "landing": {
+            "pc": "0x6eafbf",
+            "source": "w42-listed",
+            "origin": "",
+            "entry": "0x6ead90",
+            "size": 2,
+            "mnemonic": "XOR",
+            "pe_offset": "0x2eafbf",
+            "bytes": "33c0",
+            "widths": "",
+            "opcodes": [
+              "COPY",
+              "COPY",
+              "INT_XOR",
+              "INT_SLESS",
+              "INT_EQUAL",
+              "INT_AND",
+              "POPCOUNT",
+              "INT_AND",
+              "INT_EQUAL"
+            ]
+          }
+        }
+      ],
+      "slot": {
+        "scope": "str",
+        "field": "tp_richcompare",
+        "slot_line": 639,
+        "header": "0xa1b450",
+        "name_pointer": "0x8d4628",
+        "cell": "0xa1b4b4",
+        "file_offset": "0x61b4b4",
+        "bytes": "90ad6e00",
+        "target": "0x6ead90"
+      }
+    },
+    {
+      "reference": {
+        "pc": "0x7210fb",
+        "entry": "0x721040",
+        "cmp": "0x7210f6",
+        "ja": "0x7210f9",
+        "default": "0x721171",
+        "reg": "0x0",
+        "table": "0x72117c",
+        "targets": "0x721152,0x72112a,0x721102,0x721116,0x721167,0x72113e"
+      },
+      "table_offset": "0x32117c",
+      "table_bytes": "521172002a1172000211720016117200671172003e117200",
+      "guard": [
+        {
+          "pc": "0x7210f6",
+          "source": "w42-trial",
+          "origin": "0x721040",
+          "entry": "0x721040",
+          "size": 3,
+          "mnemonic": "CMP",
+          "pe_offset": "0x3210f6",
+          "bytes": "83f805",
+          "widths": "",
+          "opcodes": [
+            "COPY",
+            "INT_LESS",
+            "INT_SBORROW",
+            "INT_SUB",
+            "INT_SLESS",
+            "INT_EQUAL",
+            "INT_AND",
+            "POPCOUNT",
+            "INT_AND",
+            "INT_EQUAL"
+          ],
+          "typed": [
+            [
+              "COPY",
+              [
+                "unique",
+                400128,
+                4
+              ],
+              [
+                [
+                  "register",
+                  0,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_LESS",
+              [
+                "register",
+                512,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  400128,
+                  4
+                ],
+                [
+                  "const",
+                  5,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_SBORROW",
+              [
+                "register",
+                523,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  400128,
+                  4
+                ],
+                [
+                  "const",
+                  5,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_SUB",
+              [
+                "unique",
+                400640,
+                4
+              ],
+              [
+                [
+                  "unique",
+                  400128,
+                  4
+                ],
+                [
+                  "const",
+                  5,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_SLESS",
+              [
+                "register",
+                519,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  400640,
+                  4
+                ],
+                [
+                  "const",
+                  0,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_EQUAL",
+              [
+                "register",
+                518,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  400640,
+                  4
+                ],
+                [
+                  "const",
+                  0,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_AND",
+              [
+                "unique",
+                301056,
+                4
+              ],
+              [
+                [
+                  "unique",
+                  400640,
+                  4
+                ],
+                [
+                  "const",
+                  255,
+                  4
+                ]
+              ]
+            ],
+            [
+              "POPCOUNT",
+              [
+                "unique",
+                301312,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  301056,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_AND",
+              [
+                "unique",
+                301568,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  301312,
+                  1
+                ],
+                [
+                  "const",
+                  1,
+                  1
+                ]
+              ]
+            ],
+            [
+              "INT_EQUAL",
+              [
+                "register",
+                514,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  301568,
+                  1
+                ],
+                [
+                  "const",
+                  0,
+                  1
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "pc": "0x7210f9",
+          "source": "w42-trial",
+          "origin": "0x721040",
+          "entry": "0x721040",
+          "size": 2,
+          "mnemonic": "JA",
+          "pe_offset": "0x3210f9",
+          "bytes": "7776",
+          "widths": "",
+          "opcodes": [
+            "BOOL_OR",
+            "BOOL_NEGATE",
+            "CBRANCH"
+          ],
+          "typed": [
+            [
+              "BOOL_OR",
+              [
+                "unique",
+                98048,
+                1
+              ],
+              [
+                [
+                  "register",
+                  512,
+                  1
+                ],
+                [
+                  "register",
+                  518,
+                  1
+                ]
+              ]
+            ],
+            [
+              "BOOL_NEGATE",
+              [
+                "unique",
+                98560,
+                1
+              ],
+              [
+                [
+                  "unique",
+                  98048,
+                  1
+                ]
+              ]
+            ],
+            [
+              "CBRANCH",
+              null,
+              [
+                [
+                  "ram",
+                  7475569,
+                  4
+                ],
+                [
+                  "unique",
+                  98560,
+                  1
+                ]
+              ]
+            ]
+          ]
+        },
+        {
+          "pc": "0x7210fb",
+          "source": "w42-trial",
+          "origin": "0x721040",
+          "entry": "0x721040",
+          "size": 7,
+          "mnemonic": "JMP",
+          "pe_offset": "0x3210fb",
+          "bytes": "ff24857c117200",
+          "widths": "04",
+          "opcodes": [
+            "INT_MULT",
+            "INT_ADD",
+            "LOAD",
+            "BRANCHIND"
+          ],
+          "typed": [
+            [
+              "INT_MULT",
+              [
+                "unique",
+                27904,
+                4
+              ],
+              [
+                [
+                  "register",
+                  0,
+                  4
+                ],
+                [
+                  "const",
+                  4,
+                  4
+                ]
+              ]
+            ],
+            [
+              "INT_ADD",
+              [
+                "unique",
+                28416,
+                4
+              ],
+              [
+                [
+                  "const",
+                  7475580,
+                  4
+                ],
+                [
+                  "unique",
+                  27904,
+                  4
+                ]
+              ]
+            ],
+            [
+              "LOAD",
+              [
+                "unique",
+                94720,
+                4
+              ],
+              [
+                [
+                  "space",
+                  "ram",
+                  0
+                ],
+                [
+                  "unique",
+                  28416,
+                  4
+                ]
+              ]
+            ],
+            [
+              "BRANCHIND",
+              null,
+              [
+                [
+                  "unique",
+                  94720,
+                  4
+                ]
+              ]
+            ]
+          ]
+        }
+      ],
+      "default": {
+        "pc": "0x721171",
+        "source": "w42-listed",
+        "origin": "",
+        "entry": "0x721040",
+        "size": 1,
+        "mnemonic": "PUSH",
+        "pe_offset": "0x321171",
+        "bytes": "56",
+        "widths": "08",
+        "opcodes": [
+          "COPY",
+          "INT_SUB",
+          "STORE"
+        ]
+      },
+      "arms": [
+        {
+          "index": 0,
+          "cell": "0x72117c",
+          "file_offset": "0x32117c",
+          "bytes": "52117200",
+          "landing": {
+            "pc": "0x721152",
+            "source": "w42-listed",
+            "origin": "",
+            "entry": "0x721040",
+            "size": 2,
+            "mnemonic": "XOR",
+            "pe_offset": "0x321152",
+            "bytes": "33c9",
+            "widths": "",
+            "opcodes": [
+              "COPY",
+              "COPY",
+              "INT_XOR",
+              "INT_SLESS",
+              "INT_EQUAL",
+              "INT_AND",
+              "POPCOUNT",
+              "INT_AND",
+              "INT_EQUAL"
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "cell": "0x721180",
+          "file_offset": "0x321180",
+          "bytes": "2a117200",
+          "landing": {
+            "pc": "0x72112a",
+            "source": "w42-listed",
+            "origin": "",
+            "entry": "0x721040",
+            "size": 2,
+            "mnemonic": "XOR",
+            "pe_offset": "0x32112a",
+            "bytes": "33d2",
+            "widths": "",
+            "opcodes": [
+              "COPY",
+              "COPY",
+              "INT_XOR",
+              "INT_SLESS",
+              "INT_EQUAL",
+              "INT_AND",
+              "POPCOUNT",
+              "INT_AND",
+              "INT_EQUAL"
+            ]
+          }
+        },
+        {
+          "index": 2,
+          "cell": "0x721184",
+          "file_offset": "0x321184",
+          "bytes": "02117200",
+          "landing": {
+            "pc": "0x721102",
+            "source": "w42-listed",
+            "origin": "",
+            "entry": "0x721040",
+            "size": 2,
+            "mnemonic": "XOR",
+            "pe_offset": "0x321102",
+            "bytes": "33c0",
+            "widths": "",
+            "opcodes": [
+              "COPY",
+              "COPY",
+              "INT_XOR",
+              "INT_SLESS",
+              "INT_EQUAL",
+              "INT_AND",
+              "POPCOUNT",
+              "INT_AND",
+              "INT_EQUAL"
+            ]
+          }
+        },
+        {
+          "index": 3,
+          "cell": "0x721188",
+          "file_offset": "0x321188",
+          "bytes": "16117200",
+          "landing": {
+            "pc": "0x721116",
+            "source": "w42-listed",
+            "origin": "",
+            "entry": "0x721040",
+            "size": 2,
+            "mnemonic": "XOR",
+            "pe_offset": "0x321116",
+            "bytes": "33c9",
+            "widths": "",
+            "opcodes": [
+              "COPY",
+              "COPY",
+              "INT_XOR",
+              "INT_SLESS",
+              "INT_EQUAL",
+              "INT_AND",
+              "POPCOUNT",
+              "INT_AND",
+              "INT_EQUAL"
+            ]
+          }
+        },
+        {
+          "index": 4,
+          "cell": "0x72118c",
+          "file_offset": "0x32118c",
+          "bytes": "67117200",
+          "landing": {
+            "pc": "0x721167",
+            "source": "w42-listed",
+            "origin": "",
+            "entry": "0x721040",
+            "size": 2,
+            "mnemonic": "XOR",
+            "pe_offset": "0x321167",
+            "bytes": "33d2",
+            "widths": "",
+            "opcodes": [
+              "COPY",
+              "COPY",
+              "INT_XOR",
+              "INT_SLESS",
+              "INT_EQUAL",
+              "INT_AND",
+              "POPCOUNT",
+              "INT_AND",
+              "INT_EQUAL"
+            ]
+          }
+        },
+        {
+          "index": 5,
+          "cell": "0x721190",
+          "file_offset": "0x321190",
+          "bytes": "3e117200",
+          "landing": {
+            "pc": "0x72113e",
+            "source": "w42-listed",
+            "origin": "",
+            "entry": "0x721040",
+            "size": 2,
+            "mnemonic": "XOR",
+            "pe_offset": "0x32113e",
+            "bytes": "33c0",
+            "widths": "",
+            "opcodes": [
+              "COPY",
+              "COPY",
+              "INT_XOR",
+              "INT_SLESS",
+              "INT_EQUAL",
+              "INT_AND",
+              "POPCOUNT",
+              "INT_AND",
+              "INT_EQUAL"
+            ]
+          }
+        }
+      ],
+      "slot": {
+        "scope": "unicode",
+        "field": "tp_richcompare",
+        "slot_line": 806,
+        "header": "0xa23b20",
+        "name_pointer": "0x8d38ac",
+        "cell": "0xa23b84",
+        "file_offset": "0x623b84",
+        "bytes": "40107200",
+        "target": "0x721040"
+      }
+    }
+  ]
+}

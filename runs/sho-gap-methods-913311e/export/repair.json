@@ -1,0 +1,95 @@
+{
+  "sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "helper_sha256": "679a56dc47d6dc83463e47019a9e5b17e46574f847c446d956f0318cd64433ac",
+  "functions_sha256": "bf2fcabcbaf852dea279db0ddd1d25f03f2dd2ebfc1c7792e10b220d65610142",
+  "internal_entries": 34277,
+  "export": {
+    "instructions": 1423105,
+    "decoded_bytes": 4410611,
+    "ops": 6215868,
+    "empty_ops": 714,
+    "bands": 75
+  },
+  "sites": 4082,
+  "callers": 3400,
+  "decoded_resume": 4172,
+  "additional_calls": 90,
+  "instruction_sha256": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+  "local_correction": "ASCII log at 0x987034, not a code pointer to 0x676f6c",
+  "other_noreturn": [
+    "_CxxThrowException",
+    "__CxxFrameHandler3",
+    "_exit",
+    "_invoke_watson",
+    "abort",
+    "exit",
+    "terminate"
+  ],
+  "additional_entries": {
+    "initializer_defined": 1170,
+    "initializer_existing": 133,
+    "supplement_defined": 686,
+    "direct_defined": 25,
+    "method_defined": 64,
+    "method_held": 2,
+    "shutdown_defined": 88,
+    "script_defined": 37,
+    "backward_defined": 4,
+    "player_defined": 1,
+    "gap_defined": 29
+  },
+  "method_proposals_sha256": "01e2e89e5fa53140d91c05e735727f63cd324fa6e1d892e65b498779528ab1e1",
+  "method_review": {
+    "trial_map": "6ad64025814a80a6416749c2a557eb5bca113faadf3cdc3f86beab4ae132e759",
+    "held": {
+      "0x417800": [
+        "aligned data word names interior 0x417845"
+      ],
+      "0x41fe50": [
+        "unresolved indirect jump"
+      ]
+    },
+    "geometry": "434925f402dab1f2d5e56561f6dfac4e67657ae4aef99c939c4375e733ab2c11",
+    "dispatch_authorized": false
+  },
+  "shutdown_review": {
+    "prior_map": "c09f51c817ecc91df5a06f6199f1b19700f0ddcf1c6512be8c2cbde896ca868b",
+    "proposed_sha256": "18580b42148458a571888a0d1fe38304741e72552b3be8d4136ab6e421811839",
+    "held": {},
+    "dispatch_authorized": false
+  },
+  "script_review": {
+    "prior_map": "77a2c180559b306e4f9a2ab7d7868cfa2be2a86d53078974cef1fb019e21d9bc",
+    "proposed_sha256": "7661256bc2bdfaa731b28d04382c5febfb74b61d5c96310f01e250d2afddf2d0",
+    "held": {},
+    "dispatch_authorized": false
+  },
+  "backward_review": {
+    "prior_map": "42998fd3f741f6bf46bfbaa357699abaa569f3b851b399992d660914f93b9226",
+    "proposed_sha256": "f5a6ae7950cdb01c6dddd107125af74c2fdffaeabaf6727af30a4a1158a5d589",
+    "held": {},
+    "dispatch_authorized": false
+  },
+  "player_review": {
+    "prior_map": "fba59732862d3031a26971d836b84007f9c4244b866570c7be7ac5946fcd8954",
+    "proposed_sha256": "0fcb09d9e4391f1089fb7ca1eb1fc44c3bc9010a53339459607cb3b8d816cfd4",
+    "held": {},
+    "dispatch_authorized": false
+  },
+  "supplement": {
+    "counts": {
+      "instructions": 408,
+      "decoded_bytes": 1118,
+      "ops": 1585,
+      "empty_ops": 0
+    },
+    "packets": "6a599ebc6b562b6c35652bf8fa9233874650b5c42b3c0dab1767cde54456f1ed",
+    "proposal": "70b600111846cff7e3b1849e49d911413c8178750607f093513853b24e471b38"
+  },
+  "gap_review": {
+    "prior_map": "662ed88b2f23a4bd029f3ca6bdf38c6ff73d803d1e8c41dbb8cec33de142f25c",
+    "proposed_sha256": "70b600111846cff7e3b1849e49d911413c8178750607f093513853b24e471b38",
+    "held": {},
+    "dispatch_authorized": false
+  }
+}

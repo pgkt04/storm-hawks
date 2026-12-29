@@ -1,0 +1,274 @@
+{
+  "input_sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "export": "runs/sho-bringup-913311e/export",
+  "program": {
+    "image": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "listing": "f4fc3f8677684677b810f5429f6ecc7bbb9df4ddbd8a5c81eb20b76786fcb98d",
+    "entry": "0x694faa",
+    "functions": 34029,
+    "instructions": 1421873,
+    "ops": 6210781,
+    "decoded_bytes": 4407321,
+    "unlisted_bytes": 452574,
+    "gaps": 27395,
+    "orphan_instructions": 96639,
+    "blocks": 45761,
+    "instruction_bodies": 6288,
+    "kinds": {
+      "native": 1101506,
+      "stop": 97612,
+      "branch": 129887,
+      "ret": 31596,
+      "service": 54,
+      "call": 61218
+    },
+    "verified_frame_edges": 16,
+    "local_effects": 54,
+    "offline_unlisted": [],
+    "functions_with_stops": 20694
+  },
+  "source_audit": {
+    "cli": "audit_whole.py EXPORT GENERATED [--image IMAGE]",
+    "entry_kinds": {
+      "branch": 47,
+      "call": 55,
+      "native": 33734,
+      "ret": 3,
+      "stop": 190
+    },
+    "export": {
+      "bands": 75,
+      "decoded_bytes": 4407321,
+      "empty_ops": 713,
+      "instructions": 1421873,
+      "ops": 6210781
+    },
+    "functions": 34029,
+    "gaps": {
+      "bytes": 452574,
+      "intervals": 27395,
+      "sha256_checked": true
+    },
+    "kinds": {
+      "branch": 129887,
+      "call": 61218,
+      "native": 1101506,
+      "ret": 31596,
+      "service": 54,
+      "stop": 97612
+    },
+    "ok": true,
+    "orphans": {
+      "decoded_bytes": 334885,
+      "instructions": 96639,
+      "ops": 362739,
+      "stops": 14235
+    },
+    "scope": "Static instruction, source marker/statement, ownership, transfer and gap coverage; not semantic equivalence.",
+    "stopped_ops": 520730,
+    "stops": 97612
+  },
+  "link": {
+    "functions": 34029,
+    "blocks": 45761,
+    "operation_bodies": 6288,
+    "entry": "0x694faa",
+    "entry_symbol_rva": "0x01908850",
+    "imports": {
+      "KERNEL32.dll": [
+        "AcquireSRWLockExclusive",
+        "CloseHandle",
+        "DeleteCriticalSection",
+        "EnterCriticalSection",
+        "FlsAlloc",
+        "FlsGetValue",
+        "FlsSetValue",
+        "GetCurrentProcess",
+        "GetCurrentProcessId",
+        "GetCurrentThreadId",
+        "GetLastError",
+        "GetSystemTimePreciseAsFileTime",
+        "GetThreadId",
+        "GetTickCount64",
+        "InitOnceExecuteOnce",
+        "InitializeCriticalSection",
+        "IsProcessorFeaturePresent",
+        "LeaveCriticalSection",
+        "QueryPerformanceCounter",
+        "QueryPerformanceFrequency",
+        "RaiseException",
+        "ReleaseSRWLockExclusive",
+        "RtlCaptureContext",
+        "RtlLookupFunctionEntry",
+        "RtlRestoreContext",
+        "RtlUnwindEx",
+        "RtlVirtualUnwind",
+        "SetUnhandledExceptionFilter",
+        "Sleep",
+        "SleepConditionVariableSRW",
+        "SwitchToThread",
+        "TerminateProcess",
+        "TryAcquireSRWLockExclusive",
+        "TryEnterCriticalSection",
+        "VirtualProtect",
+        "VirtualQuery",
+        "WaitForSingleObjectEx",
+        "WakeAllConditionVariable",
+        "WakeConditionVariable"
+      ],
+      "api-ms-win-crt-stdio-l1-1-0.dll": [
+        "__acrt_iob_func",
+        "__p__commode",
+        "__p__fmode",
+        "__stdio_common_vfprintf",
+        "_write",
+        "fflush",
+        "fputc",
+        "setvbuf"
+      ],
+      "api-ms-win-crt-locale-l1-1-0.dll": [
+        "_configthreadlocale",
+        "localeconv"
+      ],
+      "api-ms-win-crt-runtime-l1-1-0.dll": [
+        "__p___argc",
+        "__p___argv",
+        "_assert",
+        "_beginthreadex",
+        "_configure_narrow_argv",
+        "_crt_atexit",
+        "_errno",
+        "_exit",
+        "_fpreset",
+        "_initialize_narrow_environment",
+        "_initterm",
+        "_initterm_e",
+        "_seh_filter_exe",
+        "_set_app_type",
+        "_set_invalid_parameter_handler",
+        "abort",
+        "exit",
+        "strerror"
+      ],
+      "api-ms-win-crt-math-l1-1-0.dll": [
+        "__setusermatherr",
+        "ceilf"
+      ],
+      "api-ms-win-crt-heap-l1-1-0.dll": [
+        "_aligned_free",
+        "_aligned_malloc",
+        "_set_new_mode",
+        "calloc",
+        "free",
+        "malloc",
+        "realloc"
+      ],
+      "api-ms-win-crt-private-l1-1-0.dll": [
+        "memchr",
+        "memcmp",
+        "memcpy",
+        "memmove"
+      ],
+      "api-ms-win-crt-string-l1-1-0.dll": [
+        "memset",
+        "strcmp",
+        "strlen",
+        "strnlen",
+        "wcslen",
+        "wcsnlen"
+      ],
+      "api-ms-win-crt-environment-l1-1-0.dll": [
+        "__p__environ",
+        "getenv"
+      ],
+      "api-ms-win-crt-filesystem-l1-1-0.dll": [
+        "_lock_file",
+        "_unlock_file"
+      ],
+      "api-ms-win-crt-utility-l1-1-0.dll": [
+        "rand_s"
+      ],
+      "api-ms-win-crt-convert-l1-1-0.dll": [
+        "mbrtowc",
+        "wcrtomb"
+      ]
+    },
+    "sha256": "535f5d976488fe57ae4cc9520d1225868e8213819c59db7b465611464b5802f2",
+    "bytes": 77432832,
+    "scope": "Static link and import check only; not runtime equivalence or network isolation."
+  },
+  "startup": {
+    "states": 245,
+    "truncated": false,
+    "first_stops": [
+      {
+        "va": "0x694d41",
+        "owner": "0x694ce9",
+        "reason": "import:KERNEL32.dll!Sleep",
+        "steps": 67,
+        "cause": "emitted-stop"
+      },
+      {
+        "va": "0x694d57",
+        "owner": "0x694ce9",
+        "reason": "call-thunk",
+        "steps": 70,
+        "cause": "emitted-stop"
+      },
+      {
+        "va": "0x694d78",
+        "owner": "0x694ce9",
+        "reason": "call-thunk",
+        "steps": 75,
+        "cause": "emitted-stop"
+      },
+      {
+        "va": "0x694da1",
+        "owner": "0x694ce9",
+        "reason": "offline:crt.constructor_dispatch",
+        "steps": 78,
+        "cause": "policy-unsupported"
+      },
+      {
+        "va": "0x694de2",
+        "owner": "0x694ce9",
+        "reason": "import-value:MSVCR80.dll!_acmdln",
+        "steps": 80,
+        "cause": "emitted-stop"
+      },
+      {
+        "va": "0x694ddc",
+        "owner": "0x694ce9",
+        "reason": "not-near-direct-call",
+        "steps": 139,
+        "cause": "emitted-stop"
+      }
+    ]
+  },
+  "tests": {
+    "synthetic_cpp": 33,
+    "python_cases": null
+  },
+  "warm": null,
+  "no_guest_execution": true,
+  "live_clearance": false,
+  "observed_gameplay": false,
+  "source_snapshot": null,
+  "integrity": {
+    "generated/generated.json": "80b1f5195f00b481f7028848ce8767529a676c3c044a2a893b4d0a68bfa5b546",
+    "generated/program.json": "c74ee0d19eb1e1c22af3b5c82a8b469a17193ad6f2acbcd42c461d3ee8314da9",
+    "generated/sites.tsv": "8d2b4eac64d5c39018acab053120ce5ec38c52b862f3644f55f682311d986b98",
+    "generated/services.tsv": "ba910fa4f1a37f6495be6efe73c2cc515f1436db8a1b49a26eced74e9c0680cc",
+    "build/skyrace-offline.map": "7147ebebcd265d96c72cf13476924e0f2ca4481e905c5e11a9ce8f632a00cd31",
+    "checks/audit.json": "5926bc7a5686a116c894909b73314d40e6c87771c1cb584a0d6e4a0e23e36f1d",
+    "checks/extent-join.json": "36489e1dea16b8bd4d2c4eb6d5a73d4ca6cc1bba77703fa36287f6f7c0310c0c",
+    "checks/guest-image.json": "69ce49d4011bf824ff2ff31c444c476f4bfc7e023a47d952cf6799a24632e36b",
+    "checks/initializer-confirmation.json": "9750d56d396e285ba7597ab5bccc104776bc92d306275f299e955f113eeab17b",
+    "checks/link.json": "f61f28cbab770496548039031638f2faed0c3f081266a3780a1561007c91ac20",
+    "checks/original-tables.json": "435dc4d164fa03522c8ca6fe7c24a1eaf343812901d76180b717a3e017e7768d",
+    "checks/startup.json": "fdd1d8689eae7a9610d9e8f924c19ebc24408a6cd9b6d2a4d68d267da6b9b450",
+    "checks/build.log": "d0d9d6e8168d81e588b12206f3846ec6912596264f81e374dbc0f6fca484928d",
+    "checks/ctest.log": "1a6e6cc20ca7471fef43041b58ca7979b83e04925266ef00199bbf36be593446",
+    "checks/generator.log": "e8236e923e53086f08b601558f289c1deee14a1994f320837b32b9e8b49af32a"
+  }
+}

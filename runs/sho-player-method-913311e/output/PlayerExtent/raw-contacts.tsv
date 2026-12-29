@@ -1,0 +1,20 @@
+entry	domain	file_offset	section	storage_va	exact_word	separate_resolved_va	corroborating_field_or_call_target	observation
+0x43d430	fenced-body	0x287338	.text	0x687338	0x43d3e8		0x68b710	overlapping CALL encoding, not its target
+0x44ff10	registration	0x296532	.text	0x696532	0x89008c			raw metadata observation
+0x43d430	fenced-body	0x48f751	.text	0x88f751	0x43d430			registration operand
+0x43d430	member	0x48f756	.text	0x88f756	0x8abd94			raw metadata observation
+0x43d430	receiver	0x48f760	.text	0x88f760	0xa55830			raw metadata observation
+0x43d430	cleanup	0x48f76a	.text	0x88f76a	0x89d390			raw metadata observation
+0x44ff10	fenced-body	0x490071	.text	0x890071	0x44ff10			registration operand
+0x44ff10	member	0x490076	.text	0x890076	0x8accc4			raw metadata observation
+0x44ff10	receiver	0x490080	.text	0x890080	0xa56188			raw metadata observation
+0x44ff10	cleanup	0x49008a	.text	0x89008a	0x89d750			raw metadata observation
+0x43d430	receiver	0x49d391	.text	0x89d391	0xa55830			raw metadata observation
+0x44ff10	receiver	0x49d751	.text	0x89d751	0xa56188			raw metadata observation
+0x43d430	registration	0x4a4ee8	.rdata	0x8a4ee8	0x88f750			raw metadata observation
+0x44ff10	registration	0x4a5018	.rdata	0x8a5018	0x890070			raw metadata observation
+0x43d430	fenced-body	0x594348	.rdata	0x994348	0x43d3c9	0x83d3c9	0x4a1602	preserved data equality and separate resolved-VA literal; table role independently reviewed
+0x43d430	fenced-body	0x59434c	.rdata	0x99434c	0x43d3f9	0x83d3f9	0x4a1662	preserved data equality and separate resolved-VA literal; table role independently reviewed
+0x43d430	fenced-body	0x594350	.rdata	0x994350	0x43d429	0x83d429	0x4a16c2	preserved data equality and separate resolved-VA literal; table role independently reviewed
+0x44ff10	fenced-body	0x5956a8	.rdata	0x9956a8	0x44fe40	0x84fe40	0x5462c2	preserved data equality and separate resolved-VA literal; table role independently reviewed
+0x44ff10	fenced-body	0x5956ac	.rdata	0x9956ac	0x44fe6b	0x84fe6b	0x546372	preserved data equality and separate resolved-VA literal; table role independently reviewed

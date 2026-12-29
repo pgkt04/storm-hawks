@@ -1,0 +1,114 @@
+{
+  "sho-thread-values-913311e": {
+    "invented_host_sha256": "fa60b2f0b2983ec8768cbf24ece2f0ba1348d01c03b6129f7d80f5e741e90c17",
+    "invented_map_sha256": "a583a33639fbc1666e4e5d42136238fe0d99e627fcded96060ba48d1a93bf077",
+    "executed": false,
+    "positive": {
+      "lookup_call_rva": 5133,
+      "helper_rva": "0x13f0",
+      "lookup_rva": "0x1580",
+      "rules_rva": "0x320d0",
+      "rules_bytes": 36,
+      "rules_sha256": "fc7e47c6a2de9afa6908ddf99859fef7532b4a7a4b59f874e939123feff5636d",
+      "mapped_objects": [
+        "C:/Users/z/AppData/Local/Temp/band-ddae6c.o",
+        "C:/Users/z/AppData/Local/Temp/band-ddae6c.o",
+        "C:/Users/z/AppData/Local/Temp/band-ddae6c.o"
+      ]
+    },
+    "selected_calls": {
+      "0x100": "0x1352",
+      "0x105": "0x1361",
+      "0x10b": "0x1370"
+    },
+    "denials": {
+      "extra_runtime_statement": "unreviewed rule header grammar",
+      "duplicate_rule_source": "source rule rows differ from approval",
+      "wrong_source_reg": "source rule rows differ from approval",
+      "incoming_client_overlaps_pc": "invalid/overlapping incoming selector spills",
+      "client_spill_crosses_stack_end": "invalid/overlapping incoming selector spills",
+      "spills_outside_allocated_frame": "invalid/overlapping incoming selector spills",
+      "default_enters_selected": "foreign PC/default enters checked arm",
+      "foreign_key_enters_selected_interior": "foreign PC/default enters checked arm",
+      "second_key_skips_consumer": "changed synthetic fallthrough",
+      "wrong_client_spill": "wrong selected Client/pc at arm",
+      "wrong_argument_pc": "wrong selected Client/pc at arm",
+      "call_redirect_to_lookup": "incorrect direct transfer at 0x1352",
+      "foreign_jump_to_helper_interior": "unexplained direct transfer 0x1575 -> 0x13f7",
+      "wrong_slot": "wrong active data rule records",
+      "wrong_reg": "wrong active data rule records",
+      "wrong_pc": "wrong active data rule records",
+      "swapped_table_ref_0x8": "inactive or redirected rule loop",
+      "swapped_table_ref_0x14": "inactive or redirected rule loop",
+      "swapped_table_ref_0x20": "inactive or redirected rule loop",
+      "shortened_rule_end": "incorrect active rule end",
+      "reverse_lookup_equality": "changed lookup stride/equality/default or return origin",
+      "wrong_lookup_stride": "changed lookup stride/equality/default or return origin",
+      "non_null_default": "changed lookup stride/equality/default or return origin",
+      "unknown_pc_acceptance": "changed selected helper, ABI or branches",
+      "wrong_size_source": "changed selected helper, ABI or branches",
+      "wrong_slot_field": "changed selected helper, ABI or branches",
+      "write_width_one": "changed selected helper, ABI or branches",
+      "absent_storage_accepted": "changed selected helper, ABI or branches",
+      "retire_redirect": "redirected runtime step: b'pcode::integer::Step::retire()'",
+      "cross_baseline_field": "changed selected helper, ABI or branches",
+      "hole_redirect_to_earlier_fallthrough": "aliased case or changed allowed/default key domain"
+    }
+  },
+  "sho-sync-roots-913311e": {
+    "invented_host_sha256": "3ab4364acad611f4f6f9a58f9f134d8999114ea4bcec1502aef26a1e3917431e",
+    "invented_map_sha256": "a925feb5ad20a280cf772642d75b8ebf0bfc441707b9412a4deb43bfd3b8cae8",
+    "executed": false,
+    "positive": {
+      "lookup_call_rva": 5133,
+      "helper_rva": "0x13f0",
+      "lookup_rva": "0x1580",
+      "rules_rva": "0x320d0",
+      "rules_bytes": 36,
+      "rules_sha256": "fc7e47c6a2de9afa6908ddf99859fef7532b4a7a4b59f874e939123feff5636d",
+      "mapped_objects": [
+        "C:/Users/z/AppData/Local/Temp/band-144647.o",
+        "C:/Users/z/AppData/Local/Temp/band-144647.o",
+        "C:/Users/z/AppData/Local/Temp/band-144647.o"
+      ]
+    },
+    "selected_calls": {
+      "0x100": "0x1352",
+      "0x105": "0x1361",
+      "0x10b": "0x1370"
+    },
+    "denials": {
+      "extra_runtime_statement": "unreviewed rule header grammar",
+      "duplicate_rule_source": "source rule rows differ from approval",
+      "wrong_source_reg": "source rule rows differ from approval",
+      "incoming_client_overlaps_pc": "invalid/overlapping incoming selector spills",
+      "client_spill_crosses_stack_end": "invalid/overlapping incoming selector spills",
+      "spills_outside_allocated_frame": "invalid/overlapping incoming selector spills",
+      "default_enters_selected": "foreign PC/default enters checked arm",
+      "foreign_key_enters_selected_interior": "foreign PC/default enters checked arm",
+      "second_key_skips_consumer": "changed synthetic fallthrough",
+      "wrong_client_spill": "wrong selected Client/pc at arm",
+      "wrong_argument_pc": "wrong selected Client/pc at arm",
+      "call_redirect_to_lookup": "incorrect direct transfer at 0x1352",
+      "foreign_jump_to_helper_interior": "unexplained direct transfer 0x1575 -> 0x13f7",
+      "wrong_slot": "wrong active data rule records",
+      "wrong_reg": "wrong active data rule records",
+      "wrong_pc": "wrong active data rule records",
+      "swapped_table_ref_0x8": "inactive or redirected rule loop",
+      "swapped_table_ref_0x14": "inactive or redirected rule loop",
+      "swapped_table_ref_0x20": "inactive or redirected rule loop",
+      "shortened_rule_end": "incorrect active rule end",
+      "reverse_lookup_equality": "changed lookup stride/equality/default or return origin",
+      "wrong_lookup_stride": "changed lookup stride/equality/default or return origin",
+      "non_null_default": "changed lookup stride/equality/default or return origin",
+      "unknown_pc_acceptance": "changed selected helper, ABI or branches",
+      "wrong_size_source": "changed selected helper, ABI or branches",
+      "wrong_slot_field": "changed selected helper, ABI or branches",
+      "write_width_one": "changed selected helper, ABI or branches",
+      "absent_storage_accepted": "changed selected helper, ABI or branches",
+      "retire_redirect": "redirected runtime step: b'pcode::integer::Step::retire()'",
+      "cross_baseline_field": "changed selected helper, ABI or branches",
+      "hole_redirect_to_earlier_fallthrough": "aliased case or changed allowed/default key domain"
+    }
+  }
+}

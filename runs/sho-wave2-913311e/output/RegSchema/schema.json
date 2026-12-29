@@ -1,0 +1,212 @@
+{
+ "format": "sho-register-schema-1",
+ "input": {
+  "sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "ghidra": "12.2",
+  "language": "x86:LE:32:default",
+  "compiler": "windows"
+ },
+ "sources": [
+  {
+   "file": "integer-pilot.json",
+   "sha256": "375b12ee2155443c03331e52261a9dd3e1dcbeadc42a7165da96a640c4b0e997",
+   "instructions": 4,
+   "ops": 28,
+   "register_sites": 28
+  },
+  {
+   "file": "x87-static-pilot.json",
+   "sha256": "5d6165061336a39a21f9cdc94fd652b8a06ac41dc5d9055811c4ae472a8b6f8c",
+   "instructions": 25,
+   "ops": 156,
+   "register_sites": 219
+  },
+  {
+   "file": "x87-registers.json",
+   "sha256": "dedcd8a3d57c1ebf113ab720e9732c030702b08ac12332d7f1d2e2e71375261c"
+  }
+ ],
+ "file_bytes": 4474,
+ "registers": [
+  {
+   "name": "EAX",
+   "offset": 0,
+   "size": 4,
+   "cpp_type": "u32",
+   "root": "EAX",
+   "root_byte": 0,
+   "aliases": []
+  },
+  {
+   "name": "ECX",
+   "offset": 4,
+   "size": 4,
+   "cpp_type": "u32",
+   "root": "ECX",
+   "root_byte": 0,
+   "aliases": []
+  },
+  {
+   "name": "ESP",
+   "offset": 16,
+   "size": 4,
+   "cpp_type": "u32",
+   "root": "ESP",
+   "root_byte": 0,
+   "aliases": []
+  },
+  {
+   "name": "ESI",
+   "offset": 24,
+   "size": 4,
+   "cpp_type": "u32",
+   "root": "ESI",
+   "root_byte": 0,
+   "aliases": []
+  },
+  {
+   "name": "EDI",
+   "offset": 28,
+   "size": 4,
+   "cpp_type": "u32",
+   "root": "EDI",
+   "root_byte": 0,
+   "aliases": []
+  },
+  {
+   "name": "CF",
+   "offset": 512,
+   "size": 1,
+   "cpp_type": "u8",
+   "root": "CF",
+   "root_byte": 0,
+   "aliases": []
+  },
+  {
+   "name": "PF",
+   "offset": 514,
+   "size": 1,
+   "cpp_type": "u8",
+   "root": "PF",
+   "root_byte": 0,
+   "aliases": []
+  },
+  {
+   "name": "ZF",
+   "offset": 518,
+   "size": 1,
+   "cpp_type": "u8",
+   "root": "ZF",
+   "root_byte": 0,
+   "aliases": []
+  },
+  {
+   "name": "SF",
+   "offset": 519,
+   "size": 1,
+   "cpp_type": "u8",
+   "root": "SF",
+   "root_byte": 0,
+   "aliases": []
+  },
+  {
+   "name": "OF",
+   "offset": 523,
+   "size": 1,
+   "cpp_type": "u8",
+   "root": "OF",
+   "root_byte": 0,
+   "aliases": []
+  },
+  {
+   "name": "EIP",
+   "offset": 644,
+   "size": 4,
+   "cpp_type": "u32",
+   "root": "EIP",
+   "root_byte": 0,
+   "aliases": []
+  },
+  {
+   "name": "FPUInstructionPointer",
+   "offset": 4268,
+   "size": 4,
+   "cpp_type": "u32",
+   "root": "FPUInstructionPointer",
+   "root_byte": 0,
+   "aliases": []
+  },
+  {
+   "name": "ST0",
+   "offset": 4352,
+   "size": 10,
+   "cpp_type": "F80",
+   "root": "ST0",
+   "root_byte": 0,
+   "aliases": []
+  },
+  {
+   "name": "ST1",
+   "offset": 4368,
+   "size": 10,
+   "cpp_type": "F80",
+   "root": "ST1",
+   "root_byte": 0,
+   "aliases": []
+  },
+  {
+   "name": "ST2",
+   "offset": 4384,
+   "size": 10,
+   "cpp_type": "F80",
+   "root": "ST2",
+   "root_byte": 0,
+   "aliases": []
+  },
+  {
+   "name": "ST3",
+   "offset": 4400,
+   "size": 10,
+   "cpp_type": "F80",
+   "root": "ST3",
+   "root_byte": 0,
+   "aliases": []
+  },
+  {
+   "name": "ST4",
+   "offset": 4416,
+   "size": 10,
+   "cpp_type": "F80",
+   "root": "ST4",
+   "root_byte": 0,
+   "aliases": []
+  },
+  {
+   "name": "ST5",
+   "offset": 4432,
+   "size": 10,
+   "cpp_type": "F80",
+   "root": "ST5",
+   "root_byte": 0,
+   "aliases": []
+  },
+  {
+   "name": "ST6",
+   "offset": 4448,
+   "size": 10,
+   "cpp_type": "F80",
+   "root": "ST6",
+   "root_byte": 0,
+   "aliases": []
+  },
+  {
+   "name": "ST7",
+   "offset": 4464,
+   "size": 10,
+   "cpp_type": "F80",
+   "root": "ST7",
+   "root_byte": 0,
+   "aliases": []
+  }
+ ]
+}

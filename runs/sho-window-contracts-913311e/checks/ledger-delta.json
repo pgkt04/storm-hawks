@@ -1,0 +1,26 @@
+{
+  "prior": "02fa8f00ef9ec66a00412e8d8d515cd0ca531c3b225c221628a7103e96031d1e",
+  "candidate": "6a1b64dd4dd371c00408546589f69f739f7b305e42ba81b0273b09a074e1a8c7",
+  "arithmetic": {},
+  "orphan_lowered": {},
+  "affected_arithmetic_owners": 0,
+  "additional_authorities": {
+    "0x4014fb": [
+      "import:USER32.dll!LoadCursorA",
+      "service"
+    ],
+    "0x401531": [
+      "import:USER32.dll!RegisterClassA",
+      "service"
+    ],
+    "0x623e3e": [
+      "import-value:MSVCR80.dll!strchr",
+      "bind"
+    ],
+    "0x623e4f": [
+      "not-near-direct-call",
+      "invoke"
+    ]
+  },
+  "other_changed_rows": 0
+}

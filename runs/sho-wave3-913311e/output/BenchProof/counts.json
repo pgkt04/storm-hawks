@@ -1,0 +1,374 @@
+{
+  "input_sha256": {
+    "checks/repeat-build.json": "47a3d9a5b6ad4d4be6e7e93f5a102d3727e852c775c35309bc1962d771e5a1d6",
+    "derived/inventory/regions.tsv": "d89d4c8898eba078d1c92eb199e1d54c0b465111c0e79a1035e967b29ced265e",
+    "derived/inventory/summary.json": "c9ff6104e31836fc79fd8a2ef7245ff9370d01cf623fd64a466ac57cce6d5bda",
+    "derived/regions/integer/coverage.json": "236a0400bc0b9bf47f742a870c5e18488e099468a1abbb094649fcac4f12e693",
+    "derived/regions/selected/checked_probe.cpp": "23a5b382a458606cde37736d34d492612cea51542e98e88a14e6afba68c6a034",
+    "derived/regions/selected/coverage.json": "525fbc1e81bfd78058da7c409d9b2000208f8e9b52fc3594b046305a9fb3d3ed",
+    "derived/regions/selected/units.json": "2e015b465ed1ba74f635f2a310b17b22dab3567e4d66bdfb9f57a61a1d3aa5e1",
+    "derived/regions/selected/x87_pilot.hpp": "2157ba13f58908194d121b41e3c98edd8486bfd257dda8c9e8b4e6ca098f7077",
+    "derived/regions/x87/coverage.json": "0f0f0aaa96a558b497c1ce08bd7a9ddb60d8f0eaa28aa10f4485bde839770b2c",
+    "export/indexed/index.json": "f9aec5b35762ab570e15903fab4ac58375fca4e2dbf4ed4363b6c91bde09ecf9",
+    "export/indexed/sho.text.jsonl.gz.registers.tsv": "f55ddf30dea0278e2e7f678ef31e6e69b61ff152bd1d186a15e299e3696ce489",
+    "export/indexed/sho.text.jsonl.gz.tsv": "e67ed05ebcf10401947f182d124742ed2eea35f354efc675187170f2c75f98e2",
+    "export/indexed/sho.text.jsonl.gz.widths": "3f33d6bdbef116e0f3e7275c9097b9b0debb08c34fd1be0149a2f489e0a42a78"
+  },
+  "inventory": {
+    "blocked": 31774,
+    "call_boundary": 81,
+    "leaf_candidate": 31
+  },
+  "listing_identity_from_index": "0c49d45d7390f0e7cb23a27847d9bd357ef7356431198942fcc2793d4ab67e25",
+  "plan_sha256": "a60c1d4a1c1836bc58ef8e0ec9430e435d01e280bb3f46e19721a509c915a3a7",
+  "recorded_w2_ms": {
+    "all": 1716.35,
+    "integer": 95.14,
+    "warm_build": 39.09,
+    "x87": 100.5
+  },
+  "sample": {
+    "grouped": {
+      "skipped": 17072,
+      "splitlines": 19674
+    },
+    "matched_instructions": 95,
+    "matched_ops": 271,
+    "owner": "00450000",
+    "per_region": {
+      "skipped": 261072,
+      "splitlines": 314784
+    },
+    "regions": 16
+  },
+  "selected": {
+    "bytes": 1939,
+    "compare_bytes": {
+      "checked_probe.cpp": 164,
+      "coverage.json": 451849,
+      "units.json": 322995,
+      "x87_pilot.hpp": 481472
+    },
+    "instructions": 690,
+    "largest_by_ops": {
+      "ops": 551,
+      "owner": "00700000",
+      "regions": 15
+    },
+    "median_shard_ops": 24.0,
+    "ops": 2334,
+    "pairwise_region_checks": 6216,
+    "regions": 112,
+    "shards": 46,
+    "sorted_neighbor_checks": 111,
+    "total_compare_bytes": 1256480
+  },
+  "selection_sources": {
+    "derived/inventory/regions.tsv": "d89d4c8898eba078d1c92eb199e1d54c0b465111c0e79a1035e967b29ced265e",
+    "derived/inventory/summary.json": "c9ff6104e31836fc79fd8a2ef7245ff9370d01cf623fd64a466ac57cce6d5bda",
+    "derived/regions/selected/units.json": "2e015b465ed1ba74f635f2a310b17b22dab3567e4d66bdfb9f57a61a1d3aa5e1",
+    "export/indexed/index.json": "f9aec5b35762ab570e15903fab4ac58375fca4e2dbf4ed4363b6c91bde09ecf9"
+  },
+  "shared_context": {
+    "exporter": "c33de82405d766bce2f494b13c175a4ca18203b7b44597e5772b5f45822409cf",
+    "input": {
+      "compiler": "windows",
+      "ghidra": "12.2",
+      "language": "x86:LE:32:default",
+      "sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd"
+    },
+    "mode": "w2-static-plan-only",
+    "planner": "5bc700aec8ed2f80253a6534d32c3311a4370c5bcf8627b68bf7b0bba137408d",
+    "ram_id": 417,
+    "register_table": "f55ddf30dea0278e2e7f678ef31e6e69b61ff152bd1d186a15e299e3696ce489",
+    "registers": [
+      [
+        "EAX",
+        "0x0",
+        4
+      ],
+      [
+        "ECX",
+        "0x4",
+        4
+      ],
+      [
+        "ESP",
+        "0x10",
+        4
+      ],
+      [
+        "ESI",
+        "0x18",
+        4
+      ],
+      [
+        "EDI",
+        "0x1c",
+        4
+      ],
+      [
+        "CF",
+        "0x200",
+        1
+      ],
+      [
+        "PF",
+        "0x202",
+        1
+      ],
+      [
+        "ZF",
+        "0x206",
+        1
+      ],
+      [
+        "SF",
+        "0x207",
+        1
+      ],
+      [
+        "OF",
+        "0x20b",
+        1
+      ],
+      [
+        "EIP",
+        "0x284",
+        4
+      ],
+      [
+        "FPUInstructionPointer",
+        "0x10ac",
+        4
+      ],
+      [
+        "ST0",
+        "0x1100",
+        10
+      ],
+      [
+        "ST1",
+        "0x1110",
+        10
+      ],
+      [
+        "ST2",
+        "0x1120",
+        10
+      ],
+      [
+        "ST3",
+        "0x1130",
+        10
+      ],
+      [
+        "ST4",
+        "0x1140",
+        10
+      ],
+      [
+        "ST5",
+        "0x1150",
+        10
+      ],
+      [
+        "ST6",
+        "0x1160",
+        10
+      ],
+      [
+        "ST7",
+        "0x1170",
+        10
+      ]
+    ],
+    "source": {
+      "ghidra_listing.py": "0b39b615ee42784de55d2e4db309f18992e3d7dd104ba82d6a0489a1a89a833f",
+      "lift/build_regions.py": "8c4939b752adebaa9ef6654f03d8dd4e29e20eba70c3fb9d590f1e0c89f61121",
+      "lift/lift_emit.py": "c08f681ebd58669333fe4effbaeb3d431843e12579489b6896d1d7fbea2d99d3"
+    }
+  },
+  "visits": {
+    "all": {
+      "compressed_bytes": {
+        "once_per_member": 22342322,
+        "per_region": 55147662,
+        "redundant": 32805340
+      },
+      "distinct_members": 47,
+      "gzip_isize": {
+        "once_per_member": 260719263,
+        "per_region": 651376401,
+        "redundant": 390657138
+      },
+      "instructions": {
+        "once_per_member": 894751,
+        "per_region": 2211005,
+        "redundant": 1316254
+      },
+      "per_region_visits": 115,
+      "visits": {
+        "00400000": 2,
+        "00410000": 1,
+        "00420000": 1,
+        "00430000": 1,
+        "00440000": 2,
+        "00450000": 16,
+        "00460000": 1,
+        "00480000": 1,
+        "00490000": 1,
+        "004a0000": 2,
+        "004d0000": 1,
+        "004e0000": 1,
+        "00510000": 2,
+        "00520000": 1,
+        "00540000": 1,
+        "00560000": 1,
+        "00570000": 1,
+        "00580000": 1,
+        "00590000": 2,
+        "005a0000": 1,
+        "005c0000": 1,
+        "005d0000": 2,
+        "005f0000": 3,
+        "00600000": 2,
+        "00610000": 2,
+        "00620000": 5,
+        "00630000": 4,
+        "00650000": 2,
+        "00660000": 1,
+        "00680000": 1,
+        "00690000": 2,
+        "006a0000": 1,
+        "006d0000": 1,
+        "006e0000": 5,
+        "006f0000": 2,
+        "00700000": 15,
+        "00710000": 5,
+        "00720000": 1,
+        "00730000": 1,
+        "00740000": 1,
+        "00750000": 3,
+        "00760000": 2,
+        "007b0000": 2,
+        "007c0000": 3,
+        "00810000": 4,
+        "00890000": 1,
+        "008a0000": 3
+      }
+    },
+    "integer": {
+      "compressed_bytes": {
+        "once_per_member": 610136,
+        "per_region": 610136,
+        "redundant": 0
+      },
+      "distinct_members": 1,
+      "gzip_isize": {
+        "once_per_member": 6996635,
+        "per_region": 6996635,
+        "redundant": 0
+      },
+      "instructions": {
+        "once_per_member": 21988,
+        "per_region": 21988,
+        "redundant": 0
+      },
+      "per_region_visits": 1,
+      "visits": {
+        "00620000": 1
+      }
+    },
+    "selected": {
+      "compressed_bytes": {
+        "once_per_member": 21883555,
+        "per_region": 53538890,
+        "redundant": 31655335
+      },
+      "distinct_members": 46,
+      "gzip_isize": {
+        "once_per_member": 254751359,
+        "per_region": 632465847,
+        "redundant": 377714488
+      },
+      "instructions": {
+        "once_per_member": 874508,
+        "per_region": 2147446,
+        "redundant": 1272938
+      },
+      "per_region_visits": 112,
+      "visits": {
+        "00400000": 2,
+        "00410000": 1,
+        "00420000": 1,
+        "00430000": 1,
+        "00440000": 2,
+        "00450000": 16,
+        "00460000": 1,
+        "00480000": 1,
+        "00490000": 1,
+        "004a0000": 2,
+        "004d0000": 1,
+        "004e0000": 1,
+        "00510000": 2,
+        "00520000": 1,
+        "00540000": 1,
+        "00560000": 1,
+        "00570000": 1,
+        "00580000": 1,
+        "00590000": 2,
+        "005a0000": 1,
+        "005c0000": 1,
+        "005d0000": 2,
+        "005f0000": 3,
+        "00600000": 1,
+        "00610000": 2,
+        "00620000": 4,
+        "00630000": 4,
+        "00650000": 2,
+        "00680000": 1,
+        "00690000": 2,
+        "006a0000": 1,
+        "006d0000": 1,
+        "006e0000": 5,
+        "006f0000": 2,
+        "00700000": 15,
+        "00710000": 5,
+        "00720000": 1,
+        "00730000": 1,
+        "00740000": 1,
+        "00750000": 3,
+        "00760000": 2,
+        "007b0000": 2,
+        "007c0000": 3,
+        "00810000": 4,
+        "00890000": 1,
+        "008a0000": 3
+      }
+    },
+    "x87": {
+      "compressed_bytes": {
+        "once_per_member": 998636,
+        "per_region": 998636,
+        "redundant": 0
+      },
+      "distinct_members": 2,
+      "gzip_isize": {
+        "once_per_member": 11913919,
+        "per_region": 11913919,
+        "redundant": 0
+      },
+      "instructions": {
+        "once_per_member": 41571,
+        "per_region": 41571,
+        "redundant": 0
+      },
+      "per_region_visits": 2,
+      "visits": {
+        "00600000": 1,
+        "00660000": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,115 @@
+--- a/tools/lift/whole/mutex_guest.hpp
++++ b/tools/lift/whole/mutex_guest.hpp
+@@ -12,6 +12,18 @@
+ namespace whole::mutex_guest {
+ using pcode::u32;
+ 
++// A creation-only capability. Its one private receipt owns the semaphore
++// state directly; there is no lookup by guest word or separate slot lifetime.
++class Semaphore {
++    friend class State;
++    u32 word_;
++    explicit Semaphore(anon_mutex::WordSpace& space) noexcept : word_(space.issue()) {}
++public:
++    u32 count{};
++    u32 maximum{0x7fff};
++    [[nodiscard]] u32 word() const noexcept { return word_; }
++};
++
+ // One nonmoving issuer for one RAM snapshot. RAM outlives the issuer and its
+ // band stays reserved even after destruction. No raw-word lookup or retirement.
+ class State {
+@@ -35,43 +47,71 @@
+     // The checked service supplies the sealed site triple and the established
+     // guest thread. A refusal consumes no thread binding, receipt, watch or word.
+     [[nodiscard]] std::optional<u32> create(Ram& ram, u32 thread, u32 pc, u32 save, u32 cell) noexcept {
+-        if (!ready(ram) || !thread || (thread_ && thread_ != thread) || !pc || !save || !cell ||
+-            used_ == receipts_.size()) return std::nullopt;
+-        for (std::size_t i = 0; i < used_; ++i) {
+-            const auto& r = receipts_[i];
+-            if (r.pc == pc || r.save == save || r.cell == cell) return std::nullopt;
+-        }
+-        // The watch preflight also proves the read cannot fault on this RAM.
+-        if (!ram.can_watch_word(cell)) return std::nullopt;
+-        u32 prior;
+-        if (ram.load({pc, 6, pcode::Site::whole_instruction}, cell, prior) != pcode::Status::ok || prior)
+-            return std::nullopt;
+-
+-        if (!table_) table_.emplace(words_, thread);
++        if (!can_create(ram, thread, pc, save, cell)) return std::nullopt;
++        const bool first_mutex = !table_;
++        if (first_mutex) table_.emplace(words_, thread);
+         const auto issued = table_->create(thread, 0, 0, 0);
+         const auto* handle = std::get_if<Table::Handle>(&issued);
+         if (!handle) {
+-            if (!used_) table_.reset();
++            if (first_mutex) table_.reset();
+             return std::nullopt;
+         }
+-        thread_ = thread;
+-        receipts_[used_++] = {pc, save, cell, *handle};
+-        ram.watch_word(cell, save, handle->word());
+-        return handle->word();
++        return commit(ram, thread, pc, save, cell, *handle);
++    }
++
++    [[nodiscard]] std::optional<u32> create_semaphore(Ram& ram, u32 thread, u32 pc, u32 save, u32 cell) noexcept {
++        if (!can_create(ram, thread, pc, save, cell)) return std::nullopt;
++        const Semaphore handle{words_};
++        if (!handle.word()) return std::nullopt;
++        return commit(ram, thread, pc, save, cell, handle);
+     }
+ 
+     [[nodiscard]] bool witnessed(const Ram& ram, u32 thread, u32 pc, u32 save, u32 cell) const noexcept {
++        return witnessed_as<Table::Handle>(ram, thread, pc, save, cell);
++    }
++
++    [[nodiscard]] bool witnessed_semaphore(const Ram& ram, u32 thread, u32 pc, u32 save, u32 cell) const noexcept {
++        return witnessed_as<Semaphore>(ram, thread, pc, save, cell);
++    }
++
++private:
++    struct Receipt { u32 pc, save, cell; std::variant<Table::Handle, Semaphore> handle; };
++
++    [[nodiscard]] bool can_create(Ram& ram, u32 thread, u32 pc, u32 save, u32 cell) const noexcept {
++        if (!ready(ram) || !thread || (thread_ && thread_ != thread) || !pc || !save || !cell ||
++            used_ == receipts_.size()) return false;
++        for (std::size_t i = 0; i < used_; ++i) {
++            const auto& r = receipts_[i];
++            if (r.pc == pc || r.save == save || r.cell == cell) return false;
++        }
++        // The watch preflight also proves the read cannot fault on this RAM.
++        if (!ram.can_watch_word(cell)) return false;
++        u32 prior;
++        return ram.load({pc, 6, pcode::Site::whole_instruction}, cell, prior) == pcode::Status::ok && !prior;
++    }
++
++    template<class Handle>
++    [[nodiscard]] u32 commit(Ram& ram, u32 thread, u32 pc, u32 save, u32 cell, const Handle& handle) noexcept {
++        static_assert(noexcept(receipts_[0] = Receipt{pc, save, cell, handle}));
++        thread_ = thread;
++        receipts_[used_++] = {pc, save, cell, handle};
++        ram.watch_word(cell, save, handle.word());
++        return handle.word();
++    }
++
++    template<class Handle>
++    [[nodiscard]] bool witnessed_as(const Ram& ram, u32 thread, u32 pc, u32 save, u32 cell) const noexcept {
+         if (!ready(ram) || thread_ != thread) return false;
+         for (std::size_t i = 0; i < used_; ++i) {
+             const auto& r = receipts_[i];
+-            if (r.pc == pc && r.save == save && r.cell == cell)
+-                return ram.witnessed_word(cell, save, r.handle.word());
++            if (r.pc == pc && r.save == save && r.cell == cell) {
++                const auto* handle = std::get_if<Handle>(&r.handle);
++                return handle && ram.witnessed_word(cell, save, handle->word());
++            }
+         }
+         return false;
+     }
+ 
+-private:
+-    struct Receipt { u32 pc, save, cell; Table::Handle handle; };
+     const Ram* const owner_;
+     const std::uint64_t epoch_;
+     WordSpace words_;

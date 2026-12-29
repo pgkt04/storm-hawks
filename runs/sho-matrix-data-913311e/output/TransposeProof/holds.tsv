@@ -1,0 +1,8 @@
+pc	stage	reason
+0x4afa4a	role	indirect-only caller owner: LE32(0x4af2d0) at file offset 0x4b3a3c, no published direct caller
+0x50cda1	role	registration-bearing immediate callee 0x5a74f0: 0x5a753a -> 0x694c8c -> 0x694bed, frame open 0x694bf4 and retained _onexit stop 0x694c13
+0x510f8e	role	registration-bearing immediate callee 0x5a74f0: 0x5a753a -> 0x694c8c -> 0x694bed, frame open 0x694bf4 and retained _onexit stop 0x694c13
+0x5c712b	local	volatile/result hold 0x5c7136 stale 0x200,0x202,0x206,0x207,0x20b result-control []
+0x696d0c	boundary	FF25 tail JMP remains an indirect-or-local-branch stop; the slot or the import stub is never a grant
+0x7f4d6e	local	volatile/result hold 0x7f4d7f stale 0x200,0x202,0x206,0x207,0x20b result-control []
+0x7fa7bc	local	unowned setup, call and resume (listed orphan; not a gap)

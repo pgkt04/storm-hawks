@@ -1,0 +1,363 @@
+{
+  "EH": {
+    "catch": 1457,
+    "fs": 6870,
+    "safe": 6870,
+    "scope": 16,
+    "unwind": 14773
+  },
+  "after_additional_vetoes_not_granted": [
+    "0x49facb",
+    "0x502cb1",
+    "0x528771",
+    "0x528f2b",
+    "0x528fbe",
+    "0x5b42e6",
+    "0x5e89e8",
+    "0x60dd8b"
+  ],
+  "authority": "none; veto only",
+  "baseline": "W31",
+  "catalog": "029c81860c0fd788566b340f67b2407ef1aa8b8536059db3a0f64402e61c1fb6",
+  "checked": "77979a6cfa862ec8c6a88ece727e24ae5cec34678508c8e29980dd7871096230",
+  "counts": {
+    "bind": 3,
+    "branch": 130985,
+    "call": 61384,
+    "data": 1,
+    "initializer": 1,
+    "invoke": 5,
+    "native": 1137408,
+    "ret": 31645,
+    "service": 1953,
+    "stop": 59312
+  },
+  "files": {
+    "client": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "functions": "42998fd3f741f6bf46bfbaa357699abaa569f3b851b399992d660914f93b9226",
+    "listing": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "policy": "9b0cd8fb2deb2e2ca2c9b75de64826c1306bded8fe12b07887fd9a8df99711dc"
+  },
+  "held": {
+    "0x46a9f3": [
+      "from:address-interior",
+      "from:address-taken",
+      "from:script-doc",
+      "ingress:file.le32"
+    ],
+    "0x47faec": [
+      "from:address-interior",
+      "from:address-taken",
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH"
+    ],
+    "0x49f996": [
+      "ingress:file.le32"
+    ],
+    "0x49fc10": [
+      "ingress:file.le32",
+      "to:frames",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x4a28c5": [
+      "from:address-interior",
+      "ingress:file.le32"
+    ],
+    "0x4af60d": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "ingress:relative.unlisted",
+      "to:frames",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x4afa4a": [
+      "ingress:file.le32",
+      "ingress:relative.unlisted"
+    ],
+    "0x4c7fdb": [
+      "from:address-interior"
+    ],
+    "0x4d05cb": [
+      "ingress:file.le32"
+    ],
+    "0x4f0fdd": [
+      "to:frames",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x5023f7": [
+      "ingress:file.le32",
+      "to:frames",
+      "to:guard-service",
+      "to:old-guard",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x50cc7a": [
+      "to:frames",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x50cda1": [
+      "to:frames",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x510f8e": [
+      "to:frames",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x5181a9": [
+      "from:address-interior",
+      "from:address-taken",
+      "ingress:file.le32",
+      "matched-to:frames",
+      "matched-to:guard-service",
+      "matched-to:old-guard",
+      "matched-to:old-refusal",
+      "matched-to:registration",
+      "matched-to:registration-helper",
+      "to:frames",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x5182a2": [
+      "from:address-interior",
+      "from:address-taken",
+      "ingress:file.le32",
+      "matched-to:frames",
+      "matched-to:guard-service",
+      "matched-to:old-guard",
+      "matched-to:old-refusal",
+      "matched-to:registration",
+      "matched-to:registration-helper",
+      "to:frames",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x5226c1": [
+      "from:address-taken",
+      "ingress:file.le32"
+    ],
+    "0x5226ee": [
+      "ingress:file.le32"
+    ],
+    "0x52861d": [
+      "from:address-taken",
+      "from:script-doc",
+      "ingress:file.le32",
+      "ingress:typed.COPY",
+      "owner:script-doc"
+    ],
+    "0x5686e7": [
+      "ingress:file.le32"
+    ],
+    "0x5c712b": [
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH"
+    ],
+    "0x6600de": [
+      "unlisted-E8"
+    ],
+    "0x6601be": [
+      "unlisted-E8"
+    ],
+    "0x6bda07": [
+      "ingress:file.le32",
+      "to:guard-service"
+    ],
+    "0x6c2511": [
+      "orphan"
+    ],
+    "0x6c25de": [
+      "orphan"
+    ],
+    "0x6c3f7f": [
+      "ingress:file.le32"
+    ],
+    "0x6c3fa4": [
+      "ingress:file.le32"
+    ],
+    "0x7ce938": [
+      "from:address-interior",
+      "from:address-taken",
+      "ingress:file.le32",
+      "no-straight-setup"
+    ],
+    "0x7ce960": [
+      "from:address-interior",
+      "from:address-taken",
+      "ingress:file.le32",
+      "matched-to:frames",
+      "matched-to:guard-service",
+      "matched-to:registration",
+      "matched-to:registration-helper",
+      "no-straight-setup"
+    ],
+    "0x7cedc3": [
+      "from:address-taken"
+    ],
+    "0x7dd065": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "to:guard-service"
+    ],
+    "0x7f4d6e": [
+      "matched-to:frames",
+      "matched-to:registration",
+      "matched-to:registration-helper"
+    ],
+    "0x7fa7bc": [
+      "orphan"
+    ],
+    "0x81da54": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.BRANCH"
+    ]
+  },
+  "products": {
+    "additional_veto.tsv": "a8160a45f6c9774fd63c5012fd402c02ca34c210f14c6b5cb6eedace8dfb9ee9",
+    "address_roots.tsv": "87879017d92051e34fb41fad50c6ccb337d83b0a3196307d8ac5afae086520fb",
+    "ingress.tsv": "a799248f1634c54a798e9116a015f1087f46368e961b5d08af357be59ed1a98e",
+    "matched.tsv": "4ead6a06944395c201c309e6e45018ff00cac6929b6cf1794aac39d8438b14b8",
+    "mixed.tsv": "99786eba6793161bc83d2fcac32725eb24b49bb4af5d9f4417ab62fc7189ddb5",
+    "paths.tsv": "da851a3c35b94d0f85a9f5cd7e23f221f68c64603710eb851fd89ff3f6a4b9f4",
+    "veto.tsv": "1b3b0d2fc3722d7361ddf7acc9dea16d2abe8ab3d838909f781ba55cacb1fade"
+  },
+  "program": "7a077c0a28426c49264cb9425807ccbc4afee5ad7c718559e3be13a3f2db41de",
+  "roles": {
+    "address-interior": [
+      16467,
+      2243
+    ],
+    "address-taken": [
+      21892,
+      21892
+    ],
+    "bind": [
+      3,
+      3
+    ],
+    "ctor": [
+      1301,
+      1301
+    ],
+    "data": [
+      1,
+      1
+    ],
+    "denied": [
+      26,
+      26
+    ],
+    "dormant-create": [
+      102,
+      34
+    ],
+    "evidence": [
+      120,
+      56
+    ],
+    "exit": [
+      1080,
+      816
+    ],
+    "frames": [
+      20,
+      10
+    ],
+    "guard-service": [
+      1046,
+      803
+    ],
+    "handler": [
+      23116,
+      16234
+    ],
+    "initializer": [
+      1,
+      1
+    ],
+    "installer": [
+      6870,
+      6866
+    ],
+    "invoke": [
+      5,
+      3
+    ],
+    "launch": [
+      5,
+      5
+    ],
+    "old-guard": [
+      401,
+      341
+    ],
+    "old-refusal": [
+      21,
+      16
+    ],
+    "paired": [
+      292,
+      292
+    ],
+    "policy": [
+      39,
+      25
+    ],
+    "registration": [
+      1084,
+      1049
+    ],
+    "registration-helper": [
+      2,
+      2
+    ],
+    "review": [
+      9,
+      9
+    ],
+    "script": [
+      42,
+      42
+    ],
+    "script-doc": [
+      1913,
+      202
+    ]
+  },
+  "scans": {
+    "ledger": 1422697,
+    "relative": 358206,
+    "selectors": 920218,
+    "typed": 1422697,
+    "typed.FIP": 20485
+  },
+  "services": "fa5fa2fb9f50e94c9f7336bc418c41306da3d0739b8585a32422f03e6f26cb88",
+  "sites": "d053e327ba28f74669b5f51dfae9dae737e50b19aed8de820e90d3eb7e3180e1",
+  "unvetoed_not_granted": [
+    "0x49facb",
+    "0x4f0ec1",
+    "0x502cb1",
+    "0x51a208",
+    "0x528771",
+    "0x528f2b",
+    "0x528fbe",
+    "0x5b42e6",
+    "0x5e89e8",
+    "0x60dd8b"
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "synthetic_positive": {
+    "ordinary": 1,
+    "structural": 1,
+    "blocks": 2,
+    "registry": {
+      "blocks": 1,
+      "edges": 1,
+      "storage_rules": 1
+    }
+  },
+  "rejected": 72,
+  "controls": [
+    {
+      "control": "unmatched typed GPR even with new signed content ID",
+      "refused": "typed register slots"
+    },
+    {
+      "control": "nonempty selector for no memory field",
+      "refused": "typed selector correspondence"
+    },
+    {
+      "control": "changed helper with stale content ID",
+      "refused": "content identity"
+    },
+    {
+      "control": "new helper with recomputed content ID, foreign service body",
+      "refused": "no W42 whole-body structural witness"
+    },
+    {
+      "control": "swapped signed arguments",
+      "refused": "literal slot identity"
+    },
+    {
+      "control": "retargeted parameter reference",
+      "refused": "literal slot identity"
+    },
+    {
+      "control": "unsigned typed row",
+      "refused": "unsigned operation"
+    },
+    {
+      "control": "hidden service before denial",
+      "refused": "stop mismatch"
+    },
+    {
+      "control": "owner label",
+      "refused": "source grammar at line 7"
+    },
+    {
+      "control": "entered initializer",
+      "refused": "stop mismatch"
+    },
+    {
+      "control": "redirect CALL",
+      "refused": "stop mismatch"
+    },
+    {
+      "control": "coupled header",
+      "refused": "source grammar at line 31"
+    },
+    {
+      "control": "new preprocessing directive",
+      "refused": "source grammar at line 1"
+    },
+    {
+      "control": "new body in kernel",
+      "refused": "source grammar at line 33"
+    },
+    {
+      "control": "HeaderStep promotion",
+      "refused": "source grammar at line 33"
+    },
+    {
+      "control": "service instead of ordinary helper",
+      "refused": "unapproved operation"
+    },
+    {
+      "control": "case owner attached",
+      "refused": "source grammar at line 12"
+    },
+    {
+      "control": "branch owner",
+      "refused": "branch envelope"
+    },
+    {
+      "control": "branch target",
+      "refused": "branch envelope"
+    },
+    {
+      "control": "branch resume",
+      "refused": "branch envelope"
+    },
+    {
+      "control": "different repeat width",
+      "refused": "repeat transfer"
+    },
+    {
+      "control": "return immediate",
+      "refused": "ret mismatch"
+    },
+    {
+      "control": "denied operand replaced",
+      "refused": "stop mismatch"
+    },
+    {
+      "control": "reason drift",
+      "refused": "stop mismatch"
+    },
+    {
+      "control": "changed guest marker",
+      "refused": "source grammar at line 18"
+    },
+    {
+      "control": "joined adjacent scopes",
+      "refused": "source grammar at line 13"
+    },
+    {
+      "control": "hidden branch after return",
+      "refused": "ret mismatch"
+    },
+    {
+      "control": "case alias",
+      "refused": "source grammar at line 18"
+    },
+    {
+      "control": "extra args",
+      "refused": "operation type"
+    },
+    {
+      "control": "incorrect declaration",
+      "refused": "declarations not exactly the used kernels"
+    },
+    {
+      "control": "conditional omission",
+      "refused": "source grammar at line 21"
+    },
+    {
+      "control": "CRLF",
+      "refused": "source grammar at line 1"
+    },
+    {
+      "control": "trailing static constinit const Block blocks[] = {};",
+      "refused": "extra source at line 39"
+    },
+    {
+      "control": "trailing static constinit const Program client{};",
+      "refused": "extra source at line 39"
+    },
+    {
+      "control": "trailing const Program& program(){ return client; }",
+      "refused": "extra source at line 39"
+    },
+    {
+      "control": "trailing int main(){return 0;}",
+      "refused": "extra source at line 39"
+    },
+    {
+      "control": "trailing #include \"program.hpp\"",
+      "refused": "extra source at line 39"
+    },
+    {
+      "control": "extra program.cpp",
+      "refused": "extra or missing file"
+    },
+    {
+      "control": "extra sources.cmake",
+      "refused": "extra or missing file"
+    },
+    {
+      "control": "extra generated.json",
+      "refused": "extra or missing file"
+    },
+    {
+      "control": "extra guest_command.hpp",
+      "refused": "extra or missing file"
+    },
+    {
+      "control": "extra services.tsv",
+      "refused": "extra or missing file"
+    },
+    {
+      "control": "extra switches.tsv",
+      "refused": "extra or missing file"
+    },
+    {
+      "control": "ledger owner",
+      "refused": "unexpected owner, reason, target, kind or site identity"
+    },
+    {
+      "control": "ledger CALL service",
+      "refused": "unexpected owner, reason, target, kind or site identity"
+    },
+    {
+      "control": "ledger reason",
+      "refused": "unexpected owner, reason, target, kind or site identity"
+    },
+    {
+      "control": "ledger target",
+      "refused": "unexpected owner, reason, target, kind or site identity"
+    },
+    {
+      "control": "ledger new row",
+      "refused": "unexpected owner, reason, target, kind or site identity"
+    },
+    {
+      "control": "cross entry location",
+      "refused": "source map differs"
+    },
+    {
+      "control": "source line off by one",
+      "refused": "source map differs"
+    },
+    {
+      "control": "manifest scope=published",
+      "refused": "incorrect manifest or authority"
+    },
+    {
+      "control": "manifest runtime_authority=0",
+      "refused": "incorrect manifest or authority"
+    },
+    {
+      "control": "manifest runtime_authority=True",
+      "refused": "incorrect manifest or authority"
+    },
+    {
+      "control": "manifest linked=True",
+      "refused": "incorrect manifest or authority"
+    },
+    {
+      "control": "manifest linked=0",
+      "refused": "incorrect manifest or authority"
+    },
+    {
+      "control": "manifest descriptor={}",
+      "refused": "incorrect manifest or authority"
+    },
+    {
+      "control": "manifest schema=True",
+      "refused": "incorrect manifest or authority"
+    },
+    {
+      "control": "manifest rows=5",
+      "refused": "incorrect manifest or authority"
+    },
+    {
+      "control": "manifest kernels=0",
+      "refused": "incorrect manifest or authority"
+    },
+    {
+      "control": "manifest stops={}",
+      "refused": "incorrect manifest or authority"
+    },
+    {
+      "control": "manifest files={}",
+      "refused": "incorrect manifest or authority"
+    },
+    {
+      "control": "manifest duplicate=True",
+      "refused": "duplicate JSON key"
+    },
+    {
+      "control": "registered block starts",
+      "refused": "published block"
+    },
+    {
+      "control": "registered block covers",
+      "refused": "published block"
+    },
+    {
+      "control": "registered block owner",
+      "refused": "published block"
+    },
+    {
+      "control": "registered call source",
+      "refused": "edge references review"
+    },
+    {
+      "control": "registered destination",
+      "refused": "edge references review"
+    },
+    {
+      "control": "registered resume",
+      "refused": "edge references review"
+    },
+    {
+      "control": "registered frame site",
+      "refused": "edge references review"
+    },
+    {
+      "control": "registered frame pair",
+      "refused": "edge references review"
+    },
+    {
+      "control": "registered service rule",
+      "refused": "registered storage"
+    },
+    {
+      "control": "registered orphan",
+      "refused": "registered review symbol"
+    }
+  ]
+}

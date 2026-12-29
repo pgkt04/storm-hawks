@@ -1,0 +1,78 @@
+--- a/tools/lift/guest_heap.hpp
++++ b/tools/lift/guest_heap.hpp
+@@ -23,6 +23,7 @@
+     static constexpr Status exhausted      = static_cast<Status>(0x184);
+     static constexpr Status cpp_scalar_origin = static_cast<Status>(0x185);
+     static constexpr Status cpp_array_origin  = static_cast<Status>(0x186);
++    static constexpr Status c_origin          = static_cast<Status>(0x187);
+ 
+ private:
+     static constexpr u32 limit = base + arena_bytes;
+@@ -52,17 +53,19 @@
+         return origin + ((bytes + page - 1) / page) * page;
+     }
+ 
+-    static Status lookup_c(Ram& ram, Site site, u32 origin, std::size_t& index) noexcept {
++    static Status lookup(Ram& ram, Site site, u32 origin, Ram::HeapFamily expected,
++                         std::size_t& index) noexcept {
+         const auto& blocks = ram.heap_blocks_;
+         const auto found = std::lower_bound(blocks.begin(), blocks.end(), origin,
+             [](const auto& block, u32 key) { return block.origin < key; });
+         if (found == blocks.end() || found->origin != origin)
+             return refuse(ram, site, invalid_origin, origin, {}, origin);
+         if (!found->bytes) return refuse(ram, site, retired_origin, origin, {}, origin);
+-        if (found->family != Ram::HeapFamily::c) {
+-            const auto s = found->family == Ram::HeapFamily::cpp_scalar ? cpp_scalar_origin : cpp_array_origin;
++        if (found->family != expected) {
++            const auto s = found->family == Ram::HeapFamily::c ? c_origin :
++                           found->family == Ram::HeapFamily::cpp_scalar ? cpp_scalar_origin : cpp_array_origin;
+             return refuse(ram, site, s, origin, {}, origin);
+         }
+         index = static_cast<std::size_t>(found - blocks.begin());
+         return ok;
+     }
+@@ -93,6 +96,14 @@
+         erase_pages(ram, block.origin, mapped_end(block.origin, block.bytes));
+         block.bytes = 0; // Never hand out this origin again in this RAM snapshot.
+     }
++
++    static Status release_as(Ram& ram, Site site, u32 ptr, Ram::HeapFamily family) noexcept {
++        if (!ptr) return ok; // free(NULL), operator delete(nullptr), operator delete[](nullptr)
++        std::size_t index;
++        if (auto s = lookup(ram, site, ptr, family, index); s != ok) return s;
++        retire(ram, index);
++        return ok;
++    }
+ 
+     // Trim a retained heap page. Discard definitions as well as access rights,
+     // so that growing after a shrink cannot make an old suffix readable again.
+@@ -149,18 +160,23 @@
+         return allocate_as(ram, site, bytes, out, Ram::HeapFamily::cpp_array);
+     }
+ 
+     [[nodiscard]] static Status release(Ram& ram, Site site, u32 ptr) noexcept {
+-        if (!ptr) return ok; // free(NULL)
+-        std::size_t index;
+-        if (auto s = lookup_c(ram, site, ptr, index); s != ok) return s;
+-        retire(ram, index);
+-        return ok;
++        return release_as(ram, site, ptr, Ram::HeapFamily::c);
++    }
++
++    // Storage only: null is a no-op; otherwise require the live reservation
++    // origin. No destructor calls, array cookie adjustment or family fallback.
++    [[nodiscard]] static Status release_new_storage(Ram& ram, Site site, u32 ptr) noexcept {
++        return release_as(ram, site, ptr, Ram::HeapFamily::cpp_scalar);
++    }
++    [[nodiscard]] static Status release_new_array_storage(Ram& ram, Site site, u32 ptr) noexcept {
++        return release_as(ram, site, ptr, Ram::HeapFamily::cpp_array);
+     }
+ 
+     [[nodiscard]] static Status resize(Ram& ram, Site site, u32 ptr, Size bytes, u32& out) {
+         if (!ptr) return allocate(ram, site, bytes, out);
+         std::size_t index;
+-        if (auto s = lookup_c(ram, site, ptr, index); s != ok) return s;
++        if (auto s = lookup(ram, site, ptr, Ram::HeapFamily::c, index); s != ok) return s;
+         u32 end;
+         if (auto s = extent(ram, site, ptr, bytes, end); s != ok) return s;
+         const u32 size = static_cast<u32>(*bytes), old = ram.heap_blocks_[index].bytes;

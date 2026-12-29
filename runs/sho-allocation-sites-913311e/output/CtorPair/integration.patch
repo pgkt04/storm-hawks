@@ -1,0 +1,41 @@
+--- a/tools/lift/whole/program.hpp
++++ b/tools/lift/whole/program.hpp
+@@ -12,2 +12,3 @@
+ #include "scaled_move_receipt.hpp"
++#include "ctor_receipt.hpp"
+ #include <optional>
+@@ -60,2 +61,3 @@
+     vector_frame::ScaledReceipt scaled_move;
++    ctor_pair::Receipt ctor_receipt;
+     startup_c::Stack stack{};
+--- a/tools/lift/whole/allocation.hpp
++++ b/tools/lift/whole/allocation.hpp
+@@ -3,3 +3,4 @@
+ #include "guest_heap.hpp"
+ #include "service.hpp"
++#include "ctor_storage.hpp"
+ #include <algorithm>
+@@ -36,3 +37,5 @@
+     }
++    if (frame.site.va == ctor_pair::second)
++        ctor_pair::require_second(m, frame, service, count);
+     u32 pointer;
+     const auto status = service == Service::allocate_array
+--- a/tools/lift/whole/service.cpp
++++ b/tools/lift/whole/service.cpp
+@@ -155,3 +155,8 @@
+         reserve_storage(m, frame, service);
++        if (pc == ctor_pair::first && service == Service::allocate_new) {
++            finish();
++            m.ctor_receipt = ctor_pair::retired_first(m, frame);
++            return;
++        }
+         break;
+     case Service::move_secure:
+--- a/tools/lift/CMakeLists.txt
++++ b/tools/lift/CMakeLists.txt
+@@ -39,3 +39,3 @@
+                  MixedX87 RoundX87 RoundShape LogLiterals PackedMove SingleString CarryRing
+-                 LockWord ScanSwap PackedMath TruncDouble TimeStamp)
++                 LockWord ScanSwap PackedMath TruncDouble TimeStamp CtorPair)
+         if(case STREQUAL "GprSse")

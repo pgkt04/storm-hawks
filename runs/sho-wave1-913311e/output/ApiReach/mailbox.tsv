@@ -1,0 +1,36 @@
+script	record_file_offset	qualified_scope	candidate_phases	call_offset	receiver	member	positional	Avatar_def_entry	Avatar_Exposed	Avatar_Arg_count
+entities/client/Avatar.pyc	0x2981	Avatar.transform	unassigned	185	self	CellMethods.transform	0	0xfbe	True	0
+entities/client/Avatar.pyc	0x3f90	PlayerAvatar.pollForPositions	05_avatar	28	self	BaseMethods.getPos	1	0x12c0	True	1
+entities/client/Avatar.pyc	0x486f	PlayerAvatar.addFriendByName	unassigned	28	self	BaseMethods.addFriend	1	0x128a	True	1
+entities/client/Avatar.pyc	0x4928	PlayerAvatar.addFriendByID	unassigned	16	BigWorld.entities[]	CellMethods.addAdmirer	0	0xfb2	True	0
+entities/client/Avatar.pyc	0x4aa7	PlayerAvatar.removeFriend	unassigned	140	self	BaseMethods.removeFriend	1	0x1290	True	1
+entities/client/Avatar.pyc	0x4d9b	PlayerAvatar.sendToAllFriends	unassigned	12	self	BaseMethods.sendToAllFriends	1	0x12ae	True	1
+entities/client/Avatar.pyc	0x4e35	PlayerAvatar.sendToAnyone	unassigned	183	self	BaseMethods.sendToStranger	2	0x12b4	True	2
+entities/client/Avatar.pyc	0x5002	PlayerAvatar.sendMessage	unassigned	85	self	BaseMethods.sendMessage	2	0x12ba	True	2
+entities/client/Avatar.pyc	0x566f	PlayerAvatar.change	unassigned	35	self	BaseMethods.attemptToWear	1			
+entities/client/Avatar.pyc	0x5737	PlayerAvatar.proposeTrade	unassigned	24	self	CellMethods.proposeActionTo	2	0xf40	True	2
+entities/client/BWPersonality.pyc	0x1426	fini	branch_login_or_exit	43	BigWorld.player().user.avatar	BaseMethods.logOff	0	0x1212	True	0
+entities/client/Bitcasters/mode/Leaderboard.pyc	0x12e	Leaderboard.__init__	unassigned	118	BigWorld.player()	BaseMethods.queryLeaderboard	1	0x1236	True	1
+entities/client/Bitcasters/mode/ShopMode.pyc	0x3942	ShopMode.__init__	unassigned	422	BigWorld.entities[]	CellMethods.windowShop	0			
+entities/client/Bitcasters/mode/Trading.pyc	0x710	Trading.component_click_accept_refuse	unassigned	38	BigWorld.player()	BaseMethods.refuseTrade	0	0x1260	True	0
+entities/client/Bitcasters/mode/Trading.pyc	0x710	Trading.component_click_accept_refuse	unassigned	98	BigWorld.player()	BaseMethods.acceptTrade	3	0x1266	True	3
+entities/client/Bitcasters/mode/Trading.pyc	0x88b	Trading.click_exit	unassigned	41	BigWorld.player()	BaseMethods.endTrade	0	0x1242	True	0
+entities/client/Bitcasters/mode/Trading.pyc	0x99e	Trading.click_icon	unassigned	36	BigWorld.player()	BaseMethods.addToTrade	1	0x1248	True	1
+entities/client/Bitcasters/mode/Trading.pyc	0xa7b	Trading.click_give	unassigned	34	BigWorld.player()	BaseMethods.removeFromTrade	2	0x125a	True	2
+entities/client/Bitcasters/mode/Trading.pyc	0xb5d	Trading.click_get	unassigned	34	BigWorld.player()	BaseMethods.removeFromTrade	2	0x125a	True	2
+entities/client/Bitcasters/mode/WorldMode.pyc	0x35d	Target.send_message	unassigned	103	BigWorld.player()	BaseMethods.yell	1	0x12a8	True	1
+entities/client/Bitcasters/mode/WorldMode.pyc	0xf60	No_Target.send_message	unassigned	18	BigWorld.player()	BaseMethods.yell	1	0x12a8	True	1
+entities/client/Bitcasters/mode/WorldMode.pyc	0x1519	WorldMode.__init__	06_world_ui	427	BigWorld.player()	BaseMethods.checkGold	0	0x11e2	True	0
+entities/client/Bitcasters/mode/WorldMode.pyc	0x2a09	WorldMode.click_menu_broadcast	unassigned	15	BigWorld.player()	CellMethods.broadcastRace	0	0xf3a	True	0
+entities/client/Bitcasters/mode/handlers.pyc	0x5a1	crystalhandler.__call__	unassigned	83	p.user.avatar	CellMethods.useCrystal	1	0xfa0	True	1
+entities/client/Bitcasters/mode/handlers.pyc	0x11c4	teleportToSafeStartingPos	unassigned	43	BigWorld.player()	BaseMethods.recall	0	0x122a	True	0
+entities/client/ConnectionManager.pyc	0xe5a	ConnectionManager.transmit	branch_login_or_exit	57	BigWorld.player()	BaseMethods.?	0			
+entities/client/RaceInfo.pyc	0x1ed2	RaceInfo.beginHeadToHead	unassigned	69	BigWorld.player()	CellMethods.proposeActionTo	2	0xf40	True	2
+entities/client/RaceInfo.pyc	0x202c	RaceInfo.beginSolo	unassigned	184	old_player	BaseMethods.startTimeTrial	1	0x1224	True	1
+entities/client/RaceInfo.pyc	0x333d	RaceInfo.showRace	unassigned	65	BigWorld.player().user.avatar	CellMethods.readyToRace	0	0xf82	True	0
+entities/client/RaceInfo.pyc	0x4f68	RaceInfo.cleanup	unassigned	15	BigWorld.player()	CellMethods.alight	0	0xf2e	True	0
+entities/client/RaceInfo.pyc	0x545c	RaceInfo.postcleanup	unassigned	83	BigWorld.player()	BaseMethods.endTimeTrial	0	0x1230	True	0
+entities/client/Race_Boost.pyc	0xedf	Race_Boost.hitItemPot	unassigned	106	self	CellMethods.collect	1			
+entities/client/Race_Crystal.pyc	0xc2c	Race_Crystal.hitItemPot	unassigned	174	BigWorld.player().user.avatar	CellMethods.attemptToCollect	1	0xf9a	True	1
+entities/client/User.pyc	0x567	User.startGesture	unassigned	148	avatar	CellMethods.startGesture	1	0xf22	True	1
+entities/client/User.pyc	0x7db	User.abortGesture	unassigned	82	avatar	CellMethods.abortGesture	0	0xf28	True	0

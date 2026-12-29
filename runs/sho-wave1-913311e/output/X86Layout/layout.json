@@ -1,0 +1,3222 @@
+{
+  "schema": "w0-x86-layout-v1",
+  "revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+  "capstone": "6.0.0",
+  "inputs": {
+    "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "runs/sho-wave0-913311e/output/x87-static-pilot.json": "5d6165061336a39a21f9cdc94fd652b8a06ac41dc5d9055811c4ae472a8b6f8c",
+    "runs/sho-wave0-913311e/output/x87-registers.json": "dedcd8a3d57c1ebf113ab720e9732c030702b08ac12332d7f1d2e2e71375261c"
+  },
+  "expected_exe_sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "execution": "NOT_RUN",
+  "equivalence": "NOT_ESTABLISHED",
+  "static_layout": "VERIFIED_FOR_PINNED_SLICES",
+  "instruction_count": 25,
+  "pcode_op_counts": {
+    "INT_ADD": 18,
+    "LOAD": 13,
+    "COPY": 87,
+    "FLOAT2FLOAT": 12,
+    "FLOAT_MULT": 4,
+    "FLOAT_ADD": 3,
+    "RETURN": 2,
+    "INT_SUB": 2,
+    "STORE": 6,
+    "CALL": 1,
+    "INT_CARRY": 1,
+    "INT_SCARRY": 1,
+    "INT_SLESS": 1,
+    "INT_EQUAL": 2,
+    "INT_AND": 2,
+    "POPCOUNT": 1
+  },
+  "varnodes": [
+    {
+      "space": "const",
+      "size": 4,
+      "unsigned_value": "0x4"
+    },
+    {
+      "space": "register",
+      "size": 4,
+      "extent": [
+        "0x10",
+        "0x14"
+      ],
+      "register": "ESP"
+    },
+    {
+      "space": "unique",
+      "size": 4,
+      "extent": [
+        "0x7600",
+        "0x7604"
+      ]
+    },
+    {
+      "space": "const",
+      "size": 4,
+      "unsigned_value": "0x1a1"
+    },
+    {
+      "space": "unique",
+      "size": 4,
+      "extent": [
+        "0x17200",
+        "0x17204"
+      ]
+    },
+    {
+      "space": "register",
+      "size": 4,
+      "extent": [
+        "0x0",
+        "0x4"
+      ],
+      "register": "EAX"
+    },
+    {
+      "space": "const",
+      "size": 4,
+      "unsigned_value": "0xc"
+    },
+    {
+      "space": "unique",
+      "size": 4,
+      "extent": [
+        "0x6600",
+        "0x6604"
+      ]
+    },
+    {
+      "space": "const",
+      "size": 4,
+      "unsigned_value": "0x6027a4"
+    },
+    {
+      "space": "register",
+      "size": 4,
+      "extent": [
+        "0x10ac",
+        "0x10b0"
+      ],
+      "register": "FPUInstructionPointer"
+    },
+    {
+      "space": "register",
+      "size": 10,
+      "extent": [
+        "0x1170",
+        "0x117a"
+      ],
+      "register": "ST7"
+    },
+    {
+      "space": "unique",
+      "size": 10,
+      "extent": [
+        "0x4e300",
+        "0x4e30a"
+      ]
+    },
+    {
+      "space": "register",
+      "size": 10,
+      "extent": [
+        "0x1160",
+        "0x116a"
+      ],
+      "register": "ST6"
+    },
+    {
+      "space": "register",
+      "size": 10,
+      "extent": [
+        "0x1150",
+        "0x115a"
+      ],
+      "register": "ST5"
+    },
+    {
+      "space": "register",
+      "size": 10,
+      "extent": [
+        "0x1140",
+        "0x114a"
+      ],
+      "register": "ST4"
+    },
+    {
+      "space": "register",
+      "size": 10,
+      "extent": [
+        "0x1130",
+        "0x113a"
+      ],
+      "register": "ST3"
+    },
+    {
+      "space": "register",
+      "size": 10,
+      "extent": [
+        "0x1120",
+        "0x112a"
+      ],
+      "register": "ST2"
+    },
+    {
+      "space": "register",
+      "size": 10,
+      "extent": [
+        "0x1110",
+        "0x111a"
+      ],
+      "register": "ST1"
+    },
+    {
+      "space": "register",
+      "size": 10,
+      "extent": [
+        "0x1100",
+        "0x110a"
+      ],
+      "register": "ST0"
+    },
+    {
+      "space": "unique",
+      "size": 4,
+      "extent": [
+        "0xa900",
+        "0xa904"
+      ]
+    },
+    {
+      "space": "register",
+      "size": 4,
+      "extent": [
+        "0x4",
+        "0x8"
+      ],
+      "register": "ECX"
+    },
+    {
+      "space": "const",
+      "size": 4,
+      "unsigned_value": "0x6027a7"
+    },
+    {
+      "space": "unique",
+      "size": 10,
+      "extent": [
+        "0xb1500",
+        "0xb150a"
+      ]
+    },
+    {
+      "space": "const",
+      "size": 4,
+      "unsigned_value": "0x8"
+    },
+    {
+      "space": "const",
+      "size": 4,
+      "unsigned_value": "0x6027aa"
+    },
+    {
+      "space": "const",
+      "size": 4,
+      "unsigned_value": "0x6027ad"
+    },
+    {
+      "space": "const",
+      "size": 4,
+      "unsigned_value": "0x6027b0"
+    },
+    {
+      "space": "const",
+      "size": 4,
+      "unsigned_value": "0x6027b2"
+    },
+    {
+      "space": "const",
+      "size": 4,
+      "unsigned_value": "0x6027b5"
+    },
+    {
+      "space": "const",
+      "size": 4,
+      "unsigned_value": "0x6027b8"
+    },
+    {
+      "space": "const",
+      "size": 4,
+      "unsigned_value": "0x6027ba"
+    },
+    {
+      "space": "const",
+      "size": 4,
+      "unsigned_value": "0x6027bc"
+    },
+    {
+      "space": "const",
+      "size": 4,
+      "unsigned_value": "0x6027be"
+    },
+    {
+      "space": "const",
+      "size": 8,
+      "unsigned_value": "0x1a1"
+    },
+    {
+      "space": "register",
+      "size": 4,
+      "extent": [
+        "0x284",
+        "0x288"
+      ],
+      "register": "EIP"
+    },
+    {
+      "space": "unique",
+      "size": 4,
+      "extent": [
+        "0x41500",
+        "0x41504"
+      ]
+    },
+    {
+      "space": "register",
+      "size": 4,
+      "extent": [
+        "0x18",
+        "0x1c"
+      ],
+      "register": "ESI"
+    },
+    {
+      "space": "const",
+      "size": 4,
+      "unsigned_value": "0x6634de"
+    },
+    {
+      "space": "ram",
+      "size": 4,
+      "extent": [
+        "0x6027a0",
+        "0x6027a4"
+      ]
+    },
+    {
+      "space": "const",
+      "size": 4,
+      "unsigned_value": "0x6634e0"
+    },
+    {
+      "space": "const",
+      "size": 4,
+      "unsigned_value": "0x6634e3"
+    },
+    {
+      "space": "const",
+      "size": 4,
+      "unsigned_value": "0x6634e6"
+    },
+    {
+      "space": "const",
+      "size": 4,
+      "unsigned_value": "0x0"
+    },
+    {
+      "space": "unique",
+      "size": 4,
+      "extent": [
+        "0x84300",
+        "0x84304"
+      ]
+    },
+    {
+      "space": "register",
+      "size": 4,
+      "extent": [
+        "0x1c",
+        "0x20"
+      ],
+      "register": "EDI"
+    },
+    {
+      "space": "const",
+      "size": 4,
+      "unsigned_value": "0x10"
+    },
+    {
+      "space": "register",
+      "size": 1,
+      "extent": [
+        "0x200",
+        "0x201"
+      ],
+      "register": "CF"
+    },
+    {
+      "space": "register",
+      "size": 1,
+      "extent": [
+        "0x20b",
+        "0x20c"
+      ],
+      "register": "OF"
+    },
+    {
+      "space": "register",
+      "size": 1,
+      "extent": [
+        "0x207",
+        "0x208"
+      ],
+      "register": "SF"
+    },
+    {
+      "space": "register",
+      "size": 1,
+      "extent": [
+        "0x206",
+        "0x207"
+      ],
+      "register": "ZF"
+    },
+    {
+      "space": "const",
+      "size": 4,
+      "unsigned_value": "0xff"
+    },
+    {
+      "space": "unique",
+      "size": 4,
+      "extent": [
+        "0x49800",
+        "0x49804"
+      ]
+    },
+    {
+      "space": "unique",
+      "size": 1,
+      "extent": [
+        "0x49900",
+        "0x49901"
+      ]
+    },
+    {
+      "space": "const",
+      "size": 1,
+      "unsigned_value": "0x1"
+    },
+    {
+      "space": "unique",
+      "size": 1,
+      "extent": [
+        "0x49a00",
+        "0x49a01"
+      ]
+    },
+    {
+      "space": "const",
+      "size": 1,
+      "unsigned_value": "0x0"
+    },
+    {
+      "space": "register",
+      "size": 1,
+      "extent": [
+        "0x202",
+        "0x203"
+      ],
+      "register": "PF"
+    }
+  ],
+  "units": [
+    {
+      "function_va": "0x6027a0",
+      "va": [
+        "0x6027a0",
+        "0x6027c3"
+      ],
+      "file_range": [
+        "0x2027a0",
+        "0x2027c3"
+      ],
+      "sha256": "1b8976a3094256813fb8510c91d651e4eef5ca93bc095c4e4210271b1dac3d1a",
+      "instructions": [
+        {
+          "va": [
+            "0x6027a0",
+            "0x6027a4"
+          ],
+          "file_offset": "0x2027a0",
+          "mnemonic": "mov",
+          "operands": "eax, dword ptr [esp + 4]",
+          "sha256": "ab6146f1fb8c4ab2e4f26067d3eb71395dbe376365faf10f2377f74e9282b414",
+          "ordered_ir_memory_control": [
+            [
+              "read",
+              4,
+              [
+                "INT_ADD",
+                "ESP",
+                4
+              ]
+            ]
+          ],
+          "ir_register_writes": [
+            "EAX"
+          ],
+          "ir_register_reads_before_definition": [
+            "ESP"
+          ],
+          "decoded_gpr_read": [
+            "ESP"
+          ],
+          "decoded_gpr_write": [
+            "EAX"
+          ],
+          "ir_read_ids": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "ir_write_ids": [
+            2,
+            4,
+            5
+          ],
+          "ir_ops": [
+            [
+              "INT_ADD",
+              [
+                0,
+                1
+              ],
+              2
+            ],
+            [
+              "LOAD",
+              [
+                3,
+                2
+              ],
+              4
+            ],
+            [
+              "COPY",
+              [
+                4
+              ],
+              5
+            ]
+          ],
+          "normal_esp_delta_instruction_only": 0,
+          "normal_x87_depth_delta_instruction_only": 0
+        },
+        {
+          "va": [
+            "0x6027a4",
+            "0x6027a7"
+          ],
+          "file_offset": "0x2027a4",
+          "mnemonic": "fld",
+          "operands": "dword ptr [eax + 0xc]",
+          "sha256": "52196432f8880c62bb4cac680678ccb2ae5899ebeb1fa0598f40b911449317a4",
+          "ordered_ir_memory_control": [
+            [
+              "read",
+              4,
+              [
+                "INT_ADD",
+                "EAX",
+                12
+              ]
+            ]
+          ],
+          "ir_register_writes": [
+            "FPUInstructionPointer",
+            "ST0",
+            "ST1",
+            "ST2",
+            "ST3",
+            "ST4",
+            "ST5",
+            "ST6",
+            "ST7"
+          ],
+          "ir_register_reads_before_definition": [
+            "EAX",
+            "ST0",
+            "ST1",
+            "ST2",
+            "ST3",
+            "ST4",
+            "ST5",
+            "ST6",
+            "ST7"
+          ],
+          "decoded_gpr_read": [
+            "EAX"
+          ],
+          "decoded_gpr_write": [],
+          "ir_read_ids": [
+            3,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "ir_write_ids": [
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "ir_ops": [
+            [
+              "INT_ADD",
+              [
+                5,
+                6
+              ],
+              7
+            ],
+            [
+              "COPY",
+              [
+                8
+              ],
+              9
+            ],
+            [
+              "COPY",
+              [
+                10
+              ],
+              11
+            ],
+            [
+              "COPY",
+              [
+                12
+              ],
+              10
+            ],
+            [
+              "COPY",
+              [
+                13
+              ],
+              12
+            ],
+            [
+              "COPY",
+              [
+                14
+              ],
+              13
+            ],
+            [
+              "COPY",
+              [
+                15
+              ],
+              14
+            ],
+            [
+              "COPY",
+              [
+                16
+              ],
+              15
+            ],
+            [
+              "COPY",
+              [
+                17
+              ],
+              16
+            ],
+            [
+              "COPY",
+              [
+                18
+              ],
+              17
+            ],
+            [
+              "COPY",
+              [
+                11
+              ],
+              18
+            ],
+            [
+              "LOAD",
+              [
+                3,
+                7
+              ],
+              19
+            ],
+            [
+              "FLOAT2FLOAT",
+              [
+                19
+              ],
+              18
+            ]
+          ],
+          "normal_esp_delta_instruction_only": 0,
+          "normal_x87_depth_delta_instruction_only": 1,
+          "fp_gaps": [
+            "status_and_exceptions",
+            "tags_and_top",
+            "environment_beyond_fip"
+          ]
+        },
+        {
+          "va": [
+            "0x6027a7",
+            "0x6027aa"
+          ],
+          "file_offset": "0x2027a7",
+          "mnemonic": "fmul",
+          "operands": "dword ptr [ecx + 0xc]",
+          "sha256": "7c3ea397cddf1f44d36ba3e7365daf71d69292f200fe2b264b9defaf5c6d570e",
+          "ordered_ir_memory_control": [
+            [
+              "read",
+              4,
+              [
+                "INT_ADD",
+                "ECX",
+                12
+              ]
+            ]
+          ],
+          "ir_register_writes": [
+            "FPUInstructionPointer",
+            "ST0"
+          ],
+          "ir_register_reads_before_definition": [
+            "ECX",
+            "ST0"
+          ],
+          "decoded_gpr_read": [
+            "ECX"
+          ],
+          "decoded_gpr_write": [],
+          "ir_read_ids": [
+            3,
+            6,
+            7,
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "ir_write_ids": [
+            7,
+            9,
+            18,
+            19,
+            22
+          ],
+          "ir_ops": [
+            [
+              "INT_ADD",
+              [
+                20,
+                6
+              ],
+              7
+            ],
+            [
+              "COPY",
+              [
+                21
+              ],
+              9
+            ],
+            [
+              "LOAD",
+              [
+                3,
+                7
+              ],
+              19
+            ],
+            [
+              "FLOAT2FLOAT",
+              [
+                19
+              ],
+              22
+            ],
+            [
+              "FLOAT_MULT",
+              [
+                18,
+                22
+              ],
+              18
+            ]
+          ],
+          "normal_esp_delta_instruction_only": 0,
+          "normal_x87_depth_delta_instruction_only": 0,
+          "fp_gaps": [
+            "status_and_exceptions",
+            "tags_and_top",
+            "environment_beyond_fip",
+            "rounding_control",
+            "precision_control"
+          ]
+        },
+        {
+          "va": [
+            "0x6027aa",
+            "0x6027ad"
+          ],
+          "file_offset": "0x2027aa",
+          "mnemonic": "fld",
+          "operands": "dword ptr [eax + 8]",
+          "sha256": "1a5d1fd4ecf2ae9b014b3df28fe4b1e8cc8bab5ba8e4c258d4d99d2765c4bca3",
+          "ordered_ir_memory_control": [
+            [
+              "read",
+              4,
+              [
+                "INT_ADD",
+                "EAX",
+                8
+              ]
+            ]
+          ],
+          "ir_register_writes": [
+            "FPUInstructionPointer",
+            "ST0",
+            "ST1",
+            "ST2",
+            "ST3",
+            "ST4",
+            "ST5",
+            "ST6",
+            "ST7"
+          ],
+          "ir_register_reads_before_definition": [
+            "EAX",
+            "ST0",
+            "ST1",
+            "ST2",
+            "ST3",
+            "ST4",
+            "ST5",
+            "ST6",
+            "ST7"
+          ],
+          "decoded_gpr_read": [
+            "EAX"
+          ],
+          "decoded_gpr_write": [],
+          "ir_read_ids": [
+            3,
+            5,
+            7,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            23,
+            24
+          ],
+          "ir_write_ids": [
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "ir_ops": [
+            [
+              "INT_ADD",
+              [
+                5,
+                23
+              ],
+              7
+            ],
+            [
+              "COPY",
+              [
+                24
+              ],
+              9
+            ],
+            [
+              "COPY",
+              [
+                10
+              ],
+              11
+            ],
+            [
+              "COPY",
+              [
+                12
+              ],
+              10
+            ],
+            [
+              "COPY",
+              [
+                13
+              ],
+              12
+            ],
+            [
+              "COPY",
+              [
+                14
+              ],
+              13
+            ],
+            [
+              "COPY",
+              [
+                15
+              ],
+              14
+            ],
+            [
+              "COPY",
+              [
+                16
+              ],
+              15
+            ],
+            [
+              "COPY",
+              [
+                17
+              ],
+              16
+            ],
+            [
+              "COPY",
+              [
+                18
+              ],
+              17
+            ],
+            [
+              "COPY",
+              [
+                11
+              ],
+              18
+            ],
+            [
+              "LOAD",
+              [
+                3,
+                7
+              ],
+              19
+            ],
+            [
+              "FLOAT2FLOAT",
+              [
+                19
+              ],
+              18
+            ]
+          ],
+          "normal_esp_delta_instruction_only": 0,
+          "normal_x87_depth_delta_instruction_only": 1,
+          "fp_gaps": [
+            "status_and_exceptions",
+            "tags_and_top",
+            "environment_beyond_fip"
+          ]
+        },
+        {
+          "va": [
+            "0x6027ad",
+            "0x6027b0"
+          ],
+          "file_offset": "0x2027ad",
+          "mnemonic": "fmul",
+          "operands": "dword ptr [ecx + 8]",
+          "sha256": "3f643a7dc5dbaa6382b617506981d20b7c317075c5c931f0ccc33f2f6a4b8cdc",
+          "ordered_ir_memory_control": [
+            [
+              "read",
+              4,
+              [
+                "INT_ADD",
+                "ECX",
+                8
+              ]
+            ]
+          ],
+          "ir_register_writes": [
+            "FPUInstructionPointer",
+            "ST0"
+          ],
+          "ir_register_reads_before_definition": [
+            "ECX",
+            "ST0"
+          ],
+          "decoded_gpr_read": [
+            "ECX"
+          ],
+          "decoded_gpr_write": [],
+          "ir_read_ids": [
+            3,
+            7,
+            18,
+            19,
+            20,
+            22,
+            23,
+            25
+          ],
+          "ir_write_ids": [
+            7,
+            9,
+            18,
+            19,
+            22
+          ],
+          "ir_ops": [
+            [
+              "INT_ADD",
+              [
+                20,
+                23
+              ],
+              7
+            ],
+            [
+              "COPY",
+              [
+                25
+              ],
+              9
+            ],
+            [
+              "LOAD",
+              [
+                3,
+                7
+              ],
+              19
+            ],
+            [
+              "FLOAT2FLOAT",
+              [
+                19
+              ],
+              22
+            ],
+            [
+              "FLOAT_MULT",
+              [
+                18,
+                22
+              ],
+              18
+            ]
+          ],
+          "normal_esp_delta_instruction_only": 0,
+          "normal_x87_depth_delta_instruction_only": 0,
+          "fp_gaps": [
+            "status_and_exceptions",
+            "tags_and_top",
+            "environment_beyond_fip",
+            "rounding_control",
+            "precision_control"
+          ]
+        },
+        {
+          "va": [
+            "0x6027b0",
+            "0x6027b2"
+          ],
+          "file_offset": "0x2027b0",
+          "mnemonic": "faddp",
+          "operands": "st(1)",
+          "sha256": "dbb8b1d8ac9e70730ffefb515704781c137ccc91ebec31f1941deb123de2081d",
+          "ordered_ir_memory_control": [],
+          "ir_register_writes": [
+            "FPUInstructionPointer",
+            "ST0",
+            "ST1",
+            "ST2",
+            "ST3",
+            "ST4",
+            "ST5",
+            "ST6"
+          ],
+          "ir_register_reads_before_definition": [
+            "ST0",
+            "ST1",
+            "ST2",
+            "ST3",
+            "ST4",
+            "ST5",
+            "ST6",
+            "ST7"
+          ],
+          "decoded_gpr_read": [],
+          "decoded_gpr_write": [],
+          "ir_read_ids": [
+            10,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            26
+          ],
+          "ir_write_ids": [
+            9,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "ir_ops": [
+            [
+              "COPY",
+              [
+                26
+              ],
+              9
+            ],
+            [
+              "FLOAT_ADD",
+              [
+                18,
+                17
+              ],
+              17
+            ],
+            [
+              "COPY",
+              [
+                17
+              ],
+              18
+            ],
+            [
+              "COPY",
+              [
+                16
+              ],
+              17
+            ],
+            [
+              "COPY",
+              [
+                15
+              ],
+              16
+            ],
+            [
+              "COPY",
+              [
+                14
+              ],
+              15
+            ],
+            [
+              "COPY",
+              [
+                13
+              ],
+              14
+            ],
+            [
+              "COPY",
+              [
+                12
+              ],
+              13
+            ],
+            [
+              "COPY",
+              [
+                10
+              ],
+              12
+            ]
+          ],
+          "normal_esp_delta_instruction_only": 0,
+          "normal_x87_depth_delta_instruction_only": -1,
+          "fp_gaps": [
+            "status_and_exceptions",
+            "tags_and_top",
+            "environment_beyond_fip",
+            "rounding_control",
+            "precision_control"
+          ]
+        },
+        {
+          "va": [
+            "0x6027b2",
+            "0x6027b5"
+          ],
+          "file_offset": "0x2027b2",
+          "mnemonic": "fld",
+          "operands": "dword ptr [eax + 4]",
+          "sha256": "50b29ff0f0708f88b01046c86659fd8b1e67840b7ebf11df6b826bab23dc2090",
+          "ordered_ir_memory_control": [
+            [
+              "read",
+              4,
+              [
+                "INT_ADD",
+                "EAX",
+                4
+              ]
+            ]
+          ],
+          "ir_register_writes": [
+            "FPUInstructionPointer",
+            "ST0",
+            "ST1",
+            "ST2",
+            "ST3",
+            "ST4",
+            "ST5",
+            "ST6",
+            "ST7"
+          ],
+          "ir_register_reads_before_definition": [
+            "EAX",
+            "ST0",
+            "ST1",
+            "ST2",
+            "ST3",
+            "ST4",
+            "ST5",
+            "ST6",
+            "ST7"
+          ],
+          "decoded_gpr_read": [
+            "EAX"
+          ],
+          "decoded_gpr_write": [],
+          "ir_read_ids": [
+            0,
+            3,
+            5,
+            7,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            27
+          ],
+          "ir_write_ids": [
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "ir_ops": [
+            [
+              "INT_ADD",
+              [
+                5,
+                0
+              ],
+              7
+            ],
+            [
+              "COPY",
+              [
+                27
+              ],
+              9
+            ],
+            [
+              "COPY",
+              [
+                10
+              ],
+              11
+            ],
+            [
+              "COPY",
+              [
+                12
+              ],
+              10
+            ],
+            [
+              "COPY",
+              [
+                13
+              ],
+              12
+            ],
+            [
+              "COPY",
+              [
+                14
+              ],
+              13
+            ],
+            [
+              "COPY",
+              [
+                15
+              ],
+              14
+            ],
+            [
+              "COPY",
+              [
+                16
+              ],
+              15
+            ],
+            [
+              "COPY",
+              [
+                17
+              ],
+              16
+            ],
+            [
+              "COPY",
+              [
+                18
+              ],
+              17
+            ],
+            [
+              "COPY",
+              [
+                11
+              ],
+              18
+            ],
+            [
+              "LOAD",
+              [
+                3,
+                7
+              ],
+              19
+            ],
+            [
+              "FLOAT2FLOAT",
+              [
+                19
+              ],
+              18
+            ]
+          ],
+          "normal_esp_delta_instruction_only": 0,
+          "normal_x87_depth_delta_instruction_only": 1,
+          "fp_gaps": [
+            "status_and_exceptions",
+            "tags_and_top",
+            "environment_beyond_fip"
+          ]
+        },
+        {
+          "va": [
+            "0x6027b5",
+            "0x6027b8"
+          ],
+          "file_offset": "0x2027b5",
+          "mnemonic": "fmul",
+          "operands": "dword ptr [ecx + 4]",
+          "sha256": "f7cb64fa7249096069738a53f4de41159b6f37f734a8a95cf3ccb56478b89728",
+          "ordered_ir_memory_control": [
+            [
+              "read",
+              4,
+              [
+                "INT_ADD",
+                "ECX",
+                4
+              ]
+            ]
+          ],
+          "ir_register_writes": [
+            "FPUInstructionPointer",
+            "ST0"
+          ],
+          "ir_register_reads_before_definition": [
+            "ECX",
+            "ST0"
+          ],
+          "decoded_gpr_read": [
+            "ECX"
+          ],
+          "decoded_gpr_write": [],
+          "ir_read_ids": [
+            0,
+            3,
+            7,
+            18,
+            19,
+            20,
+            22,
+            28
+          ],
+          "ir_write_ids": [
+            7,
+            9,
+            18,
+            19,
+            22
+          ],
+          "ir_ops": [
+            [
+              "INT_ADD",
+              [
+                20,
+                0
+              ],
+              7
+            ],
+            [
+              "COPY",
+              [
+                28
+              ],
+              9
+            ],
+            [
+              "LOAD",
+              [
+                3,
+                7
+              ],
+              19
+            ],
+            [
+              "FLOAT2FLOAT",
+              [
+                19
+              ],
+              22
+            ],
+            [
+              "FLOAT_MULT",
+              [
+                18,
+                22
+              ],
+              18
+            ]
+          ],
+          "normal_esp_delta_instruction_only": 0,
+          "normal_x87_depth_delta_instruction_only": 0,
+          "fp_gaps": [
+            "status_and_exceptions",
+            "tags_and_top",
+            "environment_beyond_fip",
+            "rounding_control",
+            "precision_control"
+          ]
+        },
+        {
+          "va": [
+            "0x6027b8",
+            "0x6027ba"
+          ],
+          "file_offset": "0x2027b8",
+          "mnemonic": "faddp",
+          "operands": "st(1)",
+          "sha256": "dbb8b1d8ac9e70730ffefb515704781c137ccc91ebec31f1941deb123de2081d",
+          "ordered_ir_memory_control": [],
+          "ir_register_writes": [
+            "FPUInstructionPointer",
+            "ST0",
+            "ST1",
+            "ST2",
+            "ST3",
+            "ST4",
+            "ST5",
+            "ST6"
+          ],
+          "ir_register_reads_before_definition": [
+            "ST0",
+            "ST1",
+            "ST2",
+            "ST3",
+            "ST4",
+            "ST5",
+            "ST6",
+            "ST7"
+          ],
+          "decoded_gpr_read": [],
+          "decoded_gpr_write": [],
+          "ir_read_ids": [
+            10,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            29
+          ],
+          "ir_write_ids": [
+            9,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "ir_ops": [
+            [
+              "COPY",
+              [
+                29
+              ],
+              9
+            ],
+            [
+              "FLOAT_ADD",
+              [
+                18,
+                17
+              ],
+              17
+            ],
+            [
+              "COPY",
+              [
+                17
+              ],
+              18
+            ],
+            [
+              "COPY",
+              [
+                16
+              ],
+              17
+            ],
+            [
+              "COPY",
+              [
+                15
+              ],
+              16
+            ],
+            [
+              "COPY",
+              [
+                14
+              ],
+              15
+            ],
+            [
+              "COPY",
+              [
+                13
+              ],
+              14
+            ],
+            [
+              "COPY",
+              [
+                12
+              ],
+              13
+            ],
+            [
+              "COPY",
+              [
+                10
+              ],
+              12
+            ]
+          ],
+          "normal_esp_delta_instruction_only": 0,
+          "normal_x87_depth_delta_instruction_only": -1,
+          "fp_gaps": [
+            "status_and_exceptions",
+            "tags_and_top",
+            "environment_beyond_fip",
+            "rounding_control",
+            "precision_control"
+          ]
+        },
+        {
+          "va": [
+            "0x6027ba",
+            "0x6027bc"
+          ],
+          "file_offset": "0x2027ba",
+          "mnemonic": "fld",
+          "operands": "dword ptr [eax]",
+          "sha256": "28426ff241652c8c0e9f9f2e7606e1b99c5714c87d6fdc0138412137e2f1be8c",
+          "ordered_ir_memory_control": [
+            [
+              "read",
+              4,
+              "EAX"
+            ]
+          ],
+          "ir_register_writes": [
+            "FPUInstructionPointer",
+            "ST0",
+            "ST1",
+            "ST2",
+            "ST3",
+            "ST4",
+            "ST5",
+            "ST6",
+            "ST7"
+          ],
+          "ir_register_reads_before_definition": [
+            "EAX",
+            "ST0",
+            "ST1",
+            "ST2",
+            "ST3",
+            "ST4",
+            "ST5",
+            "ST6",
+            "ST7"
+          ],
+          "decoded_gpr_read": [
+            "EAX"
+          ],
+          "decoded_gpr_write": [],
+          "ir_read_ids": [
+            3,
+            5,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            30
+          ],
+          "ir_write_ids": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "ir_ops": [
+            [
+              "COPY",
+              [
+                30
+              ],
+              9
+            ],
+            [
+              "COPY",
+              [
+                10
+              ],
+              11
+            ],
+            [
+              "COPY",
+              [
+                12
+              ],
+              10
+            ],
+            [
+              "COPY",
+              [
+                13
+              ],
+              12
+            ],
+            [
+              "COPY",
+              [
+                14
+              ],
+              13
+            ],
+            [
+              "COPY",
+              [
+                15
+              ],
+              14
+            ],
+            [
+              "COPY",
+              [
+                16
+              ],
+              15
+            ],
+            [
+              "COPY",
+              [
+                17
+              ],
+              16
+            ],
+            [
+              "COPY",
+              [
+                18
+              ],
+              17
+            ],
+            [
+              "COPY",
+              [
+                11
+              ],
+              18
+            ],
+            [
+              "LOAD",
+              [
+                3,
+                5
+              ],
+              19
+            ],
+            [
+              "FLOAT2FLOAT",
+              [
+                19
+              ],
+              18
+            ]
+          ],
+          "normal_esp_delta_instruction_only": 0,
+          "normal_x87_depth_delta_instruction_only": 1,
+          "fp_gaps": [
+            "status_and_exceptions",
+            "tags_and_top",
+            "environment_beyond_fip"
+          ]
+        },
+        {
+          "va": [
+            "0x6027bc",
+            "0x6027be"
+          ],
+          "file_offset": "0x2027bc",
+          "mnemonic": "fmul",
+          "operands": "dword ptr [ecx]",
+          "sha256": "392e3c99e7f4c4c235defe5946cf24417d8e9aefede07672c349aff240f465b1",
+          "ordered_ir_memory_control": [
+            [
+              "read",
+              4,
+              "ECX"
+            ]
+          ],
+          "ir_register_writes": [
+            "FPUInstructionPointer",
+            "ST0"
+          ],
+          "ir_register_reads_before_definition": [
+            "ECX",
+            "ST0"
+          ],
+          "decoded_gpr_read": [
+            "ECX"
+          ],
+          "decoded_gpr_write": [],
+          "ir_read_ids": [
+            3,
+            18,
+            19,
+            20,
+            22,
+            31
+          ],
+          "ir_write_ids": [
+            9,
+            18,
+            19,
+            22
+          ],
+          "ir_ops": [
+            [
+              "COPY",
+              [
+                31
+              ],
+              9
+            ],
+            [
+              "LOAD",
+              [
+                3,
+                20
+              ],
+              19
+            ],
+            [
+              "FLOAT2FLOAT",
+              [
+                19
+              ],
+              22
+            ],
+            [
+              "FLOAT_MULT",
+              [
+                18,
+                22
+              ],
+              18
+            ]
+          ],
+          "normal_esp_delta_instruction_only": 0,
+          "normal_x87_depth_delta_instruction_only": 0,
+          "fp_gaps": [
+            "status_and_exceptions",
+            "tags_and_top",
+            "environment_beyond_fip",
+            "rounding_control",
+            "precision_control"
+          ]
+        },
+        {
+          "va": [
+            "0x6027be",
+            "0x6027c0"
+          ],
+          "file_offset": "0x2027be",
+          "mnemonic": "faddp",
+          "operands": "st(1)",
+          "sha256": "dbb8b1d8ac9e70730ffefb515704781c137ccc91ebec31f1941deb123de2081d",
+          "ordered_ir_memory_control": [],
+          "ir_register_writes": [
+            "FPUInstructionPointer",
+            "ST0",
+            "ST1",
+            "ST2",
+            "ST3",
+            "ST4",
+            "ST5",
+            "ST6"
+          ],
+          "ir_register_reads_before_definition": [
+            "ST0",
+            "ST1",
+            "ST2",
+            "ST3",
+            "ST4",
+            "ST5",
+            "ST6",
+            "ST7"
+          ],
+          "decoded_gpr_read": [],
+          "decoded_gpr_write": [],
+          "ir_read_ids": [
+            10,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            32
+          ],
+          "ir_write_ids": [
+            9,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "ir_ops": [
+            [
+              "COPY",
+              [
+                32
+              ],
+              9
+            ],
+            [
+              "FLOAT_ADD",
+              [
+                18,
+                17
+              ],
+              17
+            ],
+            [
+              "COPY",
+              [
+                17
+              ],
+              18
+            ],
+            [
+              "COPY",
+              [
+                16
+              ],
+              17
+            ],
+            [
+              "COPY",
+              [
+                15
+              ],
+              16
+            ],
+            [
+              "COPY",
+              [
+                14
+              ],
+              15
+            ],
+            [
+              "COPY",
+              [
+                13
+              ],
+              14
+            ],
+            [
+              "COPY",
+              [
+                12
+              ],
+              13
+            ],
+            [
+              "COPY",
+              [
+                10
+              ],
+              12
+            ]
+          ],
+          "normal_esp_delta_instruction_only": 0,
+          "normal_x87_depth_delta_instruction_only": -1,
+          "fp_gaps": [
+            "status_and_exceptions",
+            "tags_and_top",
+            "environment_beyond_fip",
+            "rounding_control",
+            "precision_control"
+          ]
+        },
+        {
+          "va": [
+            "0x6027c0",
+            "0x6027c3"
+          ],
+          "file_offset": "0x2027c0",
+          "mnemonic": "ret",
+          "operands": "4",
+          "sha256": "e598d0c3ba86d917b177d7adde0556aa99bc355543c57aee0a3e50b684dd7e99",
+          "ordered_ir_memory_control": [
+            [
+              "read",
+              4,
+              "ESP"
+            ],
+            [
+              "RETURN",
+              [
+                "read",
+                4,
+                "ESP"
+              ]
+            ]
+          ],
+          "ir_register_writes": [
+            "EIP",
+            "ESP"
+          ],
+          "ir_register_reads_before_definition": [
+            "ESP"
+          ],
+          "decoded_gpr_read": [
+            "ESP"
+          ],
+          "decoded_gpr_write": [
+            "ESP"
+          ],
+          "ir_read_ids": [
+            0,
+            1,
+            33,
+            34
+          ],
+          "ir_write_ids": [
+            1,
+            34
+          ],
+          "ir_ops": [
+            [
+              "LOAD",
+              [
+                33,
+                1
+              ],
+              34
+            ],
+            [
+              "INT_ADD",
+              [
+                1,
+                0
+              ],
+              1
+            ],
+            [
+              "INT_ADD",
+              [
+                1,
+                0
+              ],
+              1
+            ],
+            [
+              "RETURN",
+              [
+                34
+              ],
+              null
+            ]
+          ],
+          "normal_esp_delta_instruction_only": 8,
+          "normal_x87_depth_delta_instruction_only": 0
+        }
+      ]
+    },
+    {
+      "function_va": "0x663370",
+      "va": [
+        "0x6634d2",
+        "0x6634f1"
+      ],
+      "file_range": [
+        "0x2634d2",
+        "0x2634f1"
+      ],
+      "sha256": "189eda8bf02754e2f1dbadbee4bc381838db3965ec20f546f7b4456c902bb7fa",
+      "instructions": [
+        {
+          "va": [
+            "0x6634d2",
+            "0x6634d6"
+          ],
+          "file_offset": "0x2634d2",
+          "mnemonic": "lea",
+          "operands": "ecx, [esp + 8]",
+          "sha256": "1d3666dd2abe0866331dea3468f7dc05b345e62306828b15c7627614d0dadcfc",
+          "ordered_ir_memory_control": [],
+          "ir_register_writes": [
+            "ECX"
+          ],
+          "ir_register_reads_before_definition": [
+            "ESP"
+          ],
+          "decoded_gpr_read": [
+            "ESP"
+          ],
+          "decoded_gpr_write": [
+            "ECX"
+          ],
+          "ir_read_ids": [
+            1,
+            2,
+            23
+          ],
+          "ir_write_ids": [
+            2,
+            20
+          ],
+          "ir_ops": [
+            [
+              "INT_ADD",
+              [
+                23,
+                1
+              ],
+              2
+            ],
+            [
+              "COPY",
+              [
+                2
+              ],
+              20
+            ]
+          ],
+          "normal_esp_delta_instruction_only": 0,
+          "normal_x87_depth_delta_instruction_only": 0
+        },
+        {
+          "va": [
+            "0x6634d6",
+            "0x6634d7"
+          ],
+          "file_offset": "0x2634d6",
+          "mnemonic": "push",
+          "operands": "ecx",
+          "sha256": "4ae81572f06e1b88fd5ced7a1a000945432e83e1551e6f721ee9c00b8cc33260",
+          "ordered_ir_memory_control": [
+            [
+              "write",
+              4,
+              [
+                "INT_SUB",
+                "ESP",
+                4
+              ],
+              "ECX"
+            ]
+          ],
+          "ir_register_writes": [
+            "ESP"
+          ],
+          "ir_register_reads_before_definition": [
+            "ECX",
+            "ESP"
+          ],
+          "decoded_gpr_read": [
+            "ECX",
+            "ESP"
+          ],
+          "decoded_gpr_write": [
+            "ESP"
+          ],
+          "ir_read_ids": [
+            0,
+            1,
+            20,
+            33,
+            35
+          ],
+          "ir_write_ids": [
+            1,
+            35
+          ],
+          "ir_ops": [
+            [
+              "COPY",
+              [
+                20
+              ],
+              35
+            ],
+            [
+              "INT_SUB",
+              [
+                1,
+                0
+              ],
+              1
+            ],
+            [
+              "STORE",
+              [
+                33,
+                1,
+                35
+              ],
+              null
+            ]
+          ],
+          "normal_esp_delta_instruction_only": -4,
+          "normal_x87_depth_delta_instruction_only": 0
+        },
+        {
+          "va": [
+            "0x6634d7",
+            "0x6634d9"
+          ],
+          "file_offset": "0x2634d7",
+          "mnemonic": "mov",
+          "operands": "ecx, esi",
+          "sha256": "516d98b8f7e112c7ab40cf0397e0c0231765f39a38298f43fccc3f60a7f096e1",
+          "ordered_ir_memory_control": [],
+          "ir_register_writes": [
+            "ECX"
+          ],
+          "ir_register_reads_before_definition": [
+            "ESI"
+          ],
+          "decoded_gpr_read": [
+            "ESI"
+          ],
+          "decoded_gpr_write": [
+            "ECX"
+          ],
+          "ir_read_ids": [
+            36
+          ],
+          "ir_write_ids": [
+            20
+          ],
+          "ir_ops": [
+            [
+              "COPY",
+              [
+                36
+              ],
+              20
+            ]
+          ],
+          "normal_esp_delta_instruction_only": 0,
+          "normal_x87_depth_delta_instruction_only": 0
+        },
+        {
+          "va": [
+            "0x6634d9",
+            "0x6634de"
+          ],
+          "file_offset": "0x2634d9",
+          "mnemonic": "call",
+          "operands": "0x6027a0",
+          "sha256": "e767e4f31b8eb9322ccda8f83e572589c30f19995f4b6a5e7f80eaaefff6d22c",
+          "ordered_ir_memory_control": [
+            [
+              "write",
+              4,
+              [
+                "INT_SUB",
+                "ESP",
+                4
+              ],
+              6698206
+            ],
+            [
+              "CALL",
+              [
+                "target",
+                6301600
+              ]
+            ]
+          ],
+          "ir_register_writes": [
+            "ESP"
+          ],
+          "ir_register_reads_before_definition": [
+            "ESP"
+          ],
+          "decoded_gpr_read": [
+            "ESP"
+          ],
+          "decoded_gpr_write": [
+            "ESP"
+          ],
+          "ir_read_ids": [
+            0,
+            1,
+            33,
+            37,
+            38
+          ],
+          "ir_write_ids": [
+            1
+          ],
+          "ir_ops": [
+            [
+              "INT_SUB",
+              [
+                1,
+                0
+              ],
+              1
+            ],
+            [
+              "STORE",
+              [
+                33,
+                1,
+                37
+              ],
+              null
+            ],
+            [
+              "CALL",
+              [
+                38
+              ],
+              null
+            ]
+          ],
+          "normal_esp_delta_instruction_only": -4,
+          "normal_x87_depth_delta_instruction_only": 0
+        },
+        {
+          "va": [
+            "0x6634de",
+            "0x6634e0"
+          ],
+          "file_offset": "0x2634de",
+          "mnemonic": "fst",
+          "operands": "dword ptr [esi]",
+          "sha256": "c87e45a823de46770c844ce5f589aa6f45c3fc58ceb9d6ffa7381c6c0bd5188d",
+          "ordered_ir_memory_control": [
+            [
+              "write",
+              4,
+              "ESI",
+              [
+                "FLOAT2FLOAT",
+                10,
+                4,
+                "ST0"
+              ]
+            ]
+          ],
+          "ir_register_writes": [
+            "FPUInstructionPointer"
+          ],
+          "ir_register_reads_before_definition": [
+            "ESI",
+            "ST0"
+          ],
+          "decoded_gpr_read": [
+            "ESI"
+          ],
+          "decoded_gpr_write": [],
+          "ir_read_ids": [
+            3,
+            18,
+            19,
+            36,
+            37
+          ],
+          "ir_write_ids": [
+            9,
+            19
+          ],
+          "ir_ops": [
+            [
+              "COPY",
+              [
+                37
+              ],
+              9
+            ],
+            [
+              "FLOAT2FLOAT",
+              [
+                18
+              ],
+              19
+            ],
+            [
+              "STORE",
+              [
+                3,
+                36,
+                19
+              ],
+              null
+            ]
+          ],
+          "normal_esp_delta_instruction_only": 0,
+          "normal_x87_depth_delta_instruction_only": 0,
+          "fp_gaps": [
+            "status_and_exceptions",
+            "tags_and_top",
+            "environment_beyond_fip",
+            "rounding_control"
+          ],
+          "capstone_mem_access_mask": 1,
+          "verified_modrm_reg": 2
+        },
+        {
+          "va": [
+            "0x6634e0",
+            "0x6634e3"
+          ],
+          "file_offset": "0x2634e0",
+          "mnemonic": "fst",
+          "operands": "dword ptr [esi + 4]",
+          "sha256": "33629530b865705af6acdc7cefef35154070ad2f03560415e55d6844dcb30e3b",
+          "ordered_ir_memory_control": [
+            [
+              "write",
+              4,
+              [
+                "INT_ADD",
+                "ESI",
+                4
+              ],
+              [
+                "FLOAT2FLOAT",
+                10,
+                4,
+                "ST0"
+              ]
+            ]
+          ],
+          "ir_register_writes": [
+            "FPUInstructionPointer"
+          ],
+          "ir_register_reads_before_definition": [
+            "ESI",
+            "ST0"
+          ],
+          "decoded_gpr_read": [
+            "ESI"
+          ],
+          "decoded_gpr_write": [],
+          "ir_read_ids": [
+            0,
+            3,
+            7,
+            18,
+            19,
+            36,
+            39
+          ],
+          "ir_write_ids": [
+            7,
+            9,
+            19
+          ],
+          "ir_ops": [
+            [
+              "INT_ADD",
+              [
+                36,
+                0
+              ],
+              7
+            ],
+            [
+              "COPY",
+              [
+                39
+              ],
+              9
+            ],
+            [
+              "FLOAT2FLOAT",
+              [
+                18
+              ],
+              19
+            ],
+            [
+              "STORE",
+              [
+                3,
+                7,
+                19
+              ],
+              null
+            ]
+          ],
+          "normal_esp_delta_instruction_only": 0,
+          "normal_x87_depth_delta_instruction_only": 0,
+          "fp_gaps": [
+            "status_and_exceptions",
+            "tags_and_top",
+            "environment_beyond_fip",
+            "rounding_control"
+          ],
+          "capstone_mem_access_mask": 1,
+          "verified_modrm_reg": 2
+        },
+        {
+          "va": [
+            "0x6634e3",
+            "0x6634e6"
+          ],
+          "file_offset": "0x2634e3",
+          "mnemonic": "fst",
+          "operands": "dword ptr [esi + 8]",
+          "sha256": "8a765df8ff840566cb67172235ebd03ae03f0a9551616393d47115b93ffeddeb",
+          "ordered_ir_memory_control": [
+            [
+              "write",
+              4,
+              [
+                "INT_ADD",
+                "ESI",
+                8
+              ],
+              [
+                "FLOAT2FLOAT",
+                10,
+                4,
+                "ST0"
+              ]
+            ]
+          ],
+          "ir_register_writes": [
+            "FPUInstructionPointer"
+          ],
+          "ir_register_reads_before_definition": [
+            "ESI",
+            "ST0"
+          ],
+          "decoded_gpr_read": [
+            "ESI"
+          ],
+          "decoded_gpr_write": [],
+          "ir_read_ids": [
+            3,
+            7,
+            18,
+            19,
+            23,
+            36,
+            40
+          ],
+          "ir_write_ids": [
+            7,
+            9,
+            19
+          ],
+          "ir_ops": [
+            [
+              "INT_ADD",
+              [
+                36,
+                23
+              ],
+              7
+            ],
+            [
+              "COPY",
+              [
+                40
+              ],
+              9
+            ],
+            [
+              "FLOAT2FLOAT",
+              [
+                18
+              ],
+              19
+            ],
+            [
+              "STORE",
+              [
+                3,
+                7,
+                19
+              ],
+              null
+            ]
+          ],
+          "normal_esp_delta_instruction_only": 0,
+          "normal_x87_depth_delta_instruction_only": 0,
+          "fp_gaps": [
+            "status_and_exceptions",
+            "tags_and_top",
+            "environment_beyond_fip",
+            "rounding_control"
+          ],
+          "capstone_mem_access_mask": 1,
+          "verified_modrm_reg": 2
+        },
+        {
+          "va": [
+            "0x6634e6",
+            "0x6634e9"
+          ],
+          "file_offset": "0x2634e6",
+          "mnemonic": "fstp",
+          "operands": "dword ptr [esi + 0xc]",
+          "sha256": "8c554150ca6ccdd9337ad6f5d123529d79d3a54d6dbd368c3f60bcdd070944af",
+          "ordered_ir_memory_control": [
+            [
+              "write",
+              4,
+              [
+                "INT_ADD",
+                "ESI",
+                12
+              ],
+              [
+                "FLOAT2FLOAT",
+                10,
+                4,
+                "ST0"
+              ]
+            ]
+          ],
+          "ir_register_writes": [
+            "FPUInstructionPointer",
+            "ST0",
+            "ST1",
+            "ST2",
+            "ST3",
+            "ST4",
+            "ST5",
+            "ST6"
+          ],
+          "ir_register_reads_before_definition": [
+            "ESI",
+            "ST0",
+            "ST1",
+            "ST2",
+            "ST3",
+            "ST4",
+            "ST5",
+            "ST6",
+            "ST7"
+          ],
+          "decoded_gpr_read": [
+            "ESI"
+          ],
+          "decoded_gpr_write": [],
+          "ir_read_ids": [
+            3,
+            6,
+            7,
+            10,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            36,
+            41
+          ],
+          "ir_write_ids": [
+            7,
+            9,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "ir_ops": [
+            [
+              "INT_ADD",
+              [
+                36,
+                6
+              ],
+              7
+            ],
+            [
+              "COPY",
+              [
+                41
+              ],
+              9
+            ],
+            [
+              "FLOAT2FLOAT",
+              [
+                18
+              ],
+              19
+            ],
+            [
+              "STORE",
+              [
+                3,
+                7,
+                19
+              ],
+              null
+            ],
+            [
+              "COPY",
+              [
+                17
+              ],
+              18
+            ],
+            [
+              "COPY",
+              [
+                16
+              ],
+              17
+            ],
+            [
+              "COPY",
+              [
+                15
+              ],
+              16
+            ],
+            [
+              "COPY",
+              [
+                14
+              ],
+              15
+            ],
+            [
+              "COPY",
+              [
+                13
+              ],
+              14
+            ],
+            [
+              "COPY",
+              [
+                12
+              ],
+              13
+            ],
+            [
+              "COPY",
+              [
+                10
+              ],
+              12
+            ]
+          ],
+          "normal_esp_delta_instruction_only": 0,
+          "normal_x87_depth_delta_instruction_only": -1,
+          "fp_gaps": [
+            "status_and_exceptions",
+            "tags_and_top",
+            "environment_beyond_fip",
+            "rounding_control"
+          ],
+          "capstone_mem_access_mask": 1,
+          "verified_modrm_reg": 3
+        },
+        {
+          "va": [
+            "0x6634e9",
+            "0x6634ea"
+          ],
+          "file_offset": "0x2634e9",
+          "mnemonic": "pop",
+          "operands": "esi",
+          "sha256": "74cd9ef9c7e15f57bdad73c511462ca65cb674c46c49639c60f1b44650fa1dcb",
+          "ordered_ir_memory_control": [
+            [
+              "read",
+              4,
+              "ESP"
+            ]
+          ],
+          "ir_register_writes": [
+            "ESI",
+            "ESP"
+          ],
+          "ir_register_reads_before_definition": [
+            "ESP"
+          ],
+          "decoded_gpr_read": [
+            "ESP"
+          ],
+          "decoded_gpr_write": [
+            "ESI",
+            "ESP"
+          ],
+          "ir_read_ids": [
+            0,
+            1,
+            33,
+            42,
+            43
+          ],
+          "ir_write_ids": [
+            1,
+            36,
+            43
+          ],
+          "ir_ops": [
+            [
+              "COPY",
+              [
+                42
+              ],
+              43
+            ],
+            [
+              "LOAD",
+              [
+                33,
+                1
+              ],
+              43
+            ],
+            [
+              "INT_ADD",
+              [
+                1,
+                0
+              ],
+              1
+            ],
+            [
+              "COPY",
+              [
+                43
+              ],
+              36
+            ]
+          ],
+          "normal_esp_delta_instruction_only": 4,
+          "normal_x87_depth_delta_instruction_only": 0
+        },
+        {
+          "va": [
+            "0x6634ea",
+            "0x6634eb"
+          ],
+          "file_offset": "0x2634ea",
+          "mnemonic": "pop",
+          "operands": "edi",
+          "sha256": "d2e2adf7177b7a8afddbc12d1634cf23ea1a71020f6a1308070a16400fb68fde",
+          "ordered_ir_memory_control": [
+            [
+              "read",
+              4,
+              "ESP"
+            ]
+          ],
+          "ir_register_writes": [
+            "EDI",
+            "ESP"
+          ],
+          "ir_register_reads_before_definition": [
+            "ESP"
+          ],
+          "decoded_gpr_read": [
+            "ESP"
+          ],
+          "decoded_gpr_write": [
+            "EDI",
+            "ESP"
+          ],
+          "ir_read_ids": [
+            0,
+            1,
+            33,
+            42,
+            43
+          ],
+          "ir_write_ids": [
+            1,
+            43,
+            44
+          ],
+          "ir_ops": [
+            [
+              "COPY",
+              [
+                42
+              ],
+              43
+            ],
+            [
+              "LOAD",
+              [
+                33,
+                1
+              ],
+              43
+            ],
+            [
+              "INT_ADD",
+              [
+                1,
+                0
+              ],
+              1
+            ],
+            [
+              "COPY",
+              [
+                43
+              ],
+              44
+            ]
+          ],
+          "normal_esp_delta_instruction_only": 4,
+          "normal_x87_depth_delta_instruction_only": 0
+        },
+        {
+          "va": [
+            "0x6634eb",
+            "0x6634ee"
+          ],
+          "file_offset": "0x2634eb",
+          "mnemonic": "add",
+          "operands": "esp, 0x10",
+          "sha256": "317fd76c8ea345536bc4a4698c724edca1ad80847e89a83578406c776bcbcc49",
+          "ordered_ir_memory_control": [],
+          "ir_register_writes": [
+            "CF",
+            "ESP",
+            "OF",
+            "PF",
+            "SF",
+            "ZF"
+          ],
+          "ir_register_reads_before_definition": [
+            "ESP"
+          ],
+          "decoded_gpr_read": [
+            "ESP"
+          ],
+          "decoded_gpr_write": [
+            "ESP"
+          ],
+          "ir_read_ids": [
+            1,
+            42,
+            45,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55
+          ],
+          "ir_write_ids": [
+            1,
+            46,
+            47,
+            48,
+            49,
+            51,
+            52,
+            54,
+            56
+          ],
+          "ir_ops": [
+            [
+              "INT_CARRY",
+              [
+                1,
+                45
+              ],
+              46
+            ],
+            [
+              "INT_SCARRY",
+              [
+                1,
+                45
+              ],
+              47
+            ],
+            [
+              "INT_ADD",
+              [
+                1,
+                45
+              ],
+              1
+            ],
+            [
+              "INT_SLESS",
+              [
+                1,
+                42
+              ],
+              48
+            ],
+            [
+              "INT_EQUAL",
+              [
+                1,
+                42
+              ],
+              49
+            ],
+            [
+              "INT_AND",
+              [
+                1,
+                50
+              ],
+              51
+            ],
+            [
+              "POPCOUNT",
+              [
+                51
+              ],
+              52
+            ],
+            [
+              "INT_AND",
+              [
+                52,
+                53
+              ],
+              54
+            ],
+            [
+              "INT_EQUAL",
+              [
+                54,
+                55
+              ],
+              56
+            ]
+          ],
+          "normal_esp_delta_instruction_only": 16,
+          "normal_x87_depth_delta_instruction_only": 0,
+          "defined_flag_writes_missing_from_ir": [
+            "AF"
+          ],
+          "architectural_AF_on_completion": 0
+        },
+        {
+          "va": [
+            "0x6634ee",
+            "0x6634f1"
+          ],
+          "file_offset": "0x2634ee",
+          "mnemonic": "ret",
+          "operands": "4",
+          "sha256": "e598d0c3ba86d917b177d7adde0556aa99bc355543c57aee0a3e50b684dd7e99",
+          "ordered_ir_memory_control": [
+            [
+              "read",
+              4,
+              "ESP"
+            ],
+            [
+              "RETURN",
+              [
+                "read",
+                4,
+                "ESP"
+              ]
+            ]
+          ],
+          "ir_register_writes": [
+            "EIP",
+            "ESP"
+          ],
+          "ir_register_reads_before_definition": [
+            "ESP"
+          ],
+          "decoded_gpr_read": [
+            "ESP"
+          ],
+          "decoded_gpr_write": [
+            "ESP"
+          ],
+          "ir_read_ids": [
+            0,
+            1,
+            33,
+            34
+          ],
+          "ir_write_ids": [
+            1,
+            34
+          ],
+          "ir_ops": [
+            [
+              "LOAD",
+              [
+                33,
+                1
+              ],
+              34
+            ],
+            [
+              "INT_ADD",
+              [
+                1,
+                0
+              ],
+              1
+            ],
+            [
+              "INT_ADD",
+              [
+                1,
+                0
+              ],
+              1
+            ],
+            [
+              "RETURN",
+              [
+                34
+              ],
+              null
+            ]
+          ],
+          "normal_esp_delta_instruction_only": 8,
+          "normal_x87_depth_delta_instruction_only": 0
+        }
+      ]
+    }
+  ],
+  "negative_controls": [
+    {
+      "control": "instruction_boundary",
+      "result": "REJECTED",
+      "reason": "0x6027a0: instruction extent/mnemonic"
+    },
+    {
+      "control": "wrong_byte_digest",
+      "result": "REJECTED",
+      "reason": "0x6027a4: instruction byte hash"
+    },
+    {
+      "control": "ST7_starts_in_padding",
+      "result": "REJECTED",
+      "reason": "0x6027a4: register varnode extent"
+    },
+    {
+      "control": "FLD_wrong_lane_same_width",
+      "result": "REJECTED",
+      "reason": "0x6027a4: ordered memory/control effects"
+    },
+    {
+      "control": "RET_drops_cleanup",
+      "result": "REJECTED",
+      "reason": "0x6027c0: register/stack use-def roots"
+    },
+    {
+      "control": "FSTP_loses_pop_preserves_store",
+      "result": "REJECTED",
+      "reason": "0x6634e6: register/stack use-def roots"
+    },
+    {
+      "control": "wrong_direct_callee",
+      "result": "REJECTED",
+      "reason": "0x6634d9: ordered memory/control effects"
+    },
+    {
+      "control": "extraneous_unused_GPR_input",
+      "result": "REJECTED",
+      "reason": "0x6027a0: decoded GPR read/write sets"
+    }
+  ],
+  "conventions": {
+    "extents": "half-open; register and unique offsets are not guest memory; unique defs are instruction-local",
+    "ir_ops": "[opcode, input varnode ids, output id or null]; const selector on LOAD/STORE identifies ram, not a read or data width",
+    "ram_target": "direct CALL code reference, not a read from the target dword",
+    "read_write_ids": "syntactic operand roles, not architectural live-ins or memory dirty sets",
+    "normal": "valid mapped flat memory, sufficient x87 stack capacity, normal completion only"
+  },
+  "abi": {
+    "leaf": {
+      "entry_arg_pointer": "[ESP+4] -> EAX",
+      "second_operand_pointer": "ECX",
+      "return": "logical ST0",
+      "return_target": "[entry ESP]",
+      "esp_delta": 8,
+      "depth_delta": 1,
+      "peak_extra_logical_slots": 2,
+      "prototype": "UNKNOWN: compatible with callee-clean thiscall-like use"
+    },
+    "interior_case": {
+      "base": "S = ESP at 0x6634d2; not a normal function entry",
+      "call": "ECX=ESI, pushed pointer S+8 at S-4, return 0x6634de at S-8; callee RET 4 restores S",
+      "writes": "m32 [ESI + 0,4,8,12] in that order; final store pops",
+      "outer_return": "ESI restored from [S], EDI from [S+4], EIP from [S+0x18], final ESP S+0x20",
+      "combined_depth_delta": 0,
+      "combined_esp_delta": 32
+    }
+  },
+  "open_obligations": [
+    "x87 precision, rounding, exceptions, TOP/tags, status, environment beyond explicit FIP",
+    "ADD ESP,0x10 must clear AF; the raw IR does not write it. Fetch/fall-through and CALL/RETURN need explicit control-flow treatment",
+    "segmentation, address mapping, invalid stack/memory and fault ordering; real live-in state and source prototype",
+    "generated code and numeric/native parity not validated"
+  ]
+}

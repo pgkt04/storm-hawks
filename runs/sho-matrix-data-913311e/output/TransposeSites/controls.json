@@ -1,0 +1,25 @@
+{
+  "additional_checks": [
+    "exact upper edge",
+    "self alias",
+    "partial kill/packed flags",
+    "ordered insertion"
+  ],
+  "rejections": [
+    "saved word",
+    "one byte beyond local",
+    "misaligned local",
+    "partial source",
+    "wrong identical location",
+    "heap substitution",
+    "wrong PC",
+    "selector width",
+    "width type",
+    "wrong pin",
+    "same import wrong PC",
+    "wrong resume",
+    "alias label",
+    "CRLF",
+    "replace unrelated service"
+  ]
+}

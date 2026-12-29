@@ -1,0 +1,59 @@
+--- a/tools/lift/guest_memory.hpp
++++ b/tools/lift/guest_memory.hpp
+@@ -84,4 +84,14 @@
+     }
+ 
++    // Trusted setup, once per snapshot. No Page objects are needed. Even a
++    // narrow window or an inaccessible reserve_page forbids claiming the band.
++    static constexpr u32 mutex_band_begin = 0xd4000000u, mutex_band_end = 0xd5000000u;
++    static_assert(mutex_band_begin % page_size == 0 && mutex_band_end % page_size == 0);
++    [[nodiscard]] bool reserve_mutex_band() noexcept {
++        if (mutex_band_ != MutexBand::vacant) return false;
++        mutex_band_ = MutexBand::reserved;
++        return true;
++    }
++
+     // Trusted setup only. Permanently hold one page with no accessible byte:
+     // every load and store is denied, and no later mapping can take its place.
+@@ -198,4 +208,9 @@
+     struct HeapBlock { u32 origin, bytes; HeapFamily family; }; // zero bytes: retired origin
+     static constexpr u32 heap_base = 0x20000000;
+     u32 heap_frontier_ = heap_base; // monotonically allocated VA, never reused
++    enum class MutexBand : u8 { vacant, mapped, reserved };
++    MutexBand mutex_band_{};
++    static constexpr bool in_mutex_band(std::uint64_t address) noexcept {
++        return mutex_band_begin <= address && address < mutex_band_end;
++    }
+     std::vector<HeapBlock> heap_blocks_; // per-RAM, ordered by origin
+@@ -252,5 +267,6 @@
+         heap_blocks_.swap(other.heap_blocks_);
+         pages_.swap(other.pages_);
++        std::swap(mutex_band_, other.mutex_band_);
+         fault_.swap(other.fault_);
+     }
+ 
+@@ -265,19 +281,22 @@
+                        u32 first, u32 limit) {
+         // Setup cannot replace a live allocation or resurrect a retired address.
+-        if (base >= heap_base && base < heap_frontier_)
++        const bool in_band = in_mutex_band(base);
++        if ((in_band && mutex_band_ == MutexBand::reserved) || (base >= heap_base && base < heap_frontier_))
+             return fail(alias, site, Access::map, base, initial.size(), base);
+         try {
+             if (!pages_.try_emplace(base / page_size, rights, initial, first, limit).second)
+                 return fail(alias, site, Access::map, base, initial.size(), base);
+         } catch (const std::bad_alloc&) {
+             return fail(no_memory, site, Access::map, base, initial.size(), base);
+         }
++        if (in_band) mutex_band_ = MutexBand::mapped;
+         return Status::ok;
+     }
+ 
+     Status locate(std::uint64_t address, Rights needed, Page*& result, std::size_t width) noexcept {
+         if (address > UINT32_MAX) return wrap;
+         const auto it = pages_.find(static_cast<u32>(address) / page_size);
+-        if (it == pages_.end()) return unmapped;
++        if (it == pages_.end())
++            return mutex_band_ == MutexBand::reserved && in_mutex_band(address) ? denied : unmapped;
+         const auto rights = it->second.rights;
+         if (rights != needed && rights != Rights::read_write) return denied;

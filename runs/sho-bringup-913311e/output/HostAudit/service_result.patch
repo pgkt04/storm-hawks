@@ -1,0 +1,53 @@
+--- a/tools/lift/whole/service.cpp
++++ b/tools/lift/whole/service.cpp
+@@ -7,23 +7,24 @@
+ struct Signature {
+     u32 arguments;
+     bool cdecl;
++    bool returns;
+ };
+ 
+-Signature signature(Service service) {
++Signature signature(u32 pc, Service service) {
+     switch (service) {
+     case Service::command_line:
+     case Service::tick_count:
+     case Service::process_id:
+-    case Service::thread_id: return {0, false};
++    case Service::thread_id: return {0, false, true};
+     case Service::system_filetime:
++    case Service::startup_info: return {1, false, false};
+     case Service::performance_counter:
+-    case Service::performance_frequency:
+-    case Service::startup_info: return {1, false};
+-    case Service::interlocked_compare_exchange: return {3, false};
+-    case Service::interlocked_exchange: return {2, false};
+-    case Service::string_token: return {2, true};
+-    case Service::memory_move: return {3, true};
+-    default: throw Blocked{0, "service", "not a declared direct import"};
++    case Service::performance_frequency: return {1, false, true};
++    case Service::interlocked_compare_exchange: return {3, false, true};
++    case Service::interlocked_exchange: return {2, false, true};
++    case Service::string_token: return {2, true, true};
++    case Service::memory_move: return {3, true, true};
++    default: throw Blocked{pc, "service", "not a declared direct import"};
+     }
+ }
+ }
+@@ -32,7 +33,7 @@
+     constexpr u8 length = 6;
+     const Site site{pc, length, Site::whole_instruction};
+     Step step(m, pc, length);
+-    const auto abi = signature(service);
++    const auto abi = signature(pc, service);
+     const auto pointer = u32(step.reg(esp, 4));
+     const u32 bytes = abi.arguments * 4;
+     if (!m.policy.fits_service(pointer, bytes))
+@@ -60,6 +61,7 @@
+         m.environment.input = sample_input();
+         clock_service(frame, service);
+     }
++    if (frame.has_result() != abi.returns) frame.reject("result does not match the service signature");
+     if (!abi.cdecl) step.put(esp, 4, pointer + bytes);
+     if (frame.has_result()) step.put(0, 4, frame.result());
+     for (const unsigned off : {512u, 514u, 516u, 518u, 519u, 523u}) step.invalidate(off);

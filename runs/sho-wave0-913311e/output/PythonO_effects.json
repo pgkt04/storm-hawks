@@ -1,0 +1,3968 @@
+{
+ "revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+ "bigworld": {
+  "sites": 342,
+  "unique_names": 46,
+  "modules": 51,
+  "counts": {
+   "AvatarDropFilter": 1,
+   "AvatarFilter": 3,
+   "CursorCamera": 4,
+   "DumbFilter": 4,
+   "Entity": 16,
+   "FlexiCam": 1,
+   "FootTrigger": 3,
+   "FreeCamera": 1,
+   "FullScreenApsectRatio": 1,
+   "LatencyInfo": 1,
+   "Model": 14,
+   "PlayerAvatarFilter": 3,
+   "Servo": 1,
+   "addPot": 4,
+   "addShadowEntity": 1,
+   "addSpaceGeometryMapping": 4,
+   "callback": 43,
+   "camera": 9,
+   "cancelCallback": 6,
+   "changeVideoMode": 4,
+   "connect": 1,
+   "controlEntity": 3,
+   "createEntity": 7,
+   "createSpace": 4,
+   "dcursor": 6,
+   "delPot": 4,
+   "delShadowEntity": 1,
+   "disconnect": 2,
+   "entities": 18,
+   "entity": 1,
+   "isVideoWindowed": 1,
+   "keyToString": 5,
+   "listVideoModes": 1,
+   "playSound": 3,
+   "player": 119,
+   "projection": 5,
+   "quit": 4,
+   "resizeWindow": 4,
+   "screenSize": 7,
+   "serverTime": 1,
+   "setCursor": 3,
+   "setGraphicsSetting": 1,
+   "setMasterVolume": 2,
+   "spaceLoadStatus": 1,
+   "target": 6,
+   "time": 8
+  }
+ },
+ "sinks": [
+  {
+   "module": "entities/client/AccountRequester",
+   "scope": "AccountRequester.succeedCreate",
+   "line": 22,
+   "offset": 47,
+   "ref": ".openSection"
+  },
+  {
+   "module": "entities/client/AccountRequester",
+   "scope": "AccountRequester.succeedCreate",
+   "line": 26,
+   "offset": 114,
+   "ref": ".save"
+  },
+  {
+   "module": "entities/client/Avatar",
+   "scope": "Avatar.enterWorld",
+   "line": 37,
+   "offset": 196,
+   "ref": "open"
+  },
+  {
+   "module": "entities/client/Avatar",
+   "scope": "Avatar.enterWorld",
+   "line": 44,
+   "offset": 267,
+   "ref": "eval"
+  },
+  {
+   "module": "entities/client/Avatar",
+   "scope": "Avatar.transform.finishTransform",
+   "line": 314,
+   "offset": 9,
+   "ref": "__import__"
+  },
+  {
+   "module": "entities/client/Avatar",
+   "scope": "Avatar.unlock",
+   "line": 343,
+   "offset": 108,
+   "ref": "__import__"
+  },
+  {
+   "module": "entities/client/Avatar",
+   "scope": "PlayerAvatar.enterWorld",
+   "line": 386,
+   "offset": 121,
+   "ref": "__import__"
+  },
+  {
+   "module": "entities/client/Avatar",
+   "scope": "PlayerAvatar.updateAOIStatus",
+   "line": 425,
+   "offset": 49,
+   "ref": ".remove"
+  },
+  {
+   "module": "entities/client/BWPersonality",
+   "scope": "<module>",
+   "line": 18,
+   "offset": 142,
+   "ref": "open"
+  },
+  {
+   "module": "entities/client/BWPersonality",
+   "scope": "<module>",
+   "line": 23,
+   "offset": 178,
+   "ref": "__import__"
+  },
+  {
+   "module": "entities/client/BWPersonality",
+   "scope": "init",
+   "line": 55,
+   "offset": 52,
+   "ref": ".openSection"
+  },
+  {
+   "module": "entities/client/BWPersonality",
+   "scope": "init",
+   "line": 61,
+   "offset": 102,
+   "ref": ".copyfile"
+  },
+  {
+   "module": "entities/client/BWPersonality",
+   "scope": "init",
+   "line": 68,
+   "offset": 162,
+   "ref": "file"
+  },
+  {
+   "module": "entities/client/BWPersonality",
+   "scope": "init",
+   "line": 76,
+   "offset": 281,
+   "ref": "eval"
+  },
+  {
+   "module": "entities/client/BWPersonality",
+   "scope": "enterGame",
+   "line": 136,
+   "offset": 24,
+   "ref": ".openSection"
+  },
+  {
+   "module": "entities/client/BWPersonality",
+   "scope": "fini",
+   "line": 164,
+   "offset": 88,
+   "ref": ".disconnect"
+  },
+  {
+   "module": "entities/client/BWPersonality",
+   "scope": "save_character_data",
+   "line": 303,
+   "offset": 12,
+   "ref": "open"
+  },
+  {
+   "module": "entities/client/BWPersonality",
+   "scope": "save_character_data",
+   "line": 308,
+   "offset": 78,
+   "ref": "eval"
+  },
+  {
+   "module": "entities/client/BWPersonality",
+   "scope": "save_character_data",
+   "line": 358,
+   "offset": 561,
+   "ref": "open"
+  },
+  {
+   "module": "entities/client/Bitcasters/CharCreationColours",
+   "scope": "hex.<genexpr>",
+   "line": 8,
+   "offset": 12,
+   "ref": "eval"
+  },
+  {
+   "module": "entities/client/Bitcasters/CharacterModel",
+   "scope": "CharacterModel.__init__",
+   "line": 120,
+   "offset": 27,
+   "ref": "eval"
+  },
+  {
+   "module": "entities/client/Bitcasters/CharacterModel",
+   "scope": "CharacterModel.__init__",
+   "line": 120,
+   "offset": 30,
+   "ref": "file"
+  },
+  {
+   "module": "entities/client/Bitcasters/Const",
+   "scope": "<module>",
+   "line": 12,
+   "offset": 39,
+   "ref": "file"
+  },
+  {
+   "module": "entities/client/Bitcasters/GUI/Clickable",
+   "scope": "Clickable.click",
+   "line": 86,
+   "offset": 63,
+   "ref": "__import__"
+  },
+  {
+   "module": "entities/client/Bitcasters/GUI/Component",
+   "scope": "loadSprites",
+   "line": 450,
+   "offset": 6,
+   "ref": "file"
+  },
+  {
+   "module": "entities/client/Bitcasters/GUI/Component",
+   "scope": "loadSprites",
+   "line": 452,
+   "offset": 30,
+   "ref": "eval"
+  },
+  {
+   "module": "entities/client/Bitcasters/GUI/Draggable",
+   "scope": "Draggable.doUpdates",
+   "line": 76,
+   "offset": 180,
+   "ref": "__import__"
+  },
+  {
+   "module": "entities/client/Bitcasters/GUI/Label",
+   "scope": "Label._setFields",
+   "line": 178,
+   "offset": 248,
+   "ref": ".remove"
+  },
+  {
+   "module": "entities/client/Bitcasters/OfflineSave",
+   "scope": "_safe_eval_line",
+   "line": 17,
+   "offset": 3,
+   "ref": "eval"
+  },
+  {
+   "module": "entities/client/Bitcasters/OfflineSave",
+   "scope": "load_all_records",
+   "line": 29,
+   "offset": 3,
+   "ref": "open"
+  },
+  {
+   "module": "entities/client/Bitcasters/OfflineSave",
+   "scope": "write_all_records",
+   "line": 47,
+   "offset": 3,
+   "ref": "open"
+  },
+  {
+   "module": "entities/client/Bitcasters/ParticleEffect",
+   "scope": "ParticleEffect.__init__",
+   "line": 6,
+   "offset": 22,
+   "ref": ".system"
+  },
+  {
+   "module": "entities/client/Bitcasters/ParticleEffect",
+   "scope": "ParticleEffect.__init__",
+   "line": 11,
+   "offset": 99,
+   "ref": ".system"
+  },
+  {
+   "module": "entities/client/Bitcasters/ParticleEffect",
+   "scope": "ParticleEffect.show",
+   "line": 19,
+   "offset": 31,
+   "ref": ".system"
+  },
+  {
+   "module": "entities/client/Bitcasters/ParticleEffect",
+   "scope": "ParticleEffect.hide",
+   "line": 23,
+   "offset": 31,
+   "ref": ".system"
+  },
+  {
+   "module": "entities/client/Bitcasters/layers/Factory",
+   "scope": "<module>",
+   "line": 9,
+   "offset": 66,
+   "ref": "__import__"
+  },
+  {
+   "module": "entities/client/Bitcasters/layers/Factory",
+   "scope": "_compile._installComponent",
+   "line": 34,
+   "offset": 97,
+   "ref": "__import__"
+  },
+  {
+   "module": "entities/client/Bitcasters/layers/Factory",
+   "scope": "_compile",
+   "line": 65,
+   "offset": 322,
+   "ref": ".remove"
+  },
+  {
+   "module": "entities/client/Bitcasters/layers/Factory",
+   "scope": "Layer.cleanup",
+   "line": 269,
+   "offset": 19,
+   "ref": ".remove"
+  },
+  {
+   "module": "entities/client/Bitcasters/layers/Factory",
+   "scope": "create",
+   "line": 346,
+   "offset": 0,
+   "ref": "__import__"
+  },
+  {
+   "module": "entities/client/Bitcasters/layers/PlayerStatus",
+   "scope": "Layer.remove_dot",
+   "line": 137,
+   "offset": 6,
+   "ref": ".remove"
+  },
+  {
+   "module": "entities/client/Bitcasters/mode/CharCreation",
+   "scope": "_append_character_to_file",
+   "line": 35,
+   "offset": 3,
+   "ref": "open"
+  },
+  {
+   "module": "entities/client/Bitcasters/mode/CharSelection",
+   "scope": "_write_offline_characters",
+   "line": 18,
+   "offset": 3,
+   "ref": "open"
+  },
+  {
+   "module": "entities/client/Bitcasters/mode/CharSelection",
+   "scope": "_load_offline_characters",
+   "line": 32,
+   "offset": 9,
+   "ref": "open"
+  },
+  {
+   "module": "entities/client/Bitcasters/mode/CharSelection",
+   "scope": "_load_offline_characters",
+   "line": 40,
+   "offset": 98,
+   "ref": "eval"
+  },
+  {
+   "module": "entities/client/Bitcasters/mode/Login",
+   "scope": "Login.__init__",
+   "line": 40,
+   "offset": 182,
+   "ref": ".openSection"
+  },
+  {
+   "module": "entities/client/Bitcasters/mode/Login",
+   "scope": "Login.click_done",
+   "line": 63,
+   "offset": 61,
+   "ref": ".connectToBigWorld"
+  },
+  {
+   "module": "entities/client/Bitcasters/mode/Login",
+   "scope": "Login.click_done",
+   "line": 66,
+   "offset": 80,
+   "ref": ".openSection"
+  },
+  {
+   "module": "entities/client/Bitcasters/mode/Login",
+   "scope": "Login.click_done",
+   "line": 70,
+   "offset": 144,
+   "ref": ".save"
+  },
+  {
+   "module": "entities/client/Bitcasters/mode/Login",
+   "scope": "Login.click_createanaccount",
+   "line": 87,
+   "offset": 6,
+   "ref": ".connectToBigWorld"
+  },
+  {
+   "module": "entities/client/Bitcasters/mode/Mode",
+   "scope": "Mode.__init__",
+   "line": 5,
+   "offset": 18,
+   "ref": "__import__"
+  },
+  {
+   "module": "entities/client/Bitcasters/mode/Mode",
+   "scope": "Mode.key",
+   "line": 12,
+   "offset": 12,
+   "ref": "__import__"
+  },
+  {
+   "module": "entities/client/Bitcasters/mode/RaceMode",
+   "scope": "RaceMode.handle_main",
+   "line": 86,
+   "offset": 18,
+   "ref": ".openSection"
+  },
+  {
+   "module": "entities/client/Bitcasters/mode/RaceMode",
+   "scope": "RaceMode.handle_main",
+   "line": 106,
+   "offset": 314,
+   "ref": ".openSection"
+  },
+  {
+   "module": "entities/client/Bitcasters/mode/RaceMode",
+   "scope": "RaceMode.handle_main",
+   "line": 110,
+   "offset": 368,
+   "ref": ".save"
+  },
+  {
+   "module": "entities/client/Bitcasters/mode/ShopMode",
+   "scope": "_safe_eval_line",
+   "line": 367,
+   "offset": 3,
+   "ref": "eval"
+  },
+  {
+   "module": "entities/client/Bitcasters/mode/ShopMode",
+   "scope": "_load_all_records",
+   "line": 379,
+   "offset": 3,
+   "ref": "open"
+  },
+  {
+   "module": "entities/client/Bitcasters/mode/ShopMode",
+   "scope": "_write_all_records",
+   "line": 397,
+   "offset": 3,
+   "ref": "open"
+  },
+  {
+   "module": "entities/client/Bitcasters/mode/Trading",
+   "scope": "Trading.tradeChangedRemove",
+   "line": 110,
+   "offset": 23,
+   "ref": ".remove"
+  },
+  {
+   "module": "entities/client/Bitcasters/mode/WorldMode",
+   "scope": "WorldMode.handle_main",
+   "line": 287,
+   "offset": 18,
+   "ref": ".openSection"
+  },
+  {
+   "module": "entities/client/Bitcasters/mode/WorldMode",
+   "scope": "WorldMode.handle_main",
+   "line": 307,
+   "offset": 314,
+   "ref": ".openSection"
+  },
+  {
+   "module": "entities/client/Bitcasters/mode/WorldMode",
+   "scope": "WorldMode.handle_main",
+   "line": 311,
+   "offset": 368,
+   "ref": ".save"
+  },
+  {
+   "module": "entities/client/ConnectionManager",
+   "scope": "ConnectionManager.restartLogin",
+   "line": 99,
+   "offset": 17,
+   "ref": ".disconnect"
+  },
+  {
+   "module": "entities/client/ConnectionManager",
+   "scope": "ConnectionManager.connectToBigWorld.<lambda>",
+   "line": 112,
+   "offset": 3,
+   "ref": ".connect"
+  },
+  {
+   "module": "entities/client/NetInfo",
+   "scope": "initShowNetInfo",
+   "line": 20,
+   "offset": 6,
+   "ref": "open"
+  },
+  {
+   "module": "entities/client/Physics",
+   "scope": "attach",
+   "line": 8,
+   "offset": 41,
+   "ref": "__import__"
+  },
+  {
+   "module": "entities/client/RaceInfo",
+   "scope": "_reload_character_data",
+   "line": 58,
+   "offset": 9,
+   "ref": "open"
+  },
+  {
+   "module": "entities/client/RaceInfo",
+   "scope": "_reload_character_data",
+   "line": 63,
+   "offset": 81,
+   "ref": "eval"
+  },
+  {
+   "module": "entities/client/RaceInfo",
+   "scope": "RaceInfo.acknowledge",
+   "line": 336,
+   "offset": 3,
+   "ref": "__import__"
+  },
+  {
+   "module": "entities/client/Sound",
+   "scope": "InitSound",
+   "line": 15,
+   "offset": 3,
+   "ref": ".openSection"
+  },
+  {
+   "module": "entities/client/Sound",
+   "scope": "TurnSound",
+   "line": 22,
+   "offset": 9,
+   "ref": ".openSection"
+  },
+  {
+   "module": "entities/client/Sound",
+   "scope": "TurnSound",
+   "line": 30,
+   "offset": 105,
+   "ref": ".save"
+  },
+  {
+   "module": "entities/client/User",
+   "scope": "User.setVehicle",
+   "line": 92,
+   "offset": 255,
+   "ref": "__import__"
+  },
+  {
+   "module": "entities/generate_xml",
+   "scope": "stream.__init__",
+   "line": 5,
+   "offset": 0,
+   "ref": "file"
+  },
+  {
+   "module": "entities/generate_xml",
+   "scope": "info",
+   "line": 120,
+   "offset": 68,
+   "ref": "eval"
+  },
+  {
+   "module": "entities/generate_xml",
+   "scope": "main",
+   "line": 191,
+   "offset": 126,
+   "ref": "file"
+  },
+  {
+   "module": "entities/generate_xml",
+   "scope": "main",
+   "line": 196,
+   "offset": 275,
+   "ref": "file"
+  },
+  {
+   "module": "entities/generate_xml",
+   "scope": "main",
+   "line": 199,
+   "offset": 378,
+   "ref": "file"
+  }
+ ],
+ "stdlib_imports": [
+  "copy",
+  "os",
+  "random",
+  "shutil",
+  "traceback"
+ ],
+ "host_or_missing_imports": [
+  "BigWorld",
+  "GUI",
+  "Math",
+  "Pixie",
+  "ResMgr",
+  "math",
+  "os.path",
+  "sys"
+ ],
+ "host_import_users": {
+  "BigWorld": [
+   "entities/client/Account",
+   "entities/client/AccountRequester",
+   "entities/client/AnimationWrapper",
+   "entities/client/Avatar",
+   "entities/client/BWPersonality",
+   "entities/client/BikePhysics",
+   "entities/client/BipedPhysics",
+   "entities/client/Bitcasters/CharacterModel",
+   "entities/client/Bitcasters/Const",
+   "entities/client/Bitcasters/GUI/Clickable",
+   "entities/client/Bitcasters/GUI/Component",
+   "entities/client/Bitcasters/GUI/Label",
+   "entities/client/Bitcasters/GUI/TextField",
+   "entities/client/Bitcasters/GUI/Tooltip",
+   "entities/client/Bitcasters/GUI/Viewport",
+   "entities/client/Bitcasters/RepeatedTask",
+   "entities/client/Bitcasters/layers/AccountCreation",
+   "entities/client/Bitcasters/layers/CharCreation",
+   "entities/client/Bitcasters/layers/CharSelection",
+   "entities/client/Bitcasters/layers/ChatConsole",
+   "entities/client/Bitcasters/layers/Leaderboard",
+   "entities/client/Bitcasters/layers/Loading",
+   "entities/client/Bitcasters/layers/Login",
+   "entities/client/Bitcasters/layers/MainMenu",
+   "entities/client/Bitcasters/layers/PlayerStatus",
+   "entities/client/Bitcasters/layers/Prelogin",
+   "entities/client/Bitcasters/layers/RaceStatus",
+   "entities/client/Bitcasters/layers/Tooltip",
+   "entities/client/Bitcasters/layers/branding",
+   "entities/client/Bitcasters/layers/circle_menu",
+   "entities/client/Bitcasters/layers/dialog",
+   "entities/client/Bitcasters/layers/help",
+   "entities/client/Bitcasters/layers/inventory",
+   "entities/client/Bitcasters/layers/leftgui",
+   "entities/client/Bitcasters/layers/rectangle_menu",
+   "entities/client/Bitcasters/layers/resizable_tooltip",
+   "entities/client/Bitcasters/layers/shop",
+   "entities/client/Bitcasters/layers/summary",
+   "entities/client/Bitcasters/layers/target",
+   "entities/client/Bitcasters/layers/target_npc",
+   "entities/client/Bitcasters/layers/tos_pp",
+   "entities/client/Bitcasters/layers/trade",
+   "entities/client/Bitcasters/mode/CharCreation",
+   "entities/client/Bitcasters/mode/CharSelection",
+   "entities/client/Bitcasters/mode/Inventory",
+   "entities/client/Bitcasters/mode/Leaderboard",
+   "entities/client/Bitcasters/mode/Loading",
+   "entities/client/Bitcasters/mode/Login",
+   "entities/client/Bitcasters/mode/Prelogin",
+   "entities/client/Bitcasters/mode/RaceMode",
+   "entities/client/Bitcasters/mode/ShopMode",
+   "entities/client/Bitcasters/mode/Trading",
+   "entities/client/Bitcasters/mode/WorldMode",
+   "entities/client/Bitcasters/mode/cursor",
+   "entities/client/Bitcasters/mode/handlers",
+   "entities/client/Blank",
+   "entities/client/Cameras",
+   "entities/client/CharCreationScene",
+   "entities/client/ConnectionManager",
+   "entities/client/Console",
+   "entities/client/DummyPhysics",
+   "entities/client/Guard",
+   "entities/client/KeyHandler",
+   "entities/client/LoadScreenController",
+   "entities/client/NetInfo",
+   "entities/client/Physics",
+   "entities/client/PlanePhysics",
+   "entities/client/RaceInfo",
+   "entities/client/Race_Boost",
+   "entities/client/Race_Crystal",
+   "entities/client/Sound",
+   "entities/client/SpaceViewer",
+   "entities/client/Startup",
+   "entities/client/User",
+   "entities/client/Vendor",
+   "entities/client/keys"
+  ],
+  "GUI": [
+   "entities/client/Avatar",
+   "entities/client/BWPersonality",
+   "entities/client/Bitcasters/GUI/Component",
+   "entities/client/Bitcasters/GUI/Gauge",
+   "entities/client/Bitcasters/GUI/Label",
+   "entities/client/Bitcasters/GUI/Tooltip",
+   "entities/client/Bitcasters/GUI/Viewport",
+   "entities/client/Bitcasters/layers/Factory",
+   "entities/client/Bitcasters/mode/CharCreation",
+   "entities/client/Bitcasters/mode/CharSelection",
+   "entities/client/Bitcasters/mode/Inventory",
+   "entities/client/Bitcasters/mode/Loading",
+   "entities/client/Bitcasters/mode/RaceMode",
+   "entities/client/Bitcasters/mode/Trading",
+   "entities/client/Bitcasters/mode/WorldMode",
+   "entities/client/Bitcasters/mode/cursor",
+   "entities/client/Bitcasters/mode/handlers",
+   "entities/client/KeyHandler",
+   "entities/client/Startup"
+  ],
+  "Math": [
+   "entities/client/Avatar",
+   "entities/client/BWMath",
+   "entities/client/BWPersonality",
+   "entities/client/Bitcasters/GUI/Viewport",
+   "entities/client/Bitcasters/mode/CharCreation",
+   "entities/client/Bitcasters/mode/CharSelection",
+   "entities/client/Bitcasters/mode/Loading",
+   "entities/client/Cameras",
+   "entities/client/Guard",
+   "entities/client/RaceInfo",
+   "entities/client/Race_Boost",
+   "entities/client/User",
+   "entities/client/keys"
+  ],
+  "Pixie": [
+   "entities/client/AnimationWrapper",
+   "entities/client/Avatar",
+   "entities/client/Bitcasters/ParticleEffect",
+   "entities/client/Race_Boost",
+   "entities/client/Race_Crystal"
+  ],
+  "ResMgr": [
+   "entities/client/AccountRequester",
+   "entities/client/BWPersonality",
+   "entities/client/Bitcasters/mode/Inventory",
+   "entities/client/Bitcasters/mode/Login",
+   "entities/client/Bitcasters/mode/Prelogin",
+   "entities/client/Bitcasters/mode/RaceMode",
+   "entities/client/Bitcasters/mode/ShopMode",
+   "entities/client/Bitcasters/mode/WorldMode",
+   "entities/client/Sound"
+  ],
+  "math": [
+   "entities/client/Bitcasters/Math",
+   "entities/client/Bitcasters/layers/PlayerStatus",
+   "entities/client/Bitcasters/layers/circle_menu",
+   "entities/client/Bitcasters/mode/CharCreation",
+   "entities/client/Bitcasters/mode/CharSelection",
+   "entities/client/Cameras",
+   "entities/client/Guard",
+   "entities/client/keys"
+  ],
+  "os.path": [
+   "entities/generate_xml"
+  ],
+  "sys": [
+   "entities/client/BWPersonality"
+  ]
+ },
+ "import_graph": {
+  "entities/client/Account": {
+   "module_level": [
+    "entities/client/BWPersonality",
+    "entities/client/Sound"
+   ],
+   "all": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__",
+    "entities/client/Bitcasters/layers/dialog",
+    "entities/client/Sound",
+    "entities/common/InventoryItem"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/AccountRequester": {
+   "module_level": [
+    "entities/client/BWPersonality"
+   ],
+   "all": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__",
+    "entities/client/Bitcasters/layers/dialog"
+   ],
+   "external": [
+    "BigWorld",
+    "ResMgr"
+   ]
+  },
+  "entities/client/AnimationWrapper": {
+   "module_level": [
+    "entities/client/Bitcasters/ParticleEffect",
+    "entities/client/Bitcasters/__init__"
+   ],
+   "all": [
+    "entities/client/Bitcasters/ParticleEffect",
+    "entities/client/Bitcasters/__init__"
+   ],
+   "external": [
+    "BigWorld",
+    "Pixie"
+   ]
+  },
+  "entities/client/Avatar": {
+   "module_level": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/RepeatedTask",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Sound",
+    "entities/client/keys",
+    "entities/common/InventoryItem",
+    "entities/common/Util"
+   ],
+   "all": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/CharacterModel",
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/Math",
+    "entities/client/Bitcasters/RepeatedTask",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__",
+    "entities/client/Bitcasters/layers/dialog",
+    "entities/client/LoadScreenController",
+    "entities/client/Sound",
+    "entities/client/User",
+    "entities/client/keys",
+    "entities/common/InventoryItem",
+    "entities/common/Util"
+   ],
+   "external": [
+    "BigWorld",
+    "GUI",
+    "Math",
+    "Pixie"
+   ]
+  },
+  "entities/client/BWMath": {
+   "module_level": [],
+   "all": [],
+   "external": [
+    "Math"
+   ]
+  },
+  "entities/client/BWPersonality": {
+   "module_level": [
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/RepeatedTask",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/mode/__init__",
+    "entities/client/LoadScreenController",
+    "entities/client/Startup",
+    "entities/client/Vendor",
+    "entities/client/keys"
+   ],
+   "all": [
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/RepeatedTask",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__",
+    "entities/client/Bitcasters/layers/dialog",
+    "entities/client/Bitcasters/mode/Prelogin",
+    "entities/client/Bitcasters/mode/__init__",
+    "entities/client/Bitcasters/mode/cursor",
+    "entities/client/Cameras",
+    "entities/client/ConnectionManager",
+    "entities/client/KeyHandler",
+    "entities/client/LoadScreenController",
+    "entities/client/Sound",
+    "entities/client/Startup",
+    "entities/client/Vendor",
+    "entities/client/keys",
+    "entities/common/InventoryItem"
+   ],
+   "external": [
+    "BigWorld",
+    "GUI",
+    "Math",
+    "ResMgr",
+    "shutil",
+    "sys",
+    "traceback"
+   ]
+  },
+  "entities/client/BikePhysics": {
+   "module_level": [
+    "entities/client/NetInfo",
+    "entities/client/Sound",
+    "entities/common/Util"
+   ],
+   "all": [
+    "entities/client/BWPersonality",
+    "entities/client/NetInfo",
+    "entities/client/Sound",
+    "entities/client/keys",
+    "entities/common/Util"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/BipedPhysics": {
+   "module_level": [
+    "entities/client/NetInfo",
+    "entities/client/Sound",
+    "entities/common/Util"
+   ],
+   "all": [
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/mode/__init__",
+    "entities/client/Bitcasters/mode/handlers",
+    "entities/client/NetInfo",
+    "entities/client/Sound",
+    "entities/client/keys",
+    "entities/common/Util"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/CharCreationColours": {
+   "module_level": [],
+   "all": [],
+   "external": []
+  },
+  "entities/client/Bitcasters/CharacterModel": {
+   "module_level": [
+    "entities/client/AnimationWrapper",
+    "entities/client/Bitcasters/CharCreationColours"
+   ],
+   "all": [
+    "entities/client/AnimationWrapper",
+    "entities/client/Bitcasters/CharCreationColours"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/Const": {
+   "module_level": [
+    "entities/client/BWPersonality"
+   ],
+   "all": [
+    "entities/client/BWPersonality"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/GUI/Button": {
+   "module_level": [
+    "entities/client/Bitcasters/GUI/Component"
+   ],
+   "all": [
+    "entities/client/Bitcasters/GUI/Component"
+   ],
+   "external": []
+  },
+  "entities/client/Bitcasters/GUI/Checkbox": {
+   "module_level": [
+    "entities/client/Bitcasters/GUI/Component"
+   ],
+   "all": [
+    "entities/client/Bitcasters/GUI/Component"
+   ],
+   "external": []
+  },
+  "entities/client/Bitcasters/GUI/Clickable": {
+   "module_level": [
+    "entities/client/Sound",
+    "entities/common/Util"
+   ],
+   "all": [
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__",
+    "entities/client/Sound",
+    "entities/common/Util"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/GUI/Component": {
+   "module_level": [],
+   "all": [
+    "entities/client/Bitcasters/GUI/Label",
+    "entities/client/Bitcasters/GUI/MouseEventHandler",
+    "entities/common/Util"
+   ],
+   "external": [
+    "BigWorld",
+    "GUI"
+   ]
+  },
+  "entities/client/Bitcasters/GUI/Draggable": {
+   "module_level": [
+    "entities/client/Bitcasters/RepeatedTask",
+    "entities/client/Bitcasters/__init__",
+    "entities/common/Util"
+   ],
+   "all": [
+    "entities/client/Bitcasters/RepeatedTask",
+    "entities/client/Bitcasters/__init__",
+    "entities/common/Util"
+   ],
+   "external": []
+  },
+  "entities/client/Bitcasters/GUI/Gauge": {
+   "module_level": [
+    "entities/client/Bitcasters/GUI/Component"
+   ],
+   "all": [
+    "entities/client/Bitcasters/GUI/Component",
+    "entities/common/Util"
+   ],
+   "external": [
+    "GUI"
+   ]
+  },
+  "entities/client/Bitcasters/GUI/Inventorybutton": {
+   "module_level": [
+    "entities/client/Bitcasters/CharacterModel",
+    "entities/client/Bitcasters/GUI/Component",
+    "entities/client/Bitcasters/__init__"
+   ],
+   "all": [
+    "entities/client/Bitcasters/CharacterModel",
+    "entities/client/Bitcasters/GUI/Component",
+    "entities/client/Bitcasters/__init__",
+    "entities/common/items"
+   ],
+   "external": []
+  },
+  "entities/client/Bitcasters/GUI/Label": {
+   "module_level": [
+    "entities/client/Bitcasters/GUI/Component"
+   ],
+   "all": [
+    "entities/client/Bitcasters/GUI/Component",
+    "entities/client/Bitcasters/GUI/MouseEventHandler",
+    "entities/client/Bitcasters/GUI/__init__",
+    "entities/client/Bitcasters/__init__",
+    "entities/common/Util"
+   ],
+   "external": [
+    "BigWorld",
+    "GUI"
+   ]
+  },
+  "entities/client/Bitcasters/GUI/MouseEventHandler": {
+   "module_level": [
+    "entities/client/Bitcasters/GUI/Clickable",
+    "entities/client/Bitcasters/GUI/Draggable",
+    "entities/client/Bitcasters/GUI/Tooltip",
+    "entities/common/Util"
+   ],
+   "all": [
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/GUI/Clickable",
+    "entities/client/Bitcasters/GUI/Draggable",
+    "entities/client/Bitcasters/GUI/Tooltip",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/keys",
+    "entities/common/Util"
+   ],
+   "external": []
+  },
+  "entities/client/Bitcasters/GUI/Slider": {
+   "module_level": [
+    "entities/client/Bitcasters/GUI/Component"
+   ],
+   "all": [
+    "entities/client/Bitcasters/GUI/Component"
+   ],
+   "external": []
+  },
+  "entities/client/Bitcasters/GUI/TextField": {
+   "module_level": [
+    "entities/client/Bitcasters/GUI/Component",
+    "entities/client/Bitcasters/GUI/Label"
+   ],
+   "all": [
+    "entities/client/Bitcasters/GUI/Component",
+    "entities/client/Bitcasters/GUI/Label"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/GUI/Tooltip": {
+   "module_level": [],
+   "all": [
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__"
+   ],
+   "external": [
+    "BigWorld",
+    "GUI"
+   ]
+  },
+  "entities/client/Bitcasters/GUI/Viewport": {
+   "module_level": [
+    "entities/client/Bitcasters/GUI/Component",
+    "entities/client/Bitcasters/Math",
+    "entities/client/Bitcasters/__init__",
+    "entities/common/Util"
+   ],
+   "all": [
+    "entities/client/Bitcasters/GUI/Component",
+    "entities/client/Bitcasters/Math",
+    "entities/client/Bitcasters/__init__",
+    "entities/common/Util"
+   ],
+   "external": [
+    "BigWorld",
+    "GUI",
+    "Math"
+   ]
+  },
+  "entities/client/Bitcasters/GUI/__init__": {
+   "module_level": [],
+   "all": [],
+   "external": []
+  },
+  "entities/client/Bitcasters/Math": {
+   "module_level": [
+    "entities/client/BWMath"
+   ],
+   "all": [
+    "entities/client/BWMath"
+   ],
+   "external": [
+    "math"
+   ]
+  },
+  "entities/client/Bitcasters/OfflineSave": {
+   "module_level": [],
+   "all": [
+    "entities/common/InventoryItem"
+   ],
+   "external": []
+  },
+  "entities/client/Bitcasters/ParticleEffect": {
+   "module_level": [],
+   "all": [],
+   "external": [
+    "Pixie"
+   ]
+  },
+  "entities/client/Bitcasters/RepeatedTask": {
+   "module_level": [],
+   "all": [],
+   "external": [
+    "BigWorld",
+    "traceback"
+   ]
+  },
+  "entities/client/Bitcasters/__init__": {
+   "module_level": [],
+   "all": [],
+   "external": []
+  },
+  "entities/client/Bitcasters/doc": {
+   "module_level": [],
+   "all": [],
+   "external": []
+  },
+  "entities/client/Bitcasters/layers/AccountCreation": {
+   "module_level": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/layers/CharCreation": {
+   "module_level": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__",
+    "entities/client/Bitcasters/layers/dialog",
+    "entities/common/InventoryItem"
+   ],
+   "external": [
+    "BigWorld",
+    "random"
+   ]
+  },
+  "entities/client/Bitcasters/layers/CharSelection": {
+   "module_level": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Bitcasters/layers/CharCreation",
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/layers/ChatConsole": {
+   "module_level": [
+    "entities/client/Bitcasters/RepeatedTask",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/mode/__init__",
+    "entities/client/Bitcasters/mode/chat",
+    "entities/common/Util"
+   ],
+   "all": [
+    "entities/client/Bitcasters/RepeatedTask",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/mode/__init__",
+    "entities/client/Bitcasters/mode/chat",
+    "entities/common/Util"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/layers/Factory": {
+   "module_level": [
+    "entities/client/Bitcasters/GUI/__init__",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/mode/__init__",
+    "entities/client/Bitcasters/mode/cursor",
+    "entities/client/keys",
+    "entities/common/Util"
+   ],
+   "all": [
+    "entities/client/Bitcasters/GUI/__init__",
+    "entities/client/Bitcasters/RepeatedTask",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/mode/__init__",
+    "entities/client/Bitcasters/mode/cursor",
+    "entities/client/keys",
+    "entities/common/Util"
+   ],
+   "external": [
+    "GUI",
+    "copy"
+   ]
+  },
+  "entities/client/Bitcasters/layers/Leaderboard": {
+   "module_level": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/layers/Loading": {
+   "module_level": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/layers/Login": {
+   "module_level": [
+    "entities/client/Avatar",
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Avatar",
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/layers/MainMenu": {
+   "module_level": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/rectangle_menu"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/layers/PlayerStatus": {
+   "module_level": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Bitcasters/GUI/Component",
+    "entities/client/Bitcasters/GUI/__init__",
+    "entities/client/Bitcasters/Math",
+    "entities/client/Bitcasters/RepeatedTask",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "external": [
+    "BigWorld",
+    "math"
+   ]
+  },
+  "entities/client/Bitcasters/layers/Prelogin": {
+   "module_level": [
+    "entities/client/Avatar",
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Avatar",
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/layers/RaceStatus": {
+   "module_level": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/layers/Tooltip": {
+   "module_level": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/layers/__init__": {
+   "module_level": [],
+   "all": [],
+   "external": []
+  },
+  "entities/client/Bitcasters/layers/branding": {
+   "module_level": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/layers/branding_splash": {
+   "module_level": [],
+   "all": [],
+   "external": []
+  },
+  "entities/client/Bitcasters/layers/circle_menu": {
+   "module_level": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Bitcasters/GUI/Component",
+    "entities/client/Bitcasters/GUI/__init__",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "external": [
+    "BigWorld",
+    "math"
+   ]
+  },
+  "entities/client/Bitcasters/layers/dialog": {
+   "module_level": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/layers/help": {
+   "module_level": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/mode/__init__",
+    "entities/client/Bitcasters/mode/cursor"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/layers/inventory": {
+   "module_level": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Bitcasters/layers/CharCreation",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/common/InventoryItem"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/layers/leftgui": {
+   "module_level": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/layers/rectangle_menu": {
+   "module_level": [
+    "entities/client/Bitcasters/GUI/Component",
+    "entities/client/Bitcasters/GUI/__init__",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Bitcasters/GUI/Component",
+    "entities/client/Bitcasters/GUI/__init__",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/layers/resizable_tooltip": {
+   "module_level": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/layers/shop": {
+   "module_level": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/layers/summary": {
+   "module_level": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/layers/target": {
+   "module_level": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/layers/target_npc": {
+   "module_level": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/layers/tos_pp": {
+   "module_level": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/layers/trade": {
+   "module_level": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "all": [
+    "entities/client/Bitcasters/layers/Factory"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/mode/AccountCreation": {
+   "module_level": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/Bitcasters/mode/cursor",
+    "entities/client/keys",
+    "entities/common/Util"
+   ],
+   "all": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__",
+    "entities/client/Bitcasters/layers/dialog",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/Bitcasters/mode/cursor",
+    "entities/client/I18N",
+    "entities/client/keys",
+    "entities/common/Util"
+   ],
+   "external": []
+  },
+  "entities/client/Bitcasters/mode/CharCreation": {
+   "module_level": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/RepeatedTask",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/keys",
+    "entities/common/Util"
+   ],
+   "all": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/RepeatedTask",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/keys",
+    "entities/common/Util"
+   ],
+   "external": [
+    "BigWorld",
+    "GUI",
+    "Math",
+    "math"
+   ]
+  },
+  "entities/client/Bitcasters/mode/CharSelection": {
+   "module_level": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/keys",
+    "entities/common/Util"
+   ],
+   "all": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/keys",
+    "entities/common/Util"
+   ],
+   "external": [
+    "BigWorld",
+    "GUI",
+    "Math",
+    "math"
+   ]
+  },
+  "entities/client/Bitcasters/mode/Inventory": {
+   "module_level": [
+    "entities/client/Bitcasters/OfflineSave",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/Bitcasters/mode/cursor",
+    "entities/client/Cameras",
+    "entities/client/keys",
+    "entities/common/InventoryItem",
+    "entities/common/Util"
+   ],
+   "all": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/OfflineSave",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/Bitcasters/mode/cursor",
+    "entities/client/Cameras",
+    "entities/client/keys",
+    "entities/common/InventoryItem",
+    "entities/common/Util"
+   ],
+   "external": [
+    "BigWorld",
+    "GUI",
+    "ResMgr"
+   ]
+  },
+  "entities/client/Bitcasters/mode/Leaderboard": {
+   "module_level": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/Bitcasters/mode/cursor",
+    "entities/client/keys",
+    "entities/common/Util"
+   ],
+   "all": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/Bitcasters/mode/cursor",
+    "entities/client/keys",
+    "entities/common/Util"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Bitcasters/mode/Loading": {
+   "module_level": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/keys",
+    "entities/common/Util"
+   ],
+   "all": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/keys",
+    "entities/common/Util"
+   ],
+   "external": [
+    "BigWorld",
+    "GUI",
+    "Math"
+   ]
+  },
+  "entities/client/Bitcasters/mode/Login": {
+   "module_level": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/Bitcasters/mode/cursor",
+    "entities/client/CharCreationScene",
+    "entities/client/keys",
+    "entities/common/Util"
+   ],
+   "all": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/Bitcasters/mode/cursor",
+    "entities/client/Cameras",
+    "entities/client/CharCreationScene",
+    "entities/client/I18N",
+    "entities/client/keys",
+    "entities/common/Util"
+   ],
+   "external": [
+    "BigWorld",
+    "ResMgr"
+   ]
+  },
+  "entities/client/Bitcasters/mode/Mode": {
+   "module_level": [],
+   "all": [],
+   "external": []
+  },
+  "entities/client/Bitcasters/mode/Prelogin": {
+   "module_level": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/Bitcasters/mode/cursor",
+    "entities/client/CharCreationScene",
+    "entities/client/keys",
+    "entities/common/Util"
+   ],
+   "all": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/Math",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/Bitcasters/mode/cursor",
+    "entities/client/CharCreationScene",
+    "entities/client/keys",
+    "entities/common/Util"
+   ],
+   "external": [
+    "BigWorld",
+    "ResMgr"
+   ]
+  },
+  "entities/client/Bitcasters/mode/RaceMode": {
+   "module_level": [
+    "entities/client/Avatar",
+    "entities/client/Bitcasters/GUI/Component",
+    "entities/client/Bitcasters/GUI/__init__",
+    "entities/client/Bitcasters/RepeatedTask",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/Bitcasters/mode/cursor",
+    "entities/client/Bitcasters/mode/handlers",
+    "entities/client/Bitcasters/mode/racemenu",
+    "entities/client/RaceInfo",
+    "entities/common/Util"
+   ],
+   "all": [
+    "entities/client/Avatar",
+    "entities/client/Bitcasters/GUI/Component",
+    "entities/client/Bitcasters/GUI/__init__",
+    "entities/client/Bitcasters/RepeatedTask",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__",
+    "entities/client/Bitcasters/layers/dialog",
+    "entities/client/Bitcasters/mode/Login",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/Bitcasters/mode/WorldMode",
+    "entities/client/Bitcasters/mode/cursor",
+    "entities/client/Bitcasters/mode/handlers",
+    "entities/client/Bitcasters/mode/racemenu",
+    "entities/client/RaceInfo",
+    "entities/client/Sound",
+    "entities/common/Util"
+   ],
+   "external": [
+    "BigWorld",
+    "GUI",
+    "ResMgr"
+   ]
+  },
+  "entities/client/Bitcasters/mode/ShopMode": {
+   "module_level": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/Bitcasters/mode/cursor",
+    "entities/client/keys",
+    "entities/common/InventoryItem",
+    "entities/common/Util",
+    "entities/common/items"
+   ],
+   "all": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/CharacterModel",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/Bitcasters/mode/cursor",
+    "entities/client/keys",
+    "entities/common/InventoryItem",
+    "entities/common/Util",
+    "entities/common/items"
+   ],
+   "external": [
+    "BigWorld",
+    "ResMgr",
+    "random"
+   ]
+  },
+  "entities/client/Bitcasters/mode/Trading": {
+   "module_level": [
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/Bitcasters/mode/cursor",
+    "entities/common/InventoryItem"
+   ],
+   "all": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/Bitcasters/mode/cursor",
+    "entities/common/InventoryItem"
+   ],
+   "external": [
+    "BigWorld",
+    "GUI"
+   ]
+  },
+  "entities/client/Bitcasters/mode/WorldMode": {
+   "module_level": [
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/Bitcasters/mode/chat",
+    "entities/client/Bitcasters/mode/cursor",
+    "entities/client/Bitcasters/mode/handlers",
+    "entities/client/Bitcasters/mode/mainmenu",
+    "entities/common/Util"
+   ],
+   "all": [
+    "entities/client/Avatar",
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__",
+    "entities/client/Bitcasters/layers/circle_menu",
+    "entities/client/Bitcasters/layers/rectangle_menu",
+    "entities/client/Bitcasters/mode/Login",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/Bitcasters/mode/chat",
+    "entities/client/Bitcasters/mode/cursor",
+    "entities/client/Bitcasters/mode/handlers",
+    "entities/client/Bitcasters/mode/mainmenu",
+    "entities/client/Sound",
+    "entities/common/Util"
+   ],
+   "external": [
+    "BigWorld",
+    "GUI",
+    "ResMgr"
+   ]
+  },
+  "entities/client/Bitcasters/mode/__init__": {
+   "module_level": [],
+   "all": [],
+   "external": []
+  },
+  "entities/client/Bitcasters/mode/chat": {
+   "module_level": [],
+   "all": [],
+   "external": []
+  },
+  "entities/client/Bitcasters/mode/cursor": {
+   "module_level": [],
+   "all": [],
+   "external": [
+    "BigWorld",
+    "GUI"
+   ]
+  },
+  "entities/client/Bitcasters/mode/handlers": {
+   "module_level": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/keys"
+   ],
+   "all": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/keys"
+   ],
+   "external": [
+    "BigWorld",
+    "GUI"
+   ]
+  },
+  "entities/client/Bitcasters/mode/mainmenu": {
+   "module_level": [],
+   "all": [],
+   "external": []
+  },
+  "entities/client/Bitcasters/mode/racemenu": {
+   "module_level": [],
+   "all": [],
+   "external": []
+  },
+  "entities/client/Blank": {
+   "module_level": [],
+   "all": [],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Cameras": {
+   "module_level": [],
+   "all": [
+    "entities/client/BWMath",
+    "entities/client/Bitcasters/Math",
+    "entities/client/Bitcasters/__init__"
+   ],
+   "external": [
+    "BigWorld",
+    "Math",
+    "math"
+   ]
+  },
+  "entities/client/CharCreationScene": {
+   "module_level": [
+    "entities/client/BWMath",
+    "entities/client/Bitcasters/CharacterModel",
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/Math",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/keys"
+   ],
+   "all": [
+    "entities/client/BWMath",
+    "entities/client/Bitcasters/CharacterModel",
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/Math",
+    "entities/client/Bitcasters/RepeatedTask",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Cameras",
+    "entities/client/keys",
+    "entities/common/InventoryItem"
+   ],
+   "external": [
+    "BigWorld",
+    "random"
+   ]
+  },
+  "entities/client/ConnectionManager": {
+   "module_level": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/__init__",
+    "entities/common/Util"
+   ],
+   "all": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/Math",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__",
+    "entities/client/Bitcasters/layers/dialog",
+    "entities/client/CharCreationScene",
+    "entities/common/Util"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Console": {
+   "module_level": [],
+   "all": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/Math",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/DummyPhysics": {
+   "module_level": [
+    "entities/client/Sound",
+    "entities/common/Util"
+   ],
+   "all": [
+    "entities/client/Sound",
+    "entities/client/keys",
+    "entities/common/Util"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Guard": {
+   "module_level": [
+    "entities/client/Avatar",
+    "entities/client/keys"
+   ],
+   "all": [
+    "entities/client/Avatar",
+    "entities/client/keys"
+   ],
+   "external": [
+    "BigWorld",
+    "Math",
+    "math"
+   ]
+  },
+  "entities/client/I18N": {
+   "module_level": [],
+   "all": [],
+   "external": []
+  },
+  "entities/client/KeyHandler": {
+   "module_level": [
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/GUI/Clickable",
+    "entities/client/Bitcasters/GUI/__init__",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/Bitcasters/mode/__init__",
+    "entities/client/keys"
+   ],
+   "all": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/GUI/Clickable",
+    "entities/client/Bitcasters/GUI/__init__",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__",
+    "entities/client/Bitcasters/mode/Mode",
+    "entities/client/Bitcasters/mode/__init__",
+    "entities/client/keys",
+    "entities/common/Util"
+   ],
+   "external": [
+    "BigWorld",
+    "GUI"
+   ]
+  },
+  "entities/client/LoadScreenController": {
+   "module_level": [],
+   "all": [
+    "entities/client/Bitcasters/RepeatedTask",
+    "entities/client/Bitcasters/__init__"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/NetInfo": {
+   "module_level": [],
+   "all": [],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Physics": {
+   "module_level": [],
+   "all": [
+    "entities/client/keys"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/PlanePhysics": {
+   "module_level": [
+    "entities/client/Sound",
+    "entities/common/Util"
+   ],
+   "all": [
+    "entities/client/Sound",
+    "entities/client/keys",
+    "entities/common/Util"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/RaceInfo": {
+   "module_level": [
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/RepeatedTask",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Sound"
+   ],
+   "all": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/Math",
+    "entities/client/Bitcasters/RepeatedTask",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__",
+    "entities/client/Bitcasters/mode/__init__",
+    "entities/client/Bitcasters/mode/cursor",
+    "entities/client/LoadScreenController",
+    "entities/client/Sound",
+    "entities/common/Util"
+   ],
+   "external": [
+    "BigWorld",
+    "Math"
+   ]
+  },
+  "entities/client/Race_Boost": {
+   "module_level": [
+    "entities/client/Sound"
+   ],
+   "all": [
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Sound"
+   ],
+   "external": [
+    "BigWorld",
+    "Math",
+    "Pixie"
+   ]
+  },
+  "entities/client/Race_Crystal": {
+   "module_level": [
+    "entities/client/AnimationWrapper",
+    "entities/client/Sound"
+   ],
+   "all": [
+    "entities/client/AnimationWrapper",
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Sound"
+   ],
+   "external": [
+    "BigWorld",
+    "Pixie"
+   ]
+  },
+  "entities/client/Sound": {
+   "module_level": [],
+   "all": [],
+   "external": [
+    "BigWorld",
+    "ResMgr"
+   ]
+  },
+  "entities/client/SpaceViewer": {
+   "module_level": [],
+   "all": [],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/Startup": {
+   "module_level": [],
+   "all": [],
+   "external": [
+    "BigWorld",
+    "GUI"
+   ]
+  },
+  "entities/client/User": {
+   "module_level": [
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/RaceInfo",
+    "entities/common/Util"
+   ],
+   "all": [
+    "entities/client/Avatar",
+    "entities/client/Bitcasters/CharacterModel",
+    "entities/client/Bitcasters/Const",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Cameras",
+    "entities/client/RaceInfo",
+    "entities/common/Util"
+   ],
+   "external": [
+    "BigWorld",
+    "Math"
+   ]
+  },
+  "entities/client/Vendor": {
+   "module_level": [],
+   "all": [
+    "entities/client/BWPersonality",
+    "entities/client/Bitcasters/Math",
+    "entities/client/Bitcasters/__init__",
+    "entities/client/Bitcasters/layers/Factory",
+    "entities/client/Bitcasters/layers/__init__"
+   ],
+   "external": [
+    "BigWorld"
+   ]
+  },
+  "entities/client/keys": {
+   "module_level": [],
+   "all": [],
+   "external": [
+    "BigWorld",
+    "Math",
+    "math"
+   ]
+  },
+  "entities/common/InventoryItem": {
+   "module_level": [
+    "entities/common/items"
+   ],
+   "all": [
+    "entities/common/items"
+   ],
+   "external": []
+  },
+  "entities/common/Util": {
+   "module_level": [],
+   "all": [],
+   "external": []
+  },
+  "entities/common/items": {
+   "module_level": [],
+   "all": [],
+   "external": []
+  },
+  "entities/common/prettyprint": {
+   "module_level": [],
+   "all": [],
+   "external": []
+  },
+  "entities/generate_xml": {
+   "module_level": [],
+   "all": [],
+   "external": [
+    "os",
+    "os.path"
+   ]
+  }
+ },
+ "scc_order_dependencies_first": [
+  [
+   "entities/client/Bitcasters/RepeatedTask"
+  ],
+  [
+   "entities/client/Bitcasters/__init__"
+  ],
+  [
+   "entities/client/Bitcasters/mode/__init__"
+  ],
+  [
+   "entities/client/LoadScreenController"
+  ],
+  [
+   "entities/client/Startup"
+  ],
+  [
+   "entities/client/Vendor"
+  ],
+  [
+   "entities/client/keys"
+  ],
+  [
+   "entities/client/BWPersonality",
+   "entities/client/Bitcasters/Const"
+  ],
+  [
+   "entities/client/Sound"
+  ],
+  [
+   "entities/client/Account"
+  ],
+  [
+   "entities/client/AccountRequester"
+  ],
+  [
+   "entities/client/Bitcasters/ParticleEffect"
+  ],
+  [
+   "entities/client/AnimationWrapper"
+  ],
+  [
+   "entities/common/items"
+  ],
+  [
+   "entities/common/InventoryItem"
+  ],
+  [
+   "entities/common/Util"
+  ],
+  [
+   "entities/client/Avatar"
+  ],
+  [
+   "entities/client/BWMath"
+  ],
+  [
+   "entities/client/NetInfo"
+  ],
+  [
+   "entities/client/BikePhysics"
+  ],
+  [
+   "entities/client/BipedPhysics"
+  ],
+  [
+   "entities/client/Bitcasters/CharCreationColours"
+  ],
+  [
+   "entities/client/Bitcasters/CharacterModel"
+  ],
+  [
+   "entities/client/Bitcasters/GUI/Component"
+  ],
+  [
+   "entities/client/Bitcasters/GUI/Button"
+  ],
+  [
+   "entities/client/Bitcasters/GUI/Checkbox"
+  ],
+  [
+   "entities/client/Bitcasters/GUI/Clickable"
+  ],
+  [
+   "entities/client/Bitcasters/GUI/Draggable"
+  ],
+  [
+   "entities/client/Bitcasters/GUI/Gauge"
+  ],
+  [
+   "entities/client/Bitcasters/GUI/Inventorybutton"
+  ],
+  [
+   "entities/client/Bitcasters/GUI/Label"
+  ],
+  [
+   "entities/client/Bitcasters/GUI/Tooltip"
+  ],
+  [
+   "entities/client/Bitcasters/GUI/MouseEventHandler"
+  ],
+  [
+   "entities/client/Bitcasters/GUI/Slider"
+  ],
+  [
+   "entities/client/Bitcasters/GUI/TextField"
+  ],
+  [
+   "entities/client/Bitcasters/Math"
+  ],
+  [
+   "entities/client/Bitcasters/GUI/Viewport"
+  ],
+  [
+   "entities/client/Bitcasters/GUI/__init__"
+  ],
+  [
+   "entities/client/Bitcasters/OfflineSave"
+  ],
+  [
+   "entities/client/Bitcasters/doc"
+  ],
+  [
+   "entities/client/Bitcasters/mode/cursor"
+  ],
+  [
+   "entities/client/Bitcasters/layers/Factory"
+  ],
+  [
+   "entities/client/Bitcasters/layers/AccountCreation"
+  ],
+  [
+   "entities/client/Bitcasters/layers/CharCreation"
+  ],
+  [
+   "entities/client/Bitcasters/layers/CharSelection"
+  ],
+  [
+   "entities/client/Bitcasters/mode/chat"
+  ],
+  [
+   "entities/client/Bitcasters/layers/ChatConsole"
+  ],
+  [
+   "entities/client/Bitcasters/layers/Leaderboard"
+  ],
+  [
+   "entities/client/Bitcasters/layers/Loading"
+  ],
+  [
+   "entities/client/Bitcasters/layers/Login"
+  ],
+  [
+   "entities/client/Bitcasters/layers/MainMenu"
+  ],
+  [
+   "entities/client/Bitcasters/layers/PlayerStatus"
+  ],
+  [
+   "entities/client/Bitcasters/layers/Prelogin"
+  ],
+  [
+   "entities/client/Bitcasters/layers/RaceStatus"
+  ],
+  [
+   "entities/client/Bitcasters/layers/Tooltip"
+  ],
+  [
+   "entities/client/Bitcasters/layers/__init__"
+  ],
+  [
+   "entities/client/Bitcasters/layers/branding"
+  ],
+  [
+   "entities/client/Bitcasters/layers/branding_splash"
+  ],
+  [
+   "entities/client/Bitcasters/layers/circle_menu"
+  ],
+  [
+   "entities/client/Bitcasters/layers/dialog"
+  ],
+  [
+   "entities/client/Bitcasters/layers/help"
+  ],
+  [
+   "entities/client/Bitcasters/layers/inventory"
+  ],
+  [
+   "entities/client/Bitcasters/layers/leftgui"
+  ],
+  [
+   "entities/client/Bitcasters/layers/rectangle_menu"
+  ],
+  [
+   "entities/client/Bitcasters/layers/resizable_tooltip"
+  ],
+  [
+   "entities/client/Bitcasters/layers/shop"
+  ],
+  [
+   "entities/client/Bitcasters/layers/summary"
+  ],
+  [
+   "entities/client/Bitcasters/layers/target"
+  ],
+  [
+   "entities/client/Bitcasters/layers/target_npc"
+  ],
+  [
+   "entities/client/Bitcasters/layers/tos_pp"
+  ],
+  [
+   "entities/client/Bitcasters/layers/trade"
+  ],
+  [
+   "entities/client/Bitcasters/mode/Mode"
+  ],
+  [
+   "entities/client/Bitcasters/mode/AccountCreation"
+  ],
+  [
+   "entities/client/Bitcasters/mode/CharCreation"
+  ],
+  [
+   "entities/client/Bitcasters/mode/CharSelection"
+  ],
+  [
+   "entities/client/Cameras"
+  ],
+  [
+   "entities/client/Bitcasters/mode/Inventory"
+  ],
+  [
+   "entities/client/Bitcasters/mode/Leaderboard"
+  ],
+  [
+   "entities/client/Bitcasters/mode/Loading"
+  ],
+  [
+   "entities/client/CharCreationScene"
+  ],
+  [
+   "entities/client/Bitcasters/mode/Login"
+  ],
+  [
+   "entities/client/Bitcasters/mode/Prelogin"
+  ],
+  [
+   "entities/client/Bitcasters/mode/handlers"
+  ],
+  [
+   "entities/client/Bitcasters/mode/racemenu"
+  ],
+  [
+   "entities/client/RaceInfo"
+  ],
+  [
+   "entities/client/Bitcasters/mode/RaceMode"
+  ],
+  [
+   "entities/client/Bitcasters/mode/ShopMode"
+  ],
+  [
+   "entities/client/Bitcasters/mode/Trading"
+  ],
+  [
+   "entities/client/Bitcasters/mode/mainmenu"
+  ],
+  [
+   "entities/client/Bitcasters/mode/WorldMode"
+  ],
+  [
+   "entities/client/Blank"
+  ],
+  [
+   "entities/client/ConnectionManager"
+  ],
+  [
+   "entities/client/Console"
+  ],
+  [
+   "entities/client/DummyPhysics"
+  ],
+  [
+   "entities/client/Guard"
+  ],
+  [
+   "entities/client/I18N"
+  ],
+  [
+   "entities/client/KeyHandler"
+  ],
+  [
+   "entities/client/Physics"
+  ],
+  [
+   "entities/client/PlanePhysics"
+  ],
+  [
+   "entities/client/Race_Boost"
+  ],
+  [
+   "entities/client/Race_Crystal"
+  ],
+  [
+   "entities/client/SpaceViewer"
+  ],
+  [
+   "entities/client/User"
+  ],
+  [
+   "entities/common/prettyprint"
+  ],
+  [
+   "entities/generate_xml"
+  ]
+ ],
+ "reachable_from_BWPersonality": {
+  "module_level": [
+   "entities/client/BWPersonality",
+   "entities/client/Bitcasters/Const",
+   "entities/client/Bitcasters/RepeatedTask",
+   "entities/client/Bitcasters/__init__",
+   "entities/client/Bitcasters/mode/__init__",
+   "entities/client/LoadScreenController",
+   "entities/client/Startup",
+   "entities/client/Vendor",
+   "entities/client/keys"
+  ],
+  "any_scope": [
+   "entities/client/AnimationWrapper",
+   "entities/client/BWMath",
+   "entities/client/BWPersonality",
+   "entities/client/Bitcasters/CharCreationColours",
+   "entities/client/Bitcasters/CharacterModel",
+   "entities/client/Bitcasters/Const",
+   "entities/client/Bitcasters/GUI/Clickable",
+   "entities/client/Bitcasters/GUI/__init__",
+   "entities/client/Bitcasters/Math",
+   "entities/client/Bitcasters/ParticleEffect",
+   "entities/client/Bitcasters/RepeatedTask",
+   "entities/client/Bitcasters/__init__",
+   "entities/client/Bitcasters/layers/Factory",
+   "entities/client/Bitcasters/layers/__init__",
+   "entities/client/Bitcasters/layers/dialog",
+   "entities/client/Bitcasters/mode/Mode",
+   "entities/client/Bitcasters/mode/Prelogin",
+   "entities/client/Bitcasters/mode/__init__",
+   "entities/client/Bitcasters/mode/cursor",
+   "entities/client/Cameras",
+   "entities/client/CharCreationScene",
+   "entities/client/ConnectionManager",
+   "entities/client/KeyHandler",
+   "entities/client/LoadScreenController",
+   "entities/client/Sound",
+   "entities/client/Startup",
+   "entities/client/Vendor",
+   "entities/client/keys",
+   "entities/common/InventoryItem",
+   "entities/common/Util",
+   "entities/common/items"
+  ]
+ },
+ "recovery_order": [
+  {
+   "wave": 0,
+   "module": "entities/client/Bitcasters/CharacterModel",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/CharacterModel.py",
+   "source_blob": "96aa56f858f26d837297c6eca0f7a1f5a3803b6d",
+   "source_sha256": "a514198b6c7409131443aa4d0566ee9ab07581310b07913e733c862deea84b57",
+   "verdict": "SAME_DEFS_CONTENT_DIFFERS",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/Bitcasters/RepeatedTask",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/RepeatedTask.py",
+   "source_blob": "c5141ef0fef5961e9246e163419b1ccf26d7acfe",
+   "source_sha256": "2144c252b62c499f1451745393105e68007afb61d2a54b004e2598d82097ceb6",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/Bitcasters/__init__",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/__init__.py",
+   "source_blob": "552ddc42d0cc3f6f56ec0d8648d15140e8f6b5d7",
+   "source_sha256": "0695bc5fd1d720d6d9b5d4c46bcf11866a3bde1b8edc215380d543279407915e",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/Bitcasters/mode/__init__",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/mode/__init__.py",
+   "source_blob": "d37e9f88842d63037e094e450d477a56bcb5d54f",
+   "source_sha256": "c0d42758928ff9d426262111dc26cb7e603ae7596b953c86894c620728273595",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/LoadScreenController",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/LoadScreenController.py",
+   "source_blob": "efb56c85ee044364aab21c1a24fab5cf8e90638c",
+   "source_sha256": "4e0d9fb2eed3cd89b0ae7d470909eaa904078156c87d902e2f4b73da86b10da8",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/Startup",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Startup.py",
+   "source_blob": "966990669efa507802fc174ab8bc8e2b320089ec",
+   "source_sha256": "871fcceeea7298c153095a10483ee4020d619c3b62b97aad9f6f310bc0c2f797",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/Vendor",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Vendor.py",
+   "source_blob": "71fe8391b53ee62a3fbdaf4ed2d17ccc29e4f706",
+   "source_sha256": "7ffdee74db47f616d103fd6d6c561a4ae749a6f7912f78b8c27d1f7daab9d8fe",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": true
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/keys",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/keys.py",
+   "source_blob": "02ba7e8efea8599ff0c718601ff0ad4c15313d33",
+   "source_sha256": "4b68bd488374c47182d373415873c35e2d19b0b1d43ccdb19f106bfdf2f01acc",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/BWPersonality",
+   "source_commit": "913311e",
+   "source_path": "entities/client/BWPersonality.py",
+   "source_blob": "d9f3724f98aabbd452b8f1573283e438804e3d6f",
+   "source_sha256": "327c3277477b328a6cdef2029e08d72783c6bf0a0d708c6e74b7fa5aaf429e1f",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": false,
+   "in_head": true
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/Bitcasters/Const",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/Const.py",
+   "source_blob": "72f72938ca16e2c646e3d6ec217d92569b2a35df",
+   "source_sha256": "664c9fe29f1d42164d4a0ff9c40bb4baf056dcd7de76a2c2bc9e13971f630155",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": true
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/Sound",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Sound.py",
+   "source_blob": "5b13883d90a8197b5db67875e5bd62cab25ff172",
+   "source_sha256": "8c7c2836c7d446f432687608bc56535e957f142500e43421530de68462f5a12d",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/Bitcasters/ParticleEffect",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/ParticleEffect.py",
+   "source_blob": "5263d5dcc150961b07232536602b6b34c04e029b",
+   "source_sha256": "191751166391cd3d59c8656a7fadb9c43f41552b541133d47a2901d29ac1f568",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/AnimationWrapper",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/AnimationWrapper.py",
+   "source_blob": "47c213ab58b70e6287833d2d2a630d829dfd8281",
+   "source_sha256": "a3794a48206e33c17106265ac668d41357c413d2f4f3d68876e616b493c2c9af",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/common/items",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/common/items.py",
+   "source_blob": "437dacb348fbfbea2091df6867bf27e00f19e084",
+   "source_sha256": "f85e35bdbac7e57caf6be90ec84e021fb1f1cf075544f74f172d44f478013292",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": true
+  },
+  {
+   "wave": 1,
+   "module": "entities/common/InventoryItem",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/common/InventoryItem.py",
+   "source_blob": "5668f58d291461e6b25ee22cc5fa8eec1c5effdf",
+   "source_sha256": "c02c8eae97ffbf8fc277043ca68bee7c5404fea1b95a1e378fcd1d880ca7f5f9",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/common/Util",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/common/Util.py",
+   "source_blob": "06e5ed161e46665641b3ead46cc6d6b4409cced8",
+   "source_sha256": "c3d4fd0f30e93344b09a80f01528a92cbb9eb0c544b6674e68f9ae89db7bcc8b",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/BWMath",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/BWMath.py",
+   "source_blob": "590d9e4ef4f38a661c6cae4880634ce4cedda77f",
+   "source_sha256": "2b21ba6111ac202ef5620615b80381539c4c8e29e2b16e5bf8e72614acdb3f57",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/Bitcasters/CharCreationColours",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/CharCreationColours.py",
+   "source_blob": "e16cd7564c9609a1dcab1e3968a05b8346940b28",
+   "source_sha256": "68e708ec3918e7186bc671d63ec70c100bc3e31a04281f142f7f6239503a2fc3",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/Bitcasters/GUI/Clickable",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/GUI/Clickable.py",
+   "source_blob": "c2f34f05ecaa19e5bb3c919a33baf995f9b62bc3",
+   "source_sha256": "76f5aa48608f11340311d633a15b61cafb49fb36c11f3d08b4d325bccf5d281c",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/Bitcasters/Math",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/Math.py",
+   "source_blob": "2ed6992aa0977b331f58e6820c6f585b6b23091f",
+   "source_sha256": "d75f1b4531e93098eca6cc587d817ccdd857abbbe050d6a8bb70d0ff6b886324",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/Bitcasters/GUI/__init__",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/GUI/__init__.py",
+   "source_blob": "315343c893eb853f7901bbd30a65590beb49e6a3",
+   "source_sha256": "2e2419c97992cda612eed237bf9991609ed562a6b4ec18255108a453ea26dde4",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/Bitcasters/mode/cursor",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/mode/cursor.py",
+   "source_blob": "e2df0899b152e4f91e274e706d4042d34c8e80e2",
+   "source_sha256": "bc7bcb70b29a546de586898b2a5b29a375e53d9b96931f0b174394b39e2b3dbb",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/Bitcasters/layers/Factory",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/Factory.py",
+   "source_blob": "eea2c7fa2e09754a8951abe6b5187b5d977c86ce",
+   "source_sha256": "5e8da3f612b625c380508ae6794b4996f9a9f48db5f2e88d4db126295cc40fac",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/Bitcasters/layers/__init__",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/__init__.py",
+   "source_blob": "82ef07694f6214274f467ba8860d70351b12a182",
+   "source_sha256": "091452924edc44d7920e2190af555bdb79c6e506d4dc53bd3702987119bfddfe",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/Bitcasters/layers/dialog",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/dialog.py",
+   "source_blob": "1a8208d72b3448957d67a94123dba2b9c66496be",
+   "source_sha256": "b02ebd74f31d7b28f7b49b4e494fbd79183cc4446f49308e65c08c1bd138a7dd",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/Bitcasters/mode/Mode",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/mode/Mode.py",
+   "source_blob": "8f0e956cbc34f73bd44f0b3334ba872445e651c4",
+   "source_sha256": "3026b0c578359cf1d681814ba3c478d795fc50d93baf4d18cab52836aadce9ba",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/Cameras",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Cameras.py",
+   "source_blob": "fb3fca775a4b9ad55fa97d5d5caa7b94487afeb7",
+   "source_sha256": "be0f1c07ee7f3fdeb464d489c85940e85e0999a154e7232c04ce343d6139196b",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/CharCreationScene",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/CharCreationScene.py",
+   "source_blob": "d4bfe8cf3d1f08be1baf3e88510b99cba80c2db3",
+   "source_sha256": "6a72068969c12ba25203d5094e7ad9d47ccbca1af40e2bfe5059401b3fd96651",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/Bitcasters/mode/Prelogin",
+   "source_commit": "e0b433d",
+   "source_path": "entities/client/Bitcasters/mode/Prelogin.py",
+   "source_blob": "2c74aad09770f80f68be7ad0b088697e51f330e0",
+   "source_sha256": "f29125d1427b86a02c5dfcdc49e82dc6ca3c24a7cfe4fad6334355dba5ae2b44",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": true
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/ConnectionManager",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/ConnectionManager.py",
+   "source_blob": "6687eae2cfecd3733155dcba5a0b52ca14573fa1",
+   "source_sha256": "b5067f15529eb1f2cf7c2197267efc32c7c3660d5aee1068281526ebb1604025",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 1,
+   "module": "entities/client/KeyHandler",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/KeyHandler.py",
+   "source_blob": "cb7ee8b8902eb9396061bb3e8be3dbc66b9cdd56",
+   "source_sha256": "c87663f6a388069192e61d2487eadb71100f6558d8922a189641d862eb6cf0fc",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/GUI/Component",
+   "source_commit": "8c39cc7",
+   "source_path": "entities/client/Bitcasters/GUI/Component.py",
+   "source_blob": "218994e576335eb446dc2d337366ade198eb90d6",
+   "source_sha256": "21f6787b7dfb7430577523a307770f632e3ae3d5763addf2df29f51751c3d6e2",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": true
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/GUI/Button",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/GUI/Button.py",
+   "source_blob": "27a68645764624ec3f424801d49da3cff2f27290",
+   "source_sha256": "22963668147c245575f3e3ec3f7dc9342ed3da1ba96185990535f5439575bb98",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/GUI/Checkbox",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/GUI/Checkbox.py",
+   "source_blob": "a58aa4fbcde8c7ac7e9f0889bc12f81bf24ecbe9",
+   "source_sha256": "7f702353c8244599afbc3066ec7e14b8a7143eddf2b6bc7e86862785b660cb38",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/GUI/Draggable",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/GUI/Draggable.py",
+   "source_blob": "d3a1e0432270855f0f188b10cb18cc25ea49c0d2",
+   "source_sha256": "deb44c73d3c24b364de7719c44407a08cd878baa537ec1637cb62a1b5b45a421",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/GUI/Gauge",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/GUI/Gauge.py",
+   "source_blob": "8f9b9fc0e2adf34c3fb1044d4ff8290b5145e279",
+   "source_sha256": "7fb4c4dde6cc362ab755335aaf6e5a854ef6085d90120ef86a657314774e6416",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/GUI/Inventorybutton",
+   "source_commit": "63aa6ed",
+   "source_path": "entities/client/Bitcasters/GUI/Inventorybutton.py",
+   "source_blob": "c075ace1684790180346b3f5d930141458036b18",
+   "source_sha256": "e94000d01df06fde8abc502a98a54b12ca01aee07e534bfbb678a19e6cf91ad3",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": true
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/GUI/Label",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/GUI/Label.py",
+   "source_blob": "3341b26b470bd4a394b37581a1a5095e72ec6766",
+   "source_sha256": "62c556eea588d2ef96da97e470b3f3aaab4cab9a13b8f5940e11f7a528196a4b",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/GUI/Tooltip",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/GUI/Tooltip.py",
+   "source_blob": "14e77980349700f11ba0d106e331d86b00d71ef6",
+   "source_sha256": "9b82dc549996544eb1817b9647c6efa894efe8d5b5a1313c2ca3cc1b2309dca9",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/GUI/MouseEventHandler",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/GUI/MouseEventHandler.py",
+   "source_blob": "6d7b45f04747481ffc8f952944feb5da9b87d7eb",
+   "source_sha256": "9f4b54e7b4cdd14e68846c5deef492604e45559fc0a0f6374784e5cc513008f2",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/GUI/Slider",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/GUI/Slider.py",
+   "source_blob": "7a75f0c0a733fcbe0fd952d7783d4ae557e200e6",
+   "source_sha256": "0f884e7e228beac2b4af9db868ba26f1d6dd4a0a5844568576ffa6119cef6e37",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/GUI/TextField",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/GUI/TextField.py",
+   "source_blob": "65a2eff7ca28b9491a6681a4eaf20c5efc93246d",
+   "source_sha256": "799ec344a6b4b3d7fdbbac501605ef97de98ebdbc7808558d2c783fc850eeaa9",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/GUI/Viewport",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/GUI/Viewport.py",
+   "source_blob": "736aa9dc3b647ac1fd59a0be548dfc1c9231f2f3",
+   "source_sha256": "d0b6dee67cd299aa1855d3c931b3f7917168f2aebd9f9f4e0db72af35680b8e5",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/OfflineSave",
+   "source_commit": "8c39cc7",
+   "source_path": "entities/client/Bitcasters/OfflineSave.py",
+   "source_blob": "bb721326f46964cf2a3f9ec4accf2de1ec1db132",
+   "source_sha256": "5eb42b56bc93bac8b20e8b44c669f45504a0ac6b5c2c5c3acb39f387b55c233a",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": true
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/AccountCreation",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/AccountCreation.py",
+   "source_blob": "f6d68759737104d97787b88288f764a5274495f4",
+   "source_sha256": "29f9df3c98cde55fff8cd88ec33c6a42c50f5f93f7a4a366e1557b19867aa585",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/CharCreation",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/CharCreation.py",
+   "source_blob": "131643ff54275f8b99de59a09c7a80713638e865",
+   "source_sha256": "661d06449136c6c2aa6007b8ffe09522a2aacdb318e588c907c6bd746b5aa375",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/CharSelection",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/CharSelection.py",
+   "source_blob": "e2a232639eb0fe4500a041897836ca699816ed58",
+   "source_sha256": "f07e3d7c66ac6533a46769bd81bba5c779360d52a2897d4e251ae40d1abd4699",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/mode/chat",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/mode/chat.py",
+   "source_blob": "b5a2840e3c01b7dd25c176c9763644960663a486",
+   "source_sha256": "a66345e84642a8c83e5e0c85bcd5dfbab5dcd1168eb8942ddee6653eb6b67517",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/ChatConsole",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/ChatConsole.py",
+   "source_blob": "a93433d2825f6e9e578eea13c818ab23dcfbbee1",
+   "source_sha256": "c681e5449c74841763865f27ecb208d703c72b6769f957d465dc18cd189a1d37",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/Leaderboard",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/Leaderboard.py",
+   "source_blob": "36de3bf79748cff4bfc4443ff41e5130f33fe585",
+   "source_sha256": "6e3f94d29adec2e9195e28c9107c62dbb92b359859384902a71f4a9fbf9f1fa6",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/Loading",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/Loading.py",
+   "source_blob": "20e27429e7278617449b9f2b2e3e91b4176177f5",
+   "source_sha256": "a74157d17a11ba96bdfa327a9330af977696844ded425bb62cfa09625caec3f8",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/Login",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/Login.py",
+   "source_blob": "ed5640bc223a69191eb4cc0eab7d6b23d038e586",
+   "source_sha256": "2e24af4a4b15a670023fa88f420e1fc2335141e8dae313183acf281bb2ec03fb",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/MainMenu",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/MainMenu.py",
+   "source_blob": "393f8321c62b932b947b06a355f677819a4b0b89",
+   "source_sha256": "2dc52abda848e4e4d065a75b7ddd5ee91f28f62fecc33f1970d4508c732186e8",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/PlayerStatus",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/PlayerStatus.py",
+   "source_blob": "53e3a409428c84cef0752133b57cde9e9d9497f1",
+   "source_sha256": "1996a268e0f01f3a39fd691fc182e28272ba62dd6429decd993b80925d906d15",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/Prelogin",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/Prelogin.py",
+   "source_blob": "2b22aa78ba613617f18a2ab7618ec5293dc8e48c",
+   "source_sha256": "eea3d5cb402452f662f2515655db06b0afd1d5defebc088e2edef8d983e9567d",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/RaceStatus",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/RaceStatus.py",
+   "source_blob": "6b14c0b82031a22f15de17d9c6002d70aaea5b26",
+   "source_sha256": "a75a715d0749da809db8139f43eec4417f754c45e6eec8308aa47b766478a792",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/Tooltip",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/Tooltip.py",
+   "source_blob": "d7f29245bdbf9e9c19edc6beb713e66f8c4e2203",
+   "source_sha256": "f15cce32d571496d99b6edc5743664230a564fc22e71df51ae038b3c0c6764f2",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/branding",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/branding.py",
+   "source_blob": "a97d0baa2d332fdea0308a6f6a3cd9e6387d4ee9",
+   "source_sha256": "b66b825547b5c34858f8ac3423644dd441bd711377e8d6c4ea9a3b83bd3b25a7",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/branding_splash",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/branding_splash.py",
+   "source_blob": "4ae1fbaaa75a8252ee5e9cc8596a699279901057",
+   "source_sha256": "b2d2ebf3e09820899cfbf8039f8b1a851723d72b5f5b08b9998263e6688ab32c",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/circle_menu",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/circle_menu.py",
+   "source_blob": "60aab1540341e8ffcf81577b5a7462630c6ac79e",
+   "source_sha256": "738c1f059bb4ebe9f3132dfc59da2869a6d4badde801a091ae5f17510cbc89a9",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/help",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/help.py",
+   "source_blob": "217208e0209364c324d57bf556dbac15d6fb0396",
+   "source_sha256": "b73183331e9666e938ebc14cc9f7cf7b8d122b0cc627fbcd6b7fe86c3569dc62",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/inventory",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/inventory.py",
+   "source_blob": "69acbb36e5430a618d67ddab52251e202c6e4ca6",
+   "source_sha256": "7966bd4cdbb36255df4434999348e4a1a6d9cd5215457593b0c9af7402f66c17",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/leftgui",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/leftgui.py",
+   "source_blob": "975371a96f224b237ee9ffcc814d8b5d90ea3ff2",
+   "source_sha256": "e50b77a1c9395f71776bb16f2cca708f600bb98eea3bcce0ce58dc90f549d9d3",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/rectangle_menu",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/rectangle_menu.py",
+   "source_blob": "a8c8166a6f8c6b2c9ea51aca5a48b555592254c1",
+   "source_sha256": "ef78d7b4b72aac40b7d75ac82b7f872d351e08866c7178a0f3b1cb1ceb8edaf4",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/resizable_tooltip",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/resizable_tooltip.py",
+   "source_blob": "31fecadaa4e7ecee71528d282f1c5c5e9043a2cd",
+   "source_sha256": "9de0eac2bc7d340469617029f8479126770a9849894ae619081ab6edeb68a24d",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/shop",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/shop.py",
+   "source_blob": "ba32ec9b0598cc346c88d88dd420569096d6eee1",
+   "source_sha256": "4492b363b688e7d21e1d59b6b15962f08045bd0e42ddccb480eef73c282a66f2",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/summary",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/summary.py",
+   "source_blob": "571059e7ab2311b40133ad610a3a60f3ea82d894",
+   "source_sha256": "229d04928d4398755ef3a877a3cfb506ef89b76be527a23369b8a2c28c9bdc2a",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/target",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/target.py",
+   "source_blob": "669895121873ddf4484511761b7195e094269aca",
+   "source_sha256": "665cb4fdafd777992e14952a166086bcf74173fa21509e9e5729a0a5633ec3e0",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/target_npc",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/target_npc.py",
+   "source_blob": "ba29d180ae121231bececca516e7916c6eac160c",
+   "source_sha256": "8b21064b1cb5b4d0b06310d2202bbf13b62640159f185d78ba0b8817523723af",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/tos_pp",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/tos_pp.py",
+   "source_blob": "8e57de4ae27044ccff623a2b8bf1186fcda4572f",
+   "source_sha256": "669b0615c83bc3a6d4e31cf5cc6817734854904a0f547bce6b273df3d1110401",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/layers/trade",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/layers/trade.py",
+   "source_blob": "6b574e50797fa1fa7ad5e3bec984e5ffbbfa5b02",
+   "source_sha256": "0489e50aded70c8244388ddcec1c68396c1879b4d1905388886ca70a181d2638",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/mode/AccountCreation",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/mode/AccountCreation.py",
+   "source_blob": "aac83defb2789dc8327035abeae283114a82eb31",
+   "source_sha256": "cab069d70d295141da7ac1503ff884b1acd53b257169da2f31af469d271de348",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/mode/CharCreation",
+   "source_commit": "e0b433d",
+   "source_path": "entities/client/Bitcasters/mode/CharCreation.py",
+   "source_blob": "8e66466db6e4ab452544c0e5262199ff206ca6f1",
+   "source_sha256": "74d9c3ad4753b27cd9238914b886923f5a73d85107db1d18b6910f60d54459ff",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": true
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/mode/CharSelection",
+   "source_commit": "1270f66",
+   "source_path": "entities/client/Bitcasters/mode/CharSelection.py",
+   "source_blob": "c17ce40ddce050f7c8a11303fbb30802cf84dc16",
+   "source_sha256": "d3309dae1630b30452d733b2f9e766d77a4a5ce41fc0c7768e2b7ab1657a714c",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": true
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/mode/Inventory",
+   "source_commit": "8c39cc7",
+   "source_path": "entities/client/Bitcasters/mode/Inventory.py",
+   "source_blob": "025db5ba4e828b0ca0d721d8d21fd9d3d04a21bf",
+   "source_sha256": "0a2fdf33b2fa583c53badb0baf47d7ee2525fa06d1314d018c94f2614e40beeb",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": true
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/mode/Leaderboard",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/mode/Leaderboard.py",
+   "source_blob": "930ea2f53c7bdf95100739b3fdccd9093601824f",
+   "source_sha256": "304245e21ecfb0d462197708b4926bd8d4b3c5d1a067aa23fa0a28aad42f9f05",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/mode/Loading",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/mode/Loading.py",
+   "source_blob": "842710e586c24e75c48eb06f04d2d8a38dffe42e",
+   "source_sha256": "8f6dee4621113bb45b9b0422ff9f23949ee3dbce85bfb69758adf5b31e7a7fa0",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/mode/Login",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/mode/Login.py",
+   "source_blob": "738d53a757ed63a48eaea533bb75bac82b6b7595",
+   "source_sha256": "0a52038239fc8bbdbb1896f744eb74e39e671ff7af428531ecd3905398b48d9a",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/mode/handlers",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/mode/handlers.py",
+   "source_blob": "6ef370bf70788025b0f83fab410f284d496f5fda",
+   "source_sha256": "bb4e74284fa209133a0c47b2710eab5dae9e676e01401f9f98437fba7b7b1494",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/mode/racemenu",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/mode/racemenu.py",
+   "source_blob": "2f84e1142f4d9e8a7ab1f4a3b453375fb3b76516",
+   "source_sha256": "927c2cc7e30df46d0f3fefd31f7fcd1341812c3525d18259738a353332441a6b",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/mode/RaceMode",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/mode/RaceMode.py",
+   "source_blob": "94446020f7bba0cc961713be9af67d52353fd8c1",
+   "source_sha256": "78d180ef80f40587e8445ec48408d69001cc890e0f83161a6de075e5506d36fe",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": true
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/mode/ShopMode",
+   "source_commit": "63aa6ed",
+   "source_path": "entities/client/Bitcasters/mode/ShopMode.py",
+   "source_blob": "0cccf584c70198eec896db6e18a08b9313b24654",
+   "source_sha256": "ba86c1ef07f9997a01033bbe0db1c4030bad8e1efb1be89d9d749d23061d56c9",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": true
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/mode/Trading",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/mode/Trading.py",
+   "source_blob": "be914ffd39763a16e698d362cab8f6248ee4e77f",
+   "source_sha256": "fcb8ed69a694f65357a524d9e582f29838828fb2e2b0dd46d9d139f6ee81c8b1",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/mode/mainmenu",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/mode/mainmenu.py",
+   "source_blob": "78d68c9340a0fcb806620dc60ec974189be11a16",
+   "source_sha256": "19c91bfae6162864e6593b61fa3c393c967c9157c8d7fad53eddeb947ef589e7",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/Bitcasters/mode/WorldMode",
+   "source_commit": "63aa6ed",
+   "source_path": "entities/client/Bitcasters/mode/WorldMode.py",
+   "source_blob": "bcef1fe88926ed93ed003d95651bca7352480908",
+   "source_sha256": "741a3a74502c6beddb04f3a931847d4de00a5dad198b003c6bd091785b1cc8e2",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": true
+  },
+  {
+   "wave": 2,
+   "module": "entities/client/I18N",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/I18N.py",
+   "source_blob": "e18b86f061890c056599649d135d142c0d0c3723",
+   "source_sha256": "d47d3c45ddd34c0f5a34ad76853dd5850996baa800ca9c232b2cf883905e93ce",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 3,
+   "module": "entities/client/Account",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Account.py",
+   "source_blob": "8ad151ffc3daf2ebdc5354c06996d435b2d816d2",
+   "source_sha256": "2381c05935cec772cdcc4c0f4ca9dfbc8cee4820d02a3c15c942cb539960f5af",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 3,
+   "module": "entities/client/AccountRequester",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/AccountRequester.py",
+   "source_blob": "0633e388f96eda86cf68678f6998508fd4bdd858",
+   "source_sha256": "d12cb2521aa0a009f075184d865f92395fd281888dbdca5adc34602d9f1469c5",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 3,
+   "module": "entities/client/Avatar",
+   "source_commit": "8c39cc7",
+   "source_path": "entities/client/Avatar.py",
+   "source_blob": "8bbe80ae0adec7a223bf46e4d744abd4e000625d",
+   "source_sha256": "8fbc8b2da391376da159b2beaa57b7072df4ba676064600702879184c7b7e44c",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 3,
+   "module": "entities/client/BikePhysics",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/BikePhysics.py",
+   "source_blob": "fdbc0350177987f742421730af8e17c45787127a",
+   "source_sha256": "04405e713644f2e7ad9410c72e68e554ec9df2e97e8986e8b1d59346f0abaf2e",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 3,
+   "module": "entities/client/BipedPhysics",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/BipedPhysics.py",
+   "source_blob": "b07ae25540c8ef281812118ade76ee48d2f4902a",
+   "source_sha256": "a1c01824e4699c17db2450b8e9fb2ec8e0a9e9f7042e49fd0505ae57308ecb3a",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 3,
+   "module": "entities/client/RaceInfo",
+   "source_commit": "913311e",
+   "source_path": "entities/client/RaceInfo.py",
+   "source_blob": "6164da28099d9dd251761d741aa15f6c96a079c9",
+   "source_sha256": "a62fe568dec6f497fc8e2ca734377c665b03689562e3713488498b8eefa87e81",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": false,
+   "in_head": true
+  },
+  {
+   "wave": 3,
+   "module": "entities/client/Blank",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Blank.py",
+   "source_blob": "43cc05c9f98a8c2efdf61f03fed45a8ac74139e1",
+   "source_sha256": "b883437ffae59dcb7ddcb1b54cc5d1c875fbeae72686ced0f12ba3196d6e9261",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 3,
+   "module": "entities/client/Console",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Console.py",
+   "source_blob": "5dd972f9b854934eadd38b0c861e777e01249c38",
+   "source_sha256": "68b8fbd117ac0617a4dd10bcc8381aea7f1cf8c1a19e337785a15d3d5b651964",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 3,
+   "module": "entities/client/DummyPhysics",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/DummyPhysics.py",
+   "source_blob": "6f6737e8b27818a4a4420e026af082aa48e20df2",
+   "source_sha256": "986bc7746bc794240c4477b5e94ffafe22c60dd66b454013a887386f88090cee",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 3,
+   "module": "entities/client/Guard",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Guard.py",
+   "source_blob": "7829c955c433a21a60a254dd5eb6bcf6af2015d8",
+   "source_sha256": "99eed98cf2fa7d3c03d0da5bc99a88ece6edef3c40b10d4184c6f516ae0f31c7",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 3,
+   "module": "entities/client/Physics",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Physics.py",
+   "source_blob": "f0e220e525e3915deed01d40514edfe35ee94616",
+   "source_sha256": "4371d3c12ba35cf8d4518937d946a102c9ded70c389001a94d261145f349b665",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 3,
+   "module": "entities/client/PlanePhysics",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/PlanePhysics.py",
+   "source_blob": "6d9c15230dac503868235cf8f3ff0f289ae5efc4",
+   "source_sha256": "3b0ae10ed9e5b47220afda0413e47bd2a0a6b20be9a6d9d22d8568edeca124bc",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 3,
+   "module": "entities/client/Race_Boost",
+   "source_commit": "e0b433d",
+   "source_path": "entities/client/Race_Boost.py",
+   "source_blob": "5a68fac9510b51504dc6fc1dc3d74a1801e2fb0d",
+   "source_sha256": "fda957eed2d7ee7e3dc1ef8df981f3f5e6c52cc0c2d56bc18e3f4f4ac692acb7",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": true
+  },
+  {
+   "wave": 3,
+   "module": "entities/client/Race_Crystal",
+   "source_commit": "e0b433d",
+   "source_path": "entities/client/Race_Crystal.py",
+   "source_blob": "7fe2e5538dd1aecd9b12d823aef4b5ab987143a7",
+   "source_sha256": "596bcb3ab6e74ae98370b2367a7ca20a8c243e7daa44bb7b99074738f53f3a4c",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": true
+  },
+  {
+   "wave": 3,
+   "module": "entities/client/SpaceViewer",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/SpaceViewer.py",
+   "source_blob": "4a7b6dc6792f8c2557a52e61ed9efb226d5c21e0",
+   "source_sha256": "6de0195935dafba94fd63e0073b321c26231b15911e45463c59bc9a6f7384ba1",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 3,
+   "module": "entities/client/User",
+   "source_commit": "e0b433d",
+   "source_path": "entities/client/User.py",
+   "source_blob": "94aba919a6aef8fdf8fd4be5edb872b8b06516fc",
+   "source_sha256": "7e38b541bae5d16c8efb64b09314232aec06a7c5ab2791e21c8368b3dc6664af",
+   "verdict": "CONSISTENT_WITH_LINES",
+   "same_blob_in_8c50cf4": true,
+   "in_head": true
+  },
+  {
+   "wave": 4,
+   "module": "entities/client/NetInfo",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/NetInfo.py",
+   "source_blob": "0a29958604a15b759e0f07b8e44be0ba3f2e0d83",
+   "source_sha256": "0f09dd51e5ef4fa3330c7e99c3c6addf8163ecee88045b6597916d9e2f56c704",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 4,
+   "module": "entities/client/Bitcasters/doc",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/client/Bitcasters/doc.py",
+   "source_blob": "92d14ef6719cbb41b4d84bf608247d71810898d8",
+   "source_sha256": "65b6bd93462023416d3eb95ab85bd5152dc9c6af876224fb26e051731b1bcb1d",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 4,
+   "module": "entities/common/prettyprint",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/common/prettyprint.py",
+   "source_blob": "0f1585ff89978b29d5b73fc42a40bcd9c89a8572",
+   "source_sha256": "e5c56e3798631c23a9e2fc60fcaf8491d66f3f74c2676632ebea5ea5ddad5865",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  },
+  {
+   "wave": 4,
+   "module": "entities/generate_xml",
+   "source_commit": "7fdeec9",
+   "source_path": "entities/generate_xml.py",
+   "source_blob": "99f3c51e62b57807f41de60c89374a6e4e287d3a",
+   "source_sha256": "f871910d3630893c518fb8ef8969120127a3be864b5649b1b6e4d74e2dfdc1b9",
+   "verdict": "CONSISTENT_LINES_DIFFER",
+   "same_blob_in_8c50cf4": true,
+   "in_head": false
+  }
+ ],
+ "defs_without_client_script": [
+  "Location",
+  "Race",
+  "RaceManager",
+  "Racetrack",
+  "Spacestarter"
+ ],
+ "entity_roots_from_entities_xml": [
+  "entities/client/Account",
+  "entities/client/AccountRequester",
+  "entities/client/Avatar",
+  "entities/client/Blank",
+  "entities/client/Console",
+  "entities/client/Guard",
+  "entities/client/Race_Boost",
+  "entities/client/Race_Crystal",
+  "entities/client/SpaceViewer",
+  "entities/client/Vendor"
+ ],
+ "statically_reached_with_entity_roots": [
+  "entities/client/Account",
+  "entities/client/AccountRequester",
+  "entities/client/AnimationWrapper",
+  "entities/client/Avatar",
+  "entities/client/BWMath",
+  "entities/client/BWPersonality",
+  "entities/client/Bitcasters/CharCreationColours",
+  "entities/client/Bitcasters/CharacterModel",
+  "entities/client/Bitcasters/Const",
+  "entities/client/Bitcasters/GUI/Clickable",
+  "entities/client/Bitcasters/GUI/__init__",
+  "entities/client/Bitcasters/Math",
+  "entities/client/Bitcasters/ParticleEffect",
+  "entities/client/Bitcasters/RepeatedTask",
+  "entities/client/Bitcasters/__init__",
+  "entities/client/Bitcasters/layers/Factory",
+  "entities/client/Bitcasters/layers/__init__",
+  "entities/client/Bitcasters/layers/dialog",
+  "entities/client/Bitcasters/mode/Mode",
+  "entities/client/Bitcasters/mode/Prelogin",
+  "entities/client/Bitcasters/mode/__init__",
+  "entities/client/Bitcasters/mode/cursor",
+  "entities/client/Blank",
+  "entities/client/Cameras",
+  "entities/client/CharCreationScene",
+  "entities/client/ConnectionManager",
+  "entities/client/Console",
+  "entities/client/Guard",
+  "entities/client/KeyHandler",
+  "entities/client/LoadScreenController",
+  "entities/client/RaceInfo",
+  "entities/client/Race_Boost",
+  "entities/client/Race_Crystal",
+  "entities/client/Sound",
+  "entities/client/SpaceViewer",
+  "entities/client/Startup",
+  "entities/client/User",
+  "entities/client/Vendor",
+  "entities/client/keys",
+  "entities/common/InventoryItem",
+  "entities/common/Util",
+  "entities/common/items"
+ ],
+ "reached_only_if_layers_mode_GUI_are_loaded_by_name": [
+  "entities/client/Bitcasters/GUI/Button",
+  "entities/client/Bitcasters/GUI/Checkbox",
+  "entities/client/Bitcasters/GUI/Component",
+  "entities/client/Bitcasters/GUI/Draggable",
+  "entities/client/Bitcasters/GUI/Gauge",
+  "entities/client/Bitcasters/GUI/Inventorybutton",
+  "entities/client/Bitcasters/GUI/Label",
+  "entities/client/Bitcasters/GUI/MouseEventHandler",
+  "entities/client/Bitcasters/GUI/Slider",
+  "entities/client/Bitcasters/GUI/TextField",
+  "entities/client/Bitcasters/GUI/Tooltip",
+  "entities/client/Bitcasters/GUI/Viewport",
+  "entities/client/Bitcasters/OfflineSave",
+  "entities/client/Bitcasters/layers/AccountCreation",
+  "entities/client/Bitcasters/layers/CharCreation",
+  "entities/client/Bitcasters/layers/CharSelection",
+  "entities/client/Bitcasters/layers/ChatConsole",
+  "entities/client/Bitcasters/layers/Leaderboard",
+  "entities/client/Bitcasters/layers/Loading",
+  "entities/client/Bitcasters/layers/Login",
+  "entities/client/Bitcasters/layers/MainMenu",
+  "entities/client/Bitcasters/layers/PlayerStatus",
+  "entities/client/Bitcasters/layers/Prelogin",
+  "entities/client/Bitcasters/layers/RaceStatus",
+  "entities/client/Bitcasters/layers/Tooltip",
+  "entities/client/Bitcasters/layers/branding",
+  "entities/client/Bitcasters/layers/branding_splash",
+  "entities/client/Bitcasters/layers/circle_menu",
+  "entities/client/Bitcasters/layers/help",
+  "entities/client/Bitcasters/layers/inventory",
+  "entities/client/Bitcasters/layers/leftgui",
+  "entities/client/Bitcasters/layers/rectangle_menu",
+  "entities/client/Bitcasters/layers/resizable_tooltip",
+  "entities/client/Bitcasters/layers/shop",
+  "entities/client/Bitcasters/layers/summary",
+  "entities/client/Bitcasters/layers/target",
+  "entities/client/Bitcasters/layers/target_npc",
+  "entities/client/Bitcasters/layers/tos_pp",
+  "entities/client/Bitcasters/layers/trade",
+  "entities/client/Bitcasters/mode/AccountCreation",
+  "entities/client/Bitcasters/mode/CharCreation",
+  "entities/client/Bitcasters/mode/CharSelection",
+  "entities/client/Bitcasters/mode/Inventory",
+  "entities/client/Bitcasters/mode/Leaderboard",
+  "entities/client/Bitcasters/mode/Loading",
+  "entities/client/Bitcasters/mode/Login",
+  "entities/client/Bitcasters/mode/RaceMode",
+  "entities/client/Bitcasters/mode/ShopMode",
+  "entities/client/Bitcasters/mode/Trading",
+  "entities/client/Bitcasters/mode/WorldMode",
+  "entities/client/Bitcasters/mode/chat",
+  "entities/client/Bitcasters/mode/handlers",
+  "entities/client/Bitcasters/mode/mainmenu",
+  "entities/client/Bitcasters/mode/racemenu",
+  "entities/client/I18N"
+ ],
+ "not_reached": [
+  "entities/client/BikePhysics",
+  "entities/client/BipedPhysics",
+  "entities/client/Bitcasters/doc",
+  "entities/client/DummyPhysics",
+  "entities/client/NetInfo",
+  "entities/client/Physics",
+  "entities/client/PlanePhysics",
+  "entities/common/prettyprint",
+  "entities/generate_xml"
+ ],
+ "checker_controls": {
+  "older_source_vs_rebuilt_pyc": {
+   "cases": 14,
+   "rejected": 14,
+   "accepted": []
+  },
+  "drop_call_statement": {
+   "cases": 45,
+   "rejected": 45
+  },
+  "eq_to_ne": {
+   "cases": 47,
+   "rejected": 47
+  },
+  "plus_to_minus": {
+   "cases": 33,
+   "rejected": 33
+  },
+  "number_plus_1000003": {
+   "cases": 77,
+   "rejected": 77
+  },
+  "and_to_or": {
+   "cases": 51,
+   "rejected": 51
+  },
+  "swap_adjacent_statements": {
+   "cases": 70,
+   "rejected": 45
+  },
+  "dedent_after_if": {
+   "cases": 9,
+   "rejected": 9
+  }
+ }
+}

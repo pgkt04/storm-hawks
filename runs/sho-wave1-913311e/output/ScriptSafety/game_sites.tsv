@@ -1,0 +1,103 @@
+kind	module	scope	line	offset	target	arguments	at_import	mentions_isOnline
+code	Avatar	Avatar.enterWorld	44	294	eval	line.strip(), {'__builtins__': {}}, {}	0	0
+code	BWPersonality	init	76	291	eval	offlineData[1]	0	0
+code	BWPersonality	save_character_data	308	99	eval	ln, {'__builtins__': {}}, {}	0	0
+code	Bitcasters.CharCreationColours	hex.<genexpr>	8	45	eval	('0x%s' % value[((i * 2) + 1):((i * 2) + 3)])	0	0
+code	Bitcasters.CharacterModel	CharacterModel.__init__	120	45	eval	file('entities/client/particles.bpf').read()	0	0
+code	Bitcasters.GUI.Component	loadSprites	452	42	eval	hax, {}, {}	0	0
+code	Bitcasters.OfflineSave	_safe_eval_line	17	30	eval	line.strip(), {'__builtins__': {}}, {}	0	0
+code	Bitcasters.mode.CharSelection	_load_offline_characters	40	119	eval	ln, {'__builtins__': {}}, {}	0	0
+code	Bitcasters.mode.ShopMode	_safe_eval_line	367	30	eval	line.strip(), {'__builtins__': {}}, {}	0	0
+code	RaceInfo	_reload_character_data	63	102	eval	ln, {'__builtins__': {}}, {}	0	0
+code	generate_xml	classcontents	23	38	input		0	0
+code	generate_xml	classcontents	29	88	input		0	0
+code	generate_xml	info	120	140	eval	'\n'.join(())	0	0
+dynamic_import	Avatar	Avatar.transform.finishTransform	314	15	__import__	'Physics'	0	0
+dynamic_import	Avatar	Avatar.unlock	343	114	__import__	'Physics'	0	0
+dynamic_import	Avatar	PlayerAvatar.enterWorld	386	127	__import__	'Physics'	0	0
+dynamic_import	BWPersonality	<module>	23	184	__import__	'__main__'	1	0
+dynamic_import	Bitcasters.GUI.Clickable	Clickable.click	86	69	__import__	'traceback'	0	0
+dynamic_import	Bitcasters.GUI.Draggable	Draggable.doUpdates	76	186	__import__	'traceback'	0	0
+dynamic_import	Bitcasters.layers.Factory	<module>	9	81	__import__	'Bitcasters.GUI', fromlist=('*')	1	0
+dynamic_import	Bitcasters.layers.Factory	_compile._installComponent	34	103	__import__	'traceback'	0	0
+dynamic_import	Bitcasters.layers.Factory	create	346	15	__import__	'Bitcasters.layers', fromlist=(name)	0	0
+dynamic_import	Bitcasters.mode.Mode	Mode.__init__	5	24	__import__	'BigWorld'	0	0
+dynamic_import	Bitcasters.mode.Mode	Mode.key	12	18	__import__	'Util'	0	0
+dynamic_import	Physics	attach	8	56	__import__	name, fromlist=(name)	0	0
+dynamic_import	RaceInfo	RaceInfo.acknowledge	336	9	__import__	'Physics'	0	0
+dynamic_import	User	User.setVehicle	92	261	__import__	'Physics'	0	0
+file	AccountRequester	AccountRequester.succeedCreate	22	53	ResMgr.openSection	'SHOConfig.xml'	0	0
+file	AccountRequester	AccountRequester.succeedCreate	26	117	ConfigFile.save		0	0
+file	Avatar	Avatar.enterWorld	37	205	open	'player.dat', 'r'	0	0
+file	BWPersonality	<module>	18	151	open	'python.log', 'w'	1	0
+file	BWPersonality	init	55	58	ResMgr.openSection	'SHOConfig.xml'	0	0
+file	BWPersonality	init	61	111	shutil.copyfile	'SHODefaultConfig.xml', 'SHOConfig.xml'	0	0
+file	BWPersonality	init	68	168	file	'offline.txt'	0	0
+file	BWPersonality	enterGame	136	30	ResMgr.openSection	'SHOConfig.xml'	0	0
+file	BWPersonality	save_character_data	303	21	open	'player.dat', 'r'	0	0
+file	BWPersonality	save_character_data	358	570	open	'player.dat', 'w'	0	0
+file	Bitcasters.CharacterModel	CharacterModel.__init__	120	36	file	'entities/client/particles.bpf'	0	0
+file	Bitcasters.Const	<module>	12	45	file	'server_id.txt'	1	1
+file	Bitcasters.GUI.Component	loadSprites	450	12	file	'gui/common.bsd'	0	0
+file	Bitcasters.OfflineSave	load_all_records	29	12	open	CHAR_FILE, 'r'	0	0
+file	Bitcasters.OfflineSave	write_all_records	47	12	open	CHAR_FILE, 'w'	0	0
+file	Bitcasters.mode.CharCreation	_append_character_to_file	35	12	open	CHAR_FILE, 'a'	0	0
+file	Bitcasters.mode.CharSelection	_write_offline_characters	18	12	open	CHAR_FILE, 'w'	0	0
+file	Bitcasters.mode.CharSelection	_load_offline_characters	32	18	open	CHAR_FILE, 'r'	0	0
+file	Bitcasters.mode.Login	Login.__init__	40	188	ResMgr.openSection	'SHOConfig.xml'	0	0
+file	Bitcasters.mode.Login	Login.click_done	66	86	ResMgr.openSection	'SHOConfig.xml'	0	0
+file	Bitcasters.mode.Login	Login.click_done	70	147	ConfigFile.save		0	0
+file	Bitcasters.mode.RaceMode	RaceMode.handle_main	86	24	ResMgr.openSection	'SHOConfig.xml'	0	0
+file	Bitcasters.mode.RaceMode	RaceMode.handle_main	106	320	ResMgr.openSection	'SHOConfig.xml'	0	0
+file	Bitcasters.mode.RaceMode	RaceMode.handle_main	110	371	ConfigFile.save		0	0
+file	Bitcasters.mode.ShopMode	_load_all_records	379	12	open	CHAR_FILE, 'r'	0	0
+file	Bitcasters.mode.ShopMode	_write_all_records	397	12	open	CHAR_FILE, 'w'	0	0
+file	Bitcasters.mode.WorldMode	WorldMode.handle_main	287	24	ResMgr.openSection	'SHOConfig.xml'	0	0
+file	Bitcasters.mode.WorldMode	WorldMode.handle_main	307	320	ResMgr.openSection	'SHOConfig.xml'	0	0
+file	Bitcasters.mode.WorldMode	WorldMode.handle_main	311	371	ConfigFile.save		0	0
+file	NetInfo	initShowNetInfo	20	15	open	'NetInfo.txt', 'a'	0	0
+file	RaceInfo	_reload_character_data	58	18	open	'player.dat', 'r'	0	0
+file	Sound	InitSound	15	9	ResMgr.openSection	'SHOConfig.xml'	0	0
+file	Sound	TurnSound	22	15	ResMgr.openSection	'SHOConfig.xml'	0	0
+file	Sound	TurnSound	30	108	SoundConfigFile.save		0	0
+file	generate_xml	stream.__init__	5	6	file	name	0	0
+file	generate_xml	main	191	148	file	join('defs', (x + '.def')), 'w'	0	0
+file	generate_xml	main	196	281	file	path	0	0
+file	generate_xml	main	199	387	file	'entities.xml', 'w'	0	0
+network	BWPersonality	fini	164	91	BigWorld.disconnect		0	0
+network	ConnectionManager	ConnectionManager.restartLogin	99	20	BigWorld.disconnect		0	0
+network	ConnectionManager	ConnectionManager.connectToBigWorld.<lambda>	113	21	BigWorld.connect	self.server, self, self.handleConnectionResponse	0	0
+server_rpc	Avatar	Avatar.transform	310	185	self.cell.transform		0	0
+server_rpc	Avatar	PlayerAvatar.pollForPositions	418	28	self.base.getPos	entityID	0	0
+server_rpc	Avatar	PlayerAvatar.addFriendByName	467	28	self.base.addFriend	name	0	0
+server_rpc	Avatar	PlayerAvatar.addFriendByID	470	16	BigWorld.entities[ID].cell.addAdmirer		0	0
+server_rpc	Avatar	PlayerAvatar.removeFriend	490	140	self.base.removeFriend	ID	0	0
+server_rpc	Avatar	PlayerAvatar.sendToAllFriends	499	12	self.base.sendToAllFriends	code	0	0
+server_rpc	Avatar	PlayerAvatar.sendToAnyone	509	183	self.base.sendToStranger	targets[0].id, messageCode	0	0
+server_rpc	Avatar	PlayerAvatar.sendMessage	517	85	self.base.sendMessage	ID, messageCode	0	0
+server_rpc	Avatar	PlayerAvatar.change	552	35	self.base.attemptToWear	self.inventory[inventorySlot]	0	0
+server_rpc	Avatar	PlayerAvatar.proposeTrade	556	24	self.cell.proposeActionTo	'trade', id	0	0
+server_rpc	BWPersonality	fini	160	43	BigWorld.player().user.avatar.base.logOff		0	0
+server_rpc	Bitcasters.mode.Leaderboard	Leaderboard.__init__	29	118	BigWorld.player().base.queryLeaderboard	track	0	0
+server_rpc	Bitcasters.mode.ShopMode	ShopMode.__init__	517	422	BigWorld.entities[npc_id].cell.windowShop		0	0
+server_rpc	Bitcasters.mode.Trading	Trading.component_click_accept_refuse	50	38	BigWorld.player().base.refuseTrade		0	0
+server_rpc	Bitcasters.mode.Trading	Trading.component_click_accept_refuse	55	98	BigWorld.player().base.acceptTrade	BigWorld.player().expected_trader, self.giving, self.getting	0	0
+server_rpc	Bitcasters.mode.Trading	Trading.click_exit	62	41	BigWorld.player().base.endTrade		0	0
+server_rpc	Bitcasters.mode.Trading	Trading.click_icon	67	36	BigWorld.player().base.addToTrade	keyToSlotID((0, int(component)))	0	0
+server_rpc	Bitcasters.mode.Trading	Trading.click_give	72	34	BigWorld.player().base.removeFromTrade	self.giving[int(component)], True	0	0
+server_rpc	Bitcasters.mode.Trading	Trading.click_get	78	34	BigWorld.player().base.removeFromTrade	self.getting[int(component)], False	0	0
+server_rpc	Bitcasters.mode.WorldMode	Target.send_message	27	103	BigWorld.player().base.yell	code	0	0
+server_rpc	Bitcasters.mode.WorldMode	No_Target.send_message	81	18	BigWorld.player().base.yell	code	0	0
+server_rpc	Bitcasters.mode.WorldMode	WorldMode.__init__	150	427	BigWorld.player().base.checkGold		0	0
+server_rpc	Bitcasters.mode.WorldMode	WorldMode.click_menu_broadcast	232	15	BigWorld.player().cell.broadcastRace		0	0
+server_rpc	Bitcasters.mode.handlers	crystalhandler.__call__	31	83	p.user.avatar.cell.useCrystal	self.slot	0	0
+server_rpc	Bitcasters.mode.handlers	teleportToSafeStartingPos	140	43	BigWorld.player().base.recall		0	1
+server_rpc	RaceInfo	RaceInfo.beginHeadToHead	257	69	BigWorld.player().cell.proposeActionTo	('race_' + trackName(trackID)), opponent	0	1
+server_rpc	RaceInfo	RaceInfo.beginSolo	285	184	old_player.base.startTimeTrial	trackName(trackID)	0	1
+server_rpc	RaceInfo	RaceInfo.showRace	446	65	BigWorld.player().user.avatar.cell.readyToRace		0	1
+server_rpc	RaceInfo	RaceInfo.cleanup	701	15	BigWorld.player().cell.alight		0	0
+server_rpc	RaceInfo	RaceInfo.postcleanup	748	83	BigWorld.player().base.endTimeTrial		0	1
+server_rpc	Race_Boost	Race_Boost.hitItemPot	111	106	self.cell.collect	collectorEntity.id	0	1
+server_rpc	Race_Crystal	Race_Crystal.hitItemPot	101	174	BigWorld.player().user.avatar.cell.attemptToCollect	self.id	0	1
+server_rpc	User	User.startGesture	50	148	avatar.cell.startGesture	actionName	0	0
+server_rpc	User	User.abortGesture	62	82	avatar.cell.abortGesture		0	0

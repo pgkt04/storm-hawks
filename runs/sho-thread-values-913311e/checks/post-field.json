@@ -1,0 +1,970 @@
+{
+  "absolute_pointer_literals": {
+    "0xa6cb90": [
+      [
+        "0x6f5c6d",
+        "read"
+      ],
+      [
+        "0x6f5c7d",
+        "write"
+      ],
+      [
+        "0x6f5cb3",
+        "read"
+      ],
+      [
+        "0x6f5d2c",
+        "unjoined-literal"
+      ],
+      [
+        "0x6f90bd",
+        "read"
+      ]
+    ],
+    "0xa6d260": [
+      [
+        "0x706b60",
+        "read"
+      ],
+      [
+        "0x706b71",
+        "write"
+      ],
+      [
+        "0x706b90",
+        "read"
+      ],
+      [
+        "0x706bb6",
+        "read"
+      ],
+      [
+        "0x706bfe",
+        "read"
+      ],
+      [
+        "0x706c36",
+        "read"
+      ],
+      [
+        "0x706c4b",
+        "read"
+      ],
+      [
+        "0x708f8d",
+        "read"
+      ],
+      [
+        "0x708fb5",
+        "read"
+      ],
+      [
+        "0x708fc0",
+        "read"
+      ]
+    ],
+    "0xa6d66c": [
+      [
+        "0x7155d5",
+        "read"
+      ],
+      [
+        "0x7155e5",
+        "write"
+      ],
+      [
+        "0x7155f6",
+        "read"
+      ],
+      [
+        "0x715623",
+        "read"
+      ],
+      [
+        "0x7157d6",
+        "read"
+      ],
+      [
+        "0x71580c",
+        "read"
+      ],
+      [
+        "0x715931",
+        "unjoined-literal"
+      ],
+      [
+        "0x7159b0",
+        "unjoined-literal"
+      ],
+      [
+        "0x7159c6",
+        "unjoined-literal"
+      ],
+      [
+        "0x715a70",
+        "read"
+      ],
+      [
+        "0x715a9f",
+        "read"
+      ],
+      [
+        "0x715bdb",
+        "read"
+      ],
+      [
+        "0x715c1f",
+        "read"
+      ],
+      [
+        "0x715cdc",
+        "read"
+      ],
+      [
+        "0x715cec",
+        "read"
+      ]
+    ],
+    "0xa6e48c": [
+      [
+        "0x74f5e2",
+        "read"
+      ],
+      [
+        "0x74f5f4",
+        "read"
+      ],
+      [
+        "0x74f711",
+        "read"
+      ],
+      [
+        "0x74f76e",
+        "read"
+      ],
+      [
+        "0x74f7a0",
+        "read"
+      ],
+      [
+        "0x74f7ae",
+        "write"
+      ],
+      [
+        "0x74f82b",
+        "read"
+      ],
+      [
+        "0x74f83f",
+        "read"
+      ]
+    ],
+    "0xa6e548": [
+      [
+        "0x7558e9",
+        "read"
+      ],
+      [
+        "0x7558f7",
+        "write"
+      ],
+      [
+        "0x755915",
+        "read"
+      ],
+      [
+        "0x75597a",
+        "read"
+      ]
+    ],
+    "0xa6e5c8": [
+      [
+        "0x75eff1",
+        "unjoined-literal"
+      ],
+      [
+        "0x75f107",
+        "unjoined-literal"
+      ],
+      [
+        "0x75f1a4",
+        "unjoined-literal"
+      ],
+      [
+        "0x75f38d",
+        "unjoined-literal"
+      ],
+      [
+        "0x75f41c",
+        "read"
+      ],
+      [
+        "0x75f54f",
+        "read"
+      ],
+      [
+        "0x75f61a",
+        "read"
+      ],
+      [
+        "0x75f735",
+        "read"
+      ],
+      [
+        "0x75f77a",
+        "unjoined-literal"
+      ],
+      [
+        "0x75f7b4",
+        "unjoined-literal"
+      ],
+      [
+        "0x75f7e7",
+        "unjoined-literal"
+      ],
+      [
+        "0x75f80b",
+        "unjoined-literal"
+      ],
+      [
+        "0x75fa3b",
+        "write"
+      ]
+    ]
+  },
+  "all_counter_sites": [
+    {
+      "branch": "0x74f4be",
+      "candidate": "counter_increment",
+      "conditional_services": [
+        "0x74f4de"
+      ],
+      "fallthrough": [
+        [
+          "0x74f4c6",
+          "stop",
+          "import:KERNEL32.dll!WaitForSingleObject"
+        ]
+      ],
+      "owner": "0x74f490",
+      "pc": "0x74f4b6",
+      "pre_store": null,
+      "pushed_register": 28,
+      "register_definitions": [
+        "0x74f497"
+      ],
+      "resume": "0x74f4bc",
+      "slot": "0x8a413c",
+      "stopped_predecessor_frontiers": [],
+      "taken": [
+        [
+          "0x74f4eb",
+          "ret",
+          ""
+        ]
+      ],
+      "verdict": "HOLD"
+    },
+    {
+      "branch": "0x74f589",
+      "candidate": "counter_decrement",
+      "conditional_services": [],
+      "fallthrough": [
+        [
+          "0x74f58f",
+          "stop",
+          "import:KERNEL32.dll!SetEvent"
+        ]
+      ],
+      "owner": "0x74f570",
+      "pc": "0x74f581",
+      "pre_store": "0x74f57a",
+      "pushed_register": 24,
+      "register_definitions": [
+        "0x74f571"
+      ],
+      "resume": "0x74f587",
+      "slot": "0x8a4144",
+      "stopped_predecessor_frontiers": [],
+      "taken": [
+        [
+          "0x74f596",
+          "ret",
+          ""
+        ]
+      ],
+      "verdict": "HOLD"
+    },
+    {
+      "branch": "0x74f648",
+      "candidate": "counter_decrement",
+      "conditional_services": [],
+      "fallthrough": [
+        [
+          "0x74f64e",
+          "stop",
+          "import:KERNEL32.dll!SetEvent"
+        ]
+      ],
+      "owner": "0x74f5e0",
+      "pc": "0x74f640",
+      "pre_store": "0x74f639",
+      "pushed_register": 28,
+      "register_definitions": [
+        "0x74f5e2",
+        "0x74f5f4"
+      ],
+      "resume": "0x74f646",
+      "slot": "0x8a4144",
+      "stopped_predecessor_frontiers": [
+        "0x74f60c",
+        "0x74f621"
+      ],
+      "taken": [
+        [
+          "0x74f656",
+          "ret",
+          ""
+        ]
+      ],
+      "verdict": "HOLD"
+    },
+    {
+      "branch": "0x74f789",
+      "candidate": "counter_decrement",
+      "conditional_services": [],
+      "fallthrough": [
+        [
+          "0x74f78f",
+          "stop",
+          "import:KERNEL32.dll!SetEvent"
+        ]
+      ],
+      "owner": "0x74f6f0",
+      "pc": "0x74f781",
+      "pre_store": "0x74f77a",
+      "pushed_register": 0,
+      "register_definitions": [
+        "0x74f76e"
+      ],
+      "resume": "0x74f787",
+      "slot": "0x8a4144",
+      "stopped_predecessor_frontiers": [],
+      "taken": [
+        [
+          "0x74f79a",
+          "ret",
+          ""
+        ]
+      ],
+      "verdict": "HOLD"
+    },
+    {
+      "branch": "0x74f896",
+      "candidate": "counter_decrement",
+      "conditional_services": [],
+      "fallthrough": [
+        [
+          "0x74f89c",
+          "stop",
+          "import:KERNEL32.dll!SetEvent"
+        ]
+      ],
+      "owner": "0x74f810",
+      "pc": "0x74f88e",
+      "pre_store": "0x74f887",
+      "pushed_register": 24,
+      "register_definitions": [
+        "0x74f82b",
+        "0x74f83f"
+      ],
+      "resume": "0x74f894",
+      "slot": "0x8a4144",
+      "stopped_predecessor_frontiers": [
+        "0x74f879"
+      ],
+      "taken": [
+        [
+          "0x74f8a4",
+          "ret",
+          ""
+        ]
+      ],
+      "verdict": "HOLD"
+    }
+  ],
+  "approved_sha": "055598f71787be3d9fe4c4b2e5b77a2ebbeb02a5494f32028f8925b9f65c6d91",
+  "baseline": "C:\\Users\\z\\fun\\Storm-Hawks-Skyrace\\runs\\sho-sync-roots-913311e\\generated",
+  "blocked_pre_and_teardown": {
+    "0x74f42e": "import:KERNEL32.dll!GetModuleHandleA",
+    "0x74f43e": "import:KERNEL32.dll!GetProcAddress",
+    "0x74f471": "import:KERNEL32.dll!CreateEventA",
+    "0x74f4a2": "not-near-direct-call",
+    "0x74f51d": "import:KERNEL32.dll!CloseHandle",
+    "0x74f52b": "import:MSVCR80.dll!free",
+    "0x74f60c": "import-value:MSVCR80.dll!free",
+    "0x74f621": "not-near-direct-call",
+    "0x74f6b6": "import:MSVCR80.dll!malloc",
+    "0x74f6d3": "import:MSVCR80.dll!free",
+    "0x74f749": "import:MSVCR80.dll!malloc",
+    "0x74f879": "import:MSVCR80.dll!free"
+  },
+  "catalog_sha": "6c9d356ea94d056bbcd25f284c296b4ab91b3187f8d93c7441cd86be40993fec",
+  "direct_contacts": {
+    "0x74f420": {
+      "owned": [
+        "0x74f6c6"
+      ]
+    },
+    "0x74f490": {
+      "owned": [
+        "0x74f552",
+        "0x74f5ef",
+        "0x74f721",
+        "0x74f83a"
+      ]
+    },
+    "0x74f510": {
+      "owned": [
+        "0x78da6d"
+      ]
+    },
+    "0x74f540": {
+      "owned": [
+        "0x6f5c9f",
+        "0x6f5cbb",
+        "0x706b76",
+        "0x706bbe",
+        "0x706c53",
+        "0x708fc9",
+        "0x715619",
+        "0x7157de",
+        "0x715a7b",
+        "0x715be3",
+        "0x715ce4",
+        "0x75591d",
+        "0x75f427",
+        "0x75f622",
+        "0x78da5b"
+      ],
+      "unlisted": [
+        "0x71593b",
+        "0x75eff8",
+        "0x75f1ad",
+        "0x75f781",
+        "0x78daba",
+        "0x78daeb",
+        "0x78db4b"
+      ]
+    },
+    "0x74f570": {
+      "owned": [
+        "0x6f90e3",
+        "0x706b96",
+        "0x706c08",
+        "0x708fbb",
+        "0x715632",
+        "0x715817",
+        "0x715aa6",
+        "0x715c2a",
+        "0x715cf8",
+        "0x755981",
+        "0x75f556",
+        "0x75f73c",
+        "0x78da64"
+      ],
+      "unlisted": [
+        "0x6f5d50",
+        "0x7159b5",
+        "0x7159cb",
+        "0x75f10c",
+        "0x75f392",
+        "0x75f7b9",
+        "0x75f7ec",
+        "0x75f815",
+        "0x78dafb",
+        "0x78db1c",
+        "0x78db5b"
+      ]
+    },
+    "0x74f5e0": {
+      "owned": [
+        "0x7159f6"
+      ]
+    },
+    "0x74f6a0": {
+      "owned": [
+        "0x6f5c76",
+        "0x706b69",
+        "0x7155de",
+        "0x74f7a9",
+        "0x7558f2"
+      ],
+      "ownerless": [
+        "0x75fa36"
+      ],
+      "unlisted": [
+        "0x78e2e6"
+      ]
+    },
+    "0x74f6f0": {
+      "owned": [
+        "0x74f7da",
+        "0x74f7f7"
+      ]
+    },
+    "0x74f7a0": {
+      "owned": [
+        "0x715d10"
+      ]
+    },
+    "0x74f7d0": {
+      "owned": [
+        "0x715cbc",
+        "0x715d2f"
+      ]
+    },
+    "0x74f7f0": {
+      "owned": [
+        "0x715861",
+        "0x715a17",
+        "0x715bac",
+        "0x715d68"
+      ]
+    },
+    "0x74f810": {
+      "owned": [
+        "0x715873",
+        "0x715bbe"
+      ]
+    },
+    "0x78da50": {}
+  },
+  "initial_pointer_slots": {
+    "0xa6cb90": "virtual-zero .data tail, not a live allocation",
+    "0xa6d260": "virtual-zero .data tail, not a live allocation",
+    "0xa6d66c": "virtual-zero .data tail, not a live allocation",
+    "0xa6e48c": "virtual-zero .data tail, not a live allocation",
+    "0xa6e548": "virtual-zero .data tail, not a live allocation",
+    "0xa6e5c8": "virtual-zero .data tail, not a live allocation"
+  },
+  "ordinary_wrapper_sources": [
+    {
+      "call": "0x6f5c9f",
+      "mode": 0,
+      "origin": "0xa6cb90",
+      "owner": "0x6f5c60",
+      "push": "0x6f5c9e",
+      "source": [
+        "0x6f5c6d",
+        "0x6f5c76"
+      ],
+      "stores_while_pointer_pending": [],
+      "to": "0x74f540"
+    },
+    {
+      "call": "0x6f5cbb",
+      "mode": 1,
+      "origin": "0xa6cb90",
+      "owner": "0x6f5c60",
+      "push": "0x6f5cba",
+      "source": [
+        "0x6f5cb3"
+      ],
+      "stores_while_pointer_pending": [],
+      "to": "0x74f540"
+    },
+    {
+      "call": "0x6f90e3",
+      "mode": null,
+      "origin": "0xa6cb90",
+      "owner": "0x6f9090",
+      "push": "0x6f90d8",
+      "source": [
+        "0x6f90bd"
+      ],
+      "stores_while_pointer_pending": [
+        "0x6f90d9"
+      ],
+      "to": "0x74f570"
+    },
+    {
+      "call": "0x706b76",
+      "mode": 1,
+      "origin": "0xa6d260",
+      "owner": "0x706b60",
+      "push": "0x706b70",
+      "source": [
+        "0x706b69"
+      ],
+      "stores_while_pointer_pending": [
+        "0x706b71"
+      ],
+      "to": "0x74f540"
+    },
+    {
+      "call": "0x706b96",
+      "mode": null,
+      "origin": "0xa6d260",
+      "owner": "0x706b90",
+      "push": "0x706b95",
+      "source": [
+        "0x706b90"
+      ],
+      "stores_while_pointer_pending": [],
+      "to": "0x74f570"
+    },
+    {
+      "call": "0x706bbe",
+      "mode": 1,
+      "origin": "0xa6d260",
+      "owner": "0x706ba0",
+      "push": "0x706bbd",
+      "source": [
+        "0x706bb6"
+      ],
+      "stores_while_pointer_pending": [],
+      "to": "0x74f540"
+    },
+    {
+      "call": "0x706c08",
+      "mode": null,
+      "origin": "0xa6d260",
+      "owner": "0x706be0",
+      "push": "0x706c07",
+      "source": [
+        "0x706bfe"
+      ],
+      "stores_while_pointer_pending": [],
+      "to": "0x74f570"
+    },
+    {
+      "call": "0x706c53",
+      "mode": 1,
+      "origin": "0xa6d260",
+      "owner": "0x706c20",
+      "push": "0x706c52",
+      "source": [
+        "0x706c4b"
+      ],
+      "stores_while_pointer_pending": [],
+      "to": "0x74f540"
+    },
+    {
+      "call": "0x708fbb",
+      "mode": null,
+      "origin": "0xa6d260",
+      "owner": "0x708dc0",
+      "push": "0x708fba",
+      "source": [
+        "0x708fb5"
+      ],
+      "stores_while_pointer_pending": [],
+      "to": "0x74f570"
+    },
+    {
+      "call": "0x708fc9",
+      "mode": 1,
+      "origin": "0xa6d260",
+      "owner": "0x708dc0",
+      "push": "0x708fc8",
+      "source": [
+        "0x708fc0"
+      ],
+      "stores_while_pointer_pending": [],
+      "to": "0x74f540"
+    },
+    {
+      "call": "0x715619",
+      "mode": 1,
+      "origin": "0xa6d66c",
+      "owner": "0x7155c0",
+      "push": "0x715600",
+      "source": [
+        "0x7155d5",
+        "0x7155de",
+        "0x7155f6"
+      ],
+      "stores_while_pointer_pending": [
+        "0x715601",
+        "0x715604",
+        "0x715607",
+        "0x71560a",
+        "0x71560d",
+        "0x715610",
+        "0x715613",
+        "0x715616"
+      ],
+      "to": "0x74f540"
+    },
+    {
+      "call": "0x715632",
+      "mode": null,
+      "origin": "0xa6d66c",
+      "owner": "0x7155c0",
+      "push": "0x71562b",
+      "source": [
+        "0x715623"
+      ],
+      "stores_while_pointer_pending": [
+        "0x71562c"
+      ],
+      "to": "0x74f570"
+    },
+    {
+      "call": "0x7157de",
+      "mode": 1,
+      "origin": "0xa6d66c",
+      "owner": "0x7157b0",
+      "push": "0x7157dd",
+      "source": [
+        "0x7157d6"
+      ],
+      "stores_while_pointer_pending": [],
+      "to": "0x74f540"
+    },
+    {
+      "call": "0x715817",
+      "mode": null,
+      "origin": "0xa6d66c",
+      "owner": "0x7157b0",
+      "push": "0x715814",
+      "source": [
+        "0x71580c"
+      ],
+      "stores_while_pointer_pending": [
+        "0x715815"
+      ],
+      "to": "0x74f570"
+    },
+    {
+      "call": "0x715a7b",
+      "mode": 1,
+      "origin": "0xa6d66c",
+      "owner": "0x715a70",
+      "push": "0x715a7a",
+      "source": [
+        "0x715a70"
+      ],
+      "stores_while_pointer_pending": [],
+      "to": "0x74f540"
+    },
+    {
+      "call": "0x715aa6",
+      "mode": null,
+      "origin": "0xa6d66c",
+      "owner": "0x715a70",
+      "push": "0x715aa5",
+      "source": [
+        "0x715a9f"
+      ],
+      "stores_while_pointer_pending": [],
+      "to": "0x74f570"
+    },
+    {
+      "call": "0x715be3",
+      "mode": 1,
+      "origin": "0xa6d66c",
+      "owner": "0x715bd0",
+      "push": "0x715be2",
+      "source": [
+        "0x715bdb"
+      ],
+      "stores_while_pointer_pending": [],
+      "to": "0x74f540"
+    },
+    {
+      "call": "0x715c2a",
+      "mode": null,
+      "origin": "0xa6d66c",
+      "owner": "0x715bd0",
+      "push": "0x715c27",
+      "source": [
+        "0x715c1f"
+      ],
+      "stores_while_pointer_pending": [
+        "0x715c28"
+      ],
+      "to": "0x74f570"
+    },
+    {
+      "call": "0x715ce4",
+      "mode": 1,
+      "origin": "0xa6d66c",
+      "owner": "0x715c40",
+      "push": "0x715ce3",
+      "source": [
+        "0x715cdc"
+      ],
+      "stores_while_pointer_pending": [],
+      "to": "0x74f540"
+    },
+    {
+      "call": "0x715cf8",
+      "mode": null,
+      "origin": "0xa6d66c",
+      "owner": "0x715c40",
+      "push": "0x715cf4",
+      "source": [
+        "0x715cec"
+      ],
+      "stores_while_pointer_pending": [
+        "0x715cf5"
+      ],
+      "to": "0x74f570"
+    },
+    {
+      "call": "0x75591d",
+      "mode": 1,
+      "origin": "0xa6e548",
+      "owner": "0x7558b0",
+      "push": "0x75591c",
+      "source": [
+        "0x755915"
+      ],
+      "stores_while_pointer_pending": [],
+      "to": "0x74f540"
+    },
+    {
+      "call": "0x755981",
+      "mode": null,
+      "origin": "0xa6e548",
+      "owner": "0x7558b0",
+      "push": "0x755980",
+      "source": [
+        "0x75597a"
+      ],
+      "stores_while_pointer_pending": [],
+      "to": "0x74f570"
+    },
+    {
+      "call": "0x75f427",
+      "mode": 1,
+      "origin": "0xa6e5c8",
+      "owner": "0x75f3b0",
+      "push": "0x75f424",
+      "source": [
+        "0x75f41c"
+      ],
+      "stores_while_pointer_pending": [],
+      "to": "0x74f540"
+    },
+    {
+      "call": "0x75f556",
+      "mode": null,
+      "origin": "0xa6e5c8",
+      "owner": "0x75f3b0",
+      "push": "0x75f555",
+      "source": [
+        "0x75f54f"
+      ],
+      "stores_while_pointer_pending": [],
+      "to": "0x74f570"
+    },
+    {
+      "call": "0x75f622",
+      "mode": 1,
+      "origin": "0xa6e5c8",
+      "owner": "0x75f5c0",
+      "push": "0x75f621",
+      "source": [
+        "0x75f61a"
+      ],
+      "stores_while_pointer_pending": [],
+      "to": "0x74f540"
+    },
+    {
+      "call": "0x75f73c",
+      "mode": null,
+      "origin": "0xa6e5c8",
+      "owner": "0x75f5c0",
+      "push": "0x75f73b",
+      "source": [
+        "0x75f735"
+      ],
+      "stores_while_pointer_pending": [],
+      "to": "0x74f570"
+    },
+    {
+      "call": "0x78da5b",
+      "mode": 0,
+      "origin": "[outer+8]",
+      "owner": "0x78da50",
+      "push": "0x78da5a",
+      "source": [
+        "0x78da55"
+      ],
+      "stores_while_pointer_pending": [],
+      "to": "0x74f540"
+    },
+    {
+      "call": "0x78da64",
+      "mode": null,
+      "origin": "[outer+8]",
+      "owner": "0x78da50",
+      "push": "0x78da63",
+      "source": [
+        "0x78da60"
+      ],
+      "stores_while_pointer_pending": [],
+      "to": "0x74f570"
+    }
+  ],
+  "pe_imports": {
+    "0x8a413c": {
+      "descriptor_rva": "0x606de4",
+      "hint": 556,
+      "iat_rva": "0x4a413c",
+      "ilt_rva": "0x606f84",
+      "index": 60,
+      "name": "InterlockedIncrement",
+      "name_rva": "0x60c9c2"
+    },
+    "0x8a4144": {
+      "descriptor_rva": "0x606de4",
+      "hint": 552,
+      "iat_rva": "0x4a4144",
+      "ilt_rva": "0x606f8c",
+      "index": 62,
+      "name": "InterlockedDecrement",
+      "name_rva": "0x60c9e6"
+    }
+  },
+  "post": "runs\\sho-thread-values-913311e\\generated",
+  "proposed": "pc\towner\tresume\tslot\tservice\n",
+  "publications": {
+    "0xa6cb90": [
+      "0x6f5c76",
+      "0x6f5c7d",
+      "0x6f5c60"
+    ],
+    "0xa6d260": [
+      "0x706b69",
+      "0x706b71",
+      "0x706b60"
+    ],
+    "0xa6d66c": [
+      "0x7155de",
+      "0x7155e5",
+      "0x7155c0"
+    ],
+    "0xa6e48c": [
+      "0x74f7a9",
+      "0x74f7ae",
+      "0x74f7a0"
+    ],
+    "0xa6e548": [
+      "0x7558f2",
+      "0x7558f7",
+      "0x7558b0"
+    ],
+    "0xa6e5c8": [
+      "0x75fa36",
+      "0x75fa3b",
+      null
+    ]
+  },
+  "sites_sha": "b938f55a8e543c2971b1b073c5537a696abc7610b454974d62eb0742d5becdca",
+  "switches_sha": "f1f6d020467566f24c6891fee0a1233b23cdc22ac243a2029c091ce1a9ba6390"
+}

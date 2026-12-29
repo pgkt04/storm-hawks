@@ -1,0 +1,38 @@
+--- a/tools/lift/whole/local_input.cpp	2026-12-29 12:12:02.218198400 +1100
++++ b/tools/lift/whole/local_input.cpp	2026-12-29 12:12:02.220723800 +1100
+@@ -1,3 +1,4 @@
++#include "clock_units.hpp"
+ #include "service.hpp"
+ 
+ #include <chrono>
+@@ -15,15 +16,11 @@
+ // names, handles, command lines or host environment strings reach the OS.
+ LocalInput sample_input() {
+     using namespace std::chrono;
+-    using hundred_ns = duration<std::int64_t, std::ratio<1, 10'000'000>>;
+-    constexpr auto filetime_epoch = sys_days{year{1601}/January/1};
+-    const auto wall = duration_cast<hundred_ns>(system_clock::now().time_since_epoch()).count()
+-                    - duration_cast<hundred_ns>(filetime_epoch.time_since_epoch()).count();
+     const auto now = steady_clock::now().time_since_epoch();
+     LocalInput result{};
+-    result.filetime = static_cast<std::uint64_t>(wall);
+-    result.counter = static_cast<std::uint64_t>(duration_cast<nanoseconds>(now).count());
+-    result.frequency = 1'000'000'000;
++    result.filetime = clock_units::filetime(system_clock::now().time_since_epoch());
++    result.counter = clock_units::counter(now);
++    result.frequency = clock_units::counter_frequency;
+ #ifdef _WIN32
+     result.ticks_ms = GetTickCount64();
+     result.process_id = GetCurrentProcessId();
+--- a/tools/lift/whole/service.cpp	2026-12-29 12:12:02.219197100 +1100
++++ b/tools/lift/whole/service.cpp	2026-12-29 12:12:02.256282500 +1100
+@@ -66,6 +66,9 @@
+     case Service::lead_byte:
+         lead_byte_service(frame);
+         break;
++    case Service::startup_info:  // A constant record; no host state is involved.
++        clock_service(frame, service);
++        break;
+     default:
+         m.environment.input = sample_input();
+         clock_service(frame, service);

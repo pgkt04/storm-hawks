@@ -1,0 +1,87 @@
+{
+  "by_form_imm8": {
+    "SHLD:23": 80,
+    "SHLD:25": 80,
+    "SHLD:3": 4,
+    "SHLD:30": 80,
+    "SHRD:1": 6,
+    "SHRD:14": 80,
+    "SHRD:15": 4,
+    "SHRD:16": 2,
+    "SHRD:18": 80,
+    "SHRD:19": 4,
+    "SHRD:24": 1,
+    "SHRD:28": 80,
+    "SHRD:3": 1,
+    "SHRD:6": 4,
+    "SHRD:7": 4,
+    "SHRD:8": 5
+  },
+  "by_owner_form": {
+    "0x40a4f0:SHRD": 1,
+    "0x426650:SHRD": 1,
+    "0x4b2dd0:SHRD": 1,
+    "0x591be0:SHRD": 1,
+    "0x711330:SHRD": 2,
+    "0x711400:SHRD": 2,
+    "0x791340:SHRD": 3,
+    "0x7913b0:SHLD": 244,
+    "0x7913b0:SHRD": 260
+  },
+  "census_tsv_sha256": "5c34207d9e432ce226fafe32c87edd5265b631371a76053428c02dcae49fc358",
+  "check_sha256": "bef8ad4d3cac161fd59fbacd7348a5d421f3f395f11001c11238b0d018ac24f3",
+  "controls": {
+    "accepted": {
+      "paired_metadata": 16,
+      "relocated": 2
+    },
+    "accepted_total": 18,
+    "refused": {
+      "cl": 2,
+      "different_overflow_graph": 1,
+      "effect_order": 88,
+      "extent": 24,
+      "input_arity": 180,
+      "inserted_effect": 90,
+      "malformed_graph": 10,
+      "memory_mod": 6,
+      "missing_effect": 90,
+      "missing_or_wrong_image": 10,
+      "mnemonic": 12,
+      "node_offset": 248,
+      "node_space": 248,
+      "node_width": 248,
+      "null_output": 90,
+      "numeric_offset_type": 287,
+      "numeric_width_type": 409,
+      "opcode": 90,
+      "operand_order": 68,
+      "operation_length": 90,
+      "prefix": 22,
+      "record": 10,
+      "renamed_flag": 2,
+      "renamed_scratch": 2,
+      "selector_or_type": 14,
+      "single_raw_bit": 64
+    },
+    "refused_total": 2405
+  },
+  "distinct_encodings": 47,
+  "inputs_sha256": {
+    "image": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "listing": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "owners": "c09f51c817ecc91df5a06f6199f1b19700f0ddcf1c6512be8c2cbde896ca868b",
+    "sites": "9b5ee5e59ed724f9816b6081886bcd0e381ea26a25c4acadfde36c78a68ca41a",
+    "widths": "dad95aeb16bec34ec919b5b23b73a62ea5be541dd79b3cf023ffd3239ba4ac6f"
+  },
+  "mode": "structural-only; no client IR or machine instructions executed",
+  "module_sha256": "c00058fea101debcdef7f385c52551b645b2dcb8a6bd012c4fd84371c8508613",
+  "owners": 8,
+  "selector_sidecar_bytes_consumed": 920218,
+  "sites": {
+    "SHLD": 244,
+    "SHRD": 271
+  },
+  "target_selector_bytes": 0,
+  "total": 515
+}

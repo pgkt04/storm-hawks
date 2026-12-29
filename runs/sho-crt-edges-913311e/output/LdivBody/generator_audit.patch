@@ -1,0 +1,120 @@
+--- a/tools/lift/whole/generate.py
++++ b/tools/lift/whole/generate.py
+@@ -30,6 +30,7 @@
+ import scalar_shape
+ import compare_shape
+ import import_flow
++import ldiv_calls
+ import repe_cmpsb
+ import path_scope
+ import rep_string
+@@ -47,6 +48,7 @@
+ LIBRARIES = REPO / 'runs/sho-libraries-913311e'
+ OUTPUT = METHODS / 'generated'
+ STRING_GRANTS = LIBRARIES / 'output/StringSlots/grants.tsv'
++LDIV_GRANTS = REPO / 'runs/sho-crt-edges-913311e/output/LdivCalls/sites.tsv'
+ ALLOCATION_EVIDENCE = LIBRARIES / 'output/HeapReview/evidence.json'
+ PRECISION_SITES = PRECISION / 'output/PrecisionSites/receipt.json'
+ FLAG_EVIDENCE = PRECISION / 'output/FlagPair/receipt.json'
+@@ -223,6 +225,7 @@
+         self.slots_used = set()
+         self.module_uses = None
+         self.path_scope = None
++        self.ldiv_sites = {}
+         self.mapped_header = set()
+         self.ops = Operations()
+         self.calls = []
+@@ -274,6 +277,8 @@
+                         effect = 'module_file_name'
+                     if effect is None and va in path_scope.USES:
+                         effect = path_scope.match(self.path_scope, row, owner, self.image)
++                    if effect is None and external == ldiv_calls.IMPORT:
++                        effect = ldiv_calls.service(row, owner, self.ldiv_sites, integer.RAM)
+                     if effect:
+                         self.effects.append((va, effect, external))
+                         return 'service', f'local_call(m,{va:#x},Service::{effect});', ''
+@@ -503,14 +508,14 @@
+     # translator input changes, never just because the host implementation did.
+     modules = [integer, image_data, abi, frame_rules, sse_lower, thread_view, return_frame, import_flow, carry_shapes,
+                boot, x87_shapes, image_headers, repe_cmpsb, rep_string, boot.tls_shape, flag_pair, cpu_view, vfs_descriptor,
+-               module_flow, scalar_shape, fp_register, compare_shape]
++               module_flow, scalar_shape, fp_register, compare_shape, ldiv_calls]
+     tools = [Path(__file__), Path(path_scope.__file__), *(Path(m.__file__) for m in modules),
+              Path(integer.__file__).with_name('dup_load.py'), export.parent / 'proposed.tsv',
+              export / 'method_outcomes.tsv', export.parent / 'checks/verified-owners.json',
+              Path(__file__).resolve().parents[2] / 'offline/pe_imports.py', abi.SERVICES,
+              frame_rules.LEDGER, PRECISION_SITES, FLAG_EVIDENCE, ALLOCATION_EVIDENCE,
+              export.parent / 'output/ImportStubs/sites.tsv',
+-             export.parent / 'output/DataImport/receipt.json', STRING_GRANTS,
++             export.parent / 'output/DataImport/receipt.json', STRING_GRANTS, LDIV_GRANTS,
+              export / 'indexed/sho.text.jsonl.gz.widths',
+              export / 'indexed/sho.text.jsonl.gz.tsv', export / 'indexed/index.json',
+              export.parent / 'output/TlsShape/operands.tsv', REPO / 'tools/ghidra_listing.py']
+@@ -576,6 +581,7 @@
+                         command=command, slots=slots)
+     compiler.tls = boot.tls_sites(export.parent / 'output/TlsShape/operands.tsv', layout)
+     compiler.no_return = terminal
++    compiler.ldiv_sites = ldiv_calls.approved(LDIV_GRANTS.read_bytes(), image, layout, imports)
+     if focus is None or any(use.owner == focus for use in module_flow.USES):
+         compiler.module_uses = module_flow.collect(export, image, layout, imports, denied)
+     if focus is None or any(use.owner == focus for use in path_scope.USES.values()):
+@@ -650,6 +656,8 @@
+     require(compiler.kinds['initializer'] == compiler.kinds['data'] == 1, 'missing startup boundary')
+     require(all(compiler.stops[reason] == 1 for reason in terminal.values()), 'unaccounted non-returning call')
+     require(compiler.slots_used == slots.keys(), 'incomplete string slot coverage')
++    require({pc for pc, effect, name in compiler.effects if effect == 'long_divide' and name == ldiv_calls.IMPORT} ==
++            compiler.ldiv_sites.keys(), 'incomplete ldiv import coverage')
+     require({pc for pc, name, _ in compiler.effects if name == 'module_file_name'} == module_flow.BY_PC.keys(),
+             'module path closed proof missing')
+     require(stubs.keys() <= {pc for pc, _, _ in compiler.effects}, 'incomplete thunk coverage')
+--- a/tools/lift/audit_whole.py
++++ b/tools/lift/audit_whole.py
+@@ -143,6 +143,7 @@
+         self.export = export
+         self.rows = {}
+         self.stubs = None
++        self.ldiv = None
+         raw = Path(__file__).with_name('whole').joinpath('services.tsv').read_bytes().replace(b'\r\n', b'\n')
+         if hashlib.sha256(raw).hexdigest() != '4af12da5c428781439542575db3956e8c22365664fac212b1d520fef85e4b799':
+             raise ValueError('unreviewed direct services')
+@@ -177,6 +178,22 @@
+             raise ValueError(f'{address}: not an approved memory service caller')
+         return (item['service'], item['module'] + '!' + item['name']), bytes.fromhex(item['call_bytes'])
+ 
++    def long_divide(self, address, owner, ops):
++        if self.ldiv is None:
++            path = Path(__file__).resolve().parents[2] / 'runs/sho-crt-edges-913311e/output/LdivCalls/sites.tsv'
++            raw = path.read_bytes()
++            if hashlib.sha256(raw).hexdigest() != 'a758ee3380bc8f25b7a3cfe99ddc8dd75daaf5df17ef274d06f2d65b89c769d5':
++                raise ValueError('unreviewed ldiv caller ledger')
++            self.ldiv = {r['va']: r['owner'] for r in csv.DictReader(io.StringIO(raw.decode('ascii')), delimiter='\t')
++                         if r['status'] == 'qualified'}
++        tmp, sp = ['unique', 388864, 4], ['register', 16, 4]
++        if not owner or self.ldiv.pop(address, None) != owner or ops != [
++                ['COPY', tmp, [['ram', 0x8a45f0, 4]]], ['INT_SUB', sp, [sp, ['const', 4, 4]]],
++                ['STORE', None, [['space', 'ram', 0], sp, ['const', int(address, 16)+6, 4]]],
++                ['CALLIND', None, [tmp]]]:
++            raise ValueError(f'{address}: not a reviewed ldiv caller')
++        return 'long_divide', 'MSVCR80.dll!ldiv'
++
+     def consume(self, address, owner, target, size, ops, image):
+         if size == 5:
+             expected, encoded = self.near(address, owner, target)
+@@ -194,6 +211,8 @@
+                 expected = 'canonicalize_path', 'SHLWAPI.dll!PathCanonicalizeA'
+             elif (address, owner, slot) == ('0x404204', '0x404190', 0x8a4688):
+                 expected = 'resource_environment', 'MSVCR80.dll!getenv'
++            elif slot == 0x8a45f0:
++                expected = self.long_divide(address, owner, ops)
+             encoded = b'\xff\x15' + slot.to_bytes(4, 'little')
+         if not expected or self.rows.pop(address, None) != expected:
+             raise ValueError(f'{address}: service binding differs from approved site')
+@@ -424,6 +443,8 @@
+         raise ValueError('incomplete register import group')
+     if services.rows:
+         raise ValueError('unmatched service declaration')
++    if services.ldiv:
++        raise ValueError('incomplete ldiv caller set')
+     check_functions(generated / 'functions.tsv', functions)
+     return dict(ok=True, export=totals, functions=num_functions, entry_kinds=entry_kinds, kinds=kinds,
+                 stops=kinds['stop'], stopped_ops=stop_ops,

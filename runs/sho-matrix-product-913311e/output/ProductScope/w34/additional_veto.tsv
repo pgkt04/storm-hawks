@@ -1,0 +1,9 @@
+pc	reason	byte_witnesses
+0x510f81	right ADD EAX,0xe0 after published call, fixed-address suffix not ESP or proved heap	0x510f73:05e000000050;0x5a7542:b88029a6008b4c240464890d000000005983c40cc3
+0x58a414	right ADD EBX,0x4100 then PUSH; receiver-relative field is not a proved local/allocation	0x58a3f7:81c30041000053
+0x58a564	right ADD EBX,0x4140 then PUSH; receiver-relative field is not a proved local/allocation	0x58a547:81c34041000053
+0x59dfaa	left LEA EAX,[EBX+0x20]; no general receiver authority	0x59dfa1:8d4320f3a5508bca51
+0x5e86c0	right PUSH EBX; [ESP+0x28] and parent stack LEA, no callee-local or live heap proof	0x5e86b0:53;0x5e86a6:8b5c2428;0x5e8a01:8d5424505250518d54242452e86efcffff
+0x5e86f9	right PUSH EBX; [ESP+0x28] and parent stack LEA, no callee-local or live heap proof	0x5e86e6:53;0x5e86a6:8b5c2428;0x5e8a01:8d5424505250518d54242452e86efcffff
+0x5e8726	right PUSH EBX; [ESP+0x28] and parent stack LEA, no callee-local or live heap proof	0x5e871c:53;0x5e86a6:8b5c2428;0x5e8a01:8d5424505250518d54242452e86efcffff
+0x5f3e84	out and left fields of one ESI base (+0x48/+0x14); two heap sentinels cannot bind this relation	0x5f3e5c:8d5e48d9470857dcc883c614d9c256decb53

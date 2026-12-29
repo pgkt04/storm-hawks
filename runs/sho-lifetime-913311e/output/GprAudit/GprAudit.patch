@@ -1,0 +1,98 @@
+--- a/tools/lift/whole/program.cpp
++++ b/tools/lift/whole/program.cpp
+@@ -110,11 +110,14 @@
+     // not just the architectural push slot somewhere inside global stack bounds.
+     if (!m.policy.fits_service(step.reg(esp, 4), 2 * sizeof(u32)))
+         throw Fault{Stop::bad_call, pc, Status::ok, CallStatus::stack_bounds};
++    // Preserve the existing snapshot checks before committing the push. The
++    // external helper provides no incoming volatile values to its callback.
++    auto entry = observe(step);
++    step.invalidate_volatile();
+     step.call(owner, helper, resume);
+     auto& walk = m.init.emplace(m.ram, m.stack);
+     const auto held = m.policy.hold_return();
+     if (!held.depth()) return stop(pc, "CALL", "initializer requires an ordinary return frame");
+-    // The real CALL has retired; sampling its register snapshot is not another
+-    // instruction, even when that was the last unit of instruction budget.
+-    const auto result = walk.begin(request, observe(step), held.depth());
++    entry.esp = u32(step.reg(esp, 4)); // Actual pushed slot, no extra Step or budget.
++    const auto result = walk.begin(request, entry, held.depth());
+     if (auto* item = std::get_if<startup_c::EnterCallback>(&result)) {
+@@ -142,10 +145,13 @@
+     const auto result = m.init->callback_return({pc, cleanup, held.depth(), observe(step)});
++    step.invalidate_volatile();
+     if (auto* item = std::get_if<startup_c::EnterCallback>(&result)) {
+         step.retire(); // keep the outer return word and the same shadow frame
+         m.init_frame = held;
+         return {u32(item->entry), u32(item->entry)};
+     }
+-    if (!std::holds_alternative<startup_c::HelperReturn>(result))
++    const auto* returned = std::get_if<startup_c::HelperReturn>(&result);
++    if (!returned)
+         return stop(pc, "RET", "initializer lost frame, table or saved register");
++    step.put(0, 4, returned->eax); // Only the checked full callback result survives.
+     const auto next = step.ret(cleanup, held);
+     m.init.reset();
+--- a/tests/lift/whole/test_FrameIntegration.cpp
++++ b/tests/lift/whole/test_FrameIntegration.cpp
+@@ -62,4 +62,5 @@
+     void reg(unsigned off, u32 value) {
++        regs.gpr_known |= u32{0xf} << off; // synthetic independent dword definition
+         for (unsigned i = 0; i < 4; ++i) regs.gpr[off + i] = u8(value >> (8 * i));
+     }
+     u32 reg(unsigned off) const {
+@@ -119,3 +120,4 @@
+     b.reg(0, 0); transfer(ret(b, ret1, 1, 0), cb2, cb2);
++    b.reg(0, 0);
+     transfer(ret(b, ret2, 1, 0), start, resume);
+ }
+@@ -212,4 +214,5 @@
+     State m; m.enter(); m.reg(0, 0);
+     transfer(ret(m, ret1, 1, 0), cb2, cb2);
++    m.reg(0, 0);
+     m.put(begin + 4, 0); // visited prefix changed between the two callbacks
+     blocked(ret2, [&] { ret(m, ret2, 1, 0); });
+@@ -257,3 +260,4 @@
+         transfer(ret(m, ret1, 1, 0), cb2, cb2);
++        m.reg(0, 0);
+         transfer(ret(m, ret2, 1, 0), start, resume);
+     }
+@@ -269,2 +273,33 @@
++void volatile_observations() {
++    State pre;
++    Step unknown(pre, site, 1);
++    unknown.invalidate_volatile();
++    unknown.retire();
++    fault(site, Stop::undefined_gpr, CallStatus::unknown, [&] { pre.enter(); });
++    REQUIRE(pre.remaining == 63 && !pre.init && pre.policy.depth() == 0 && pre.get(h) == sentinel);
++
++    State missing;
++    missing.enter();
++    fault(ret1, Stop::undefined_gpr, CallStatus::unknown, [&] { ret(missing, ret1, 1, 0); });
++    REQUIRE(missing.remaining == 63 && missing.policy.depth() == 1 && missing.get(h) == resume);
++    missing.reg(0, 0);
++    blocked(ret1, [&] { ret(missing, ret1, 1, 0); }); // cannot revive a spent observation
++
++    State m;
++    const auto clobbered = [&](unsigned off) {
++        fault(site, Stop::undefined_gpr, CallStatus::unknown, [&] { (void)Step(m, site, 1).reg(off, 4); });
++    };
++    m.enter();
++    for (unsigned off : {0u, 4u, 8u}) clobbered(off);
++    m.reg(0, 0); m.reg(4, 1); m.reg(8, 2);
++    transfer(ret(m, ret1, 1, 0), cb2, cb2);
++    for (unsigned off : {0u, 4u, 8u}) clobbered(off);
++    m.reg(0, 0x80010000u); m.reg(4, 1); m.reg(8, 2);
++    transfer(ret(m, ret2, 1, 0), start, resume);
++    clobbered(4); clobbered(8);
++    REQUIRE(Step(m, site, 1).reg(0, 4) == 0x80010000u);
++    REQUIRE(m.remaining == 61 && m.policy.depth() == 0 && !m.init);
++}
++
+ void budgets_and_final_retirement() {
+     State last(1); last.enter();
+@@ -282,3 +317,4 @@
+ int main() {
++    volatile_observations();
+     nested_lifo();
+     foreign_and_spent_receipts();

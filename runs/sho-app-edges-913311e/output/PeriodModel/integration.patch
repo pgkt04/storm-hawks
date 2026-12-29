@@ -1,0 +1,51 @@
+--- a/tools/lift/whole/program.hpp
++++ b/tools/lift/whole/program.hpp
+@@ -10,3 +10,4 @@
+ #include "class_window.hpp"
++#include "period_model.hpp"
+ #include <optional>
+ 
+@@ -54,3 +55,4 @@
+     std::optional<WindowState> window;
++    period_model::State period{};
+     startup_c::Stack stack{};
+     // Walk borrows this Client's RAM. In-place, nonmoving storage keeps the
+--- a/tools/lift/whole/service.hpp
++++ b/tools/lift/whole/service.hpp
+@@ -13,3 +13,4 @@
+     allocate_new, allocate_array, canonicalize_path, resource_environment, long_divide,
++    period_begin, period_end,
+     release_new, release_array, string_search, load_cursor, register_class
+ };
+--- a/tools/lift/whole/service.cpp
++++ b/tools/lift/whole/service.cpp
+@@ -2,3 +2,4 @@
+ #include "scale_storage.hpp"
+ #include "window_services.hpp"
++#include "period_services.hpp"
+ #include "release_storage.hpp"
+@@ -35,3 +36,5 @@
+     case Service::startup_info: return {1, false, false};
++    case Service::period_begin:
++    case Service::period_end:
+     case Service::performance_counter:
+     case Service::performance_frequency: return {1, false, true};
+@@ -98,3 +101,18 @@
+     }
++    case Service::period_begin: {
++        const auto request = period_services::Boundary::require_begin(m, frame, m.period);
++        const auto sample = sample_input();
++        const auto next = request.prepare(sample);
++        finish();
++        m.period = next;
++        m.environment.input = sample;
++        return;
++    }
++    case Service::period_end: {
++        const auto next = period_services::Boundary::end(m, frame, m.period);
++        finish();
++        m.period = next;
++        return;
++    }
+     case Service::set_app:
+     case Service::get_fmode:

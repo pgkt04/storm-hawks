@@ -1,0 +1,286 @@
+{
+ "vtable": {
+  "address": "8a7e74",
+  "+04": "419df0",
+  "+10": "41a010",
+  "+24": "419bb0",
+  "block": "8a7fb8",
+  "block +00": "41aab0"
+ },
+ "root": {
+  "singleton": "a53f10",
+  "filesystem_field": "+0c",
+  "constructors": "4048c0 403e60 403d10 408fb0 419d30"
+ },
+ "probe_result": {
+  "present": "2 file, 1 directory",
+  "missing": 0,
+  "empty name": 0
+ },
+ "read_outcomes": [
+  "empty",
+  "missing",
+  "no-buffer",
+  "read",
+  "read-failed"
+ ],
+ "extra_stops": {
+  "41a0d9": "import-value:MSVCR80.dll!fseek",
+  "419d20": "instruction:RDTSC"
+ },
+ "sites": {
+  "404371": {
+   "role": "probe",
+   "owner": "404190",
+   "form": "register",
+   "target": "419df0",
+   "args": 2,
+   "callee_pop": 8,
+   "resume": "404373",
+   "return_slot_offset": 220,
+   "w6_reason": "not-near-direct-call"
+  },
+  "4043ab": {
+   "role": "read whole file",
+   "owner": "404190",
+   "form": "register",
+   "target": "41a010",
+   "args": 2,
+   "callee_pop": 8,
+   "resume": "4043ad",
+   "return_slot_offset": 220,
+   "w6_reason": "not-near-direct-call"
+  },
+  "4045e9": {
+   "role": "release returned block at zero references",
+   "owner": "404190",
+   "form": "register",
+   "target": "41aab0",
+   "args": 1,
+   "callee_pop": 4,
+   "resume": "4045eb",
+   "return_slot_offset": 216,
+   "w6_reason": "not-near-direct-call"
+  },
+  "419c0e": {
+   "role": "open for reading",
+   "owner": "419bb0",
+   "form": "iat",
+   "target": "MSVCR80.dll!fopen",
+   "args": 2,
+   "callee_pop": 0,
+   "resume": "419c14",
+   "return_slot_offset": 60,
+   "w6_reason": "import:MSVCR80.dll!fopen"
+  },
+  "419ec4": {
+   "role": "attributes only",
+   "owner": "419df0",
+   "form": "iat",
+   "target": "KERNEL32.dll!GetFileAttributesExA",
+   "args": 3,
+   "callee_pop": 12,
+   "resume": "419eca",
+   "return_slot_offset": 132,
+   "w6_reason": "import:KERNEL32.dll!GetFileAttributesExA"
+  },
+  "41a0bf": {
+   "role": "open through vtable +24",
+   "owner": "41a010",
+   "form": "register",
+   "target": "419bb0",
+   "args": 2,
+   "callee_pop": 8,
+   "resume": "41a0c1",
+   "return_slot_offset": 124,
+   "w6_reason": "not-near-direct-call"
+  },
+  "41a0e4": {
+   "role": "whole-file read",
+   "owner": "41a010",
+   "form": "register",
+   "target": "MSVCR80.dll!fseek",
+   "args": 3,
+   "callee_pop": 0,
+   "resume": "41a0e6",
+   "return_slot_offset": 128,
+   "w6_reason": "not-near-direct-call"
+  },
+  "41a0e7": {
+   "role": "whole-file read",
+   "owner": "41a010",
+   "form": "iat",
+   "target": "MSVCR80.dll!ftell",
+   "args": 1,
+   "callee_pop": 0,
+   "resume": "41a0ed",
+   "return_slot_offset": 132,
+   "w6_reason": "import:MSVCR80.dll!ftell"
+  },
+  "41a0f8": {
+   "role": "whole-file read",
+   "owner": "41a010",
+   "form": "register",
+   "target": "MSVCR80.dll!fseek",
+   "args": 3,
+   "callee_pop": 0,
+   "resume": "41a0fa",
+   "return_slot_offset": 144,
+   "w6_reason": "not-near-direct-call"
+  },
+  "41a115": {
+   "role": "whole-file read",
+   "owner": "41a010",
+   "form": "iat",
+   "target": "MSVCR80.dll!fclose",
+   "args": 1,
+   "callee_pop": 0,
+   "resume": "41a11b",
+   "return_slot_offset": 128,
+   "w6_reason": "import:MSVCR80.dll!fclose"
+  },
+  "41a193": {
+   "role": "whole-file read",
+   "owner": "41a010",
+   "form": "iat",
+   "target": "MSVCR80.dll!fclose",
+   "args": 1,
+   "callee_pop": 0,
+   "resume": "41a199",
+   "return_slot_offset": 128,
+   "w6_reason": "import:MSVCR80.dll!fclose"
+  },
+  "41a23e": {
+   "role": "whole-file read",
+   "owner": "41a010",
+   "form": "iat",
+   "target": "MSVCR80.dll!fread",
+   "args": 4,
+   "callee_pop": 0,
+   "resume": "41a244",
+   "return_slot_offset": 132,
+   "w6_reason": "import:MSVCR80.dll!fread"
+  },
+  "41a27a": {
+   "role": "whole-file read",
+   "owner": "41a010",
+   "form": "iat",
+   "target": "MSVCR80.dll!fclose",
+   "args": 1,
+   "callee_pop": 0,
+   "resume": "41a280",
+   "return_slot_offset": 120,
+   "w6_reason": "import:MSVCR80.dll!fclose"
+  },
+  "41a2a7": {
+   "role": "release failed block",
+   "owner": "41a010",
+   "form": "register",
+   "target": "41aab0",
+   "args": 1,
+   "callee_pop": 4,
+   "resume": "41a2a9",
+   "return_slot_offset": 120,
+   "w6_reason": "not-near-direct-call"
+  }
+ },
+ "stops_on_success_path": {
+  "404190 to parsed section": [
+   "404204 import:MSVCR80.dll!getenv",
+   "4042b7 import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ",
+   "4042d2 import:MSVCP80.dll!??$?8DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z",
+   "4042fc import:MSVCP80.dll!??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z",
+   "404311 import:MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ",
+   "404337 import:MSVCP80.dll!??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PBD@Z",
+   "40434f import:MSVCP80.dll!??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z",
+   "404371 not-near-direct-call",
+   "404382 import:MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ",
+   "4043ab not-near-direct-call",
+   "4043be import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+   "404441 import:MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+  ],
+  "419df0 present": [
+   "419e21 import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+   "419e4d import:MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ",
+   "419e66 import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+   "419e93 import:MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ",
+   "419ea3 import:MSVCP80.dll!??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z",
+   "419ebd import:MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ",
+   "419ec4 import:KERNEL32.dll!GetFileAttributesExA",
+   "419ed8 import:MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ",
+   "419f40 instruction:SBB"
+  ],
+  "41a010 read": [
+   "41a04a import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+   "41a073 import:MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ",
+   "41a082 import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+   "41a0ac import:MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ",
+   "41a0bf not-near-direct-call",
+   "41a0d9 import-value:MSVCR80.dll!fseek",
+   "41a0e4 not-near-direct-call",
+   "41a0e7 import:MSVCR80.dll!ftell",
+   "41a0f8 not-near-direct-call",
+   "41a132 call-thunk",
+   "41a1d0 import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+   "41a1f8 import:MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ",
+   "41a23e import:MSVCR80.dll!fread",
+   "41a27a import:MSVCR80.dll!fclose"
+  ],
+  "419bb0 open": [
+   "419bf1 import:MSVCP80.dll!??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z",
+   "419c07 import:MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ",
+   "419c0e import:MSVCR80.dll!fopen",
+   "419c25 import:MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+  ]
+ },
+ "stops_in_helper_bodies": {
+  "403420": [
+   "403479 import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+   "40349a import:KERNEL32.dll!GetModuleFileNameA",
+   "4034a9 import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+   "4034d3 import:MSVCP80.dll!??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z",
+   "4034e5 import:MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ",
+   "4034fc import:MSVCP80.dll!?end@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ",
+   "40350b import:MSVCP80.dll!?begin@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ",
+   "40353c import:MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+  ],
+  "401c30": [
+   "401c4c import:MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ",
+   "401c57 import:MSVCP80.dll!?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ"
+  ],
+  "620e60": [
+   "620e9f call-thunk"
+  ],
+  "620be0": [
+   "620c1a instruction:RDTSC",
+   "620c22 call-thunk",
+   "620c42 import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z",
+   "620d38 import:KERNEL32.dll!WaitForSingleObject",
+   "620dc6 not-near-direct-call",
+   "620de0 import:MSVCP80.dll!??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ",
+   "620de7 call-thunk",
+   "620e24 import:MSVCR80.dll!memmove_s",
+   "620e42 import:KERNEL32.dll!ReleaseMutex"
+  ],
+  "419d20": [
+   "419d20 instruction:RDTSC"
+  ],
+  "41a830": [
+   "41a88f call-thunk",
+   "41a8e8 not-near-direct-call"
+  ],
+  "41aab0": [
+   "41aac0 call-thunk"
+  ]
+ },
+ "assumptions": [
+  "callees keep EBX/ESI/EDI/EBP and use only the argument bytes in their contract",
+  "callees change caller stack cells only through the objects and buffers passed to them",
+  "MSVC80 operator new never returns NULL (null branches are not claimed)",
+  "std::string members follow their decorated MSVC ABI; string contents are not evaluated",
+  "404190 is walked only for the readFile result that owns one block reference",
+  "parsed-section releases 40442f, 40457a and 4045c4 are unidentified thiscalls popping one word",
+  "the object graph is the one built by 4048c0->403e60->403d10->408fb0->419d30; a different object or vtable at run time must stop"
+ ],
+ "grants": []
+}

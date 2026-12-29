@@ -1,0 +1,10 @@
+--- a/tools/lift/integer/call_policy.hpp
++++ b/tools/lift/integer/call_policy.hpp
+@@ -122,6 +122,7 @@
+           })) {}
+ 
+     constexpr std::size_t depth() const noexcept { return depth_; }
++    [[nodiscard]] constexpr bool has_return_hold() const noexcept { return held_depth_ != 0; }
+ 
+     // Level 1 is the oldest live frame. Observe only the protected record,
+     // never a guest-supplied return word. Helper and held frames are not callers.

@@ -1,0 +1,302 @@
+diff --git a/tests/test_skyrace.py b/tests/test_skyrace.py
+index dbd542c..6430081 100644
+--- a/tests/test_skyrace.py
++++ b/tests/test_skyrace.py
+@@ -11,32 +11,80 @@ SPACE = 'saharr_test_2'
+ START = 'Offline mode requested. Using space:  saharr_test_2'
+ WORLD = [START, "[EnterOfflineWorld] creating entity, entityType='Avatar' startPosition=(-165, 0, 365)",
+          '[EnterOfflineWorld] controlEntity granted, seeding properties...', '[EnterOfflineWorld] enterWorld() completed OK']
+-RACE = ['[RACE] beginSolo startspace: 1', '[RACE] Avatar.enterWorld() called in race space',
+-        '[Race] Player Crossed FinishLine', "[RACE] restorePlayerAndExit: re-entering world fresh for 'Offline'", WORLD[-1]]
++RACE = ['[RACE] beginSolo startspace: 1', '[RACE] Avatar.enterWorld() called in race space', '[RACE] START COUNTDOWN',
++        *(f'[RACE] Waypoint reached {target} / 2' for target in (0, 1, 2, 0, 1, 2, 0)),
++        '[Race] Player Crossed FinishLine', "[RACE] restorePlayerAndExit: re-entering world fresh for 'Offline'",
++        *WORLD[1:], '[RACE] WorldMode re-entered via fresh EnterOfflineWorld']
++
++
++def verdict(lines, goal, tail=''):
++    return skyrace.observe(lines, SPACE, goal, tail)['status']
+ 
+ 
+ class Evidence(unittest.TestCase):
+-    def test_return_requires_ordered_world_race_and_second_entry(self):
+-        self.assertEqual(skyrace.observe(WORLD + RACE, SPACE, 'returned')['status'], 'observed')
+-        for removed in range(len(WORLD + RACE)):
+-            lines = WORLD + RACE
+-            del lines[removed]
+-            self.assertNotEqual(skyrace.observe(lines, SPACE, 'returned')['status'], 'observed')
+-        self.assertEqual(skyrace.observe(WORLD[:1] + WORLD[:0:-1], SPACE, 'world')['status'], 'incomplete')
++    def test_return_requires_every_step_in_order(self):
++        full = WORLD + RACE
++        self.assertEqual(verdict(full, 'returned'), 'observed')
++        for i in range(len(full)):
++            self.assertEqual(verdict(full[:i] + full[i + 1:], 'returned'), 'incomplete', full[i])
++            if i and full[i] != full[i - 1]:
++                self.assertEqual(verdict(full[:i - 1] + [full[i], full[i - 1]] + full[i + 1:], 'returned'),
++                                 'incomplete', full[i])
++        self.assertEqual(verdict(WORLD + ['[Race] Player Crossed FinishLine'], 'world'), 'incomplete')
++
++    def test_second_race_is_checked_too(self):
++        self.assertEqual(verdict(WORLD + RACE + RACE, 'returned'), 'observed')
++        self.assertEqual(verdict(WORLD + RACE + RACE[:2] + RACE[3:], 'returned'), 'incomplete')
+ 
+     def test_failures_override_earlier_success(self):
+-        for text in ['Traceback (most recent call last):', '[RACE] Player Quit', 'ConnectionControl::connect: ',
+-                     'REQUEST TIME TRIAL (online path)', '[EnterOfflineWorld] enterWorld() RAISED: error',
+-                     'ResUpdateHandler::download: server', START]:
+-            self.assertEqual(skyrace.observe(WORLD + [text], SPACE, 'world')['status'], 'fail')
++        for text in ['Traceback (most recent call last):', "AttributeError: 'NoneType' object has no attribute 'base'",
++                     '*** REPEATEDTASK DIED ***', '[RACE] Player Quit', '[EnterOfflineWorld] enterWorld() RAISED: error',
++                     '[EnterOfflineWorld] gold FAILED to seed default 0: error', '[RACE] user.teleport FAILED: error',
++                     "[RACE] _reload_character_data: 'Offline' not found in player.dat",
++                     '[save_character_data] Failed to write player.dat: error', START]:
++            self.assertEqual(verdict(WORLD + [text], 'world'), 'fail', text)
+         self.assertEqual(skyrace.observe(WORLD, 'cave_track', 'world')['status'], 'fail')
+ 
+-    def test_movement_requires_different_world_positions(self):
++    def test_online_paths_are_refused(self):
++        for text in ['CTBW RESPONSE: 1 1', 'RESTART LOGIN', "TRANSMIT: createCharacter ({},) {}",
++                     'REQUEST TIME TRIAL (online path)', '[RACE] Failed to see self offline, cleanedup anyway',
++                     '[EnterOfflineWorld] createEntity returned playerID=1073741823']:
++            self.assertEqual(skyrace.observe(WORLD + [text], SPACE, 'world')['errors'][0]['code'], 'online_path', text)
++        self.assertEqual(verdict(WORLD + ['[RACE] world_player_id: 1073741824'], 'world'), 'observed')
++
++    def test_ordinary_offline_text_is_not_a_failure(self):
++        for text in ["[RACE] restorePlayerAndExit: re-entering world fresh for 'failed'",
++                     "[save_character_data] Updated character 'could not' with: {'gold': 5}",
++                     'ERROR: The graphics card or drivers may be missing the functions needed for bloom/blur.',
++                     'COULD NOT LOG OFF: error', '[Shop] buy failed: not enough gold (have 1, need 2)']:
++            self.assertEqual(skyrace.observe(WORLD + [text], SPACE, 'world')['errors'], [], text)
++
++    def test_sessions_are_not_merged(self):
++        result = skyrace.observe(WORLD + RACE + WORLD[:2], SPACE, 'returned')
++        self.assertEqual((result['status'], result['checkpoints']), ('fail', ['offline', 'spawn']))
++        self.assertEqual([row['step'] for row in result['sessions']], ['returned', 'spawn'])
++        # A truncating second writer leaves a hole before the first process's later text.
++        self.assertEqual(verdict(WORLD[:2] + ['\0' * 9 + WORLD[2]] + WORLD[3:], 'world'), 'incomplete')
++
++    def test_unterminated_line_is_not_a_milestone(self):
++        with tempfile.TemporaryDirectory() as base:
++            log = Path(base) / 'python.log'
++            for text, goal, status in [('\r\n'.join(WORLD), 'world', 'incomplete'),
++                                       ('\r\n'.join(WORLD) + '\r\n', 'world', 'observed'),
++                                       (START[:-4], 'offline', 'incomplete'),
++                                       ('\n'.join(WORLD) + '\nTraceback (most recent call last):', 'world', 'fail')]:
++                log.write_bytes(text.encode())
++                self.assertEqual(skyrace.report(log, SPACE, goal)['status'], status, text)
++
++    def test_movement_requires_different_positions_in_one_hub_visit(self):
+         pos = '[Emote] wave at position=(1.00, 2.00, -3.00) yaw=0.0'
+         other = pos.replace('1.00', '1.25')
+-        for lines in [WORLD + [pos, pos], [pos, other] + WORLD, WORLD + RACE + [pos, other]]:
+-            self.assertEqual(skyrace.observe(lines, SPACE, 'movement')['status'], 'incomplete')
+-        self.assertEqual(skyrace.observe(WORLD + [pos, other], SPACE, 'movement')['status'], 'observed')
++        for lines in [WORLD + [pos, pos], [pos, other] + WORLD, WORLD + RACE[:2] + [pos, other],
++                      WORLD + RACE[:3] + [pos, other], WORLD + [pos] + RACE + [other]]:
++            self.assertEqual(verdict(lines, 'movement'), 'incomplete')
++        for lines in [WORLD + [pos, other], WORLD + RACE + [pos, other],
++                      WORLD + [pos, 'PLAYER POSITION: x=1.00, y=2.00, z=-3.50']]:
++            self.assertEqual(verdict(lines, 'movement'), 'observed')
+ 
+     def test_profile_is_reusable_and_never_overwrites_local_data(self):
+         entries = skyrace.pinned_files()
+diff --git a/tools/skyrace.py b/tools/skyrace.py
+index 452dc6f..0493b11 100644
+--- a/tools/skyrace.py
++++ b/tools/skyrace.py
+@@ -18,22 +18,52 @@ DEV = ROOT / 'Storm Hawks Sky Race/dev'
+ TREE = '82be3a1d98e918ceb5a532cf98c201507d50f5ac'
+ SPACES = ('saharr_test_2', 'cave_track')
+ KEYS = {'enter': 13, 'escape': 27, **{key: ord(key.upper()) for key in 'wasdbeqit'}}
+-STEPS = ('offline', 'spawn', 'control', 'world', 'solo', 'race_avatar', 'finish', 'returning', 'returned')
+-MARKERS = (
+-    '[EnterOfflineWorld] creating entity, entityType=',
+-    '[EnterOfflineWorld] controlEntity granted, seeding properties...',
+-    '[EnterOfflineWorld] enterWorld() completed OK',
+-    '[RACE] beginSolo startspace:',
+-    '[RACE] Avatar.enterWorld() called in race space',
+-    '[Race] Player Crossed FinishLine',
+-    '[RACE] restorePlayerAndExit: re-entering world fresh for ',
+-    '[EnterOfflineWorld] enterWorld() completed OK',
++LOG_LIMIT = 8 << 20
++START = 'Offline mode requested. Using space:'
++CREATE = '[EnterOfflineWorld] creating entity, entityType='
++CONTROL = '[EnterOfflineWorld] controlEntity granted, seeding properties...'
++ENTERED = '[EnterOfflineWorld] enterWorld() completed OK'
++CHAIN = (
++    ('offline', START),
++    ('spawn', CREATE),
++    ('control', CONTROL),
++    ('world', ENTERED),
++    ('solo', '[RACE] beginSolo startspace:'),
++    ('race_avatar', '[RACE] Avatar.enterWorld() called in race space'),
++    ('countdown', '[RACE] START COUNTDOWN'),
++    ('finish', '[Race] Player Crossed FinishLine'),
++    ('returning', '[RACE] restorePlayerAndExit: re-entering world fresh for '),
++    ('return_spawn', CREATE),
++    ('return_control', CONTROL),
++    ('return_world', ENTERED),
++    ('returned', '[RACE] WorldMode re-entered via fresh EnterOfflineWorld'),
+ )
+-FAILURE = re.compile(r'Traceback \(most recent call last\)|enterWorld\(\) RAISED|\[RACE\] Player Quit|'
+-                     r'\[(?:RACE|EnterOfflineWorld)\].*(?:failed|could not|cannot re-enter)|'
+-                     r'Problem finding chosen space|Error setting up start position', re.I)
+-ONLINE = re.compile(r'ServerConnection::logOnBegin|ConnectionControl::connect|REQUEST TIME TRIAL \(online path\)|'
+-                    r'ResUpdateHandler::(?:download|install)|BigWorld\.connect\(')
++STEPS = tuple(step for step, _ in CHAIN)
++MILESTONES = tuple(marker for _, marker in CHAIN)
++SOLO, COUNTDOWN, FINISH = map(STEPS.index, ('solo', 'countdown', 'finish'))
++QUIT = '[RACE] Player Quit'
++# Python prints on login or server-driven paths. The client's own ServerConnection and ResUpdateHandler
++# diagnostics never reach python.log, so a log without these lines is not evidence of no network use.
++ONLINE = ('CTBW RESPONSE:', "Client can't connect to the server !!!", 'UNEXPECTED CONNECT PROGRESS VALUE:',
++          'RESTART LOGIN', 'TRANSMIT:', 'CREATED AN ACCOUNT FOR:', 'DELETED THE ACCOUNT:', 'ACK RACE PA',
++          'PREPARE RACE PA', 'REQUEST TIME TRIAL (online path)', '[RACE] Failed to see self offline',
++          'ConnectionControl::connect:')
++# Const.isOnline() treats a player ID below 1 << 30 as server-assigned.
++PLAYER_ID = re.compile(r'(?:\[EnterOfflineWorld\] createEntity returned playerID=|\[RACE\] world_player_id: |'
++                       r'\[RACE\] new Avatar entity id: )(\d{1,10})$')
++# Failure words count only before the first colon; saved names and values can follow it.
++FAILURE = re.compile(
++    r'Traceback \(most recent call last\):|[\w.]*(?:Error|Exception)(?::|$)|\*\*\* REPEATEDTASK DIED|'
++    r'\[(?:RACE|EnterOfflineWorld)\] [^:]*(?i:failed|could not|raised)|'
++    r'\[RACE\] (?:_reload_character_data: |restorePlayerAndExit: (?:no character|could not))|'
++    r'BWPersonality::EnterOfflineWorld: |Race_Boost\.py::registerRaceItemTrigger: |\[Race_(?:Boost|Crystal)\]\[ERROR\]')
++SAVE_FAILURE = re.compile(
++    r"\[save_character_data\] (?:Could not|[Ff]ailed|Error|Character ')|"
++    r'\[(?:add_gold|save_player_state)\] (?:Error|Player has)|\[(?:OfflineSave|Shop)\] (?:Failed to|WARNING|serialize\()|'
++    r'\[Inventory\] click_\w+: failed to (?:persist|serialize|clear)')
++WAYPOINT = re.compile(r'\[RACE\] Waypoint reached (\d{1,3}) / (\d{1,3})$')
++POSITION = re.compile(r'(?:\[Emote\] \w+ at position=\(|PLAYER POSITION: x=)(-?\d+\.\d\d), (?:y=)?(-?\d+\.\d\d), '
++                      r'(?:z=)?(-?\d+\.\d\d)(?!\d)')
+ 
+ 
+ def require(condition, message):
+@@ -130,40 +160,99 @@ def validate_profile(work, inputs):
+     return {'profile': str(work), 'save': save}
+ 
+ 
+-def observe(lines, space, goal):
+-    completed = []
+-    errors = []
+-    positions = []
++def problem(line):
++    if line.startswith(ONLINE):
++        return 'online_path'
++    if line.startswith(QUIT):
++        return 'race_quit'
++    if FAILURE.match(line):
++        return 'game_error'
++    if SAVE_FAILURE.match(line):
++        return 'save_error'
++
++
++def observe(lines, space, goal, tail=''):
++    """Follow one process through CHAIN. `tail` is an unterminated last line, never accepted as a milestone."""
++    completed, errors, gaps, sessions = [], [], [], []
++    at, laps, samples, moved = -1, 0, 0, False
++    targets, stay = [], set()
++
++    def note(rows, code):
++        rows.append({'line': number, 'code': code, 'after': sessions[-1]['step'] if sessions else None})
++
++    number = 0
+     for number, line in enumerate(lines, 1):
+-        line = line.strip()
+-        if ONLINE.search(line) or FAILURE.search(line):
+-            errors.append({'line': number, 'code': 'online_path' if ONLINE.search(line) else 'game_error'})
+-        if line.startswith('Offline mode requested.'):
+-            if completed or not re.fullmatch(r'Offline mode requested\. Using space:\s*' + re.escape(space), line):
+-                errors.append({'line': number, 'code': 'unexpected_session_or_space'})
+-            else:
+-                completed.append('offline')
+-            continue
+-        if not completed:
++        hole = '\0' in line
++        line = line.strip('\0 \t\r\n')
++        if hole:  # another writer truncated or overwrote the file
++            note(gaps, 'overwritten')
++        code = problem(line)
++        player = PLAYER_ID.match(line)
++        if player and int(player[1]) < 1 << 30:
++            code = 'online_path'
++        if code:
++            note(errors, code)
++        if hole:
+             continue
+-        index = len(completed) - 1
+-        if index < len(MARKERS) and line.startswith(MARKERS[index]):
+-            completed.append(STEPS[index + 1])
+-        if 'world' in completed and 'solo' not in completed:
+-            pos = re.match(r'\[Emote\] \S+ at position=\((-?\d+\.\d+), (-?\d+\.\d+), (-?\d+\.\d+)\)', line)
+-            if pos:
+-                positions.append(tuple(map(float, pos.groups())))
+-    moved = len(set(positions)) > 1
++        if line.startswith(START):
++            if sessions:
++                note(errors, 'multiple_sessions')
++            if line[len(START):].strip() != space:
++                note(errors, 'wrong_space')
++            at, samples, moved = 0, 0, False
++            completed = ['offline']
++            stay.clear()
++            sessions.append({'line': number, 'step': 'offline'})
++        elif code == 'race_quit' and SOLO <= at <= COUNTDOWN:
++            at = FINISH
++            sessions[-1]['step'] = 'quit'
++        elif line.startswith(MILESTONES):
++            again = at == len(CHAIN) - 1 and line.startswith(MILESTONES[SOLO])
++            if not again and (at < 0 or at + 1 == len(CHAIN) or not line.startswith(MILESTONES[at + 1])):
++                note(gaps, 'out_of_order')
++                continue
++            at = SOLO if again else at + 1
++            if at == SOLO:
++                targets.clear()
++                laps = 0
++            elif at == FINISH and (not laps or targets != [i % 3 for i in range(3 * laps + 1)]):
++                note(gaps, 'finish_without_laps')
++            stay.clear()
++            sessions[-1]['step'] = STEPS[at]
++            if STEPS[at] not in completed:
++                completed.append(STEPS[at])
++        elif at == COUNTDOWN:
++            waypoint = WAYPOINT.match(line)
++            if waypoint:
++                target, laps = map(int, waypoint.groups())
++                if targets[-1:] != [target]:
++                    targets.append(target)
++        elif at >= 0 and STEPS[at] in ('world', 'returned'):
++            position = POSITION.match(line)
++            if position:
++                samples += 1
++                stay.add(tuple(map(float, position.groups())))
++                moved = moved or len(stay) > 1
++    if tail:
++        number += 1
++        if '\0' in tail:
++            note(gaps, 'overwritten')
++        code = problem(tail.strip('\0 \t\r'))
++        if code:
++            note(errors, code)
+     found = moved if goal == 'movement' else goal in completed
+-    return {'goal': goal, 'status': 'fail' if errors else 'observed' if found else 'incomplete',
+-            'checkpoints': completed, 'errors': errors[:10], 'position_samples': len(positions),
+-            'position_changed': moved, 'proof': 'log only', 'network_observation': 'not_measured'}
++    return {'goal': goal, 'status': 'fail' if errors else 'observed' if found and not gaps else 'incomplete',
++            'checkpoints': completed, 'errors': errors[:10], 'gaps': gaps[:10], 'sessions': sessions[:10],
++            'truncated_tail': bool(tail), 'position_samples': samples, 'position_changed': moved,
++            'proof': 'log only', 'network_observation': 'not_measured'}
+ 
+ 
+ def report(path, space, goal):
+-    require(path.stat().st_size <= 8 << 20, 'log over 8 MiB')
+-    with path.open(encoding='utf-8', errors='replace') as fp:
+-        return observe(fp, space, goal)
++    with path.open('rb') as fp:
++        data = fp.read(LOG_LIMIT + 1)
++    require(len(data) <= LOG_LIMIT, 'log over 8 MiB')
++    lines = data.decode('utf-8', 'replace').split('\n')
++    return observe(lines, space, goal, tail=lines.pop())
+ 
+ 
+ def drive(args, work, entries):

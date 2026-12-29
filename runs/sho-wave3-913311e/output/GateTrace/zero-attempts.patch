@@ -1,0 +1,170 @@
+--- a/tools/evidence_replay.py
++++ b/tools/evidence_replay.py
+@@ -7,6 +7,10 @@
+ bundle/<trial>/session.json      process identity and lifetime, profile digest, log digest and times
+ bundle/<trial>/denial.jsonl      events from a separate network-denial observer
+ bundle/<trial>/python.log        raw game log, judged by skyrace.observe
++
++By default, denied target attempts are consistent with the denial policy. With --require-zero-attempts,
++exit 0 also requires zero target attempts in every planned trial. The observer's own canaries remain
++mandatory and do not count as target attempts. Neither mode establishes what happened on a real system.
+ 
+ Exit: 0 consistent, 1 conflicting or failed, 2 missing, stale or reordered, 3 blocked.
+ """
+@@ -443,7 +447,7 @@
+     return 'reordered' if complete else 'missing'
+ 
+ 
+-def replay(root, tools):
++def replay(root, tools, *, require_zero_attempts=False):
+     skyrace, parser_sha = load_tool(tools, 'skyrace')
+     gate, gate_sha = load_tool(tools, 'profile_gate')
+     # Agreement still allows blocked attempts; `denied_attempts` counts them so nobody reads it as no attempts.
+@@ -451,6 +455,8 @@
+               'proof': 'agreement between supplied synthetic records, not their truth',
+               'tools': {'evidence_replay': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+                         'skyrace': parser_sha, 'profile_gate': gate_sha}}
++    if require_zero_attempts:
++        result['network_requirement'] = 'zero_recorded_target_attempts'
+     item = shaped({'id': name, 'space': among(*skyrace.SPACES), 'goal': among(*skyrace.STEPS, 'movement')})
+     shape = shaped({'schema': record['schema'], 'kind': among(KIND), 'run': run_id, 'created_ns': integer,
+                     'trials': lambda value: isinstance(value, list) and 0 < len(value) <= 64 and all(map(item, value))})
+@@ -478,6 +484,12 @@
+         check_session(trial, seen, past)
+         check_denial(trial)
+         check_log(trial, skyrace)
++        if require_zero_attempts and not trial.findings:
++            # Only judge an agreed trial. Its observer stream is complete, its footer matches,
++            # and allowed attempts have already been ruled out: every target attempt was denied.
++            count = sum(trial.summary['denied_attempts'].values())
++            if count:
++                trial.note('failed', 'denial', 'target_attempts_recorded', count=count)
+     rows = [trial.result() for trial in trials]
+     # Evidence outside the plan would otherwise let a bad trial go unreported.
+     unplanned = sorted(set(entries) - order.keys() - {'plan.json'})
+@@ -493,8 +505,10 @@
+     parser.add_argument('bundle', type=Path)
+     parser.add_argument('--tools', type=Path, default=Path(__file__).resolve().parent,
+                         help='directory with the trusted skyrace.py and profile_gate.py')
++    parser.add_argument('--require-zero-attempts', action='store_true',
++                        help='fail even on denied target attempts; observer canaries are still required')
+     args = parser.parse_args()
+-    result = replay(args.bundle.absolute(), args.tools.resolve())
++    result = replay(args.bundle.absolute(), args.tools.resolve(), require_zero_attempts=args.require_zero_attempts)
+     sys.stdout.write(json.dumps(result, indent=2, sort_keys=True) + '\n')
+     return EXITS[result['status']]
+ 
+--- a/tests/test_evidence_replay.py
++++ b/tests/test_evidence_replay.py
+@@ -74,6 +74,14 @@
+     return plan, trials
+ 
+ 
++def without_target_attempts(trial):
++    rows = trial['denial']
++    rows[:] = [row for row in rows if row['event'] != 'attempt']
++    rows[-1]['attempts'] = 0
++    for seq, row in enumerate(rows):
++        row['seq'] = seq
++
++
+ def seal(trials):
+     """Files as written by consistent recorders."""
+     out = {}
+@@ -105,7 +113,7 @@
+                 (root / trial / file).write_bytes(data)
+         return root
+ 
+-    def judge(self, edit=None, after=None, count=3):
++    def judge(self, edit=None, after=None, count=3, *, require_zero_attempts=False):
+         """`edit` changes what happened; `after` changes the stored files behind the recorders' backs."""
+         plan, trials = fixture(count)
+         if edit:
+@@ -113,7 +121,7 @@
+         files = seal(trials)
+         if after:
+             after(files)
+-        return replay.replay(self.write(plan, files), TOOLS)
++        return replay.replay(self.write(plan, files), TOOLS, require_zero_attempts=require_zero_attempts)
+ 
+     def expect(self, kind, code, edit=None, after=None, trial='t2', role=None):
+         result = self.judge(edit, after)
+@@ -130,6 +138,51 @@
+         self.assertIs(result['launch_clearance'], False)
+         self.assertEqual(result['trials'][0]['denied_attempts'], {'sendto': 1, 'bind': 1})
+         self.assertEqual(result['denied_attempts'], 6)
++
++    def test_zero_attempts_applies_to_every_trial_not_the_observer_canaries(self):
++        def mixed(_, trials):
++            without_target_attempts(trials['t1'])
++            without_target_attempts(trials['t3'])
++
++        self.assertEqual(self.judge(mixed)['status'], 'consistent')
++        result = self.judge(mixed, require_zero_attempts=True)
++        self.assertEqual(result['network_requirement'], 'zero_recorded_target_attempts')
++        self.assertEqual((result['status'], result['classes']), ('failed', {'consistent': 2, 'failed': 1}))
++        self.assertEqual(result['trials'][1]['findings'], [
++            {'class': 'failed', 'role': 'denial', 'code': 'target_attempts_recorded', 'count': 2}])
++        self.assertEqual(result['trials'][1]['denied_attempts'], {'sendto': 1, 'bind': 1})
++
++    def test_zero_denied_count_is_not_evidence_of_no_attempts(self):
++        def all_allowed(_, trials):
++            for row in trials['t1']['denial']:
++                if row['event'] == 'attempt':
++                    row['result'] = 'allowed'
++
++        result = self.judge(all_allowed, count=1, require_zero_attempts=True)
++        self.assertEqual((result['status'], result['denied_attempts']), ('conflicting', 0))
++        self.assertIn('network_allowed', [f['code'] for f in result['trials'][0]['findings']])
++
++    def test_zero_attempts_still_requires_complete_independent_agreement(self):
++        def check(change, status, code, *, after=None):
++            def edit(plan, trials):
++                trial = trials['t1']
++                without_target_attempts(trial)
++                if change:
++                    change(trial)
++            result = self.judge(edit, after, count=1, require_zero_attempts=True)
++            self.assertEqual((result['status'], result['denied_attempts']), (status, 0), code)
++            self.assertIn(code, [f['code'] for f in result['trials'][0]['findings']])
++
++        for index, code in ((1, 'no_canary_before_start'), (-2, 'no_canary_after_exit')):
++            check(lambda t: t['denial'].pop(index), 'missing', code)
++        check(lambda t: t['denial'][-1].update(attempts=1), 'missing', 'attempt_count_mismatch')
++        check(lambda t: t['denial'][-1].update(dropped=1), 'missing', 'events_dropped')
++        check(lambda t: t['denial'][0].update(observer=t['session']['recorder']),
++              'conflicting', 'observer_not_independent')
++        check(lambda t: t['denial'][0].update(run='f' * 32), 'stale', 'other_run')
++        check(None, 'missing', 'no_file', after=lambda files: files['t1'].pop('denial.jsonl'))
++        check(None, 'invalid', 'unsupported_shape', after=lambda files: files['t1'].update({'denial.jsonl': b'{}\n'}))
++        check(None, 'missing', 'no_file', after=lambda files: files['t1'].pop('python.log'))
+ 
+     def test_only_synthetic_well_formed_plans_are_read(self):
+         def real(plan, _):
+@@ -385,9 +438,9 @@
+         self.assertEqual(replay.replay(root, TOOLS)['trials'][1]['class'], 'invalid')
+ 
+     def test_report_is_repeatable_and_exit_code_follows_status(self):
+-        def run(root):
++        def run(root, *flags):
+             out = io.StringIO()
+-            with mock.patch.object(sys, 'argv', ['evidence_replay.py', str(root), '--tools', str(TOOLS)]), \
++            with mock.patch.object(sys, 'argv', ['evidence_replay.py', str(root), '--tools', str(TOOLS), *flags]), \
+                     contextlib.redirect_stdout(out):
+                 return replay.main(), out.getvalue()
+ 
+@@ -398,6 +451,14 @@
+         self.assertEqual(first, run(self.write(plan, backwards)))
+         self.assertEqual(first[0], 0)
+         self.assertNotIn(self.base.name, first[1])
++        self.assertEqual(run(self.write(plan, files), '--require-zero-attempts')[0], 1)
++        for trial in trials.values():
++            without_target_attempts(trial)
++        code, output = run(self.write(plan, seal(trials)), '--require-zero-attempts')
++        report = json.loads(output)
++        self.assertEqual((code, report['status'], report['denied_attempts']), (0, 'consistent', 0))
++        self.assertEqual(report['network_observation'], 'supplied_records_only')
++        self.assertIs(report['launch_clearance'], False)
+         for change, code in ((lambda: files['t2'].update({'python.log': b'x\n'}), 1),
+                              (lambda: files.pop('t2'), 2), (lambda: plan.update(kind='recorded'), 3)):
+             change()

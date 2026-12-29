@@ -1,0 +1,1406 @@
+{
+  "actual_post_authority": false,
+  "all_incoming_explicit_branch": [
+    [
+      "0x43d3be",
+      "0x43d3d1"
+    ],
+    [
+      "0x43d3ca",
+      "0x43d422"
+    ],
+    [
+      "0x43d3e0",
+      "0x43d3fe"
+    ],
+    [
+      "0x43d3ea",
+      "0x43d415"
+    ],
+    [
+      "0x43d3fc",
+      "0x43d415"
+    ],
+    [
+      "0x43d434",
+      "0x43d3b0"
+    ]
+  ],
+  "analysis": "static literal and graph record evidence only; no executable authority",
+  "approved_sha": "050faa6412d5ed7b9978a64aef6a9aaa7f99b09903ff377addc6a7779ed309f2",
+  "baseline": {
+    "arms": [
+      [
+        "0x43d3b0",
+        "0x279359",
+        "op_PUSH_a7e08b55719694fe"
+      ],
+      [
+        "0x43d3b1",
+        "0x279371",
+        "op_MOV_e1cb3f41e32d91f2"
+      ],
+      [
+        "0x43d3b3",
+        "0x279383",
+        "op_PUSH_a7e08b55719694fe"
+      ],
+      [
+        "0x43d3b4",
+        "0x27939b",
+        "stop"
+      ],
+      [
+        "0x43d3b9",
+        "0x2793b3",
+        "op_ADD_550b8d89abd783d6"
+      ],
+      [
+        "0x43d3bc",
+        "0x2793e2",
+        "op_TEST_c2261b5cf518534a"
+      ],
+      [
+        "0x43d3be",
+        "0x279408",
+        "op_JNZ_5ccbdc67fb56dacb,branch"
+      ],
+      [
+        "0x43d3c0",
+        "0x279442",
+        "stop"
+      ],
+      [
+        "0x43d3c5",
+        "0x27945a",
+        "op_MOV_c3c61c2a4f4f3bce"
+      ],
+      [
+        "0x43d3c8",
+        "0x279472",
+        "op_TEST_c2261b5cf518534a"
+      ],
+      [
+        "0x43d3ca",
+        "0x279498",
+        "op_JZ_e0d8aa90cf1c04fd,branch"
+      ],
+      [
+        "0x43d3cc",
+        "0x2794d2",
+        "op_ADD_8b05f39a053b78e4"
+      ],
+      [
+        "0x43d3cf",
+        "0x2794f8",
+        "op_POP_506ef794d915a21b"
+      ],
+      [
+        "0x43d3d0",
+        "0x279515",
+        "ret"
+      ],
+      [
+        "0x43d3d1",
+        "0x27953d",
+        "op_PUSH_28a7df0b9706372b"
+      ],
+      [
+        "0x43d3d3",
+        "0x27955a",
+        "op_PUSH_a7e08b55719694fe"
+      ],
+      [
+        "0x43d3d4",
+        "0x279572",
+        "stop"
+      ],
+      [
+        "0x43d3d9",
+        "0x27958a",
+        "op_MOV_e1cb3f41e32d91f2"
+      ],
+      [
+        "0x43d3db",
+        "0x27959c",
+        "op_ADD_550b8d89abd783d6"
+      ],
+      [
+        "0x43d3de",
+        "0x2795cb",
+        "op_TEST_80a15fc152d2072c"
+      ],
+      [
+        "0x43d3e0",
+        "0x2795f1",
+        "op_JZ_e0d8aa90cf1c04fd,branch"
+      ],
+      [
+        "0x43d3e2",
+        "0x27962b",
+        "op_MOV_d54a056f93ba8540"
+      ],
+      [
+        "0x43d3e5",
+        "0x279643",
+        "op_CMP_fb36a5c327ba6d1d"
+      ],
+      [
+        "0x43d3ea",
+        "0x279672",
+        "op_JZ_e0d8aa90cf1c04fd,branch"
+      ],
+      [
+        "0x43d3ec",
+        "0x2796ac",
+        "op_PUSH_d0c2eb326264bb66"
+      ],
+      [
+        "0x43d3f1",
+        "0x2796ca",
+        "op_PUSH_577c44190275928e"
+      ],
+      [
+        "0x43d3f2",
+        "0x2796e2",
+        "stop"
+      ],
+      [
+        "0x43d3f7",
+        "0x2796fa",
+        "op_ADD_550b8d89abd783d6"
+      ],
+      [
+        "0x43d3fa",
+        "0x279729",
+        "op_TEST_c2261b5cf518534a"
+      ],
+      [
+        "0x43d3fc",
+        "0x27974f",
+        "op_JNZ_5ccbdc67fb56dacb,branch"
+      ],
+      [
+        "0x43d3fe",
+        "0x279789",
+        "op_MOV_c2a7f527a5a3cda2"
+      ],
+      [
+        "0x43d403",
+        "0x2797a1",
+        "op_PUSH_d0c2eb326264bb66"
+      ],
+      [
+        "0x43d408",
+        "0x2797bf",
+        "op_PUSH_577c44190275928e"
+      ],
+      [
+        "0x43d409",
+        "0x2797d7",
+        "stop"
+      ],
+      [
+        "0x43d40e",
+        "0x2797ef",
+        "op_ADD_550b8d89abd783d6"
+      ],
+      [
+        "0x43d411",
+        "0x27981e",
+        "op_XOR_0614199b9892816d"
+      ],
+      [
+        "0x43d413",
+        "0x279844",
+        "op_POP_506ef794d915a21b"
+      ],
+      [
+        "0x43d414",
+        "0x279861",
+        "ret"
+      ],
+      [
+        "0x43d415",
+        "0x279889",
+        "op_PUSH_a7e08b55719694fe"
+      ],
+      [
+        "0x43d416",
+        "0x2798a1",
+        "stop"
+      ],
+      [
+        "0x43d41b",
+        "0x2798b9",
+        "op_MOV_c06c291ceeb25a29"
+      ],
+      [
+        "0x43d41d",
+        "0x2798cb",
+        "stop"
+      ],
+      [
+        "0x43d422",
+        "0x2798e3",
+        "op_ADD_94e7023b1925d6ff"
+      ],
+      [
+        "0x43d429",
+        "0x279915",
+        "op_MOV_46a8cf8eab3aa2eb"
+      ],
+      [
+        "0x43d42e",
+        "0x27992d",
+        "op_POP_506ef794d915a21b"
+      ],
+      [
+        "0x43d42f",
+        "0x27994a",
+        "ret"
+      ],
+      [
+        "0x43d430",
+        "0x27996f",
+        "op_MOV_f417114c8e63454e"
+      ],
+      [
+        "0x43d434",
+        "0x279987",
+        "op_JMP_ebb78690d83c3fec,branch"
+      ],
+      [
+        "0x44fe20",
+        "0x33d109",
+        "op_PUSH_8c8b9ac7ec8fb54c"
+      ],
+      [
+        "0x44fe21",
+        "0x33d121",
+        "op_LEA_5a4dcb921a8da8b8"
+      ],
+      [
+        "0x44fe24",
+        "0x33d133",
+        "op_PUSH_577c44190275928e"
+      ],
+      [
+        "0x44fe25",
+        "0x33d14b",
+        "op_PUSH_d0c2eb326264bb66"
+      ],
+      [
+        "0x44fe2a",
+        "0x33d169",
+        "op_PUSH_8c8b9ac7ec8fb54c"
+      ],
+      [
+        "0x44fe2b",
+        "0x33d181",
+        "stop"
+      ],
+      [
+        "0x44fe30",
+        "0x33d199",
+        "op_ADD_550b8d89abd783d6"
+      ],
+      [
+        "0x44fe33",
+        "0x33d1c8",
+        "op_TEST_c2261b5cf518534a"
+      ],
+      [
+        "0x44fe35",
+        "0x33d1ee",
+        "op_JNZ_5ccbdc67fb56dacb,branch"
+      ],
+      [
+        "0x44fe37",
+        "0x33d228",
+        "op_MOV_8f21430372f5355d"
+      ],
+      [
+        "0x44fe3d",
+        "0x33d240",
+        "op_PUSH_d0c2eb326264bb66"
+      ],
+      [
+        "0x44fe42",
+        "0x33d25e",
+        "op_PUSH_90fe3d9afa1051a6"
+      ],
+      [
+        "0x44fe43",
+        "0x33d276",
+        "stop"
+      ],
+      [
+        "0x44fe48",
+        "0x33d28e",
+        "op_ADD_550b8d89abd783d6"
+      ],
+      [
+        "0x44fe4b",
+        "0x33d2bd",
+        "op_XOR_0614199b9892816d"
+      ],
+      [
+        "0x44fe4d",
+        "0x33d2e3",
+        "op_POP_14fcfe732448b21f"
+      ],
+      [
+        "0x44fe4e",
+        "0x33d300",
+        "ret"
+      ],
+      [
+        "0x44fe4f",
+        "0x33d328",
+        "op_MOV_c2a7f527a5a3cda2"
+      ],
+      [
+        "0x44fe54",
+        "0x33d340",
+        "op_PUSH_a7e08b55719694fe"
+      ],
+      [
+        "0x44fe55",
+        "0x33d358",
+        "op_MOV_bd79737178bac371"
+      ],
+      [
+        "0x44fe5b",
+        "0x33d370",
+        "op_CMP_c195c014043ee9ad"
+      ],
+      [
+        "0x44fe5d",
+        "0x33d396",
+        "op_JZ_1350cc0dd448a91b,branch"
+      ],
+      [
+        "0x44fe63",
+        "0x33d3d0",
+        "op_MOV_761ebe1786ca85de"
+      ],
+      [
+        "0x44fe67",
+        "0x33d3e8",
+        "op_CMP_d0e160bfa04a8154"
+      ],
+      [
+        "0x44fe6a",
+        "0x33d417",
+        "op_JZ_e0d8aa90cf1c04fd,branch"
+      ],
+      [
+        "0x44fe6c",
+        "0x33d451",
+        "op_ADD_c2d7cc991ed1a436"
+      ],
+      [
+        "0x44fe6f",
+        "0x33d480",
+        "op_CMP_c195c014043ee9ad"
+      ],
+      [
+        "0x44fe71",
+        "0x33d4a6",
+        "op_JNZ_5ccbdc67fb56dacb,branch"
+      ],
+      [
+        "0x44fe73",
+        "0x33d4e0",
+        "op_ADD_94e7023b1925d6ff"
+      ],
+      [
+        "0x44fe7a",
+        "0x33d512",
+        "op_MOV_46a8cf8eab3aa2eb"
+      ],
+      [
+        "0x44fe7f",
+        "0x33d52a",
+        "op_POP_506ef794d915a21b"
+      ],
+      [
+        "0x44fe80",
+        "0x33d547",
+        "op_POP_14fcfe732448b21f"
+      ],
+      [
+        "0x44fe81",
+        "0x33d564",
+        "ret"
+      ],
+      [
+        "0x44fe82",
+        "0x33d58c",
+        "op_MOV_d54a056f93ba8540"
+      ],
+      [
+        "0x44fe85",
+        "0x33d5a4",
+        "op_ADD_f60ca16884b3e32f"
+      ],
+      [
+        "0x44fe88",
+        "0x33d5d3",
+        "op_MOV_d54a056f93ba8540"
+      ],
+      [
+        "0x44fe8b",
+        "0x33d5eb",
+        "op_CMP_c3abce8883c3a824"
+      ],
+      [
+        "0x44fe8e",
+        "0x33d611",
+        "op_JNZ_5ccbdc67fb56dacb,branch"
+      ],
+      [
+        "0x44fe90",
+        "0x33d64b",
+        "op_MOV_e82af6a75c2b6220"
+      ],
+      [
+        "0x44fe93",
+        "0x33d663",
+        "op_MOV_b6b720d43fb66ec9"
+      ],
+      [
+        "0x44fe96",
+        "0x33d67b",
+        "op_PUSH_577c44190275928e"
+      ],
+      [
+        "0x44fe97",
+        "0x33d693",
+        "stop"
+      ],
+      [
+        "0x44fe99",
+        "0x33d6ab",
+        "op_ADD_550b8d89abd783d6"
+      ],
+      [
+        "0x44fe9c",
+        "0x33d6da",
+        "op_MOV_d54a056f93ba8540"
+      ],
+      [
+        "0x44fe9f",
+        "0x33d6f2",
+        "op_ADD_f60ca16884b3e32f"
+      ],
+      [
+        "0x44fea2",
+        "0x33d721",
+        "op_MOV_d54a056f93ba8540"
+      ],
+      [
+        "0x44fea5",
+        "0x33d739",
+        "op_CMP_c3abce8883c3a824"
+      ],
+      [
+        "0x44fea8",
+        "0x33d75f",
+        "op_JNZ_5ccbdc67fb56dacb,branch"
+      ],
+      [
+        "0x44feaa",
+        "0x33d799",
+        "op_MOV_e82af6a75c2b6220"
+      ],
+      [
+        "0x44fead",
+        "0x33d7b1",
+        "op_MOV_b6b720d43fb66ec9"
+      ],
+      [
+        "0x44feb0",
+        "0x33d7c9",
+        "op_PUSH_577c44190275928e"
+      ],
+      [
+        "0x44feb1",
+        "0x33d7e1",
+        "stop"
+      ],
+      [
+        "0x44feb3",
+        "0x33d7f9",
+        "op_ADD_550b8d89abd783d6"
+      ],
+      [
+        "0x44feb6",
+        "0x33d828",
+        "op_LEA_130ecc3140f7774b"
+      ],
+      [
+        "0x44feb9",
+        "0x33d840",
+        "op_PUSH_577c44190275928e"
+      ],
+      [
+        "0x44feba",
+        "0x33d858",
+        "op_MOV_b87d0a0348ea1f83"
+      ],
+      [
+        "0x44febf",
+        "0x33d870",
+        "stop"
+      ],
+      [
+        "0x44fec4",
+        "0x33d888",
+        "op_MOV_c2a7f527a5a3cda2"
+      ],
+      [
+        "0x44fec9",
+        "0x33d8a0",
+        "op_ADD_dd995dc59bd2daeb"
+      ],
+      [
+        "0x44fecc",
+        "0x33d8cf",
+        "op_PUSH_577c44190275928e"
+      ],
+      [
+        "0x44fecd",
+        "0x33d8e7",
+        "op_PUSH_a7e08b55719694fe"
+      ],
+      [
+        "0x44fece",
+        "0x33d8ff",
+        "stop"
+      ],
+      [
+        "0x44fed3",
+        "0x33d917",
+        "op_MOV_c2a7f527a5a3cda2"
+      ],
+      [
+        "0x44fed8",
+        "0x33d92f",
+        "op_ADD_550b8d89abd783d6"
+      ],
+      [
+        "0x44fedb",
+        "0x33d95e",
+        "op_TEST_c2261b5cf518534a"
+      ],
+      [
+        "0x44fedd",
+        "0x33d984",
+        "op_JZ_e0d8aa90cf1c04fd,branch"
+      ],
+      [
+        "0x44fedf",
+        "0x33d9be",
+        "op_MOV_4b4fc91b977cffc9"
+      ],
+      [
+        "0x44fee5",
+        "0x33d9d6",
+        "op_SUB_e29dcfb6994224b9"
+      ],
+      [
+        "0x44fee7",
+        "0x33d9fc",
+        "op_MOV_46a8cf8eab3aa2eb"
+      ],
+      [
+        "0x44feec",
+        "0x33da14",
+        "op_IMUL_5120a077127bd988"
+      ],
+      [
+        "0x44feee",
+        "0x33da31",
+        "op_SAR_bf92e7f2e143061c"
+      ],
+      [
+        "0x44fef1",
+        "0x33da6c",
+        "op_MOV_3f6cc9b39350daeb"
+      ],
+      [
+        "0x44fef3",
+        "0x33da7e",
+        "op_SHR_377cdf2b1104862f"
+      ],
+      [
+        "0x44fef6",
+        "0x33daad",
+        "op_ADD_ba299af2d3ccf763"
+      ],
+      [
+        "0x44fef8",
+        "0x33dad3",
+        "op_JZ_e0d8aa90cf1c04fd,branch"
+      ],
+      [
+        "0x44fefa",
+        "0x33db0d",
+        "op_SUB_6f0543604c0296d7"
+      ],
+      [
+        "0x44ff01",
+        "0x33db48",
+        "op_ADD_94e7023b1925d6ff"
+      ],
+      [
+        "0x44ff08",
+        "0x33db7a",
+        "op_MOV_46a8cf8eab3aa2eb"
+      ],
+      [
+        "0x44ff0d",
+        "0x33db92",
+        "op_POP_506ef794d915a21b"
+      ],
+      [
+        "0x44ff0e",
+        "0x33dbaf",
+        "op_POP_14fcfe732448b21f"
+      ],
+      [
+        "0x44ff0f",
+        "0x33dbcc",
+        "ret"
+      ],
+      [
+        "0x44ff10",
+        "0x33dbf1",
+        "op_MOV_761ebe1786ca85de"
+      ],
+      [
+        "0x44ff14",
+        "0x33dc09",
+        "op_JMP_ebb78690d83c3fec,branch"
+      ],
+      [
+        "0x88f750",
+        "0x2bc80ab",
+        "op_PUSH_d0c2eb326264bb66"
+      ],
+      [
+        "0x88f755",
+        "0x2bc80c6",
+        "op_PUSH_d0c2eb326264bb66"
+      ],
+      [
+        "0x88f75a",
+        "0x2bc80e1",
+        "op_PUSH_d0c2eb326264bb66"
+      ],
+      [
+        "0x88f75f",
+        "0x2bc80fc",
+        "op_MOV_b87d0a0348ea1f83"
+      ],
+      [
+        "0x88f764",
+        "0x2bc8111",
+        "call"
+      ],
+      [
+        "0x88f769",
+        "0x2bc813e",
+        "op_PUSH_d0c2eb326264bb66"
+      ],
+      [
+        "0x88f76e",
+        "0x2bc8159",
+        "call"
+      ],
+      [
+        "0x88f773",
+        "0x2bc8183",
+        "op_POP_14fcfe732448b21f"
+      ],
+      [
+        "0x88f774",
+        "0x2bc819d",
+        "ret"
+      ],
+      [
+        "0x890070",
+        "0x2bcc9bb",
+        "op_PUSH_d0c2eb326264bb66"
+      ],
+      [
+        "0x890075",
+        "0x2bcc9d6",
+        "op_PUSH_d0c2eb326264bb66"
+      ],
+      [
+        "0x89007a",
+        "0x2bcc9f1",
+        "op_PUSH_d0c2eb326264bb66"
+      ],
+      [
+        "0x89007f",
+        "0x2bcca0c",
+        "op_MOV_b87d0a0348ea1f83"
+      ],
+      [
+        "0x890084",
+        "0x2bcca21",
+        "call"
+      ],
+      [
+        "0x890089",
+        "0x2bcca4e",
+        "op_PUSH_d0c2eb326264bb66"
+      ],
+      [
+        "0x89008e",
+        "0x2bcca69",
+        "call"
+      ],
+      [
+        "0x890093",
+        "0x2bcca93",
+        "op_POP_14fcfe732448b21f"
+      ],
+      [
+        "0x890094",
+        "0x2bccaad",
+        "ret"
+      ]
+    ],
+    "blocks": 45790,
+    "blocks_rva": "0x3f99df0",
+    "case_domains": [
+      {
+        "block": "0x43d3b0",
+        "default_rva": "0x2799be",
+        "end": "0x43d439",
+        "keys": 48,
+        "owner": "0x0",
+        "rva": "0x279310",
+        "symbol": "orphan_0043d3b0",
+        "unaligned_holes": 85
+      },
+      {
+        "block": "0x44fe20",
+        "default_rva": "0x33dc40",
+        "end": "0x44ff19",
+        "keys": 83,
+        "owner": "0x0",
+        "rva": "0x33d0c0",
+        "symbol": "orphan_0044fe20",
+        "unaligned_holes": 162
+      },
+      {
+        "block": "0x88f750",
+        "default_rva": "0x2bc81bc",
+        "end": "0x88f775",
+        "keys": 9,
+        "owner": "0x88f750",
+        "rva": "0x2bc8070",
+        "symbol": "fn_0088f750",
+        "unaligned_holes": 28
+      },
+      {
+        "block": "0x890070",
+        "default_rva": "0x2bccacc",
+        "end": "0x890095",
+        "keys": 9,
+        "owner": "0x890070",
+        "rva": "0x2bcc980",
+        "symbol": "fn_00890070",
+        "unaligned_holes": 28
+      }
+    ],
+    "client_rva": "0x3f99dc0",
+    "dispatch": {
+      "bytes": 461,
+      "literals": [
+        "unmapped address",
+        "unlisted bytes",
+        "orphan or cross-owner jump",
+        "opaque register crossed its defining owner"
+      ],
+      "main_consumer_offsets": [
+        [
+          37,
+          "program"
+        ],
+        [
+          511,
+          "dispatch"
+        ]
+      ],
+      "sha256_except_bound_literal_rvas": "99e341fb3f2825aa40d30ce35a3936aa7c61ab678a9d6cf757203a3d3032bde4",
+      "stop_operand_offsets": [
+        202,
+        288,
+        342,
+        406
+      ]
+    },
+    "edges": 61385,
+    "edges_rva": "0x40a62c0",
+    "frame_actions": 16,
+    "frozen": {
+      "0x72a846": {
+        "references": [
+          206,
+          296
+        ],
+        "vector": [
+          "0x72a86f",
+          "0x72a88c",
+          "0x72a87d",
+          "0x72a84d",
+          "0x72a85e"
+        ]
+      },
+      "0x72aad2": {
+        "references": [
+          206,
+          296
+        ],
+        "vector": [
+          "0x72aafb",
+          "0x72ab1b",
+          "0x72ab0a",
+          "0x72aad9",
+          "0x72aaea"
+        ]
+      },
+      "npos": {
+        "lookup_sha256_except_table_rvas": "78ab44223a17dde7b9021186a67b3ba0c8d793b97b1823bfdbc3b94aa2066962",
+        "pc": [
+          "0x401751",
+          "0x4017c1",
+          "0x401821",
+          "0x8974b0"
+        ],
+        "producer_prefix_sha256": "f565a912a0c36fbb1074302d8cfd8ce878bcebeef0b49b4414b3ea2f8ad70b79",
+        "references": [
+          11,
+          23,
+          35
+        ],
+        "rules_sha256": "2ce23b52fdc11257f47a2bcb5187ad01d0b26d907408e104cecd142ce8158a23"
+      }
+    },
+    "image": "010cf71e4b2fe3c4f1e376aaafa92074e090ba0de88207e5e8eec2cde6a629d3",
+    "issued": {
+      "0x40111e": [
+        "0x401080",
+        "0x40111e",
+        "0x8a46bc",
+        "0x1c"
+      ],
+      "0x40112e": [
+        "0x401080",
+        "0x40111e",
+        "0x8a46bc",
+        "0x1c",
+        "0x40112e"
+      ],
+      "0x4011aa": [
+        "0x401080",
+        "0x40111e",
+        "0x8a46bc",
+        "0x1c",
+        "0x4011aa"
+      ],
+      "0x623e3e": [
+        "0x623e00",
+        "0x623e3e",
+        "0x8a46b0",
+        "0xc"
+      ],
+      "0x623e4f": [
+        "0x623e00",
+        "0x623e3e",
+        "0x8a46b0",
+        "0xc",
+        "0x623e4f"
+      ],
+      "0x72fe60": [
+        "0x72fe10",
+        "0x72fe60",
+        "0x8a4590",
+        "0xc"
+      ],
+      "0x72fe70": [
+        "0x72fe10",
+        "0x72fe60",
+        "0x8a4590",
+        "0xc",
+        "0x72fe70"
+      ],
+      "0x72fe9c": [
+        "0x72fe10",
+        "0x72fe60",
+        "0x8a4590",
+        "0xc",
+        "0x72fe9c"
+      ]
+    },
+    "map": "b6427205e5af70a7e01893657909005cee5f4404ff3cf197872898807236db95",
+    "program_rva": "0x2c67cd0",
+    "roles": {
+      "branch": 130985,
+      "call": 61384,
+      "initialize_c": 1,
+      "load_command_cell": 1,
+      "load_npos_cell": 4,
+      "local_call": 1969,
+      "stop": 59290,
+      "table_branch<7514223u, 7514252u, 7514237u, 7514189u, 7514206u>": 1,
+      "table_branch<7514875u, 7514907u, 7514890u, 7514841u, 7514858u>": 1,
+      "text_calls::bind": 3,
+      "text_calls::invoke": 5
+    }
+  },
+  "immutable_baseline": {
+    "body_bytes": 48774924,
+    "body_symbols": 53643,
+    "complete_case_sections": 75,
+    "complete_padded_contributions": 91,
+    "linked_text": {
+      "frozen_non_primary_contributions": 3447,
+      "frozen_rel32_records_compared": 0,
+      "non_primary_bytes": 507272,
+      "old_unwind_intervals": 56911,
+      "post_unwind_intervals": 56911,
+      "remaining_text_bytes": 508742,
+      "startup_rva": 4688,
+      "thunks": 92
+    },
+    "literal_refs": 210160,
+    "non_selector_abs64_records": 3,
+    "rel32_fields": 1933725,
+    "selector_tables": 30887,
+    "selector_words": 4216505,
+    "symbol_refs": 1692678,
+    "units": 91
+  },
+  "new_outgoing": [],
+  "player_arm_templates": {
+    "0x43d3b0": [
+      [
+        "operation",
+        "op_PUSH_a7e08b55719694fe",
+        "41b804000000"
+      ]
+    ],
+    "0x43d3b1": [
+      [
+        "operation",
+        "op_MOV_e1cb3f41e32d91f2",
+        ""
+      ]
+    ],
+    "0x43d3b3": [
+      [
+        "operation",
+        "op_PUSH_a7e08b55719694fe",
+        "41b804000000"
+      ]
+    ],
+    "0x43d3b4": [
+      [
+        "stop",
+        "CALL",
+        "call-unowned-resume"
+      ]
+    ],
+    "0x43d3b9": [
+      [
+        "operation",
+        "op_ADD_550b8d89abd783d6",
+        "41b80400000031c04189c148c7442420ff00000048c744242801000000"
+      ]
+    ],
+    "0x43d3bc": [
+      [
+        "operation",
+        "op_TEST_c2261b5cf518534a",
+        "31c04189c041b9ff00000048c744242001000000"
+      ]
+    ],
+    "0x43d3be": [
+      [
+        "operation",
+        "op_JNZ_5ccbdc67fb56dacb",
+        ""
+      ],
+      [
+        "branch",
+        "0x43d3d1",
+        "0x43d3c0"
+      ],
+      [
+        "exit"
+      ]
+    ],
+    "0x43d3c0": [
+      [
+        "stop",
+        "CALL",
+        "call-unowned-resume"
+      ]
+    ],
+    "0x43d3c5": [
+      [
+        "operation",
+        "op_MOV_c3c61c2a4f4f3bce",
+        "41b810000000"
+      ]
+    ],
+    "0x43d3c8": [
+      [
+        "operation",
+        "op_TEST_c2261b5cf518534a",
+        "31c04189c041b9ff00000048c744242001000000"
+      ]
+    ],
+    "0x43d3ca": [
+      [
+        "operation",
+        "op_JZ_e0d8aa90cf1c04fd",
+        ""
+      ],
+      [
+        "branch",
+        "0x43d422",
+        "0x43d3cc"
+      ],
+      [
+        "exit"
+      ]
+    ],
+    "0x43d3cc": [
+      [
+        "operation",
+        "op_ADD_8b05f39a053b78e4",
+        "41b80100000031c04189c148c7442420ff000000"
+      ]
+    ],
+    "0x43d3cf": [
+      [
+        "operation",
+        "op_POP_506ef794d915a21b",
+        "31c04189c041b904000000"
+      ]
+    ],
+    "0x43d3d0": [
+      [
+        "operation",
+        "ret",
+        "41b8010000004531c9"
+      ],
+      [
+        "exit"
+      ]
+    ],
+    "0x43d3d1": [
+      [
+        "operation",
+        "op_PUSH_28a7df0b9706372b",
+        "31c04189c041b904000000"
+      ]
+    ],
+    "0x43d3d3": [
+      [
+        "operation",
+        "op_PUSH_a7e08b55719694fe",
+        "41b804000000"
+      ]
+    ],
+    "0x43d3d4": [
+      [
+        "stop",
+        "CALL",
+        "call-unowned-resume"
+      ]
+    ],
+    "0x43d3d9": [
+      [
+        "operation",
+        "op_MOV_e1cb3f41e32d91f2",
+        ""
+      ]
+    ],
+    "0x43d3db": [
+      [
+        "operation",
+        "op_ADD_550b8d89abd783d6",
+        "41b80800000031c04189c148c7442420ff00000048c744242801000000"
+      ]
+    ],
+    "0x43d3de": [
+      [
+        "operation",
+        "op_TEST_80a15fc152d2072c",
+        "31c04189c041b9ff00000048c744242001000000"
+      ]
+    ],
+    "0x43d3e0": [
+      [
+        "operation",
+        "op_JZ_e0d8aa90cf1c04fd",
+        ""
+      ],
+      [
+        "branch",
+        "0x43d3fe",
+        "0x43d3e2"
+      ],
+      [
+        "exit"
+      ]
+    ],
+    "0x43d3e2": [
+      [
+        "operation",
+        "op_MOV_d54a056f93ba8540",
+        "41b804000000"
+      ]
+    ],
+    "0x43d3e5": [
+      [
+        "operation",
+        "op_CMP_fb36a5c327ba6d1d",
+        "41b808e8a00031c04189c148c7442420ff00000048c744242801000000"
+      ]
+    ],
+    "0x43d3ea": [
+      [
+        "operation",
+        "op_JZ_e0d8aa90cf1c04fd",
+        ""
+      ],
+      [
+        "branch",
+        "0x43d415",
+        "0x43d3ec"
+      ],
+      [
+        "exit"
+      ]
+    ],
+    "0x43d3ec": [
+      [
+        "operation",
+        "op_PUSH_d0c2eb326264bb66",
+        "41b808e8a00041b904000000"
+      ]
+    ],
+    "0x43d3f1": [
+      [
+        "operation",
+        "op_PUSH_577c44190275928e",
+        "41b804000000"
+      ]
+    ],
+    "0x43d3f2": [
+      [
+        "stop",
+        "CALL",
+        "call-unowned-resume"
+      ]
+    ],
+    "0x43d3f7": [
+      [
+        "operation",
+        "op_ADD_550b8d89abd783d6",
+        "41b80800000031c04189c148c7442420ff00000048c744242801000000"
+      ]
+    ],
+    "0x43d3fa": [
+      [
+        "operation",
+        "op_TEST_c2261b5cf518534a",
+        "31c04189c041b9ff00000048c744242001000000"
+      ]
+    ],
+    "0x43d3fc": [
+      [
+        "operation",
+        "op_JNZ_5ccbdc67fb56dacb",
+        ""
+      ],
+      [
+        "branch",
+        "0x43d415",
+        "0x43d3fe"
+      ],
+      [
+        "exit"
+      ]
+    ],
+    "0x43d3fe": [
+      [
+        "operation",
+        "op_MOV_c2a7f527a5a3cda2",
+        "41b87c6ba100"
+      ]
+    ],
+    "0x43d403": [
+      [
+        "operation",
+        "op_PUSH_d0c2eb326264bb66",
+        "41b85cbd8a0041b904000000"
+      ]
+    ],
+    "0x43d408": [
+      [
+        "operation",
+        "op_PUSH_577c44190275928e",
+        "41b804000000"
+      ]
+    ],
+    "0x43d409": [
+      [
+        "stop",
+        "CALL",
+        "call-unowned-resume"
+      ]
+    ],
+    "0x43d40e": [
+      [
+        "operation",
+        "op_ADD_550b8d89abd783d6",
+        "41b80800000031c04189c148c7442420ff00000048c744242801000000"
+      ]
+    ],
+    "0x43d411": [
+      [
+        "operation",
+        "op_XOR_0614199b9892816d",
+        "31c04189c041b9ff00000048c744242001000000"
+      ]
+    ],
+    "0x43d413": [
+      [
+        "operation",
+        "op_POP_506ef794d915a21b",
+        "31c04189c041b904000000"
+      ]
+    ],
+    "0x43d414": [
+      [
+        "operation",
+        "ret",
+        "41b8010000004531c9"
+      ],
+      [
+        "exit"
+      ]
+    ],
+    "0x43d415": [
+      [
+        "operation",
+        "op_PUSH_a7e08b55719694fe",
+        "41b804000000"
+      ]
+    ],
+    "0x43d416": [
+      [
+        "stop",
+        "CALL",
+        "call-unowned-resume"
+      ]
+    ],
+    "0x43d41b": [
+      [
+        "operation",
+        "op_MOV_c06c291ceeb25a29",
+        ""
+      ]
+    ],
+    "0x43d41d": [
+      [
+        "stop",
+        "CALL",
+        "call-unowned-resume"
+      ]
+    ],
+    "0x43d422": [
+      [
+        "operation",
+        "op_ADD_94e7023b1925d6ff",
+        "41b8b863a10041b90100000031c048c74424200000000048c7442428ff000000"
+      ]
+    ],
+    "0x43d429": [
+      [
+        "operation",
+        "op_MOV_46a8cf8eab3aa2eb",
+        "41b8b863a100"
+      ]
+    ],
+    "0x43d42e": [
+      [
+        "operation",
+        "op_POP_506ef794d915a21b",
+        "31c04189c041b904000000"
+      ]
+    ],
+    "0x43d42f": [
+      [
+        "operation",
+        "ret",
+        "41b8010000004531c9"
+      ],
+      [
+        "exit"
+      ]
+    ],
+    "0x43d430": [
+      [
+        "operation",
+        "op_MOV_f417114c8e63454e",
+        "41b808000000"
+      ]
+    ],
+    "0x43d434": [
+      [
+        "operation",
+        "op_JMP_ebb78690d83c3fec",
+        ""
+      ],
+      [
+        "branch",
+        "0x43d3b0",
+        "0x43d439"
+      ],
+      [
+        "exit"
+      ]
+    ]
+  },
+  "post_checked": false,
+  "projected_blocks": 45790,
+  "projected_edges": 61385,
+  "projected_owners_sha": "42998fd3f741f6bf46bfbaa357699abaa569f3b851b399992d660914f93b9226",
+  "projected_roles": {
+    "branch": 130985,
+    "call": 61384,
+    "initialize_c": 1,
+    "load_command_cell": 1,
+    "load_npos_cell": 4,
+    "local_call": 1969,
+    "stop": 59290,
+    "switch": 2,
+    "text_calls::bind": 3,
+    "text_calls::invoke": 5
+  },
+  "projected_sites_sha": "8e4cfc03c6d25f34b5fcc7530146054675343012217a47235569ab65b0ec5f26",
+  "selection": null
+}

@@ -1,0 +1,184 @@
+{
+  "baseline": {
+    "bytes": 264527612,
+    "catalog": "60fe03ebdf93f956979a68cdc789cae4f188cc0eccaaa1f0c198f61f2e90b290",
+    "compiler": {
+      "bytes": 195402100,
+      "files": 408,
+      "path_size_sha256": "5da4b81c16c0bd5ce23018cd1990a72d44fd48123eb1bd12bbc155c133f1a22f"
+    },
+    "directories": 17,
+    "files": 514,
+    "ntfs_stream_paths": 532,
+    "path_size_sha256": "f49c8ac0060fc759893889fd3c6957464dbd79fe2f095e1fae88b5671f564b04",
+    "reader": "557b712fd40e692b79efa91e42be32d08793567c40dea521fc4e5a404cca3c52",
+    "review": {
+      "bytes": 69070606,
+      "files": 104,
+      "path_size_sha256": "e20c68a557dff73597e9e92c5d513e9518e13fc7c63304191d0b7e0bcb183c33"
+    },
+    "unchanged": {
+      "bytes": 264502072,
+      "files": 512,
+      "path_size_sha256": "4185831250f02d1a3d1c0f7e7ad35a6b211f2103800e97e00a12dfb37f091737"
+    }
+  },
+  "cmake": {
+    "angle_includes": 777,
+    "client_literal_closure": 218,
+    "client_units": 99,
+    "context_bindings": {
+      "tools/lift/whole/header_access.hpp -> observed_header_fields.hpp": [
+        "generated/observed_header_fields.hpp",
+        "tests/lift/whole/synthetic/observed_header_fields.hpp"
+      ]
+    },
+    "generated_units": 93,
+    "no_literal_reference": [],
+    "quoted_includes": 1097,
+    "shared": 121,
+    "test_cases": 172,
+    "test_literal_closure": 309,
+    "test_support_mentions": 46
+  },
+  "controls_rejected": [
+    "missing root manifest",
+    "same-size evidence drift",
+    "wrong compiler input",
+    "unexpected review/extra.tsv",
+    "unexpected extra.cpp",
+    "unexpected build.exe",
+    "unexpected .cache",
+    "empty build directory",
+    "renamed input",
+    "byte-identical hardlink",
+    "unlisted named stream",
+    "wrong external pin",
+    "duplicate key",
+    "different query copy",
+    "reader not replaced",
+    "resealed held payload",
+    "extra catalog payload",
+    "changed contacts",
+    "changed extents",
+    "changed schema",
+    "changed runtime_authority",
+    "changed extra"
+  ],
+  "domains": {
+    "active": {
+      "contacts": 215151,
+      "kinds": {
+        "branch": 131013,
+        "call": 61463,
+        "initializer": 1,
+        "service": 1687,
+        "stop": 20975,
+        "switch": 12
+      },
+      "sites": 1423105
+    },
+    "helpers": {
+      "contacts": 217,
+      "detached_cpp": "b1f8d0386ee21e665ac8f4f65ade6109173ec12423640d0f06dcddae3004f089",
+      "kinds": {
+        "branch": 127,
+        "stop": 90
+      },
+      "sites": 1440
+    },
+    "methods": {
+      "contacts": 596,
+      "detached_cpp": "416da58062838a59720ebb1438dcd727e1251e9a4e5e0666b8fd4640c44e5cb6",
+      "kinds": {
+        "branch": 292,
+        "stop": 304
+      },
+      "sites": 3318
+    },
+    "mixed": {
+      "contacts": 188,
+      "detached_cpp": "6dff0a00ab08330530465851603b578343fbfa9c7440f1e27e1e9840278634fa",
+      "kinds": {
+        "branch": 120,
+        "held-table": 28,
+        "stop": 40
+      },
+      "sites": 805
+    }
+  },
+  "expected": {
+    "contacts.tsv": {
+      "bytes": 6969807,
+      "rows": 216152,
+      "sha256": "bb040cb82e9127c8155f40dfb0ed0f74e64d3c754d5d37dfe6a1a377cebc3579"
+    },
+    "orphans.tsv": {
+      "bytes": 28551,
+      "rows": 653,
+      "sha256": "fa03e7453f87930a878b8040dac8b38eaa20a1d20b2d30f4c240621828eb04db"
+    }
+  },
+  "generated_files": 97,
+  "nonordinary": {
+    "0x44ff10": [
+      "0044fe20-0044ff18",
+      83,
+      249,
+      452,
+      65,
+      9,
+      3,
+      6
+    ],
+    "0x529110": [
+      "00529110-0052913c;00529140-005291a5",
+      56,
+      147,
+      336,
+      44,
+      8,
+      1,
+      3
+    ],
+    "0x6f5130": [
+      "006f5130-006f5149;006f5150-006f5174",
+      30,
+      63,
+      126,
+      23,
+      5,
+      1,
+      1
+    ]
+  },
+  "orphan_totals": {
+    "branch": 251,
+    "bytes": 19637,
+    "native": 4723,
+    "ops": 29490,
+    "ret": 697,
+    "rows": 6516,
+    "stop": 845
+  },
+  "owners": {
+    "original": "bf2fcabcbaf852dea279db0ddd1d25f03f2dd2ebfc1c7792e10b220d65610142",
+    "published": "b4309cb84bc3e5775d801a802a2bdd99469e5049544911f42c9b805c5038627f"
+  },
+  "predicted": {
+    "bytes": 271531287,
+    "catalog": "d8b3076b0a0e2a749b78ed83f044cf99d8df463af1d5ccd2dc1118b35e4c71ed",
+    "files": 516,
+    "reader": "52999601ba0378980084f27a0dc966081adb231276ad80633edd8e29d34e62a7"
+  },
+  "refusals": {
+    "CALL / call-thunk": 11,
+    "CALL / call-unowned-resume": 718,
+    "CALL / not-near-direct-call": 20,
+    "JMP / out-of-body-branch": 96
+  },
+  "snapshot": "219b71f683477d79fdd43855454ad93cfbcf51dccaffc56c9745d8e2c2664c1b",
+  "source_files": 311,
+  "source_manifest": "ffe6b1b37a86064cd09a48f2a82e5b552b313a392e6a6b7a8b9f2adcb9d7ecdc",
+  "trial": "a21f8dc4bcfa0a484965e68a252fc8d9b49373e3744a55bc30691695117405c7"
+}

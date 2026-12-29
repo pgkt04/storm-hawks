@@ -1,0 +1,91 @@
+{
+  "W42_guard_witnesses": 12,
+  "W42_targets_with_held_first_instruction": [
+    "0x696cc4",
+    "0x696cca",
+    "0x696cf4",
+    "0x696d00",
+    "0x696d1e",
+    "0x696d2a"
+  ],
+  "W42_to_W44_literal_target_contacts": 0,
+  "W42_verified_old_ingress": [
+    [
+      "0x65c100",
+      "5",
+      "1",
+      "0x65c100",
+      "JMP",
+      "stop",
+      "0x65b8c0",
+      "out-of-body-branch"
+    ]
+  ],
+  "W43_held_call_classes": {
+    "W42-nonthunk": 238,
+    "W42-thunk": 12,
+    "W44-source-only": 45,
+    "unresolved-indirect": 24
+  },
+  "W43_held_distinct_targets": 26,
+  "W43_held_incoming": 45,
+  "W43_retained_stops": {
+    "call-thunk": 12,
+    "call-unowned-resume": 238,
+    "call-unresolved-entry": 45,
+    "indirect-or-local-branch": 2,
+    "not-near-direct-call": 24,
+    "out-of-body-branch": 9
+  },
+  "classes": {
+    "W42-nonthunk": 83,
+    "W42-thunk": 6,
+    "W44-source-only": 1,
+    "direct-local": 126,
+    "held-import": 1,
+    "held-import-value": 1,
+    "ordinary": 1140,
+    "rep-local": 1,
+    "return": 50,
+    "unresolved-indirect": 31
+  },
+  "distinct_direct_targets_W44": 35,
+  "enabled_calls": 0,
+  "entries": 27,
+  "exact_reference_native_sites": 884,
+  "executed_game_or_generated_code": false,
+  "kinds": {
+    "branch": 127,
+    "native": 1140,
+    "ret": 50,
+    "stop": 123
+  },
+  "last_record_kind_by_entry": {
+    "branch": 1,
+    "ret": 26
+  },
+  "linked": false,
+  "literal_indirect_operands": {
+    "ram:0x8a4650:4": 1,
+    "ram:0x8a465c:4": 1,
+    "register:0:4": 2,
+    "register:20:4": 1,
+    "register:4:4": 5,
+    "register:8:4": 21,
+    "stack:esp+0x1c:4": 2
+  },
+  "native_reference_scope": "exact records in the three W42 bands used for guard/import witnesses; no substitution of values",
+  "rows": 1440,
+  "runtime_authority": false,
+  "scope": "static-source-only",
+  "stops": {
+    "call-thunk": 6,
+    "call-unowned-resume": 83,
+    "call-unresolved-entry": 1,
+    "import-value:MSVCR80.dll!memmove_s": 1,
+    "import:MSVCR80.dll!sprintf": 1,
+    "not-near-direct-call": 31
+  },
+  "synthetic_rejections": 15,
+  "typed_branch_RAM_label_occurrences": 128
+}

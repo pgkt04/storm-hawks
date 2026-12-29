@@ -1,0 +1,17 @@
+--- a/tools/lift/whole/generate.py
++++ b/tools/lift/whole/generate.py
+@@ -22,6 +22,7 @@
+ import cpu_view
+ import flag_pair
+ import fp_register
++import sqrt_shape
+ import fp_arithmetic
+ import fp_compare
+ import status_shape
+@@ -80,5 +81,5 @@
+ # Each matcher consumes either the exact instruction slice or the pinned image.
+ # Keep the dispatch and warm-cache dependencies in one place.
+-SLICE_MATCHERS = (control_word, status_shape, fp_compare, fp_arithmetic)
++SLICE_MATCHERS = (control_word, status_shape, fp_compare, fp_arithmetic, sqrt_shape)
+ IMAGE_MATCHERS = (lahf_shape, carry_shapes, rotate_shapes, shift_shapes, scalar_shape, compare_shape, convert_shape)
+ SLICE_LOWER = {form: module.lower for module in SLICE_MATCHERS for form in module.FORMS}

@@ -1,0 +1,318 @@
+--- a/tools/lift/integer/call_policy.hpp
++++ b/tools/lift/integer/call_policy.hpp
+@@ -40,6 +40,22 @@
+ // Guest memory access and instruction decoding are outside this policy.
+ template<std::size_t MaxDepth>
+ class CallPolicy {
++public:
++    // One observer may retain one ordinary return across nested direct calls. This
++    // receipt is host bookkeeping, never a guest word or a control-flow address.
++    class ReturnHold {
++        friend class CallPolicy;
++        const CallPolicy* policy_ = nullptr;
++        std::size_t depth_ = 0;
++        Word stamp_ = 0;
++        constexpr ReturnHold(const CallPolicy* policy, std::size_t depth, Word stamp) noexcept
++            : policy_(policy), depth_(depth), stamp_(stamp) {}
++    public:
++        constexpr ReturnHold() noexcept = default;
++        constexpr std::size_t depth() const noexcept { return depth_; }
++    };
++
++private:
+     struct Frame {
+         Word resume;
+         Word slot;
+@@ -53,7 +69,8 @@
+     bool ordered_;
+     std::array<Frame, MaxDepth> frames_{};
+     std::array<const CallEdge*, MaxDepth + 1> paired_{};
+-    std::size_t depth_ = 0;
++    std::size_t depth_ = 0, held_depth_ = 0;
++    Word held_stamp_ = 0;
+ 
+     constexpr bool valid_bounds() const noexcept {
+         return text_begin_ < text_end_ && text_end_ <= address_end &&
+@@ -105,6 +122,23 @@
+           })) {}
+ 
+     constexpr std::size_t depth() const noexcept { return depth_; }
++
++    [[nodiscard]] constexpr ReturnHold hold_return() noexcept {
++        if (!depth_ || held_depth_ || paired_[depth_] || frames_[depth_ - 1].edge->action != FrameAction::ordinary)
++            return {};
++        // Budget strictly decreases on every successful call and return. Reusing a
++        // depth, edge, slot and resume therefore cannot revive an old receipt.
++        held_depth_ = depth_;
++        held_stamp_ = budget_;
++        return {this, held_depth_, held_stamp_};
++    }
++    constexpr bool holds(ReturnHold h) const noexcept {
++        return h.policy_ == this && held_depth_ && held_depth_ == h.depth_ && held_stamp_ == h.stamp_;
++    }
++    constexpr bool balanced_hold(ReturnHold h) const noexcept {
++        return holds(h) && depth_ == held_depth_ && !paired_[depth_];
++    }
++
+     constexpr bool fits_service(Word pointer, Word args) const noexcept {
+         const Word top = ceiling(depth_);
+         return valid_bounds() && pointer >= stack_begin_ + slot_size && pointer < address_end &&
+@@ -152,10 +186,13 @@
+ 
+     // observed_resume is the separately checked guest dword at pre-RET ESP.
+     // cleanup is the decoded unsigned RET immediate, in bytes, not words.
+-    constexpr CallResult ret(Word observed_resume, Word esp, Word cleanup = 0, Word site = 0) noexcept {
++    constexpr CallResult ret(Word observed_resume, Word esp, Word cleanup = 0, Word site = 0,
++                             ReturnHold release = {}) noexcept {
+         if (!valid_bounds()) return deny(CallStatus::invalid_bounds);
+         if (budget_ == 0) return deny(CallStatus::budget_exhausted);
+         if (depth_ == 0) return deny(CallStatus::empty_shadow);
++        if (depth_ == held_depth_ ? !holds(release) : release.depth() != 0)
++            return deny(CallStatus::return_mismatch);
+         const auto& frame = frames_[depth_ - 1];
+         if (esp < stack_begin_ || esp >= stack_end_ || stack_end_ - esp < slot_size)
+             return deny(CallStatus::stack_bounds);
+@@ -169,6 +206,7 @@
+         const Word top = frame.edge->action == FrameAction::close ? enclosing(depth_ - 1) : ceiling(depth_ - 1);
+         if (next > top || next >= address_end) return deny(CallStatus::stack_bounds);
+ 
++        if (release.depth()) held_depth_ = 0;
+         --depth_;
+         if (frame.edge->action == FrameAction::open) paired_[depth_] = frame.edge;
+         if (frame.edge->action == FrameAction::close) paired_[depth_] = nullptr;
+--- a/tools/lift/integer/machine.hpp
++++ b/tools/lift/integer/machine.hpp
+@@ -155,9 +155,9 @@
+         return {target, target};
+     }
+ 
+-    Transfer ret(unsigned cleanup) {
++    Transfer ret(unsigned cleanup, CallPolicy<shadow_depth>::ReturnHold release = {}) {
+         const auto pointer = reg(esp, 4);
+-        const auto result = machine.policy.ret(load(pointer, 4), pointer, cleanup, site.va);
++        const auto result = machine.policy.ret(load(pointer, 4), pointer, cleanup, site.va, release);
+         if (result.status != CallStatus::ok) throw Fault{Stop::bad_return, site.va, Status::ok, result.status};
+         put(esp, 4, result.esp);
+         retire();
+--- a/tools/lift/whole/program.hpp
++++ b/tools/lift/whole/program.hpp
+@@ -4,7 +4,7 @@
+ #include "integer/xmm_ops.hpp"
+ #include "x87_unit.hpp"
+ #include "startup_c.hpp"
+-#include <memory>
++#include <optional>
+ 
+ namespace whole {
+ using namespace pcode;
+@@ -23,8 +23,10 @@
+     Environment environment{};
+     X87Unit x87;
+     startup_c::Stack stack{};
+-    std::unique_ptr<startup_c::Walk> init;
+-    std::size_t init_depth{};
++    // Walk borrows this Client's RAM. In-place, nonmoving storage keeps the
++    // borrow valid and needs no allocation on the initializer path.
++    std::optional<startup_c::Walk> init;
++    CallPolicy<shadow_depth>::ReturnHold init_frame{};
+ };
+ 
+ // Only generated functions appear in this table. A guest address is never a host address.
+--- a/tools/lift/whole/program.cpp
++++ b/tools/lift/whole/program.cpp
+@@ -1,6 +1,7 @@
+ #include "program.hpp"
+ #include <algorithm>
+ #include <iterator>
++#include <utility>
+ #include "tls_layout.hpp"
+ 
+ namespace whole {
+@@ -92,39 +93,57 @@
+             u32(step.reg(20, 4)), u32(step.reg(24, 4)), u32(step.reg(28, 4))};
+ }
+ 
++static constexpr u32 c_startup_owner = 0x694ce9;
++
+ Transfer initialize_c(Client& m, u32 owner, u32 pc, u32 helper, u32 resume) {
+     const startup_c::Call request{pc, helper, resume};
+-    if (request != startup_c::call_c || m.init || owner != 0x694ce9)
++    if (request != startup_c::call_c || m.init || owner != c_startup_owner)
+         return stop(pc, "CALL", "invalid C initializer request");
+-    auto walker = std::make_unique<startup_c::Walk>(m.ram, m.stack);
+-    const auto entered = call(m, owner, pc, helper, resume);
+-    if (entered.pc != helper) return stop(pc, "CALL", "wrong CRT target");
+-    const auto result = walker->begin(request, observe(Step(m, pc, 5)), m.policy.depth());
++    Step step(m, pc, 5);
++    // Include BOTH argument words below the enclosing shadow slot / SEH ceiling,
++    // not just the architectural push slot somewhere inside global stack bounds.
++    if (!m.policy.fits_service(step.reg(esp, 4), 2 * sizeof(u32)))
++        throw Fault{Stop::bad_call, pc, Status::ok, CallStatus::stack_bounds};
++    step.call(owner, helper, resume);
++    auto& walk = m.init.emplace(m.ram, m.stack);
++    const auto held = m.policy.hold_return();
++    if (!held.depth()) return stop(pc, "CALL", "initializer requires an ordinary return frame");
++    // The real CALL has retired; sampling its register snapshot is not another
++    // instruction, even when that was the last unit of instruction budget.
++    const auto result = walk.begin(request, observe(step), held.depth());
+     if (auto* item = std::get_if<startup_c::EnterCallback>(&result)) {
+-        m.init_depth = m.policy.depth();
+-        m.init = std::move(walker);
++        m.init_frame = held;
+         return {u32(item->entry), u32(item->entry)};
+     }
+     return stop(pc, "CALL", "C table or entry frame mismatch");
+ }
+ 
+-Transfer ret(Client& machine, u32 pc, u8 length, unsigned cleanup) {
+-    Step step(machine, pc, length);
+-    if (machine.init && machine.policy.depth() == machine.init_depth) {
+-        const auto result = machine.init->callback_return({pc, cleanup, machine.init_depth, observe(step)});
+-        if (auto* item = std::get_if<startup_c::EnterCallback>(&result)) {
+-            // Callbacks share the outer guest return slot. No fabricated DLL address.
+-            step.retire();
+-            return {u32(item->entry), u32(item->entry)};
+-        }
+-        if (!std::holds_alternative<startup_c::HelperReturn>(result))
+-            return stop(pc, "RET", "initializer lost frame, table or saved register");
++Transfer ret(Client& m, u32 pc, u8 length, unsigned cleanup) {
++    if (!m.init) return Step(m, pc, length).ret(cleanup);
++    // Only a successful nested return or a checked intermediate callback returns
++    // this receipt to the walk. Any fault here leaves the held frame unpoppable.
++    const auto held = std::exchange(m.init_frame, {});
++    if (!m.policy.holds(held) || m.callers[held.depth() - 1] != c_startup_owner)
++        return stop(pc, "RET", "initializer lost its call frame or owner");
++    Step step(m, pc, length);
++    if (m.policy.depth() > held.depth()) {
+         const auto next = step.ret(cleanup);
+-        machine.init.reset();
+-        machine.init_depth = 0;
++        m.init_frame = held;
+         return next;
+     }
+-    return step.ret(cleanup);
++    if (!m.policy.balanced_hold(held) || length != 1)
++        return stop(pc, "RET", "initializer requires a balanced plain RET");
++    const auto result = m.init->callback_return({pc, cleanup, held.depth(), observe(step)});
++    if (auto* item = std::get_if<startup_c::EnterCallback>(&result)) {
++        step.retire(); // keep the outer return word and the same shadow frame
++        m.init_frame = held;
++        return {u32(item->entry), u32(item->entry)};
++    }
++    if (!std::holds_alternative<startup_c::HelperReturn>(result))
++        return stop(pc, "RET", "initializer lost frame, table or saved register");
++    const auto next = step.ret(cleanup, held);
++    m.init.reset();
++    return next;
+ }
+ 
+ }  // namespace whole
+--- a/tests/lift/whole/test_HostAudit.cpp
++++ b/tests/lift/whole/test_HostAudit.cpp
+@@ -72,17 +72,17 @@
+     s.retire();
+ }
+ 
+-Client make(u32 pointer) {
+-    Client m(edges, 0x1000, 0x2000, stack_lo, stack_hi, budget);
+-    initialize_thread(m, stack_lo, stack_hi, entry);
+-    constexpr std::array<u8, 6> text{'a', ' ', 'b', 0, ' ', 0};
+-    if (m.ram.map_page(setup, data, GuestMemory::Rights::read_write) != Status::ok ||
+-        m.ram.map_page(setup, sealed, GuestMemory::Rights::read, text) != Status::ok)
+-        throw Fault{Stop::memory, entry};
+-    poke(m, slot, sentinel);
+-    enter(m, pointer);
+-    return m;
+-}
++struct Fixture : Client {
++    explicit Fixture(u32 pointer) : Client(edges, 0x1000, 0x2000, stack_lo, stack_hi, budget) {
++        initialize_thread(*this, stack_lo, stack_hi, entry);
++        constexpr std::array<u8, 6> text{'a', ' ', 'b', 0, ' ', 0};
++        if (ram.map_page(setup, data, GuestMemory::Rights::read_write) != Status::ok ||
++            ram.map_page(setup, sealed, GuestMemory::Rights::read, text) != Status::ok)
++            throw Fault{Stop::memory, entry};
++        poke(*this, slot, sentinel);
++        enter(*this, pointer);
++    }
++};
+ 
+ template<class F>
+ std::optional<Refusal> refusal(F action) {
+@@ -105,7 +105,7 @@
+ 
+ int main() {
+     {   // One retirement: output, stdcall cleanup, saved resume, no surviving flags.
+-        auto m = make(top);
++        Fixture m(top);
+         const auto before = m.remaining;
+         poke(m, top, data);
+         CHECK(!attempt(m, Service::system_filetime));
+@@ -117,7 +117,7 @@
+         }
+     }
+     {   // cdecl keeps the arguments; the result is the value, not a success bit.
+-        auto m = make(top);
++        Fixture m(top);
+         poke(m, data, 0x00622061);  // "a b"
+         poke(m, top, data);
+         poke(m, top + 4, delimiter);
+@@ -126,7 +126,7 @@
+         CHECK(peek(m, data) == 0x00620061);
+     }
+     {   // Arguments may not extend over the live return slot, and RET still works.
+-        auto m = make(top);
++        Fixture m(top);
+         const auto to = call(m, entry, entry, callee, resume);
+         CHECK(to.owner == callee && to.pc == callee && reg(m, esp) == slot);
+         CHECK(!attempt(m, Service::thread_id, callee));
+@@ -141,7 +141,7 @@
+     // A refused output leaves registers, flags, budget, stack and RAM alone.
+     for (const Service service : {Service::system_filetime, Service::performance_counter, Service::startup_info}) {
+         for (const u32 output : {slot, slot - 4, slot - 7, slot + 3, sealed, hole, sealed - 4, UINT32_MAX - 3, 0u}) {
+-            auto m = make(top);
++            Fixture m(top);
+             poke(m, top, output);
+             poke(m, sealed - 4, sentinel);
+             const auto before = view(m);
+@@ -150,14 +150,14 @@
+         }
+     }
+     for (const u32 pointer : {stack_lo, stack_lo + 3, stack_hi, stack_hi + 4, 0u, 2u, UINT32_MAX}) {
+-        auto m = make(top);
++        Fixture m(top);
+         enter(m, pointer);
+         const auto before = view(m);
+         const auto stop = attempt(m, Service::system_filetime);
+         CHECK(stop && !stop->blocked && stop->stop == Stop::bad_call && view(m) == before);
+     }
+     {
+-        auto m = make(top);
++        Fixture m(top);
+         poke(m, top, data);
+         m.remaining = 0;
+         const auto before = view(m);
+@@ -165,7 +165,7 @@
+         CHECK(stop && !stop->blocked && stop->stop == Stop::exhausted && view(m) == before && peek(m, data) == 0);
+     }
+     for (const Service service : {Service::memory_copy, Service::memory_set}) {
+-        auto m = make(top);
++        Fixture m(top);
+         poke(m, top, data);
+         poke(m, top + 4, service == Service::memory_copy ? data + 8 : 0x11223344u);
+         poke(m, top + 8, 4);
+@@ -175,13 +175,13 @@
+         CHECK(peek(m, data) == (service == Service::memory_copy ? 0x0badf00du : 0x44444444u));
+     }
+     for (const Service service : {Service::string_length, Service::string_compare}) {
+-        auto m = make(top);
++        Fixture m(top);
+         const auto before = view(m);
+         const auto stop = attempt(m, service);
+         CHECK(stop && stop->blocked && view(m) == before);
+     }
+     {   // No cursor, then a read-only token: neither may invent or advance one.
+-        auto m = make(top);
++        Fixture m(top);
+         poke(m, top, 0);
+         poke(m, top + 4, delimiter);
+         auto before = view(m);

@@ -1,0 +1,2867 @@
+{
+  "schema": "py25-history/1",
+  "revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+  "manifest_sha256": "d69b5cad8637da96ae9383ff52f8a2948bfd1a2bb33f57fe6fe250d85eb471cb",
+  "control_failures": [],
+  "modules": 8,
+  "count": 22,
+  "verdicts": {
+    "IDENTICAL": 8,
+    "METADATA_ONLY": 5,
+    "SEMANTIC_DIFFERENCE": 9
+  },
+  "pairs": [
+    {
+      "module": "entities/client/Account",
+      "old_first_commit": "81a385c",
+      "left_blob": "a33dde459fb6155eb1d76f98ff6ca97f70ebd72a",
+      "right_blob": "a33dde459fb6155eb1d76f98ff6ca97f70ebd72a",
+      "first_pair": true,
+      "expected_verdict": "IDENTICAL",
+      "w0_projection_equal": true,
+      "schema": "py25-pair/1",
+      "verdict": "IDENTICAL",
+      "semantic_equal": true,
+      "byte_identical": true,
+      "left": {
+        "sha256": "1ea0e4b3fb3144a72961605d053c68733ec98d05794b9fe2b1520fe145b45664",
+        "size": 5098,
+        "magic": "b3f20d0a",
+        "header_mtime": 1229384138,
+        "code_objects": 17,
+        "opcode_bytes": 1378
+      },
+      "right": {
+        "sha256": "1ea0e4b3fb3144a72961605d053c68733ec98d05794b9fe2b1520fe145b45664",
+        "size": 5098,
+        "magic": "b3f20d0a",
+        "header_mtime": 1229384138,
+        "code_objects": 17,
+        "opcode_bytes": 1378
+      },
+      "paired_code_objects": 17,
+      "counts": {
+        "semantic": 0,
+        "location": 0,
+        "header": 0
+      },
+      "scope_counts": {},
+      "scope_names": {},
+      "details": {
+        "semantic": [],
+        "location": [],
+        "header": []
+      },
+      "omitted": {
+        "semantic": 0,
+        "location": 0,
+        "header": 0
+      }
+    },
+    {
+      "module": "entities/client/Account",
+      "old_first_commit": "7fdeec9",
+      "left_blob": "cb03d521cd6cfed2cb58ab21d88cfa42eb23fec9",
+      "right_blob": "a33dde459fb6155eb1d76f98ff6ca97f70ebd72a",
+      "first_pair": false,
+      "expected_verdict": null,
+      "w0_projection_equal": true,
+      "schema": "py25-pair/1",
+      "verdict": "METADATA_ONLY",
+      "semantic_equal": true,
+      "byte_identical": false,
+      "left": {
+        "sha256": "ee9b3e735af629c8e8b4d4bbd3c662c3e35f94be2d297a112a492579454bf570",
+        "size": 5083,
+        "magic": "b3f20d0a",
+        "header_mtime": 1706091144,
+        "code_objects": 17,
+        "opcode_bytes": 1378
+      },
+      "right": {
+        "sha256": "1ea0e4b3fb3144a72961605d053c68733ec98d05794b9fe2b1520fe145b45664",
+        "size": 5098,
+        "magic": "b3f20d0a",
+        "header_mtime": 1229384138,
+        "code_objects": 17,
+        "opcode_bytes": 1378
+      },
+      "paired_code_objects": 17,
+      "counts": {
+        "semantic": 0,
+        "location": 47,
+        "header": 1
+      },
+      "scope_counts": {
+        "root": {
+          "location": 3
+        },
+        "root.co_consts[5]": {
+          "location": 3
+        },
+        "root.co_consts[5].co_consts[0]": {
+          "location": 3
+        },
+        "root.co_consts[5].co_consts[1]": {
+          "location": 3
+        },
+        "root.co_consts[5].co_consts[2]": {
+          "location": 3
+        },
+        "root.co_consts[5].co_consts[3]": {
+          "location": 2
+        },
+        "root.co_consts[5].co_consts[4]": {
+          "location": 3
+        },
+        "root.co_consts[5].co_consts[5]": {
+          "location": 2
+        },
+        "root.co_consts[5].co_consts[6]": {
+          "location": 2
+        },
+        "root.co_consts[5].co_consts[7]": {
+          "location": 3
+        },
+        "root.co_consts[5].co_consts[8]": {
+          "location": 3
+        },
+        "root.co_consts[5].co_consts[9]": {
+          "location": 3
+        },
+        "root.co_consts[5].co_consts[10]": {
+          "location": 3
+        },
+        "root.co_consts[5].co_consts[11]": {
+          "location": 3
+        },
+        "root.co_consts[5].co_consts[12]": {
+          "location": 3
+        },
+        "root.co_consts[7]": {
+          "location": 3
+        },
+        "root.co_consts[7].co_consts[0]": {
+          "location": 2
+        }
+      },
+      "scope_names": {
+        "root.co_consts[5].co_consts[0]": [
+          "__init__",
+          "__init__"
+        ],
+        "root.co_consts[5].co_consts[1]": [
+          "cancelCharCreation",
+          "cancelCharCreation"
+        ],
+        "root.co_consts[5].co_consts[2]": [
+          "selectCharacter",
+          "selectCharacter"
+        ],
+        "root.co_consts[5].co_consts[3]": [
+          "createCharacter",
+          "createCharacter"
+        ],
+        "root.co_consts[5].co_consts[4]": [
+          "loaded",
+          "loaded"
+        ],
+        "root.co_consts[5].co_consts[5]": [
+          "delete",
+          "delete"
+        ],
+        "root.co_consts[5].co_consts[6]": [
+          "_error",
+          "_error"
+        ],
+        "root.co_consts[5].co_consts[7]": [
+          "create",
+          "create"
+        ],
+        "root.co_consts[5].co_consts[8]": [
+          "succeedCreate",
+          "succeedCreate"
+        ],
+        "root.co_consts[5].co_consts[9]": [
+          "succeedDelete",
+          "succeedDelete"
+        ],
+        "root.co_consts[5].co_consts[10]": [
+          "failCreate",
+          "failCreate"
+        ],
+        "root.co_consts[5].co_consts[11]": [
+          "failDelete",
+          "failDelete"
+        ],
+        "root.co_consts[5].co_consts[12]": [
+          "failLogon",
+          "failLogon"
+        ],
+        "root.co_consts[5]": [
+          "Account",
+          "Account"
+        ],
+        "root.co_consts[7].co_consts[0]": [
+          "handleKeyEvent",
+          "handleKeyEvent"
+        ],
+        "root.co_consts[7]": [
+          "PlayerAccount",
+          "PlayerAccount"
+        ],
+        "root": [
+          "<module>",
+          "<module>"
+        ]
+      },
+      "details": {
+        "semantic": [],
+        "location": [
+          {
+            "path": "root.co_filename",
+            "left": {
+              "hex": "656e7469746965732f636c69656e745c4163636f756e742e7079"
+            },
+            "right": {
+              "hex": "2f656e7469746965732f636c69656e742f4163636f756e742e7079"
+            }
+          },
+          {
+            "path": "root.co_firstlineno",
+            "left": 6,
+            "right": 1
+          }
+        ],
+        "header": [
+          {
+            "path": "header.mtime",
+            "left": 1706091144,
+            "right": 1229384138
+          }
+        ]
+      },
+      "omitted": {
+        "semantic": 0,
+        "location": 45,
+        "header": 0
+      }
+    },
+    {
+      "module": "entities/client/Bitcasters/CharacterModel",
+      "old_first_commit": "81a385c",
+      "left_blob": "5a815ee0239784b7336f4ac9b990764c470c1dda",
+      "right_blob": "f3c556177f1e885ef1f76578f869ace9dcf65c99",
+      "first_pair": true,
+      "expected_verdict": "SEMANTIC_DIFFERENCE",
+      "w0_projection_equal": false,
+      "schema": "py25-pair/1",
+      "verdict": "SEMANTIC_DIFFERENCE",
+      "semantic_equal": false,
+      "byte_identical": false,
+      "left": {
+        "sha256": "4da916ddd5c53039318d487bf13255cd580f0068f494a5dafd11a1101a5f4339",
+        "size": 15056,
+        "magic": "b3f20d0a",
+        "header_mtime": 1229384138,
+        "code_objects": 51,
+        "opcode_bytes": 3686
+      },
+      "right": {
+        "sha256": "ad5b0f86ec29df6f536571a4c9f63f026d1a2055642b759823f3f86e7a2ba128",
+        "size": 15319,
+        "magic": "b3f20d0a",
+        "header_mtime": 1783592242,
+        "code_objects": 52,
+        "opcode_bytes": 3723
+      },
+      "paired_code_objects": 50,
+      "counts": {
+        "semantic": 36,
+        "location": 128,
+        "header": 1
+      },
+      "scope_counts": {
+        "root": {
+          "location": 3,
+          "semantic": 11
+        },
+        "root.co_consts[3]": {
+          "location": 2
+        },
+        "root.co_consts[10]": {
+          "location": 2
+        },
+        "root.co_consts[12]": {
+          "location": 3,
+          "semantic": 1
+        },
+        "root.co_consts[12].co_consts[1]": {
+          "location": 3
+        },
+        "root.co_consts[12].co_consts[1].co_consts[2]": {
+          "location": 3
+        },
+        "root.co_consts[12].co_consts[1].co_consts[2].co_consts[0]": {
+          "location": 3
+        },
+        "root.co_consts[13]": {
+          "location": 3
+        },
+        "root.co_consts[14]": {
+          "location": 2
+        },
+        "root.co_consts[15]": {
+          "location": 2
+        },
+        "root.co_consts[17]": {
+          "location": 2
+        },
+        "root.co_consts[18]": {
+          "location": 2
+        },
+        "root.co_consts[20]": {
+          "location": 3
+        },
+        "root.co_consts[20].co_consts[0]": {
+          "location": 2
+        },
+        "root.co_consts[20].co_consts[1]": {
+          "location": 3
+        },
+        "root.co_consts[20].co_consts[2]": {
+          "location": 3
+        },
+        "root.co_consts[22]": {
+          "location": 3
+        },
+        "root.co_consts[22].co_consts[0]": {
+          "location": 3
+        },
+        "root.co_consts[22].co_consts[1]": {
+          "location": 2
+        },
+        "root.co_consts[22].co_consts[2]": {
+          "location": 3
+        },
+        "root.co_consts[23]": {
+          "location": 2
+        },
+        "root.co_consts[23].co_consts[3]": {
+          "location": 2
+        },
+        "root.co_consts[25]": {
+          "location": 3
+        },
+        "root.co_consts[25].co_consts[0]": {
+          "location": 3
+        },
+        "root.co_consts[25].co_consts[1]": {
+          "location": 2
+        },
+        "root.co_consts[25].co_consts[2]": {
+          "location": 3
+        },
+        "root.co_consts[25].co_consts[3]": {
+          "location": 3
+        },
+        "root.co_consts[25].co_consts[4]": {
+          "location": 2
+        },
+        "root.co_consts[25].co_consts[4].co_consts[1]": {
+          "location": 2
+        },
+        "root.co_consts[25].co_consts[5]": {
+          "location": 3
+        },
+        "root.co_consts[25].co_consts[6]": {
+          "location": 3
+        },
+        "root.co_consts[25].co_consts[7]": {
+          "location": 2
+        },
+        "root.co_consts[25].co_consts[8]": {
+          "location": 2
+        },
+        "root.co_consts[25].co_consts[9]": {
+          "location": 2
+        },
+        "root.co_consts[25].co_consts[10]": {
+          "location": 2
+        },
+        "root.co_consts[25].co_consts[11]": {
+          "location": 3
+        },
+        "root.co_consts[25].co_consts[12]": {
+          "location": 3
+        },
+        "root.co_consts[25].co_consts[13]": {
+          "location": 3
+        },
+        "root.co_consts[25].co_consts[14]": {
+          "location": 2
+        },
+        "root.co_consts[25].co_consts[15]": {
+          "semantic": 24,
+          "location": 3
+        },
+        "root.co_consts[25].co_consts[16]": {
+          "location": 3
+        },
+        "root.co_consts[25].co_consts[17]": {
+          "location": 2
+        },
+        "root.co_consts[25].co_consts[18]": {
+          "location": 3
+        },
+        "root.co_consts[25].co_consts[19]": {
+          "location": 2
+        },
+        "root.co_consts[25].co_consts[20]": {
+          "location": 3
+        },
+        "root.co_consts[25].co_consts[21]": {
+          "location": 3
+        },
+        "root.co_consts[25].co_consts[22]": {
+          "location": 2
+        },
+        "root.co_consts[25].co_consts[23]": {
+          "location": 3
+        },
+        "root.co_consts[25].co_consts[23].co_consts[1]": {
+          "location": 2
+        },
+        "root.co_consts[25].co_consts[24]": {
+          "location": 3
+        }
+      },
+      "scope_names": {
+        "root.co_consts[3]": [
+          "<genexpr>",
+          "<genexpr>"
+        ],
+        "root.co_consts[10]": [
+          "path",
+          "path"
+        ],
+        "root.co_consts[12].co_consts[1].co_consts[2].co_consts[0]": [
+          "__nonzero__",
+          "__nonzero__"
+        ],
+        "root.co_consts[12].co_consts[1].co_consts[2]": [
+          "FakeHairdye",
+          "FakeHairdye"
+        ],
+        "root.co_consts[12].co_consts[1]": [
+          "__init__",
+          "__init__"
+        ],
+        "root.co_consts[12]": [
+          "FakeHair",
+          "FakeHair"
+        ],
+        "root.co_consts[13]": [
+          "make_hair",
+          "make_hair"
+        ],
+        "root.co_consts[14]": [
+          "make_armour",
+          "make_armour"
+        ],
+        "root.co_consts[15]": [
+          "make_vehicle",
+          "make_vehicle"
+        ],
+        "root.co_consts[17]": [
+          "takeModelFrom",
+          "takeModelFrom"
+        ],
+        "root.co_consts[18]": [
+          "giveModelTo",
+          "giveModelTo"
+        ],
+        "root.co_consts[20].co_consts[0]": [
+          "__init__",
+          "__init__"
+        ],
+        "root.co_consts[20].co_consts[1]": [
+          "_getOn",
+          "_getOn"
+        ],
+        "root.co_consts[20].co_consts[2]": [
+          "_setOn",
+          "_setOn"
+        ],
+        "root.co_consts[20]": [
+          "Vehicle",
+          "Vehicle"
+        ],
+        "root.co_consts[22].co_consts[0]": [
+          "__init__",
+          "__init__"
+        ],
+        "root.co_consts[22].co_consts[1]": [
+          "_turnOn",
+          "_turnOn"
+        ],
+        "root.co_consts[22].co_consts[2]": [
+          "_turnOff",
+          "_turnOff"
+        ],
+        "root.co_consts[22]": [
+          "Skyride",
+          "Skyride"
+        ],
+        "root.co_consts[23].co_consts[3]": [
+          "<genexpr>",
+          "<genexpr>"
+        ],
+        "root.co_consts[23]": [
+          "translateColour",
+          "translateColour"
+        ],
+        "root.co_consts[25].co_consts[0]": [
+          "__init__",
+          "__init__"
+        ],
+        "root.co_consts[25].co_consts[1]": [
+          "setVehicle",
+          "setVehicle"
+        ],
+        "root.co_consts[25].co_consts[2]": [
+          "_fixVehicle",
+          "_fixVehicle"
+        ],
+        "root.co_consts[25].co_consts[3]": [
+          "_fixModel",
+          "_fixModel"
+        ],
+        "root.co_consts[25].co_consts[4].co_consts[1]": [
+          "<genexpr>",
+          "<genexpr>"
+        ],
+        "root.co_consts[25].co_consts[4]": [
+          "translateColour",
+          "translateColour"
+        ],
+        "root.co_consts[25].co_consts[5]": [
+          "apply_dye",
+          "apply_dye"
+        ],
+        "root.co_consts[25].co_consts[6]": [
+          "_getHighlight",
+          "_getHighlight"
+        ],
+        "root.co_consts[25].co_consts[7]": [
+          "_setHighlight",
+          "_setHighlight"
+        ],
+        "root.co_consts[25].co_consts[8]": [
+          "bindColour",
+          "bindColour"
+        ],
+        "root.co_consts[25].co_consts[9]": [
+          "__setattr__",
+          "__setattr__"
+        ],
+        "root.co_consts[25].co_consts[10]": [
+          "fix_dyes_for_bodyparts",
+          "fix_dyes_for_bodyparts"
+        ],
+        "root.co_consts[25].co_consts[11]": [
+          "_getHair",
+          "_getHair"
+        ],
+        "root.co_consts[25].co_consts[12]": [
+          "_setHair",
+          "_setHair"
+        ],
+        "root.co_consts[25].co_consts[13]": [
+          "_getClothes",
+          "_getClothes"
+        ],
+        "root.co_consts[25].co_consts[14]": [
+          "_setClothes",
+          "_setClothes"
+        ],
+        "root.co_consts[25].co_consts[15]": [
+          "_fixClothes",
+          "_fixClothes"
+        ],
+        "root.co_consts[25].co_consts[16]": [
+          "_getGender",
+          "_getGender"
+        ],
+        "root.co_consts[25].co_consts[17]": [
+          "_setGender",
+          "_setGender"
+        ],
+        "root.co_consts[25].co_consts[18]": [
+          "_getArmour",
+          "_getArmour"
+        ],
+        "root.co_consts[25].co_consts[19]": [
+          "_setArmour",
+          "_setArmour"
+        ],
+        "root.co_consts[25].co_consts[20]": [
+          "_stripArmour",
+          "_stripArmour"
+        ],
+        "root.co_consts[25].co_consts[21]": [
+          "_fixArmour",
+          "_fixArmour"
+        ],
+        "root.co_consts[25].co_consts[22]": [
+          "emoting",
+          "emoting"
+        ],
+        "root.co_consts[25].co_consts[23].co_consts[1]": [
+          "stopEmoting",
+          "stopEmoting"
+        ],
+        "root.co_consts[25].co_consts[23]": [
+          "emote",
+          "emote"
+        ],
+        "root.co_consts[25].co_consts[24]": [
+          "gesture",
+          "gesture"
+        ],
+        "root.co_consts[25]": [
+          "CharacterModel",
+          "CharacterModel"
+        ],
+        "root": [
+          "<module>",
+          "<module>"
+        ]
+      },
+      "details": {
+        "semantic": [
+          {
+            "path": "root.co_code.instruction[17]",
+            "left": {
+              "offset": 49,
+              "opcode": 100,
+              "mnemonic": "LOAD_CONST",
+              "arg": 28
+            },
+            "right": {
+              "offset": 49,
+              "opcode": 100,
+              "mnemonic": "LOAD_CONST",
+              "arg": 29
+            }
+          },
+          {
+            "path": "root.co_code.instruction[26]",
+            "left": {
+              "offset": 74,
+              "opcode": 100,
+              "mnemonic": "LOAD_CONST",
+              "arg": 29
+            },
+            "right": {
+              "offset": 74,
+              "opcode": 100,
+              "mnemonic": "LOAD_CONST",
+              "arg": 30
+            }
+          }
+        ],
+        "location": [
+          {
+            "path": "root.co_filename",
+            "left": {
+              "hex": "2f656e7469746965732f636c69656e742f426974636173746572732f4368617261637465724d6f64656c2e7079"
+            },
+            "right": {
+              "hex": "656e7469746965732f636c69656e745c426974636173746572735c4368617261637465724d6f64656c2e7079"
+            }
+          },
+          {
+            "path": "root.co_firstlineno",
+            "left": 1,
+            "right": 6
+          }
+        ],
+        "header": [
+          {
+            "path": "header.mtime",
+            "left": 1229384138,
+            "right": 1783592242
+          }
+        ]
+      },
+      "omitted": {
+        "semantic": 34,
+        "location": 126,
+        "header": 0
+      }
+    },
+    {
+      "module": "entities/client/Bitcasters/CharacterModel",
+      "old_first_commit": "e0b433d",
+      "left_blob": "f3c556177f1e885ef1f76578f869ace9dcf65c99",
+      "right_blob": "f3c556177f1e885ef1f76578f869ace9dcf65c99",
+      "first_pair": false,
+      "expected_verdict": "IDENTICAL",
+      "w0_projection_equal": true,
+      "schema": "py25-pair/1",
+      "verdict": "IDENTICAL",
+      "semantic_equal": true,
+      "byte_identical": true,
+      "left": {
+        "sha256": "ad5b0f86ec29df6f536571a4c9f63f026d1a2055642b759823f3f86e7a2ba128",
+        "size": 15319,
+        "magic": "b3f20d0a",
+        "header_mtime": 1783592242,
+        "code_objects": 52,
+        "opcode_bytes": 3723
+      },
+      "right": {
+        "sha256": "ad5b0f86ec29df6f536571a4c9f63f026d1a2055642b759823f3f86e7a2ba128",
+        "size": 15319,
+        "magic": "b3f20d0a",
+        "header_mtime": 1783592242,
+        "code_objects": 52,
+        "opcode_bytes": 3723
+      },
+      "paired_code_objects": 52,
+      "counts": {
+        "semantic": 0,
+        "location": 0,
+        "header": 0
+      },
+      "scope_counts": {},
+      "scope_names": {},
+      "details": {
+        "semantic": [],
+        "location": [],
+        "header": []
+      },
+      "omitted": {
+        "semantic": 0,
+        "location": 0,
+        "header": 0
+      }
+    },
+    {
+      "module": "entities/client/BWPersonality",
+      "old_first_commit": "81a385c",
+      "left_blob": "b48cb84687f59ef0f50a350de3ed0febb87e69fa",
+      "right_blob": "a20d9c7f02b74659667065b52fbe38efb89cc46b",
+      "first_pair": true,
+      "expected_verdict": "SEMANTIC_DIFFERENCE",
+      "w0_projection_equal": false,
+      "schema": "py25-pair/1",
+      "verdict": "SEMANTIC_DIFFERENCE",
+      "semantic_equal": false,
+      "byte_identical": false,
+      "left": {
+        "sha256": "6b386bbba8de255ed7cb94ac076bf06fa933d945812e749532778897625b3bc6",
+        "size": 8791,
+        "magic": "b3f20d0a",
+        "header_mtime": 1229391883,
+        "code_objects": 21,
+        "opcode_bytes": 2435
+      },
+      "right": {
+        "sha256": "019d9a3adb41c2f00fc1f0815a155ed720c0dd13e1a12579b49e630a6f62b459",
+        "size": 20790,
+        "magic": "b3f20d0a",
+        "header_mtime": 1786528920,
+        "code_objects": 37,
+        "opcode_bytes": 5563
+      },
+      "paired_code_objects": 15,
+      "counts": {
+        "semantic": 1457,
+        "location": 44,
+        "header": 1
+      },
+      "scope_counts": {
+        "root": {
+          "semantic": 201,
+          "location": 3
+        },
+        "root.co_consts[9]": {
+          "semantic": 215,
+          "location": 3
+        },
+        "root.co_consts[10]": {
+          "semantic": 48,
+          "location": 3
+        },
+        "root.co_consts[11]": {
+          "semantic": 223,
+          "location": 3
+        },
+        "root.co_consts[12]": {
+          "semantic": 137,
+          "location": 3
+        },
+        "root.co_consts[13]": {
+          "semantic": 85,
+          "location": 3
+        },
+        "root.co_consts[14]": {
+          "semantic": 124,
+          "location": 3
+        },
+        "root.co_consts[15]": {
+          "semantic": 56,
+          "location": 3
+        },
+        "root.co_consts[16]": {
+          "semantic": 24,
+          "location": 3
+        },
+        "root.co_consts[17]": {
+          "semantic": 31,
+          "location": 3
+        },
+        "root.co_consts[18]": {
+          "semantic": 51,
+          "location": 3
+        },
+        "root.co_consts[19]": {
+          "semantic": 15,
+          "location": 3
+        },
+        "root.co_consts[20]": {
+          "semantic": 189,
+          "location": 3
+        },
+        "root.co_consts[21]": {
+          "semantic": 14,
+          "location": 2
+        },
+        "root.co_consts[22]": {
+          "semantic": 44,
+          "location": 3
+        }
+      },
+      "scope_names": {
+        "root.co_consts[9]": [
+          "init",
+          "do"
+        ],
+        "root.co_consts[10]": [
+          "checkAndFixGraphicsState",
+          "changeMode"
+        ],
+        "root.co_consts[11]": [
+          "start",
+          "init"
+        ],
+        "root.co_consts[12]": [
+          "enterGame",
+          "checkAndFixGraphicsState"
+        ],
+        "root.co_consts[13]": [
+          "fini",
+          "start"
+        ],
+        "root.co_consts[14]": [
+          "onChangeEnvironments",
+          "enterGame"
+        ],
+        "root.co_consts[15]": [
+          "handleKeyEvent",
+          "fini"
+        ],
+        "root.co_consts[16]": [
+          "handleMouseEvent",
+          "onChangeEnvironments"
+        ],
+        "root.co_consts[17]": [
+          "handleAxisEvent",
+          "handleKeyEvent"
+        ],
+        "root.co_consts[18]": [
+          "onRecreateDevice",
+          "handleMouseEvent"
+        ],
+        "root.co_consts[19]": [
+          "storage",
+          "handleAxisEvent"
+        ],
+        "root.co_consts[20]": [
+          "EnterOfflineWorld",
+          "onRecreateDevice"
+        ],
+        "root.co_consts[21]": [
+          "EnterOnlineWorld",
+          "storage"
+        ],
+        "root.co_consts[22]": [
+          "fixCamera",
+          "spawn_console"
+        ],
+        "root": [
+          "<module>",
+          "<module>"
+        ]
+      },
+      "details": {
+        "semantic": [
+          {
+            "path": "root.co_stacksize",
+            "left": 11,
+            "right": 19
+          },
+          {
+            "path": "root.co_names.length",
+            "left": 42,
+            "right": 56
+          }
+        ],
+        "location": [
+          {
+            "path": "root.co_filename",
+            "left": {
+              "hex": "2f4257506572736f6e616c6974792e7079"
+            },
+            "right": {
+              "hex": "656e7469746965732f636c69656e745c4257506572736f6e616c6974792e7079"
+            }
+          },
+          {
+            "path": "root.co_firstlineno",
+            "left": 5,
+            "right": 6
+          }
+        ],
+        "header": [
+          {
+            "path": "header.mtime",
+            "left": 1229391883,
+            "right": 1786528920
+          }
+        ]
+      },
+      "omitted": {
+        "semantic": 1455,
+        "location": 42,
+        "header": 0
+      }
+    },
+    {
+      "module": "entities/client/BWPersonality",
+      "old_first_commit": "7fdeec9",
+      "left_blob": "49bf14865d1f8e8e6b0305eb2c374ad6b4ba06d6",
+      "right_blob": "a20d9c7f02b74659667065b52fbe38efb89cc46b",
+      "first_pair": false,
+      "expected_verdict": null,
+      "w0_projection_equal": false,
+      "schema": "py25-pair/1",
+      "verdict": "SEMANTIC_DIFFERENCE",
+      "semantic_equal": false,
+      "byte_identical": false,
+      "left": {
+        "sha256": "416ec28bf24774853aa98385158b98dc8fee25452e7688af9097a0de568c7485",
+        "size": 9081,
+        "magic": "b3f20d0a",
+        "header_mtime": 1706257659,
+        "code_objects": 21,
+        "opcode_bytes": 2435
+      },
+      "right": {
+        "sha256": "019d9a3adb41c2f00fc1f0815a155ed720c0dd13e1a12579b49e630a6f62b459",
+        "size": 20790,
+        "magic": "b3f20d0a",
+        "header_mtime": 1786528920,
+        "code_objects": 37,
+        "opcode_bytes": 5563
+      },
+      "paired_code_objects": 15,
+      "counts": {
+        "semantic": 1426,
+        "location": 28,
+        "header": 1
+      },
+      "scope_counts": {
+        "root": {
+          "semantic": 170,
+          "location": 1
+        },
+        "root.co_consts[9]": {
+          "semantic": 215,
+          "location": 2
+        },
+        "root.co_consts[10]": {
+          "semantic": 48,
+          "location": 2
+        },
+        "root.co_consts[11]": {
+          "semantic": 223,
+          "location": 2
+        },
+        "root.co_consts[12]": {
+          "semantic": 137,
+          "location": 2
+        },
+        "root.co_consts[13]": {
+          "semantic": 85,
+          "location": 2
+        },
+        "root.co_consts[14]": {
+          "semantic": 124,
+          "location": 2
+        },
+        "root.co_consts[15]": {
+          "semantic": 56,
+          "location": 2
+        },
+        "root.co_consts[16]": {
+          "semantic": 24,
+          "location": 2
+        },
+        "root.co_consts[17]": {
+          "semantic": 31,
+          "location": 2
+        },
+        "root.co_consts[18]": {
+          "semantic": 51,
+          "location": 2
+        },
+        "root.co_consts[19]": {
+          "semantic": 15,
+          "location": 2
+        },
+        "root.co_consts[20]": {
+          "semantic": 189,
+          "location": 2
+        },
+        "root.co_consts[21]": {
+          "semantic": 14,
+          "location": 1
+        },
+        "root.co_consts[22]": {
+          "semantic": 44,
+          "location": 2
+        }
+      },
+      "scope_names": {
+        "root.co_consts[9]": [
+          "init",
+          "do"
+        ],
+        "root.co_consts[10]": [
+          "checkAndFixGraphicsState",
+          "changeMode"
+        ],
+        "root.co_consts[11]": [
+          "start",
+          "init"
+        ],
+        "root.co_consts[12]": [
+          "enterGame",
+          "checkAndFixGraphicsState"
+        ],
+        "root.co_consts[13]": [
+          "fini",
+          "start"
+        ],
+        "root.co_consts[14]": [
+          "onChangeEnvironments",
+          "enterGame"
+        ],
+        "root.co_consts[15]": [
+          "handleKeyEvent",
+          "fini"
+        ],
+        "root.co_consts[16]": [
+          "handleMouseEvent",
+          "onChangeEnvironments"
+        ],
+        "root.co_consts[17]": [
+          "handleAxisEvent",
+          "handleKeyEvent"
+        ],
+        "root.co_consts[18]": [
+          "onRecreateDevice",
+          "handleMouseEvent"
+        ],
+        "root.co_consts[19]": [
+          "storage",
+          "handleAxisEvent"
+        ],
+        "root.co_consts[20]": [
+          "EnterOfflineWorld",
+          "onRecreateDevice"
+        ],
+        "root.co_consts[21]": [
+          "EnterOnlineWorld",
+          "storage"
+        ],
+        "root.co_consts[22]": [
+          "fixCamera",
+          "spawn_console"
+        ],
+        "root": [
+          "<module>",
+          "<module>"
+        ]
+      },
+      "details": {
+        "semantic": [
+          {
+            "path": "root.co_stacksize",
+            "left": 11,
+            "right": 19
+          },
+          {
+            "path": "root.co_names.length",
+            "left": 41,
+            "right": 56
+          }
+        ],
+        "location": [
+          {
+            "path": "root.co_lnotab",
+            "left": {
+              "bytes": 66,
+              "sha256": "ef6ba8dbe0ca4f580b5ae89e26a0e9396b577f0a08c3c8958e9a2ee8ebabd704"
+            },
+            "right": {
+              "bytes": 98,
+              "sha256": "a106300a44876f859c87296b6431aed9077b52e0d1be7ff5f1fa45e3eda146b1"
+            }
+          },
+          {
+            "path": "root.co_consts[9].co_firstlineno",
+            "left": 37,
+            "right": 33
+          }
+        ],
+        "header": [
+          {
+            "path": "header.mtime",
+            "left": 1706257659,
+            "right": 1786528920
+          }
+        ]
+      },
+      "omitted": {
+        "semantic": 1424,
+        "location": 26,
+        "header": 0
+      }
+    },
+    {
+      "module": "entities/client/BWPersonality",
+      "old_first_commit": "e0b433d",
+      "left_blob": "f4d24ddbf406f019654d1c1bd1f8666ec3457217",
+      "right_blob": "a20d9c7f02b74659667065b52fbe38efb89cc46b",
+      "first_pair": false,
+      "expected_verdict": null,
+      "w0_projection_equal": false,
+      "schema": "py25-pair/1",
+      "verdict": "SEMANTIC_DIFFERENCE",
+      "semantic_equal": false,
+      "byte_identical": false,
+      "left": {
+        "sha256": "bf16ef39a63f182ebde2a8e7035e8f44bc460d24adc505c93f570ed9d86a573d",
+        "size": 17263,
+        "magic": "b3f20d0a",
+        "header_mtime": 1771844053,
+        "code_objects": 35,
+        "opcode_bytes": 4868
+      },
+      "right": {
+        "sha256": "019d9a3adb41c2f00fc1f0815a155ed720c0dd13e1a12579b49e630a6f62b459",
+        "size": 20790,
+        "magic": "b3f20d0a",
+        "header_mtime": 1786528920,
+        "code_objects": 37,
+        "opcode_bytes": 5563
+      },
+      "paired_code_objects": 26,
+      "counts": {
+        "semantic": 1053,
+        "location": 14,
+        "header": 1
+      },
+      "scope_counts": {
+        "root": {
+          "location": 1,
+          "semantic": 77
+        },
+        "root.co_consts[30]": {
+          "semantic": 327,
+          "location": 2
+        },
+        "root.co_consts[31]": {
+          "semantic": 96,
+          "location": 2
+        },
+        "root.co_consts[32]": {
+          "semantic": 88,
+          "location": 2
+        },
+        "root.co_consts[33]": {
+          "semantic": 93,
+          "location": 2
+        },
+        "root.co_consts[34]": {
+          "semantic": 372,
+          "location": 2
+        },
+        "root.co_consts[35]": {
+          "location": 1
+        },
+        "root.co_consts[36]": {
+          "location": 1
+        },
+        "root.co_consts[37]": {
+          "location": 1
+        }
+      },
+      "scope_names": {
+        "root.co_consts[30]": [
+          "spawn_vendor",
+          "save_character_data"
+        ],
+        "root.co_consts[31]": [
+          "spawn_vendor2",
+          "add_gold"
+        ],
+        "root.co_consts[32]": [
+          "spawn_boost",
+          "save_player_state"
+        ],
+        "root.co_consts[33]": [
+          "spawn_crystal",
+          "_build_starting_wardrobe"
+        ],
+        "root.co_consts[34]": [
+          "EnterOfflineWorld",
+          "EnterOfflineWorld"
+        ],
+        "root.co_consts[35]": [
+          "EnterOnlineWorld",
+          "EnterOnlineWorld"
+        ],
+        "root.co_consts[36]": [
+          "fixCamera",
+          "fixCamera"
+        ],
+        "root.co_consts[37]": [
+          "confirmQuit",
+          "confirmQuit"
+        ],
+        "root": [
+          "<module>",
+          "<module>"
+        ]
+      },
+      "details": {
+        "semantic": [
+          {
+            "path": "root.co_names.length",
+            "left": 57,
+            "right": 56
+          },
+          {
+            "path": "root.co_names[43]",
+            "left": {
+              "hex": "736176655f6368617261637465725f64617461"
+            },
+            "right": {
+              "hex": "56656e646f72"
+            }
+          }
+        ],
+        "location": [
+          {
+            "path": "root.co_lnotab",
+            "left": {
+              "bytes": 102,
+              "sha256": "3f2702985491659b3b88cbb53ad89ab4b52650a86cfbbdb4e4027d94c2477d25"
+            },
+            "right": {
+              "bytes": 98,
+              "sha256": "a106300a44876f859c87296b6431aed9077b52e0d1be7ff5f1fa45e3eda146b1"
+            }
+          },
+          {
+            "path": "root.co_consts[30].co_firstlineno",
+            "left": 340,
+            "right": 275
+          }
+        ],
+        "header": [
+          {
+            "path": "header.mtime",
+            "left": 1771844053,
+            "right": 1786528920
+          }
+        ]
+      },
+      "omitted": {
+        "semantic": 1051,
+        "location": 12,
+        "header": 0
+      }
+    },
+    {
+      "module": "entities/client/BWPersonality",
+      "old_first_commit": "1270f66",
+      "left_blob": "a4c7138bbb9a5c9232223331bbfd75c4be4cfe6c",
+      "right_blob": "a20d9c7f02b74659667065b52fbe38efb89cc46b",
+      "first_pair": false,
+      "expected_verdict": null,
+      "w0_projection_equal": false,
+      "schema": "py25-pair/1",
+      "verdict": "SEMANTIC_DIFFERENCE",
+      "semantic_equal": false,
+      "byte_identical": false,
+      "left": {
+        "sha256": "3f89a64318ca09a40ec020c2fa00e0d690d9bf2a7159e626bad84f6c8237b498",
+        "size": 12107,
+        "magic": "b3f20d0a",
+        "header_mtime": 1784379467,
+        "code_objects": 27,
+        "opcode_bytes": 3183
+      },
+      "right": {
+        "sha256": "019d9a3adb41c2f00fc1f0815a155ed720c0dd13e1a12579b49e630a6f62b459",
+        "size": 20790,
+        "magic": "b3f20d0a",
+        "header_mtime": 1786528920,
+        "code_objects": 37,
+        "opcode_bytes": 5563
+      },
+      "paired_code_objects": 26,
+      "counts": {
+        "semantic": 905,
+        "location": 14,
+        "header": 1
+      },
+      "scope_counts": {
+        "root": {
+          "semantic": 51,
+          "location": 1
+        },
+        "root.co_consts[27]": {
+          "semantic": 50,
+          "location": 1
+        },
+        "root.co_consts[27].co_consts[4]": {
+          "location": 1
+        },
+        "root.co_consts[27].co_consts[4].co_consts[7]": {
+          "location": 1
+        },
+        "root.co_consts[28]": {
+          "semantic": 93,
+          "location": 2
+        },
+        "root.co_consts[29]": {
+          "semantic": 220,
+          "location": 2
+        },
+        "root.co_consts[30]": {
+          "semantic": 315,
+          "location": 2
+        },
+        "root.co_consts[31]": {
+          "semantic": 91,
+          "location": 2
+        },
+        "root.co_consts[32]": {
+          "semantic": 85,
+          "location": 2
+        }
+      },
+      "scope_names": {
+        "root.co_consts[27].co_consts[4].co_consts[7]": [
+          "<lambda>",
+          "<lambda>"
+        ],
+        "root.co_consts[27].co_consts[4]": [
+          "_try",
+          "_try"
+        ],
+        "root.co_consts[27]": [
+          "spawn_vendor",
+          "spawn_vendor"
+        ],
+        "root.co_consts[28]": [
+          "_build_starting_wardrobe",
+          "spawn_boost"
+        ],
+        "root.co_consts[29]": [
+          "EnterOfflineWorld",
+          "spawn_crystal"
+        ],
+        "root.co_consts[30]": [
+          "EnterOnlineWorld",
+          "save_character_data"
+        ],
+        "root.co_consts[31]": [
+          "fixCamera",
+          "add_gold"
+        ],
+        "root.co_consts[32]": [
+          "confirmQuit",
+          "save_player_state"
+        ],
+        "root": [
+          "<module>",
+          "<module>"
+        ]
+      },
+      "details": {
+        "semantic": [
+          {
+            "path": "root.co_stacksize",
+            "left": 17,
+            "right": 19
+          },
+          {
+            "path": "root.co_names.length",
+            "left": 51,
+            "right": 56
+          }
+        ],
+        "location": [
+          {
+            "path": "root.co_lnotab",
+            "left": {
+              "bytes": 88,
+              "sha256": "d259bf341b0a77ecbe6e3ac032d3e37c9e69e20d9e4af10503d622cd5722a847"
+            },
+            "right": {
+              "bytes": 98,
+              "sha256": "a106300a44876f859c87296b6431aed9077b52e0d1be7ff5f1fa45e3eda146b1"
+            }
+          },
+          {
+            "path": "root.co_consts[27].co_lnotab",
+            "left": {
+              "hex": "0003270115012402180b"
+            },
+            "right": {
+              "hex": "00032701210124020502180b"
+            }
+          }
+        ],
+        "header": [
+          {
+            "path": "header.mtime",
+            "left": 1784379467,
+            "right": 1786528920
+          }
+        ]
+      },
+      "omitted": {
+        "semantic": 903,
+        "location": 12,
+        "header": 0
+      }
+    },
+    {
+      "module": "entities/client/BWPersonality",
+      "old_first_commit": "ad438cf",
+      "left_blob": "d6458ad2bddaa73a01862b35703be1c25da3cbdf",
+      "right_blob": "a20d9c7f02b74659667065b52fbe38efb89cc46b",
+      "first_pair": false,
+      "expected_verdict": null,
+      "w0_projection_equal": false,
+      "schema": "py25-pair/1",
+      "verdict": "SEMANTIC_DIFFERENCE",
+      "semantic_equal": false,
+      "byte_identical": false,
+      "left": {
+        "sha256": "54a25ffa70824a1f13f8567602d43281135606ed4e11669f5ef1adcfc2247152",
+        "size": 13582,
+        "magic": "b3f20d0a",
+        "header_mtime": 1784440596,
+        "code_objects": 28,
+        "opcode_bytes": 3666
+      },
+      "right": {
+        "sha256": "019d9a3adb41c2f00fc1f0815a155ed720c0dd13e1a12579b49e630a6f62b459",
+        "size": 20790,
+        "magic": "b3f20d0a",
+        "header_mtime": 1786528920,
+        "code_objects": 37,
+        "opcode_bytes": 5563
+      },
+      "paired_code_objects": 26,
+      "counts": {
+        "semantic": 1043,
+        "location": 14,
+        "header": 1
+      },
+      "scope_counts": {
+        "root": {
+          "semantic": 51,
+          "location": 1
+        },
+        "root.co_consts[27]": {
+          "semantic": 50,
+          "location": 1
+        },
+        "root.co_consts[27].co_consts[4]": {
+          "location": 1
+        },
+        "root.co_consts[27].co_consts[4].co_consts[7]": {
+          "location": 1
+        },
+        "root.co_consts[28]": {
+          "semantic": 93,
+          "location": 2
+        },
+        "root.co_consts[29]": {
+          "semantic": 358,
+          "location": 2
+        },
+        "root.co_consts[30]": {
+          "semantic": 315,
+          "location": 2
+        },
+        "root.co_consts[31]": {
+          "semantic": 91,
+          "location": 2
+        },
+        "root.co_consts[32]": {
+          "semantic": 85,
+          "location": 2
+        }
+      },
+      "scope_names": {
+        "root.co_consts[27].co_consts[4].co_consts[7]": [
+          "<lambda>",
+          "<lambda>"
+        ],
+        "root.co_consts[27].co_consts[4]": [
+          "_try",
+          "_try"
+        ],
+        "root.co_consts[27]": [
+          "spawn_vendor",
+          "spawn_vendor"
+        ],
+        "root.co_consts[28]": [
+          "_build_starting_wardrobe",
+          "spawn_boost"
+        ],
+        "root.co_consts[29]": [
+          "EnterOfflineWorld",
+          "spawn_crystal"
+        ],
+        "root.co_consts[30]": [
+          "EnterOnlineWorld",
+          "save_character_data"
+        ],
+        "root.co_consts[31]": [
+          "fixCamera",
+          "add_gold"
+        ],
+        "root.co_consts[32]": [
+          "confirmQuit",
+          "save_player_state"
+        ],
+        "root": [
+          "<module>",
+          "<module>"
+        ]
+      },
+      "details": {
+        "semantic": [
+          {
+            "path": "root.co_stacksize",
+            "left": 17,
+            "right": 19
+          },
+          {
+            "path": "root.co_names.length",
+            "left": 51,
+            "right": 56
+          }
+        ],
+        "location": [
+          {
+            "path": "root.co_lnotab",
+            "left": {
+              "bytes": 88,
+              "sha256": "c4abacce854a4fab74b58ce09f2be5005eb06a2466fe87dc610303822dba6b5e"
+            },
+            "right": {
+              "bytes": 98,
+              "sha256": "a106300a44876f859c87296b6431aed9077b52e0d1be7ff5f1fa45e3eda146b1"
+            }
+          },
+          {
+            "path": "root.co_consts[27].co_lnotab",
+            "left": {
+              "hex": "0003270115012402180b"
+            },
+            "right": {
+              "hex": "00032701210124020502180b"
+            }
+          }
+        ],
+        "header": [
+          {
+            "path": "header.mtime",
+            "left": 1784440596,
+            "right": 1786528920
+          }
+        ]
+      },
+      "omitted": {
+        "semantic": 1041,
+        "location": 12,
+        "header": 0
+      }
+    },
+    {
+      "module": "entities/client/BWPersonality",
+      "old_first_commit": "8c39cc7",
+      "left_blob": "d19ece0049b5b6c28f35ce46eed4f7f6a8525bb2",
+      "right_blob": "a20d9c7f02b74659667065b52fbe38efb89cc46b",
+      "first_pair": false,
+      "expected_verdict": null,
+      "w0_projection_equal": false,
+      "schema": "py25-pair/1",
+      "verdict": "SEMANTIC_DIFFERENCE",
+      "semantic_equal": false,
+      "byte_identical": false,
+      "left": {
+        "sha256": "9fd219db4bf07dc1051252c494f8625437e29a5c4650079e1861a0547e13a201",
+        "size": 14585,
+        "magic": "b3f20d0a",
+        "header_mtime": 1785067878,
+        "code_objects": 28,
+        "opcode_bytes": 3907
+      },
+      "right": {
+        "sha256": "019d9a3adb41c2f00fc1f0815a155ed720c0dd13e1a12579b49e630a6f62b459",
+        "size": 20790,
+        "magic": "b3f20d0a",
+        "header_mtime": 1786528920,
+        "code_objects": 37,
+        "opcode_bytes": 5563
+      },
+      "paired_code_objects": 26,
+      "counts": {
+        "semantic": 1146,
+        "location": 14,
+        "header": 1
+      },
+      "scope_counts": {
+        "root": {
+          "semantic": 51,
+          "location": 1
+        },
+        "root.co_consts[27]": {
+          "semantic": 50,
+          "location": 1
+        },
+        "root.co_consts[27].co_consts[4]": {
+          "location": 1
+        },
+        "root.co_consts[27].co_consts[4].co_consts[7]": {
+          "location": 1
+        },
+        "root.co_consts[28]": {
+          "semantic": 93,
+          "location": 2
+        },
+        "root.co_consts[29]": {
+          "semantic": 461,
+          "location": 2
+        },
+        "root.co_consts[30]": {
+          "semantic": 315,
+          "location": 2
+        },
+        "root.co_consts[31]": {
+          "semantic": 91,
+          "location": 2
+        },
+        "root.co_consts[32]": {
+          "semantic": 85,
+          "location": 2
+        }
+      },
+      "scope_names": {
+        "root.co_consts[27].co_consts[4].co_consts[7]": [
+          "<lambda>",
+          "<lambda>"
+        ],
+        "root.co_consts[27].co_consts[4]": [
+          "_try",
+          "_try"
+        ],
+        "root.co_consts[27]": [
+          "spawn_vendor",
+          "spawn_vendor"
+        ],
+        "root.co_consts[28]": [
+          "_build_starting_wardrobe",
+          "spawn_boost"
+        ],
+        "root.co_consts[29]": [
+          "EnterOfflineWorld",
+          "spawn_crystal"
+        ],
+        "root.co_consts[30]": [
+          "EnterOnlineWorld",
+          "save_character_data"
+        ],
+        "root.co_consts[31]": [
+          "fixCamera",
+          "add_gold"
+        ],
+        "root.co_consts[32]": [
+          "confirmQuit",
+          "save_player_state"
+        ],
+        "root": [
+          "<module>",
+          "<module>"
+        ]
+      },
+      "details": {
+        "semantic": [
+          {
+            "path": "root.co_stacksize",
+            "left": 17,
+            "right": 19
+          },
+          {
+            "path": "root.co_names.length",
+            "left": 51,
+            "right": 56
+          }
+        ],
+        "location": [
+          {
+            "path": "root.co_lnotab",
+            "left": {
+              "bytes": 88,
+              "sha256": "51c15bdf5a3422661af193a8e74858047d8a587e912774ae32c48a677050ebda"
+            },
+            "right": {
+              "bytes": 98,
+              "sha256": "a106300a44876f859c87296b6431aed9077b52e0d1be7ff5f1fa45e3eda146b1"
+            }
+          },
+          {
+            "path": "root.co_consts[27].co_lnotab",
+            "left": {
+              "hex": "0003270115012402180b"
+            },
+            "right": {
+              "hex": "00032701210124020502180b"
+            }
+          }
+        ],
+        "header": [
+          {
+            "path": "header.mtime",
+            "left": 1785067878,
+            "right": 1786528920
+          }
+        ]
+      },
+      "omitted": {
+        "semantic": 1144,
+        "location": 12,
+        "header": 0
+      }
+    },
+    {
+      "module": "entities/client/BWPersonality",
+      "old_first_commit": "63aa6ed",
+      "left_blob": "7ad3087db78034f9556c7e788cd7cc2d4c9cf91d",
+      "right_blob": "a20d9c7f02b74659667065b52fbe38efb89cc46b",
+      "first_pair": false,
+      "expected_verdict": null,
+      "w0_projection_equal": false,
+      "schema": "py25-pair/1",
+      "verdict": "SEMANTIC_DIFFERENCE",
+      "semantic_equal": false,
+      "byte_identical": false,
+      "left": {
+        "sha256": "4f560277a220060ce4547e10ff1955c52107f30fce140a340d3b3f06afad5ba7",
+        "size": 16579,
+        "magic": "b3f20d0a",
+        "header_mtime": 1785233400,
+        "code_objects": 33,
+        "opcode_bytes": 4497
+      },
+      "right": {
+        "sha256": "019d9a3adb41c2f00fc1f0815a155ed720c0dd13e1a12579b49e630a6f62b459",
+        "size": 20790,
+        "magic": "b3f20d0a",
+        "header_mtime": 1786528920,
+        "code_objects": 37,
+        "opcode_bytes": 5563
+      },
+      "paired_code_objects": 29,
+      "counts": {
+        "semantic": 1639,
+        "location": 19,
+        "header": 1
+      },
+      "scope_counts": {
+        "root": {
+          "location": 1,
+          "semantic": 53
+        },
+        "root.co_consts[27]": {
+          "semantic": 50,
+          "location": 1
+        },
+        "root.co_consts[27].co_consts[4]": {
+          "location": 1
+        },
+        "root.co_consts[27].co_consts[4].co_consts[7]": {
+          "location": 1
+        },
+        "root.co_consts[28]": {
+          "semantic": 66,
+          "location": 2
+        },
+        "root.co_consts[29]": {
+          "semantic": 7,
+          "location": 1
+        },
+        "root.co_consts[30]": {
+          "semantic": 335,
+          "location": 2
+        },
+        "root.co_consts[31]": {
+          "semantic": 98,
+          "location": 2
+        },
+        "root.co_consts[32]": {
+          "semantic": 463,
+          "location": 2
+        },
+        "root.co_consts[33]": {
+          "semantic": 77,
+          "location": 2
+        },
+        "root.co_consts[34]": {
+          "semantic": 457,
+          "location": 2
+        },
+        "root.co_consts[35]": {
+          "semantic": 33,
+          "location": 2
+        }
+      },
+      "scope_names": {
+        "root.co_consts[27].co_consts[4].co_consts[7]": [
+          "<lambda>",
+          "<lambda>"
+        ],
+        "root.co_consts[27].co_consts[4]": [
+          "_try",
+          "_try"
+        ],
+        "root.co_consts[27]": [
+          "spawn_vendor",
+          "spawn_vendor"
+        ],
+        "root.co_consts[28]": [
+          "spawn_vendor2",
+          "spawn_boost"
+        ],
+        "root.co_consts[29]": [
+          "spawn_boost",
+          "spawn_crystal"
+        ],
+        "root.co_consts[30]": [
+          "spawn_crystal",
+          "save_character_data"
+        ],
+        "root.co_consts[31]": [
+          "_build_starting_wardrobe",
+          "add_gold"
+        ],
+        "root.co_consts[32]": [
+          "EnterOfflineWorld",
+          "save_player_state"
+        ],
+        "root.co_consts[33]": [
+          "EnterOnlineWorld",
+          "_build_starting_wardrobe"
+        ],
+        "root.co_consts[34]": [
+          "fixCamera",
+          "EnterOfflineWorld"
+        ],
+        "root.co_consts[35]": [
+          "confirmQuit",
+          "EnterOnlineWorld"
+        ],
+        "root": [
+          "<module>",
+          "<module>"
+        ]
+      },
+      "details": {
+        "semantic": [
+          {
+            "path": "root.co_names.length",
+            "left": 55,
+            "right": 56
+          },
+          {
+            "path": "root.co_names[46]",
+            "left": {
+              "hex": "48554d414e5f4d5f31"
+            },
+            "right": {
+              "hex": "737061776e5f626f6f7374"
+            }
+          }
+        ],
+        "location": [
+          {
+            "path": "root.co_lnotab",
+            "left": {
+              "bytes": 98,
+              "sha256": "ea3e162331a02d17bf3f8dc43b7b2817ba32f7f9813eaa0c5e75a890465f7c77"
+            },
+            "right": {
+              "bytes": 98,
+              "sha256": "a106300a44876f859c87296b6431aed9077b52e0d1be7ff5f1fa45e3eda146b1"
+            }
+          },
+          {
+            "path": "root.co_consts[27].co_lnotab",
+            "left": {
+              "hex": "0003270115012402180b"
+            },
+            "right": {
+              "hex": "00032701210124020502180b"
+            }
+          }
+        ],
+        "header": [
+          {
+            "path": "header.mtime",
+            "left": 1785233400,
+            "right": 1786528920
+          }
+        ]
+      },
+      "omitted": {
+        "semantic": 1637,
+        "location": 17,
+        "header": 0
+      }
+    },
+    {
+      "module": "entities/client/BWPersonality",
+      "old_first_commit": "913311e",
+      "left_blob": "a20d9c7f02b74659667065b52fbe38efb89cc46b",
+      "right_blob": "a20d9c7f02b74659667065b52fbe38efb89cc46b",
+      "first_pair": false,
+      "expected_verdict": "IDENTICAL",
+      "w0_projection_equal": true,
+      "schema": "py25-pair/1",
+      "verdict": "IDENTICAL",
+      "semantic_equal": true,
+      "byte_identical": true,
+      "left": {
+        "sha256": "019d9a3adb41c2f00fc1f0815a155ed720c0dd13e1a12579b49e630a6f62b459",
+        "size": 20790,
+        "magic": "b3f20d0a",
+        "header_mtime": 1786528920,
+        "code_objects": 37,
+        "opcode_bytes": 5563
+      },
+      "right": {
+        "sha256": "019d9a3adb41c2f00fc1f0815a155ed720c0dd13e1a12579b49e630a6f62b459",
+        "size": 20790,
+        "magic": "b3f20d0a",
+        "header_mtime": 1786528920,
+        "code_objects": 37,
+        "opcode_bytes": 5563
+      },
+      "paired_code_objects": 37,
+      "counts": {
+        "semantic": 0,
+        "location": 0,
+        "header": 0
+      },
+      "scope_counts": {},
+      "scope_names": {},
+      "details": {
+        "semantic": [],
+        "location": [],
+        "header": []
+      },
+      "omitted": {
+        "semantic": 0,
+        "location": 0,
+        "header": 0
+      }
+    },
+    {
+      "module": "entities/client/Bitcasters/OfflineSave",
+      "old_first_commit": "c6e8e5c",
+      "left_blob": "406c406dc2fbc5dee8b35e160feee202401297c2",
+      "right_blob": "39e9903019becfc2598c15a8424aec0be02fb4ff",
+      "first_pair": true,
+      "expected_verdict": "SEMANTIC_DIFFERENCE",
+      "w0_projection_equal": false,
+      "schema": "py25-pair/1",
+      "verdict": "SEMANTIC_DIFFERENCE",
+      "semantic_equal": false,
+      "byte_identical": false,
+      "left": {
+        "sha256": "a21de8803b9955773ae23883a16219e778fd0518540c64bb8df73f91f63601fd",
+        "size": 3569,
+        "magic": "b3f20d0a",
+        "header_mtime": 1784541934,
+        "code_objects": 8,
+        "opcode_bytes": 944
+      },
+      "right": {
+        "sha256": "9ea06aac8d1c24d2088b3af20c5f0847dcd0e597cc7f8a201e87a4ad0b8035d7",
+        "size": 3927,
+        "magic": "b3f20d0a",
+        "header_mtime": 1784623389,
+        "code_objects": 9,
+        "opcode_bytes": 1010
+      },
+      "paired_code_objects": 6,
+      "counts": {
+        "semantic": 178,
+        "location": 2,
+        "header": 1
+      },
+      "scope_counts": {
+        "root": {
+          "location": 1,
+          "semantic": 8
+        },
+        "root.co_consts[5]": {
+          "semantic": 170,
+          "location": 1
+        }
+      },
+      "scope_names": {
+        "root.co_consts[5]": [
+          "save_offline_state",
+          "next_free_bag_slot"
+        ],
+        "root": [
+          "<module>",
+          "<module>"
+        ]
+      },
+      "details": {
+        "semantic": [
+          {
+            "path": "root.co_names.length",
+            "left": 6,
+            "right": 7
+          },
+          {
+            "path": "root.co_names[5]",
+            "left": {
+              "hex": "736176655f6f66666c696e655f7374617465"
+            },
+            "right": {
+              "hex": "6e6578745f667265655f6261675f736c6f74"
+            }
+          }
+        ],
+        "location": [
+          {
+            "path": "root.co_lnotab",
+            "left": {
+              "hex": "0603090f0912090b0907"
+            },
+            "right": {
+              "hex": "0603090f0912090b09070909"
+            }
+          },
+          {
+            "path": "root.co_consts[5].co_lnotab",
+            "left": {
+              "bytes": 52,
+              "sha256": "0313af778efe380c3f2307024830cd4b4108dc97f2c077c1fcd13f48d3b01e3f"
+            },
+            "right": {
+              "hex": "00021001060103000d010f01"
+            }
+          }
+        ],
+        "header": [
+          {
+            "path": "header.mtime",
+            "left": 1784541934,
+            "right": 1784623389
+          }
+        ]
+      },
+      "omitted": {
+        "semantic": 176,
+        "location": 0,
+        "header": 0
+      }
+    },
+    {
+      "module": "entities/client/Bitcasters/OfflineSave",
+      "old_first_commit": "8c39cc7",
+      "left_blob": "39e9903019becfc2598c15a8424aec0be02fb4ff",
+      "right_blob": "39e9903019becfc2598c15a8424aec0be02fb4ff",
+      "first_pair": false,
+      "expected_verdict": "IDENTICAL",
+      "w0_projection_equal": true,
+      "schema": "py25-pair/1",
+      "verdict": "IDENTICAL",
+      "semantic_equal": true,
+      "byte_identical": true,
+      "left": {
+        "sha256": "9ea06aac8d1c24d2088b3af20c5f0847dcd0e597cc7f8a201e87a4ad0b8035d7",
+        "size": 3927,
+        "magic": "b3f20d0a",
+        "header_mtime": 1784623389,
+        "code_objects": 9,
+        "opcode_bytes": 1010
+      },
+      "right": {
+        "sha256": "9ea06aac8d1c24d2088b3af20c5f0847dcd0e597cc7f8a201e87a4ad0b8035d7",
+        "size": 3927,
+        "magic": "b3f20d0a",
+        "header_mtime": 1784623389,
+        "code_objects": 9,
+        "opcode_bytes": 1010
+      },
+      "paired_code_objects": 9,
+      "counts": {
+        "semantic": 0,
+        "location": 0,
+        "header": 0
+      },
+      "scope_counts": {},
+      "scope_names": {},
+      "details": {
+        "semantic": [],
+        "location": [],
+        "header": []
+      },
+      "omitted": {
+        "semantic": 0,
+        "location": 0,
+        "header": 0
+      }
+    },
+    {
+      "module": "entities/client/Bitcasters/mode/Loading",
+      "old_first_commit": "81a385c",
+      "left_blob": "5c4e3f7af4d0ee79bfdbb6ea70b9d0eb3db4b6bf",
+      "right_blob": "7200b0f922476a0290cf787d4d31e29bca3c89b1",
+      "first_pair": true,
+      "expected_verdict": "METADATA_ONLY",
+      "w0_projection_equal": true,
+      "schema": "py25-pair/1",
+      "verdict": "METADATA_ONLY",
+      "semantic_equal": true,
+      "byte_identical": false,
+      "left": {
+        "sha256": "96d123e0dad8149df18cdd67e1e9fdbe5ae2d4c5bbac0b28da200f1724c01e6a",
+        "size": 1755,
+        "magic": "b3f20d0a",
+        "header_mtime": 1229384138,
+        "code_objects": 6,
+        "opcode_bytes": 429
+      },
+      "right": {
+        "sha256": "1f43dc87cde59c3fe6889ac1a80984d2d1fcefd49ddd515d2f2b3b8141d0b956",
+        "size": 1749,
+        "magic": "b3f20d0a",
+        "header_mtime": 1761126813,
+        "code_objects": 6,
+        "opcode_bytes": 429
+      },
+      "paired_code_objects": 6,
+      "counts": {
+        "semantic": 0,
+        "location": 17,
+        "header": 1
+      },
+      "scope_counts": {
+        "root": {
+          "location": 3
+        },
+        "root.co_consts[6]": {
+          "location": 3
+        },
+        "root.co_consts[6].co_consts[0]": {
+          "location": 3
+        },
+        "root.co_consts[6].co_consts[1]": {
+          "location": 2
+        },
+        "root.co_consts[6].co_consts[3]": {
+          "location": 3
+        },
+        "root.co_consts[6].co_consts[3].co_consts[1]": {
+          "location": 3
+        }
+      },
+      "scope_names": {
+        "root.co_consts[6].co_consts[0]": [
+          "__init__",
+          "__init__"
+        ],
+        "root.co_consts[6].co_consts[1]": [
+          "cleanup",
+          "cleanup"
+        ],
+        "root.co_consts[6].co_consts[3].co_consts[1]": [
+          "transition",
+          "transition"
+        ],
+        "root.co_consts[6].co_consts[3]": [
+          "setProgress",
+          "setProgress"
+        ],
+        "root.co_consts[6]": [
+          "Loading",
+          "Loading"
+        ],
+        "root": [
+          "<module>",
+          "<module>"
+        ]
+      },
+      "details": {
+        "semantic": [],
+        "location": [
+          {
+            "path": "root.co_filename",
+            "left": {
+              "hex": "2f656e7469746965732f636c69656e742f426974636173746572732f6d6f64652f4c6f6164696e672e7079"
+            },
+            "right": {
+              "hex": "656e7469746965732f636c69656e745c426974636173746572735c6d6f64655c4c6f6164696e672e7079"
+            }
+          },
+          {
+            "path": "root.co_firstlineno",
+            "left": 1,
+            "right": 6
+          }
+        ],
+        "header": [
+          {
+            "path": "header.mtime",
+            "left": 1229384138,
+            "right": 1761126813
+          }
+        ]
+      },
+      "omitted": {
+        "semantic": 0,
+        "location": 15,
+        "header": 0
+      }
+    },
+    {
+      "module": "entities/client/Bitcasters/mode/Loading",
+      "old_first_commit": "e0b433d",
+      "left_blob": "7200b0f922476a0290cf787d4d31e29bca3c89b1",
+      "right_blob": "7200b0f922476a0290cf787d4d31e29bca3c89b1",
+      "first_pair": false,
+      "expected_verdict": "IDENTICAL",
+      "w0_projection_equal": true,
+      "schema": "py25-pair/1",
+      "verdict": "IDENTICAL",
+      "semantic_equal": true,
+      "byte_identical": true,
+      "left": {
+        "sha256": "1f43dc87cde59c3fe6889ac1a80984d2d1fcefd49ddd515d2f2b3b8141d0b956",
+        "size": 1749,
+        "magic": "b3f20d0a",
+        "header_mtime": 1761126813,
+        "code_objects": 6,
+        "opcode_bytes": 429
+      },
+      "right": {
+        "sha256": "1f43dc87cde59c3fe6889ac1a80984d2d1fcefd49ddd515d2f2b3b8141d0b956",
+        "size": 1749,
+        "magic": "b3f20d0a",
+        "header_mtime": 1761126813,
+        "code_objects": 6,
+        "opcode_bytes": 429
+      },
+      "paired_code_objects": 6,
+      "counts": {
+        "semantic": 0,
+        "location": 0,
+        "header": 0
+      },
+      "scope_counts": {},
+      "scope_names": {},
+      "details": {
+        "semantic": [],
+        "location": [],
+        "header": []
+      },
+      "omitted": {
+        "semantic": 0,
+        "location": 0,
+        "header": 0
+      }
+    },
+    {
+      "module": "entities/client/Bitcasters/mode/RaceMode",
+      "old_first_commit": "81a385c",
+      "left_blob": "bb0e5624d881347bc1a5343736c9b753dfd71b1a",
+      "right_blob": "bea78d8496e34b7b807c359da8e67caddfba4b37",
+      "first_pair": true,
+      "expected_verdict": "METADATA_ONLY",
+      "w0_projection_equal": true,
+      "schema": "py25-pair/1",
+      "verdict": "METADATA_ONLY",
+      "semantic_equal": true,
+      "byte_identical": false,
+      "left": {
+        "sha256": "3d9bbf699391d9530985236847f1df4363f17a49de1302fe444419e4eaa72dbe",
+        "size": 6324,
+        "magic": "b3f20d0a",
+        "header_mtime": 1229384138,
+        "code_objects": 13,
+        "opcode_bytes": 2030
+      },
+      "right": {
+        "sha256": "4e6e74d20f4289d84a3aee20a7a9cc6909bfb41041a0bd6b61dfbb3555231791",
+        "size": 6295,
+        "magic": "b3f20d0a",
+        "header_mtime": 1706091155,
+        "code_objects": 13,
+        "opcode_bytes": 2030
+      },
+      "paired_code_objects": 13,
+      "counts": {
+        "semantic": 0,
+        "location": 33,
+        "header": 1
+      },
+      "scope_counts": {
+        "root": {
+          "location": 3
+        },
+        "root.co_consts[11]": {
+          "location": 3
+        },
+        "root.co_consts[11].co_consts[0]": {
+          "location": 3
+        },
+        "root.co_consts[11].co_consts[1]": {
+          "location": 2
+        },
+        "root.co_consts[11].co_consts[2]": {
+          "location": 2
+        },
+        "root.co_consts[11].co_consts[3]": {
+          "location": 3
+        },
+        "root.co_consts[11].co_consts[4]": {
+          "location": 3
+        },
+        "root.co_consts[11].co_consts[5]": {
+          "location": 2
+        },
+        "root.co_consts[11].co_consts[6]": {
+          "location": 2
+        },
+        "root.co_consts[11].co_consts[7]": {
+          "location": 2
+        },
+        "root.co_consts[11].co_consts[8]": {
+          "location": 3
+        },
+        "root.co_consts[11].co_consts[9]": {
+          "location": 2
+        },
+        "root.co_consts[11].co_consts[10]": {
+          "location": 3
+        }
+      },
+      "scope_names": {
+        "root.co_consts[11].co_consts[0]": [
+          "__init__",
+          "__init__"
+        ],
+        "root.co_consts[11].co_consts[1]": [
+          "updateRaceCrystals",
+          "updateRaceCrystals"
+        ],
+        "root.co_consts[11].co_consts[2]": [
+          "remove_main",
+          "remove_main"
+        ],
+        "root.co_consts[11].co_consts[3]": [
+          "cleanup",
+          "cleanup"
+        ],
+        "root.co_consts[11].co_consts[4]": [
+          "click_exit",
+          "click_exit"
+        ],
+        "root.co_consts[11].co_consts[5]": [
+          "raceMenuRoot",
+          "raceMenuRoot"
+        ],
+        "root.co_consts[11].co_consts[6]": [
+          "mousemode",
+          "mousemode"
+        ],
+        "root.co_consts[11].co_consts[7]": [
+          "click_main",
+          "click_main"
+        ],
+        "root.co_consts[11].co_consts[8]": [
+          "handle_main",
+          "handle_main"
+        ],
+        "root.co_consts[11].co_consts[9]": [
+          "give_up",
+          "give_up"
+        ],
+        "root.co_consts[11].co_consts[10]": [
+          "get_menu_result",
+          "get_menu_result"
+        ],
+        "root.co_consts[11]": [
+          "RaceMode",
+          "RaceMode"
+        ],
+        "root": [
+          "<module>",
+          "<module>"
+        ]
+      },
+      "details": {
+        "semantic": [],
+        "location": [
+          {
+            "path": "root.co_filename",
+            "left": {
+              "hex": "2f656e7469746965732f636c69656e742f426974636173746572732f6d6f64652f526163654d6f64652e7079"
+            },
+            "right": {
+              "hex": "656e7469746965732f636c69656e745c426974636173746572735c6d6f64655c526163654d6f64652e7079"
+            }
+          },
+          {
+            "path": "root.co_firstlineno",
+            "left": 1,
+            "right": 6
+          }
+        ],
+        "header": [
+          {
+            "path": "header.mtime",
+            "left": 1229384138,
+            "right": 1706091155
+          }
+        ]
+      },
+      "omitted": {
+        "semantic": 0,
+        "location": 31,
+        "header": 0
+      }
+    },
+    {
+      "module": "entities/client/Bitcasters/mode/RaceMode",
+      "old_first_commit": "e0b433d",
+      "left_blob": "bea78d8496e34b7b807c359da8e67caddfba4b37",
+      "right_blob": "bea78d8496e34b7b807c359da8e67caddfba4b37",
+      "first_pair": false,
+      "expected_verdict": "IDENTICAL",
+      "w0_projection_equal": true,
+      "schema": "py25-pair/1",
+      "verdict": "IDENTICAL",
+      "semantic_equal": true,
+      "byte_identical": true,
+      "left": {
+        "sha256": "4e6e74d20f4289d84a3aee20a7a9cc6909bfb41041a0bd6b61dfbb3555231791",
+        "size": 6295,
+        "magic": "b3f20d0a",
+        "header_mtime": 1706091155,
+        "code_objects": 13,
+        "opcode_bytes": 2030
+      },
+      "right": {
+        "sha256": "4e6e74d20f4289d84a3aee20a7a9cc6909bfb41041a0bd6b61dfbb3555231791",
+        "size": 6295,
+        "magic": "b3f20d0a",
+        "header_mtime": 1706091155,
+        "code_objects": 13,
+        "opcode_bytes": 2030
+      },
+      "paired_code_objects": 13,
+      "counts": {
+        "semantic": 0,
+        "location": 0,
+        "header": 0
+      },
+      "scope_counts": {},
+      "scope_names": {},
+      "details": {
+        "semantic": [],
+        "location": [],
+        "header": []
+      },
+      "omitted": {
+        "semantic": 0,
+        "location": 0,
+        "header": 0
+      }
+    },
+    {
+      "module": "entities/client/Vendor",
+      "old_first_commit": "81a385c",
+      "left_blob": "713dda1a0d03d44b33c1d8c27cff4f21963cc759",
+      "right_blob": "e669c89bb01d4b675528e3cac1f18be7a2405deb",
+      "first_pair": true,
+      "expected_verdict": "METADATA_ONLY",
+      "w0_projection_equal": true,
+      "schema": "py25-pair/1",
+      "verdict": "METADATA_ONLY",
+      "semantic_equal": true,
+      "byte_identical": false,
+      "left": {
+        "sha256": "01536415683d291bb27a866fab89938778e0329ef6c398323a4707a192e4a28d",
+        "size": 4781,
+        "magic": "b3f20d0a",
+        "header_mtime": 1229384138,
+        "code_objects": 13,
+        "opcode_bytes": 1052
+      },
+      "right": {
+        "sha256": "c3cad4f62ede10d93b93b15efa4d610f888bedfccbdd75928c6d9dedb37b0a54",
+        "size": 4735,
+        "magic": "b3f20d0a",
+        "header_mtime": 1768459285,
+        "code_objects": 13,
+        "opcode_bytes": 1052
+      },
+      "paired_code_objects": 13,
+      "counts": {
+        "semantic": 0,
+        "location": 34,
+        "header": 1
+      },
+      "scope_counts": {
+        "root": {
+          "location": 3
+        },
+        "root.co_consts[3]": {
+          "location": 3
+        },
+        "root.co_consts[3].co_consts[22]": {
+          "location": 2
+        },
+        "root.co_consts[3].co_consts[23]": {
+          "location": 3
+        },
+        "root.co_consts[3].co_consts[24]": {
+          "location": 3
+        },
+        "root.co_consts[3].co_consts[25]": {
+          "location": 3
+        },
+        "root.co_consts[3].co_consts[26]": {
+          "location": 3
+        },
+        "root.co_consts[3].co_consts[27]": {
+          "location": 3
+        },
+        "root.co_consts[3].co_consts[28]": {
+          "location": 2
+        },
+        "root.co_consts[3].co_consts[29]": {
+          "location": 2
+        },
+        "root.co_consts[3].co_consts[30]": {
+          "location": 2
+        },
+        "root.co_consts[3].co_consts[31]": {
+          "location": 3
+        },
+        "root.co_consts[3].co_consts[32]": {
+          "location": 2
+        }
+      },
+      "scope_names": {
+        "root.co_consts[3].co_consts[22]": [
+          "__init__",
+          "__init__"
+        ],
+        "root.co_consts[3].co_consts[23]": [
+          "prerequisites",
+          "prerequisites"
+        ],
+        "root.co_consts[3].co_consts[24]": [
+          "set_vendorType",
+          "set_vendorType"
+        ],
+        "root.co_consts[3].co_consts[25]": [
+          "enterWorld",
+          "enterWorld"
+        ],
+        "root.co_consts[3].co_consts[26]": [
+          "leaveWorld",
+          "leaveWorld"
+        ],
+        "root.co_consts[3].co_consts[27]": [
+          "context_options",
+          "context_options"
+        ],
+        "root.co_consts[3].co_consts[28]": [
+          "name_for_context_menu",
+          "name_for_context_menu"
+        ],
+        "root.co_consts[3].co_consts[29]": [
+          "is_trade_target_of",
+          "is_trade_target_of"
+        ],
+        "root.co_consts[3].co_consts[30]": [
+          "usedBy",
+          "usedBy"
+        ],
+        "root.co_consts[3].co_consts[31]": [
+          "highlight",
+          "highlight"
+        ],
+        "root.co_consts[3].co_consts[32]": [
+          "name_for_shop_gui",
+          "name_for_shop_gui"
+        ],
+        "root.co_consts[3]": [
+          "Vendor",
+          "Vendor"
+        ],
+        "root": [
+          "<module>",
+          "<module>"
+        ]
+      },
+      "details": {
+        "semantic": [],
+        "location": [
+          {
+            "path": "root.co_filename",
+            "left": {
+              "hex": "2f656e7469746965732f636c69656e742f56656e646f722e7079"
+            },
+            "right": {
+              "hex": "656e7469746965732f636c69656e745c56656e646f722e7079"
+            }
+          },
+          {
+            "path": "root.co_firstlineno",
+            "left": 1,
+            "right": 6
+          }
+        ],
+        "header": [
+          {
+            "path": "header.mtime",
+            "left": 1229384138,
+            "right": 1768459285
+          }
+        ]
+      },
+      "omitted": {
+        "semantic": 0,
+        "location": 32,
+        "header": 0
+      }
+    },
+    {
+      "module": "entities/client/Vendor",
+      "old_first_commit": "e0b433d",
+      "left_blob": "e669c89bb01d4b675528e3cac1f18be7a2405deb",
+      "right_blob": "e669c89bb01d4b675528e3cac1f18be7a2405deb",
+      "first_pair": false,
+      "expected_verdict": "IDENTICAL",
+      "w0_projection_equal": true,
+      "schema": "py25-pair/1",
+      "verdict": "IDENTICAL",
+      "semantic_equal": true,
+      "byte_identical": true,
+      "left": {
+        "sha256": "c3cad4f62ede10d93b93b15efa4d610f888bedfccbdd75928c6d9dedb37b0a54",
+        "size": 4735,
+        "magic": "b3f20d0a",
+        "header_mtime": 1768459285,
+        "code_objects": 13,
+        "opcode_bytes": 1052
+      },
+      "right": {
+        "sha256": "c3cad4f62ede10d93b93b15efa4d610f888bedfccbdd75928c6d9dedb37b0a54",
+        "size": 4735,
+        "magic": "b3f20d0a",
+        "header_mtime": 1768459285,
+        "code_objects": 13,
+        "opcode_bytes": 1052
+      },
+      "paired_code_objects": 13,
+      "counts": {
+        "semantic": 0,
+        "location": 0,
+        "header": 0
+      },
+      "scope_counts": {},
+      "scope_names": {},
+      "details": {
+        "semantic": [],
+        "location": [],
+        "header": []
+      },
+      "omitted": {
+        "semantic": 0,
+        "location": 0,
+        "header": 0
+      }
+    },
+    {
+      "module": "entities/common/items",
+      "old_first_commit": "81a385c",
+      "left_blob": "230cb79fa02df1e44dc0828c8737423451c4c7b5",
+      "right_blob": "87b37a8ff3234350310cf6e2a88a1186be5290e8",
+      "first_pair": true,
+      "expected_verdict": "METADATA_ONLY",
+      "w0_projection_equal": true,
+      "schema": "py25-pair/1",
+      "verdict": "METADATA_ONLY",
+      "semantic_equal": true,
+      "byte_identical": false,
+      "left": {
+        "sha256": "1ab0378bef58198cd35990fea94d3c0c873c619c5f8c1ccc9c58946bc70e361f",
+        "size": 16214,
+        "magic": "b3f20d0a",
+        "header_mtime": 1229384138,
+        "code_objects": 1,
+        "opcode_bytes": 12238
+      },
+      "right": {
+        "sha256": "526027c63c4fd0c5fc4ccede6b793de0e7db9767fd99dfb3cf5c9a02dd6713ee",
+        "size": 15229,
+        "magic": "b3f20d0a",
+        "header_mtime": 1706091224,
+        "code_objects": 1,
+        "opcode_bytes": 12238
+      },
+      "paired_code_objects": 1,
+      "counts": {
+        "semantic": 0,
+        "location": 3,
+        "header": 1
+      },
+      "scope_counts": {
+        "root": {
+          "location": 3
+        }
+      },
+      "scope_names": {
+        "root": [
+          "<module>",
+          "<module>"
+        ]
+      },
+      "details": {
+        "semantic": [],
+        "location": [
+          {
+            "path": "root.co_filename",
+            "left": {
+              "hex": "2f656e7469746965732f636f6d6d6f6e2f6974656d732e7079"
+            },
+            "right": {
+              "hex": "656e7469746965732f636f6d6d6f6e5c6974656d732e7079"
+            }
+          },
+          {
+            "path": "root.co_firstlineno",
+            "left": 15,
+            "right": 6
+          }
+        ],
+        "header": [
+          {
+            "path": "header.mtime",
+            "left": 1229384138,
+            "right": 1706091224
+          }
+        ]
+      },
+      "omitted": {
+        "semantic": 0,
+        "location": 1,
+        "header": 0
+      }
+    },
+    {
+      "module": "entities/common/items",
+      "old_first_commit": "5baed1c",
+      "left_blob": "87b37a8ff3234350310cf6e2a88a1186be5290e8",
+      "right_blob": "87b37a8ff3234350310cf6e2a88a1186be5290e8",
+      "first_pair": false,
+      "expected_verdict": "IDENTICAL",
+      "w0_projection_equal": true,
+      "schema": "py25-pair/1",
+      "verdict": "IDENTICAL",
+      "semantic_equal": true,
+      "byte_identical": true,
+      "left": {
+        "sha256": "526027c63c4fd0c5fc4ccede6b793de0e7db9767fd99dfb3cf5c9a02dd6713ee",
+        "size": 15229,
+        "magic": "b3f20d0a",
+        "header_mtime": 1706091224,
+        "code_objects": 1,
+        "opcode_bytes": 12238
+      },
+      "right": {
+        "sha256": "526027c63c4fd0c5fc4ccede6b793de0e7db9767fd99dfb3cf5c9a02dd6713ee",
+        "size": 15229,
+        "magic": "b3f20d0a",
+        "header_mtime": 1706091224,
+        "code_objects": 1,
+        "opcode_bytes": 12238
+      },
+      "paired_code_objects": 1,
+      "counts": {
+        "semantic": 0,
+        "location": 0,
+        "header": 0
+      },
+      "scope_counts": {},
+      "scope_names": {},
+      "details": {
+        "semantic": [],
+        "location": [],
+        "header": []
+      },
+      "omitted": {
+        "semantic": 0,
+        "location": 0,
+        "header": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+labels_line	source	line	scope	name	role	target	witness	entry_case	first_stop	first_case	reason	first_unresolved	uses
+1041	members	320	Physics	teleport	method	0x431f50	0xa0d348	56	0x431f6a	92	call-unowned-resume	0x431ff2	1
+1027	members	314	Physics	seek	method	0x432060	0xa0d358	301	0x432070	319	call-unresolved-entry	0x432070	2
+963	members	283	Physics	chase	method	0x4320c0	0xa0d368	345	0x4320d0	363	call-unresolved-entry	0x4320d0	2
+1032	members	316	Physics	stop	method	0x432120	0xa0d378	389	0x432136	419	call-unowned-resume		0
+1044	members	321	Physics	teleportSpace	method	0x435830	0xa0d388	544	0x435846	574	call-unowned-resume		0
+1356	members	451	PyTarget	clear	method	0x46ac40	0xa0dd00	699	0x46ac45	705	call-unowned-resume	0x46ac55	1
+1353	members	450	PyTarget	caps	method	0x46db60	0xa0dd20	749	0x46db69	758	call-unresolved-entry	0x46db69	1
+1604	slots	59	PySceneRenderer	tp_repr	slot	0x488b70	0xa0df2c	795					0
+1500	protocols	2	PyEntities	mp_length	protocol	0x48b0f0	0xa0dff0	827	0x48b0fc	842	call-unowned-resume		0
+1114	members	353	PyEntities	keys	method	0x48b610	0xa0e0e0	883	0x48b619	889	call-unresolved-entry	0x48b619	1
+1117	members	354	PyEntities	values	method	0x48b640	0xa0e0f0	900	0x48b649	906	call-unresolved-entry	0x48b649	1
+1111	members	352	PyEntities	items	method	0x48b670	0xa0e100	917	0x48b679	923	call-unresolved-entry	0x48b679	1
+1614	slots	69	ServerDiscovery	tp_repr	slot	0x48c1b0	0xa0e13c	934					0
+673	members	159	Entity	prints	method	0x497a40	0xa0e9a0	1004	0x497a49	1013	call-unowned-resume		0
+652	members	149	Entity	hasTargetCap	method	0x4983c0	0xa0e9b0	1024	0x4983c7	1036	call-unowned-resume		0
+680	members	162	Entity	setInvisible	method	0x498470	0xa0e9c0	1173	0x498477	1185	call-unowned-resume		0
+647	members	147	Entity	delTrap	method	0x49bc30	0xa0e9d0	1316	0x49bc39	1325	call-unresolved-entry	0x49bc39	1
+713	members	178	Filter	reset	method	0x4a18c0	0xa0ef8c	1374	0x4a18da	1410	call-unowned-resume		0
+1281	members	417	PyModel	straighten	method	0x529380	0xa0f894	1632	0x529395	1659	call-unowned-resume		0
+1268	members	411	PyModel	rotate	method	0x529410	0xa0f8a4	1709	0x52942a	1745	call-unowned-resume		0
+1222	members	393	PyModel	alignTriangle	method	0x529560	0xa0f8b4	2005	0x52957a	2041	call-unowned-resume		0
+1263	members	409	PyModel	reflectOffTriangle	method	0x5296c0	0xa0f8c4	2328	0x5296d9	2361	call-unowned-resume		0
+1294	members	423	PyModel	zoomExtents	method	0x529810	0xa0f8d4	2633	0x529828	2669	call-unowned-resume		0
+1216	members	391	PyModel	action	method	0x52b570	0xa0f914	2875	0x52b580	2893	call-unowned-resume		0
+1230	members	396	PyModel	delMotor	method	0x52bd20	0xa0f934	2919	0x52bd30	2937	call-unresolved-entry	0x52bd30	2
+1219	members	392	PyModel	addMotor	method	0x52d930	0xa0f944	2963	0x52d940	2981	call-unresolved-entry	0x52d940	2
+1340	members	444	PyModelRenderer	render	method	0x548c40	0xa102a4	3043	0x548c56	3073	call-unowned-resume		0
+396	members	29	ActionQueuer	getSeek	method	0x56a8c0	0xa11080	3219	0x56a8c9	3228	call-unowned-resume		0
+399	members	30	ActionQueuer	getSeekInv	method	0x56a8f0	0xa11090	3239	0x56a8f9	3248	call-unowned-resume		0
+410	members	35	ActionQueuer	stop	method	0x56c9f0	0xa110a0	3259	0x56c9f9	3268	call-unowned-resume		0
+1882	slots	337	PyEntityMailBox	tp_repr	slot	0x64ee40	0xa120b4	3291					0
+1205	members	386	PyMatrix	setZero	method	0x65b140	0xa12e2c	3382	0x65b155	3409	call-unowned-resume		0
+1184	members	379	PyMatrix	setIdentity	method	0x65b1d0	0xa12e3c	3471	0x65b1e5	3498	call-unowned-resume		0
+1187	members	380	PyMatrix	setRotateX	method	0x65b2b0	0xa12e4c	3596	0x65b2c6	3626	call-unowned-resume		0
+1190	members	381	PyMatrix	setRotateY	method	0x65b370	0xa12e5c	3757	0x65b386	3787	call-unowned-resume		0
+1196	members	383	PyMatrix	setRotateZ	method	0x65b430	0xa12e6c	3918	0x65b446	3948	call-unowned-resume		0
+1193	members	382	PyMatrix	setRotateYPR	method	0x65b4f0	0xa12e7c	4079	0x65b509	4112	call-unowned-resume		0
+1154	members	368	PyMatrix	invert	method	0x65b5d0	0xa12e8c	4258	0x65b5e5	4285	call-unowned-resume		0
+1159	members	370	PyMatrix	lookAt	method	0x65b660	0xa12e9c	4344	0x65b679	4377	call-unowned-resume	0x65b70a	1
+1181	members	378	PyMatrix	setElement	method	0x65b780	0xa12eac	4595	0x65b799	4628	call-unowned-resume		0
+1151	members	367	PyMatrix	get	method	0x65b8c0	0xa12ebc	4855	0x65b8d7	4888	call-unowned-resume		0
+1134	members	361	PyMatrix	applyPoint	method	0x65b9f0	0xa12ecc	5073	0x65ba09	5106	call-unowned-resume		0
+1143	members	364	PyMatrix	applyV4Point	method	0x65bac0	0xa12edc	5249	0x65bad9	5282	call-unowned-resume		0
+1146	members	365	PyMatrix	applyVector	method	0x65bb90	0xa12eec	5425	0x65bba9	5458	call-unowned-resume		0
+1137	members	362	PyMatrix	applyToAxis	method	0x65bc60	0xa12efc	5601	0x65bc76	5631	call-unowned-resume		0
+1162	members	371	PyMatrix	orthogonalProjection	method	0x65bd50	0xa12f0c	5759	0x65bd69	5792	call-unowned-resume	0x65be57	1
+1165	members	372	PyMatrix	perspectiveProjection	method	0x65bed0	0xa12f1c	6082	0x65bee9	6115	call-unowned-resume	0x65bfd7	1
+1124	members	357	PyMatrix	__getstate__	method	0x65c110	0xa12f2c	6405	0x65c120	6423	call-unowned-resume		0
+852	members	235	Math.Vector3	set	method	0x65ea10	0xa12ffc	6449	0x65ea20	6467	call-unowned-resume		0
+1199	members	384	PyMatrix	setScale	method	0x660070	0xa12fbc	6583	0x660089	6616	call-unowned-resume		0
+1202	members	385	PyMatrix	setTranslate	method	0x660150	0xa12fcc	6762	0x660169	6795	call-unowned-resume		0
+1140	members	363	PyMatrix	applyToOrigin	method	0x660250	0xa12fdc	6941	0x660265	6968	call-unowned-resume		0
+1131	members	360	PyMatrix	__setstate__	method	0x6603a0	0xa12fec	7018	0x6603b0	7036	call-unresolved-entry	0x6603b0	2
+1536	protocols	38	Math.Vector4	nb_negative	protocol	0x661200	0xa1302c	7062	0x66121c	7095	not-near-direct-call		0
+1537	protocols	39	Math.Vector4	nb_positive	protocol	0x661270	0xa13030	7157	0x66128b	7190	not-near-direct-call		0
+1538	protocols	40	Math.Vector4	nb_nonzero	protocol	0x6612a0	0xa13038	7210	0x6612bb	7243	not-near-direct-call		0
+1544	protocols	46	Math.Vector4	sq_item	protocol	0x6613e0	0xa13358	7320	0x661406	7365	not-near-direct-call		0
+1521	protocols	23	Math.Vector3	nb_negative	protocol	0x661470	0xa130cc	7424	0x66148c	7457	not-near-direct-call		0
+1522	protocols	24	Math.Vector3	nb_positive	protocol	0x6614d0	0xa130d0	7510	0x6614eb	7543	not-near-direct-call		0
+1523	protocols	25	Math.Vector3	nb_nonzero	protocol	0x661500	0xa130d8	7563	0x66151b	7596	not-near-direct-call		0
+1529	protocols	31	Math.Vector3	sq_item	protocol	0x661630	0xa13380	7661	0x661656	7706	not-near-direct-call		0
+1507	protocols	9	Math.Vector2	nb_positive	protocol	0x6616c0	0xa133c0	7765	0x6616db	7798	not-near-direct-call		0
+1514	protocols	16	Math.Vector2	sq_item	protocol	0x6616f0	0xa13448	7818	0x661716	7863	not-near-direct-call		0
+905	members	256	Math.Vector4	normalise	method	0x6617b0	0xa1316c	7922	0x6617c0	7940	call-unresolved-entry	0x6617c0	2
+914	members	259	Math.Vector4	tuple	method	0x6617e0	0xa1317c	7966	0x6617f0	7984	call-unowned-resume		0
+902	members	255	Math.Vector4	list	method	0x661810	0xa1318c	8010	0x661820	8028	call-unresolved-entry	0x661820	2
+879	members	246	Math.Vector4	distSqrTo	method	0x661890	0xa131bc	8054	0x6618a0	8072	call-unowned-resume		0
+866	members	241	Math.Vector4	__getstate__	method	0x661900	0xa131ec	8098	0x66191b	8131	not-near-direct-call		0
+873	members	244	Math.Vector4	__setstate__	method	0x661930	0xa131fc	8157	0x661940	8175	call-unowned-resume		0
+844	members	232	Math.Vector3	normalise	method	0x6625c0	0xa1321c	8201	0x6625d0	8219	call-unresolved-entry	0x6625d0	2
+841	members	231	Math.Vector3	list	method	0x662620	0xa1323c	8245	0x662630	8263	call-unresolved-entry	0x662630	2
+805	members	217	Math.Vector3	__getstate__	method	0x662710	0xa1328c	8289	0x66272b	8322	not-near-direct-call		0
+789	members	211	Math.Vector2	normalise	method	0x6627a0	0xa132bc	8348	0x6627b0	8366	call-unresolved-entry	0x6627b0	2
+786	members	210	Math.Vector2	list	method	0x662800	0xa132dc	8392	0x662810	8410	call-unresolved-entry	0x662810	2
+750	members	196	Math.Vector2	__getstate__	method	0x662830	0xa1330c	8436	0x66284b	8469	not-near-direct-call		0
+1506	protocols	8	Math.Vector2	nb_negative	protocol	0x6644b0	0xa133bc	8495	0x6644cc	8528	not-near-direct-call		0
+1508	protocols	10	Math.Vector2	nb_nonzero	protocol	0x664500	0xa133c8	8572	0x66451b	8605	not-near-direct-call		0
+885	members	248	Math.Vector4	dot	method	0x664670	0xa13464	8658	0x664680	8676	call-unresolved-entry	0x664680	2
+792	members	212	Math.Vector2	scale	method	0x664a60	0xa13474	8702	0x664a70	8720	call-unowned-resume		0
+763	members	201	Math.Vector2	distSqrTo	method	0x664ac0	0xa13494	8746	0x664ad0	8764	call-unresolved-entry	0x664ad0	2
+824	members	224	Math.Vector3	dot	method	0x6688b0	0xa134b4	8790	0x6688c0	8808	call-unresolved-entry	0x6688c0	2
+815	members	221	Math.Vector3	cross2D	method	0x6688e0	0xa134c4	8834	0x6688f0	8852	call-unresolved-entry	0x6688f0	2
+769	members	203	Math.Vector2	dot	method	0x668910	0xa134d4	8878	0x668920	8896	call-unresolved-entry	0x668920	2
+760	members	200	Math.Vector2	cross2D	method	0x668940	0xa134e4	8922	0x668950	8940	call-unresolved-entry	0x668950	2
+2014	slots	469	PySTLSequence	tp_repr	slot	0x68da70	0xa13e24	8974					0
+2158	slots	613	tuple	tp_dealloc	slot	0x6dffc0	0xa165a0	9011	0x6dffca	9026	call-unowned-resume		0
+2164	slots	619	tuple	tp_richcompare	slot	0x6e0680	0xa165ec	9306	0x6e0697	9333	call-unowned-resume		0
+2184	slots	639	str	tp_richcompare	slot	0x6ead90	0xa1b4b4	9617	0x6eada6	9641	call-unowned-resume		0
+2536	slots	991	buffer	tp_hash	slot	0x7517f0	0xa34fc4	9788	0x75180e	9818	call-unowned-resume		0
+592	members	122	DirectionCursor	forceLookSpring	method	0x81a280	0xa539f0	10173	0x81a295	10200	call-unowned-resume		0
+500	members	77	BaseCamera	update	method	0x81f210	0xa53be0	10250	0x81f226	10280	call-unowned-resume		0
+480	members	69	BaseCamera	handleKeyEvent	method	0x81f2d0	0xa53bf0	10414	0x81f2e9	10447	call-unowned-resume		0
+483	members	70	BaseCamera	handleMouseEvent	method	0x81f3a0	0xa53c00	10593	0x81f3b9	10626	call-unowned-resume		0
+492	members	74	BaseCamera	render	method	0x81f6b0	0xa53c10	10775	0x81f6c5	10802	call-unowned-resume		0
+565	members	109	CursorCamera	shake	method	0x824540	0xa53de4	10930	0x824559	10963	call-unowned-resume	0x8245e2	1

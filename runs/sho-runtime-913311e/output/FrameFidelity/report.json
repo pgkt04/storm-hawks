@@ -1,0 +1,772 @@
+{
+ "references": {
+  "call->0x69557c": 8,
+  "call->0x6955c1": 8
+ },
+ "edges_checked_against_bytes": 61218,
+ "edges": {
+  "0x694bf4": {
+   "target": 6903164,
+   "resume": 6900729,
+   "action": "open",
+   "locals": 20,
+   "return_site": 6903232,
+   "partner": 6900861
+  },
+  "0x694c7d": {
+   "target": 6903233,
+   "resume": 6900866,
+   "action": "close",
+   "locals": 20,
+   "return_site": 6903252,
+   "partner": 6900724
+  },
+  "0x694cf0": {
+   "target": 6903164,
+   "resume": 6900981,
+   "action": "open",
+   "locals": 88,
+   "return_site": 6903232,
+   "partner": 6901442
+  },
+  "0x694ec2": {
+   "target": 6903233,
+   "resume": 6901447,
+   "action": "close",
+   "locals": 88,
+   "return_site": 6903252,
+   "partner": 6900976
+  },
+  "0x6950f2": {
+   "target": 6903164,
+   "resume": 6902007,
+   "action": "open",
+   "locals": 20,
+   "return_site": 6903232,
+   "partner": 6902081
+  },
+  "0x695141": {
+   "target": 6903233,
+   "resume": 6902086,
+   "action": "close",
+   "locals": 20,
+   "return_site": 6903252,
+   "partner": 6902002
+  },
+  "0x695150": {
+   "target": 6903164,
+   "resume": 6902101,
+   "action": "open",
+   "locals": 12,
+   "return_site": 6903232,
+   "partner": 6902156
+  },
+  "0x69518c": {
+   "target": 6903233,
+   "resume": 6902161,
+   "action": "close",
+   "locals": 12,
+   "return_site": 6903252,
+   "partner": 6902096
+  },
+  "0x695237": {
+   "target": 6903164,
+   "resume": 6902332,
+   "action": "open",
+   "locals": 16,
+   "return_site": 6903232,
+   "partner": 6902389
+  },
+  "0x695275": {
+   "target": 6903233,
+   "resume": 6902394,
+   "action": "close",
+   "locals": 16,
+   "return_site": 6903252,
+   "partner": 6902327
+  },
+  "0x6952d9": {
+   "target": 6903164,
+   "resume": 6902494,
+   "action": "open",
+   "locals": 16,
+   "return_site": 6903232,
+   "partner": 6902555
+  },
+  "0x69531b": {
+   "target": 6903233,
+   "resume": 6902560,
+   "action": "close",
+   "locals": 16,
+   "return_site": 6903252,
+   "partner": 6902489
+  },
+  "0x6956c9": {
+   "target": 6903164,
+   "resume": 6903502,
+   "action": "open",
+   "locals": 8,
+   "return_site": 6903232,
+   "partner": 6903592
+  },
+  "0x695728": {
+   "target": 6903233,
+   "resume": 6903597,
+   "action": "close",
+   "locals": 8,
+   "return_site": 6903252,
+   "partner": 6903497
+  },
+  "0x695801": {
+   "target": 6903164,
+   "resume": 6903814,
+   "action": "open",
+   "locals": 12,
+   "return_site": 6903232,
+   "partner": 6903876
+  },
+  "0x695844": {
+   "target": 6903233,
+   "resume": 6903881,
+   "action": "close",
+   "locals": 12,
+   "return_site": 6903252,
+   "partner": 6903809
+  }
+ },
+ "may_return_owners": 15164,
+ "entry_reachable_sites": 224,
+ "entry_reachable_frame_edges": [
+  [
+   "0x694cf0",
+   "open"
+  ],
+  [
+   "0x6956c9",
+   "open"
+  ],
+  [
+   "0x695728",
+   "close"
+  ]
+ ],
+ "entry_reachable_stops": [
+  [
+   "0x694d41",
+   "0x694ce9",
+   "import:KERNEL32.dll!Sleep"
+  ],
+  [
+   "0x694d57",
+   "0x694ce9",
+   "call-thunk"
+  ],
+  [
+   "0x694d78",
+   "0x694ce9",
+   "call-thunk"
+  ],
+  [
+   "0x694da1",
+   "0x694ce9",
+   "offline:crt.constructor_dispatch"
+  ],
+  [
+   "0x694ddc",
+   "0x694ce9",
+   "not-near-direct-call"
+  ],
+  [
+   "0x694de2",
+   "0x694ce9",
+   "import-value:MSVCR80.dll!_acmdln"
+  ]
+ ],
+ "pairs": [
+  {
+   "owner": "0x694bed",
+   "open": "0x694bf4",
+   "close": "0x694c7d",
+   "locals": 20,
+   "close_reachable_in_structure": true,
+   "close_reachable_in_w5": false,
+   "reachable_stops": [
+    [
+     "0x694bff",
+     "MOV",
+     "import-value:MSVCR80.dll!_decode_pointer"
+    ]
+   ],
+   "calls_that_cannot_return": [],
+   "owner_may_return": false,
+   "entry_reachable": false,
+   "body_sites": 44,
+   "unreached_body_sites": [],
+   "incoming": [
+    [
+     "0x694c90",
+     "call",
+     false
+    ]
+   ],
+   "post_open_depth": -56,
+   "calls": [
+    [
+     "0x694bf4",
+     -8
+    ],
+    [
+     "0x694c05",
+     -60
+    ],
+    [
+     "0x694c1e",
+     -60
+    ],
+    [
+     "0x694c13",
+     -60
+    ],
+    [
+     "0x694c7d",
+     -56
+    ],
+    [
+     "0x694c2e",
+     -60
+    ],
+    [
+     "0x694c39",
+     -64
+    ],
+    [
+     "0x694c49",
+     -76
+    ],
+    [
+     "0x694c5a",
+     -80
+    ],
+    [
+     "0x694c64",
+     -84
+    ],
+    [
+     "0x694c75",
+     -56
+    ]
+   ],
+   "above_floor": [],
+   "unknown": [],
+   "conflict": [],
+   "ebp_changed": [],
+   "indirect": [
+    "0x694c05",
+    "0x694c2e",
+    "0x694c39",
+    "0x694c5a",
+    "0x694c64"
+   ]
+  },
+  {
+   "owner": "0x694ce9",
+   "open": "0x694cf0",
+   "close": "0x694ec2",
+   "locals": 88,
+   "close_reachable_in_structure": true,
+   "close_reachable_in_w5": false,
+   "reachable_stops": [
+    [
+     "0x694d41",
+     "CALL",
+     "import:KERNEL32.dll!Sleep"
+    ],
+    [
+     "0x694d57",
+     "CALL",
+     "call-thunk"
+    ],
+    [
+     "0x694d78",
+     "CALL",
+     "call-thunk"
+    ],
+    [
+     "0x694da1",
+     "CALL",
+     "offline:crt.constructor_dispatch"
+    ],
+    [
+     "0x694de2",
+     "MOV",
+     "import-value:MSVCR80.dll!_acmdln"
+    ],
+    [
+     "0x694ddc",
+     "CALL",
+     "not-near-direct-call"
+    ]
+   ],
+   "calls_that_cannot_return": [],
+   "owner_may_return": false,
+   "entry_reachable": true,
+   "body_sites": 136,
+   "unreached_body_sites": [],
+   "incoming": [
+    [
+     "0x694faf",
+     "branch",
+     true
+    ]
+   ],
+   "post_open_depth": -124,
+   "calls": [
+    [
+     "0x694cf0",
+     -8
+    ],
+    [
+     "0x694d01",
+     -128
+    ],
+    [
+     "0x694d27",
+     -136
+    ],
+    [
+     "0x694d41",
+     -128
+    ],
+    [
+     "0x694d57",
+     -128
+    ],
+    [
+     "0x694d78",
+     -132
+    ],
+    [
+     "0x694da1",
+     -132
+    ],
+    [
+     "0x694db8",
+     -132
+    ],
+    [
+     "0x694dcc",
+     -128
+    ],
+    [
+     "0x694ec2",
+     -124
+    ],
+    [
+     "0x694ddc",
+     -136
+    ],
+    [
+     "0x694e51",
+     -128
+    ],
+    [
+     "0x694e24",
+     -140
+    ],
+    [
+     "0x694e38",
+     -128
+    ],
+    [
+     "0x694e9b",
+     -124
+    ]
+   ],
+   "above_floor": [],
+   "unknown": [],
+   "conflict": [],
+   "ebp_changed": [],
+   "indirect": [
+    "0x694ddc"
+   ]
+  },
+  {
+   "owner": "0x6950eb",
+   "open": "0x6950f2",
+   "close": "0x695141",
+   "locals": 20,
+   "close_reachable_in_structure": true,
+   "close_reachable_in_w5": true,
+   "reachable_stops": [
+    [
+     "0x695109",
+     "CALL",
+     "not-near-direct-call"
+    ]
+   ],
+   "calls_that_cannot_return": [],
+   "owner_may_return": true,
+   "entry_reachable": false,
+   "body_sites": 14,
+   "unreached_body_sites": [],
+   "incoming": [
+    [
+     "0x6951a6",
+     "call",
+     false
+    ],
+    [
+     "0x69528f",
+     "call",
+     false
+    ],
+    [
+     "0x695335",
+     "call",
+     false
+    ]
+   ],
+   "post_open_depth": -56,
+   "calls": [
+    [
+     "0x6950f2",
+     -8
+    ],
+    [
+     "0x695141",
+     -56
+    ],
+    [
+     "0x695109",
+     -56
+    ]
+   ],
+   "above_floor": [],
+   "unknown": [],
+   "conflict": [],
+   "ebp_changed": [],
+   "indirect": [
+    "0x695109"
+   ]
+  },
+  {
+   "owner": "0x695149",
+   "open": "0x695150",
+   "close": "0x69518c",
+   "locals": 12,
+   "close_reachable_in_structure": true,
+   "close_reachable_in_w5": true,
+   "reachable_stops": [
+    [
+     "0x695174",
+     "CALL",
+     "not-near-direct-call"
+    ]
+   ],
+   "calls_that_cannot_return": [],
+   "owner_may_return": true,
+   "entry_reachable": false,
+   "body_sites": 20,
+   "unreached_body_sites": [],
+   "incoming": [
+    [
+     "0x44d16f",
+     "call",
+     false
+    ],
+    [
+     "0x44db58",
+     "call",
+     false
+    ],
+    [
+     "0x44de5b",
+     "call",
+     false
+    ],
+    [
+     "0x44fc20",
+     "stop",
+     false
+    ],
+    [
+     "0x48da2d",
+     "call",
+     false
+    ],
+    [
+     "0x48fc18",
+     "stop",
+     false
+    ]
+   ],
+   "post_open_depth": -48,
+   "calls": [
+    [
+     "0x695150",
+     -8
+    ],
+    [
+     "0x695187",
+     -48
+    ],
+    [
+     "0x695174",
+     -48
+    ],
+    [
+     "0x69518c",
+     -48
+    ]
+   ],
+   "above_floor": [],
+   "unknown": [],
+   "conflict": [],
+   "ebp_changed": [],
+   "indirect": [
+    "0x695174"
+   ]
+  },
+  {
+   "owner": "0x695230",
+   "open": "0x695237",
+   "close": "0x695275",
+   "locals": 16,
+   "close_reachable_in_structure": true,
+   "close_reachable_in_w5": true,
+   "reachable_stops": [
+    [
+     "0x695254",
+     "CALL",
+     "not-near-direct-call"
+    ]
+   ],
+   "calls_that_cannot_return": [],
+   "owner_may_return": true,
+   "entry_reachable": false,
+   "body_sites": 22,
+   "unreached_body_sites": [],
+   "incoming": [
+    [
+     "0x44c893",
+     "call",
+     false
+    ],
+    [
+     "0x48d95b",
+     "call",
+     false
+    ],
+    [
+     "0x499a5d",
+     "call",
+     false
+    ],
+    [
+     "0x4a696c",
+     "call",
+     false
+    ],
+    [
+     "0x4e4d4b",
+     "call",
+     false
+    ],
+    [
+     "0x4edc44",
+     "call",
+     false
+    ]
+   ],
+   "post_open_depth": -52,
+   "calls": [
+    [
+     "0x695237",
+     -8
+    ],
+    [
+     "0x695270",
+     -52
+    ],
+    [
+     "0x695254",
+     -52
+    ],
+    [
+     "0x695275",
+     -52
+    ]
+   ],
+   "above_floor": [],
+   "unknown": [],
+   "conflict": [],
+   "ebp_changed": [],
+   "indirect": [
+    "0x695254"
+   ]
+  },
+  {
+   "owner": "0x6952d2",
+   "open": "0x6952d9",
+   "close": "0x69531b",
+   "locals": 16,
+   "close_reachable_in_structure": true,
+   "close_reachable_in_w5": true,
+   "reachable_stops": [
+    [
+     "0x6952f7",
+     "CALL",
+     "not-near-direct-call"
+    ]
+   ],
+   "calls_that_cannot_return": [],
+   "owner_may_return": true,
+   "entry_reachable": false,
+   "body_sites": 23,
+   "unreached_body_sites": [],
+   "incoming": [
+    [
+     "0x51987f",
+     "call",
+     false
+    ],
+    [
+     "0x51b416",
+     "call",
+     false
+    ]
+   ],
+   "post_open_depth": -52,
+   "calls": [
+    [
+     "0x6952d9",
+     -8
+    ],
+    [
+     "0x695316",
+     -52
+    ],
+    [
+     "0x6952f7",
+     -56
+    ],
+    [
+     "0x69531b",
+     -52
+    ]
+   ],
+   "above_floor": [],
+   "unknown": [],
+   "conflict": [],
+   "ebp_changed": [],
+   "indirect": [
+    "0x6952f7"
+   ]
+  },
+  {
+   "owner": "0x6956c2",
+   "open": "0x6956c9",
+   "close": "0x695728",
+   "locals": 8,
+   "close_reachable_in_structure": true,
+   "close_reachable_in_w5": true,
+   "reachable_stops": [],
+   "calls_that_cannot_return": [],
+   "owner_may_return": true,
+   "entry_reachable": true,
+   "body_sites": 29,
+   "unreached_body_sites": [],
+   "incoming": [
+    [
+     "0x694dcc",
+     "call",
+     true
+    ]
+   ],
+   "post_open_depth": -44,
+   "calls": [
+    [
+     "0x6956c9",
+     -8
+    ],
+    [
+     "0x6956d8",
+     -48
+    ],
+    [
+     "0x695728",
+     -44
+    ],
+    [
+     "0x6956e9",
+     -52
+    ]
+   ],
+   "above_floor": [],
+   "unknown": [],
+   "conflict": [],
+   "ebp_changed": [],
+   "indirect": []
+  },
+  {
+   "owner": "0x6957fa",
+   "open": "0x695801",
+   "close": "0x695844",
+   "locals": 12,
+   "close_reachable_in_structure": true,
+   "close_reachable_in_w5": true,
+   "reachable_stops": [],
+   "calls_that_cannot_return": [],
+   "owner_may_return": true,
+   "entry_reachable": false,
+   "body_sites": 11,
+   "unreached_body_sites": [],
+   "incoming": [
+    [
+     "0x695897",
+     "call",
+     false
+    ]
+   ],
+   "post_open_depth": -48,
+   "calls": [
+    [
+     "0x695801",
+     -8
+    ],
+    [
+     "0x695844",
+     -48
+    ]
+   ],
+   "above_floor": [],
+   "unknown": [],
+   "conflict": [],
+   "ebp_changed": [],
+   "indirect": []
+  }
+ ],
+ "relocation_screen": [
+  [
+   "0x6952a0",
+   "0x6952bb",
+   "XCHG-ESP",
+   "stop",
+   "94"
+  ],
+  [
+   "0x69557c",
+   "0x6955c0",
+   "MOV",
+   "native",
+   "64a300000000"
+  ],
+  [
+   "0x6955c1",
+   "0x6955d4",
+   "PUSH",
+   "native",
+   "51"
+  ]
+ ]
+}

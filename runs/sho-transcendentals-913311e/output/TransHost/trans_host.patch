@@ -1,0 +1,191 @@
+--- a/tools/lift/fp_status.hpp
++++ b/tools/lift/fp_status.hpp
+@@ -132,6 +132,25 @@
+         staged_known_ = 0x0200u;
+         return Status::ok;
+     }
++    // Completed FSIN/FCOS/FPTAN: apply the usual PE/C1 gate, then clear C2.
++    [[nodiscard]] constexpr Status admit_trig_result(bool inexact, bool incremented) noexcept {
++        if (!inexact && incremented) return qualify(false);
++        const auto s = inexact ? admit_inexact(incremented) : admit_exact_result();
++        if (s != Status::ok) return s;
++        staged_ = static_cast<u16>(staged_ & ~0x0400u);
++        staged_known_ |= 0x0400u;
++        return Status::ok;
++    }
++    // Out of range: no arithmetic result, hence no PE/C1 report. Only C2
++    // is known; the previous values of the other bits are backing storage.
++    [[nodiscard]] constexpr Status admit_trig_incomplete() noexcept {
++        if (phase_ != Phase::open) return bad_phase;
++        if (result_reported_) return qualify(false);
++        result_reported_ = true;
++        staged_ |= 0x0400u;
++        staged_known_ = 0x0400u;
++        return Status::ok;
++    }
+     // Result of a comparison that reports in C3/C2/C0 and clears C1. Operand
+     // exceptions are the caller's to admit first; none is inferred from unordered.
+     [[nodiscard]] constexpr Status admit_comparison(Comparison result) noexcept {
+--- a/tools/lift/whole/x87_unit.hpp
++++ b/tools/lift/whole/x87_unit.hpp
+@@ -1,12 +1,16 @@
+ #pragma once
+ 
+ #include "fp64_codec.hpp"
++#include "fp_angle.hpp"
+ #include "fp_arith.hpp"
+ #include "fp_integer_store.hpp"
++#include "fp_log.hpp"
+ #include "fp_round_integral.hpp"
++#include "fp_scale.hpp"
+ #include "fp_sqrt.hpp"
+ #include "fp_stack.hpp"
+ #include "fp_status.hpp"
++#include "fp_trig.hpp"
+ #include "guest_memory.hpp"
+ 
+ #include <array>
+@@ -183,6 +187,32 @@
+                 return pcode::fp_round_integral(x, fp.rounding(), out, inexact, up);
+             });
+         }
++        // Virtual mathematical binary80 profile, independent of arithmetic PC.
++        [[nodiscard]] Status f2xm1(Insn insn, u16 fip, u16 calc) noexcept {
++            return unary_st0(insn, fip, calc, [](const Ledger& fp, const pcode::F80& x,
++                                                 pcode::F80& out, bool& inexact, bool& up) {
++                if (fp.rounding() != Ledger::Rounding::nearest_even) return Ledger::unsupported;
++                return pcode::fp_f2xm1_rne(x, out, inexact, up);
++            });
++        }
++        [[nodiscard]] Status fscale(Insn insn, u16 fip, u16 calc) noexcept {
++            return pair_st01(insn, fip, calc, PairOp::scale);
++        }
++        [[nodiscard]] Status fyl2x(Insn insn, u16 fip, u16 calc) noexcept {
++            return pair_st01(insn, fip, calc, PairOp::y_log2_x);
++        }
++        [[nodiscard]] Status fpatan(Insn insn, u16 fip, u16 calc) noexcept {
++            return pair_st01(insn, fip, calc, PairOp::atan2);
++        }
++        [[nodiscard]] Status fsin(Insn insn, u16 fip, u16 calc) noexcept {
++            return trig_st0(insn, fip, calc, pcode::TrigOp::sine);
++        }
++        [[nodiscard]] Status fcos(Insn insn, u16 fip, u16 calc) noexcept {
++            return trig_st0(insn, fip, calc, pcode::TrigOp::cosine);
++        }
++        [[nodiscard]] Status fptan(Insn insn, u16 fip, u16 calc) noexcept {
++            return trig_st0(insn, fip, calc, pcode::TrigOp::tangent);
++        }
+         [[nodiscard]] Status fldz(Insn insn, u16 fip, u16 cvt) noexcept {
+             return literal(insn, fip, cvt, pcode::F32{0});
+         }
+@@ -276,25 +306,79 @@
+         [[nodiscard]] u8 top() const noexcept { return (unit_.fp_.status() >> 11) & 7u; }
+         [[nodiscard]] static u8 bit(u8 slot) noexcept { return static_cast<u8>(1u << slot); }
+ 
+-        // Both admitted unary graphs have COPY FIP at 0 and an in-place
+-        // calculation on ST(0) at 1. Neither changes TOP or any tag.
++        // Register graphs with COPY FIP at 0 and first numerical operation at 1.
++        [[nodiscard]] Status begin_st0(Insn insn, u16 fip, u16 calc, Ledger& next, u8& t) noexcept {
++            if (insn.length != 2 || fip != 0 || calc != 1)
++                return refuse(insn.at(Site::whole_instruction), pcode::FpStack::unsupported_shape);
++            return begin(insn, next, false, t);
++        }
+         template<class Numeric>
+         [[nodiscard]] Status unary_st0(Insn insn, u16 fip, u16 calc, Numeric numeric) noexcept {
+-            const Site where = insn.at(Site::whole_instruction);
+-            if (insn.length != 2 || fip != 0 || calc != 1)
+-                return refuse(where, pcode::FpStack::unsupported_shape);
+             Ledger next = unit_.fp_;
+             u8 t;
+-            if (auto s = begin(insn, next, false, t); s != Status::ok) return s;
++            if (auto s = begin_st0(insn, fip, calc, next, t); s != Status::ok) return s;
+             pcode::F80 result{};
+             bool inexact, up;
+             if (auto s = numeric(next, unit_.physical_[t], result, inexact, up); s != Status::ok)
+                 return refuse(insn.at(calc), s);
+-            const auto admit = inexact ? next.admit_inexact(up) : next.admit_exact_result();
+-            if (admit != Status::ok) return refuse(insn.at(calc), admit);
+-            if (auto s = next.commit(); s != Status::ok) return refuse(where, s);
++            return arithmetic_result(insn, fip, calc, next, t, false, result, inexact, up);
++        }
++        enum class PairOp { scale, y_log2_x, atan2 };
++        [[nodiscard]] Status pair_st01(Insn insn, u16 fip, u16 calc, PairOp op) noexcept {
++            Ledger next = unit_.fp_;
++            u8 t;
++            if (auto s = begin_st0(insn, fip, calc, next, t); s != Status::ok) return s;
++            const auto r = static_cast<u8>((t + 1u) & 7u);
++            if (!(unit_.occupied_ & bit(r)))
++                return refuse(insn.at(Site::whole_instruction), pcode::FpStack::stack_underflow);
++            // FSCALE truncates the power independent of RC and is exact on admission.
++            const bool scale = op == PairOp::scale;
++            if (!scale && next.rounding() != Ledger::Rounding::nearest_even)
++                return refuse(insn.at(calc), Ledger::unsupported);
++            const auto& x = unit_.physical_[t];
++            const auto& y = unit_.physical_[r];
++            pcode::F80 result{};
++            bool inexact = false, up = false;
++            const auto numeric = scale ? pcode::fp_scale(x, y, result) :
++                op == PairOp::atan2 ? pcode::fp_atan2_rne(y, x, result, inexact, up) :
++                                     pcode::fp_y_log2_x_rne(y, x, result, inexact, up);
++            if (numeric != Status::ok) return refuse(insn.at(calc), numeric);
++            return arithmetic_result(insn, fip, calc, next, scale ? t : r, !scale, result, inexact, up);
++        }
++        [[nodiscard]] Status trig_st0(Insn insn, u16 fip, u16 calc, pcode::TrigOp op) noexcept {
++            const Site where = insn.at(Site::whole_instruction);
++            Ledger next = unit_.fp_;
++            u8 t;
++            if (auto s = begin_st0(insn, fip, calc, next, t); s != Status::ok) return s;
++            const bool push = op == pcode::TrigOp::tangent;
++            const auto after = push ? static_cast<u8>((t + 7u) & 7u) : t;
++            // Require room even on range failure: do not resolve competing stack faults.
++            if (push && (unit_.occupied_ & bit(after))) return refuse(where, pcode::FpStack::stack_overflow);
++            if (next.rounding() != Ledger::Rounding::nearest_even)
++                return refuse(insn.at(calc), Ledger::unsupported);
++            const auto& x = unit_.physical_[t];
++            const auto v = pcode::fp_arith_detail::unpack(x);
++            if (v.accepted() && v.exp >= pcode::fp_arith_detail::bias + 63) {
++                // |x| >= 2^63: retire without a numerical result or FPTAN push.
++                if (auto s = next.admit_trig_incomplete(); s != Status::ok) return refuse(insn.at(calc), s);
++                if (auto s = next.commit(); s != Status::ok) return refuse(where, s);
++                publish(next, insn.at(fip), unit_.occupied_);
++                return Status::ok;
++            }
++            pcode::F80 result{};
++            bool inexact, up;
++            const auto numeric = pcode::fp_trig_rne(op, x, result, inexact, up);
++            if (numeric != Status::ok) return refuse(insn.at(calc), numeric);
++            if (auto s = next.admit_trig_result(inexact, up); s != Status::ok) return refuse(insn.at(calc), s);
++            if (auto s = next.commit_with_top(t, after); s != Status::ok) return refuse(where, s);
+             unit_.physical_[t] = result;
+-            publish(next, insn.at(fip), unit_.occupied_);
++            auto tags = unit_.occupied_;
++            if (push) {
++                using namespace pcode::fp_arith_detail;
++                pack({unit, bias, false}, unit_.physical_[after]);
++                tags |= bit(after);
++            }
++            publish(next, insn.at(fip), tags);
+             return Status::ok;
+         }
+         [[nodiscard]] static bool binary_form(u16 fip, u16 calc, pcode::FpOp op, bool reverse) noexcept {
+@@ -312,6 +396,11 @@
+             const auto numeric = pcode::fp_calculate_rne(op, next.precision_bits(),
+                 reverse ? src : lane, reverse ? lane : src, result, inexact, incremented);
+             if (numeric != Status::ok) return refuse(insn.at(calc), numeric);
++            return arithmetic_result(insn, fip, calc, next, dst, pop, result, inexact, incremented);
++        }
++        [[nodiscard]] Status arithmetic_result(Insn insn, u16 fip, u16 calc, Ledger& next, u8 dst,
++                                               bool pop, const pcode::F80& result, bool inexact,
++                                               bool incremented) noexcept {
+             const auto admit = inexact ? next.admit_inexact(incremented) : next.admit_exact_result();
+             if (admit != Status::ok) return refuse(insn.at(calc), admit);
+             const u8 t = top();
+@@ -320,7 +409,7 @@
+ 
+             // A pop clears only the old top tag; its payload stays in place.
+             const auto tags = pop ? static_cast<u8>(unit_.occupied_ & ~bit(t)) : unit_.occupied_;
+-            lane = result;
++            unit_.physical_[dst] = result;
+             publish(next, insn.at(fip), tags);
+             return Status::ok;
+         }

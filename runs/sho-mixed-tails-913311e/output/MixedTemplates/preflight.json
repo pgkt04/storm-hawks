@@ -1,0 +1,183 @@
+{
+  "blocks": [
+    [
+      "0x64ec30",
+      "0x64ecf2",
+      37,
+      223,
+      63,
+      3
+    ],
+    [
+      "0x68a9b0",
+      "0x68aa00",
+      291,
+      354,
+      22,
+      3
+    ],
+    [
+      "0x68d750",
+      "0x68d842",
+      362,
+      650,
+      97,
+      15
+    ],
+    [
+      "0x6e0680",
+      "0x6e07e1",
+      774,
+      1200,
+      143,
+      5
+    ],
+    [
+      "0x6ead90",
+      "0x6eafe8",
+      1208,
+      1892,
+      229,
+      4
+    ],
+    [
+      "0x71e4f0",
+      "0x71e546",
+      1937,
+      2063,
+      43,
+      0
+    ],
+    [
+      "0x720f60",
+      "0x721037",
+      2142,
+      2412,
+      91,
+      10
+    ],
+    [
+      "0x721040",
+      "0x72117c",
+      2420,
+      2768,
+      117,
+      15
+    ]
+  ],
+  "case_sha256": "9ee08a92cbfcb1ad91583758ed4f58ab4126f1afa15a8d80f7b9b73fee2d421e",
+  "cut_donors": 9,
+  "entries": 8,
+  "files": {
+    "locations.tsv": "419ba0048e4d820973e86fbd0c0e05cce4a6d55bc13c6e0d194983a7db1b90eb",
+    "provenance.tsv": "cc5d78c6d6ecfc9bcc0c68d13d66e17b3121899cb303df6c50ae73b9eebfbecd",
+    "review.cpp": "6dff0a00ab08330530465851603b578343fbfa9c7440f1e27e1e9840278634fa",
+    "sites.tsv": "423c85623d35e254f31092ce930f719eb5378bb66c6892a50dab897c031673fd",
+    "tables.tsv": "8ce3c653fdd2f7864b611895e8d5aec24b3f5915b1a70b69b113cb25e7a70965"
+  },
+  "isolation": {
+    "prior_manifests": {
+      "sho-detached-methods-913311e": "011be44195516df659936d14cf998c8802f325ac6aedc153c9b761be17793c8c",
+      "sho-motion-helpers-913311e": "961cedf3b3bacfcf9f1927f2c8c67929d13d66a83665eb8789f535c17d380d8e"
+    },
+    "registered_overlaps": [
+      [
+        "0x6e078e",
+        "0x6e07d9"
+      ],
+      [
+        "0x6eadf1",
+        "0x6eae07"
+      ],
+      [
+        "0x6eaeb5",
+        "0x6eaec1"
+      ],
+      [
+        "0x6eaf97",
+        "0x6eafdc"
+      ],
+      [
+        "0x721102",
+        "0x72117c"
+      ]
+    ],
+    "unchanged": {
+      "program.cpp": "1236c6f7637b8cd6aa40e55516b9cb9ed573d1d26bf9d7dae9718ed2eadc1091",
+      "services.tsv": "f4dfeb6ffa535d71024da6c038ec755d3c882444d2ae3b65745a63efb72492b9",
+      "sources.cmake": "7e909204b7d178551c08eddac816711cb1092423320815e88969a6ed7bff992a",
+      "switches.tsv": "f1f6d020467566f24c6891fee0a1233b23cdc22ac243a2029c091ce1a9ba6390"
+    },
+    "unissued_overlap_cases": {
+      "sho-detached-methods-913311e": 135,
+      "sho-motion-helpers-913311e": 0
+    },
+    "w42_catalog_files": 106,
+    "w42_native_sources": 93,
+    "w42_overlap_cases": 134,
+    "w45_catalog": "ce5f5b0ce3ccc0e6afb40fa2515c1b25dec194f6c65b27e3144f2a42da5dcc01"
+  },
+  "kernel_donors": 243,
+  "kernels": 185,
+  "kinds": {
+    "branch": 120,
+    "native": 598,
+    "ret": 32,
+    "stop": 55
+  },
+  "linked": false,
+  "manifest_sha256": "a75b758b0d3fcb320c19dfac468cd48a710b9923c50fc4694797b427d38b5ae1",
+  "owners": "bf2fcabcbaf852dea279db0ddd1d25f03f2dd2ebfc1c7792e10b220d65610142",
+  "physical_lines": 4938,
+  "predecessor_index": "33c9b150f3cf0bb2c68cb4b6af9a40d6635750dea912327788038e51d9adcd23",
+  "roster": "35f5d38a17d81b3eca6389e2974911fea9246d67bd8cde3e2b3961a460436f04",
+  "rows": 805,
+  "runtime_authority": false,
+  "schema": 1,
+  "scope": "detached-mixed-only",
+  "stops": {
+    "call-unowned-resume": 38,
+    "call-unresolved-entry": 2,
+    "import:MSVCR80.dll!sprintf": 1,
+    "indirect-or-local-branch": 4,
+    "not-near-direct-call": 10
+  },
+  "synthetic_rejections": [
+    "width",
+    "unexplained-raw-byte",
+    "opcode-byte",
+    "form",
+    "alias-merge",
+    "alias-split",
+    "storage-class",
+    "register-offset",
+    "operand-order",
+    "wrong-donor-coordinate",
+    "different-modrm",
+    "changed-width-register-remap",
+    "changed-resume",
+    "changed-direct-encoding",
+    "owned-block",
+    "authority-injection",
+    "active-transfer",
+    "removed-stop-tape",
+    "duplicate-case",
+    "moved-case-line",
+    "altered-literal",
+    "CRLF",
+    "cross-orphan-target",
+    "missing-conditional-next"
+  ],
+  "trials": [
+    "91634d9bc56176f075aa144647e80cca162e040d4ce44cc3210d34a16bf1ff3a",
+    "035f0f215419f8ab07ab880243dc8469c18f57a951299d5da6dc690c93fa8dc3",
+    "ccd0f475cfd6a4e59e7eae14f0bc07a61021cf241fd2000425e78395f7a812c4",
+    "bbcb7d8612aecc26f1c057ba2bbd34fc1aa1178d9294c6d03ea83ed3dad10500"
+  ],
+  "witness_classes": {
+    "exact": 577,
+    "literal": 139,
+    "register": 1,
+    "register-new": 1
+  }
+}

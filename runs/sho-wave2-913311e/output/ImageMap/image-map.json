@@ -1,0 +1,1058 @@
+{
+  "bytes_per_segment_kind": {
+    "header_prefix": 712,
+    "header_slack": 3384,
+    "raw_overhang_ambiguous": 7974,
+    "section_file": 6639834,
+    "section_zero_fill": 133924,
+    "virtual_alignment_slack": 1244
+  },
+  "conventions": {
+    "endpoints": "all interval pairs [start,end), integer byte offsets",
+    "hash_domain": "SHA-256 over exactly stated file bytes; no substituted zero-fill, relocated, imported, or loader-authored state",
+    "header_slack": "known header stream bytes after section table; retain but do not interpret",
+    "origin": "preferred VA = ImageBase + RVA; file offset is not an RVA; PE32 little-endian",
+    "raw_overhang_ambiguous": "known raw bytes beyond VirtualSize; RVA gives aligned candidate location only, not logical/initialized/mappable bytes",
+    "section_zero_fill": "logical zero-origin bytes at preferred base; no backing file offset (not a runtime value)",
+    "translation": "only header_prefix/section_file: FO = file.start + RVA - rva.start for a wholly contained access",
+    "virtual_alignment_slack": "aligned virtual envelope outside logical extent without file association; refuse reads"
+  },
+  "directories": {
+    "architecture": null,
+    "base_relocation": null,
+    "bound_import": null,
+    "certificate_file_offset": null,
+    "clr": null,
+    "debug": null,
+    "delay_import": null,
+    "exception": null,
+    "export": null,
+    "global_pointer": null,
+    "iat": {
+      "file": [
+        4866048,
+        4868680
+      ],
+      "file_sha256": "32e5cebb8520f7369f52ddebbc019a5256112d29ffac6218c46dd3e4826c8170",
+      "rva": [
+        4866048,
+        4868680
+      ]
+    },
+    "import": {
+      "file": [
+        6319368,
+        6319688
+      ],
+      "file_sha256": "3f10206032a812e0ddf078e42233dd97e9024d645d867ff3ee2096f60ec33ca2",
+      "rva": [
+        6319368,
+        6319688
+      ]
+    },
+    "load_config": {
+      "file": [
+        5844512,
+        5844576
+      ],
+      "file_sha256": "fbfdb7d96b413bf9be24cc2f1d80db4d979ab904f0b8d3e56d57d462537ac9f8",
+      "rva": [
+        5844512,
+        5844576
+      ]
+    },
+    "reserved": null,
+    "resource": {
+      "file": [
+        6639616,
+        6650744
+      ],
+      "file_sha256": "f96419c7ce6f22b2d40f8debc5d1b119c1a4a47ee4cfba4803e069ec941e2193",
+      "rva": [
+        6774784,
+        6785912
+      ]
+    },
+    "tls": {
+      "file": [
+        5844584,
+        5844608
+      ],
+      "file_sha256": "c982dbc7b0cd6c854ea974cb37d4241ff7ea5dce230a9691eb78cf2689196041",
+      "rva": [
+        5844584,
+        5844608
+      ]
+    }
+  },
+  "imports": {
+    "by_name": 602,
+    "by_ordinal": 41,
+    "descriptor_null_rva": 6319668,
+    "descriptors": [
+      {
+        "by_name": 3,
+        "by_ordinal": 0,
+        "descriptor_rva": 6319368,
+        "dll": "WINMM.dll",
+        "forwarder_chain": 0,
+        "iat_including_null": {
+          "file": [
+            4868312,
+            4868328
+          ],
+          "file_sha256": "08f78d52944e61e374f9247b8ed3afbfab37907f8a6b74b548bf5b26394d25e2",
+          "rva": [
+            4868312,
+            4868328
+          ]
+        },
+        "ilt_including_null": {
+          "file": [
+            6321952,
+            6321968
+          ],
+          "file_sha256": "08f78d52944e61e374f9247b8ed3afbfab37907f8a6b74b548bf5b26394d25e2",
+          "rva": [
+            6321952,
+            6321968
+          ]
+        },
+        "slot_count": 3,
+        "timestamp": 0
+      },
+      {
+        "by_name": 36,
+        "by_ordinal": 0,
+        "descriptor_rva": 6319388,
+        "dll": "USER32.dll",
+        "forwarder_chain": 0,
+        "iat_including_null": {
+          "file": [
+            4868164,
+            4868312
+          ],
+          "file_sha256": "cee7ecdca7f0239894cf366b255d2f19cce0a7aec3894c203ce628045c39160c",
+          "rva": [
+            4868164,
+            4868312
+          ]
+        },
+        "ilt_including_null": {
+          "file": [
+            6321804,
+            6321952
+          ],
+          "file_sha256": "cee7ecdca7f0239894cf366b255d2f19cce0a7aec3894c203ce628045c39160c",
+          "rva": [
+            6321804,
+            6321952
+          ]
+        },
+        "slot_count": 36,
+        "timestamp": 0
+      },
+      {
+        "by_name": 161,
+        "by_ordinal": 0,
+        "descriptor_rva": 6319408,
+        "dll": "MSVCP80.dll",
+        "forwarder_chain": 0,
+        "iat_including_null": {
+          "file": [
+            4866620,
+            4867268
+          ],
+          "file_sha256": "1d1d16bf50ea66e781843c2e161742d169850ddf7c3f510ceb5d952edd724b2f",
+          "rva": [
+            4866620,
+            4867268
+          ]
+        },
+        "ilt_including_null": {
+          "file": [
+            6320260,
+            6320908
+          ],
+          "file_sha256": "1d1d16bf50ea66e781843c2e161742d169850ddf7c3f510ceb5d952edd724b2f",
+          "rva": [
+            6320260,
+            6320908
+          ]
+        },
+        "slot_count": 161,
+        "timestamp": 0
+      },
+      {
+        "by_name": 217,
+        "by_ordinal": 0,
+        "descriptor_rva": 6319428,
+        "dll": "MSVCR80.dll",
+        "forwarder_chain": 0,
+        "iat_including_null": {
+          "file": [
+            4867268,
+            4868140
+          ],
+          "file_sha256": "b1b0006068679a171586630606721b10b158f48fe1c3f77cdd2d9ee0887b8343",
+          "rva": [
+            4867268,
+            4868140
+          ]
+        },
+        "ilt_including_null": {
+          "file": [
+            6320908,
+            6321780
+          ],
+          "file_sha256": "b1b0006068679a171586630606721b10b158f48fe1c3f77cdd2d9ee0887b8343",
+          "rva": [
+            6320908,
+            6321780
+          ]
+        },
+        "slot_count": 217,
+        "timestamp": 0
+      },
+      {
+        "by_name": 0,
+        "by_ordinal": 24,
+        "descriptor_rva": 6319448,
+        "dll": "WS2_32.dll",
+        "forwarder_chain": 0,
+        "iat_including_null": {
+          "file": [
+            4868328,
+            4868428
+          ],
+          "file_sha256": "2bef7c4c16dbfd7d13e04ddb7df42fa7f7f48dea5b417d9c250c880498975f29",
+          "rva": [
+            4868328,
+            4868428
+          ]
+        },
+        "ilt_including_null": {
+          "file": [
+            6321968,
+            6322068
+          ],
+          "file_sha256": "2bef7c4c16dbfd7d13e04ddb7df42fa7f7f48dea5b417d9c250c880498975f29",
+          "rva": [
+            6321968,
+            6322068
+          ]
+        },
+        "slot_count": 24,
+        "timestamp": 0
+      },
+      {
+        "by_name": 1,
+        "by_ordinal": 0,
+        "descriptor_rva": 6319468,
+        "dll": "ole32.dll",
+        "forwarder_chain": 0,
+        "iat_including_null": {
+          "file": [
+            4868672,
+            4868680
+          ],
+          "file_sha256": "2123acbda77cd15b8614c37082e126e1888229effaa9346c5e76719e1978d275",
+          "rva": [
+            4868672,
+            4868680
+          ]
+        },
+        "ilt_including_null": {
+          "file": [
+            6322312,
+            6322320
+          ],
+          "file_sha256": "2123acbda77cd15b8614c37082e126e1888229effaa9346c5e76719e1978d275",
+          "rva": [
+            6322312,
+            6322320
+          ]
+        },
+        "slot_count": 1,
+        "timestamp": 0
+      },
+      {
+        "by_name": 1,
+        "by_ordinal": 0,
+        "descriptor_rva": 6319488,
+        "dll": "DINPUT8.dll",
+        "forwarder_chain": 0,
+        "iat_including_null": {
+          "file": [
+            4866116,
+            4866124
+          ],
+          "file_sha256": "009e3e877d10433f8f5325926221b4e5ece4b5a19358d78d1cab4eb7d8f0df7b",
+          "rva": [
+            4866116,
+            4866124
+          ]
+        },
+        "ilt_including_null": {
+          "file": [
+            6319756,
+            6319764
+          ],
+          "file_sha256": "009e3e877d10433f8f5325926221b4e5ece4b5a19358d78d1cab4eb7d8f0df7b",
+          "rva": [
+            6319756,
+            6319764
+          ]
+        },
+        "slot_count": 1,
+        "timestamp": 0
+      },
+      {
+        "by_name": 39,
+        "by_ordinal": 0,
+        "descriptor_rva": 6319508,
+        "dll": "d3dx9_36.dll",
+        "forwarder_chain": 0,
+        "iat_including_null": {
+          "file": [
+            4868436,
+            4868596
+          ],
+          "file_sha256": "74df91f18788fbcde0ff89d1a0936322e5f290e94d8614ef7b79a2cf8e300619",
+          "rva": [
+            4868436,
+            4868596
+          ]
+        },
+        "ilt_including_null": {
+          "file": [
+            6322076,
+            6322236
+          ],
+          "file_sha256": "74df91f18788fbcde0ff89d1a0936322e5f290e94d8614ef7b79a2cf8e300619",
+          "rva": [
+            6322076,
+            6322236
+          ]
+        },
+        "slot_count": 39,
+        "timestamp": 0
+      },
+      {
+        "by_name": 1,
+        "by_ordinal": 0,
+        "descriptor_rva": 6319528,
+        "dll": "d3d9.dll",
+        "forwarder_chain": 0,
+        "iat_including_null": {
+          "file": [
+            4868428,
+            4868436
+          ],
+          "file_sha256": "4d6641ced1d5b64efaca8dfc3abac62e876f031eaaa51f2e59d0f65ad5274089",
+          "rva": [
+            4868428,
+            4868436
+          ]
+        },
+        "ilt_including_null": {
+          "file": [
+            6322068,
+            6322076
+          ],
+          "file_sha256": "4d6641ced1d5b64efaca8dfc3abac62e876f031eaaa51f2e59d0f65ad5274089",
+          "rva": [
+            6322068,
+            6322076
+          ]
+        },
+        "slot_count": 1,
+        "timestamp": 0
+      },
+      {
+        "by_name": 2,
+        "by_ordinal": 0,
+        "descriptor_rva": 6319548,
+        "dll": "SHLWAPI.dll",
+        "forwarder_chain": 0,
+        "iat_including_null": {
+          "file": [
+            4868152,
+            4868164
+          ],
+          "file_sha256": "a8b5ba7b1eafd13ed3d0e9ee7f569fbdb8860267347ff10c3f0d54fb9839022f",
+          "rva": [
+            4868152,
+            4868164
+          ]
+        },
+        "ilt_including_null": {
+          "file": [
+            6321792,
+            6321804
+          ],
+          "file_sha256": "a8b5ba7b1eafd13ed3d0e9ee7f569fbdb8860267347ff10c3f0d54fb9839022f",
+          "rva": [
+            6321792,
+            6321804
+          ]
+        },
+        "slot_count": 2,
+        "timestamp": 0
+      },
+      {
+        "by_name": 0,
+        "by_ordinal": 17,
+        "descriptor_rva": 6319568,
+        "dll": "LIBEAY32.dll",
+        "forwarder_chain": 0,
+        "iat_including_null": {
+          "file": [
+            4866548,
+            4866620
+          ],
+          "file_sha256": "60be5c856068fb23e1358dc101a29a1acf593eeb7f99070aa6b77a26a4dd7918",
+          "rva": [
+            4866548,
+            4866620
+          ]
+        },
+        "ilt_including_null": {
+          "file": [
+            6320188,
+            6320260
+          ],
+          "file_sha256": "60be5c856068fb23e1358dc101a29a1acf593eeb7f99070aa6b77a26a4dd7918",
+          "rva": [
+            6320188,
+            6320260
+          ]
+        },
+        "slot_count": 17,
+        "timestamp": 0
+      },
+      {
+        "by_name": 105,
+        "by_ordinal": 0,
+        "descriptor_rva": 6319588,
+        "dll": "KERNEL32.dll",
+        "forwarder_chain": 0,
+        "iat_including_null": {
+          "file": [
+            4866124,
+            4866548
+          ],
+          "file_sha256": "4174ce949deca94ff7683a79adfee39902dc480b85715b158336bcd02d38e009",
+          "rva": [
+            4866124,
+            4866548
+          ]
+        },
+        "ilt_including_null": {
+          "file": [
+            6319764,
+            6320188
+          ],
+          "file_sha256": "4174ce949deca94ff7683a79adfee39902dc480b85715b158336bcd02d38e009",
+          "rva": [
+            6319764,
+            6320188
+          ]
+        },
+        "slot_count": 105,
+        "timestamp": 0
+      },
+      {
+        "by_name": 18,
+        "by_ordinal": 0,
+        "descriptor_rva": 6319608,
+        "dll": "fmod_event.dll",
+        "forwarder_chain": 0,
+        "iat_including_null": {
+          "file": [
+            4868596,
+            4868672
+          ],
+          "file_sha256": "654340aeb7128f03232d9ebb5b69d54a7fafe8a24b9a7e39866c10bcd638b963",
+          "rva": [
+            4868596,
+            4868672
+          ]
+        },
+        "ilt_including_null": {
+          "file": [
+            6322236,
+            6322312
+          ],
+          "file_sha256": "654340aeb7128f03232d9ebb5b69d54a7fafe8a24b9a7e39866c10bcd638b963",
+          "rva": [
+            6322236,
+            6322312
+          ]
+        },
+        "slot_count": 18,
+        "timestamp": 0
+      },
+      {
+        "by_name": 16,
+        "by_ordinal": 0,
+        "descriptor_rva": 6319628,
+        "dll": "ADVAPI32.dll",
+        "forwarder_chain": 0,
+        "iat_including_null": {
+          "file": [
+            4866048,
+            4866116
+          ],
+          "file_sha256": "9c8c3668c3f876fdfa5a2ff7ecce0ffbf4dd08ce728095461aeae7b86d689472",
+          "rva": [
+            4866048,
+            4866116
+          ]
+        },
+        "ilt_including_null": {
+          "file": [
+            6319688,
+            6319756
+          ],
+          "file_sha256": "9c8c3668c3f876fdfa5a2ff7ecce0ffbf4dd08ce728095461aeae7b86d689472",
+          "rva": [
+            6319688,
+            6319756
+          ]
+        },
+        "slot_count": 16,
+        "timestamp": 0
+      },
+      {
+        "by_name": 2,
+        "by_ordinal": 0,
+        "descriptor_rva": 6319648,
+        "dll": "SHELL32.dll",
+        "forwarder_chain": 0,
+        "iat_including_null": {
+          "file": [
+            4868140,
+            4868152
+          ],
+          "file_sha256": "66a086e16a82f1903c97d1985764760c3598c81ece939837f1987bb9b4d59064",
+          "rva": [
+            4868140,
+            4868152
+          ]
+        },
+        "ilt_including_null": {
+          "file": [
+            6321780,
+            6321792
+          ],
+          "file_sha256": "66a086e16a82f1903c97d1985764760c3598c81ece939837f1987bb9b4d59064",
+          "rva": [
+            6321780,
+            6321792
+          ]
+        },
+        "slot_count": 2,
+        "timestamp": 0
+      }
+    ],
+    "iat_nonnull_slots_differing_from_ilt": 0,
+    "slot_encoding": "for 0 <= i < slot_count, slot_rva = iat_including_null.rva[0] + 4*i; ILT selector uses corresponding ILT address; final dword is sentinel, never a callable slot",
+    "slot_width": 4,
+    "status": "static, unbound; manifest does not resolve imports or provide callable addresses"
+  },
+  "initialized_data_manifest": {
+    "file_origin_bytes": 1779939,
+    "logical_bytes": 1913863,
+    "record_selector": "select segments for listed sections with kind=section_file (file SHA and translation) or section_zero_fill (implicit zero origin, no file SHA)",
+    "scope": "COFF initialized-data sections excluding code; not all are writable. Header optional SizeOfInitializedData/SizeOfUninitializedData are not logical bounds. Logical origin is not post-loader memory: e.g. IAT and TLS index are loader-owned.",
+    "sections_in_table_order": [
+      ".rdata",
+      ".data",
+      ".tls",
+      ".rsrc"
+    ],
+    "zero_origin_bytes": 133924
+  },
+  "pe": {
+    "base_of_code_rva": 4096,
+    "base_of_data_rva": 4866048,
+    "coff_characteristics": 259,
+    "coff_symbol_count": 0,
+    "coff_symbol_offset": 0,
+    "coff_timestamp": 1228850408,
+    "dll_characteristics": 0,
+    "entry_file_offset": 2707370,
+    "entry_preferred_va": 6901674,
+    "entry_rva": 2707370,
+    "file_alignment": 4096,
+    "header_file_extent": [
+      0,
+      4096
+    ],
+    "image_size": 6787072,
+    "machine": 332,
+    "magic": 267,
+    "optional_header_size": 224,
+    "optional_size_of_code_initialized_uninitialized": [
+      4861952,
+      1785856,
+      0
+    ],
+    "pe_file_offset": 264,
+    "preferred_image_base": 4194304,
+    "preferred_image_va": [
+      4194304,
+      10981376
+    ],
+    "section_alignment": 4096,
+    "section_table_file": [
+      512,
+      712
+    ]
+  },
+  "program_coverage": {
+    "denominator": "logical .text bytes only; excludes header, alignment, padding, other sections and overlay",
+    "export_row_unit": "[preferred_VA, byte_count, mnemonic, ops]",
+    "instruction_span_rule": "positive byte_count, whole [VA, VA+byte_count) inside logical .text; ascending, disjoint; reject wrong origin/overflow; do not trim crossing instructions",
+    "limits": "section membership and W0 body ownership are not disassembly, callable-entry, translation, reachability or runtime evidence",
+    "logical_text_bytes": 4859895,
+    "numerator": "union of verified instruction byte spans, never number of rows or sum of function envelopes",
+    "text": {
+      "file": [
+        4096,
+        4863991
+      ],
+      "file_sha256": "1879a077b2997af7b4ea633f2047c25edb35dff7e9f439ea7765f7028e90f4e8",
+      "rva": [
+        4096,
+        4863991
+      ]
+    },
+    "text_va": [
+      4198400,
+      9058295
+    ],
+    "w0_static_function_body_basis": {
+      "distinct_entries": 31886,
+      "input_fragments": 35585,
+      "logical_text_bytes_outside_body_union": 902240,
+      "merged_adjacent_or_overlapping_spans": 25046,
+      "sha256": "fd7169dc8e9902630a3d7d3ed33da440c6f628df919a948af23188f9ee600247",
+      "union_bytes": 3957655
+    }
+  },
+  "relocations": {
+    "base_relocation_directory": null,
+    "base_relocation_entry_count": 0,
+    "coff_relocations_stripped": true,
+    "dynamic_base_requested": false,
+    "rebase_supported_by_manifest": false
+  },
+  "schema": "sho-pe32-map-v1",
+  "sections": [
+    {
+      "aligned_envelope_rva": [
+        4096,
+        4866048
+      ],
+      "code": true,
+      "coff_characteristics": 1610612768,
+      "execute": true,
+      "header_file": [
+        512,
+        552
+      ],
+      "initialized_data": false,
+      "logical_rva": [
+        4096,
+        4863991
+      ],
+      "name": ".text",
+      "raw_file": [
+        4096,
+        4866048
+      ],
+      "raw_file_sha256": "cde9af8aed0f5cfae773f7090c7fff80a4dbeb8e2b9b19c18fd6d4ecebd6f3bf",
+      "read": true,
+      "section_table_coff_relocations": [
+        0,
+        0
+      ],
+      "section_table_line_numbers": [
+        0,
+        0
+      ],
+      "uninitialized_data": false,
+      "write": false
+    },
+    {
+      "aligned_envelope_rva": [
+        4866048,
+        6344704
+      ],
+      "code": false,
+      "coff_characteristics": 1073741888,
+      "execute": false,
+      "header_file": [
+        552,
+        592
+      ],
+      "initialized_data": true,
+      "logical_rva": [
+        4866048,
+        6343938
+      ],
+      "name": ".rdata",
+      "raw_file": [
+        4866048,
+        6344704
+      ],
+      "raw_file_sha256": "293b4a42631a8a915afa8376d4b1f4442ddab787b577f2b99b1e9f2e9c9e27b8",
+      "read": true,
+      "section_table_coff_relocations": [
+        0,
+        0
+      ],
+      "section_table_line_numbers": [
+        0,
+        0
+      ],
+      "uninitialized_data": false,
+      "write": false
+    },
+    {
+      "aligned_envelope_rva": [
+        6344704,
+        6770688
+      ],
+      "code": false,
+      "coff_characteristics": 3221225536,
+      "execute": false,
+      "header_file": [
+        592,
+        632
+      ],
+      "initialized_data": true,
+      "logical_rva": [
+        6344704,
+        6769444
+      ],
+      "name": ".data",
+      "raw_file": [
+        6344704,
+        6635520
+      ],
+      "raw_file_sha256": "7f041709b93641b864ad3528a0cf0a006443aa453203fefb99ff2a482a607cbe",
+      "read": true,
+      "section_table_coff_relocations": [
+        0,
+        0
+      ],
+      "section_table_line_numbers": [
+        0,
+        0
+      ],
+      "uninitialized_data": false,
+      "write": true
+    },
+    {
+      "aligned_envelope_rva": [
+        6770688,
+        6774784
+      ],
+      "code": false,
+      "coff_characteristics": 3221225536,
+      "execute": false,
+      "header_file": [
+        632,
+        672
+      ],
+      "initialized_data": true,
+      "logical_rva": [
+        6770688,
+        6770793
+      ],
+      "name": ".tls",
+      "raw_file": [
+        6635520,
+        6639616
+      ],
+      "raw_file_sha256": "83274261329aa2204b223af946fa2744e460b8bc8480f78be7dd685150cc123b",
+      "read": true,
+      "section_table_coff_relocations": [
+        0,
+        0
+      ],
+      "section_table_line_numbers": [
+        0,
+        0
+      ],
+      "uninitialized_data": false,
+      "write": true
+    },
+    {
+      "aligned_envelope_rva": [
+        6774784,
+        6787072
+      ],
+      "code": false,
+      "coff_characteristics": 1073741888,
+      "execute": false,
+      "header_file": [
+        672,
+        712
+      ],
+      "initialized_data": true,
+      "logical_rva": [
+        6774784,
+        6785912
+      ],
+      "name": ".rsrc",
+      "raw_file": [
+        6639616,
+        6651904
+      ],
+      "raw_file_sha256": "8fda0e42f0fe1d3c34bb858d575a26520a75f0095ccd0aeff493f36f20c19f54",
+      "read": true,
+      "section_table_coff_relocations": [
+        0,
+        0
+      ],
+      "section_table_line_numbers": [
+        0,
+        0
+      ],
+      "uninitialized_data": false,
+      "write": false
+    }
+  ],
+  "segments": [
+    {
+      "file": [
+        0,
+        712
+      ],
+      "file_sha256": "9ba6b6f2b0fccb04fcc5cd6489d30e0e56b21da924477179520f76c281a02d53",
+      "kind": "header_prefix",
+      "length": 712,
+      "rva": [
+        0,
+        712
+      ]
+    },
+    {
+      "file": [
+        712,
+        4096
+      ],
+      "file_sha256": "8ba9d3fbd7cdb45a3a2d4827e33b90eb19c8dfeb175258547930f2ac733244fe",
+      "kind": "header_slack",
+      "length": 3384,
+      "nonzero_file_bytes": 0,
+      "rva": [
+        712,
+        4096
+      ]
+    },
+    {
+      "file": [
+        4096,
+        4863991
+      ],
+      "file_sha256": "1879a077b2997af7b4ea633f2047c25edb35dff7e9f439ea7765f7028e90f4e8",
+      "kind": "section_file",
+      "length": 4859895,
+      "rva": [
+        4096,
+        4863991
+      ],
+      "section": ".text"
+    },
+    {
+      "file": [
+        4863991,
+        4866048
+      ],
+      "file_sha256": "a322ddb1ea42cca41cf3dccbc5a2972a3efb03462e8d448f4c2040ac24bc1785",
+      "kind": "raw_overhang_ambiguous",
+      "length": 2057,
+      "nonzero_file_bytes": 0,
+      "rva": [
+        4863991,
+        4866048
+      ],
+      "section": ".text"
+    },
+    {
+      "file": [
+        4866048,
+        6343938
+      ],
+      "file_sha256": "76ad66a3772899df9317f737c235ee149194e9f5619df7f1906e14e5d1aa6ce1",
+      "kind": "section_file",
+      "length": 1477890,
+      "rva": [
+        4866048,
+        6343938
+      ],
+      "section": ".rdata"
+    },
+    {
+      "file": [
+        6343938,
+        6344704
+      ],
+      "file_sha256": "24720d30ce903265542dc6371e4c941c85372ee0ddc312162a928a3f71f0e1a8",
+      "kind": "raw_overhang_ambiguous",
+      "length": 766,
+      "nonzero_file_bytes": 0,
+      "rva": [
+        6343938,
+        6344704
+      ],
+      "section": ".rdata"
+    },
+    {
+      "file": [
+        6344704,
+        6635520
+      ],
+      "file_sha256": "7f041709b93641b864ad3528a0cf0a006443aa453203fefb99ff2a482a607cbe",
+      "kind": "section_file",
+      "length": 290816,
+      "rva": [
+        6344704,
+        6635520
+      ],
+      "section": ".data"
+    },
+    {
+      "kind": "section_zero_fill",
+      "length": 133924,
+      "rva": [
+        6635520,
+        6769444
+      ],
+      "section": ".data"
+    },
+    {
+      "kind": "virtual_alignment_slack",
+      "length": 1244,
+      "rva": [
+        6769444,
+        6770688
+      ],
+      "section": ".data"
+    },
+    {
+      "file": [
+        6635520,
+        6635625
+      ],
+      "file_sha256": "88c43f9ba3111da06a06911ca0091393c587011ebf5a64134dff32f615684ea0",
+      "kind": "section_file",
+      "length": 105,
+      "rva": [
+        6770688,
+        6770793
+      ],
+      "section": ".tls"
+    },
+    {
+      "file": [
+        6635625,
+        6639616
+      ],
+      "file_sha256": "d307a85cb6ccc92c2f8a1319612a7152136c9436e0097b0080ff2c66b2f5235c",
+      "kind": "raw_overhang_ambiguous",
+      "length": 3991,
+      "nonzero_file_bytes": 0,
+      "rva": [
+        6770793,
+        6774784
+      ],
+      "section": ".tls"
+    },
+    {
+      "file": [
+        6639616,
+        6650744
+      ],
+      "file_sha256": "f96419c7ce6f22b2d40f8debc5d1b119c1a4a47ee4cfba4803e069ec941e2193",
+      "kind": "section_file",
+      "length": 11128,
+      "rva": [
+        6774784,
+        6785912
+      ],
+      "section": ".rsrc"
+    },
+    {
+      "file": [
+        6650744,
+        6651904
+      ],
+      "file_sha256": "bc4668ec633343c3e1619743fb07fad8b9575f70fbb9360f061f51df194bc684",
+      "kind": "raw_overhang_ambiguous",
+      "length": 1160,
+      "nonzero_file_bytes": 1160,
+      "rva": [
+        6785912,
+        6787072
+      ],
+      "section": ".rsrc"
+    }
+  ],
+  "source": {
+    "baseline_commit": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+    "file_length": 6651904,
+    "repo_relative_path": "Storm Hawks Sky Race/dev/game/sho.exe",
+    "sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd"
+  },
+  "stream_trailing_overlay_bytes": 0,
+  "tls": {
+    "additional_zero_fill_per_thread": 0,
+    "callback_array": {
+      "file": [
+        4876520,
+        4876524
+      ],
+      "file_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "rva": [
+        4876520,
+        4876524
+      ]
+    },
+    "callback_array_va": 9070824,
+    "callback_entries": [],
+    "callback_null_terminator_rva": 4876520,
+    "characteristics": 0,
+    "directory_pointer_unit": "VA",
+    "index_slot": {
+      "origin_kind": "section_zero_fill",
+      "runtime_value": "loader-owned; not observed",
+      "rva": [
+        6729972,
+        6729976
+      ],
+      "va": 10924276
+    },
+    "template": {
+      "file": [
+        6635520,
+        6635624
+      ],
+      "file_sha256": "fabb5f2a56f371d6428b06e42b1105718d1d5fc9f99c5836625c54a38b1c6894",
+      "rva": [
+        6770688,
+        6770792
+      ]
+    },
+    "template_bytes_per_thread_before_alignment": 104,
+    "template_va": [
+      10964992,
+      10965096
+    ]
+  }
+}

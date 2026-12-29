@@ -1,0 +1,67 @@
+{
+  "inputs": {
+    "Storm Hawks Sky Race/dev/game/sho.exe": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "runs/sho-init-913311e/export/functions.tsv": "d60d2f5078df36870fa1a2d9294481a1f49fd261d4bc41744ba7a2001b9c81b3",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "runs/sho-init-913311e/export/indexed/sho.text.jsonl.gz.widths": "dad95aeb16bec34ec919b5b23b73a62ea5be541dd79b3cf023ffd3239ba4ac6f",
+    "runs/sho-init-913311e/generated/sites.tsv": "be33506f6d394e3ffdaecf958d3ffe174bc66e99c4ae833b3432c3c345191c20",
+    "runs/sho-precision-913311e/generated/sites.tsv": "6f6c986db0c7b4bdf11b35db8a252070791fe011e0a70ec79895a06b1ccffacd"
+  },
+  "instructions": 1422697,
+  "matcher": "82f66e8c8fa4cd34544372f4aa11dcee7f7e67ad20f731c7a37a8a0378bfac99",
+  "sites_sha256": "3685cf6e62c940f77df8283f658349a4f20d42c08238ce352e86beb13b5d3cff",
+  "accepted": 2901,
+  "refused": 0,
+  "forms": {
+    "FABS": 111,
+    "FCHS": 120,
+    "FLD": 609,
+    "FSTP": 1063,
+    "FXCH": 998
+  },
+  "encodings": {
+    "d9c0": 248,
+    "d9c1": 179,
+    "d9c2": 105,
+    "d9c3": 40,
+    "d9c4": 24,
+    "d9c5": 10,
+    "d9c6": 3,
+    "d9c9": 603,
+    "d9ca": 218,
+    "d9cb": 90,
+    "d9cc": 56,
+    "d9cd": 27,
+    "d9ce": 4,
+    "d9e0": 120,
+    "d9e1": 111,
+    "ddd8": 704,
+    "ddd9": 246,
+    "ddda": 70,
+    "dddb": 29,
+    "dddc": 11,
+    "dddd": 3
+  },
+  "fip_op_missing": 609,
+  "fst_st_sites": 0,
+  "unowned": 84,
+  "owners": 412,
+  "w6_dispositions": {
+    "stop:instruction:FXCH": 998,
+    "stop:x87:not FLD/FSTP memory": 1672,
+    "stop:instruction:FCHS": 120,
+    "stop:instruction:FABS": 111
+  },
+  "w9_dispositions": {
+    "stop:instruction:FXCH": 998,
+    "stop:x87:not FLD/FSTP memory": 1672,
+    "stop:instruction:FCHS": 120,
+    "stop:instruction:FABS": 111
+  },
+  "memory_rows_not_ours": {
+    "FLD": 5554,
+    "FST": 1009,
+    "FSTP": 5073
+  },
+  "scope": "static match only; no instruction executed; no success claimed for owners"
+}

@@ -1,0 +1,5660 @@
+{
+ "equivalence": "NOT_TESTED",
+ "format": "py-drift-1",
+ "recipe": "Replace span by render(co_consts path) only from matching input SHA-256 pair; rerun with --materialize.",
+ "records": [
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 4,
+    "patches": 0,
+    "pool_only_present": 43,
+    "rows": 1,
+    "scopes": 17,
+    "target_only_distinct_per_scope_int": 4,
+    "target_only_distinct_per_scope_str": 7,
+    "tokens_int": 7,
+    "tokens_str": 36
+   },
+   "output_sha256": "2381c05935cec772cdcc4c0f4ca9dfbc8cee4820d02a3c15c942cb539960f5af",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Account.pyc",
+   "pyc_sha256": "1ea0e4b3fb3144a72961605d053c68733ec98d05794b9fe2b1520fe145b45664",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Account.py.txt",
+   "source_sha256": "2381c05935cec772cdcc4c0f4ca9dfbc8cee4820d02a3c15c942cb539960f5af"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 4,
+    "patches": 0,
+    "pool_only_present": 16,
+    "rows": 1,
+    "scopes": 10,
+    "target_only_distinct_per_scope_int": 4,
+    "target_only_distinct_per_scope_str": 8,
+    "tokens_int": 2,
+    "tokens_str": 14
+   },
+   "output_sha256": "d12cb2521aa0a009f075184d865f92395fd281888dbdca5adc34602d9f1469c5",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/AccountRequester.pyc",
+   "pyc_sha256": "81af1357a6536da5cfc2c9ca3781e5be11063c6233773da413fc5857fff05fba",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/AccountRequester.py.txt",
+   "source_sha256": "d12cb2521aa0a009f075184d865f92395fd281888dbdca5adc34602d9f1469c5"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "doc_exact": 2,
+    "docs_class": 2,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 21,
+    "rows": 1,
+    "scopes": 9,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 10,
+    "tokens_int": 8,
+    "tokens_str": 15
+   },
+   "output_sha256": "a3794a48206e33c17106265ac668d41357c413d2f4f3d68876e616b493c2c9af",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/AnimationWrapper.pyc",
+   "pyc_sha256": "5652c72e3cad3eef16867e8be791b7df4c6d9a34a95e6fe68b8fee91cb6c0539",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/AnimationWrapper.py.txt",
+   "source_sha256": "a3794a48206e33c17106265ac668d41357c413d2f4f3d68876e616b493c2c9af"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "doc_exact": 4,
+    "docs_function": 4,
+    "import_level_only": 6,
+    "patches": 0,
+    "pool_only_present": 189,
+    "rows": 1,
+    "scopes": 105,
+    "target_only_distinct_per_scope_int": 6,
+    "target_only_distinct_per_scope_str": 30,
+    "tokens_float": 7,
+    "tokens_int": 35,
+    "tokens_str": 151
+   },
+   "output_sha256": "8fbc8b2da391376da159b2beaa57b7072df4ba676064600702879184c7b7e44c",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Avatar.pyc",
+   "pyc_sha256": "6d720f4049b176eb7fabf284ac300379c07e4b80f043646d63a4b36a4417ff45",
+   "redefinitions": [
+    {
+     "code_paths": [
+      [
+       9,
+       30
+      ],
+      [
+       9,
+       45
+      ]
+     ],
+     "lines": [
+      258,
+      337
+     ],
+     "scope": "Avatar.unlock"
+    }
+   ],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Avatar.py.txt",
+   "source_sha256": "8fbc8b2da391376da159b2beaa57b7072df4ba676064600702879184c7b7e44c"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "rows": 1,
+    "scopes": 1,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 3
+   },
+   "output_sha256": "2b21ba6111ac202ef5620615b80381539c4c8e29e2b16e5bf8e72614acdb3f57",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/BWMath.pyc",
+   "pyc_sha256": "1776db75b5690efbe18ba040098c057d7e43c8c6b918e92faee5ae8555a39044",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/BWMath.py.txt",
+   "source_sha256": "2b21ba6111ac202ef5620615b80381539c4c8e29e2b16e5bf8e72614acdb3f57"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "doc_exact": 6,
+    "docs_function": 6,
+    "import_level_only": 9,
+    "patches": 0,
+    "pool_only_present": 246,
+    "prefix_anchored": 1,
+    "prefix_exact": 1,
+    "rows": 1,
+    "scopes": 29,
+    "target_only_distinct_per_scope_int": 9,
+    "target_only_distinct_per_scope_str": 31,
+    "tokens_float": 32,
+    "tokens_int": 82,
+    "tokens_str": 139
+   },
+   "output_sha256": "327c3277477b328a6cdef2029e08d72783c6bf0a0d708c6e74b7fa5aaf429e1f",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/BWPersonality.pyc",
+   "pyc_sha256": "019d9a3adb41c2f00fc1f0815a155ed720c0dd13e1a12579b49e630a6f62b459",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/BWPersonality.py.txt",
+   "source_sha256": "327c3277477b328a6cdef2029e08d72783c6bf0a0d708c6e74b7fa5aaf429e1f"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 4,
+    "patches": 0,
+    "pool_only_present": 76,
+    "rows": 1,
+    "scopes": 12,
+    "target_only_distinct_per_scope_int": 4,
+    "target_only_distinct_per_scope_str": 4,
+    "tokens_float": 24,
+    "tokens_int": 39,
+    "tokens_str": 13
+   },
+   "output_sha256": "04405e713644f2e7ad9410c72e68e554ec9df2e97e8986e8b1d59346f0abaf2e",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/BikePhysics.pyc",
+   "pyc_sha256": "dec11f86f5f2d6fc9be34639de66decf2c7f41351791e91009fe01380961eb9f",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/BikePhysics.py.txt",
+   "source_sha256": "04405e713644f2e7ad9410c72e68e554ec9df2e97e8986e8b1d59346f0abaf2e"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 3,
+    "patches": 0,
+    "pool_only_present": 24,
+    "rows": 1,
+    "scopes": 14,
+    "target_only_distinct_per_scope_int": 3,
+    "target_only_distinct_per_scope_str": 5,
+    "tokens_float": 2,
+    "tokens_int": 14,
+    "tokens_str": 8
+   },
+   "output_sha256": "a1c01824e4699c17db2450b8e9fb2ec8e0a9e9f7042e49fd0505ae57308ecb3a",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/BipedPhysics.pyc",
+   "pyc_sha256": "c64094034ce75c1d785f6d1c6b7f6068c129f1794ecc4b20b0648e4f3cbd14c1",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/BipedPhysics.py.txt",
+   "source_sha256": "a1c01824e4699c17db2450b8e9fb2ec8e0a9e9f7042e49fd0505ae57308ecb3a"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "patches": 0,
+    "pool_only_present": 143,
+    "rows": 1,
+    "scopes": 2,
+    "tokens_int": 131,
+    "tokens_str": 12
+   },
+   "output_sha256": "68e708ec3918e7186bc671d63ec70c100bc3e31a04281f142f7f6239503a2fc3",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/CharCreationColours.pyc",
+   "pyc_sha256": "70e28e8128c0bdf56ff05ca889d1d648b8e57462c6b013b8b809baca8a7f5eab",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/CharCreationColours.py.txt",
+   "source_sha256": "68e708ec3918e7186bc671d63ec70c100bc3e31a04281f142f7f6239503a2fc3"
+  },
+  {
+   "alerts": [
+    {
+     "const_paths": [
+      [
+       27
+      ]
+     ],
+     "reason": "unpaired_target_number",
+     "scope": "<module>",
+     "target": {
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "type": "int"
+     }
+    },
+    {
+     "const_paths": [
+      [
+       25,
+       15,
+       7
+      ]
+     ],
+     "reason": "unpaired_target_number",
+     "scope": "CharacterModel._fixClothes",
+     "target": {
+      "bytes": 8,
+      "sha256": "45d2b662d9d490ae9b932759c910b26b9a874065de620f4ac0a3a23a65e40b8c",
+      "type": "float"
+     }
+    },
+    {
+     "code_path": [
+      28
+     ],
+     "line": 316,
+     "other_types": [],
+     "reason": "unanchored_absence",
+     "scope": "HumanCharacter",
+     "source": {
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "type": "int"
+     },
+     "span": [
+      10807,
+      10808
+     ]
+    }
+   ],
+   "counts": {
+    "alerts": 3,
+    "changed_rows": 0,
+    "doc_exact": 4,
+    "docs_class": 1,
+    "docs_function": 3,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_absent": 1,
+    "pool_only_present": 123,
+    "rows": 1,
+    "scopes": 48,
+    "target_only_distinct_per_scope_float": 1,
+    "target_only_distinct_per_scope_int": 2,
+    "target_only_distinct_per_scope_str": 7,
+    "tokens_float": 2,
+    "tokens_int": 21,
+    "tokens_str": 105
+   },
+   "output_sha256": "a514198b6c7409131443aa4d0566ee9ab07581310b07913e733c862deea84b57",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/CharacterModel.pyc",
+   "pyc_sha256": "ad5b0f86ec29df6f536571a4c9f63f026d1a2055642b759823f3f86e7a2ba128",
+   "redefinitions": [],
+   "selected": false,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/unverified/entities/client/Bitcasters/CharacterModel.py.txt",
+   "source_sha256": "a514198b6c7409131443aa4d0566ee9ab07581310b07913e733c862deea84b57"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "doc_exact": 4,
+    "docs_class": 1,
+    "docs_function": 3,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 126,
+    "rows": 1,
+    "scopes": 48,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 6,
+    "tokens_float": 3,
+    "tokens_int": 21,
+    "tokens_str": 106
+   },
+   "output_sha256": "29434297de8acfb1bdb863220ade859cd968a4ac118f2db967e1d6460b3a8e36",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/CharacterModel.pyc",
+   "pyc_sha256": "ad5b0f86ec29df6f536571a4c9f63f026d1a2055642b759823f3f86e7a2ba128",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/derived/script/CharacterModel.py.txt",
+   "source_sha256": "29434297de8acfb1bdb863220ade859cd968a4ac118f2db967e1d6460b3a8e36"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "doc_exact": 3,
+    "docs_function": 3,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 19,
+    "rows": 1,
+    "scopes": 8,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 2,
+    "tokens_int": 6,
+    "tokens_str": 16
+   },
+   "output_sha256": "664c9fe29f1d42164d4a0ff9c40bb4baf056dcd7de76a2c2bc9e13971f630155",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/Const.pyc",
+   "pyc_sha256": "a44210c0f388c591bf9849b5e0a8be27cdfa5ec8e675fa1b1442ab0b975ea270",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/Const.py.txt",
+   "source_sha256": "664c9fe29f1d42164d4a0ff9c40bb4baf056dcd7de76a2c2bc9e13971f630155"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 1,
+    "doc_changed_class": 2,
+    "doc_changed_function": 2,
+    "doc_whitespace": 4,
+    "docs_class": 2,
+    "docs_function": 2,
+    "import_level_only": 1,
+    "patches": 4,
+    "pool_only_present": 9,
+    "rows": 1,
+    "scopes": 9,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 12,
+    "tokens_int": 3,
+    "tokens_str": 10
+   },
+   "output_sha256": "0e52ef1c6dd60802992158d8888f46aefe3e9cdc087e1c0159f9e8f7e2c6a4b5",
+   "patches": [
+    {
+     "code_file_offset": 134,
+     "const_path": [
+      3,
+      0
+     ],
+     "evidence": "prologue_store_doc",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "class",
+     "line": 9,
+     "load_const_offset": 6,
+     "new": {
+      "bytes": 526,
+      "sha256": "77a7248bf22dd7d35bc4a59243317b8aa7a689432d51f8dc80cc7081d4e2975a",
+      "type": "str"
+     },
+     "new_token_sha256": "559f29e8b252ef5834cfd355597d6ae8caa6194b5e2d839b89d400da738f9be8",
+     "old": {
+      "bytes": 575,
+      "sha256": "50f538d840c0cac0fb4c3ffb1ab944827f8a37f41cf691ec34b4ca40c966d84d",
+      "type": "str"
+     },
+     "old_token_sha256": "b065415e60e7eb3267334f9fae8aa84912b455a1fce0bb4fb1bfce63b0e2c919",
+     "scope": "Button",
+     "span": [
+      338,
+      919
+     ],
+     "value_first_difference": 54
+    },
+    {
+     "code_file_offset": 715,
+     "const_path": [
+      3,
+      1,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 19,
+     "new": {
+      "bytes": 209,
+      "sha256": "cac55cbb3c98a8df21ee938845770c4887be106a73897be202c20f754b54c058",
+      "type": "str"
+     },
+     "new_token_sha256": "ce3a63f2714b031a97f28c5cc98d86a8da8cf98252a7149000e9cbcdbdb0fadd",
+     "old": {
+      "bytes": 265,
+      "sha256": "4b8d1382c45e16c7f4337857f80cca2918a914f4c257e6b8011200688c28fd58",
+      "type": "str"
+     },
+     "old_token_sha256": "24dccbf12e995a99850d6c0d6cc12898d7f6531632e856bd58e17a8a9d4b6cd5",
+     "scope": "Button.__init__",
+     "span": [
+      963,
+      1234
+     ],
+     "value_first_difference": 13
+    },
+    {
+     "code_file_offset": 1993,
+     "const_path": [
+      5,
+      0
+     ],
+     "evidence": "prologue_store_doc",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "class",
+     "line": 30,
+     "load_const_offset": 6,
+     "new": {
+      "bytes": 270,
+      "sha256": "21575348c36315d05f4776f8d7c5eb41772f552fe079cdd968a0093fc0302f32",
+      "type": "str"
+     },
+     "new_token_sha256": "c5b0a1cf68ef3614e89ba3b88bf16c82388438acec40c17743df3d01e09269c7",
+     "old": {
+      "bytes": 291,
+      "sha256": "466fef3601a1bbec4b051a25d441985c3b56ece7e1da444058b12b2950d96789",
+      "type": "str"
+     },
+     "old_token_sha256": "29c4616d02447fa0c5c8744b2f4c6e7208b2eacdf4cda4148710eee0a757d3a4",
+     "scope": "Togglebutton",
+     "span": [
+      1521,
+      1818
+     ],
+     "value_first_difference": 52
+    },
+    {
+     "code_file_offset": 2375,
+     "const_path": [
+      5,
+      1,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 36,
+     "new": {
+      "bytes": 579,
+      "sha256": "db83b5bbd6460712b825dd90e928aedc93cf616c283e8c9cd6aa3e2717ce3f97",
+      "type": "str"
+     },
+     "new_token_sha256": "859a97cbfb5cea5f9d276317e87c3376bd556fc17c1b6f91a746b73db22fb869",
+     "old": {
+      "bytes": 733,
+      "sha256": "9098bc8556f4443eed4b8db5ab9db41401fde459d867a6e9eb0fbfc4b5031f6a",
+      "type": "str"
+     },
+     "old_token_sha256": "4b492b8513074d2ad579257fa66de2becd97291cc02c0a783ef2f916707f530f",
+     "scope": "Togglebutton.__init__",
+     "span": [
+      1862,
+      2601
+     ],
+     "value_first_difference": 13
+    }
+   ],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/GUI/Button.pyc",
+   "pyc_sha256": "464d36ea8cb479882257a7fc0571a15c7df5064d8eda0f0dd7803b1629590692",
+   "redefinitions": [],
+   "relative_output": "reconstructed/candidates/entities/client/Bitcasters/GUI/Button.py.txt",
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/GUI/Button.py.txt",
+   "source_sha256": "22963668147c245575f3e3ec3f7dc9342ed3da1ba96185990535f5439575bb98"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 1,
+    "doc_changed_class": 1,
+    "doc_changed_function": 1,
+    "doc_whitespace": 2,
+    "docs_class": 1,
+    "docs_function": 1,
+    "import_level_only": 1,
+    "patches": 2,
+    "pool_only_present": 3,
+    "rows": 1,
+    "scopes": 6,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 6,
+    "tokens_str": 5
+   },
+   "output_sha256": "9656322eb88452b28e5482b2d5834410a3bb442232e4c0b98b8471b303429fc7",
+   "patches": [
+    {
+     "code_file_offset": 114,
+     "const_path": [
+      3,
+      0
+     ],
+     "evidence": "prologue_store_doc",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "class",
+     "line": 9,
+     "load_const_offset": 6,
+     "new": {
+      "bytes": 372,
+      "sha256": "c451886ae7049b10ac71c3c0f0b4da14baccb70594dbdd346671feee198f7513",
+      "type": "str"
+     },
+     "new_token_sha256": "297e05b9b4823d35f8479a220536653fb2a19e7a23a78022c1b4a43d061b14c6",
+     "old": {
+      "bytes": 407,
+      "sha256": "68c2d614ff11968528a6a3a1f6e3865b545c56b5e3c7932f8e469ff358f25954",
+      "type": "str"
+     },
+     "old_token_sha256": "e09ee9dfd494b9d376b21640b8b4fc40a803a36dc41a74bb82f7577fc333ffad",
+     "scope": "Checkbox",
+     "span": [
+      342,
+      755
+     ],
+     "value_first_difference": 24
+    },
+    {
+     "code_file_offset": 589,
+     "const_path": [
+      3,
+      1,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 17,
+     "new": {
+      "bytes": 209,
+      "sha256": "cac55cbb3c98a8df21ee938845770c4887be106a73897be202c20f754b54c058",
+      "type": "str"
+     },
+     "new_token_sha256": "ce3a63f2714b031a97f28c5cc98d86a8da8cf98252a7149000e9cbcdbdb0fadd",
+     "old": {
+      "bytes": 265,
+      "sha256": "4b8d1382c45e16c7f4337857f80cca2918a914f4c257e6b8011200688c28fd58",
+      "type": "str"
+     },
+     "old_token_sha256": "24dccbf12e995a99850d6c0d6cc12898d7f6531632e856bd58e17a8a9d4b6cd5",
+     "scope": "Checkbox.__init__",
+     "span": [
+      799,
+      1070
+     ],
+     "value_first_difference": 13
+    }
+   ],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/GUI/Checkbox.pyc",
+   "pyc_sha256": "be1727c4f8255b14fa679d114ce6cac81ca07dab1ab3972ba3e741fe80d012db",
+   "redefinitions": [],
+   "relative_output": "reconstructed/candidates/entities/client/Bitcasters/GUI/Checkbox.py.txt",
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/GUI/Checkbox.py.txt",
+   "source_sha256": "7f702353c8244599afbc3066ec7e14b8a7143eddf2b6bc7e86862785b660cb38"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 1,
+    "doc_changed_class": 1,
+    "doc_changed_function": 9,
+    "doc_whitespace": 10,
+    "docs_class": 1,
+    "docs_function": 9,
+    "import_level_only": 6,
+    "patches": 10,
+    "pool_only_present": 2,
+    "rows": 1,
+    "scopes": 11,
+    "target_only_distinct_per_scope_int": 6,
+    "target_only_distinct_per_scope_str": 19,
+    "tokens_str": 12
+   },
+   "output_sha256": "ae6761529bd55185dd3f5a6bdfa5f10afcc25d2f23b6e6489aaf53d6599cc1f4",
+   "patches": [
+    {
+     "code_file_offset": 146,
+     "const_path": [
+      5,
+      0
+     ],
+     "evidence": "prologue_store_doc",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "class",
+     "line": 11,
+     "load_const_offset": 6,
+     "new": {
+      "bytes": 370,
+      "sha256": "79c75654773c31310779fe0377a408a29fad8ab0a6e8f9a62a0f2ba1b0a333fd",
+      "type": "str"
+     },
+     "new_token_sha256": "51d3db70d931fbed3ce56e6ff70fd5be85e4c86ee58cbd72c91ff0c9bb87efc9",
+     "old": {
+      "bytes": 398,
+      "sha256": "ee8893068bc51469086355b1d9695886544c77b8dfb37e069f5661c8f5eb016f",
+      "type": "str"
+     },
+     "old_token_sha256": "761b99f52be9c77daa139fb066429372d24af17e637d0c9e6fcf359b81a50251",
+     "scope": "Clickable",
+     "span": [
+      369,
+      773
+     ],
+     "value_first_difference": 73
+    },
+    {
+     "code_file_offset": 655,
+     "const_path": [
+      5,
+      1,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 18,
+     "new": {
+      "bytes": 797,
+      "sha256": "0c92186351bdb9f4e80eb0a4b8b300a937e8f6b8702128a0764dd0ca0c73d45c",
+      "type": "str"
+     },
+     "new_token_sha256": "2f346f672ce6ba2ae4a5ed043ce3e2c28d099c32a8863593eeb0469ac6fb2154",
+     "old": {
+      "bytes": 979,
+      "sha256": "e46e05e91667fedf6bbe8a4c479aaf2d5d06ce4cd63ee6cec375511a07fc302c",
+      "type": "str"
+     },
+     "old_token_sha256": "fe199d2f87e9811cdfd4fe55c290c6e276a48b6fc227403068c8720624568f59",
+     "scope": "Clickable.__init__",
+     "span": [
+      878,
+      1863
+     ],
+     "value_first_difference": 29
+    },
+    {
+     "code_file_offset": 1727,
+     "const_path": [
+      5,
+      2,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 39,
+     "new": {
+      "bytes": 122,
+      "sha256": "6dd89c1aac6e638d37212c7c340022272b8e625a117fd634177db9ff650aa1bb",
+      "type": "str"
+     },
+     "new_token_sha256": "67b4be1135d7859ce6d67a71752aa38e71e9fb57c1258bd2a745ddafd2112a6d",
+     "old": {
+      "bytes": 136,
+      "sha256": "757a5564f8fb282f5b6bfd59e671b75bf7683a88823b0cec86bc8af7ea79ab6b",
+      "type": "str"
+     },
+     "old_token_sha256": "052ee395a63541383fdba4e327020c4d32b8570e55e70df2846ca9107990644f",
+     "scope": "Clickable.leave",
+     "span": [
+      2050,
+      2192
+     ],
+     "value_first_difference": 70
+    },
+    {
+     "code_file_offset": 2004,
+     "const_path": [
+      5,
+      3,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 44,
+     "new": {
+      "bytes": 230,
+      "sha256": "17d420e66992b2970b6c426036667eea9b68a5e56dd0d97ee127b0ae599cc0be",
+      "type": "str"
+     },
+     "new_token_sha256": "dcff3ccb2a48a4631de0558b7f4d4f6c78d1f867b18c9df377578da19614c464",
+     "old": {
+      "bytes": 272,
+      "sha256": "debce013ad28f68052f7536e93fb3295df62fea3f3649e15d80d84adf6b5243f",
+      "type": "str"
+     },
+     "old_token_sha256": "72541fe785b15b1dd1f2fcc95745781f40fece2c1b8a767b0d9a193d9e9892e4",
+     "scope": "Clickable.drag_leave",
+     "span": [
+      2265,
+      2543
+     ],
+     "value_first_difference": 70
+    },
+    {
+     "code_file_offset": 2446,
+     "const_path": [
+      5,
+      4,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 53,
+     "new": {
+      "bytes": 122,
+      "sha256": "7d7606d140553ebdf37e6861170ae93c4620523b9345ba2f802563f88c7f0cd6",
+      "type": "str"
+     },
+     "new_token_sha256": "d179d74d3a218d656062afea816da51910e33205d2d3e39229a0c492e79b87cb",
+     "old": {
+      "bytes": 136,
+      "sha256": "dc4e15f074386ad421a7c98ba6ed4bcc3865a231aff9c43b58d4a01b4f13be63",
+      "type": "str"
+     },
+     "old_token_sha256": "9a538b208524faffb3109a5c561cf538b0b54760e692ca793b41bae4148d724d",
+     "scope": "Clickable.enter",
+     "span": [
+      2666,
+      2808
+     ],
+     "value_first_difference": 70
+    },
+    {
+     "code_file_offset": 2837,
+     "const_path": [
+      5,
+      5,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 60,
+     "new": {
+      "bytes": 227,
+      "sha256": "32ee1b0ab7dc3ad6850f00012a0887c7b085a79207a42b3b6cfe2c481a95f4fa",
+      "type": "str"
+     },
+     "new_token_sha256": "e9b08fa0fb9ec4824b5a31d3b3d1f183e23ba2cf201bf733ad23a9cc840a4330",
+     "old": {
+      "bytes": 269,
+      "sha256": "3562e635c32db8ee69e0ab7b35ef2eb636bf34efc22697d826553a429fd1d6c7",
+      "type": "str"
+     },
+     "old_token_sha256": "09399dcad9e23252403589334c92aecf136a3d06c902fe65d9a431a9e4481db3",
+     "scope": "Clickable.left",
+     "span": [
+      2971,
+      3246
+     ],
+     "value_first_difference": 69
+    },
+    {
+     "code_file_offset": 3427,
+     "const_path": [
+      5,
+      6,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 74,
+     "new": {
+      "bytes": 271,
+      "sha256": "8c84193ca7d4842bb0ce7a6256780b22337a0f4ab4e128e5af873c220787d366",
+      "type": "str"
+     },
+     "new_token_sha256": "f47b6dea4a7d82bb0eb2767d668dfb0646ef33514f24538565092745734cadd3",
+     "old": {
+      "bytes": 313,
+      "sha256": "aff5f86d8644c59b6f9a4a0667b79b7c8f1e0b12455f7ee261c3ffa91c4749c5",
+      "type": "str"
+     },
+     "old_token_sha256": "d2ae52a701d8757283527a72a4af55097ef0411d148e7ecbf24d49b9fdecbbe8",
+     "scope": "Clickable.click",
+     "span": [
+      3552,
+      3871
+     ],
+     "value_first_difference": 71
+    },
+    {
+     "code_file_offset": 4107,
+     "const_path": [
+      5,
+      7,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 89,
+     "new": {
+      "bytes": 199,
+      "sha256": "73a89d1ae39ff2c4894ca61402f6feddeb9b5755b9a92c0495fc21d8dafed3c0",
+      "type": "str"
+     },
+     "new_token_sha256": "a15b3ca26f731a52533ffbe060ca4b283e7d772bb8627e1bbe6fd7c9e9ef659e",
+     "old": {
+      "bytes": 241,
+      "sha256": "de07338286a244d7e0424276b6792e3707f9be6bead26c4c3291c0024a9c9358",
+      "type": "str"
+     },
+     "old_token_sha256": "5f8a46ec482f14c81214014596d88af1e0834aacdf6498e6684b3a03a738b592",
+     "scope": "Clickable.drop",
+     "span": [
+      4182,
+      4429
+     ],
+     "value_first_difference": 69
+    },
+    {
+     "code_file_offset": 4506,
+     "const_path": [
+      5,
+      8,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 98,
+     "new": {
+      "bytes": 230,
+      "sha256": "8dd32e5caac9958b3c4489e53fed04b594f343d44c420b47c3908675dc84cd30",
+      "type": "str"
+     },
+     "new_token_sha256": "cfae320d2c55f4bc2d1a3933bd53e4a10255ea379b0c3a501eb9e2eb081d0f87",
+     "old": {
+      "bytes": 272,
+      "sha256": "3ff99f1ad142de9b38e180c84b1daaf1ea763a10ac873c17b00ff39975764850",
+      "type": "str"
+     },
+     "old_token_sha256": "769d207612a466bde8d441e93af5e0f68fa656edab3ccf39d755fc89ef52c814",
+     "scope": "Clickable.drag_enter",
+     "span": [
+      4567,
+      4845
+     ],
+     "value_first_difference": 70
+    },
+    {
+     "code_file_offset": 5027,
+     "const_path": [
+      5,
+      9,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 108,
+     "new": {
+      "bytes": 168,
+      "sha256": "b60fb95411c82d3fbb14f7fd96e2f83f6fff0a6066e4c7d828dfe63427236a57",
+      "type": "str"
+     },
+     "new_token_sha256": "64204f0a5c9ee600b103399131f3c107dcf96d98f6620a66424b9e5c12fe97c7",
+     "old": {
+      "bytes": 196,
+      "sha256": "94b76860082283bdaf5ceff1294d808a878bffb153d4462f77284709f35b55af",
+      "type": "str"
+     },
+     "old_token_sha256": "bf480927d5f6176a9c5a4d8c763a07c2ea78c2534ece2c82816df92114bdcdbe",
+     "scope": "Clickable.cleanup",
+     "span": [
+      5035,
+      5237
+     ],
+     "value_first_difference": 57
+    }
+   ],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/GUI/Clickable.pyc",
+   "pyc_sha256": "8f0ffa7df16c6d363c986c6d1107b69f740fa4ea8a963a4b3b5acc1e89396a2a",
+   "redefinitions": [],
+   "relative_output": "reconstructed/candidates/entities/client/Bitcasters/GUI/Clickable.py.txt",
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/GUI/Clickable.py.txt",
+   "source_sha256": "76f5aa48608f11340311d633a15b61cafb49fb36c11f3d08b4d325bccf5d281c"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "doc_exact": 12,
+    "docs_class": 2,
+    "docs_function": 10,
+    "import_level_only": 7,
+    "patches": 0,
+    "pool_only_present": 224,
+    "rows": 1,
+    "scopes": 85,
+    "target_only_distinct_per_scope_int": 7,
+    "target_only_distinct_per_scope_str": 22,
+    "tokens_float": 10,
+    "tokens_int": 112,
+    "tokens_str": 114
+   },
+   "output_sha256": "21f6787b7dfb7430577523a307770f632e3ae3d5763addf2df29f51751c3d6e2",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/GUI/Component.pyc",
+   "pyc_sha256": "def954d86b45386d628ee0163586ab7336bd042daf86b0361246ec8f044a9c38",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/GUI/Component.py.txt",
+   "source_sha256": "21f6787b7dfb7430577523a307770f632e3ae3d5763addf2df29f51751c3d6e2"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 1,
+    "doc_changed_class": 1,
+    "doc_whitespace": 1,
+    "docs_class": 1,
+    "import_level_only": 1,
+    "patches": 1,
+    "pool_only_present": 25,
+    "rows": 1,
+    "scopes": 13,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 5,
+    "tokens_float": 3,
+    "tokens_int": 20,
+    "tokens_str": 3
+   },
+   "output_sha256": "6840c1abaead8e3125aa60470bfa838f47ea802b6fa8207e1e6f537e91f0b02c",
+   "patches": [
+    {
+     "code_file_offset": 166,
+     "const_path": [
+      4,
+      0
+     ],
+     "evidence": "prologue_store_doc",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "class",
+     "line": 10,
+     "load_const_offset": 6,
+     "new": {
+      "bytes": 559,
+      "sha256": "bc1da6ce3e9e3214f2095ba7ffbe3a10c09f531f3af5cc0e6a54865a9f3760e0",
+      "type": "str"
+     },
+     "new_token_sha256": "9a27bf54f6bb768a319eeeecd33caffdcd53c335cc4f1638862dfff92eb9b072",
+     "old": {
+      "bytes": 608,
+      "sha256": "be86f1c008ed369a0d2a039e231048eae443ec2b5c09ff2844c82d13ca8718f2",
+      "type": "str"
+     },
+     "old_token_sha256": "5821fd6831f570bb2a403c9bc41ea41171a82826e9e31cc63665d8c7fc9a1367",
+     "scope": "Draggable",
+     "span": [
+      389,
+      1003
+     ],
+     "value_first_difference": 73
+    }
+   ],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/GUI/Draggable.pyc",
+   "pyc_sha256": "6d372953856ea4427fa1877aa40be33cc2e0296956129d529c18d373a9d74605",
+   "redefinitions": [],
+   "relative_output": "reconstructed/candidates/entities/client/Bitcasters/GUI/Draggable.py.txt",
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/GUI/Draggable.py.txt",
+   "source_sha256": "deb44c73d3c24b364de7719c44407a08cd878baa537ec1637cb62a1b5b45a421"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 1,
+    "doc_changed_class": 1,
+    "doc_changed_function": 1,
+    "doc_whitespace": 2,
+    "docs_class": 1,
+    "docs_function": 1,
+    "import_level_only": 2,
+    "patches": 2,
+    "pool_only_present": 14,
+    "rows": 1,
+    "scopes": 5,
+    "target_only_distinct_per_scope_int": 2,
+    "target_only_distinct_per_scope_str": 5,
+    "tokens_float": 2,
+    "tokens_int": 5,
+    "tokens_str": 9
+   },
+   "output_sha256": "7eeb7b113c1f4848c343f48d278f799088b27f2b5420b584dfa341b45a8d6fd7",
+   "patches": [
+    {
+     "code_file_offset": 124,
+     "const_path": [
+      4,
+      0
+     ],
+     "evidence": "prologue_store_doc",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "class",
+     "line": 10,
+     "load_const_offset": 6,
+     "new": {
+      "bytes": 717,
+      "sha256": "a2f1f510efd09cc39477297d91752510cf0004c45d7bc8fbf8bf349f23f5222a",
+      "type": "str"
+     },
+     "new_token_sha256": "3b89532e476db28f1ba0277b505cd63cf0ee7f135c420aa7386faa48a0910da9",
+     "old": {
+      "bytes": 780,
+      "sha256": "ff981e54dbb0b94512f852cffe3ddb761407ffa98a000e9c2e62386c23ab6668",
+      "type": "str"
+     },
+     "old_token_sha256": "b6eb96c81424fecd3f57b4de041dcbc4de596eeaf1cc4ea1d24e92178c7655e3",
+     "scope": "Gauge",
+     "span": [
+      347,
+      1133
+     ],
+     "value_first_difference": 73
+    },
+    {
+     "code_file_offset": 932,
+     "const_path": [
+      4,
+      2,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 22,
+     "new": {
+      "bytes": 303,
+      "sha256": "3cc5bacbe9f7261a50404ea76092ca35fa27907affa991905b0f7b0bdc2681d7",
+      "type": "str"
+     },
+     "new_token_sha256": "822565a848f882b5a92231aee21dfb4d7fb4eb48c151941a5c5277771f552c23",
+     "old": {
+      "bytes": 387,
+      "sha256": "aee09c71a18b8f7da51ad923771f43dca664e328fc328c43d0de3c2a5bf6af97",
+      "type": "str"
+     },
+     "old_token_sha256": "07a23456bfcdae84227053c5c5df472cafe7c793ad832bdda279f486adeb681f",
+     "scope": "Gauge.__init__",
+     "span": [
+      1207,
+      1600
+     ],
+     "value_first_difference": 13
+    }
+   ],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/GUI/Gauge.pyc",
+   "pyc_sha256": "03ac2a4ebb4062ad4fa880a64eefdd0de82444f541fe8de172bc19b55aa52524",
+   "redefinitions": [],
+   "relative_output": "reconstructed/candidates/entities/client/Bitcasters/GUI/Gauge.py.txt",
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/GUI/Gauge.py.txt",
+   "source_sha256": "7fb4c4dde6cc362ab755335aaf6e5a854ef6085d90120ef86a657314774e6416"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "doc_exact": 5,
+    "docs_class": 1,
+    "docs_function": 4,
+    "import_level_only": 2,
+    "patches": 0,
+    "pool_only_present": 48,
+    "rows": 1,
+    "scopes": 8,
+    "target_only_distinct_per_scope_int": 2,
+    "target_only_distinct_per_scope_str": 6,
+    "tokens_int": 33,
+    "tokens_str": 20
+   },
+   "output_sha256": "e94000d01df06fde8abc502a98a54b12ca01aee07e534bfbb678a19e6cf91ad3",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/GUI/Inventorybutton.pyc",
+   "pyc_sha256": "8a280453b6928dbd03da79b501a4cfe146c7e3fc61f4ca0755b3c38f5a60c367",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/GUI/Inventorybutton.py.txt",
+   "source_sha256": "e94000d01df06fde8abc502a98a54b12ca01aee07e534bfbb678a19e6cf91ad3"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 1,
+    "doc_changed_class": 1,
+    "doc_changed_function": 2,
+    "doc_exact": 1,
+    "doc_whitespace": 3,
+    "docs_class": 1,
+    "docs_function": 3,
+    "import_level_only": 4,
+    "patches": 3,
+    "pool_only_present": 58,
+    "rows": 1,
+    "scopes": 20,
+    "target_only_distinct_per_scope_int": 4,
+    "target_only_distinct_per_scope_str": 11,
+    "tokens_float": 1,
+    "tokens_int": 27,
+    "tokens_str": 34
+   },
+   "output_sha256": "d150627f796c906e99823cdc3b1a2b68c6b6a63e26e50e7f845f50bc56be31b1",
+   "patches": [
+    {
+     "code_file_offset": 598,
+     "const_path": [
+      5,
+      0
+     ],
+     "evidence": "prologue_store_doc",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "class",
+     "line": 19,
+     "load_const_offset": 6,
+     "new": {
+      "bytes": 468,
+      "sha256": "2601e37102af8ee9cb30f804c4971ca8a9bab67c5de6e94f63bf78ea25d84360",
+      "type": "str"
+     },
+     "new_token_sha256": "7e585dc18f765d61823a8672b08e83af649d8682ddac0cf7a50dd248d8550b50",
+     "old": {
+      "bytes": 517,
+      "sha256": "891fa861adefaba55f82c1da3d4614010e6358bfae131c09253a661846b6fd78",
+      "type": "str"
+     },
+     "old_token_sha256": "191dca7f37c492b573764e6c231b92f3d5cfbf4bd7311361708b65442dd32f95",
+     "scope": "Label",
+     "span": [
+      670,
+      1193
+     ],
+     "value_first_difference": 35
+    },
+    {
+     "code_file_offset": 1280,
+     "const_path": [
+      5,
+      1,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 29,
+     "new": {
+      "bytes": 1594,
+      "sha256": "55c39b7fa5f443bd89d0fabb2e06695ded9d179dbbd3ea157910f7db96339db3",
+      "type": "str"
+     },
+     "new_token_sha256": "e5915ae37f5e5764046c038e46fe4c924262a2e5e62e8040a039a613fa094f6c",
+     "old": {
+      "bytes": 1986,
+      "sha256": "6e2a21e09b27d580e812bfa73595bd02bb7ab61674bb8b9a15e9f2c7d0177697",
+      "type": "str"
+     },
+     "old_token_sha256": "7845c4b2e55e12559869452d702dcd88f9a3c7a35b3552cfa3e78e840bddd30b",
+     "scope": "Label.__init__",
+     "span": [
+      1237,
+      3229
+     ],
+     "value_first_difference": 13
+    },
+    {
+     "code_file_offset": 5782,
+     "const_path": [
+      5,
+      8,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 127,
+     "new": {
+      "bytes": 103,
+      "sha256": "f9d8e08c187a1b017f058813bfe5a4037c156d33f1663e41dd14ee86cd759fb8",
+      "type": "str"
+     },
+     "new_token_sha256": "ecf7128bcd3106ec4add9648997666059c426802ff685eda637ff7cbdfbe795d",
+     "old": {
+      "bytes": 117,
+      "sha256": "c034c6afa85802aaedddce614f8096f2b526a241b8fbc0e4673ee810e3730a2a",
+      "type": "str"
+     },
+     "old_token_sha256": "d3440a0973b64dd977dd8ded7b8ca815f4918299de0c3af61ab23469f4119d3f",
+     "scope": "Label.limitText",
+     "span": [
+      5347,
+      5470
+     ],
+     "value_first_difference": 62
+    }
+   ],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/GUI/Label.pyc",
+   "pyc_sha256": "bf750ada7cfa121e374db5e2792f9fa810adf329d77db9db8c26c93507b398df",
+   "redefinitions": [],
+   "relative_output": "reconstructed/candidates/entities/client/Bitcasters/GUI/Label.py.txt",
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/GUI/Label.py.txt",
+   "source_sha256": "62c556eea588d2ef96da97e470b3f3aaab4cab9a13b8f5940e11f7a528196a4b"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 1,
+    "doc_changed_class": 1,
+    "doc_whitespace": 1,
+    "docs_class": 1,
+    "import_level_only": 2,
+    "patches": 1,
+    "pool_only_present": 34,
+    "rows": 1,
+    "scopes": 9,
+    "target_only_distinct_per_scope_int": 2,
+    "target_only_distinct_per_scope_str": 14,
+    "tokens_int": 3,
+    "tokens_str": 32
+   },
+   "output_sha256": "fec66ac6279d7203176dc7f16d6c0cfae5204c425bf7e2050254de45b4716a73",
+   "patches": [
+    {
+     "code_file_offset": 1524,
+     "const_path": [
+      10,
+      0
+     ],
+     "evidence": "prologue_store_doc",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "class",
+     "line": 49,
+     "load_const_offset": 6,
+     "new": {
+      "bytes": 110,
+      "sha256": "c8eda2817d75f915ca5bdb4b39d3e48cbbbde36b47677f34464f4e45054c35d3",
+      "type": "str"
+     },
+     "new_token_sha256": "d8f586819a360ed11521eaba17b9838084b9cb8f6127954f84b46fd4ffd159d0",
+     "old": {
+      "bytes": 117,
+      "sha256": "706a8a00cabe4ae106d4f5a5bd8ae21fee197d72f8eda45d88973179f67e18cb",
+      "type": "str"
+     },
+     "old_token_sha256": "35e28b38239d7e63c03f988423c0bcb1152ec89de6d685f172e941e44f87f35a",
+     "scope": "MouseEventHandler",
+     "span": [
+      1451,
+      1574
+     ],
+     "value_first_difference": 72
+    }
+   ],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/GUI/MouseEventHandler.pyc",
+   "pyc_sha256": "98f3f52a89dbdbf9e8fa3f1b0a4c309f336c18490e3152e5c7da4110fc744dbd",
+   "redefinitions": [],
+   "relative_output": "reconstructed/candidates/entities/client/Bitcasters/GUI/MouseEventHandler.py.txt",
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/GUI/MouseEventHandler.py.txt",
+   "source_sha256": "9f4b54e7b4cdd14e68846c5deef492604e45559fc0a0f6374784e5cc513008f2"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 1,
+    "doc_changed_class": 1,
+    "doc_changed_function": 1,
+    "doc_whitespace": 2,
+    "docs_class": 1,
+    "docs_function": 1,
+    "import_level_only": 1,
+    "patches": 2,
+    "pool_only_present": 9,
+    "rows": 1,
+    "scopes": 16,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 6,
+    "tokens_int": 4,
+    "tokens_str": 7
+   },
+   "output_sha256": "c8390c49a6acf8a642698ffd0e5972915b6a0db121dc99534bafe8715552c7f8",
+   "patches": [
+    {
+     "code_file_offset": 112,
+     "const_path": [
+      3,
+      0
+     ],
+     "evidence": "prologue_store_doc",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "class",
+     "line": 9,
+     "load_const_offset": 6,
+     "new": {
+      "bytes": 1018,
+      "sha256": "36157c51a47e879f2851f921716d967feb0b2ddf10e0b934767cb561217dbc3b",
+      "type": "str"
+     },
+     "new_token_sha256": "2c54e1af76ff6f14b85a5785ce718b2d978576e1b8da9e2b59fba9d2f95da819",
+     "old": {
+      "bytes": 1116,
+      "sha256": "54354af2a2cb2c3de89c2a1355d9fd555298f803161a4826d6a2d865f00af34c",
+      "type": "str"
+     },
+     "old_token_sha256": "b322a2cdc24511f222498e3ac95aac353a7cc7031c8e71cbc2e4486b1ae8c0ca",
+     "scope": "Slider",
+     "span": [
+      338,
+      1460
+     ],
+     "value_first_difference": 51
+    },
+    {
+     "code_file_offset": 1398,
+     "const_path": [
+      3,
+      1,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 28,
+     "new": {
+      "bytes": 483,
+      "sha256": "780a2f5239e4a8b6f025a62567f78ccea479b95379fdbef653d3712aa1ca95f1",
+      "type": "str"
+     },
+     "new_token_sha256": "abf1ea14f9f4ff2d6476d8224496c87d99ea870436a44d344e7293a3a1e49e79",
+     "old": {
+      "bytes": 595,
+      "sha256": "7c19eddb517bf1a90790189983aef52b1ca9b549e1d361bcafaa638fb58f8a4d",
+      "type": "str"
+     },
+     "old_token_sha256": "ca44a12660df5a18586c0794a5dcd61146b1ecceef1905c2deaf2534c155cddc",
+     "scope": "Slider.__init__",
+     "span": [
+      1538,
+      2139
+     ],
+     "value_first_difference": 13
+    }
+   ],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/GUI/Slider.pyc",
+   "pyc_sha256": "24ef7fb1d2a2cfb34c4eb01097eb6875f9040f36e7068693a6dab306235769d0",
+   "redefinitions": [],
+   "relative_output": "reconstructed/candidates/entities/client/Bitcasters/GUI/Slider.py.txt",
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/GUI/Slider.py.txt",
+   "source_sha256": "0f884e7e228beac2b4af9db868ba26f1d6dd4a0a5844568576ffa6119cef6e37"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 1,
+    "doc_changed_class": 1,
+    "doc_changed_function": 2,
+    "doc_exact": 1,
+    "doc_whitespace": 3,
+    "docs_class": 1,
+    "docs_function": 3,
+    "import_level_only": 1,
+    "patches": 3,
+    "pool_only_present": 36,
+    "rows": 1,
+    "scopes": 11,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 7,
+    "tokens_float": 1,
+    "tokens_int": 4,
+    "tokens_str": 35
+   },
+   "output_sha256": "e6f3dcc3dfabad3c47f36869c9cc4fcbf0d878ff54ab042e11a11501e8c6431f",
+   "patches": [
+    {
+     "code_file_offset": 159,
+     "const_path": [
+      5,
+      0
+     ],
+     "evidence": "prologue_store_doc",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "class",
+     "line": 11,
+     "load_const_offset": 6,
+     "new": {
+      "bytes": 624,
+      "sha256": "fd89d0c80db527cc584e026e79fb9e6e9169a3d5f0fc60a6e6bdd47bc2792726",
+      "type": "str"
+     },
+     "new_token_sha256": "b17b7cd3fdb6d179aa3bb623e1efdf67e026e432bf6b6d432a58c7482bf26b35",
+     "old": {
+      "bytes": 687,
+      "sha256": "b95ee24aeaf27abb1f34bfe81b3070c61d2ef83d7b9f537d107dd8fe62455f1e",
+      "type": "str"
+     },
+     "old_token_sha256": "83515da8ecee2e33858ad1b4b16ad317bc059b6eb6d2f9dd37412eb17f4c5894",
+     "scope": "Textfield",
+     "span": [
+      384,
+      1077
+     ],
+     "value_first_difference": 74
+    },
+    {
+     "code_file_offset": 925,
+     "const_path": [
+      5,
+      1,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 23,
+     "new": {
+      "bytes": 565,
+      "sha256": "8cf15cfc0c2d242d411b7777f260309ae10fbed4f0e50f4bd53fa0b31c82374e",
+      "type": "str"
+     },
+     "new_token_sha256": "cadeb4a7c86eaba9eb7c7b252bcdd04fbd984063021d38ddbc1dc44e1c1d6af9",
+     "old": {
+      "bytes": 761,
+      "sha256": "e92de8b97a70b0a1aa5854aa5054054bbbadcf15eab9a625560e8947b52d4327",
+      "type": "str"
+     },
+     "old_token_sha256": "d4ada6976e68dbfae278250dd7b4951aa4237787adff0b819f84e4c426da3c5e",
+     "scope": "Textfield.__init__",
+     "span": [
+      1121,
+      1888
+     ],
+     "value_first_difference": 13
+    },
+    {
+     "code_file_offset": 4029,
+     "const_path": [
+      5,
+      8,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 89,
+     "new": {
+      "bytes": 190,
+      "sha256": "6aa44e98c27f0159075f71806181519dd0bdb6faeed7bc00975f279ef12ae0fc",
+      "type": "str"
+     },
+     "new_token_sha256": "c57381872e4426368a37eb9b50b7fe5115371e7adc8a982a1177b145720ed1fd",
+     "old": {
+      "bytes": 218,
+      "sha256": "d49cd71e11a48963cf743da3ad92470fce8ee487fa310f3d9d07b14329b3fcaa",
+      "type": "str"
+     },
+     "old_token_sha256": "a38f50a52f2e35df8714ea9a6fe1f20fc6f492532b16cee882263278b7d8e521",
+     "scope": "Textfield.char",
+     "span": [
+      3522,
+      3746
+     ],
+     "value_first_difference": 44
+    }
+   ],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/GUI/TextField.pyc",
+   "pyc_sha256": "c54b0a20861afb1bb477f3b24c6a775f2d89c13ef4608e63a2ce485e719294e1",
+   "redefinitions": [],
+   "relative_output": "reconstructed/candidates/entities/client/Bitcasters/GUI/TextField.py.txt",
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/GUI/TextField.py.txt",
+   "source_sha256": "799ec344a6b4b3d7fdbbac501605ef97de98ebdbc7808558d2c783fc850eeaa9"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 1,
+    "doc_changed_class": 1,
+    "doc_whitespace": 1,
+    "docs_class": 1,
+    "import_level_only": 3,
+    "patches": 1,
+    "pool_only_present": 10,
+    "rows": 1,
+    "scopes": 13,
+    "target_only_distinct_per_scope_int": 3,
+    "target_only_distinct_per_scope_str": 9,
+    "tokens_float": 2,
+    "tokens_int": 2,
+    "tokens_str": 7
+   },
+   "output_sha256": "dc1795202bc5393556121ac0e488c03162ae89ad7cb1fa2527fb05cbec345310",
+   "patches": [
+    {
+     "code_file_offset": 103,
+     "const_path": [
+      3,
+      0
+     ],
+     "evidence": "prologue_store_doc",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "class",
+     "line": 9,
+     "load_const_offset": 6,
+     "new": {
+      "bytes": 158,
+      "sha256": "c2b917b84091e4a580b778c7d578f12d60a471bd705d5aa24ae226d30b077352",
+      "type": "str"
+     },
+     "new_token_sha256": "b8c0f5cf6e635eeadbba1fe0102fbd866f099c447e5e929717dca6e86e0f1bd1",
+     "old": {
+      "bytes": 172,
+      "sha256": "dc8e6d2c92b049c6e74ae5ad5f123f47cd3cab00865b9b5b210b50dee2f298f4",
+      "type": "str"
+     },
+     "old_token_sha256": "0f25645c081307a9bff935972aabb30956605d2795f50885979e061b4b33d052",
+     "scope": "Tooltip",
+     "span": [
+      326,
+      504
+     ],
+     "value_first_difference": 73
+    }
+   ],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/GUI/Tooltip.pyc",
+   "pyc_sha256": "eda96746400a1ee81ccdf0bae056b1c553e451b1ae24d6b9593c21214174bb3f",
+   "redefinitions": [],
+   "relative_output": "reconstructed/candidates/entities/client/Bitcasters/GUI/Tooltip.py.txt",
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/GUI/Tooltip.py.txt",
+   "source_sha256": "9b82dc549996544eb1817b9647c6efa894efe8d5b5a1313c2ca3cc1b2309dca9"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 1,
+    "doc_changed_class": 1,
+    "doc_changed_function": 12,
+    "doc_exact": 2,
+    "doc_whitespace": 13,
+    "docs_class": 1,
+    "docs_function": 14,
+    "import_level_only": 2,
+    "patches": 13,
+    "pool_only_present": 98,
+    "rows": 1,
+    "scopes": 50,
+    "target_only_distinct_per_scope_int": 2,
+    "target_only_distinct_per_scope_str": 26,
+    "tokens_float": 10,
+    "tokens_int": 71,
+    "tokens_str": 32
+   },
+   "output_sha256": "6c6b5cfab1c2c72f1433a98254ced923b24c4fd7f1ac5e66173977447f420560",
+   "patches": [
+    {
+     "code_file_offset": 1666,
+     "const_path": [
+      11,
+      0
+     ],
+     "evidence": "prologue_store_doc",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "class",
+     "line": 45,
+     "load_const_offset": 6,
+     "new": {
+      "bytes": 1481,
+      "sha256": "05469f1eac37b08385c714a51ad15180af87fbf903b9d21dfa708684864763ab",
+      "type": "str"
+     },
+     "new_token_sha256": "d55c3d2146a6c6dcfaf3fb576b36da601fe1a5c5ae53292bdbd6f8db6b32b44b",
+     "old": {
+      "bytes": 1642,
+      "sha256": "c23b57d16e0dccf49b7bb759adfb87f44301d565457379e215fef7036dc4e649",
+      "type": "str"
+     },
+     "old_token_sha256": "5b8bff6d12c5ea627d6e30c629dad7d3cb98f372a5739f1700c3a71807c7b0bb",
+     "scope": "Viewport",
+     "span": [
+      1420,
+      3068
+     ],
+     "value_first_difference": 52
+    },
+    {
+     "code_file_offset": 3745,
+     "const_path": [
+      11,
+      4,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 72,
+     "new": {
+      "bytes": 995,
+      "sha256": "14dc09ce3a655db1079d2193e26f94c227a7ce45a5add5c67086e9a669a93457",
+      "type": "str"
+     },
+     "new_token_sha256": "654f09d0964a78a93036931a69c5fb714bc9fd05936fc83f3b076ad067ba330d",
+     "old": {
+      "bytes": 1233,
+      "sha256": "9ea3c5f5183bea0a185072817e1f7f7776bc7ff87b262be8fe07858aa4683dcf",
+      "type": "str"
+     },
+     "old_token_sha256": "7c2475289f280e45c074df639ead0bd367dcdc895442830537fbc4f9e6c12ea6",
+     "scope": "Viewport.__init__",
+     "span": [
+      3202,
+      4441
+     ],
+     "value_first_difference": 13
+    },
+    {
+     "code_file_offset": 7431,
+     "const_path": [
+      11,
+      13,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 156,
+     "new": {
+      "bytes": 272,
+      "sha256": "98aceacb4f93419c720f3f6a210174fe92aabd874dee121f88bfbd31430d5e58",
+      "type": "str"
+     },
+     "new_token_sha256": "f159a6769ea24a4387824e3c945fab8c719fd8b1c4aa58055d06b4b403ff5558",
+     "old": {
+      "bytes": 328,
+      "sha256": "81162241fa922eec15c539b3902952d685254b4ed5c30b72eef0866c54f8b2ef",
+      "type": "str"
+     },
+     "old_token_sha256": "b03ae05b69c2d688b6e8d9404ea9070be64bf849e7eb0e41c92b0b9612943c87",
+     "scope": "Viewport.setTranslation",
+     "span": [
+      6643,
+      6977
+     ],
+     "value_first_difference": 60
+    },
+    {
+     "code_file_offset": 8032,
+     "const_path": [
+      11,
+      14,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 167,
+     "new": {
+      "bytes": 295,
+      "sha256": "18aa644749d85804d9f197bdc319ffe43e87076339f201def0c74da955e75aca",
+      "type": "str"
+     },
+     "new_token_sha256": "8ad0b2fac8861b9d1a6f6cf71ca6368c9c34ce8cd624a3650cf46508d6e70384",
+     "old": {
+      "bytes": 351,
+      "sha256": "6761ca0295d6aba8ea25c0d7147d2bc32da670779675905df24e7e955dc99eaa",
+      "type": "str"
+     },
+     "old_token_sha256": "7b3dbaac8f53a75d5ba312532154404feeb6a53f2374bd8d26bbc5f7b870d1ce",
+     "scope": "Viewport.translate",
+     "span": [
+      7199,
+      7556
+     ],
+     "value_first_difference": 63
+    },
+    {
+     "code_file_offset": 8541,
+     "const_path": [
+      11,
+      15,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 176,
+     "new": {
+      "bytes": 122,
+      "sha256": "dcdab80af00a5fb18b60def832f94c0bf8a086665fb71b676b85a64ca54d8734",
+      "type": "str"
+     },
+     "new_token_sha256": "e8e9a58256d13b466eb9292bb3fbdca2921bfd3874a89948cc79806fbc594f75",
+     "old": {
+      "bytes": 136,
+      "sha256": "d1744f2123fec5823f20666e4f86766863480f8f23f0e907705dcdf781657ef6",
+      "type": "str"
+     },
+     "old_token_sha256": "9d0b6008349fa642c171f0d6ed2773cac7d1baf031fe58f83228f50e9141ab29",
+     "scope": "Viewport.anchorTo",
+     "span": [
+      7674,
+      7816
+     ],
+     "value_first_difference": 54
+    },
+    {
+     "code_file_offset": 8924,
+     "const_path": [
+      11,
+      16,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 185,
+     "new": {
+      "bytes": 418,
+      "sha256": "3b91697abb24f5e802de44d40b9ab32696c155150691635be0bfc471f09cf53c",
+      "type": "str"
+     },
+     "new_token_sha256": "fcb6b8941a71689d11eb52fb3df11f93ebb6f67e5081baedee001c7d95e5ee9d",
+     "old": {
+      "bytes": 502,
+      "sha256": "9a4300cf0fdde9979b56505a59a60fcebdc929fa65be4983755ec2460632dffc",
+      "type": "str"
+     },
+     "old_token_sha256": "2e1c96761abd2d0e3210b0bf5f4bd4fa3419f6a9cd47e9cb091f923cc3c8c277",
+     "scope": "Viewport.anchorAtCursor",
+     "span": [
+      8001,
+      8509
+     ],
+     "value_first_difference": 62
+    },
+    {
+     "code_file_offset": 9808,
+     "const_path": [
+      11,
+      17,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 202,
+     "new": {
+      "bytes": 553,
+      "sha256": "fdb8b94c1f9006115b2695bb4253c3dc37cd945fc9325dc135c07547cd2c27b2",
+      "type": "str"
+     },
+     "new_token_sha256": "6cc250b80c49b6af33bbd664f600088c362503590b3de55af32adba733e4b71b",
+     "old": {
+      "bytes": 665,
+      "sha256": "ed5e5dc7eeae6f26b8338fc98875c7d19ac65816177dc28149c5dc2df00b56a6",
+      "type": "str"
+     },
+     "old_token_sha256": "cd8901ae6a13d5f726c75d3f411b4cc8737c276e4d73f286df40c196a8751702",
+     "scope": "Viewport.anchorOn",
+     "span": [
+      8909,
+      9580
+     ],
+     "value_first_difference": 59
+    },
+    {
+     "code_file_offset": 11889,
+     "const_path": [
+      11,
+      23,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 240,
+     "new": {
+      "bytes": 249,
+      "sha256": "f3768ad258b7738ecf63cf92025e75fffe906a93cb9144bb052b27014edbed52",
+      "type": "str"
+     },
+     "new_token_sha256": "a085e4c91508259f8ea07f1569a5daecef65fbb62fcafc2c9823486cdd644d25",
+     "old": {
+      "bytes": 291,
+      "sha256": "b3cb341b7497f3f1d7c1199c80c84e277db93c0ed307ad5d4e3006aeb9515712",
+      "type": "str"
+     },
+     "old_token_sha256": "a5671909781071297b4246cc16b9e99d3c3c11b626d38013711e39634a436494",
+     "scope": "Viewport.to",
+     "span": [
+      10803,
+      11100
+     ],
+     "value_first_difference": 60
+    },
+    {
+     "code_file_offset": 12312,
+     "const_path": [
+      11,
+      24,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 247,
+     "new": {
+      "bytes": 194,
+      "sha256": "a18311ef32d2c6aa44cdc567ee984e34b035fe383f6205daf67a74e91d6f3c62",
+      "type": "str"
+     },
+     "new_token_sha256": "7113209ad4d3e62bca75dce9b4029c0f336b5c33cf3803198ee03babc776ce7c",
+     "old": {
+      "bytes": 236,
+      "sha256": "e72cdb4836eee9b1dfa09b723ed82bbdbe6170768f7fa28bdcf5baacce1146dd",
+      "type": "str"
+     },
+     "old_token_sha256": "c3253753e6b06200b7407350bbd4f4e4024fed44c620bdff816d33ec0bbcd718",
+     "scope": "Viewport.sequence",
+     "span": [
+      11183,
+      11425
+     ],
+     "value_first_difference": 74
+    },
+    {
+     "code_file_offset": 12700,
+     "const_path": [
+      11,
+      25,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 254,
+     "new": {
+      "bytes": 230,
+      "sha256": "a1167873c9e621b43f3d76cce44e7ab1b7d0a0df6c2011a38d734d66928b03ee",
+      "type": "str"
+     },
+     "new_token_sha256": "f7ebc8c41547ccc7aa7a9d385d7ba3ad126f5c17b42388ed21157f6c50072d69",
+     "old": {
+      "bytes": 272,
+      "sha256": "a6f3fa8a7b04bc6260b0edc658bb39a4662af813a0c71ad157ef999054bdaf9c",
+      "type": "str"
+     },
+     "old_token_sha256": "837e9df41b23b51850ca851cc1e87a8a3dfcad104901b1cd832fcc6bbda7586b",
+     "scope": "Viewport.loop",
+     "span": [
+      11522,
+      11800
+     ],
+     "value_first_difference": 74
+    },
+    {
+     "code_file_offset": 13104,
+     "const_path": [
+      11,
+      26,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 261,
+     "new": {
+      "bytes": 95,
+      "sha256": "1d0df85ee0d5f3249012e99a246ae96b7dbe53c852006b189ce928208ebff0ea",
+      "type": "str"
+     },
+     "new_token_sha256": "c9ac983a3f1ac502448e909f50e085e92447748a3551fd6fa5e9e4b12c2cad15",
+     "old": {
+      "bytes": 109,
+      "sha256": "b44178e31793a3a49d27c9300014f165483896aaa8f2317375a2df780821b040",
+      "type": "str"
+     },
+     "old_token_sha256": "a3c91391fd952ca7e43578bbf4a2e664c0694d8cdcae9300a2e4bb028fa379f0",
+     "scope": "Viewport.revertColour",
+     "span": [
+      11883,
+      11998
+     ],
+     "value_first_difference": 28
+    },
+    {
+     "code_file_offset": 16500,
+     "const_path": [
+      11,
+      35,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 338,
+     "new": {
+      "bytes": 135,
+      "sha256": "607a3f6502b0ec8515d3c070b18a2c667a99c0b895d408d0a02ee8dc99089f80",
+      "type": "str"
+     },
+     "new_token_sha256": "3efad11d814bb32dfa568fa6cd741044f4c724602b38b984a54226241cda622d",
+     "old": {
+      "bytes": 163,
+      "sha256": "25ac73a14ea20430ee344e33c719065ab45f25324b7a8be46ff5641d1fd3dbf2",
+      "type": "str"
+     },
+     "old_token_sha256": "47744a9b73d31ab97b03902b3855677cc3076fb8836f181bee172c82b5ebec96",
+     "scope": "Viewport.scrollBy",
+     "span": [
+      14612,
+      14781
+     ],
+     "value_first_difference": 48
+    },
+    {
+     "code_file_offset": 21631,
+     "const_path": [
+      11,
+      52,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 436,
+     "new": {
+      "bytes": 139,
+      "sha256": "5ccead4c9a7e3c83562b4f4c5fcb7120f089dfb109fb4e7625baf766ad0fdc3c",
+      "type": "str"
+     },
+     "new_token_sha256": "c8a8c3edf2504ca350b21981669315ab853b26c3ec4d9902e093a868e6324102",
+     "old": {
+      "bytes": 153,
+      "sha256": "a5f08ea358a93cfa8b2cb092a024b8a531281e675358930dcc8e1636dfa5b14e",
+      "type": "str"
+     },
+     "old_token_sha256": "ac49e777810b7f1156e65c2fcfe7333dd3cdc9357f995391e649515aa0ecb4da",
+     "scope": "Viewport.as_dict",
+     "span": [
+      18565,
+      18724
+     ],
+     "value_first_difference": 73
+    }
+   ],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/GUI/Viewport.pyc",
+   "pyc_sha256": "f39d0585fee52b587fe6cf39d7b8a5ff973d8778e4ae038c751702c994101fc1",
+   "redefinitions": [],
+   "relative_output": "reconstructed/candidates/entities/client/Bitcasters/GUI/Viewport.py.txt",
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/GUI/Viewport.py.txt",
+   "source_sha256": "d0b6dee67cd299aa1855d3c931b3f7917168f2aebd9f9f4e0db72af35680b8e5"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "patches": 0,
+    "pool_only_present": 13,
+    "rows": 1,
+    "scopes": 1,
+    "tokens_str": 13
+   },
+   "output_sha256": "2e2419c97992cda612eed237bf9991609ed562a6b4ec18255108a453ea26dde4",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/GUI/__init__.pyc",
+   "pyc_sha256": "4f62a3b6dafa994d124c8b724d721dfa422fc7923c4f1b18aa50a014b95d26dd",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/GUI/__init__.py.txt",
+   "source_sha256": "2e2419c97992cda612eed237bf9991609ed562a6b4ec18255108a453ea26dde4"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 51,
+    "rows": 1,
+    "scopes": 28,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 3,
+    "tokens_float": 1,
+    "tokens_int": 50
+   },
+   "output_sha256": "d75f1b4531e93098eca6cc587d817ccdd857abbbe050d6a8bb70d0ff6b886324",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/Math.pyc",
+   "pyc_sha256": "596c53a16d3cb2042ba5a28a7ca05036dc0c130d2118faa8506a2c8e7e354781",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/Math.py.txt",
+   "source_sha256": "d75f1b4531e93098eca6cc587d817ccdd857abbbe050d6a8bb70d0ff6b886324"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "doc_exact": 5,
+    "docs_function": 5,
+    "import_level_only": 2,
+    "patches": 0,
+    "pool_only_present": 23,
+    "prefix_anchored": 1,
+    "prefix_exact": 1,
+    "rows": 1,
+    "scopes": 7,
+    "target_only_distinct_per_scope_int": 2,
+    "target_only_distinct_per_scope_str": 3,
+    "tokens_int": 2,
+    "tokens_str": 27
+   },
+   "output_sha256": "5eb42b56bc93bac8b20e8b44c669f45504a0ac6b5c2c5c3acb39f387b55c233a",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/OfflineSave.pyc",
+   "pyc_sha256": "9ea06aac8d1c24d2088b3af20c5f0847dcd0e597cc7f8a201e87a4ad0b8035d7",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/OfflineSave.py.txt",
+   "source_sha256": "5eb42b56bc93bac8b20e8b44c669f45504a0ac6b5c2c5c3acb39f387b55c233a"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 6,
+    "rows": 1,
+    "scopes": 6,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 1,
+    "tokens_int": 3,
+    "tokens_str": 3
+   },
+   "output_sha256": "191751166391cd3d59c8656a7fadb9c43f41552b541133d47a2901d29ac1f568",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/ParticleEffect.pyc",
+   "pyc_sha256": "35ac12502e8d60694a186938e546a0351609b3f64ff9cd8859347aa0327bdef0",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/ParticleEffect.py.txt",
+   "source_sha256": "191751166391cd3d59c8656a7fadb9c43f41552b541133d47a2901d29ac1f568"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 1,
+    "doc_changed_class": 1,
+    "doc_changed_function": 1,
+    "doc_exact": 2,
+    "doc_whitespace": 2,
+    "docs_class": 1,
+    "docs_function": 3,
+    "import_level_only": 2,
+    "patches": 2,
+    "pool_only_present": 5,
+    "rows": 1,
+    "scopes": 8,
+    "target_only_distinct_per_scope_int": 2,
+    "target_only_distinct_per_scope_str": 3,
+    "tokens_float": 2,
+    "tokens_int": 1,
+    "tokens_str": 6
+   },
+   "output_sha256": "cbcf3ec87c185849a5184f543238dcc18581fe17a1606257e1b2076d2ab5ef00",
+   "patches": [
+    {
+     "code_file_offset": 96,
+     "const_path": [
+      3,
+      0
+     ],
+     "evidence": "prologue_store_doc",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "class",
+     "line": 9,
+     "load_const_offset": 6,
+     "new": {
+      "bytes": 411,
+      "sha256": "e403c151de75bd32a6e54984c7a5cb053f950f5544d8539b4d9554ecf7ac178b",
+      "type": "str"
+     },
+     "new_token_sha256": "3d47a4514ff8f9243127ccda3797b127e8294156287fcfacaf7948dc3e35d8ac",
+     "old": {
+      "bytes": 446,
+      "sha256": "5d0e7f3fa1a9530f0c1a03021c7c53858a6d18882f4df2e313442246a4673cb7",
+      "type": "str"
+     },
+     "old_token_sha256": "4b56bf205ad8ea98adc9a9affb4c11629a0623ee276fde3ee9b2447388a7f041",
+     "scope": "RepeatedTask",
+     "span": [
+      327,
+      779
+     ],
+     "value_first_difference": 67
+    },
+    {
+     "code_file_offset": 660,
+     "const_path": [
+      3,
+      2,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 19,
+     "new": {
+      "bytes": 500,
+      "sha256": "c001ad1bffd9dedafdc682bd44c1c0fe3d5db1aed6baac3e831a85aaed862b44",
+      "type": "str"
+     },
+     "new_token_sha256": "24d3e578bcae74f3cb2474dd8a653b6110cdc3a9d840a008faba0fc3b48a0a25",
+     "old": {
+      "bytes": 654,
+      "sha256": "51f9e36b11567ca86740c0e0d3dc224d2610e62791879f6e7e4eb76bc29c5b83",
+      "type": "str"
+     },
+     "old_token_sha256": "07318ed5afb7a5cb3416bd37729ad904f872141743f382674ea582528bd029cc",
+     "scope": "RepeatedTask.__init__",
+     "span": [
+      880,
+      1540
+     ],
+     "value_first_difference": 18
+    }
+   ],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/RepeatedTask.pyc",
+   "pyc_sha256": "868b89abc1c11e25f54209cc78b45f1bf996586e741e0118232f4c3adeba9e97",
+   "redefinitions": [],
+   "relative_output": "reconstructed/candidates/entities/client/Bitcasters/RepeatedTask.py.txt",
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/RepeatedTask.py.txt",
+   "source_sha256": "2144c252b62c499f1451745393105e68007afb61d2a54b004e2598d82097ceb6"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "doc_exact": 1,
+    "docs_module": 1,
+    "patches": 0,
+    "pool_only_present": 10,
+    "rows": 1,
+    "scopes": 1,
+    "tokens_str": 11
+   },
+   "output_sha256": "0695bc5fd1d720d6d9b5d4c46bcf11866a3bde1b8edc215380d543279407915e",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/__init__.pyc",
+   "pyc_sha256": "850f68bbf59d6adf3305918d4220a842968d50a7ccb2f2d1413710ba48c9dcd3",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/__init__.py.txt",
+   "source_sha256": "0695bc5fd1d720d6d9b5d4c46bcf11866a3bde1b8edc215380d543279407915e"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "patches": 0,
+    "pool_only_present": 25,
+    "rows": 1,
+    "scopes": 7,
+    "tokens_int": 8,
+    "tokens_str": 17
+   },
+   "output_sha256": "65b6bd93462023416d3eb95ab85bd5152dc9c6af876224fb26e051731b1bcb1d",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/doc.pyc",
+   "pyc_sha256": "8244b8ece9d8acfab129d61d2ad83e51cf4bebc1caa8616c5391d4e9d8ddfd19",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/doc.py.txt",
+   "source_sha256": "65b6bd93462023416d3eb95ab85bd5152dc9c6af876224fb26e051731b1bcb1d"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 172,
+    "rows": 1,
+    "scopes": 3,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 1,
+    "tokens_float": 24,
+    "tokens_int": 14,
+    "tokens_str": 134
+   },
+   "output_sha256": "29f9df3c98cde55fff8cd88ec33c6a42c50f5f93f7a4a366e1557b19867aa585",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/AccountCreation.pyc",
+   "pyc_sha256": "d8964e41abd6ac1ce3f7b538908d155f4454da58b81fdb34e166781f91f16d33",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/AccountCreation.py.txt",
+   "source_sha256": "29f9df3c98cde55fff8cd88ec33c6a42c50f5f93f7a4a366e1557b19867aa585"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 6,
+    "patches": 0,
+    "pool_only_present": 634,
+    "rows": 1,
+    "scopes": 15,
+    "target_only_distinct_per_scope_int": 6,
+    "target_only_distinct_per_scope_str": 7,
+    "tokens_float": 63,
+    "tokens_int": 119,
+    "tokens_str": 452
+   },
+   "output_sha256": "661d06449136c6c2aa6007b8ffe09522a2aacdb318e588c907c6bd746b5aa375",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/CharCreation.pyc",
+   "pyc_sha256": "1e611b1991fe65fa166df721cd0d5fd4dccc2be9f75b837f31ffb0b94fb5488d",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/CharCreation.py.txt",
+   "source_sha256": "661d06449136c6c2aa6007b8ffe09522a2aacdb318e588c907c6bd746b5aa375"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 248,
+    "rows": 1,
+    "scopes": 9,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 2,
+    "tokens_float": 38,
+    "tokens_int": 40,
+    "tokens_str": 170
+   },
+   "output_sha256": "f07e3d7c66ac6533a46769bd81bba5c779360d52a2897d4e251ae40d1abd4699",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/CharSelection.pyc",
+   "pyc_sha256": "5bb56c64f379f7d5788762b06349c865ac49f7933c75946ec2f825ca0adffb45",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/CharSelection.py.txt",
+   "source_sha256": "f07e3d7c66ac6533a46769bd81bba5c779360d52a2897d4e251ae40d1abd4699"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 273,
+    "rows": 1,
+    "scopes": 18,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 6,
+    "tokens_float": 29,
+    "tokens_int": 50,
+    "tokens_str": 194
+   },
+   "output_sha256": "c681e5449c74841763865f27ecb208d703c72b6769f957d465dc18cd189a1d37",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/ChatConsole.pyc",
+   "pyc_sha256": "4be11f8192983761632e6baa0c276e3c1771f0b03e2118aa612d5f5f80544f35",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/ChatConsole.py.txt",
+   "source_sha256": "c681e5449c74841763865f27ecb208d703c72b6769f957d465dc18cd189a1d37"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 1,
+    "doc_changed_class": 1,
+    "doc_changed_function": 21,
+    "doc_exact": 3,
+    "doc_whitespace": 22,
+    "docs_class": 1,
+    "docs_function": 24,
+    "import_level_only": 4,
+    "patches": 22,
+    "pool_only_present": 66,
+    "rows": 1,
+    "scopes": 32,
+    "target_only_distinct_per_scope_int": 4,
+    "target_only_distinct_per_scope_str": 55,
+    "tokens_float": 1,
+    "tokens_int": 31,
+    "tokens_str": 59
+   },
+   "output_sha256": "61a751730e21328fffff3bc39e90626a505377200199f3571481113614fd2386",
+   "patches": [
+    {
+     "code_file_offset": 1783,
+     "const_path": [
+      11,
+      0
+     ],
+     "evidence": "prologue_store_doc",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "class",
+     "line": 66,
+     "load_const_offset": 6,
+     "new": {
+      "bytes": 90,
+      "sha256": "b406fc379ad006eb405091847451fde3e7ec42711ee3849dfdcea4cb3359adf9",
+      "type": "str"
+     },
+     "new_token_sha256": "6fee5e9d566ac6802c3f3644c7eea2cb1932511ed1e29244c1dc4a6639d21748",
+     "old": {
+      "bytes": 97,
+      "sha256": "ccd11fe14b53aac57b9ce41f67e09692e099ada9f89d2e1f4d8b5bdfcf35aca6",
+      "type": "str"
+     },
+     "old_token_sha256": "b41f3cb7865bea2271e08541a2993f1a54c3efd9a8bb212bc87c46596d964bd9",
+     "scope": "Layer",
+     "span": [
+      2217,
+      2320
+     ],
+     "value_first_difference": 75
+    },
+    {
+     "code_file_offset": 2762,
+     "const_path": [
+      11,
+      3,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 86,
+     "new": {
+      "bytes": 137,
+      "sha256": "b1ffc307f43e8d5e4ff5eadaa51918be31c0122a643513ca104f00ae0c14a755",
+      "type": "str"
+     },
+     "new_token_sha256": "f0ec4e3b9a41e81b8a27898228d428d3a118f2489d9480914c2d11ee397eff7b",
+     "old": {
+      "bytes": 165,
+      "sha256": "a96369d58eec19613303b545642bb710b34dd65fc8bb875eea69873eb49de949",
+      "type": "str"
+     },
+     "old_token_sha256": "2da11fb102d05cf4e9134997ee283a146009647eb87b18dbf7472425d0e336df",
+     "scope": "Layer.bind_key",
+     "span": [
+      2697,
+      2868
+     ],
+     "value_first_difference": 69
+    },
+    {
+     "code_file_offset": 3096,
+     "const_path": [
+      11,
+      4,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 93,
+     "new": {
+      "bytes": 121,
+      "sha256": "d1113a0ecebf84532497b0bbd964ac93f09c53cfac5759bbdec909bc9bb2ba14",
+      "type": "str"
+     },
+     "new_token_sha256": "b73c1c2397610b2fcb8f91c47051c4f5b0012745ab5ffb0deb37ff4b48bd489c",
+     "old": {
+      "bytes": 135,
+      "sha256": "d27dced86d4831cd94fac410e17e7fced40528c463f4c042d6c09151b3331746",
+      "type": "str"
+     },
+     "old_token_sha256": "f987975481285457102a133f500b6566db6c8f14f5ef17fff4f056a4694204e3",
+     "scope": "Layer.check_focus",
+     "span": [
+      2982,
+      3123
+     ],
+     "value_first_difference": 64
+    },
+    {
+     "code_file_offset": 3391,
+     "const_path": [
+      11,
+      5,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 99,
+     "new": {
+      "bytes": 122,
+      "sha256": "e9a8b130908d7f58bd211fc612afcdea7e716960dec4b5c1aff56fa61517660f",
+      "type": "str"
+     },
+     "new_token_sha256": "208ddeccdece1faa6fbac459f281c4005d347a75f58ebcede9571af6b7989309",
+     "old": {
+      "bytes": 136,
+      "sha256": "b5eaa194238cb29604df8bf53e3677b30241392a902a813e7790e23c2a41ab65",
+      "type": "str"
+     },
+     "old_token_sha256": "936ecbb2b8155cb0116aae9a110ba680cf158536ed514984faa02b1680f7a466",
+     "scope": "Layer.expect_focus",
+     "span": [
+      3236,
+      3378
+     ],
+     "value_first_difference": 65
+    },
+    {
+     "code_file_offset": 3902,
+     "const_path": [
+      11,
+      6,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 111,
+     "new": {
+      "bytes": 117,
+      "sha256": "6073f26b7158a5d1b1662a6538e68cc9e88470d2bc9971e6c434f802de163950",
+      "type": "str"
+     },
+     "new_token_sha256": "b2b13f2316445137d11724d81ea381bbe8a1365b2002f4a74e24651589424ec4",
+     "old": {
+      "bytes": 131,
+      "sha256": "791cae49d75ee0ce8d3167b3d5185b75fb9ab8bbe35bd496166030de6327df6e",
+      "type": "str"
+     },
+     "old_token_sha256": "f3d3000bda732a9705ff1197cc261a0b67a311ac25deadc8605110f0e0290833",
+     "scope": "Layer.focus",
+     "span": [
+      3763,
+      3900
+     ],
+     "value_first_difference": 64
+    },
+    {
+     "code_file_offset": 4929,
+     "const_path": [
+      11,
+      13,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 141,
+     "new": {
+      "bytes": 215,
+      "sha256": "fefaea56d77b4187b491b790d23bccf546fe434daf94433bd90d707435f6ae58",
+      "type": "str"
+     },
+     "new_token_sha256": "19a863ea7a990bc884ba9b39deb0490533dc3605fecc7ef7d3050934ff9c5f31",
+     "old": {
+      "bytes": 243,
+      "sha256": "d7ed833194e5c1c383184a5626ac0e2991899f376f87441b1dfac671a443e72f",
+      "type": "str"
+     },
+     "old_token_sha256": "789aa75d7d051fe58058f691c2e61b492ba2f6529a775a42538cbbc540da7ae2",
+     "scope": "Layer.char",
+     "span": [
+      4622,
+      4871
+     ],
+     "value_first_difference": 69
+    },
+    {
+     "code_file_offset": 5360,
+     "const_path": [
+      11,
+      14,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 153,
+     "new": {
+      "bytes": 109,
+      "sha256": "7bdd694cb06a1014d3fde49987684e6fae8228e3ed1efc9e11f33751a7c87cf4",
+      "type": "str"
+     },
+     "new_token_sha256": "8a724ba1442991a5f9ce1d07a284c17cc2bf826565e069aa2b76110da98a90f3",
+     "old": {
+      "bytes": 123,
+      "sha256": "77c7a100d2d5fc084126ffb8ce1d4a44e9256feb1615e79a77dbd00d150cc756",
+      "type": "str"
+     },
+     "old_token_sha256": "9cce55d47ae4bebdc5ee80111aac020807f9bc6f656884c9036d4f86b5bf1ac5",
+     "scope": "Layer.erase",
+     "span": [
+      5054,
+      5183
+     ],
+     "value_first_difference": 72
+    },
+    {
+     "code_file_offset": 5678,
+     "const_path": [
+      11,
+      15,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 163,
+     "new": {
+      "bytes": 1382,
+      "sha256": "d98bec4b43e6f33474a4a3abbee13e29f764b38275d7ac123ffa78ad75c8e8d1",
+      "type": "str"
+     },
+     "new_token_sha256": "90c075452ace7b705e4b82db19ca16876eef2fd13533909c39e3125a631ab1f4",
+     "old": {
+      "bytes": 1718,
+      "sha256": "92c2a06a5065b64a9a79abfeae94d8125e91ef41175287c32291dcc74ab7ace3",
+      "type": "str"
+     },
+     "old_token_sha256": "2f706bff0ce6192c6e756cf1e0e886a74abdb3fb26055b6525799bf7a4945b99",
+     "scope": "Layer.__init__",
+     "span": [
+      5394,
+      7118
+     ],
+     "value_first_difference": 70
+    },
+    {
+     "code_file_offset": 8430,
+     "const_path": [
+      11,
+      19,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 211,
+     "new": {
+      "bytes": 107,
+      "sha256": "1964f81510e259c70de84725d1d02ddb99464e60a64a92cbdfb042025a854666",
+      "type": "str"
+     },
+     "new_token_sha256": "5ad1f503faf8e148bcf7fb22dda1e750719404c205680937226c115055c8cbab",
+     "old": {
+      "bytes": 121,
+      "sha256": "897c9963eaf75d57ddc3f872d108608cde02d2ed404bcdd4fff7e3df763e129f",
+      "type": "str"
+     },
+     "old_token_sha256": "791883eab8d68dda208d2682da825d2477ea3f68862b3bfd587eaa07396dce55",
+     "scope": "Layer.focus_my",
+     "span": [
+      8159,
+      8286
+     ],
+     "value_first_difference": 55
+    },
+    {
+     "code_file_offset": 8719,
+     "const_path": [
+      11,
+      20,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 216,
+     "new": {
+      "bytes": 253,
+      "sha256": "bb57c2b9c9592b83d2a1ef68ebe7bfd0a68dfab57b014887101464acb4079654",
+      "type": "str"
+     },
+     "new_token_sha256": "b0a2ff10050753a9727825aaee83090f3b7701fa511d1553623cb599e01d8a61",
+     "old": {
+      "bytes": 295,
+      "sha256": "0e0d02faa227a1fa12818466a35765fe9bdf5d1b9a863c2573a95ba625672396",
+      "type": "str"
+     },
+     "old_token_sha256": "7619cd3ecda8fbfbe063e2af7f1d32c65c7363f102e33100b0062a10adca9834",
+     "scope": "Layer.set_chain_of_command",
+     "span": [
+      8394,
+      8695
+     ],
+     "value_first_difference": 66
+    },
+    {
+     "code_file_offset": 9224,
+     "const_path": [
+      11,
+      21,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 226,
+     "new": {
+      "bytes": 332,
+      "sha256": "ef54c946b959039f2b1d78ebae6ff861fd0101b899353a3c62d089395eef02e7",
+      "type": "str"
+     },
+     "new_token_sha256": "6a2d1bb89b7d7302d7735b77a6b23eac89a18ae32d7b18e01bcb48162c6ef6f7",
+     "old": {
+      "bytes": 416,
+      "sha256": "8d3665c8e2bce22b15731356ec49bf9c49b01fe2d89db470f79d827b1a41040e",
+      "type": "str"
+     },
+     "old_token_sha256": "fddea0a52e10965a7518d1564b9c7a9b2f38118552b9540e237c9179abc8a362",
+     "scope": "Layer.preinit",
+     "span": [
+      8895,
+      9317
+     ],
+     "value_first_difference": 71
+    },
+    {
+     "code_file_offset": 10132,
+     "const_path": [
+      11,
+      24,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 245,
+     "new": {
+      "bytes": 139,
+      "sha256": "24dd95814854dc0ac19e9df7c3e3f9989fcac39becababf9ab372fa2754891ae",
+      "type": "str"
+     },
+     "new_token_sha256": "1cd273473c58de270ec987617be8c7fa2f02a3e4bd8be322e5ac12de18bb5217",
+     "old": {
+      "bytes": 167,
+      "sha256": "960a96899d3513f52809a421a012695ccd4c45bb38e9463adb5f54c9d14cf53f",
+      "type": "str"
+     },
+     "old_token_sha256": "f3f1af2413143b96c54b09188e466372dd2aab666f176b5c777de1a1b926223c",
+     "scope": "Layer.read",
+     "span": [
+      9640,
+      9813
+     ],
+     "value_first_difference": 72
+    },
+    {
+     "code_file_offset": 10447,
+     "const_path": [
+      11,
+      25,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 251,
+     "new": {
+      "bytes": 218,
+      "sha256": "a51185ebbabcb3453411cc7479d2cd3a40ca40311ad0242ccdce5330fcbcd101",
+      "type": "str"
+     },
+     "new_token_sha256": "32fe331b4b5960dbca6358f99af59e26b6a7b1a31d82758f3d7b71ca355dad6a",
+     "old": {
+      "bytes": 260,
+      "sha256": "5b177171cdfaa92032b5486b9db0e937310bf21099fe2af33677fd4ecf744bc9",
+      "type": "str"
+     },
+     "old_token_sha256": "59e47eb0d8ff9b699cbad79dfb4c2001c2ca47a872c7fe65ac3296dea10108ed",
+     "scope": "Layer.write",
+     "span": [
+      9909,
+      10175
+     ],
+     "value_first_difference": 71
+    },
+    {
+     "code_file_offset": 10851,
+     "const_path": [
+      11,
+      26,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 258,
+     "new": {
+      "bytes": 145,
+      "sha256": "80eab49ddf7f22de1b6e006eb1b17b34aa4ebc1fba4a2b59308d730e5c5d4e22",
+      "type": "str"
+     },
+     "new_token_sha256": "e7b2fc4296a636c622279d67fc8fd88a4488b02a2560817087419c01658a4599",
+     "old": {
+      "bytes": 173,
+      "sha256": "1927e8f4a953b388374839b909abf21dccbd4f479f22582c23b8f73515429be4",
+      "type": "str"
+     },
+     "old_token_sha256": "6dad676f88a64ab6e0c40fe0a480d42d74249a159a721528bf4399dc8f067ba1",
+     "scope": "Layer.current_field",
+     "span": [
+      10266,
+      10445
+     ],
+     "value_first_difference": 63
+    },
+    {
+     "code_file_offset": 11207,
+     "const_path": [
+      11,
+      27,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 265,
+     "new": {
+      "bytes": 623,
+      "sha256": "9fac8d56fc5caed41c12277cac6c9ae10b7019d21e54d3503d8ee19661c07c3f",
+      "type": "str"
+     },
+     "new_token_sha256": "d5b587be261744df20446cadf28f1a14d3c22f67c175b51f5e911813c25c8574",
+     "old": {
+      "bytes": 749,
+      "sha256": "49375457894e293f2208d26c2f9e159fab429a65e02d2ac09d5024a5894f5487",
+      "type": "str"
+     },
+     "old_token_sha256": "0b8af3c6418742f321af07bd98e1fae9db62089064e632f7e23f0ea224715b67",
+     "scope": "Layer.dismiss",
+     "span": [
+      10589,
+      11344
+     ],
+     "value_first_difference": 61
+    },
+    {
+     "code_file_offset": 12654,
+     "const_path": [
+      12,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 289,
+     "new": {
+      "bytes": 1627,
+      "sha256": "c84a7e7cc45f39280cfaffc6b9ecc91ef1ec90905c9ad5f6fbad468a622e122e",
+      "type": "str"
+     },
+     "new_token_sha256": "b375170de301906123afdd4ce5487dc18bd3998c307e4de26b39ac84701c85b7",
+     "old": {
+      "bytes": 1816,
+      "sha256": "8c6bb53a55a1df24136416d82054168ae52881337018c62a15e3ae40247c67f1",
+      "type": "str"
+     },
+     "old_token_sha256": "54cf82557e8b95b5cdd080712d2d73cfa9aa51d859620b784f62b79791393c67",
+     "scope": "create",
+     "span": [
+      11705,
+      13527
+     ],
+     "value_first_difference": 72
+    },
+    {
+     "code_file_offset": 14644,
+     "const_path": [
+      13,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 324,
+     "new": {
+      "bytes": 912,
+      "sha256": "4ac3398a8175212a2157984cb0a3228ae6aa58d626cca61bdcca1fe97d7ef70c",
+      "type": "str"
+     },
+     "new_token_sha256": "107bc924ab322d99e7a9dfab487961e2168ad842e857c7c87c0f2aafbe5cb6fc",
+     "old": {
+      "bytes": 1024,
+      "sha256": "e11f86a41f886bf1a9055f7dbbcc0acfefab47b455bd776830abf83bbeb407e2",
+      "type": "str"
+     },
+     "old_token_sha256": "444b823480773ab5b85b86583ad7bcfe4c56afbd088157ae132baafc71b802d4",
+     "scope": "attach_child",
+     "span": [
+      13818,
+      14848
+     ],
+     "value_first_difference": 70
+    },
+    {
+     "code_file_offset": 15820,
+     "const_path": [
+      14,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 347,
+     "new": {
+      "bytes": 462,
+      "sha256": "cfb119c1246b003f8ee54e739dacbc1d01834cd56a9f902c8cfdf768ed7282c4",
+      "type": "str"
+     },
+     "new_token_sha256": "efdbdd2b34a8925a40c98eabca4678bb24ad72539892c5253f6f585f541ea9da",
+     "old": {
+      "bytes": 518,
+      "sha256": "787e6f7f1637cbc3ab750141e50b9249a5a4e1f6c71be7a8e817abb11f373125",
+      "type": "str"
+     },
+     "old_token_sha256": "ba4fa41831011a8f8c843607c1b799f18160f3687b861ff1d54f3471c97d1387",
+     "scope": "dialog",
+     "span": [
+      14999,
+      15523
+     ],
+     "value_first_difference": 73
+    },
+    {
+     "code_file_offset": 16640,
+     "const_path": [
+      15,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 367,
+     "new": {
+      "bytes": 381,
+      "sha256": "fd68a876ef72d4ebf4aee12e268ff024102860f696675c773dc9061ebbb6b0f9",
+      "type": "str"
+     },
+     "new_token_sha256": "f64a650c7c20f04e01353f4d74c1c1d768201ebce269ea1cdb324fd55b304c54",
+     "old": {
+      "bytes": 423,
+      "sha256": "0d4613a3b8c4436218dd02b117e41e630f45cb01694f7aef9f95d75a9413b5b8",
+      "type": "str"
+     },
+     "old_token_sha256": "a0457f8d5d8879c758fa9b358aa6c4092352478c52a5761855bb7999fb557e8e",
+     "scope": "notify",
+     "span": [
+      15804,
+      16233
+     ],
+     "value_first_difference": 70
+    },
+    {
+     "code_file_offset": 17253,
+     "const_path": [
+      16,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 378,
+     "new": {
+      "bytes": 523,
+      "sha256": "61352b0a5c6d1d69ffb4c0c65ae4de2e79fd1b61d4b2cead2774e07b9fba53b7",
+      "type": "str"
+     },
+     "new_token_sha256": "736fbf9d290236a501d96851de9318cc50ec0cf5ddc653f5dc6c5cbd428f9503",
+     "old": {
+      "bytes": 579,
+      "sha256": "32d4cb6c3f4cfd124f28778bcea1a3030f58a3fbdd86cc9e52d3396696d3e29d",
+      "type": "str"
+     },
+     "old_token_sha256": "711e42908e5cf6ef5b134127decefda27e13698d0e9364d832266f44b038a88b",
+     "scope": "ask",
+     "span": [
+      16384,
+      16969
+     ],
+     "value_first_difference": 68
+    },
+    {
+     "code_file_offset": 18027,
+     "const_path": [
+      17,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 391,
+     "new": {
+      "bytes": 64,
+      "sha256": "0e1e95c618e24f2e6ca0c188ac2c093513d241fe6480bbb4b5415eb9bd671610",
+      "type": "str"
+     },
+     "new_token_sha256": "4b4daf4fab430b239cbff0754dd1878ed6e516d1210b06092f073dab0f66e123",
+     "old": {
+      "bytes": 71,
+      "sha256": "c384d7b12f41bab94f40c03a650c6e43548137fb96674603c4fbae9d28d2bec0",
+      "type": "str"
+     },
+     "old_token_sha256": "4f8ea0926b54b4c9041b08e5b09569cd15b8e20e03bc4b3a27c50d162ae8fb42",
+     "scope": "help",
+     "span": [
+      17088,
+      17165
+     ],
+     "value_first_difference": 32
+    },
+    {
+     "code_file_offset": 18254,
+     "const_path": [
+      18,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 397,
+     "new": {
+      "bytes": 175,
+      "sha256": "5eb61b9ecb8b9fa93ce684e59eebff5427a46bcbb0ba0b543f6aab94ae4890c5",
+      "type": "str"
+     },
+     "new_token_sha256": "489a2e938fdfdc0f36bb6e09c438bc43eb8f013d308ec6aa79564d6f2de8ffbf",
+     "old": {
+      "bytes": 189,
+      "sha256": "183a505dcf72fb471680094d8fed0e6ed98ae8b156ca4016ed7bd2ad5680ca38",
+      "type": "str"
+     },
+     "old_token_sha256": "06c197f6d29dcc87665383fdf73303a3894dc2ffb8542e2e407d9569ca2ffcdb",
+     "scope": "tos_pp",
+     "span": [
+      17227,
+      17422
+     ],
+     "value_first_difference": 71
+    }
+   ],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/Factory.pyc",
+   "pyc_sha256": "d56bfba282ba7a3b9258d7d14338b288d5c3c68e2543f2ebfa78e06962774ec0",
+   "redefinitions": [],
+   "relative_output": "reconstructed/candidates/entities/client/Bitcasters/layers/Factory.py.txt",
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/Factory.py.txt",
+   "source_sha256": "5e8da3f612b625c380508ae6794b4996f9a9f48db5f2e88d4db126295cc40fac"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 114,
+    "rows": 1,
+    "scopes": 5,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 1,
+    "tokens_float": 14,
+    "tokens_int": 13,
+    "tokens_str": 87
+   },
+   "output_sha256": "6e3f94d29adec2e9195e28c9107c62dbb92b359859384902a71f4a9fbf9f1fa6",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/Leaderboard.pyc",
+   "pyc_sha256": "433f688652065e4997ca0795950869081b614886d6e2c6d7ec57b3f0fc13e949",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/Leaderboard.py.txt",
+   "source_sha256": "6e3f94d29adec2e9195e28c9107c62dbb92b359859384902a71f4a9fbf9f1fa6"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 53,
+    "rows": 1,
+    "scopes": 3,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 1,
+    "tokens_float": 9,
+    "tokens_int": 7,
+    "tokens_str": 37
+   },
+   "output_sha256": "a74157d17a11ba96bdfa327a9330af977696844ded425bb62cfa09625caec3f8",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/Loading.pyc",
+   "pyc_sha256": "50850f11d71f80b82191f41dde725e0596c0844e96378e2dee0382565684e443",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/Loading.py.txt",
+   "source_sha256": "a74157d17a11ba96bdfa327a9330af977696844ded425bb62cfa09625caec3f8"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 2,
+    "patches": 0,
+    "pool_only_present": 182,
+    "rows": 1,
+    "scopes": 4,
+    "target_only_distinct_per_scope_int": 2,
+    "target_only_distinct_per_scope_str": 3,
+    "tokens_float": 24,
+    "tokens_int": 21,
+    "tokens_str": 137
+   },
+   "output_sha256": "2e24af4a4b15a670023fa88f420e1fc2335141e8dae313183acf281bb2ec03fb",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/Login.pyc",
+   "pyc_sha256": "3679367377f944a5855323fe85b084726312c80b62c94dd468b988d4e1462a5d",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/Login.py.txt",
+   "source_sha256": "2e24af4a4b15a670023fa88f420e1fc2335141e8dae313183acf281bb2ec03fb"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 2,
+    "patches": 0,
+    "pool_only_present": 38,
+    "rows": 1,
+    "scopes": 4,
+    "target_only_distinct_per_scope_int": 2,
+    "target_only_distinct_per_scope_str": 2,
+    "tokens_float": 6,
+    "tokens_int": 2,
+    "tokens_str": 30
+   },
+   "output_sha256": "2dc52abda848e4e4d065a75b7ddd5ee91f28f62fecc33f1970d4508c732186e8",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/MainMenu.pyc",
+   "pyc_sha256": "348033270471c340f46888a507abfe7c50355210012572b93544cb32f5036cd9",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/MainMenu.py.txt",
+   "source_sha256": "2dc52abda848e4e4d065a75b7ddd5ee91f28f62fecc33f1970d4508c732186e8"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 1,
+    "doc_changed_function": 1,
+    "doc_exact": 1,
+    "doc_whitespace": 1,
+    "docs_function": 2,
+    "import_level_only": 5,
+    "patches": 1,
+    "pool_only_present": 127,
+    "prefix_anchored": 1,
+    "prefix_exact": 1,
+    "rows": 1,
+    "scopes": 14,
+    "target_only_distinct_per_scope_int": 5,
+    "target_only_distinct_per_scope_str": 13,
+    "tokens_float": 27,
+    "tokens_int": 59,
+    "tokens_str": 44
+   },
+   "output_sha256": "cb00cd986072fb7417973448b67990ad216e1bd0f88cfe4a7ff74fe99ff2baac",
+   "patches": [
+    {
+     "code_file_offset": 590,
+     "const_path": [
+      23,
+      0,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 27,
+     "new": {
+      "bytes": 104,
+      "sha256": "0194218e4f4290fa2b4f2c4ec0586313d3455a3c082e85881f831dedf6ec6d39",
+      "type": "str"
+     },
+     "new_token_sha256": "e49dcdf8a73274970101025e9646fd9b9d1d581cf932fc8ae4df4f85a2d2b352",
+     "old": {
+      "bytes": 118,
+      "sha256": "eabb5792a3877b7fb29b0718ec7447148ec19f0780f678939f4e640294826913",
+      "type": "str"
+     },
+     "old_token_sha256": "994eae5c86254aab09ca54cdcdd925ba3cd1d878f7b1e7d69473717ed6f98ae1",
+     "scope": "MinimapTranslation.__init__",
+     "span": [
+      970,
+      1094
+     ],
+     "value_first_difference": 55
+    }
+   ],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/PlayerStatus.pyc",
+   "pyc_sha256": "06c5aeff5a5cb92a126ebcb9001c3b46860eec3349df5bb4ba4e1325d4b9295f",
+   "redefinitions": [],
+   "relative_output": "reconstructed/candidates/entities/client/Bitcasters/layers/PlayerStatus.py.txt",
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/PlayerStatus.py.txt",
+   "source_sha256": "1996a268e0f01f3a39fd691fc182e28272ba62dd6429decd993b80925d906d15"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 102,
+    "rows": 1,
+    "scopes": 3,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 2,
+    "tokens_float": 15,
+    "tokens_int": 10,
+    "tokens_str": 77
+   },
+   "output_sha256": "eea3d5cb402452f662f2515655db06b0afd1d5defebc088e2edef8d983e9567d",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/Prelogin.pyc",
+   "pyc_sha256": "fbf6e2884607e502e8d710a15e3834cc6910d2754431c3035ac0cbb70e0232ea",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/Prelogin.py.txt",
+   "source_sha256": "eea3d5cb402452f662f2515655db06b0afd1d5defebc088e2edef8d983e9567d"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 126,
+    "rows": 1,
+    "scopes": 8,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 1,
+    "tokens_float": 18,
+    "tokens_int": 27,
+    "tokens_str": 81
+   },
+   "output_sha256": "a75a715d0749da809db8139f43eec4417f754c45e6eec8308aa47b766478a792",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/RaceStatus.pyc",
+   "pyc_sha256": "c764ed9c24bc38597a97621e8d7f1f2041f45a65aea0be8513a59d8092850f3d",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/RaceStatus.py.txt",
+   "source_sha256": "a75a715d0749da809db8139f43eec4417f754c45e6eec8308aa47b766478a792"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 8,
+    "rows": 1,
+    "scopes": 4,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 1,
+    "tokens_str": 8
+   },
+   "output_sha256": "f15cce32d571496d99b6edc5743664230a564fc22e71df51ae038b3c0c6764f2",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/Tooltip.pyc",
+   "pyc_sha256": "89c9b8c0faa892bcf0497abeb63c31c5c4d22574016b38b25ce5e54fd09eec1c",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/Tooltip.py.txt",
+   "source_sha256": "f15cce32d571496d99b6edc5743664230a564fc22e71df51ae038b3c0c6764f2"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "patches": 0,
+    "pool_only_present": 28,
+    "rows": 1,
+    "scopes": 1,
+    "tokens_str": 28
+   },
+   "output_sha256": "091452924edc44d7920e2190af555bdb79c6e506d4dc53bd3702987119bfddfe",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/__init__.pyc",
+   "pyc_sha256": "8d0ec6fef26b42f1fcf367b9eec01c99ba0b46d30fa49ba6c015e29fcf263bb9",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/__init__.py.txt",
+   "source_sha256": "091452924edc44d7920e2190af555bdb79c6e506d4dc53bd3702987119bfddfe"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 2,
+    "patches": 0,
+    "pool_only_present": 185,
+    "rows": 1,
+    "scopes": 4,
+    "target_only_distinct_per_scope_int": 2,
+    "target_only_distinct_per_scope_str": 3,
+    "tokens_float": 28,
+    "tokens_int": 42,
+    "tokens_str": 115
+   },
+   "output_sha256": "b66b825547b5c34858f8ac3423644dd441bd711377e8d6c4ea9a3b83bd3b25a7",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/branding.pyc",
+   "pyc_sha256": "4b9f17ac6761f7741bb234164727c0e8fb7b6d7c8c6e77d5042fb2bde0853154",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/branding.py.txt",
+   "source_sha256": "b66b825547b5c34858f8ac3423644dd441bd711377e8d6c4ea9a3b83bd3b25a7"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "patches": 0,
+    "pool_only_present": 168,
+    "rows": 1,
+    "scopes": 1,
+    "tokens_float": 28,
+    "tokens_int": 42,
+    "tokens_str": 98
+   },
+   "output_sha256": "b2d2ebf3e09820899cfbf8039f8b1a851723d72b5f5b08b9998263e6688ab32c",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/branding_splash.pyc",
+   "pyc_sha256": "95f132fb9d93a0c01c1869e68f2a1fa967c443a8cfc1f22b1bade2aba22d2423",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/branding_splash.py.txt",
+   "source_sha256": "b2d2ebf3e09820899cfbf8039f8b1a851723d72b5f5b08b9998263e6688ab32c"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 1,
+    "doc_changed_function": 2,
+    "doc_exact": 1,
+    "doc_whitespace": 2,
+    "docs_class": 1,
+    "docs_function": 2,
+    "import_level_only": 3,
+    "patches": 2,
+    "pool_only_present": 62,
+    "rows": 1,
+    "scopes": 5,
+    "target_only_distinct_per_scope_int": 3,
+    "target_only_distinct_per_scope_str": 14,
+    "tokens_float": 14,
+    "tokens_int": 13,
+    "tokens_str": 38
+   },
+   "output_sha256": "e9a9ab9144aee819b863d0c042c7d38f5fc08672205ff2a87cd660bbbe0990e7",
+   "patches": [
+    {
+     "code_file_offset": 915,
+     "const_path": [
+      25,
+      1,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 32,
+     "new": {
+      "bytes": 1129,
+      "sha256": "b50e22b99633c4636f888a2d5af254e0e63ef1328662a444bf41acb1140b2b87",
+      "type": "str"
+     },
+     "new_token_sha256": "e3f700fee1f9f9531a23957dd3303ff28589a92270321e039560f8388b9b1060",
+     "old": {
+      "bytes": 1395,
+      "sha256": "6e6177deb578319b9f2695327c6ee6f2d4c21a1b9946ee0a71be9839ba840785",
+      "type": "str"
+     },
+     "old_token_sha256": "aa8636a923b767cd29f1208a2f90c69a8b07f4accba170d076418a3f5374c18b",
+     "scope": "Layer.preinit",
+     "span": [
+      997,
+      2398
+     ],
+     "value_first_difference": 69
+    },
+    {
+     "code_file_offset": 2793,
+     "const_path": [
+      28,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 68,
+     "new": {
+      "bytes": 706,
+      "sha256": "4a2e2967e50885af08e2a2e3be51e43d49dac4a7ada12621b3f6a77062d920af",
+      "type": "str"
+     },
+     "new_token_sha256": "4ef17953b31d373b1376a57d49d1cda2f2bc63a0a3b26c41f22a7e7bfb9099a9",
+     "old": {
+      "bytes": 797,
+      "sha256": "219f9aeda975a5c2011015c64ba16e772e395e8ffe43e167bec7c6262d04ba7d",
+      "type": "str"
+     },
+     "old_token_sha256": "910ba58978f123e94c0e72ef6c72c95453c0aa96e4e35ff1785d4af88344f8ad",
+     "scope": "create",
+     "span": [
+      3087,
+      3890
+     ],
+     "value_first_difference": 69
+    }
+   ],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/circle_menu.pyc",
+   "pyc_sha256": "3a901eab63b2a158e3c976c45058d6667ecf1570240f88029ffce45d36fb223f",
+   "redefinitions": [],
+   "relative_output": "reconstructed/candidates/entities/client/Bitcasters/layers/circle_menu.py.txt",
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/circle_menu.py.txt",
+   "source_sha256": "738c1f059bb4ebe9f3132dfc59da2869a6d4badde801a091ae5f17510cbc89a9"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 109,
+    "prefix_anchored": 1,
+    "prefix_exact": 1,
+    "rows": 1,
+    "scopes": 4,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 1,
+    "tokens_float": 12,
+    "tokens_int": 23,
+    "tokens_str": 75
+   },
+   "output_sha256": "b02ebd74f31d7b28f7b49b4e494fbd79183cc4446f49308e65c08c1bd138a7dd",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/dialog.pyc",
+   "pyc_sha256": "015ed7da644c8cc8ae731a717fe76dca9b4d3d40a054e5d09989bef92c9f3bf0",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/dialog.py.txt",
+   "source_sha256": "b02ebd74f31d7b28f7b49b4e494fbd79183cc4446f49308e65c08c1bd138a7dd"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 2,
+    "patches": 0,
+    "pool_only_present": 83,
+    "rows": 1,
+    "scopes": 9,
+    "target_only_distinct_per_scope_int": 2,
+    "target_only_distinct_per_scope_str": 2,
+    "tokens_float": 8,
+    "tokens_int": 11,
+    "tokens_str": 64
+   },
+   "output_sha256": "b73183331e9666e938ebc14cc9f7cf7b8d122b0cc627fbcd6b7fe86c3569dc62",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/help.pyc",
+   "pyc_sha256": "881d2baacb41bfe1c16435fade9d09a7968cae61aa4613fe358218eee2cfafd9",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/help.py.txt",
+   "source_sha256": "b73183331e9666e938ebc14cc9f7cf7b8d122b0cc627fbcd6b7fe86c3569dc62"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 1,
+    "doc_changed_function": 4,
+    "doc_whitespace": 4,
+    "docs_function": 4,
+    "import_level_only": 4,
+    "patches": 4,
+    "pool_only_present": 192,
+    "rows": 1,
+    "scopes": 9,
+    "target_only_distinct_per_scope_int": 4,
+    "target_only_distinct_per_scope_str": 8,
+    "tokens_float": 15,
+    "tokens_int": 74,
+    "tokens_str": 107
+   },
+   "output_sha256": "956e8043a728da3595f72c19a5e109526d9170587623b9a72c95373ca667923a",
+   "patches": [
+    {
+     "code_file_offset": 2756,
+     "const_path": [
+      41,
+      2,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 91,
+     "new": {
+      "bytes": 261,
+      "sha256": "a013ab3f8a685856f0daae9fd912de50ce99e84baf4d21e4b42daa1246c06ff2",
+      "type": "str"
+     },
+     "new_token_sha256": "7795a4b07d065c312da566b99ea30031e91a951838a99bfd663f68a36c044010",
+     "old": {
+      "bytes": 317,
+      "sha256": "3ce8fe970cd23a53796874a3561c5306cd80d73493cbadd8bdbfe64af10bbe7d",
+      "type": "str"
+     },
+     "old_token_sha256": "d4bfdec235ba0a3f3258eca496a3d1669c49f822537dfe96ceccae36da2c4254",
+     "scope": "Layer.update",
+     "span": [
+      3323,
+      3646
+     ],
+     "value_first_difference": 29
+    },
+    {
+     "code_file_offset": 3672,
+     "const_path": [
+      41,
+      4,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 114,
+     "new": {
+      "bytes": 109,
+      "sha256": "8ae5cdd485d5dcac08df25dd9aeaa05882879b3d171bfb82f83fce6bdf023a01",
+      "type": "str"
+     },
+     "new_token_sha256": "0f23b40474796d639a8d5b462a88275b9d23d64ad3fc5c198ed0159939d71e54",
+     "old": {
+      "bytes": 123,
+      "sha256": "2e33ddae30bd7ccaa497cb7e7ed95abb8e08241a390a3dca1b57301166902851",
+      "type": "str"
+     },
+     "old_token_sha256": "6173ee9fba0cef29774bf5ac3ed3ec7cdb458b705d3d7c713e092e3d9a0c547b",
+     "scope": "Layer.pull_out",
+     "span": [
+      4256,
+      4385
+     ],
+     "value_first_difference": 54
+    },
+    {
+     "code_file_offset": 4009,
+     "const_path": [
+      41,
+      5,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 122,
+     "new": {
+      "bytes": 109,
+      "sha256": "f44098cca3bf3ae393aaa962d583a935b50cc8d51cb84644690bb2830390171f",
+      "type": "str"
+     },
+     "new_token_sha256": "01b29f31d9d9b39333c7f5a5626f374bb7d721913ae7b617b9d902a1c9fad83e",
+     "old": {
+      "bytes": 123,
+      "sha256": "c179b91826ee84cbfba6c2c3a1761394947e97a14ca705e133811c7952bf3e42",
+      "type": "str"
+     },
+     "old_token_sha256": "50538c61ad8f33efca4174a385ce4691ffa48137b1370bcf76395f74cc9ba70d",
+     "scope": "Layer.push_in",
+     "span": [
+      4549,
+      4678
+     ],
+     "value_first_difference": 54
+    },
+    {
+     "code_file_offset": 4337,
+     "const_path": [
+      41,
+      6,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 130,
+     "new": {
+      "bytes": 105,
+      "sha256": "198d9160e07f396b2e8b6a70985b59844a8197ec7a4883f116edff33652a27b5",
+      "type": "str"
+     },
+     "new_token_sha256": "a0c17d080761a965743c87170fbf6320f9f69c95bec8df36c51b9f6bb53e909f",
+     "old": {
+      "bytes": 119,
+      "sha256": "f20d4ff9836a0c4edc9502e73aca3f0977d4dd31c7b9063b4a1711cd036b5142",
+      "type": "str"
+     },
+     "old_token_sha256": "dddf0aa5048df4fb6fa11bb05837d8c9d7cc944ec9957e0d67b61f3a4b26d2d2",
+     "scope": "Layer.fade",
+     "span": [
+      4843,
+      4968
+     ],
+     "value_first_difference": 50
+    }
+   ],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/inventory.pyc",
+   "pyc_sha256": "c87247dbc7f49fe3644062ce2e81b502838b72d2d9e2fc8a2bef699f5fad30b0",
+   "redefinitions": [],
+   "relative_output": "reconstructed/candidates/entities/client/Bitcasters/layers/inventory.py.txt",
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/inventory.py.txt",
+   "source_sha256": "7966bd4cdbb36255df4434999348e4a1a6d9cd5215457593b0c9af7402f66c17"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 60,
+    "rows": 1,
+    "scopes": 2,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 1,
+    "tokens_int": 15,
+    "tokens_str": 45
+   },
+   "output_sha256": "e50b77a1c9395f71776bb16f2cca708f600bb98eea3bcce0ce58dc90f549d9d3",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/leftgui.pyc",
+   "pyc_sha256": "59af47369b16c3882831f6f9c18bb6f31459b013ee3ab2823e80e571ee79a991",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/leftgui.py.txt",
+   "source_sha256": "e50b77a1c9395f71776bb16f2cca708f600bb98eea3bcce0ce58dc90f549d9d3"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 1,
+    "doc_changed_function": 3,
+    "doc_exact": 1,
+    "doc_whitespace": 3,
+    "docs_class": 1,
+    "docs_function": 3,
+    "import_level_only": 2,
+    "patches": 3,
+    "pool_only_present": 22,
+    "rows": 1,
+    "scopes": 5,
+    "target_only_distinct_per_scope_int": 2,
+    "target_only_distinct_per_scope_str": 9,
+    "tokens_float": 2,
+    "tokens_int": 4,
+    "tokens_str": 20
+   },
+   "output_sha256": "207552cc888e1cc13d79588c7e2d3d0851e43e42fba81291c2a4355983c610f9",
+   "patches": [
+    {
+     "code_file_offset": 185,
+     "const_path": [
+      0,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 9,
+     "new": {
+      "bytes": 632,
+      "sha256": "5928f6f781858675a93552631d87a434a06af58448e8de05ba1e01177cbd8864",
+      "type": "str"
+     },
+     "new_token_sha256": "59e08bb86b879a4aa46408981ba89bf9fb46a8752ef928dbdb5c3c0eb979a4df",
+     "old": {
+      "bytes": 709,
+      "sha256": "30250e48efcb1f94076725d5c663ae647e6c5bc92587ecfc020553ad4855da6e",
+      "type": "str"
+     },
+     "old_token_sha256": "2ce34ad9733ddcb26e07c08c206c0df12aa800e87b1377634e16b456d23c4154",
+     "scope": "add_options_to",
+     "span": [
+      364,
+      1079
+     ],
+     "value_first_difference": 66
+    },
+    {
+     "code_file_offset": 1778,
+     "const_path": [
+      9,
+      1,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 41,
+     "new": {
+      "bytes": 558,
+      "sha256": "65db73314dc2bdac5c2df5fdda03b6f77614f50b4e970f5ebf2128190e202fb8",
+      "type": "str"
+     },
+     "new_token_sha256": "1098261c6f43cc2c48d5bf73d30b40c67577803d2694a23023db2da7d50c5b55",
+     "old": {
+      "bytes": 670,
+      "sha256": "928189c66d9549c71610cd4202a8024a7d6dc7461bc664e8620bee9d6de2af75",
+      "type": "str"
+     },
+     "old_token_sha256": "f8067733463689eee85cd42e6621bd9e68f2aed27fb61bb9806abffb119c3181",
+     "scope": "Layer.preinit",
+     "span": [
+      1791,
+      2467
+     ],
+     "value_first_difference": 72
+    },
+    {
+     "code_file_offset": 2714,
+     "const_path": [
+      10,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 55,
+     "new": {
+      "bytes": 529,
+      "sha256": "a9870212bdd85c5e0458884fa4fe069c6313198d935c6298c77f12a44db45587",
+      "type": "str"
+     },
+     "new_token_sha256": "db46b71d8a4a01607a3642200a5a0160b584d316e3c5978b353fbfd17242f163",
+     "old": {
+      "bytes": 585,
+      "sha256": "5d480ff6fcae5d1f6a2759a823629f963764414155a05d01105afef663ff699e",
+      "type": "str"
+     },
+     "old_token_sha256": "287e949169f4245fbee5fe241fc0f2e9ec03078a0ea3e2377f193b210cdde3db",
+     "scope": "create",
+     "span": [
+      2645,
+      3236
+     ],
+     "value_first_difference": 69
+    }
+   ],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/rectangle_menu.pyc",
+   "pyc_sha256": "16cbcfeb3151e17b15b1bab36eac7962be005401fcc359235d7925b337f73de2",
+   "redefinitions": [],
+   "relative_output": "reconstructed/candidates/entities/client/Bitcasters/layers/rectangle_menu.py.txt",
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/rectangle_menu.py.txt",
+   "source_sha256": "ef78d7b4b72aac40b7d75ac82b7f872d351e08866c7178a0f3b1cb1ceb8edaf4"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 29,
+    "rows": 1,
+    "scopes": 4,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 1,
+    "tokens_float": 5,
+    "tokens_int": 7,
+    "tokens_str": 17
+   },
+   "output_sha256": "9de0eac2bc7d340469617029f8479126770a9849894ae619081ab6edeb68a24d",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/resizable_tooltip.pyc",
+   "pyc_sha256": "a871e6e06daf5cfdc06c64b1f64f034c299280753c54f5627a4f0958dd3ddbf5",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/resizable_tooltip.py.txt",
+   "source_sha256": "9de0eac2bc7d340469617029f8479126770a9849894ae619081ab6edeb68a24d"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 72,
+    "rows": 1,
+    "scopes": 5,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 1,
+    "tokens_float": 6,
+    "tokens_int": 25,
+    "tokens_str": 41
+   },
+   "output_sha256": "4492b363b688e7d21e1d59b6b15962f08045bd0e42ddccb480eef73c282a66f2",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/shop.pyc",
+   "pyc_sha256": "0871380e51c6154c490a94a8ef5cd7afe96c1b1ea8936a000583a8d6a3f19e73",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/shop.py.txt",
+   "source_sha256": "4492b363b688e7d21e1d59b6b15962f08045bd0e42ddccb480eef73c282a66f2"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 37,
+    "rows": 1,
+    "scopes": 3,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 1,
+    "tokens_float": 4,
+    "tokens_int": 2,
+    "tokens_str": 31
+   },
+   "output_sha256": "229d04928d4398755ef3a877a3cfb506ef89b76be527a23369b8a2c28c9bdc2a",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/summary.pyc",
+   "pyc_sha256": "d5888895c4eae3cfbeae509c87f0cfc63d7f4e03540027e04c02f5e0d53d45eb",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/summary.py.txt",
+   "source_sha256": "229d04928d4398755ef3a877a3cfb506ef89b76be527a23369b8a2c28c9bdc2a"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 71,
+    "rows": 1,
+    "scopes": 5,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 1,
+    "tokens_float": 11,
+    "tokens_int": 8,
+    "tokens_str": 52
+   },
+   "output_sha256": "665cb4fdafd777992e14952a166086bcf74173fa21509e9e5729a0a5633ec3e0",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/target.pyc",
+   "pyc_sha256": "b5f701b1637720f04feeb1906ca61f55b54b4965a082ed10d59e671d4dbbbfe3",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/target.py.txt",
+   "source_sha256": "665cb4fdafd777992e14952a166086bcf74173fa21509e9e5729a0a5633ec3e0"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 22,
+    "rows": 1,
+    "scopes": 5,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 1,
+    "tokens_float": 3,
+    "tokens_int": 3,
+    "tokens_str": 16
+   },
+   "output_sha256": "8b21064b1cb5b4d0b06310d2202bbf13b62640159f185d78ba0b8817523723af",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/target_npc.pyc",
+   "pyc_sha256": "6120635b54e5c1da46721a772aaba9825713588a775645b4a7506b628eacd6d9",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/target_npc.py.txt",
+   "source_sha256": "8b21064b1cb5b4d0b06310d2202bbf13b62640159f185d78ba0b8817523723af"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 139,
+    "rows": 1,
+    "scopes": 8,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 1,
+    "tokens_float": 16,
+    "tokens_int": 22,
+    "tokens_str": 101
+   },
+   "output_sha256": "669b0615c83bc3a6d4e31cf5cc6817734854904a0f547bce6b273df3d1110401",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/tos_pp.pyc",
+   "pyc_sha256": "1478aad9883401df4a460cc236db1e778905fd73378aec4e666ced59dccb57c2",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/tos_pp.py.txt",
+   "source_sha256": "669b0615c83bc3a6d4e31cf5cc6817734854904a0f547bce6b273df3d1110401"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 129,
+    "rows": 1,
+    "scopes": 6,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 1,
+    "tokens_float": 13,
+    "tokens_int": 36,
+    "tokens_str": 80
+   },
+   "output_sha256": "0489e50aded70c8244388ddcec1c68396c1879b4d1905388886ca70a181d2638",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/layers/trade.pyc",
+   "pyc_sha256": "23b14dc57e67dc6a548d5f83c3e326e13df405b1582a3d8ec6a5425820404c40",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/layers/trade.py.txt",
+   "source_sha256": "0489e50aded70c8244388ddcec1c68396c1879b4d1905388886ca70a181d2638"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "doc_exact": 2,
+    "docs_function": 2,
+    "import_level_only": 5,
+    "patches": 0,
+    "pool_only_present": 34,
+    "rows": 1,
+    "scopes": 8,
+    "target_only_distinct_per_scope_int": 5,
+    "target_only_distinct_per_scope_str": 17,
+    "tokens_float": 1,
+    "tokens_str": 35
+   },
+   "output_sha256": "cab069d70d295141da7ac1503ff884b1acd53b257169da2f31af469d271de348",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/mode/AccountCreation.pyc",
+   "pyc_sha256": "9370a060dcffdf39e6137f693a3589eca9b4b37df96de47411eac2557864ea80",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/mode/AccountCreation.py.txt",
+   "source_sha256": "cab069d70d295141da7ac1503ff884b1acd53b257169da2f31af469d271de348"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "doc_exact": 4,
+    "docs_function": 4,
+    "import_level_only": 2,
+    "patches": 0,
+    "pool_only_present": 20,
+    "rows": 1,
+    "scopes": 8,
+    "target_only_distinct_per_scope_int": 2,
+    "target_only_distinct_per_scope_str": 9,
+    "tokens_float": 2,
+    "tokens_int": 1,
+    "tokens_str": 21
+   },
+   "output_sha256": "74d9c3ad4753b27cd9238914b886923f5a73d85107db1d18b6910f60d54459ff",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/mode/CharCreation.pyc",
+   "pyc_sha256": "4cb2d94b3b11665b3b840dad9bbe39a3f68464e03db37e09de72832fb285a400",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/mode/CharCreation.py.txt",
+   "source_sha256": "74d9c3ad4753b27cd9238914b886923f5a73d85107db1d18b6910f60d54459ff"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "doc_exact": 8,
+    "docs_function": 8,
+    "import_level_only": 3,
+    "patches": 0,
+    "pool_only_present": 86,
+    "rows": 1,
+    "scopes": 15,
+    "target_only_distinct_per_scope_int": 3,
+    "target_only_distinct_per_scope_str": 17,
+    "tokens_float": 8,
+    "tokens_int": 32,
+    "tokens_str": 54
+   },
+   "output_sha256": "d3309dae1630b30452d733b2f9e766d77a4a5ce41fc0c7768e2b7ab1657a714c",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/mode/CharSelection.pyc",
+   "pyc_sha256": "91cca9f32348239841b118e435623c2c37105c1f99be6c4874d64badd1455a6e",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/mode/CharSelection.py.txt",
+   "source_sha256": "d3309dae1630b30452d733b2f9e766d77a4a5ce41fc0c7768e2b7ab1657a714c"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "doc_exact": 2,
+    "docs_function": 2,
+    "import_level_only": 3,
+    "patches": 0,
+    "pool_only_present": 50,
+    "rows": 1,
+    "scopes": 8,
+    "target_only_distinct_per_scope_int": 3,
+    "target_only_distinct_per_scope_str": 16,
+    "tokens_float": 1,
+    "tokens_int": 7,
+    "tokens_str": 44
+   },
+   "output_sha256": "0a2fdf33b2fa583c53badb0baf47d7ee2525fa06d1314d018c94f2614e40beeb",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/mode/Inventory.pyc",
+   "pyc_sha256": "8d2dd13fd7870cc051e5939bb8da26905542b7b0f21336fc6e41960c5c8cbe39",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/mode/Inventory.py.txt",
+   "source_sha256": "0a2fdf33b2fa583c53badb0baf47d7ee2525fa06d1314d018c94f2614e40beeb"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "doc_exact": 1,
+    "docs_function": 1,
+    "import_level_only": 2,
+    "patches": 0,
+    "pool_only_present": 7,
+    "rows": 1,
+    "scopes": 7,
+    "target_only_distinct_per_scope_int": 2,
+    "target_only_distinct_per_scope_str": 7,
+    "tokens_float": 1,
+    "tokens_int": 1,
+    "tokens_str": 6
+   },
+   "output_sha256": "304245e21ecfb0d462197708b4926bd8d4b3c5d1a067aa23fa0a28aad42f9f05",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/mode/Leaderboard.pyc",
+   "pyc_sha256": "a9e596496a5cdaa0184c909bbd7a2c6a6f474124bb374bc7c46c7e114a880984",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/mode/Leaderboard.py.txt",
+   "source_sha256": "304245e21ecfb0d462197708b4926bd8d4b3c5d1a067aa23fa0a28aad42f9f05"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 2,
+    "patches": 0,
+    "pool_only_present": 5,
+    "rows": 1,
+    "scopes": 6,
+    "target_only_distinct_per_scope_int": 2,
+    "target_only_distinct_per_scope_str": 7,
+    "tokens_float": 3,
+    "tokens_str": 2
+   },
+   "output_sha256": "8f6dee4621113bb45b9b0422ff9f23949ee3dbce85bfb69758adf5b31e7a7fa0",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/mode/Loading.pyc",
+   "pyc_sha256": "1f43dc87cde59c3fe6889ac1a80984d2d1fcefd49ddd515d2f2b3b8141d0b956",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/mode/Loading.py.txt",
+   "source_sha256": "8f6dee4621113bb45b9b0422ff9f23949ee3dbce85bfb69758adf5b31e7a7fa0"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "doc_exact": 1,
+    "docs_function": 1,
+    "import_level_only": 4,
+    "patches": 0,
+    "pool_only_present": 25,
+    "rows": 1,
+    "scopes": 9,
+    "target_only_distinct_per_scope_int": 4,
+    "target_only_distinct_per_scope_str": 18,
+    "tokens_float": 6,
+    "tokens_int": 5,
+    "tokens_str": 15
+   },
+   "output_sha256": "0a52038239fc8bbdbb1896f744eb74e39e671ff7af428531ecd3905398b48d9a",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/mode/Login.pyc",
+   "pyc_sha256": "3292ad7b190de1a144b4094cb83a7be1f23af9b4baf237067c686cf2f7cd54c7",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/mode/Login.py.txt",
+   "source_sha256": "0a52038239fc8bbdbb1896f744eb74e39e671ff7af428531ecd3905398b48d9a"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "patches": 0,
+    "pool_only_present": 2,
+    "rows": 1,
+    "scopes": 5,
+    "target_only_distinct_per_scope_str": 1,
+    "tokens_str": 2
+   },
+   "output_sha256": "3026b0c578359cf1d681814ba3c478d795fc50d93baf4d18cab52836aadce9ba",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/mode/Mode.pyc",
+   "pyc_sha256": "3144fdb7191784593510c95e4d5f23a37ac6114f6f3dca1c2790850c44b5b7cf",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/mode/Mode.py.txt",
+   "source_sha256": "3026b0c578359cf1d681814ba3c478d795fc50d93baf4d18cab52836aadce9ba"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 3,
+    "patches": 0,
+    "pool_only_present": 20,
+    "rows": 1,
+    "scopes": 16,
+    "target_only_distinct_per_scope_int": 3,
+    "target_only_distinct_per_scope_str": 12,
+    "tokens_float": 3,
+    "tokens_int": 2,
+    "tokens_str": 15
+   },
+   "output_sha256": "f29125d1427b86a02c5dfcdc49e82dc6ca3c24a7cfe4fad6334355dba5ae2b44",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/mode/Prelogin.pyc",
+   "pyc_sha256": "f145664efa699c9b4e3ad48a063f50aa540b3ef661a72270006ae9cb48c70fab",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/mode/Prelogin.py.txt",
+   "source_sha256": "f29125d1427b86a02c5dfcdc49e82dc6ca3c24a7cfe4fad6334355dba5ae2b44"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "doc_exact": 1,
+    "docs_function": 1,
+    "import_level_only": 2,
+    "patches": 0,
+    "pool_only_present": 72,
+    "prefix_anchored": 1,
+    "prefix_exact": 1,
+    "rows": 1,
+    "scopes": 13,
+    "target_only_distinct_per_scope_int": 2,
+    "target_only_distinct_per_scope_str": 20,
+    "tokens_float": 7,
+    "tokens_int": 15,
+    "tokens_str": 52
+   },
+   "output_sha256": "78d180ef80f40587e8445ec48408d69001cc890e0f83161a6de075e5506d36fe",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/mode/RaceMode.pyc",
+   "pyc_sha256": "4e6e74d20f4289d84a3aee20a7a9cc6909bfb41041a0bd6b61dfbb3555231791",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/mode/RaceMode.py.txt",
+   "source_sha256": "78d180ef80f40587e8445ec48408d69001cc890e0f83161a6de075e5506d36fe"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "doc_exact": 15,
+    "docs_class": 1,
+    "docs_function": 14,
+    "import_level_only": 2,
+    "patches": 0,
+    "pool_only_present": 253,
+    "prefix_anchored": 2,
+    "prefix_exact": 2,
+    "rows": 1,
+    "scopes": 27,
+    "target_only_distinct_per_scope_int": 2,
+    "target_only_distinct_per_scope_str": 18,
+    "tokens_float": 12,
+    "tokens_int": 114,
+    "tokens_str": 144
+   },
+   "output_sha256": "ba86c1ef07f9997a01033bbe0db1c4030bad8e1efb1be89d9d749d23061d56c9",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/mode/ShopMode.pyc",
+   "pyc_sha256": "f940ad585dc64ff22540e629f4a11f51f0152d591f91d94ae48a7b13416f37f5",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/mode/ShopMode.py.txt",
+   "source_sha256": "ba86c1ef07f9997a01033bbe0db1c4030bad8e1efb1be89d9d749d23061d56c9"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 4,
+    "patches": 0,
+    "pool_only_present": 15,
+    "rows": 1,
+    "scopes": 17,
+    "target_only_distinct_per_scope_int": 4,
+    "target_only_distinct_per_scope_str": 10,
+    "tokens_float": 2,
+    "tokens_int": 2,
+    "tokens_str": 11
+   },
+   "output_sha256": "fcb8ed69a694f65357a524d9e582f29838828fb2e2b0dd46d9d139f6ee81c8b1",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/mode/Trading.pyc",
+   "pyc_sha256": "f01ed85412784e031ff42ac7501964d61ba47cb89c70d168569ebc684ddc3736",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/mode/Trading.py.txt",
+   "source_sha256": "fcb8ed69a694f65357a524d9e582f29838828fb2e2b0dd46d9d139f6ee81c8b1"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "doc_exact": 4,
+    "docs_function": 4,
+    "import_level_only": 6,
+    "patches": 0,
+    "pool_only_present": 162,
+    "prefix_anchored": 5,
+    "prefix_exact": 5,
+    "rows": 1,
+    "scopes": 68,
+    "target_only_distinct_per_scope_int": 6,
+    "target_only_distinct_per_scope_str": 45,
+    "tokens_float": 23,
+    "tokens_int": 39,
+    "tokens_str": 109
+   },
+   "output_sha256": "741a3a74502c6beddb04f3a931847d4de00a5dad198b003c6bd091785b1cc8e2",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/mode/WorldMode.pyc",
+   "pyc_sha256": "fd865cbb57bfab5c1f7d505a13c63e74835d8595ecc60ef53e8ee69b0985a048",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/mode/WorldMode.py.txt",
+   "source_sha256": "741a3a74502c6beddb04f3a931847d4de00a5dad198b003c6bd091785b1cc8e2"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "patches": 0,
+    "pool_only_present": 18,
+    "rows": 1,
+    "scopes": 1,
+    "tokens_str": 18
+   },
+   "output_sha256": "c0d42758928ff9d426262111dc26cb7e603ae7596b953c86894c620728273595",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/mode/__init__.pyc",
+   "pyc_sha256": "43ee6e784a4023dbcb5c6b7659640f2380b2889781f880279bbb9380fc5bde81",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/mode/__init__.py.txt",
+   "source_sha256": "c0d42758928ff9d426262111dc26cb7e603ae7596b953c86894c620728273595"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "patches": 0,
+    "pool_only_present": 39,
+    "rows": 1,
+    "scopes": 1,
+    "tokens_str": 39
+   },
+   "output_sha256": "a66345e84642a8c83e5e0c85bcd5dfbab5dcd1168eb8942ddee6653eb6b67517",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/mode/chat.pyc",
+   "pyc_sha256": "f242b6919f4449e4ca5e872df9823413b3b108c989e0a4c1ffb233707aa89a07",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/mode/chat.py.txt",
+   "source_sha256": "a66345e84642a8c83e5e0c85bcd5dfbab5dcd1168eb8942ddee6653eb6b67517"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 11,
+    "rows": 1,
+    "scopes": 7,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 1,
+    "tokens_int": 4,
+    "tokens_str": 7
+   },
+   "output_sha256": "bc7bcb70b29a546de586898b2a5b29a375e53d9b96931f0b174394b39e2b3dbb",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/mode/cursor.pyc",
+   "pyc_sha256": "89b538582374691fccb7ea0595ebbededf4af444b44ddab2a901b938e104921d",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/mode/cursor.py.txt",
+   "source_sha256": "bc7bcb70b29a546de586898b2a5b29a375e53d9b96931f0b174394b39e2b3dbb"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "doc_exact": 10,
+    "docs_class": 3,
+    "docs_function": 7,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 14,
+    "rows": 1,
+    "scopes": 18,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 7,
+    "tokens_int": 9,
+    "tokens_str": 15
+   },
+   "output_sha256": "bb4e74284fa209133a0c47b2710eab5dae9e676e01401f9f98437fba7b7b1494",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/mode/handlers.pyc",
+   "pyc_sha256": "93e82cfc421a4194b5ee863c1ff853845ea9234122cabc6e6194600fa975159c",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/mode/handlers.py.txt",
+   "source_sha256": "bb4e74284fa209133a0c47b2710eab5dae9e676e01401f9f98437fba7b7b1494"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "patches": 0,
+    "pool_only_present": 4,
+    "rows": 1,
+    "scopes": 1,
+    "tokens_str": 4
+   },
+   "output_sha256": "19c91bfae6162864e6593b61fa3c393c967c9157c8d7fad53eddeb947ef589e7",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/mode/mainmenu.pyc",
+   "pyc_sha256": "544cd59421e46f0c3a2eca87fa4a826d5841fed11da9a1d9d0439390ac8a07b7",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/mode/mainmenu.py.txt",
+   "source_sha256": "19c91bfae6162864e6593b61fa3c393c967c9157c8d7fad53eddeb947ef589e7"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "patches": 0,
+    "pool_only_present": 5,
+    "rows": 1,
+    "scopes": 1,
+    "tokens_str": 5
+   },
+   "output_sha256": "927c2cc7e30df46d0f3fefd31f7fcd1341812c3525d18259738a353332441a6b",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Bitcasters/mode/racemenu.pyc",
+   "pyc_sha256": "95b1c25df2576edfb295e90d3cadc557fd47bbea87bdc69222321d71d0a29720",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Bitcasters/mode/racemenu.py.txt",
+   "source_sha256": "927c2cc7e30df46d0f3fefd31f7fcd1341812c3525d18259738a353332441a6b"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "rows": 1,
+    "scopes": 4,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 1
+   },
+   "output_sha256": "b883437ffae59dcb7ddcb1b54cc5d1c875fbeae72686ced0f12ba3196d6e9261",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Blank.pyc",
+   "pyc_sha256": "a96e3d0ebd4f683c910b58c1d80f4cfee32c15ee3d7cb4e81a134bf4e05c3053",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Blank.py.txt",
+   "source_sha256": "b883437ffae59dcb7ddcb1b54cc5d1c875fbeae72686ced0f12ba3196d6e9261"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 3,
+    "patches": 0,
+    "pool_only_present": 28,
+    "rows": 1,
+    "scopes": 8,
+    "target_only_distinct_per_scope_int": 3,
+    "target_only_distinct_per_scope_str": 8,
+    "tokens_float": 8,
+    "tokens_int": 20
+   },
+   "output_sha256": "be0f1c07ee7f3fdeb464d489c85940e85e0999a154e7232c04ce343d6139196b",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Cameras.pyc",
+   "pyc_sha256": "20c4ad44025173cc97eb8247ccf780a9ce7f9b6344c3d0f2e56fa1c19b64e121",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Cameras.py.txt",
+   "source_sha256": "be0f1c07ee7f3fdeb464d489c85940e85e0999a154e7232c04ce343d6139196b"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 5,
+    "patches": 0,
+    "pool_only_present": 29,
+    "rows": 1,
+    "scopes": 11,
+    "target_only_distinct_per_scope_int": 5,
+    "target_only_distinct_per_scope_str": 14,
+    "tokens_float": 8,
+    "tokens_int": 13,
+    "tokens_str": 8
+   },
+   "output_sha256": "6a72068969c12ba25203d5094e7ad9d47ccbca1af40e2bfe5059401b3fd96651",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/CharCreationScene.pyc",
+   "pyc_sha256": "fa3b2cd93a100838b9b126302a451e8821eb3cb0e9be1c397d8e4ea738b23d9e",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/CharCreationScene.py.txt",
+   "source_sha256": "6a72068969c12ba25203d5094e7ad9d47ccbca1af40e2bfe5059401b3fd96651"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 3,
+    "patches": 0,
+    "pool_only_present": 43,
+    "rows": 1,
+    "scopes": 8,
+    "target_only_distinct_per_scope_int": 3,
+    "target_only_distinct_per_scope_str": 12,
+    "tokens_float": 4,
+    "tokens_int": 12,
+    "tokens_str": 27
+   },
+   "output_sha256": "b5067f15529eb1f2cf7c2197267efc32c7c3660d5aee1068281526ebb1604025",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/ConnectionManager.pyc",
+   "pyc_sha256": "a1a8198d91a7e940fd58d6396abfaa90bfbb6c9da2222790c5ec3ffe8c36f737",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/ConnectionManager.py.txt",
+   "source_sha256": "b5067f15529eb1f2cf7c2197267efc32c7c3660d5aee1068281526ebb1604025"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 3,
+    "patches": 0,
+    "pool_only_present": 24,
+    "prefix_anchored": 2,
+    "prefix_exact": 2,
+    "rows": 1,
+    "scopes": 12,
+    "target_only_distinct_per_scope_int": 3,
+    "target_only_distinct_per_scope_str": 8,
+    "tokens_float": 1,
+    "tokens_int": 7,
+    "tokens_str": 18
+   },
+   "output_sha256": "68b8fbd117ac0617a4dd10bcc8381aea7f1cf8c1a19e337785a15d3d5b651964",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Console.pyc",
+   "pyc_sha256": "d2576ebb3c56c50072e78ea726fd68dd391bbca1ce168b4d738b01c5d66d55df",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Console.py.txt",
+   "source_sha256": "68b8fbd117ac0617a4dd10bcc8381aea7f1cf8c1a19e337785a15d3d5b651964"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 2,
+    "patches": 0,
+    "pool_only_present": 2,
+    "prefix_anchored": 1,
+    "prefix_exact": 1,
+    "rows": 1,
+    "scopes": 14,
+    "target_only_distinct_per_scope_int": 2,
+    "target_only_distinct_per_scope_str": 4,
+    "tokens_int": 1,
+    "tokens_str": 2
+   },
+   "output_sha256": "986bc7746bc794240c4477b5e94ffafe22c60dd66b454013a887386f88090cee",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/DummyPhysics.pyc",
+   "pyc_sha256": "bffa16e1863811d2ba347e301f9efdab4eab41c2d21e5be66c0da9bd0f7a47f0",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/DummyPhysics.py.txt",
+   "source_sha256": "986bc7746bc794240c4477b5e94ffafe22c60dd66b454013a887386f88090cee"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 5,
+    "prefix_anchored": 1,
+    "prefix_exact": 1,
+    "rows": 1,
+    "scopes": 3,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 3,
+    "tokens_int": 5,
+    "tokens_str": 1
+   },
+   "output_sha256": "99eed98cf2fa7d3c03d0da5bc99a88ece6edef3c40b10d4184c6f516ae0f31c7",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Guard.pyc",
+   "pyc_sha256": "a12aa65dc5c2c29d3a1ab8e4360cb9cfe1b0ccfd264811260a667efe3550dff5",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Guard.py.txt",
+   "source_sha256": "99eed98cf2fa7d3c03d0da5bc99a88ece6edef3c40b10d4184c6f516ae0f31c7"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "patches": 0,
+    "prefix_anchored": 2,
+    "prefix_exact": 2,
+    "rows": 1,
+    "scopes": 1,
+    "tokens_str": 2
+   },
+   "output_sha256": "d47d3c45ddd34c0f5a34ad76853dd5850996baa800ca9c232b2cf883905e93ce",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/I18N.pyc",
+   "pyc_sha256": "b490412cb462273bb2c1abea5ff39a2f11564f91442c7b1874b90a158e456b7b",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/I18N.py.txt",
+   "source_sha256": "d47d3c45ddd34c0f5a34ad76853dd5850996baa800ca9c232b2cf883905e93ce"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 4,
+    "patches": 0,
+    "pool_only_present": 61,
+    "rows": 1,
+    "scopes": 10,
+    "target_only_distinct_per_scope_int": 4,
+    "target_only_distinct_per_scope_str": 12,
+    "tokens_int": 4,
+    "tokens_str": 57
+   },
+   "output_sha256": "c87663f6a388069192e61d2487eadb71100f6558d8922a189641d862eb6cf0fc",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/KeyHandler.pyc",
+   "pyc_sha256": "7ab833b98ccecd3222269ec01bed2e61c6f92d7715f9dbf772a3dbfdd6693c2c",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/KeyHandler.py.txt",
+   "source_sha256": "c87663f6a388069192e61d2487eadb71100f6558d8922a189641d862eb6cf0fc"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 1,
+    "doc_changed_class": 1,
+    "doc_changed_function": 1,
+    "doc_whitespace": 2,
+    "docs_class": 1,
+    "docs_function": 1,
+    "import_level_only": 2,
+    "patches": 2,
+    "pool_only_present": 5,
+    "rows": 1,
+    "scopes": 4,
+    "target_only_distinct_per_scope_int": 2,
+    "target_only_distinct_per_scope_str": 4,
+    "tokens_float": 4,
+    "tokens_int": 1,
+    "tokens_str": 2
+   },
+   "output_sha256": "1786ae766cf71ce4690155f3552e2248ba517c1f9ff296965e4b6fbfb59e15f5",
+   "patches": [
+    {
+     "code_file_offset": 101,
+     "const_path": [
+      3,
+      0
+     ],
+     "evidence": "prologue_store_doc",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "class",
+     "line": 9,
+     "load_const_offset": 6,
+     "new": {
+      "bytes": 177,
+      "sha256": "0676282dc031fe231190a11a9cda3eaf625c9f7b8d1bfc766087ed4325f7cf65",
+      "type": "str"
+     },
+     "new_token_sha256": "bb6017602ec1eb1adcf87682d3e612cedef60354b059f68ddc2072db7aea73e3",
+     "old": {
+      "bytes": 191,
+      "sha256": "dc0c61fe7f3cec5458686ae7edf331c10c82fd19fbc8b07844f784a33cf086e3",
+      "type": "str"
+     },
+     "old_token_sha256": "8dd99cb112f8c7360cf4b30fdb5453444b68dddb8d829901569911684e07c281",
+     "scope": "LoadScreenController",
+     "span": [
+      324,
+      521
+     ],
+     "value_first_difference": 76
+    },
+    {
+     "code_file_offset": 381,
+     "const_path": [
+      3,
+      4,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 14,
+     "new": {
+      "bytes": 352,
+      "sha256": "03f1f9fee62b9a18fe3bdd7ef920d97a46c22cdf9a37dc699ee1a51c10a90192",
+      "type": "str"
+     },
+     "new_token_sha256": "75277512badb6291b2f11189ddf0499fa0ecc2acb78225ce43d0b618d4587f69",
+     "old": {
+      "bytes": 422,
+      "sha256": "035638f617c328243fb97813aaa663da6a865ba94186e35fc932a1dcc7b57974",
+      "type": "str"
+     },
+     "old_token_sha256": "979358e9dd0ea792951c2a26ebadaa5450773eb3f07179a007781821fb94c460",
+     "scope": "LoadScreenController.__init__",
+     "span": [
+      613,
+      1041
+     ],
+     "value_first_difference": 37
+    }
+   ],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/LoadScreenController.pyc",
+   "pyc_sha256": "6ded28ad43c29e9005b7dcaa091b8a467a551737698db661147a3b30589c701e",
+   "redefinitions": [],
+   "relative_output": "reconstructed/candidates/entities/client/LoadScreenController.py.txt",
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/LoadScreenController.py.txt",
+   "source_sha256": "4e0d9fb2eed3cd89b0ae7d470909eaa904078156c87d902e2f4b73da86b10da8"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "pool_only_present": 7,
+    "rows": 1,
+    "scopes": 4,
+    "target_only_distinct_per_scope_int": 1,
+    "tokens_float": 1,
+    "tokens_str": 6
+   },
+   "output_sha256": "0f09dd51e5ef4fa3330c7e99c3c6addf8163ecee88045b6597916d9e2f56c704",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/NetInfo.pyc",
+   "pyc_sha256": "02330dc323760e6749b8a96610e69fef03807381964940d7c5633433241d4263",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/NetInfo.py.txt",
+   "source_sha256": "0f09dd51e5ef4fa3330c7e99c3c6addf8163ecee88045b6597916d9e2f56c704"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 2,
+    "patches": 0,
+    "pool_only_present": 11,
+    "rows": 1,
+    "scopes": 2,
+    "target_only_distinct_per_scope_int": 2,
+    "target_only_distinct_per_scope_str": 3,
+    "tokens_int": 7,
+    "tokens_str": 4
+   },
+   "output_sha256": "4371d3c12ba35cf8d4518937d946a102c9ded70c389001a94d261145f349b665",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Physics.pyc",
+   "pyc_sha256": "342ab9092f137736c4c45775d6532d63dc5780b2c0d62b98ac112422f0654ede",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Physics.py.txt",
+   "source_sha256": "4371d3c12ba35cf8d4518937d946a102c9ded70c389001a94d261145f349b665"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 2,
+    "patches": 0,
+    "pool_only_present": 37,
+    "rows": 1,
+    "scopes": 12,
+    "target_only_distinct_per_scope_int": 2,
+    "target_only_distinct_per_scope_str": 4,
+    "tokens_float": 9,
+    "tokens_int": 20,
+    "tokens_str": 8
+   },
+   "output_sha256": "3b0ae10ed9e5b47220afda0413e47bd2a0a6b20be9a6d9d22d8568edeca124bc",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/PlanePhysics.pyc",
+   "pyc_sha256": "6aeb22dd7c4e671aa495a5262071507a3ace885fb034e66dd4525b47b956e62d",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/PlanePhysics.py.txt",
+   "source_sha256": "3b0ae10ed9e5b47220afda0413e47bd2a0a6b20be9a6d9d22d8568edeca124bc"
+  },
+  {
+   "alerts": [
+    {
+     "code_path": [
+      14,
+      15
+     ],
+     "line": 594,
+     "other_types": [],
+     "reason": "non_doc_expression",
+     "scope": "RaceInfo.doneRace",
+     "source": {
+      "bytes": 78,
+      "sha256": "b00be7ed32cb63d2753ec0ba3e3471738b8ebd998d1eec5da574adebfcb351ed",
+      "type": "str"
+     },
+     "span": [
+      19218,
+      19302
+     ]
+    }
+   ],
+   "counts": {
+    "alerts": 1,
+    "changed_rows": 0,
+    "doc_exact": 17,
+    "docs_function": 17,
+    "import_level_only": 10,
+    "patches": 0,
+    "pool_only_absent": 1,
+    "pool_only_present": 393,
+    "rows": 1,
+    "scopes": 32,
+    "target_only_distinct_per_scope_int": 10,
+    "target_only_distinct_per_scope_str": 33,
+    "tokens_float": 39,
+    "tokens_int": 136,
+    "tokens_str": 236
+   },
+   "output_sha256": "a62fe568dec6f497fc8e2ca734377c665b03689562e3713488498b8eefa87e81",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/RaceInfo.pyc",
+   "pyc_sha256": "08e6da828740750a7a06581c9aaf43aa1ec8246918bdd6731b9ba1831f58e790",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/RaceInfo.py.txt",
+   "source_sha256": "a62fe568dec6f497fc8e2ca734377c665b03689562e3713488498b8eefa87e81"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 3,
+    "patches": 0,
+    "pool_only_present": 28,
+    "prefix_anchored": 6,
+    "prefix_exact": 6,
+    "rows": 1,
+    "scopes": 13,
+    "target_only_distinct_per_scope_int": 3,
+    "target_only_distinct_per_scope_str": 4,
+    "tokens_float": 1,
+    "tokens_int": 10,
+    "tokens_str": 23
+   },
+   "output_sha256": "fda957eed2d7ee7e3dc1ef8df981f3f5e6c52cc0c2d56bc18e3f4f4ac692acb7",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Race_Boost.pyc",
+   "pyc_sha256": "10bc3426b956c7ba1625482665e71bc28772ef83d6a2f6f192714b7a134e0258",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Race_Boost.py.txt",
+   "source_sha256": "fda957eed2d7ee7e3dc1ef8df981f3f5e6c52cc0c2d56bc18e3f4f4ac692acb7"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 2,
+    "patches": 0,
+    "pool_only_present": 30,
+    "prefix_anchored": 5,
+    "prefix_exact": 5,
+    "rows": 1,
+    "scopes": 15,
+    "target_only_distinct_per_scope_int": 2,
+    "target_only_distinct_per_scope_str": 4,
+    "tokens_float": 2,
+    "tokens_int": 11,
+    "tokens_str": 22
+   },
+   "output_sha256": "596bcb3ab6e74ae98370b2367a7ca20a8c243e7daa44bb7b99074738f53f3a4c",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Race_Crystal.pyc",
+   "pyc_sha256": "8a4d76ea73f4f37ba13d3b86c350dbf821d9c167fcf494d8ecf6a7621635397d",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Race_Crystal.py.txt",
+   "source_sha256": "596bcb3ab6e74ae98370b2367a7ca20a8c243e7daa44bb7b99074738f53f3a4c"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "patches": 0,
+    "pool_only_present": 28,
+    "rows": 1,
+    "scopes": 10,
+    "tokens_int": 17,
+    "tokens_str": 11
+   },
+   "output_sha256": "8c7c2836c7d446f432687608bc56535e957f142500e43421530de68462f5a12d",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Sound.pyc",
+   "pyc_sha256": "60428d174cbee6395b6f46e5ab976bd61efd6dec8974e9e220bb7c13e7f4c6d0",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Sound.py.txt",
+   "source_sha256": "8c7c2836c7d446f432687608bc56535e957f142500e43421530de68462f5a12d"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 1,
+    "patches": 0,
+    "rows": 1,
+    "scopes": 6,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 2
+   },
+   "output_sha256": "6de0195935dafba94fd63e0073b321c26231b15911e45463c59bc9a6f7384ba1",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/SpaceViewer.pyc",
+   "pyc_sha256": "83b066c6f7c3c491d069e4d6c2df053c1e65f31413ab9d0af115bb527a0bd5e3",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/SpaceViewer.py.txt",
+   "source_sha256": "6de0195935dafba94fd63e0073b321c26231b15911e45463c59bc9a6f7384ba1"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 1,
+    "doc_changed_class": 1,
+    "doc_whitespace": 1,
+    "docs_class": 1,
+    "import_level_only": 1,
+    "patches": 1,
+    "pool_only_present": 26,
+    "prefix_anchored": 4,
+    "prefix_exact": 4,
+    "rows": 1,
+    "scopes": 16,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 3,
+    "tokens_float": 4,
+    "tokens_int": 22,
+    "tokens_str": 5
+   },
+   "output_sha256": "c96a699f3c04ee4198374f85c1b70b93359838f791550a0556dece5b7e471bc6",
+   "patches": [
+    {
+     "code_file_offset": 1141,
+     "const_path": [
+      5,
+      0
+     ],
+     "evidence": "prologue_store_doc",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "class",
+     "line": 37,
+     "load_const_offset": 6,
+     "new": {
+      "bytes": 152,
+      "sha256": "13103a9709ca36e7077cd5f8d23c460179d0c2544a40acdcb3421dff99a966fb",
+      "type": "str"
+     },
+     "new_token_sha256": "21675dffc3e3c28bd73e118505203307e08ceb1234cb9c9ae5c5c9e41b512e4d",
+     "old": {
+      "bytes": 166,
+      "sha256": "feea4d1d0f5e23f85d62938d47bf96cfa78c7c0760f891de888b7010791a097e",
+      "type": "str"
+     },
+     "old_token_sha256": "eeee035ad2a5ac8c644a93f4e36d4b3c14a9216e2e8379c605939137cd5dde8f",
+     "scope": "Startup",
+     "span": [
+      1003,
+      1175
+     ],
+     "value_first_difference": 70
+    }
+   ],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Startup.pyc",
+   "pyc_sha256": "db7d093bc3f2e20f068661aaf884e5c8ed634455f6355925ee91f705f769af9b",
+   "redefinitions": [],
+   "relative_output": "reconstructed/candidates/entities/client/Startup.py.txt",
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Startup.py.txt",
+   "source_sha256": "871fcceeea7298c153095a10483ee4020d619c3b62b97aad9f6f310bc0c2f797"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 3,
+    "patches": 0,
+    "pool_only_present": 22,
+    "rows": 1,
+    "scopes": 14,
+    "target_only_distinct_per_scope_int": 3,
+    "target_only_distinct_per_scope_str": 9,
+    "tokens_int": 17,
+    "tokens_str": 5
+   },
+   "output_sha256": "7e38b541bae5d16c8efb64b09314232aec06a7c5ab2791e21c8368b3dc6664af",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/User.pyc",
+   "pyc_sha256": "f7cf89f1c148ddb5ea548227af9b2f11a843459185007587e0a7af199deb2a00",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/User.py.txt",
+   "source_sha256": "7e38b541bae5d16c8efb64b09314232aec06a7c5ab2791e21c8368b3dc6664af"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 3,
+    "patches": 0,
+    "pool_only_present": 39,
+    "prefix_anchored": 2,
+    "prefix_exact": 2,
+    "rows": 1,
+    "scopes": 13,
+    "target_only_distinct_per_scope_int": 3,
+    "target_only_distinct_per_scope_str": 8,
+    "tokens_float": 1,
+    "tokens_int": 10,
+    "tokens_str": 30
+   },
+   "output_sha256": "7ffdee74db47f616d103fd6d6c561a4ae749a6f7912f78b8c27d1f7daab9d8fe",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/Vendor.pyc",
+   "pyc_sha256": "c3cad4f62ede10d93b93b15efa4d610f888bedfccbdd75928c6d9dedb37b0a54",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/Vendor.py.txt",
+   "source_sha256": "7ffdee74db47f616d103fd6d6c561a4ae749a6f7912f78b8c27d1f7daab9d8fe"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 1,
+    "doc_changed_function": 2,
+    "doc_exact": 2,
+    "doc_whitespace": 2,
+    "docs_class": 1,
+    "docs_function": 2,
+    "docs_module": 1,
+    "patches": 2,
+    "pool_only_present": 219,
+    "rows": 1,
+    "scopes": 6,
+    "target_only_distinct_per_scope_str": 4,
+    "tokens_float": 1,
+    "tokens_int": 210,
+    "tokens_str": 12
+   },
+   "output_sha256": "d16d376eddbd59f256bd531a13e8c84e9a46bac839ce69e42950325b0bc71215",
+   "patches": [
+    {
+     "code_file_offset": 3237,
+     "const_path": [
+      193,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 241,
+     "new": {
+      "bytes": 438,
+      "sha256": "6e3c1d4049fa92af2bab7545574fef001869dcc01cae0f63353e994e2d068ddc",
+      "type": "str"
+     },
+     "new_token_sha256": "c331809053a86086f5bbcf443b9e3af69ab087126b2de37fca0b4f1e77e42397",
+     "old": {
+      "bytes": 487,
+      "sha256": "f6e8995a17b7cd1d1a8692a17b1bc438e5239b59b26f1420169645db0e70a21f",
+      "type": "str"
+     },
+     "old_token_sha256": "fcaffc73ce9f96753186ff6188659b693892ae98d1762edf0043e9e8b1793248",
+     "scope": "buildBindList",
+     "span": [
+      4212,
+      4705
+     ],
+     "value_first_difference": 62
+    },
+    {
+     "code_file_offset": 4225,
+     "const_path": [
+      194,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 272,
+     "new": {
+      "bytes": 225,
+      "sha256": "dc161e14f67972888365903611d6cc33249b78f897c8d2ccfac3ea8e147c923d",
+      "type": "str"
+     },
+     "new_token_sha256": "48d1ac8d2d083954a35de1253e0aefb9c93737b6fb623605f18aeb919cdd76fd",
+     "old": {
+      "bytes": 246,
+      "sha256": "f506ccf1694e7139f1b77543a67f7933f6625a9c35987c9b6b7806e385708cd7",
+      "type": "str"
+     },
+     "old_token_sha256": "c2ae78a38e9179dbdb0d82b3f4991f70e0230de3f55894aa750c5f29a642a8d1",
+     "scope": "printBindList",
+     "span": [
+      5461,
+      5713
+     ],
+     "value_first_difference": 61
+    }
+   ],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/client/keys.pyc",
+   "pyc_sha256": "0e43c4e96556d3b0fef2b84fe449c1ceb961118292b5373ded8d5ac5a6f06bf2",
+   "redefinitions": [],
+   "relative_output": "reconstructed/candidates/entities/client/keys.py.txt",
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/client/keys.py.txt",
+   "source_sha256": "4b68bd488374c47182d373415873c35e2d19b0b1d43ccdb19f106bfdf2f01acc"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 1,
+    "doc_changed_function": 1,
+    "doc_exact": 2,
+    "doc_whitespace": 1,
+    "docs_class": 1,
+    "docs_function": 2,
+    "import_level_only": 1,
+    "patches": 1,
+    "pool_only_present": 39,
+    "rows": 1,
+    "scopes": 16,
+    "target_only_distinct_per_scope_int": 1,
+    "target_only_distinct_per_scope_str": 3,
+    "tokens_int": 12,
+    "tokens_str": 30
+   },
+   "output_sha256": "4a7daf6585035819dcd0206802d6c0017ffed00554de658fa48d113d4431f543",
+   "patches": [
+    {
+     "code_file_offset": 2249,
+     "const_path": [
+      14,
+      1,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 78,
+     "new": {
+      "bytes": 214,
+      "sha256": "e645b3a282d46cb9d5e8b1c7df444a4a931878470fd6e48f826ad54948af0a60",
+      "type": "str"
+     },
+     "new_token_sha256": "db0200bca1c492ce75b7ff1849d6e9218e0f443b966f45d5c7828092870150f6",
+     "old": {
+      "bytes": 256,
+      "sha256": "57f190be0a9b60b4010e3ad334492882fc41a750e5278ed9ac46f98d75c983fe",
+      "type": "str"
+     },
+     "old_token_sha256": "675e12b9ac9ac27954b75195218b754ef7b65edaf52f9cc5de273a79d3fed5e0",
+     "scope": "InventoryItem.__init__",
+     "span": [
+      2035,
+      2297
+     ],
+     "value_first_difference": 56
+    }
+   ],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/common/InventoryItem.pyc",
+   "pyc_sha256": "9467f9decae79cab7267cede582fd4145e754f134f80945804eebbaed2625018",
+   "redefinitions": [],
+   "relative_output": "reconstructed/candidates/entities/common/InventoryItem.py.txt",
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/common/InventoryItem.py.txt",
+   "source_sha256": "c02c8eae97ffbf8fc277043ca68bee7c5404fea1b95a1e378fcd1d880ca7f5f9"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "doc_exact": 1,
+    "docs_function": 1,
+    "patches": 0,
+    "pool_only_present": 7,
+    "rows": 1,
+    "scopes": 3,
+    "tokens_int": 6,
+    "tokens_str": 2
+   },
+   "output_sha256": "c3d4fd0f30e93344b09a80f01528a92cbb9eb0c544b6674e68f9ae89db7bcc8b",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/common/Util.pyc",
+   "pyc_sha256": "e89c0795c54d1ea584e174410ee67381b8739cb5bc4319fd37b1df124bd6141e",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/common/Util.py.txt",
+   "source_sha256": "c3d4fd0f30e93344b09a80f01528a92cbb9eb0c544b6674e68f9ae89db7bcc8b"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "patches": 0,
+    "pool_only_present": 2235,
+    "rows": 1,
+    "scopes": 1,
+    "tokens_int": 300,
+    "tokens_str": 1935
+   },
+   "output_sha256": "f85e35bdbac7e57caf6be90ec84e021fb1f1cf075544f74f172d44f478013292",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/common/items.pyc",
+   "pyc_sha256": "526027c63c4fd0c5fc4ccede6b793de0e7db9767fd99dfb3cf5c9a02dd6713ee",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/common/items.py.txt",
+   "source_sha256": "f85e35bdbac7e57caf6be90ec84e021fb1f1cf075544f74f172d44f478013292"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 1,
+    "doc_changed_function": 1,
+    "doc_whitespace": 1,
+    "docs_function": 1,
+    "patches": 1,
+    "pool_only_present": 16,
+    "prefix_anchored": 3,
+    "prefix_exact": 3,
+    "rows": 1,
+    "scopes": 10,
+    "target_only_distinct_per_scope_str": 2,
+    "tokens_int": 4,
+    "tokens_str": 16
+   },
+   "output_sha256": "da24f21f6e238874d440c7a786ef30e732f54fb2a097c778c69197283b386a6c",
+   "patches": [
+    {
+     "code_file_offset": 2815,
+     "const_path": [
+      7,
+      0
+     ],
+     "evidence": "function_const_0",
+     "first_old_new": [
+      32,
+      9
+     ],
+     "kind": "function",
+     "line": 67,
+     "new": {
+      "bytes": 150,
+      "sha256": "1adda83402db4b7fcf41d7bd34eaa7f3669d75b2aa94690a0ea872b9c17a6e98",
+      "type": "str"
+     },
+     "new_token_sha256": "4da53461d82bfdc3054d03b20693c376d3de6d49e09ad9d8efad4ac7dcf3943a",
+     "old": {
+      "bytes": 157,
+      "sha256": "0d414d15f76d3db0b423d06e89c805ddd924e7fff777b9cae366371fe9b742fb",
+      "type": "str"
+     },
+     "old_token_sha256": "bcd4fa994f8e5bb7388417ff3b2747e9918f04e2f86c85bf8c4e5d169d397ebb",
+     "scope": "prettyprint",
+     "span": [
+      2101,
+      2264
+     ],
+     "value_first_difference": 73
+    }
+   ],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/common/prettyprint.pyc",
+   "pyc_sha256": "4571c763034791c960b6492e5c8587305a25950b8dafd532dd8790c5fbee721a",
+   "redefinitions": [],
+   "relative_output": "reconstructed/candidates/entities/common/prettyprint.py.txt",
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/common/prettyprint.py.txt",
+   "source_sha256": "e5c56e3798631c23a9e2fc60fcaf8491d66f3f74c2676632ebea5ea5ddad5865"
+  },
+  {
+   "alerts": [],
+   "counts": {
+    "alerts": 0,
+    "changed_rows": 0,
+    "import_level_only": 2,
+    "patches": 0,
+    "pool_only_present": 95,
+    "prefix_anchored": 2,
+    "prefix_exact": 2,
+    "rows": 1,
+    "scopes": 17,
+    "target_only_distinct_per_scope_int": 2,
+    "target_only_distinct_per_scope_str": 8,
+    "tokens_int": 25,
+    "tokens_str": 72
+   },
+   "output_sha256": "f871910d3630893c518fb8ef8969120127a3be864b5649b1b6e4d74e2dfdc1b9",
+   "patches": [],
+   "pyc": "Storm Hawks Sky Race/dev/res/entities/generate_xml.pyc",
+   "pyc_sha256": "bbff1d4f503e9a6360e7ffb2b0745a597f0c28214cdded86699cd8d4ddfc377b",
+   "redefinitions": [],
+   "selected": true,
+   "source": "runs/sho-wave1-913311e/output/SourceSelect/export/candidates/entities/generate_xml.py.txt",
+   "source_sha256": "f871910d3630893c518fb8ef8969120127a3be864b5649b1b6e4d74e2dfdc1b9"
+  }
+ ],
+ "scope": "pinned game scripts only",
+ "source_manifest_sha256": "00765d52e724c65ef68db7978eb17edec2fe0284d9f715607132a0a0bd804a2f",
+ "span": "zero-based half-open source bytes; lines start at 1",
+ "totals": {
+  "archive_control": {
+   "alerts": 3,
+   "changed_rows": 0,
+   "doc_exact": 4,
+   "docs_class": 1,
+   "docs_function": 3,
+   "import_level_only": 1,
+   "patches": 0,
+   "pool_only_absent": 1,
+   "pool_only_present": 123,
+   "rows": 1,
+   "scopes": 48,
+   "target_only_distinct_per_scope_float": 1,
+   "target_only_distinct_per_scope_int": 2,
+   "target_only_distinct_per_scope_str": 7,
+   "tokens_float": 2,
+   "tokens_int": 21,
+   "tokens_str": 105
+  },
+  "selected": {
+   "alerts": 1,
+   "changed_rows": 22,
+   "doc_changed_class": 16,
+   "doc_changed_function": 67,
+   "doc_exact": 124,
+   "doc_whitespace": 83,
+   "docs_class": 30,
+   "docs_function": 175,
+   "docs_module": 2,
+   "import_level_only": 217,
+   "patches": 83,
+   "pool_only_absent": 1,
+   "pool_only_present": 9428,
+   "prefix_anchored": 40,
+   "prefix_exact": 40,
+   "rows": 106,
+   "scopes": 1268,
+   "target_only_distinct_per_scope_int": 217,
+   "target_only_distinct_per_scope_str": 762,
+   "tokens_float": 685,
+   "tokens_int": 2514,
+   "tokens_str": 6477
+  }
+ }
+}

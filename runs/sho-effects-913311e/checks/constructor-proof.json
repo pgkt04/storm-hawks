@@ -1,0 +1,350 @@
+{
+  "scope": "Static transfer and registration shapes, not execution, completion, or authorization.",
+  "authorized": false,
+  "ledger_sha256": "62738a69afb48174ea38128af439b2f31772a0d85388d504dbdc72a9817f0ff0",
+  "table_sha256": "2366551a7e04c4201aa087eb37916c0cc9e9ab27ed8b026ac93d87e3752ca477",
+  "table_words": 1954,
+  "table_nonzero": 1301,
+  "split_roots": [
+    "0x88f6f0",
+    "0x891f20",
+    "0x894770",
+    "0x8974a0",
+    "0x89a380"
+  ],
+  "entry_status": {
+    "native": 1293,
+    "call": 6,
+    "stop": 1,
+    "branch": 1
+  },
+  "transfer_shapes": {
+    "direct": 1742,
+    "iat-stop": 323,
+    "thunk-stop": 107,
+    "ret": 1530,
+    "register-stop": 48,
+    "local-branch": 15,
+    "other-owner-tail": 443,
+    "iat-tail-stop": 74,
+    "policy-stop": 1
+  },
+  "registration_sites": 855,
+  "argument_last_class": {
+    "ret": 216,
+    "iat-tail-stop": 69,
+    "orphan-entry": 127,
+    "other-owner-tail": 443
+  },
+  "registration_resume": {
+    "MOV:0": 1,
+    "POP:4": 714,
+    "ADD:4": 122,
+    "ADD:20": 6,
+    "ADD:8": 12
+  },
+  "intervening_stores": {
+    "0": 803,
+    "4": 1,
+    "2": 19,
+    "3": 4,
+    "5": 3,
+    "1": 25
+  },
+  "first_seven": [
+    {
+      "index": 1,
+      "slot": "0x8a4a4c",
+      "root": "0x694c9e",
+      "push": "0x694c9e",
+      "argument": "0x695622",
+      "intervening_stores": 0,
+      "registration_call": "0x694ca3",
+      "encoded_resume": "0x694ca8",
+      "resume_op": "MOV",
+      "immediate_cleanup_bytes": 0,
+      "argument_last_va": "0x695645",
+      "argument_last_class": "ret",
+      "other_owner": "",
+      "first_stop": "0x694bff",
+      "reason": "import-value:MSVCR80.dll!_decode_pointer"
+    },
+    {
+      "index": 2,
+      "slot": "0x8a4a50",
+      "root": "0x88e820",
+      "push": "0x88e830",
+      "argument": "0x89cba0",
+      "intervening_stores": 0,
+      "registration_call": "0x88e835",
+      "encoded_resume": "0x88e83a",
+      "resume_op": "POP",
+      "immediate_cleanup_bytes": 4,
+      "argument_last_va": "0x89cba5",
+      "argument_last_class": "iat-tail-stop",
+      "other_owner": "",
+      "first_stop": "0x88e82a",
+      "reason": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+    },
+    {
+      "index": 3,
+      "slot": "0x8a4a54",
+      "root": "0x88e840",
+      "push": "0x88e84b",
+      "argument": "0x89cbb0",
+      "intervening_stores": 0,
+      "registration_call": "0x88e850",
+      "encoded_resume": "0x88e855",
+      "resume_op": "POP",
+      "immediate_cleanup_bytes": 4,
+      "argument_last_va": "0x89cbb5",
+      "argument_last_class": "iat-tail-stop",
+      "other_owner": "",
+      "first_stop": "0x88e845",
+      "reason": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+      "index": 4,
+      "slot": "0x8a4a58",
+      "root": "0x88e860",
+      "push": "0x88e86c",
+      "argument": "0x89cbe0",
+      "intervening_stores": 4,
+      "registration_call": "0x88e891",
+      "encoded_resume": "0x88e896",
+      "resume_op": "POP",
+      "immediate_cleanup_bytes": 4,
+      "argument_last_va": "0x89cc1c",
+      "argument_last_class": "ret",
+      "other_owner": "",
+      "first_stop": "0x88e866",
+      "reason": "import:KERNEL32.dll!CreateMutexA"
+    },
+    {
+      "index": 5,
+      "slot": "0x8a4a5c",
+      "root": "0x88e8a0",
+      "push": "0x88e8ac",
+      "argument": "0x89cc20",
+      "intervening_stores": 2,
+      "registration_call": "0x88e8bd",
+      "encoded_resume": "0x88e8c2",
+      "resume_op": "POP",
+      "immediate_cleanup_bytes": 4,
+      "argument_last_va": "0x89cc2c",
+      "argument_last_class": "ret",
+      "other_owner": "",
+      "first_stop": "0x88e8a6",
+      "reason": "import:KERNEL32.dll!CreateMutexA"
+    },
+    {
+      "index": 6,
+      "slot": "0x8a4a60",
+      "root": "0x88e8d0",
+      "push": "0x88e8e6",
+      "argument": "0x89cc70",
+      "intervening_stores": 3,
+      "registration_call": "0x88e8fc",
+      "encoded_resume": "0x88e901",
+      "resume_op": "POP",
+      "immediate_cleanup_bytes": 4,
+      "argument_last_va": "0x89ccac",
+      "argument_last_class": "ret",
+      "other_owner": "",
+      "first_stop": "0x88e8d6",
+      "reason": "import:KERNEL32.dll!CreateMutexA"
+    },
+    {
+      "index": 7,
+      "slot": "0x8a4a64",
+      "root": "0x88e910",
+      "push": "0x88e920",
+      "argument": "0x89ccb0",
+      "intervening_stores": 0,
+      "registration_call": "0x88e925",
+      "encoded_resume": "0x88e92a",
+      "resume_op": "POP",
+      "immediate_cleanup_bytes": 4,
+      "argument_last_va": "0x89ccb5",
+      "argument_last_class": "iat-tail-stop",
+      "other_owner": "",
+      "first_stop": "0x88e91a",
+      "reason": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+    }
+  ],
+  "watch": [
+    {
+      "va": "0x694da1",
+      "owner": "0x694ce9",
+      "kind": "stop",
+      "reason": "offline:crt.constructor_dispatch",
+      "service": "",
+      "encoded_resume": "0x694da6"
+    },
+    {
+      "va": "0x69572e",
+      "owner": "0x69572e",
+      "kind": "stop",
+      "reason": "indirect-or-local-branch",
+      "service": "",
+      "encoded_resume": null
+    },
+    {
+      "va": "0x694ca3",
+      "owner": "0x694c9e",
+      "kind": "call",
+      "reason": "",
+      "service": "",
+      "encoded_resume": "0x694ca8"
+    },
+    {
+      "va": "0x694c90",
+      "owner": "0x694c8c",
+      "kind": "call",
+      "reason": "",
+      "service": "",
+      "encoded_resume": "0x694c95"
+    },
+    {
+      "va": "0x694bf4",
+      "owner": "0x694bed",
+      "kind": "call",
+      "reason": "",
+      "service": "",
+      "encoded_resume": "0x694bf9"
+    },
+    {
+      "va": "0x694bff",
+      "owner": "0x694bed",
+      "kind": "stop",
+      "reason": "import-value:MSVCR80.dll!_decode_pointer",
+      "service": "",
+      "encoded_resume": null
+    },
+    {
+      "va": "0x694c05",
+      "owner": "0x694bed",
+      "kind": "stop",
+      "reason": "not-near-direct-call",
+      "service": "",
+      "encoded_resume": "0x694c07"
+    },
+    {
+      "va": "0x694c13",
+      "owner": "0x694bed",
+      "kind": "stop",
+      "reason": "import:MSVCR80.dll!_onexit",
+      "service": "",
+      "encoded_resume": "0x694c19"
+    },
+    {
+      "va": "0x694c97",
+      "owner": "0x694c8c",
+      "kind": "native",
+      "reason": "",
+      "service": "",
+      "encoded_resume": null
+    },
+    {
+      "va": "0x694cce",
+      "owner": "0x694c9e",
+      "kind": "stop",
+      "reason": "import:MSVCR80.dll!__getmainargs",
+      "service": "",
+      "encoded_resume": "0x694cd4"
+    },
+    {
+      "va": "0x694ce2",
+      "owner": "0x694c9e",
+      "kind": "stop",
+      "reason": "call-thunk",
+      "service": "",
+      "encoded_resume": "0x694ce7"
+    },
+    {
+      "va": "0x69563a",
+      "owner": "0x695622",
+      "kind": "stop",
+      "reason": "not-near-direct-call",
+      "service": "",
+      "encoded_resume": "0x69563c"
+    },
+    {
+      "va": "0x41f14f",
+      "owner": "0x41f120",
+      "kind": "service",
+      "reason": "",
+      "service": "allocate_new",
+      "encoded_resume": "0x41f154"
+    },
+    {
+      "va": "0x694fd8",
+      "owner": "0x694fd8",
+      "kind": "stop",
+      "reason": "indirect-or-local-branch",
+      "service": "",
+      "encoded_resume": null
+    },
+    {
+      "va": "0x621393",
+      "owner": "0x621380",
+      "kind": "stop",
+      "reason": "instruction:FMUL",
+      "service": "",
+      "encoded_resume": null
+    },
+    {
+      "va": "0x626a39",
+      "owner": "0x626a30",
+      "kind": "stop",
+      "reason": "import:KERNEL32.dll!GetCurrentThread",
+      "service": "",
+      "encoded_resume": "0x626a3f"
+    },
+    {
+      "va": "0x626b9c",
+      "owner": "0x626b50",
+      "kind": "native",
+      "reason": "",
+      "service": "",
+      "encoded_resume": null
+    }
+  ],
+  "peer_check": "ordered roots, seven first blockers, slot 9/17 contrast and registration-required sets only",
+  "negative_controls": {
+    "stale ledger": "wrong peer generation",
+    "peer grants callbacks": "peer dispatch policy",
+    "include end sentinel": "table extent",
+    "drop null": "table extent",
+    "swap roots": "ordered table digest",
+    "mutate final slot": "ordered table digest",
+    "permit constructor dispatch": "offline gate",
+    "unowned caller": "call owner",
+    "interior direct destination": "direct target",
+    "assign CALLIND a target": "spurious indirect target",
+    "grant opaque call": "indirect denial",
+    "grant import thunk": "thunk denial",
+    "wrong IAT name": "import classification",
+    "cross-owner resume 694ca3": "resume not owned by caller",
+    "outer word as nested resume 694ca3": "direct return/target IR",
+    "cross-owner resume 694c05": "resume not owned by caller",
+    "outer word as nested resume 694c05": "indirect source/return IR",
+    "cross-owner resume 694cce": "resume not owned by caller",
+    "outer word as nested resume 694cce": "indirect source/return IR",
+    "cross-owner resume 69563a": "resume not owned by caller",
+    "outer word as nested resume 69563a": "indirect source/return IR",
+    "unbound service on thunk": "thunk denial",
+    "ordinary call to import thunk": "thunk denial",
+    "wrong source register": "indirect source/return IR",
+    "nested RET 4 used as initializer RET": "plain RET",
+    "tail as return": "indirect tail",
+    "orphan argument": "not an owner entry",
+    "interleaving ESP writes": "argument clobber",
+    "lost reused argument": "argument reuse",
+    "wrong forwarding slot": "forwarded argument",
+    "wrong branch forwarding slot": "onexit forwarding slot",
+    "lost shifted frame base": "frame base",
+    "clobbered empty-range guard": "empty-range guard",
+    "lost ECX argument": "string this pointer"
+  }
+}

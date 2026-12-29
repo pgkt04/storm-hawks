@@ -1,0 +1,98 @@
+--- a/tools/lift/guest_memory.hpp
++++ b/tools/lift/guest_memory.hpp
+@@ -106,6 +106,61 @@
+         return Status::ok;
+     }
+ 
++    // Small ABI records only. Publish the defined prefix and withdraw every
++    // prior definition in the suffix, without writing invented bytes there.
++    // Validate the whole record (including a shared allocation origin) and
++    // stage any new masks before changing either bytes or definition bits.
++    [[nodiscard]] Status store_partial(Site site, u32 address, std::span<const u8> prefix,
++                                       std::size_t extent) noexcept {
++        if (prefix.size() > extent || extent > page_size)
++            return fail(oversized, site, Access::store, address, extent, address);
++        if (prefix.size() == extent) return store_bytes(site, address, prefix);
++        if (extent > (std::uint64_t{1} << 32) - address)
++            return fail(wrap, site, Access::store, address, extent, std::uint64_t{1} << 32);
++
++        struct Part {
++            Page* page;
++            std::size_t offset, count, defined;
++            std::vector<std::uint64_t> initial;
++        };
++        std::array<Part, 2> parts{}; // extent <= page_size, possibly unaligned
++        std::size_t used = 0;
++        for (std::size_t done = 0; done < extent;) {
++            auto& part = parts[used++];
++            const auto cursor = std::uint64_t{address} + done;
++            part.offset = cursor % page_size;
++            part.count = std::min(page_size - part.offset, extent - done);
++            part.defined = done < prefix.size() ? std::min(prefix.size() - done, part.count) : 0;
++            if (auto s = locate(cursor, Rights::write, part.page, part.count); s != Status::ok)
++                return fail(s, site, Access::store, address, extent, cursor);
++            if (part.page->origin != parts.front().page->origin)
++                return fail(denied, site, Access::store, address, extent, cursor);
++            done += part.count;
++        }
++        for (std::size_t i = 0; i < used; ++i) {
++            auto& part = parts[i];
++            if (part.defined == part.count || !part.page->known.empty()) continue;
++            try {
++                part.initial.assign(page_size / 64, UINT64_MAX);
++            } catch (const std::bad_alloc&) {
++                return fail(no_memory, site, Access::store, address, extent,
++                            std::uint64_t{address} + (i ? parts.front().count : 0));
++            }
++        }
++        for (std::size_t i = 0; i < used; ++i) {
++            auto& part = parts[i];
++            auto& page = *part.page;
++            if (!part.initial.empty()) page.known.swap(part.initial);
++            if (part.defined) {
++                std::memcpy(page.bytes.data() + part.offset, prefix.data(), part.defined);
++                page.mark_known(part.offset, part.defined);
++                prefix = prefix.subspan(part.defined);
++            }
++            page.mark_known(part.offset + part.defined, part.count - part.defined, false);
++        }
++        return Status::ok;
++    }
++
+     template <GuestMemoryWord T>
+     [[nodiscard]] Status load(Site site, u32 address, T& out) noexcept {
+         return transfer<Access::load>(site, address, out);
+@@ -134,13 +189,13 @@
+         u32 first, limit;
+         std::array<u8, page_size> bytes;
+         u32 origin = 0; // zero for trusted setup; nonzero = guest allocation origin
+-        std::vector<std::uint64_t> known; // allocated only for heap pages
++        std::vector<std::uint64_t> known; // initially empty (all known) on non-heap pages
+ 
+         Page(u32 allocation, u32 hi)
+             : rights(Rights::read_write), first(0), limit(hi), bytes{}, origin(allocation), known(page_size / 64) {}
+ 
+         std::size_t readable_prefix(std::size_t offset, std::size_t width) const noexcept {
+-            if (origin) {
++            if (!known.empty()) {
+                 for (std::size_t i = 0; i < width; ++i) { // word load: at most eight bits
+                     const auto bit = offset + i;
+                     if (!(known[bit / 64] & (std::uint64_t{1} << (bit % 64)))) return i;
+@@ -149,12 +204,14 @@
+             return width;
+         }
+ 
+-        void mark_known(std::size_t offset, std::size_t count) noexcept {
+-            if (!origin) return;
++        void mark_known(std::size_t offset, std::size_t count, bool defined = true) noexcept {
++            if (known.empty()) return;
+             while (count) {
+                 const auto bit = offset % 64;
+                 const auto n = std::min(count, 64 - bit);
+-                known[offset / 64] |= (UINT64_MAX >> (64 - n)) << bit;
++                const auto mask = (UINT64_MAX >> (64 - n)) << bit;
++                if (defined) known[offset / 64] |= mask;
++                else known[offset / 64] &= ~mask;
+                 offset += n;
+                 count -= n;
+             }

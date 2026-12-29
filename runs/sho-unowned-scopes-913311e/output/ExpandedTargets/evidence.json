@@ -1,0 +1,395 @@
+{
+  "authority": false,
+  "baseline_sha": "60fe03ebdf93f956979a68cdc789cae4f188cc0eccaaa1f0c198f61f2e90b290",
+  "detached_breaks": [
+    [
+      "methods",
+      "0x7517f0",
+      "0x75183d",
+      "0x751840"
+    ]
+  ],
+  "fragments": {
+    "0x41fe40": {
+      "before": 62,
+      "ranges": [
+        [
+          4324720,
+          4324775
+        ],
+        [
+          4324784,
+          4324914
+        ],
+        [
+          4324928,
+          4324937
+        ]
+      ],
+      "rows": 64,
+      "status": "entry"
+    },
+    "0x42ff00": {
+      "before": 0,
+      "ranges": [
+        [
+          4390656,
+          4390956
+        ]
+      ],
+      "rows": 93,
+      "status": "entry"
+    },
+    "0x43d430": {
+      "before": 46,
+      "ranges": [
+        [
+          4445104,
+          4445241
+        ]
+      ],
+      "rows": 48,
+      "status": "entry"
+    },
+    "0x44ff10": {
+      "before": 81,
+      "ranges": [
+        [
+          4521504,
+          4521753
+        ]
+      ],
+      "rows": 83,
+      "status": "unowned"
+    },
+    "0x529110": {
+      "before": 0,
+      "ranges": [
+        [
+          5411088,
+          5411133
+        ],
+        [
+          5411136,
+          5411238
+        ]
+      ],
+      "rows": 56,
+      "status": "unowned"
+    },
+    "0x652000": {
+      "before": 24,
+      "ranges": [
+        [
+          6627248,
+          6627316
+        ],
+        [
+          6627328,
+          6627337
+        ]
+      ],
+      "rows": 26,
+      "status": "entry"
+    },
+    "0x6521a0": {
+      "before": 24,
+      "ranges": [
+        [
+          6627664,
+          6627732
+        ],
+        [
+          6627744,
+          6627753
+        ]
+      ],
+      "rows": 26,
+      "status": "entry"
+    },
+    "0x6d96a0": {
+      "before": 0,
+      "ranges": [
+        [
+          7181984,
+          7182109
+        ],
+        [
+          7182112,
+          7182333
+        ]
+      ],
+      "rows": 129,
+      "status": "entry"
+    },
+    "0x6dcde0": {
+      "before": 0,
+      "ranges": [
+        [
+          7196128,
+          7196313
+        ],
+        [
+          7196320,
+          7198520
+        ]
+      ],
+      "rows": 751,
+      "status": "entry"
+    },
+    "0x6de610": {
+      "before": 0,
+      "ranges": [
+        [
+          7202320,
+          7202521
+        ],
+        [
+          7202528,
+          7202923
+        ]
+      ],
+      "rows": 221,
+      "status": "entry"
+    },
+    "0x6f5130": {
+      "before": 0,
+      "ranges": [
+        [
+          7295280,
+          7295306
+        ],
+        [
+          7295312,
+          7295349
+        ]
+      ],
+      "rows": 30,
+      "status": "unowned"
+    },
+    "0x6fc3d0": {
+      "before": 0,
+      "ranges": [
+        [
+          7324624,
+          7324797
+        ],
+        [
+          7324800,
+          7325222
+        ]
+      ],
+      "rows": 208,
+      "status": "entry"
+    },
+    "0x7255d0": {
+      "before": 0,
+      "ranges": [
+        [
+          7493072,
+          7493480
+        ],
+        [
+          7493488,
+          7493657
+        ]
+      ],
+      "rows": 202,
+      "status": "entry"
+    },
+    "0x7387f0": {
+      "before": 0,
+      "ranges": [
+        [
+          7571440,
+          7571501
+        ],
+        [
+          7571504,
+          7571586
+        ]
+      ],
+      "rows": 49,
+      "status": "entry"
+    },
+    "0x815110": {
+      "before": 26,
+      "ranges": [
+        [
+          8474816,
+          8474885
+        ],
+        [
+          8474896,
+          8474905
+        ]
+      ],
+      "rows": 28,
+      "status": "entry"
+    }
+  },
+  "groups": {
+    "data": {
+      "case_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "cases": 0,
+      "counts": {},
+      "kinds": {},
+      "roots": 97
+    },
+    "entry": {
+      "case_sha256": "f170af5420b8320f544c9019681643a9a6ea51224bf6c8b585c9535716ef6cde",
+      "cases": 35552,
+      "counts": {
+        "active": 35552
+      },
+      "kinds": {
+        "branch": 3409,
+        "call": 2759,
+        "native": 26622,
+        "ret": 1923,
+        "service": 22,
+        "stop": 817
+      },
+      "roots": 997
+    },
+    "gap": {
+      "case_sha256": "4a79a1a7d65d98e2f7098a567243455d854d0dbd772982e3a6fcb906c00b7fc8",
+      "cases": 3807,
+      "counts": {
+        "methods": 3318,
+        "mixed": 489
+      },
+      "kinds": {
+        "branch": 371,
+        "native": 2874,
+        "ret": 208,
+        "stop": 354
+      },
+      "roots": 96
+    },
+    "unnamed": {
+      "case_sha256": "2ebb9701cbfd9347ea830345bb6a1c7cbc25227d9c25c81330e5267ef900dfe4",
+      "cases": 1756,
+      "counts": {
+        "helpers": 1440,
+        "mixed": 316
+      },
+      "kinds": {
+        "branch": 168,
+        "native": 1373,
+        "ret": 61,
+        "stop": 154
+      },
+      "roots": 32
+    },
+    "unowned": {
+      "case_sha256": "7c427857fd8f9ef52efb8fab8c36b70b920d19517f7f6ccba0a042362d83364c",
+      "cases": 6516,
+      "counts": {
+        "active": 6516
+      },
+      "kinds": {
+        "branch": 251,
+        "native": 4723,
+        "ret": 697,
+        "stop": 845
+      },
+      "roots": 653
+    }
+  },
+  "kernel_counts": {
+    "active": 977,
+    "helpers": 249,
+    "methods": 240,
+    "mixed": 185
+  },
+  "named": 45875,
+  "named_sha256": "9279b5bb45ea86cba850f3a60239bac7ca209fd2bd671d30dc3504244cc2b9a8",
+  "negative_controls": [
+    "bridge hole",
+    "cut case",
+    "double count",
+    "wrong owner",
+    "nearby VA",
+    "labels",
+    "uses",
+    "unresolved",
+    "runtime_authority",
+    "observed_gameplay",
+    "references",
+    "domain",
+    "va",
+    "path",
+    "line",
+    "kind",
+    "owner",
+    "statement",
+    "reverse dropped",
+    "mixed dropped",
+    "wrong order",
+    "alias duplication"
+  ],
+  "orphans_sha256": "fa03e7453f87930a878b8040dac8b38eaa20a1d20b2d30f4c240621828eb04db",
+  "queries": {
+    "name": {
+      "counts": {
+        "active": 66528,
+        "helpers": 0,
+        "methods": 3318,
+        "mixed": 489
+      },
+      "labels": 2735,
+      "references": 426,
+      "sets": {
+        "data": 1,
+        "data,entry": 96,
+        "entry": 1354,
+        "entry,unowned": 149,
+        "gap": 22,
+        "gap,unowned": 74,
+        "unowned": 303,
+        "unresolved": 1
+      },
+      "total": 2000
+    },
+    "scope": {
+      "counts": {
+        "active": 10620,
+        "helpers": 0,
+        "methods": 0,
+        "mixed": 0
+      },
+      "labels": 398,
+      "references": 426,
+      "sets": {
+        "data": 7,
+        "data,entry": 58,
+        "data,entry,unowned": 1,
+        "entry": 162,
+        "entry,unowned": 3,
+        "unowned": 2
+      },
+      "total": 233
+    },
+    "va": {
+      "counts": {
+        "active": 42068,
+        "helpers": 1440,
+        "methods": 3318,
+        "mixed": 805
+      },
+      "labels": 2735,
+      "references": 511,
+      "sets": {
+        "data": 97,
+        "entry": 997,
+        "gap": 96,
+        "unnamed": 32,
+        "unowned": 653
+      },
+      "total": 1875
+    }
+  },
+  "trial_sha": "a21f8dc4bcfa0a484965e68a252fc8d9b49373e3744a55bc30691695117405c7",
+  "unique_named_pc": 45740
+}

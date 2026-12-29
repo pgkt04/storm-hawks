@@ -1,0 +1,83 @@
+--- a/tools/lift/whole/generate.py
++++ b/tools/lift/whole/generate.py
+@@ -7,7 +7,7 @@
+ import json
+ import re
+ import sys
+-from bisect import bisect_right
++from bisect import bisect_left, bisect_right
+ from collections import Counter, defaultdict
+ from functools import lru_cache
+ from pathlib import Path
+@@ -110,6 +110,20 @@
+     return None
+ 
+ 
++def import_value(ops, slots):
++    # Guest IAT words are zero, not addresses. An ordinary load would retire
++    # successfully with a value that the import never had.
++    for opcode, out, inputs in ops:
++        nodes = [(node[1], node[2]) for node in inputs if node[0] == 'ram']
++        if opcode == 'LOAD' and inputs[1][0] == 'const':
++            nodes.append((inputs[1][1], out[2]))
++        for address, size in nodes:
++            for slot in range(address & -4, address + size, 4):
++                if slot in slots:
++                    return slots[slot]
++    return None
++
++
+ class Operations:
+     """Share generated instruction semantics across addresses; immediates stay at each call site."""
+     def __init__(self):
+@@ -146,6 +160,7 @@
+ class Compiler:
+     def __init__(self, layout, image, denied, imports):
+         self.layout, self.image, self.denied = layout, image, denied
++        self.policy, self.guarded = sorted(denied), set()
+         self.imports = imports
+         self.ops = Operations()
+         self.calls = []
+@@ -188,6 +203,8 @@
+                 external = static_import(ops, self.imports)
+                 if external is not None:
+                     raise Refuse('import:' + external)
++            elif (value := import_value(ops, self.imports)) is not None:
++                raise Refuse('import-value:' + value)
+             if form in ('CALL', 'RET'):
+                 _, edge = integer.transfer(va, size, form, ops, owner, self.image)
+                 if edge is None:
+@@ -232,6 +249,10 @@
+         require(all(0x20 <= ord(c) <= 0x7e for c in form), 'invalid-mnemonic')
+         owner = self.layout.owner(va)
+         require(self.layout.owner(va + size - 1) == owner, 'instruction-straddles-owner')
++        first = bisect_left(self.policy, va)
++        for checkpoint in self.policy[first:bisect_left(self.policy, va + size, first)]:
++            require(checkpoint == va, f'offline-policy-inside-instruction:{checkpoint:#x}')
++            self.guarded.add(va)
+         if self.next_pc != va:
+             self.close_block()
+             self.gaps.append((self.next_pc, va))
+@@ -302,9 +323,14 @@
+         for key, bodies in sorted(groups.items()):
+             yield key, ('#include "program.hpp"\nnamespace whole {\n' + ''.join(bodies) + '}\n').encode('ascii')
+ 
++    def unlisted_policy(self):
++        return [va for va in self.policy if va not in self.guarded]
++
+     def finish_gaps(self):
+         if self.next_pc < integer.TEXT[1]:
+             self.gaps.append((self.next_pc, integer.TEXT[1]))
++        for va in self.unlisted_policy():
++            require(any(a <= va < b for a, b in self.gaps), f'offline-policy-not-enforced:{va:#x}')
+         rows = ['start\tend_exclusive\tbytes\tsha256']
+         data = bytearray()
+         for a, b in self.gaps:
+@@ -427,6 +453,7 @@
+                  decoded_bytes=sum(r[3] for r in counts), unlisted_bytes=len(raw_gaps), gaps=len(compiler.gaps),
+                  orphan_instructions=compiler.owners[0][0], blocks=len(compiler.blocks),
+                  instruction_bodies=len(compiler.used), kinds=compiler.kinds,
++                 offline_unlisted=[hex(va) for va in compiler.unlisted_policy()],
+                  functions_with_stops=sum(bool(compiler.owners[a][2]) for a in layout.rows),
+                  stops=dict(compiler.stops.most_common()), sources=paths + ['image_data.cpp'])
+     require(stats['decoded_bytes'] + len(raw_gaps) == integer.TEXT[1] - integer.TEXT[0], 'coverage hole')

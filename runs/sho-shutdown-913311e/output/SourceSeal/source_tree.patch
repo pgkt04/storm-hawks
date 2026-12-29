@@ -1,0 +1,129 @@
+--- a/tools/lift/whole/source_tree.py
++++ b/tools/lift/whole/source_tree.py
+@@ -6,8 +6,10 @@
+ import argparse
+ import hashlib
+ import json
++import os
+ from pathlib import Path
+ import re
++from stat import S_ISREG
+ import sys
+ import tempfile
+ 
+@@ -27,6 +29,13 @@
+         raise ValueError(message)
+ 
+ 
++def local_file(root, name):
++    path = root / name
++    need(S_ISREG(path.lstat().st_mode) and path.resolve(strict=True) == path,
++         'linked or non-regular snapshot input')
++    return path
++
++
+ def read_record(path, pin):
+     need(isinstance(pin, str) and HASH.fullmatch(pin), 'expected a reviewed SHA-256')
+     raw = path.read_bytes()
+@@ -42,14 +51,15 @@
+          program['functions'] == index['link']['functions'] and program['listing'] == catalog['inputs']['listing'],
+          'mismatched source review')
+     files = catalog['files']
+-    need({n for n in files if n.endswith(('.cpp', '.hpp', '.cmake'))} == GENERATED,
++    need({n for n in files if n.lower().endswith(('.cpp', '.hpp', '.cmake'))} == GENERATED,
+          'unexpected generated source set')
+     sources = index['source_snapshot']
+     need(CMAKE in sources and 'tools/lift/whole/main.cpp' in sources, 'missing native build inputs')
+     selected = {}
++    cmake_folded = CMAKE.lower()
+     for name, pin in sources.items():
+         folded = name.lower()
+-        if name != CMAKE and not folded.endswith(('.cpp', '.hpp', '.inc')):
++        if folded != cmake_folded and not folded.endswith(('.cpp', '.hpp', '.inc')):
+             continue
+         need((name == CMAKE or SOURCE.fullmatch(name)) and folded not in selected, 'ambiguous source path')
+         selected[folded] = name, pin
+@@ -62,10 +72,13 @@
+ 
+ def publish(snapshot, destination, pin):
+     snapshot = snapshot.resolve(strict=True)
+-    destination = destination.resolve()
+-    need(not destination.exists() and not destination.is_relative_to(snapshot), 'use a fresh, separate output directory')
+-    index = read_record(snapshot / 'INDEX.json', pin)
+-    catalog = read_record(snapshot / 'generated/generated.json', index['integrity']['generated/generated.json'])
++    # Check the requested directory entry, not the target of a dangling link.
++    destination = destination.parent.resolve(strict=True) / destination.name
++    need(not os.path.lexists(destination) and not destination.is_relative_to(snapshot),
++         'use a fresh, separate output directory')
++    index = read_record(local_file(snapshot, 'INDEX.json'), pin)
++    catalog_name = 'generated/generated.json'
++    catalog = read_record(local_file(snapshot, catalog_name), index['integrity'][catalog_name])
+     # Publication happens only after every byte has been checked against the
+     # external index. Unlisted files in the snapshot cannot enter this tree.
+     with tempfile.TemporaryDirectory(dir=destination.parent) as temporary:
+@@ -73,8 +86,7 @@
+         total = 0
+         files = {}
+         for name, rel, expected in inventory(index, catalog):
+-            path = snapshot / name
+-            need(path.resolve(strict=True) == path and not path.is_symlink(), 'linked source path')
++            path = local_file(snapshot, name)
+             target = staging / rel
+             target.parent.mkdir(parents=True, exist_ok=True)
+             digest = hashlib.sha256()
+--- a/tests/test_source_tree.py
++++ b/tests/test_source_tree.py
+@@ -33,6 +33,14 @@
+         target.write_bytes(contents)
+         return digest(contents)
+ 
++    def make_link(self, path, target, *, directory=False):
++        try:
++            path.symlink_to(target, target_is_directory=directory)
++        except OSError as exc:
++            if getattr(exc, 'winerror', None) == 1314:
++                self.skipTest('creating symlinks requires Windows symlink privilege')
++            raise
++
+     def seal(self):
+         catalog = dict(space='cave_track', inputs=dict(client=tree.IMAGE, listing='fixture'), files=self.files)
+         receipt = self.save('generated/generated.json', json.dumps(catalog).encode())
+@@ -64,6 +72,38 @@
+             self.assertFalse(self.dest.exists())
+             path.write_bytes(data)
+ 
++    def test_a_dangling_destination_is_not_fresh(self):
++        target = self.dest.with_name('not-requested')
++        self.make_link(self.dest, target, directory=True)
++        with self.assertRaisesRegex(ValueError, 'fresh'):
++            tree.publish(self.source, self.dest, self.seal())
++        self.assertTrue(self.dest.is_symlink())
++        self.assertFalse(target.exists())
++
++    def test_hash_matching_metadata_must_still_be_local(self):
++        pin = self.seal()
++        for rel in ('INDEX.json', 'generated/generated.json'):
++            path = self.source / rel
++            outside = self.source.parent / path.name
++            path.rename(outside)
++            self.make_link(path, outside)
++            with self.assertRaisesRegex(ValueError, 'linked'):
++                tree.publish(self.source, self.dest, pin)
++            self.assertFalse(self.dest.exists())
++            path.unlink()
++            outside.rename(path)
++
++    def test_reviewed_case_aliases_of_build_inputs_are_not_ignored(self):
++        self.files['SOURCES.CMAKE'] = self.files['sources.cmake']
++        with self.assertRaisesRegex(ValueError, 'source set'):
++            tree.publish(self.source, self.dest, self.seal())
++        self.assertFalse(self.dest.exists())
++        del self.files['SOURCES.CMAKE']
++        self.runtime['tools/lift/cmakelists.txt'] = self.runtime[tree.CMAKE]
++        with self.assertRaisesRegex(ValueError, 'ambiguous'):
++            tree.publish(self.source, self.dest, self.seal())
++        self.assertFalse(self.dest.exists())
++
+     def test_changed_pin_incomplete_inventory_and_traversal(self):
+         self.seal()
+         with self.assertRaisesRegex(ValueError, 'reviewed digest'):

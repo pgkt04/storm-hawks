@@ -1,0 +1,27 @@
+--- a/tools/lift/whole/generate.py
++++ b/tools/lift/whole/generate.py
+@@ -27,4 +27,5 @@
+ import module_flow
++import carry_shapes
+ import scalar_shape
+ import compare_shape
+ import import_flow
+@@ -319,4 +320,6 @@
+                 self.tls_covered.add(va)
++            elif form in carry_shapes.FORMS:
++                name, args = self.ops.intern(size, form, carry_shapes.lower(row, self.image, widths))
+             elif form in scalar_shape.FORMS:
+                 name, args = self.ops.intern(size, form, scalar_shape.lower(row, self.image, widths))
+             elif form in compare_shape.FORMS:
+@@ -449,4 +452,5 @@
+         for key, bodies in sorted(groups.items()):
+             yield key, ('#include "header_access.hpp"\n#include "cpu_view.hpp"\n#include "scalar_service.hpp"\n'
++                        '#include "carry_ops.hpp"\n'
+                         '#include "compare_service.hpp"\nnamespace whole {\n'
+                         + ''.join(bodies) + '}\n').encode('ascii')
+@@ -489,4 +493,4 @@
+     # Runtime headers are ordinary CMake dependencies. Only re-emit when a
+     # translator input changes, never just because the host implementation did.
+-    modules = [integer, image_data, abi, frame_rules, sse_lower, thread_view, return_frame, import_flow,
++    modules = [integer, image_data, abi, frame_rules, sse_lower, thread_view, return_frame, import_flow, carry_shapes,
+                boot, x87_shapes, image_headers, repe_cmpsb, rep_string, boot.tls_shape, flag_pair, cpu_view, vfs_descriptor,

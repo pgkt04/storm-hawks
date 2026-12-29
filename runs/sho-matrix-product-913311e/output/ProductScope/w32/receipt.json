@@ -1,0 +1,1802 @@
+{
+  "EH": {
+    "catch": 1457,
+    "fs": 6870,
+    "safe": 6870,
+    "scope": 16,
+    "unwind": 14773
+  },
+  "after_additional_vetoes_not_granted": [
+    "0x50cd7f",
+    "0x50cd94",
+    "0x5693a1"
+  ],
+  "authority": "none; veto only",
+  "baseline": "W32",
+  "catalog": "4043bf3f03948a8d96c15e45e658a9b506e950857ff73c87f7182c445ee25bf1",
+  "checked": "cbbb4c95609b5adf8d18a7b32778599f2c133afc9cbc0775682a323e0560acb8",
+  "counts": {
+    "bind": 3,
+    "branch": 130985,
+    "call": 61384,
+    "data": 1,
+    "initializer": 1,
+    "invoke": 5,
+    "native": 1137408,
+    "ret": 31645,
+    "service": 1961,
+    "stop": 59304
+  },
+  "files": {
+    "client": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "functions": "42998fd3f741f6bf46bfbaa357699abaa569f3b851b399992d660914f93b9226",
+    "listing": "fc24984f78bf2903ea1a36d38a62c4bd5de8c055fe6f6bd407a11dd1940b6f5a",
+    "policy": "9b0cd8fb2deb2e2ca2c9b75de64826c1306bded8fe12b07887fd9a8df99711dc"
+  },
+  "held": {
+    "0x41f6c5": [
+      "return:cut-before-site"
+    ],
+    "0x4231f9": [
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.BRANCH",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x42b87e": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-guard",
+      "to:old-refusal",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x432424": [
+      "ingress:file.le32",
+      "return:cut-before-site"
+    ],
+    "0x432464": [
+      "ingress:file.le32",
+      "overlap:address-interior",
+      "return:cut-before-site"
+    ],
+    "0x4324a4": [
+      "ingress:file.le32",
+      "return:cut-before-site"
+    ],
+    "0x432704": [
+      "from:address-interior",
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.BRANCH",
+      "return:cut-before-site"
+    ],
+    "0x432e07": [
+      "ingress:file.le32",
+      "overlap:address-interior",
+      "return:cut-before-site"
+    ],
+    "0x432ec7": [
+      "from:address-interior",
+      "from:address-taken",
+      "ingress:file.le32",
+      "matched-to:frames",
+      "matched-to:old-service",
+      "matched-to:registration",
+      "matched-to:registration-helper",
+      "overlap:address-interior",
+      "return:cut-before-site"
+    ],
+    "0x434c23": [
+      "ingress:file.le32",
+      "to:old-service"
+    ],
+    "0x434c69": [
+      "ingress:file.le32",
+      "to:old-service"
+    ],
+    "0x435052": [
+      "ingress:file.le32",
+      "to:old-service"
+    ],
+    "0x435098": [
+      "ingress:file.le32",
+      "return:cut-before-site"
+    ],
+    "0x4415b6": [
+      "from:address-interior",
+      "from:address-taken",
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.BRANCH",
+      "return:no-published-parent",
+      "to:old-guard",
+      "to:old-refusal",
+      "to:old-service"
+    ],
+    "0x45e5bb": [
+      "matched-to:old-service",
+      "return:cut-before-site"
+    ],
+    "0x46a444": [
+      "ingress:file.le32",
+      "return:cut-before-site"
+    ],
+    "0x46aa23": [
+      "ingress:file.le32"
+    ],
+    "0x46aadd": [
+      "from:address-interior",
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.BRANCH",
+      "overlap:address-interior"
+    ],
+    "0x46ab50": [
+      "ingress:file.le32",
+      "return:cut-before-site"
+    ],
+    "0x47fb39": [
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:old-service"
+    ],
+    "0x482937": [
+      "from:address-interior",
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "overlap:address-interior",
+      "to:old-guard",
+      "to:old-service"
+    ],
+    "0x482bc6": [
+      "ingress:file.le32",
+      "overlap:address-interior",
+      "return:no-published-parent"
+    ],
+    "0x4833d7": [
+      "ingress:file.le32"
+    ],
+    "0x485e6a": [
+      "from:address-interior",
+      "from:address-taken",
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "overlap:address-interior"
+    ],
+    "0x49f9a7": [
+      "ingress:file.le32",
+      "return:cut-before-site"
+    ],
+    "0x49fadc": [
+      "owner:matrix-guard",
+      "owner:old-guard",
+      "return:no-published-parent"
+    ],
+    "0x49fbe2": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "to:old-service"
+    ],
+    "0x49fc28": [
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:matrix-guard",
+      "to:old-guard",
+      "to:old-service"
+    ],
+    "0x4a01f0": [
+      "ingress:file.le32",
+      "return:cut-before-site",
+      "to:old-service"
+    ],
+    "0x4a0345": [
+      "ingress:file.le32"
+    ],
+    "0x4a2903": [
+      "ingress:file.le32",
+      "to:old-service"
+    ],
+    "0x4a2941": [
+      "ingress:file.le32",
+      "to:old-service"
+    ],
+    "0x4a297f": [
+      "ingress:file.le32"
+    ],
+    "0x4ad63e": [
+      "ingress:file.le32"
+    ],
+    "0x4ad6a9": [
+      "ingress:file.le32"
+    ],
+    "0x4af64f": [
+      "ingress:file.le32",
+      "ingress:relative.unlisted",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x4af67d": [
+      "ingress:file.le32",
+      "ingress:relative.unlisted",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x4afa0f": [
+      "ingress:file.le32",
+      "ingress:relative.unlisted",
+      "to:old-service"
+    ],
+    "0x4cfa09": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x4cfa4c": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x4d01bd": [
+      "ingress:file.le32"
+    ],
+    "0x4d059c": [
+      "ingress:file.le32",
+      "to:old-service"
+    ],
+    "0x4d05e3": [
+      "ingress:file.le32"
+    ],
+    "0x4e1307": [
+      "from:address-taken",
+      "ingress:file.le32"
+    ],
+    "0x4e661b": [
+      "ingress:file.le32",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x4e6679": [
+      "ingress:file.le32",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x4eadd8": [
+      "to:old-guard",
+      "to:old-refusal",
+      "to:old-service"
+    ],
+    "0x4eaf6c": [
+      "to:old-service"
+    ],
+    "0x4ecf13": [
+      "orphan"
+    ],
+    "0x4ed14c": [
+      "from:address-interior",
+      "from:address-taken",
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "return:no-published-parent"
+    ],
+    "0x4ed16e": [
+      "from:address-interior",
+      "from:address-taken",
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "return:no-published-parent"
+    ],
+    "0x4ed1b6": [
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "return:no-published-parent"
+    ],
+    "0x4ed23d": [
+      "orphan"
+    ],
+    "0x4f0f6a": [
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x4f10c1": [
+      "return:cut-before-site",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x501a74": [
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-guard",
+      "to:old-refusal",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x5052e2": [
+      "ingress:file.le32",
+      "ingress:typed.INT_LESS",
+      "ingress:typed.INT_SBORROW",
+      "ingress:typed.INT_SUB"
+    ],
+    "0x5052fa": [
+      "ingress:file.le32",
+      "ingress:typed.INT_LESS",
+      "ingress:typed.INT_SBORROW",
+      "ingress:typed.INT_SUB"
+    ],
+    "0x50530f": [
+      "ingress:file.le32",
+      "ingress:typed.INT_LESS",
+      "ingress:typed.INT_SBORROW",
+      "ingress:typed.INT_SUB"
+    ],
+    "0x505440": [
+      "ingress:file.le32",
+      "ingress:typed.INT_LESS",
+      "ingress:typed.INT_SBORROW",
+      "ingress:typed.INT_SUB"
+    ],
+    "0x505455": [
+      "ingress:file.le32",
+      "ingress:typed.INT_LESS",
+      "ingress:typed.INT_SBORROW",
+      "ingress:typed.INT_SUB"
+    ],
+    "0x50cca4": [
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x50ff59": [
+      "ingress:file.le32",
+      "ingress:relative.unlisted",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x510c74": [
+      "return:cut-before-site"
+    ],
+    "0x5110fa": [
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x5111c0": [
+      "to:old-service"
+    ],
+    "0x5111ff": [
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x51129d": [
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x511421": [
+      "to:old-service"
+    ],
+    "0x511463": [
+      "return:cut-before-site",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x511501": [
+      "return:cut-before-site",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x51927a": [
+      "ingress:file.le32",
+      "to:old-service"
+    ],
+    "0x5192b0": [
+      "ingress:file.le32"
+    ],
+    "0x5192ea": [
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-guard",
+      "to:old-refusal",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x5193e4": [
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x5195a5": [
+      "return:cut-before-site"
+    ],
+    "0x51a603": [
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x51a630": [
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x51f268": [
+      "return:cut-before-site"
+    ],
+    "0x51fab7": [
+      "return:cut-before-site",
+      "to:old-guard",
+      "to:old-refusal",
+      "to:old-service"
+    ],
+    "0x5226d2": [
+      "ingress:file.le32"
+    ],
+    "0x5226ff": [
+      "ingress:file.le32"
+    ],
+    "0x52862f": [
+      "ingress:file.le32",
+      "ingress:typed.COPY",
+      "owner:script-doc",
+      "return:no-published-parent"
+    ],
+    "0x5286e8": [
+      "ingress:file.le32",
+      "ingress:typed.COPY",
+      "owner:script-doc",
+      "return:no-published-parent"
+    ],
+    "0x5287d2": [
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.BRANCH"
+    ],
+    "0x52887e": [
+      "return:no-published-parent"
+    ],
+    "0x528b52": [
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "return:no-published-parent"
+    ],
+    "0x528fd3": [
+      "owner:matrix-guard",
+      "owner:old-guard",
+      "return:no-published-parent"
+    ],
+    "0x52bb82": [
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x52bba7": [
+      "ingress:file.le32",
+      "return:no-published-parent"
+    ],
+    "0x52bc99": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "matched-to:frames",
+      "matched-to:old-guard",
+      "matched-to:old-service",
+      "matched-to:registration",
+      "matched-to:registration-helper",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x530648": [
+      "ingress:file.le32",
+      "return:cut-before-site",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x530f5a": [
+      "to:old-service"
+    ],
+    "0x530fee": [
+      "return:cut-before-site",
+      "to:frames",
+      "to:old-guard",
+      "to:old-refusal",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x531013": [
+      "return:cut-before-site",
+      "to:frames",
+      "to:old-guard",
+      "to:old-refusal",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x531692": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-guard",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x5349ff": [
+      "from:address-interior",
+      "from:address-taken",
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.BRANCH",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x535240": [
+      "from:address-interior",
+      "from:address-taken",
+      "ingress:file.le32",
+      "overlap:address-interior",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x53526d": [
+      "from:address-interior",
+      "from:address-taken",
+      "ingress:file.le32",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x5354cd": [
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x5354fb": [
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x5357a2": [
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x5357e3": [
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x535a25": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "ingress:relative.unlisted"
+    ],
+    "0x536942": [
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.BRANCH",
+      "ingress:typed.CBRANCH"
+    ],
+    "0x536a6d": [
+      "ingress:file.le32"
+    ],
+    "0x536ce2": [
+      "ingress:file.le32"
+    ],
+    "0x536d51": [
+      "ingress:file.le32"
+    ],
+    "0x536d7f": [
+      "ingress:file.le32"
+    ],
+    "0x536d98": [
+      "ingress:file.le32"
+    ],
+    "0x536ec5": [
+      "ingress:file.le32"
+    ],
+    "0x536f25": [
+      "ingress:file.le32",
+      "return:no-published-parent"
+    ],
+    "0x5370b8": [
+      "ingress:file.le32"
+    ],
+    "0x53712f": [
+      "ingress:file.le32",
+      "return:no-published-parent"
+    ],
+    "0x537c2c": [
+      "ingress:file.le32"
+    ],
+    "0x537c75": [
+      "ingress:file.le32",
+      "return:no-published-parent"
+    ],
+    "0x537cc9": [
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.BRANCH"
+    ],
+    "0x537cec": [
+      "ingress:file.le32"
+    ],
+    "0x537e0a": [
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "return:no-published-parent"
+    ],
+    "0x537e22": [
+      "ingress:file.le32",
+      "return:no-published-parent"
+    ],
+    "0x544d65": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "return:no-published-parent"
+    ],
+    "0x549234": [
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x549262": [
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x54955b": [
+      "ingress:file.le32",
+      "return:no-published-parent"
+    ],
+    "0x54b534": [
+      "ingress:file.le32",
+      "return:no-published-parent"
+    ],
+    "0x55627d": [
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "return:no-published-parent"
+    ],
+    "0x556473": [
+      "ingress:dispatch.start",
+      "ingress:file.le32",
+      "return:no-published-parent"
+    ],
+    "0x55653f": [
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.BRANCH",
+      "ingress:typed.CBRANCH",
+      "return:no-published-parent"
+    ],
+    "0x5651b0": [
+      "to:old-service"
+    ],
+    "0x565254": [
+      "return:cut-before-site"
+    ],
+    "0x565894": [
+      "return:cut-before-site",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x5658be": [
+      "return:cut-before-site",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x56872d": [
+      "ingress:file.le32"
+    ],
+    "0x568895": [
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "return:cut-before-site"
+    ],
+    "0x56944a": [
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.BRANCH"
+    ],
+    "0x569462": [
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.BRANCH",
+      "ingress:typed.CBRANCH"
+    ],
+    "0x5699a3": [
+      "ingress:file.le32",
+      "ingress:typed.COPY",
+      "owner:script-doc",
+      "return:no-published-parent"
+    ],
+    "0x569a43": [
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.BRANCH",
+      "ingress:typed.CBRANCH",
+      "ingress:typed.COPY",
+      "owner:script-doc",
+      "return:no-published-parent"
+    ],
+    "0x569cc4": [
+      "return:cut-before-site"
+    ],
+    "0x569ddf": [
+      "ingress:file.le32",
+      "ingress:typed.COPY",
+      "owner:script-doc",
+      "return:no-published-parent"
+    ],
+    "0x571e82": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x575b8f": [
+      "from:address-taken",
+      "ingress:file.le32"
+    ],
+    "0x57902d": [
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x5790a7": [
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x579aa9": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "return:no-published-parent"
+    ],
+    "0x579f61": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "return:no-published-parent"
+    ],
+    "0x57ca9e": [
+      "ingress:file.le32",
+      "to:frames",
+      "to:old-guard",
+      "to:old-refusal",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x57d048": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-guard",
+      "to:old-refusal",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x57f3e3": [
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH"
+    ],
+    "0x58684f": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "return:no-published-parent"
+    ],
+    "0x586df6": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x586ed1": [
+      "from:address-interior",
+      "from:address-taken",
+      "ingress:file.le32",
+      "return:no-published-parent"
+    ],
+    "0x58e9e6": [
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "return:cut-before-site"
+    ],
+    "0x59251f": [
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "matched-to:old-guard",
+      "matched-to:old-refusal",
+      "matched-to:old-service"
+    ],
+    "0x594508": [
+      "ingress:file.le32"
+    ],
+    "0x595165": [
+      "ingress:file.le32",
+      "to:old-service"
+    ],
+    "0x597707": [
+      "ingress:file.le32"
+    ],
+    "0x597779": [
+      "ingress:file.le32"
+    ],
+    "0x5987ad": [
+      "ingress:file.le32"
+    ],
+    "0x59de81": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "return:no-published-parent"
+    ],
+    "0x5a3bc9": [
+      "from:address-interior",
+      "from:address-taken"
+    ],
+    "0x5ac72c": [
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:old-guard",
+      "to:old-refusal",
+      "to:old-service"
+    ],
+    "0x5ac8ac": [
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:old-guard",
+      "to:old-refusal",
+      "to:old-service"
+    ],
+    "0x5b4290": [
+      "owner:matrix-guard",
+      "owner:old-guard"
+    ],
+    "0x5b42f2": [
+      "owner:matrix-guard",
+      "owner:old-guard",
+      "return:cut-before-site"
+    ],
+    "0x5b42fe": [
+      "owner:matrix-guard",
+      "owner:old-guard",
+      "return:cut-before-site"
+    ],
+    "0x5b4b32": [
+      "ingress:file.le32",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x5c270f": [
+      "from:address-taken",
+      "ingress:file.le32"
+    ],
+    "0x5c7374": [
+      "from:address-taken",
+      "ingress:file.le32"
+    ],
+    "0x5c7414": [
+      "from:address-taken",
+      "ingress:file.le32"
+    ],
+    "0x5c75c2": [
+      "ingress:file.le32"
+    ],
+    "0x5c7af3": [
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.BRANCH"
+    ],
+    "0x5c8805": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x5c88b5": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x5c897f": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x5c8b17": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH"
+    ],
+    "0x5c8fed": [
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.BRANCH",
+      "ingress:typed.CBRANCH",
+      "return:no-published-parent"
+    ],
+    "0x5e05b3": [
+      "from:address-taken",
+      "matched-to:frames",
+      "matched-to:old-guard",
+      "matched-to:old-refusal",
+      "matched-to:old-service",
+      "matched-to:registration",
+      "matched-to:registration-helper",
+      "return:no-published-parent"
+    ],
+    "0x5e0dbc": [
+      "from:address-interior",
+      "from:address-taken",
+      "matched-to:frames",
+      "matched-to:old-guard",
+      "matched-to:old-refusal",
+      "matched-to:old-service",
+      "matched-to:registration",
+      "matched-to:registration-helper",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-guard",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x5e5e6e": [
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH"
+    ],
+    "0x5f112c": [
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.BRANCH",
+      "ingress:typed.CBRANCH",
+      "return:cut-before-site",
+      "to:old-service"
+    ],
+    "0x5fc580": [
+      "return:cut-before-site"
+    ],
+    "0x5fc605": [
+      "ingress:file.le32",
+      "return:cut-before-site"
+    ],
+    "0x5fc6b9": [
+      "return:cut-before-site"
+    ],
+    "0x5fc88b": [
+      "return:cut-before-site"
+    ],
+    "0x5fc93f": [
+      "return:cut-before-site"
+    ],
+    "0x5fd1d2": [
+      "return:cut-before-site"
+    ],
+    "0x5fd367": [
+      "return:cut-before-site"
+    ],
+    "0x5fd613": [
+      "return:cut-before-site"
+    ],
+    "0x5fd798": [
+      "return:cut-before-site"
+    ],
+    "0x5fd928": [
+      "return:cut-before-site"
+    ],
+    "0x5fdaad": [
+      "return:cut-before-site"
+    ],
+    "0x5fe32d": [
+      "return:cut-before-site"
+    ],
+    "0x5fe48d": [
+      "ingress:file.le32",
+      "return:cut-before-site"
+    ],
+    "0x5fe4bd": [
+      "ingress:file.le32",
+      "return:cut-before-site"
+    ],
+    "0x5fe4e1": [
+      "ingress:file.le32",
+      "return:cut-before-site"
+    ],
+    "0x5fe642": [
+      "return:cut-before-site"
+    ],
+    "0x5fe7b2": [
+      "ingress:file.le32",
+      "return:cut-before-site"
+    ],
+    "0x5fe7e2": [
+      "ingress:file.le32",
+      "overlap:address-interior",
+      "return:cut-before-site"
+    ],
+    "0x5fe806": [
+      "from:address-interior",
+      "ingress:file.le32",
+      "overlap:address-interior",
+      "return:cut-before-site"
+    ],
+    "0x5feb93": [
+      "ingress:file.le32",
+      "return:cut-before-site"
+    ],
+    "0x5febc3": [
+      "ingress:file.le32",
+      "return:cut-before-site"
+    ],
+    "0x5febe7": [
+      "ingress:file.le32",
+      "return:cut-before-site"
+    ],
+    "0x5fed48": [
+      "return:cut-before-site"
+    ],
+    "0x5fed78": [
+      "return:cut-before-site"
+    ],
+    "0x5fed9c": [
+      "return:cut-before-site"
+    ],
+    "0x5ff4c0": [
+      "return:cut-before-site"
+    ],
+    "0x5ff4f0": [
+      "return:cut-before-site"
+    ],
+    "0x5ff514": [
+      "return:cut-before-site"
+    ],
+    "0x5ff584": [
+      "return:cut-before-site"
+    ],
+    "0x5ff604": [
+      "return:cut-before-site"
+    ],
+    "0x5ff634": [
+      "return:cut-before-site"
+    ],
+    "0x5ff658": [
+      "return:cut-before-site"
+    ],
+    "0x5ff7e6": [
+      "return:cut-before-site"
+    ],
+    "0x5ff866": [
+      "return:cut-before-site"
+    ],
+    "0x5ff896": [
+      "return:cut-before-site"
+    ],
+    "0x5ff8ba": [
+      "return:cut-before-site"
+    ],
+    "0x5ff92a": [
+      "return:cut-before-site"
+    ],
+    "0x5ff9aa": [
+      "return:cut-before-site"
+    ],
+    "0x5ff9da": [
+      "return:cut-before-site"
+    ],
+    "0x5ff9fe": [
+      "return:cut-before-site"
+    ],
+    "0x6036c4": [
+      "return:no-published-parent"
+    ],
+    "0x607174": [
+      "ingress:file.le32",
+      "return:no-published-parent"
+    ],
+    "0x607244": [
+      "ingress:file.le32",
+      "return:no-published-parent"
+    ],
+    "0x607de5": [
+      "from:address-interior",
+      "from:address-taken",
+      "ingress:file.le32",
+      "matched-to:frames",
+      "matched-to:old-guard",
+      "matched-to:old-refusal",
+      "matched-to:old-service",
+      "matched-to:registration",
+      "matched-to:registration-helper",
+      "return:cut-before-site",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x60ddaa": [
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.BRANCH",
+      "owner:matrix-guard",
+      "owner:old-guard"
+    ],
+    "0x61c624": [
+      "return:no-published-parent"
+    ],
+    "0x65bbee": [
+      "unlisted-E8"
+    ],
+    "0x662cdc": [
+      "ingress:file.le32",
+      "return:no-published-parent"
+    ],
+    "0x66682d": [
+      "return:cut-before-site"
+    ],
+    "0x666a6d": [
+      "return:cut-before-site"
+    ],
+    "0x69c6f2": [
+      "from:address-taken",
+      "ingress:file.le32"
+    ],
+    "0x69e4b8": [
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x69e4e5": [
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x69e6c6": [
+      "return:cut-before-site",
+      "to:frames",
+      "to:old-guard",
+      "to:old-refusal",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x69e6f1": [
+      "return:cut-before-site",
+      "to:frames",
+      "to:old-guard",
+      "to:old-refusal",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x69fc4a": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x6a1b5c": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x6ae2aa": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x6ae3c6": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x6ae3da": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x6ae425": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x6bd2df": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x6beb30": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x6bebd4": [
+      "ingress:file.le32",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x6beecf": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x6bef50": [
+      "ingress:file.le32",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x6c0594": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x6c3876": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x6c388a": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x6c38d5": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x6c3974": [
+      "ingress:file.le32",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x6c399b": [
+      "ingress:file.le32",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x6c4120": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "return:no-published-parent"
+    ],
+    "0x6d4352": [
+      "from:address-taken",
+      "ingress:file.le32",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x7ce8c5": [
+      "ingress:file.le32",
+      "return:cut-before-site"
+    ],
+    "0x7ce951": [
+      "ingress:file.le32",
+      "return:cut-before-site"
+    ],
+    "0x7cedd7": [
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.BRANCH",
+      "return:cut-before-site",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x7cee24": [
+      "from:address-taken",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "matched-to:old-service",
+      "return:no-published-parent"
+    ],
+    "0x7d2c81": [
+      "from:address-taken",
+      "ingress:file.le32"
+    ],
+    "0x7d2cd0": [
+      "from:address-taken",
+      "ingress:file.le32"
+    ],
+    "0x7dc835": [
+      "return:cut-before-site"
+    ],
+    "0x7e8e54": [
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH"
+    ],
+    "0x7f3239": [
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-guard",
+      "to:old-refusal",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x7f3250": [
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "return:no-published-parent",
+      "to:frames",
+      "to:old-guard",
+      "to:old-refusal",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x7f583d": [
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "return:cut-before-site",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x7f5858": [
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "return:cut-before-site",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x7f5c81": [
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "return:cut-before-site",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x7f5c9c": [
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "return:cut-before-site",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x7f6131": [
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "return:cut-before-site",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x7f614c": [
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "return:cut-before-site",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x7fa77c": [
+      "orphan"
+    ],
+    "0x7fa796": [
+      "orphan"
+    ],
+    "0x805cce": [
+      "ingress:file.le32"
+    ],
+    "0x80e0ba": [
+      "ingress:file.le32"
+    ],
+    "0x80e14b": [
+      "ingress:file.le32"
+    ],
+    "0x80e245": [
+      "ingress:file.le32",
+      "return:no-published-parent",
+      "to:old-service"
+    ],
+    "0x81da68": [
+      "ingress:file.le32",
+      "return:cut-before-site"
+    ],
+    "0x81f599": [
+      "matched-to:frames",
+      "matched-to:old-service",
+      "matched-to:registration",
+      "matched-to:registration-helper"
+    ],
+    "0x81f6f7": [
+      "unlisted-E8"
+    ],
+    "0x824ec0": [
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x824f72": [
+      "ingress:file.le32",
+      "ingress:ledger.target",
+      "ingress:relative.head",
+      "ingress:typed.CBRANCH",
+      "to:frames",
+      "to:old-service",
+      "to:registration",
+      "to:registration-helper"
+    ],
+    "0x8255ca": [
+      "ingress:file.le32"
+    ],
+    "0x8270d5": [
+      "from:address-taken",
+      "ingress:file.le32"
+    ]
+  },
+  "products": {
+    "additional_veto.tsv": "4f47507f3cc2c8d0829061c52b3e2540e9f64b94b75811eca46a56d6211500a0",
+    "address_roots.tsv": "6138e560a437db841665f1bee1325936943a1b4d16388d72d558226bb84f6d92",
+    "collars.tsv": "0efc96775805a6ced88eda5bc7a4402e7169bb7ff0b37f29391fd3d1b182f75c",
+    "ingress.tsv": "ce85b49d7d6bfa25af08cf257ca43484e7681021b0cd8a90a3b71e060fd2f85a",
+    "matched.tsv": "65928654b582fb3e45df1fbc674c46acd75d84ef36c55e3dcd8efe0083fc24f9",
+    "mixed.tsv": "2b2d045bbc98614ce182dcfb9080deac1bfb3944a9d2a7600afafb51cdda6e31",
+    "paths.tsv": "aebbc59c2a061ea16f9ac1cba291b3f2317390c0aa7d816fbcb4b465a19236f5",
+    "return_gaps.tsv": "22dfcb4de0e24e83168915a2e85159de04c4412946905f2371488f58b30cc661",
+    "switch.tsv": "a01258455c970ae5c8dbe27ef2959fe562d07cde2e4ffdb031fa68c90d304a87",
+    "veto.tsv": "aa4150741bfd178ad8d32ed409d0b9a502f17d5ca0c59a44ba80b744b9b40e94"
+  },
+  "program": "7a077c0a28426c49264cb9425807ccbc4afee5ad7c718559e3be13a3f2db41de",
+  "roles": {
+    "address-interior": [
+      16467,
+      2243
+    ],
+    "address-taken": [
+      21892,
+      21892
+    ],
+    "bind": [
+      3,
+      3
+    ],
+    "ctor": [
+      1301,
+      1301
+    ],
+    "data": [
+      1,
+      1
+    ],
+    "denied": [
+      26,
+      26
+    ],
+    "dormant-create": [
+      102,
+      34
+    ],
+    "evidence": [
+      120,
+      56
+    ],
+    "exit": [
+      1080,
+      816
+    ],
+    "frames": [
+      20,
+      10
+    ],
+    "handler": [
+      23116,
+      16234
+    ],
+    "initializer": [
+      1,
+      1
+    ],
+    "installer": [
+      6870,
+      6866
+    ],
+    "invoke": [
+      5,
+      3
+    ],
+    "launch": [
+      5,
+      5
+    ],
+    "matrix-guard": [
+      8,
+      7
+    ],
+    "old-guard": [
+      443,
+      365
+    ],
+    "old-refusal": [
+      21,
+      16
+    ],
+    "old-service": [
+      1961,
+      1434
+    ],
+    "paired": [
+      292,
+      292
+    ],
+    "policy": [
+      39,
+      25
+    ],
+    "registration": [
+      1084,
+      1049
+    ],
+    "registration-helper": [
+      2,
+      2
+    ],
+    "review": [
+      9,
+      9
+    ],
+    "script": [
+      42,
+      42
+    ],
+    "script-doc": [
+      1913,
+      202
+    ]
+  },
+  "scans": {
+    "ledger": 1422697,
+    "relative": 358206,
+    "rep": 708,
+    "selectors": 920218,
+    "typed": 1422697,
+    "typed.FIP": 20485
+  },
+  "services": "97c550ea44dd7d19e682c2174114e22abff3f7d84d4d04a33786191015b2603a",
+  "sites": "0ebbd74db5b9326d58977b69ea75f5b1e0f713a5b8e874b1f10477d54951fb9e",
+  "unvetoed_not_granted": [
+    "0x50cd7f",
+    "0x50cd94",
+    "0x510f81",
+    "0x5693a1",
+    "0x58a414",
+    "0x58a564",
+    "0x59dfaa",
+    "0x5e86c0",
+    "0x5e86f9",
+    "0x5e8726",
+    "0x5f3e84"
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "walks": [
+    {
+      "site": "0x694d78",
+      "thunk": "0x695734",
+      "iat": "0x8a4534",
+      "name": "MSVCR80.dll!_initterm_e",
+      "resume": "0x694d7d",
+      "begin": "0x8a68d4",
+      "end": "0x8a68e0"
+    },
+    {
+      "site": "0x694da1",
+      "thunk": "0x69572e",
+      "iat": "0x8a4538",
+      "name": "MSVCR80.dll!_initterm",
+      "resume": "0x694da6",
+      "begin": "0x8a4a48",
+      "end": "0x8a68d0"
+    }
+  ],
+  "table": [
+    {
+      "slot": "0x8a68d4",
+      "entry": "0x0"
+    },
+    {
+      "slot": "0x8a68d8",
+      "entry": "0x694ec8",
+      "ret": "0x694fa9",
+      "calls": {
+        "0x694f2f": "MSVCR80.dll!__set_app_type",
+        "0x694f37": "MSVCR80.dll!_encode_pointer",
+        "0x694f49": "MSVCR80.dll!__p__fmode",
+        "0x694f57": "MSVCR80.dll!__p__commode",
+        "0x694f71": "0x6955fe",
+        "0x694f76": "0x695763",
+        "0x694f89": "MSVCR80.dll!__setusermatherr",
+        "0x694f90": "0x69573a",
+        "0x694fa0": "MSVCR80.dll!_configthreadlocale"
+      }
+    },
+    {
+      "slot": "0x8a68dc",
+      "entry": "0x6958aa",
+      "ret": "0x6958b6",
+      "calls": {
+        "0x6958aa": "0x69584a"
+      }
+    }
+  ],
+  "nested": {
+    "0x695748": "0x6958d6 -> 0x8a44fc MSVCR80.dll!_controlfp_s",
+    "0x695759": "0x6958d0 -> 0x8a4500 MSVCR80.dll!_invoke_watson",
+    "0x695897": "0x6957fa"
+  },
+  "owners": {
+    "0x694ce9": {
+      "ranges": "00694ce9-00694e62;00694e92-00694eae;00694eb6-00694ec7",
+      "thunk": 0,
+      "rows": 136
+    },
+    "0x695734": {
+      "ranges": "00695734-00695739",
+      "thunk": 1,
+      "rows": 1
+    },
+    "0x69572e": {
+      "ranges": "0069572e-00695733",
+      "thunk": 1,
+      "rows": 1
+    },
+    "0x694ec8": {
+      "ranges": "00694ec8-00694fa9",
+      "thunk": 0,
+      "rows": 56
+    },
+    "0x6955fe": {
+      "ranges": "006955fe-00695621",
+      "thunk": 0,
+      "rows": 17
+    },
+    "0x695763": {
+      "ranges": "00695763-00695765",
+      "thunk": 0,
+      "rows": 2
+    },
+    "0x69573a": {
+      "ranges": "0069573a-00695762",
+      "thunk": 0,
+      "rows": 18
+    },
+    "0x6958aa": {
+      "ranges": "006958aa-006958b6",
+      "thunk": 0,
+      "rows": 4
+    },
+    "0x69584a": {
+      "ranges": "0069584a-006958a9",
+      "thunk": 0,
+      "rows": 44
+    },
+    "0x6958d6": {
+      "ranges": "006958d6-006958db",
+      "thunk": 0,
+      "rows": 1
+    },
+    "0x6958d0": {
+      "ranges": "006958d0-006958d5",
+      "thunk": 0,
+      "rows": 1
+    },
+    "0x6957fa": {
+      "ranges": "006957fa-00695816;0069583a-00695849",
+      "thunk": 0,
+      "rows": 11
+    }
+  },
+  "zero": "0x694d8e",
+  "nonzero": "0x694eb6",
+  "startup_failure": 255
+}

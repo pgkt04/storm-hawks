@@ -1,0 +1,910 @@
+{
+ "bsd_sprites_without_literal_layer_use": 29,
+ "evidence": {
+  "1..5 records": "assert charcount in range(1, 6), Bitcasters/layers/CharSelection.pyc; mode keeps the last 5",
+  "bytes, depth, node, sprite and label limits": "policy, above shipped maxima",
+  "colours, species, hair, gender, class storage": "UINT8 in res/entities/defs/alias.xml AVATAR_APPEARANCE",
+  "fonts, behaviours, emotions": "values present in shipped files; Normal is the AnimationWrapper default",
+  "gold": "UINT32, Avatar.def Properties/gold",
+  "items": "ITEM_INFO in alias.xml (UINT8, UINT16) and ITEM_MAP keys in entities/common/items.pyc",
+  "name <= 15": "DatabaseLength 15, Avatar.def Properties/name; the offline creation path does not enforce it",
+  "name printable ASCII, no duplicates": "policy; lookups return the first match by name",
+  "offline.txt X/Z": "space.settings bounds times 100 m chunks (chunk size is an engine convention, not checked here)",
+  "offline.txt Y": "policy",
+  "offline.txt spaces": "BWPersonality spacePosMap keys that also exist under res/spaces",
+  "slot 0 equipped, 16..255 bag": "WEAR_SLOTS has one named slot of 16; TOTAL_SLOT_COUNT 256, InventoryItem.pyc",
+  "socketCode 1 only": "policy; all shipped items use 1 and every offline writer inserts 1",
+  "species 0..2, gender 0..1, hair 0..2, class 0..5, clothes 0..2": "NAMES tuple lengths, Bitcasters/layers/CharCreation.pyc"
+ },
+ "layer_sprites_missing_from_bsd": {},
+ "results": [
+  {
+   "bytes": 2894,
+   "file": "player.dat",
+   "rows": [
+    {
+     "duplicated_fields": 10,
+     "items": 0,
+     "notes": [
+      "conflict:gold top=110 offline=1000"
+     ],
+     "row": 0,
+     "shape": "legacy_flat",
+     "status": "needs_migration"
+    },
+    {
+     "duplicated_fields": 10,
+     "items": 4,
+     "notes": [
+      "conflict:gold top=80 offline=120"
+     ],
+     "row": 1,
+     "shape": "legacy_flat",
+     "status": "needs_migration"
+    },
+    {
+     "duplicated_fields": 10,
+     "items": 1,
+     "notes": [
+      "conflict:gold top=25 offline=6679"
+     ],
+     "row": 2,
+     "shape": "legacy_flat",
+     "status": "needs_migration"
+    },
+    {
+     "items": 5,
+     "notes": [],
+     "row": 3,
+     "shape": "canonical",
+     "status": "accepted"
+    }
+   ],
+   "set": "shipped",
+   "sha256": "4d5975bad3fe094ca4003fafbceabab169e6b5c732f5ededdb9f21206370b935",
+   "status": "needs_migration"
+  },
+  {
+   "bytes": 17244,
+   "file": "gui/common.bsd",
+   "notes": [],
+   "set": "shipped",
+   "sha256": "9a6db8716c5f9e64198028f5ca5d61624a2a11a8a7b92db91e8c2199c9fecff9",
+   "sheets": 3,
+   "sprites": 109,
+   "status": "accepted"
+  },
+  {
+   "bytes": 2355,
+   "entries": 4,
+   "file": "entities/client/particles.bpf",
+   "set": "shipped",
+   "sha256": "d122c3d51ebc621f6e12260d239541ac958ef33b48749588b77b096c79212e24",
+   "status": "accepted",
+   "with_particles": 0
+  },
+  {
+   "bytes": 73,
+   "file": "SHOConfig.xml",
+   "set": "shipped",
+   "sha256": "d881c40b61dd47a8ec2f4d94b3ff5a02797852b56b33bcbf6282def9e3ce6ccd",
+   "status": "accepted",
+   "types": {
+    "login_name": 1,
+    "save_login_name": 5,
+    "sound_flag": 1
+   }
+  },
+  {
+   "bytes": 865,
+   "file": "player.dat",
+   "rows": [
+    {
+     "items": 5,
+     "notes": [],
+     "row": 0,
+     "shape": "canonical",
+     "status": "accepted"
+    }
+   ],
+   "set": "saharr_test_2",
+   "sha256": "b1fee49fad46ac87952048bbd3172df7b28afa28261d6c4032a503a5eaf6179f",
+   "status": "accepted"
+  },
+  {
+   "bytes": 16434,
+   "file": "gui/common.bsd",
+   "notes": [],
+   "set": "saharr_test_2",
+   "sha256": "6d5b0272b3db66caf660222c746c8bc089d95d294441fc68a9611d2c56f5b268",
+   "sheets": 3,
+   "sprites": 109,
+   "status": "accepted"
+  },
+  {
+   "bytes": 2285,
+   "entries": 4,
+   "file": "entities/client/particles.bpf",
+   "set": "saharr_test_2",
+   "sha256": "17180e83817208d542e203bc80bab4d88c6fe5f68e40731f82bb2faf9938ff47",
+   "status": "accepted",
+   "with_particles": 0
+  },
+  {
+   "bytes": 73,
+   "file": "SHOConfig.xml",
+   "set": "saharr_test_2",
+   "sha256": "d881c40b61dd47a8ec2f4d94b3ff5a02797852b56b33bcbf6282def9e3ce6ccd",
+   "status": "accepted",
+   "types": {
+    "login_name": 1,
+    "save_login_name": 5,
+    "sound_flag": 1
+   }
+  },
+  {
+   "bytes": 13,
+   "file": "offline.txt",
+   "position": false,
+   "set": "saharr_test_2",
+   "space": "saharr_test_2",
+   "status": "accepted"
+  },
+  {
+   "bytes": 865,
+   "file": "player.dat",
+   "rows": [
+    {
+     "items": 5,
+     "notes": [],
+     "row": 0,
+     "shape": "canonical",
+     "status": "accepted"
+    }
+   ],
+   "set": "cave_track",
+   "sha256": "b1fee49fad46ac87952048bbd3172df7b28afa28261d6c4032a503a5eaf6179f",
+   "status": "accepted"
+  },
+  {
+   "bytes": 16434,
+   "file": "gui/common.bsd",
+   "notes": [],
+   "set": "cave_track",
+   "sha256": "6d5b0272b3db66caf660222c746c8bc089d95d294441fc68a9611d2c56f5b268",
+   "sheets": 3,
+   "sprites": 109,
+   "status": "accepted"
+  },
+  {
+   "bytes": 2285,
+   "entries": 4,
+   "file": "entities/client/particles.bpf",
+   "set": "cave_track",
+   "sha256": "17180e83817208d542e203bc80bab4d88c6fe5f68e40731f82bb2faf9938ff47",
+   "status": "accepted",
+   "with_particles": 0
+  },
+  {
+   "bytes": 73,
+   "file": "SHOConfig.xml",
+   "set": "cave_track",
+   "sha256": "d881c40b61dd47a8ec2f4d94b3ff5a02797852b56b33bcbf6282def9e3ce6ccd",
+   "status": "accepted",
+   "types": {
+    "login_name": 1,
+    "save_login_name": 5,
+    "sound_flag": 1
+   }
+  },
+  {
+   "bytes": 10,
+   "file": "offline.txt",
+   "position": false,
+   "set": "cave_track",
+   "space": "cave_track",
+   "status": "accepted"
+  },
+  {
+   "bytes": 73,
+   "file": "SHODefaultConfig.xml",
+   "set": "shipped",
+   "status": "accepted",
+   "types": {
+    "login_name": 1,
+    "save_login_name": 5,
+    "sound_flag": 1
+   }
+  },
+  {
+   "field": "personality",
+   "file": "res/engine_config.xml",
+   "set": "shipped",
+   "status": "accepted"
+  },
+  {
+   "field": "Properties/proposals/Type",
+   "file": "res/entities/defs/Avatar.def",
+   "set": "shipped",
+   "status": "accepted"
+  },
+  {
+   "field": "Properties/gates/Type",
+   "file": "res/entities/defs/Racetrack.def",
+   "set": "shipped",
+   "status": "accepted"
+  },
+  {
+   "field": "SimpleGUIComponent/script",
+   "file": "res/gui/loading_screen.gui",
+   "set": "shipped",
+   "status": "accepted"
+  }
+ ],
+ "revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+ "schema": 1,
+ "scope": "static format check; no write, repair or launch clearance",
+ "shapes": {
+  "SHOConfig.xml": [
+   [
+    "save_login_name",
+    [
+     "enum",
+     [
+      "True",
+      "False"
+     ]
+    ]
+   ],
+   [
+    "login_name",
+    [
+     "str",
+     0,
+     15,
+     "[ -~]*"
+    ]
+   ],
+   [
+    "sound_flag",
+    [
+     "enum",
+     [
+      "On",
+      "Off"
+     ]
+    ]
+   ]
+  ],
+  "defs PYTHON default": [
+   "enum",
+   [
+    "{}"
+   ]
+  ],
+  "engine_config.xml personality": [
+   "enum",
+   [
+    "BWPersonality"
+   ]
+  ],
+  "entities/client/particles.bpf": [
+   "map",
+   [
+    "str",
+    1,
+    64,
+    "[A-Za-z0-9_]+"
+   ],
+   [
+    "record",
+    {
+     "name": [
+      "str",
+      1,
+      64,
+      "[A-Za-z0-9_]+"
+     ]
+    },
+    {
+     "emotion": [
+      "enum",
+      [
+       "Happy",
+       "Sad",
+       "Normal"
+      ]
+     ],
+     "particles": [
+      "tuple*",
+      [
+       "record",
+       {
+        "attachTo": [
+         "str",
+         1,
+         64,
+         "[A-Za-z0-9_]+"
+        ],
+        "direction": [
+         "tuple",
+         [
+          "num",
+          -1000,
+          1000
+         ],
+         3
+        ],
+        "name": [
+         "str",
+         1,
+         64,
+         "[A-Za-z0-9_]+"
+        ],
+        "offset": [
+         "tuple",
+         [
+          "num",
+          -1000,
+          1000
+         ],
+         3
+        ],
+        "startDelay": [
+         "num",
+         0,
+         60
+        ],
+        "timeToLive": [
+         "num",
+         0,
+         60
+        ]
+       },
+       {}
+      ],
+      16
+     ]
+    }
+   ],
+   64
+  ],
+  "gui/*.gui script": [
+   "enum",
+   [
+    "\"Startup.Startup\""
+   ]
+  ],
+  "gui/common.bsd": [
+   "record",
+   {
+    "sheets": [
+     "map",
+     [
+      "str",
+      1,
+      32,
+      "maps/[a-z0-9_]+"
+     ],
+     [
+      "tuple",
+      [
+       "int",
+       1,
+       4096
+      ],
+      2
+     ],
+     16
+    ],
+    "sprites": [
+     "map",
+     [
+      "str",
+      0,
+      32,
+      "[A-Za-z0-9_]*"
+     ],
+     [
+      "record",
+      {
+       "rect": [
+        "tuple",
+        [
+         "int",
+         0,
+         4096
+        ],
+        4
+       ],
+       "sheet": [
+        "str",
+        0,
+        32,
+        "(maps/[a-z0-9_]+)?"
+       ],
+       "tiles": [
+        "tuple",
+        [
+         "int",
+         1,
+         16
+        ],
+        2
+       ]
+      },
+      {
+       "labels": [
+        "map",
+        [
+         "str",
+         1,
+         32,
+         "[a-z_]+"
+        ],
+        [
+         "record",
+         {
+          "bounds": [
+           "tuple",
+           [
+            "num",
+            0,
+            1
+           ],
+           4
+          ],
+          "font": [
+           "enum",
+           [
+            "Bronic_14",
+            "Bronic_17",
+            "Bronic_27",
+            "tos_pp"
+           ]
+          ],
+          "text_align": [
+           "num",
+           0,
+           1
+          ]
+         },
+         {
+          "behaviour": [
+           "enum",
+           [
+            "squeeze",
+            "wrap"
+           ]
+          ],
+          "handle_clicks": [
+           "bool"
+          ],
+          "line_padding": [
+           "int",
+           0,
+           16
+          ]
+         }
+        ],
+        16
+       ]
+      }
+     ],
+     512
+    ]
+   },
+   {}
+  ],
+  "offline.txt": {
+   "line1": [
+    "enum",
+    [
+     "saharr_test_2",
+     "cave_track"
+    ]
+   ],
+   "line2": [
+    "optional",
+    [
+     "tuple",
+     [
+      "num",
+      -1000,
+      1000
+     ],
+     3
+    ]
+   ]
+  },
+  "player.dat": [
+   "record",
+   {
+    "class": [
+     "int",
+     0,
+     5
+    ],
+    "data": [
+     "record",
+     {
+      "class": [
+       "int",
+       0,
+       5
+      ],
+      "clothes": [
+       "int",
+       0,
+       2
+      ],
+      "clothesColour1": [
+       "int",
+       0,
+       255
+      ],
+      "clothesColour2": [
+       "int",
+       0,
+       255
+      ],
+      "eyeColour": [
+       "int",
+       0,
+       255
+      ],
+      "gender": [
+       "int",
+       0,
+       1
+      ],
+      "hair": [
+       "int",
+       0,
+       2
+      ],
+      "hairColour1": [
+       "int",
+       0,
+       255
+      ],
+      "hairColour2": [
+       "int",
+       0,
+       255
+      ],
+      "name": [
+       "str",
+       1,
+       15,
+       "[ -~]+"
+      ],
+      "skinColour": [
+       "int",
+       0,
+       255
+      ],
+      "species": [
+       "int",
+       0,
+       2
+      ]
+     },
+     {}
+    ],
+    "name": [
+     "str",
+     1,
+     15,
+     "[ -~]+"
+    ],
+    "offline": [
+     "record",
+     {
+      "gold": [
+       "int",
+       0,
+       4294967295
+      ],
+      "inventory_bag": [
+       "list",
+       [
+        "record",
+        {
+         "colour1": [
+          "int",
+          0,
+          255
+         ],
+         "colour2": [
+          "int",
+          0,
+          255
+         ],
+         "condition": [
+          "int",
+          0,
+          65535
+         ],
+         "inventoryLocation": [
+          "int",
+          16,
+          255
+         ],
+         "prototype_id": [
+          "enum",
+          [
+           1,
+           2,
+           3,
+           4,
+           5,
+           6,
+           7,
+           8,
+           9,
+           10,
+           11,
+           12,
+           13,
+           14,
+           15,
+           16,
+           17,
+           18,
+           19,
+           20,
+           21,
+           22,
+           23,
+           24,
+           25,
+           26,
+           27,
+           28,
+           29,
+           30,
+           31,
+           32,
+           33,
+           34,
+           35,
+           36,
+           37,
+           38,
+           39,
+           40,
+           41,
+           42,
+           43,
+           44,
+           45,
+           46,
+           47,
+           48,
+           49,
+           50,
+           51,
+           52,
+           53,
+           54,
+           55,
+           56,
+           57,
+           58,
+           59,
+           60,
+           61,
+           62,
+           63,
+           64,
+           65,
+           66,
+           67,
+           68,
+           69,
+           70,
+           71,
+           72,
+           73,
+           74,
+           75,
+           76,
+           77,
+           78,
+           79,
+           80,
+           81,
+           82,
+           83,
+           84,
+           85,
+           86,
+           87,
+           88,
+           89,
+           90,
+           91,
+           92,
+           93,
+           94,
+           95,
+           96,
+           97,
+           98,
+           99,
+           100
+          ]
+         ],
+         "socketCode": [
+          "int",
+          1,
+          1
+         ]
+        },
+        {}
+       ],
+       240
+      ],
+      "inventory_equipped": [
+       "list",
+       [
+        "record",
+        {
+         "colour1": [
+          "int",
+          0,
+          255
+         ],
+         "colour2": [
+          "int",
+          0,
+          255
+         ],
+         "condition": [
+          "int",
+          0,
+          65535
+         ],
+         "inventoryLocation": [
+          "int",
+          0,
+          0
+         ],
+         "prototype_id": [
+          "enum",
+          [
+           1,
+           2,
+           3,
+           4,
+           5,
+           6,
+           7,
+           8,
+           9,
+           10,
+           11,
+           12,
+           13,
+           14,
+           15,
+           16,
+           17,
+           18,
+           19,
+           20,
+           21,
+           22,
+           23,
+           24,
+           25,
+           26,
+           27,
+           28,
+           29,
+           30,
+           31,
+           32,
+           33,
+           34,
+           35,
+           36,
+           37,
+           38,
+           39,
+           40,
+           41,
+           42,
+           43,
+           44,
+           45,
+           46,
+           47,
+           48,
+           49,
+           50,
+           51,
+           52,
+           53,
+           54,
+           55,
+           56,
+           57,
+           58,
+           59,
+           60,
+           61,
+           62,
+           63,
+           64,
+           65,
+           66,
+           67,
+           68,
+           69,
+           70,
+           71,
+           72,
+           73,
+           74,
+           75,
+           76,
+           77,
+           78,
+           79,
+           80,
+           81,
+           82,
+           83,
+           84,
+           85,
+           86,
+           87,
+           88,
+           89,
+           90,
+           91,
+           92,
+           93,
+           94,
+           95,
+           96,
+           97,
+           98,
+           99,
+           100
+          ]
+         ],
+         "socketCode": [
+          "int",
+          1,
+          1
+         ]
+        },
+        {}
+       ],
+       1
+      ]
+     },
+     {}
+    ]
+   },
+   {}
+  ]
+ },
+ "space_chunk_bounds": {
+  "cave_track": [
+   -7,
+   7,
+   -7,
+   7
+  ],
+  "saharr_test_2": [
+   -10,
+   9,
+   -10,
+   9
+  ]
+ }
+}

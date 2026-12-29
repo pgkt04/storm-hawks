@@ -1,0 +1,110 @@
+{
+  "cut_join": null,
+  "delta": {
+    "entries_gaining_own_bytes": 25,
+    "entries_losing_bytes_despite_nonnegative_net": 0,
+    "entries_losing_own_bytes": 0,
+    "gained_owner_assignments_bytes": 2172,
+    "gained_union_bytes": 2172,
+    "gained_union_origin_bytes": {
+      "new_entry": 2172
+    },
+    "lost_owner_assignments_bytes": 0,
+    "lost_union_bytes": 0,
+    "missing_entries": 0,
+    "net_union_bytes": 2172,
+    "net_vs_old_union": {
+      "denominator": 4072436,
+      "numerator": 2172,
+      "ratio": 0.0005333417148851449
+    },
+    "net_vs_text": {
+      "denominator": 4859895,
+      "numerator": 2172,
+      "ratio": 0.0004469232359958394
+    },
+    "new_entries": 25,
+    "retained_entries": 34029,
+    "retained_entry_ratio": {
+      "denominator": 34029,
+      "numerator": 34029,
+      "ratio": 1.0
+    }
+  },
+  "funclets": null,
+  "hypotheses": null,
+  "listing": {
+    "full_consistent_gaps_matching_listing_width_and_count": 0,
+    "gained_union_bytes_in_whole_unique_instructions": 2172,
+    "listed_bytes": 4409493,
+    "listed_bytes_wholly_in_expected_owner_and_gap": 0,
+    "listed_instructions": 1422697,
+    "listed_instructions_wholly_in_expected_owner_and_gap": 0,
+    "newly_wholly_owned_instruction_bytes": 2172,
+    "newly_wholly_owned_instructions": 824,
+    "observed_extent_delta": {
+      "added_exact_extents": 824,
+      "in_consistent_expected_owner": {},
+      "net_instructions": 824,
+      "net_listed_bytes": 2172,
+      "new_only": 824,
+      "new_only_bytes": 2172,
+      "new_resized_bytes": 0,
+      "old_instructions": 1421873,
+      "old_only": 0,
+      "old_only_bytes": 0,
+      "old_resized_bytes": 0,
+      "removed_exact_extents": 0,
+      "resized_at_same_start": 0,
+      "unchanged_extent": 1421873
+    },
+    "old_to_new_ownership_bytes": {
+      "unowned->unowned": 334885,
+      "unowned->whole": 2172,
+      "whole->whole": 4072436
+    },
+    "old_to_new_ownership_count": {
+      "unowned->unowned": 96639,
+      "unowned->whole": 824,
+      "whole->whole": 1325234
+    },
+    "unsubstantiated_gained_union_bytes": 0,
+    "whole_instruction_coverage_of_gained_union": {
+      "denominator": 2172,
+      "numerator": 2172,
+      "ratio": 1.0
+    }
+  },
+  "new": {
+    "duplicate_owner_bytes": 0,
+    "entries": 34054,
+    "excess_owner_bytes": 0,
+    "ranges": 35703,
+    "text_coverage": {
+      "denominator": 4859895,
+      "numerator": 4074608,
+      "ratio": 0.8384148217193993
+    },
+    "union_bytes": 4074608
+  },
+  "old": {
+    "duplicate_owner_bytes": 0,
+    "entries": 34029,
+    "excess_owner_bytes": 0,
+    "ranges": 35676,
+    "text_coverage": {
+      "denominator": 4859895,
+      "numerator": 4072436,
+      "ratio": 0.8379678984834035
+    },
+    "union_bytes": 4072436
+  },
+  "passed": true,
+  "policy": "monotone",
+  "require_listed_gains": true,
+  "text_half_open_hex": [
+    "0x401000",
+    "0x8a37f7"
+  ],
+  "violations": []
+}

@@ -1,0 +1,2858 @@
+{
+  "input": {
+    "ghidra": "12.2",
+    "language": "x86:LE:32:default",
+    "compiler": "windows",
+    "sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+    "imageBase": "00400000",
+    "functionManagerCount": 32514,
+    "listingInstructionCount": 1393472,
+    "functionStats": {
+      "internal": 31886,
+      "thunks": 158,
+      "fun_default_names": 15729,
+      "discontiguous": 2616,
+      "name_DEFAULT": 15887,
+      "name_ANALYSIS": 15998,
+      "name_IMPORTED": 1,
+      "external": 628
+    }
+  },
+  "form": "Ghidra raw P-Code (not high IR), varnodes [space, unsigned offset, size in bytes], VA ranges half-open. No execution or equivalence claim.",
+  "units": [
+    {
+      "function_va": "006027a0",
+      "start": "0x6027a0",
+      "end_exclusive": "0x6027c3",
+      "sha256": "1b8976a3094256813fb8510c91d651e4eef5ca93bc095c4e4210271b1dac3d1a",
+      "instructions": [
+        {
+          "va": "0x6027a0",
+          "mnemonic": "MOV",
+          "bytes": 4,
+          "sha256": "ab6146f1fb8c4ab2e4f26067d3eb71395dbe376365faf10f2377f74e9282b414",
+          "ops": [
+            {
+              "op": "INT_ADD",
+              "out": [
+                "unique",
+                "0x7600",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x4",
+                  4
+                ],
+                [
+                  "register",
+                  "0x10",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "LOAD",
+              "out": [
+                "unique",
+                "0x17200",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x1a1",
+                  4
+                ],
+                [
+                  "unique",
+                  "0x7600",
+                  4
+                ]
+              ],
+              "space": "ram"
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x0",
+                4
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0x17200",
+                  4
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "va": "0x6027a4",
+          "mnemonic": "FLD",
+          "bytes": 3,
+          "sha256": "52196432f8880c62bb4cac680678ccb2ae5899ebeb1fa0598f40b911449317a4",
+          "ops": [
+            {
+              "op": "INT_ADD",
+              "out": [
+                "unique",
+                "0x6600",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x0",
+                  4
+                ],
+                [
+                  "const",
+                  "0xc",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x10ac",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x6027a4",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "unique",
+                "0x4e300",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1170",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1170",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1160",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1160",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1150",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1150",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1140",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1140",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1130",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1130",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1120",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1120",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1110",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1110",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1100",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1100",
+                10
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0x4e300",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "LOAD",
+              "out": [
+                "unique",
+                "0xa900",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x1a1",
+                  4
+                ],
+                [
+                  "unique",
+                  "0x6600",
+                  4
+                ]
+              ],
+              "space": "ram"
+            },
+            {
+              "op": "FLOAT2FLOAT",
+              "out": [
+                "register",
+                "0x1100",
+                10
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0xa900",
+                  4
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "va": "0x6027a7",
+          "mnemonic": "FMUL",
+          "bytes": 3,
+          "sha256": "7c3ea397cddf1f44d36ba3e7365daf71d69292f200fe2b264b9defaf5c6d570e",
+          "ops": [
+            {
+              "op": "INT_ADD",
+              "out": [
+                "unique",
+                "0x6600",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x4",
+                  4
+                ],
+                [
+                  "const",
+                  "0xc",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x10ac",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x6027a7",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "LOAD",
+              "out": [
+                "unique",
+                "0xa900",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x1a1",
+                  4
+                ],
+                [
+                  "unique",
+                  "0x6600",
+                  4
+                ]
+              ],
+              "space": "ram"
+            },
+            {
+              "op": "FLOAT2FLOAT",
+              "out": [
+                "unique",
+                "0xb1500",
+                10
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0xa900",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "FLOAT_MULT",
+              "out": [
+                "register",
+                "0x1100",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1100",
+                  10
+                ],
+                [
+                  "unique",
+                  "0xb1500",
+                  10
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "va": "0x6027aa",
+          "mnemonic": "FLD",
+          "bytes": 3,
+          "sha256": "1a5d1fd4ecf2ae9b014b3df28fe4b1e8cc8bab5ba8e4c258d4d99d2765c4bca3",
+          "ops": [
+            {
+              "op": "INT_ADD",
+              "out": [
+                "unique",
+                "0x6600",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x0",
+                  4
+                ],
+                [
+                  "const",
+                  "0x8",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x10ac",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x6027aa",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "unique",
+                "0x4e300",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1170",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1170",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1160",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1160",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1150",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1150",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1140",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1140",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1130",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1130",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1120",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1120",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1110",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1110",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1100",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1100",
+                10
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0x4e300",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "LOAD",
+              "out": [
+                "unique",
+                "0xa900",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x1a1",
+                  4
+                ],
+                [
+                  "unique",
+                  "0x6600",
+                  4
+                ]
+              ],
+              "space": "ram"
+            },
+            {
+              "op": "FLOAT2FLOAT",
+              "out": [
+                "register",
+                "0x1100",
+                10
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0xa900",
+                  4
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "va": "0x6027ad",
+          "mnemonic": "FMUL",
+          "bytes": 3,
+          "sha256": "3f643a7dc5dbaa6382b617506981d20b7c317075c5c931f0ccc33f2f6a4b8cdc",
+          "ops": [
+            {
+              "op": "INT_ADD",
+              "out": [
+                "unique",
+                "0x6600",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x4",
+                  4
+                ],
+                [
+                  "const",
+                  "0x8",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x10ac",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x6027ad",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "LOAD",
+              "out": [
+                "unique",
+                "0xa900",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x1a1",
+                  4
+                ],
+                [
+                  "unique",
+                  "0x6600",
+                  4
+                ]
+              ],
+              "space": "ram"
+            },
+            {
+              "op": "FLOAT2FLOAT",
+              "out": [
+                "unique",
+                "0xb1500",
+                10
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0xa900",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "FLOAT_MULT",
+              "out": [
+                "register",
+                "0x1100",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1100",
+                  10
+                ],
+                [
+                  "unique",
+                  "0xb1500",
+                  10
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "va": "0x6027b0",
+          "mnemonic": "FADDP",
+          "bytes": 2,
+          "sha256": "dbb8b1d8ac9e70730ffefb515704781c137ccc91ebec31f1941deb123de2081d",
+          "ops": [
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x10ac",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x6027b0",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "FLOAT_ADD",
+              "out": [
+                "register",
+                "0x1110",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1100",
+                  10
+                ],
+                [
+                  "register",
+                  "0x1110",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1100",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1110",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1110",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1120",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1120",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1130",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1130",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1140",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1140",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1150",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1150",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1160",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1160",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1170",
+                  10
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "va": "0x6027b2",
+          "mnemonic": "FLD",
+          "bytes": 3,
+          "sha256": "50b29ff0f0708f88b01046c86659fd8b1e67840b7ebf11df6b826bab23dc2090",
+          "ops": [
+            {
+              "op": "INT_ADD",
+              "out": [
+                "unique",
+                "0x6600",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x0",
+                  4
+                ],
+                [
+                  "const",
+                  "0x4",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x10ac",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x6027b2",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "unique",
+                "0x4e300",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1170",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1170",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1160",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1160",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1150",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1150",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1140",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1140",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1130",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1130",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1120",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1120",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1110",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1110",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1100",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1100",
+                10
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0x4e300",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "LOAD",
+              "out": [
+                "unique",
+                "0xa900",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x1a1",
+                  4
+                ],
+                [
+                  "unique",
+                  "0x6600",
+                  4
+                ]
+              ],
+              "space": "ram"
+            },
+            {
+              "op": "FLOAT2FLOAT",
+              "out": [
+                "register",
+                "0x1100",
+                10
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0xa900",
+                  4
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "va": "0x6027b5",
+          "mnemonic": "FMUL",
+          "bytes": 3,
+          "sha256": "f7cb64fa7249096069738a53f4de41159b6f37f734a8a95cf3ccb56478b89728",
+          "ops": [
+            {
+              "op": "INT_ADD",
+              "out": [
+                "unique",
+                "0x6600",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x4",
+                  4
+                ],
+                [
+                  "const",
+                  "0x4",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x10ac",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x6027b5",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "LOAD",
+              "out": [
+                "unique",
+                "0xa900",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x1a1",
+                  4
+                ],
+                [
+                  "unique",
+                  "0x6600",
+                  4
+                ]
+              ],
+              "space": "ram"
+            },
+            {
+              "op": "FLOAT2FLOAT",
+              "out": [
+                "unique",
+                "0xb1500",
+                10
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0xa900",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "FLOAT_MULT",
+              "out": [
+                "register",
+                "0x1100",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1100",
+                  10
+                ],
+                [
+                  "unique",
+                  "0xb1500",
+                  10
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "va": "0x6027b8",
+          "mnemonic": "FADDP",
+          "bytes": 2,
+          "sha256": "dbb8b1d8ac9e70730ffefb515704781c137ccc91ebec31f1941deb123de2081d",
+          "ops": [
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x10ac",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x6027b8",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "FLOAT_ADD",
+              "out": [
+                "register",
+                "0x1110",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1100",
+                  10
+                ],
+                [
+                  "register",
+                  "0x1110",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1100",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1110",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1110",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1120",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1120",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1130",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1130",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1140",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1140",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1150",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1150",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1160",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1160",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1170",
+                  10
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "va": "0x6027ba",
+          "mnemonic": "FLD",
+          "bytes": 2,
+          "sha256": "28426ff241652c8c0e9f9f2e7606e1b99c5714c87d6fdc0138412137e2f1be8c",
+          "ops": [
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x10ac",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x6027ba",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "unique",
+                "0x4e300",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1170",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1170",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1160",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1160",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1150",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1150",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1140",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1140",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1130",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1130",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1120",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1120",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1110",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1110",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1100",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1100",
+                10
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0x4e300",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "LOAD",
+              "out": [
+                "unique",
+                "0xa900",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x1a1",
+                  4
+                ],
+                [
+                  "register",
+                  "0x0",
+                  4
+                ]
+              ],
+              "space": "ram"
+            },
+            {
+              "op": "FLOAT2FLOAT",
+              "out": [
+                "register",
+                "0x1100",
+                10
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0xa900",
+                  4
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "va": "0x6027bc",
+          "mnemonic": "FMUL",
+          "bytes": 2,
+          "sha256": "392e3c99e7f4c4c235defe5946cf24417d8e9aefede07672c349aff240f465b1",
+          "ops": [
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x10ac",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x6027bc",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "LOAD",
+              "out": [
+                "unique",
+                "0xa900",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x1a1",
+                  4
+                ],
+                [
+                  "register",
+                  "0x4",
+                  4
+                ]
+              ],
+              "space": "ram"
+            },
+            {
+              "op": "FLOAT2FLOAT",
+              "out": [
+                "unique",
+                "0xb1500",
+                10
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0xa900",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "FLOAT_MULT",
+              "out": [
+                "register",
+                "0x1100",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1100",
+                  10
+                ],
+                [
+                  "unique",
+                  "0xb1500",
+                  10
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "va": "0x6027be",
+          "mnemonic": "FADDP",
+          "bytes": 2,
+          "sha256": "dbb8b1d8ac9e70730ffefb515704781c137ccc91ebec31f1941deb123de2081d",
+          "ops": [
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x10ac",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x6027be",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "FLOAT_ADD",
+              "out": [
+                "register",
+                "0x1110",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1100",
+                  10
+                ],
+                [
+                  "register",
+                  "0x1110",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1100",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1110",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1110",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1120",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1120",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1130",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1130",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1140",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1140",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1150",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1150",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1160",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1160",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1170",
+                  10
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "va": "0x6027c0",
+          "mnemonic": "RET",
+          "bytes": 3,
+          "sha256": "e598d0c3ba86d917b177d7adde0556aa99bc355543c57aee0a3e50b684dd7e99",
+          "ops": [
+            {
+              "op": "LOAD",
+              "out": [
+                "register",
+                "0x284",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x1a1",
+                  8
+                ],
+                [
+                  "register",
+                  "0x10",
+                  4
+                ]
+              ],
+              "space": "ram"
+            },
+            {
+              "op": "INT_ADD",
+              "out": [
+                "register",
+                "0x10",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x10",
+                  4
+                ],
+                [
+                  "const",
+                  "0x4",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "INT_ADD",
+              "out": [
+                "register",
+                "0x10",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x10",
+                  4
+                ],
+                [
+                  "const",
+                  "0x4",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "RETURN",
+              "out": null,
+              "inputs": [
+                [
+                  "register",
+                  "0x284",
+                  4
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "function_va": "00663370",
+      "start": "0x6634d2",
+      "end_exclusive": "0x6634f1",
+      "sha256": "189eda8bf02754e2f1dbadbee4bc381838db3965ec20f546f7b4456c902bb7fa",
+      "instructions": [
+        {
+          "va": "0x6634d2",
+          "mnemonic": "LEA",
+          "bytes": 4,
+          "sha256": "1d3666dd2abe0866331dea3468f7dc05b345e62306828b15c7627614d0dadcfc",
+          "ops": [
+            {
+              "op": "INT_ADD",
+              "out": [
+                "unique",
+                "0x7600",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x8",
+                  4
+                ],
+                [
+                  "register",
+                  "0x10",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x4",
+                4
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0x7600",
+                  4
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "va": "0x6634d6",
+          "mnemonic": "PUSH",
+          "bytes": 1,
+          "sha256": "4ae81572f06e1b88fd5ced7a1a000945432e83e1551e6f721ee9c00b8cc33260",
+          "ops": [
+            {
+              "op": "COPY",
+              "out": [
+                "unique",
+                "0x41500",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x4",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "INT_SUB",
+              "out": [
+                "register",
+                "0x10",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x10",
+                  4
+                ],
+                [
+                  "const",
+                  "0x4",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "STORE",
+              "out": null,
+              "inputs": [
+                [
+                  "const",
+                  "0x1a1",
+                  8
+                ],
+                [
+                  "register",
+                  "0x10",
+                  4
+                ],
+                [
+                  "unique",
+                  "0x41500",
+                  4
+                ]
+              ],
+              "space": "ram"
+            }
+          ]
+        },
+        {
+          "va": "0x6634d7",
+          "mnemonic": "MOV",
+          "bytes": 2,
+          "sha256": "516d98b8f7e112c7ab40cf0397e0c0231765f39a38298f43fccc3f60a7f096e1",
+          "ops": [
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x4",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x18",
+                  4
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "va": "0x6634d9",
+          "mnemonic": "CALL",
+          "bytes": 5,
+          "sha256": "e767e4f31b8eb9322ccda8f83e572589c30f19995f4b6a5e7f80eaaefff6d22c",
+          "ops": [
+            {
+              "op": "INT_SUB",
+              "out": [
+                "register",
+                "0x10",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x10",
+                  4
+                ],
+                [
+                  "const",
+                  "0x4",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "STORE",
+              "out": null,
+              "inputs": [
+                [
+                  "const",
+                  "0x1a1",
+                  8
+                ],
+                [
+                  "register",
+                  "0x10",
+                  4
+                ],
+                [
+                  "const",
+                  "0x6634de",
+                  4
+                ]
+              ],
+              "space": "ram"
+            },
+            {
+              "op": "CALL",
+              "out": null,
+              "inputs": [
+                [
+                  "ram",
+                  "0x6027a0",
+                  4
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "va": "0x6634de",
+          "mnemonic": "FST",
+          "bytes": 2,
+          "sha256": "c87e45a823de46770c844ce5f589aa6f45c3fc58ceb9d6ffa7381c6c0bd5188d",
+          "ops": [
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x10ac",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x6634de",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "FLOAT2FLOAT",
+              "out": [
+                "unique",
+                "0xa900",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1100",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "STORE",
+              "out": null,
+              "inputs": [
+                [
+                  "const",
+                  "0x1a1",
+                  4
+                ],
+                [
+                  "register",
+                  "0x18",
+                  4
+                ],
+                [
+                  "unique",
+                  "0xa900",
+                  4
+                ]
+              ],
+              "space": "ram"
+            }
+          ]
+        },
+        {
+          "va": "0x6634e0",
+          "mnemonic": "FST",
+          "bytes": 3,
+          "sha256": "33629530b865705af6acdc7cefef35154070ad2f03560415e55d6844dcb30e3b",
+          "ops": [
+            {
+              "op": "INT_ADD",
+              "out": [
+                "unique",
+                "0x6600",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x18",
+                  4
+                ],
+                [
+                  "const",
+                  "0x4",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x10ac",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x6634e0",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "FLOAT2FLOAT",
+              "out": [
+                "unique",
+                "0xa900",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1100",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "STORE",
+              "out": null,
+              "inputs": [
+                [
+                  "const",
+                  "0x1a1",
+                  4
+                ],
+                [
+                  "unique",
+                  "0x6600",
+                  4
+                ],
+                [
+                  "unique",
+                  "0xa900",
+                  4
+                ]
+              ],
+              "space": "ram"
+            }
+          ]
+        },
+        {
+          "va": "0x6634e3",
+          "mnemonic": "FST",
+          "bytes": 3,
+          "sha256": "8a765df8ff840566cb67172235ebd03ae03f0a9551616393d47115b93ffeddeb",
+          "ops": [
+            {
+              "op": "INT_ADD",
+              "out": [
+                "unique",
+                "0x6600",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x18",
+                  4
+                ],
+                [
+                  "const",
+                  "0x8",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x10ac",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x6634e3",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "FLOAT2FLOAT",
+              "out": [
+                "unique",
+                "0xa900",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1100",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "STORE",
+              "out": null,
+              "inputs": [
+                [
+                  "const",
+                  "0x1a1",
+                  4
+                ],
+                [
+                  "unique",
+                  "0x6600",
+                  4
+                ],
+                [
+                  "unique",
+                  "0xa900",
+                  4
+                ]
+              ],
+              "space": "ram"
+            }
+          ]
+        },
+        {
+          "va": "0x6634e6",
+          "mnemonic": "FSTP",
+          "bytes": 3,
+          "sha256": "8c554150ca6ccdd9337ad6f5d123529d79d3a54d6dbd368c3f60bcdd070944af",
+          "ops": [
+            {
+              "op": "INT_ADD",
+              "out": [
+                "unique",
+                "0x6600",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x18",
+                  4
+                ],
+                [
+                  "const",
+                  "0xc",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x10ac",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x6634e6",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "FLOAT2FLOAT",
+              "out": [
+                "unique",
+                "0xa900",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1100",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "STORE",
+              "out": null,
+              "inputs": [
+                [
+                  "const",
+                  "0x1a1",
+                  4
+                ],
+                [
+                  "unique",
+                  "0x6600",
+                  4
+                ],
+                [
+                  "unique",
+                  "0xa900",
+                  4
+                ]
+              ],
+              "space": "ram"
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1100",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1110",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1110",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1120",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1120",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1130",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1130",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1140",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1140",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1150",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1150",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1160",
+                  10
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1160",
+                10
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x1170",
+                  10
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "va": "0x6634e9",
+          "mnemonic": "POP",
+          "bytes": 1,
+          "sha256": "74cd9ef9c7e15f57bdad73c511462ca65cb674c46c49639c60f1b44650fa1dcb",
+          "ops": [
+            {
+              "op": "COPY",
+              "out": [
+                "unique",
+                "0x84300",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x0",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "LOAD",
+              "out": [
+                "unique",
+                "0x84300",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x1a1",
+                  8
+                ],
+                [
+                  "register",
+                  "0x10",
+                  4
+                ]
+              ],
+              "space": "ram"
+            },
+            {
+              "op": "INT_ADD",
+              "out": [
+                "register",
+                "0x10",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x10",
+                  4
+                ],
+                [
+                  "const",
+                  "0x4",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x18",
+                4
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0x84300",
+                  4
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "va": "0x6634ea",
+          "mnemonic": "POP",
+          "bytes": 1,
+          "sha256": "d2e2adf7177b7a8afddbc12d1634cf23ea1a71020f6a1308070a16400fb68fde",
+          "ops": [
+            {
+              "op": "COPY",
+              "out": [
+                "unique",
+                "0x84300",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x0",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "LOAD",
+              "out": [
+                "unique",
+                "0x84300",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x1a1",
+                  8
+                ],
+                [
+                  "register",
+                  "0x10",
+                  4
+                ]
+              ],
+              "space": "ram"
+            },
+            {
+              "op": "INT_ADD",
+              "out": [
+                "register",
+                "0x10",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x10",
+                  4
+                ],
+                [
+                  "const",
+                  "0x4",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "COPY",
+              "out": [
+                "register",
+                "0x1c",
+                4
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0x84300",
+                  4
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "va": "0x6634eb",
+          "mnemonic": "ADD",
+          "bytes": 3,
+          "sha256": "317fd76c8ea345536bc4a4698c724edca1ad80847e89a83578406c776bcbcc49",
+          "ops": [
+            {
+              "op": "INT_CARRY",
+              "out": [
+                "register",
+                "0x200",
+                1
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x10",
+                  4
+                ],
+                [
+                  "const",
+                  "0x10",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "INT_SCARRY",
+              "out": [
+                "register",
+                "0x20b",
+                1
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x10",
+                  4
+                ],
+                [
+                  "const",
+                  "0x10",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "INT_ADD",
+              "out": [
+                "register",
+                "0x10",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x10",
+                  4
+                ],
+                [
+                  "const",
+                  "0x10",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "INT_SLESS",
+              "out": [
+                "register",
+                "0x207",
+                1
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x10",
+                  4
+                ],
+                [
+                  "const",
+                  "0x0",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "INT_EQUAL",
+              "out": [
+                "register",
+                "0x206",
+                1
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x10",
+                  4
+                ],
+                [
+                  "const",
+                  "0x0",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "INT_AND",
+              "out": [
+                "unique",
+                "0x49800",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x10",
+                  4
+                ],
+                [
+                  "const",
+                  "0xff",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "POPCOUNT",
+              "out": [
+                "unique",
+                "0x49900",
+                1
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0x49800",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "INT_AND",
+              "out": [
+                "unique",
+                "0x49a00",
+                1
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0x49900",
+                  1
+                ],
+                [
+                  "const",
+                  "0x1",
+                  1
+                ]
+              ]
+            },
+            {
+              "op": "INT_EQUAL",
+              "out": [
+                "register",
+                "0x202",
+                1
+              ],
+              "inputs": [
+                [
+                  "unique",
+                  "0x49a00",
+                  1
+                ],
+                [
+                  "const",
+                  "0x0",
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "va": "0x6634ee",
+          "mnemonic": "RET",
+          "bytes": 3,
+          "sha256": "e598d0c3ba86d917b177d7adde0556aa99bc355543c57aee0a3e50b684dd7e99",
+          "ops": [
+            {
+              "op": "LOAD",
+              "out": [
+                "register",
+                "0x284",
+                4
+              ],
+              "inputs": [
+                [
+                  "const",
+                  "0x1a1",
+                  8
+                ],
+                [
+                  "register",
+                  "0x10",
+                  4
+                ]
+              ],
+              "space": "ram"
+            },
+            {
+              "op": "INT_ADD",
+              "out": [
+                "register",
+                "0x10",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x10",
+                  4
+                ],
+                [
+                  "const",
+                  "0x4",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "INT_ADD",
+              "out": [
+                "register",
+                "0x10",
+                4
+              ],
+              "inputs": [
+                [
+                  "register",
+                  "0x10",
+                  4
+                ],
+                [
+                  "const",
+                  "0x4",
+                  4
+                ]
+              ]
+            },
+            {
+              "op": "RETURN",
+              "out": null,
+              "inputs": [
+                [
+                  "register",
+                  "0x284",
+                  4
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

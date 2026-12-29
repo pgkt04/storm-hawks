@@ -1,0 +1,2314 @@
+{
+  "schema_version": 1,
+  "revision": "913311e027f30ba27b887cb5a66569b8ffe7329d",
+  "image": "Storm Hawks Sky Race/dev/game/sho.exe",
+  "git_blob": "d4b849816d67ced339905c5392d902c089ff8ddf",
+  "sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "addresses": "Unsigned decimal. VA = preferred base + RVA. File offsets map by the section table (not in general equal to RVA).",
+  "msvc_class_name_anchors": {
+    "method": "Find NUL-terminated .?A[VU] + 1..4095 printable non-space bytes ending @@ in raw .data. Require dword alignment, preceding (vfptr,0) TypeDescriptor header, first vfptr slot points into .text; vfptr[-1] is a signature-0 Complete Object Locator pointing to a .?AVtype_info@@ descriptor. Distinct names are not all application classes or functions.",
+    "count": 18,
+    "unique_names": 18,
+    "locator_rule": "For aligned rdata absolute descriptor ref, require COL signature zero, pClassDescriptor -> signature zero, <=7 flags, 1..2048 base descriptors, root base type == subject; require .rdata pointer to COL immediately preceding a .text pointer. Counts only structurally witnessed candidates, not every possible vftable.",
+    "names_with_witnessed_locator": 5,
+    "records": [
+      {
+        "name": ".?AVInitError@App@@",
+        "descriptor_va": 10539024,
+        "descriptor_file_offset": 6344720,
+        "type_info_vfptr": 9228300,
+        "aligned_rdata_descriptor_ref_vas": [
+          10066860,
+          10091408
+        ],
+        "witnessed_complete_object_locators": []
+      },
+      {
+        "name": ".?AVlength_error@std@@",
+        "descriptor_va": 10539052,
+        "descriptor_file_offset": 6344748,
+        "type_info_vfptr": 9228300,
+        "aligned_rdata_descriptor_ref_vas": [
+          10039200,
+          10039240,
+          10067128
+        ],
+        "witnessed_complete_object_locators": [
+          {
+            "locator_va": 10039188,
+            "hierarchy_va": 10039208,
+            "base_array_va": 10039224,
+            "base_descriptor_count": 3,
+            "vfptr_candidates_va": [
+              10027056
+            ]
+          }
+        ]
+      },
+      {
+        "name": ".?AVlogic_error@std@@",
+        "descriptor_va": 10539084,
+        "descriptor_file_offset": 6344780,
+        "type_info_vfptr": 9228300,
+        "aligned_rdata_descriptor_ref_vas": [
+          10039124,
+          10039160,
+          10067156
+        ],
+        "witnessed_complete_object_locators": [
+          {
+            "locator_va": 10039112,
+            "hierarchy_va": 10039132,
+            "base_array_va": 10039148,
+            "base_descriptor_count": 2,
+            "vfptr_candidates_va": [
+              10027044
+            ]
+          }
+        ]
+      },
+      {
+        "name": ".?AVexception@std@@",
+        "descriptor_va": 10539116,
+        "descriptor_file_offset": 6344812,
+        "type_info_vfptr": 9228300,
+        "aligned_rdata_descriptor_ref_vas": [
+          10039060,
+          10067184
+        ],
+        "witnessed_complete_object_locators": []
+      },
+      {
+        "name": ".?AVbad_alloc@std@@",
+        "descriptor_va": 10539144,
+        "descriptor_file_offset": 6344840,
+        "type_info_vfptr": 9228300,
+        "aligned_rdata_descriptor_ref_vas": [
+          10038996,
+          10039032,
+          10067240
+        ],
+        "witnessed_complete_object_locators": [
+          {
+            "locator_va": 10038984,
+            "hierarchy_va": 10039004,
+            "base_array_va": 10039020,
+            "base_descriptor_count": 2,
+            "vfptr_candidates_va": [
+              10027032
+            ]
+          }
+        ]
+      },
+      {
+        "name": ".?AVout_of_range@std@@",
+        "descriptor_va": 10539172,
+        "descriptor_file_offset": 6344868,
+        "type_info_vfptr": 9228300,
+        "aligned_rdata_descriptor_ref_vas": [
+          10039280,
+          10039320,
+          10070236
+        ],
+        "witnessed_complete_object_locators": [
+          {
+            "locator_va": 10039268,
+            "hierarchy_va": 10039288,
+            "base_array_va": 10039304,
+            "base_descriptor_count": 3,
+            "vfptr_candidates_va": [
+              10027068
+            ]
+          }
+        ]
+      },
+      {
+        "name": ".?AV?$SmartPointer@VParticleSystemAction@@@@",
+        "descriptor_va": 10539472,
+        "descriptor_file_offset": 6345168,
+        "type_info_vfptr": 9228300,
+        "aligned_rdata_descriptor_ref_vas": [],
+        "witnessed_complete_object_locators": []
+      },
+      {
+        "name": ".?AV?$SmartPointer@VChunkEmbodiment@@@@",
+        "descriptor_va": 10539528,
+        "descriptor_file_offset": 6345224,
+        "type_info_vfptr": 9228300,
+        "aligned_rdata_descriptor_ref_vas": [],
+        "witnessed_complete_object_locators": []
+      },
+      {
+        "name": ".?AVVector2@@",
+        "descriptor_va": 10539576,
+        "descriptor_file_offset": 6345272,
+        "type_info_vfptr": 9228300,
+        "aligned_rdata_descriptor_ref_vas": [],
+        "witnessed_complete_object_locators": []
+      },
+      {
+        "name": ".?AVruntime_error@std@@",
+        "descriptor_va": 10539604,
+        "descriptor_file_offset": 6345300,
+        "type_info_vfptr": 9228300,
+        "aligned_rdata_descriptor_ref_vas": [
+          10091436,
+          10264912
+        ],
+        "witnessed_complete_object_locators": []
+      },
+      {
+        "name": ".?AV?$SmartPointer@VPyAttachment@@@@",
+        "descriptor_va": 10540160,
+        "descriptor_file_offset": 6345856,
+        "type_info_vfptr": 9228300,
+        "aligned_rdata_descriptor_ref_vas": [],
+        "witnessed_complete_object_locators": []
+      },
+      {
+        "name": ".?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@",
+        "descriptor_va": 10540440,
+        "descriptor_file_offset": 6346136,
+        "type_info_vfptr": 9228300,
+        "aligned_rdata_descriptor_ref_vas": [],
+        "witnessed_complete_object_locators": []
+      },
+      {
+        "name": ".?AVNubException@Mercury@@",
+        "descriptor_va": 10541092,
+        "descriptor_file_offset": 6346788,
+        "type_info_vfptr": 9228300,
+        "aligned_rdata_descriptor_ref_vas": [
+          10108228,
+          10373856,
+          10453984,
+          10454396
+        ],
+        "witnessed_complete_object_locators": []
+      },
+      {
+        "name": ".?AV?$SmartPointer@VDetails@ServerDiscovery@@@@",
+        "descriptor_va": 10543760,
+        "descriptor_file_offset": 6349456,
+        "type_info_vfptr": 9228300,
+        "aligned_rdata_descriptor_ref_vas": [],
+        "witnessed_complete_object_locators": []
+      },
+      {
+        "name": ".?AU?$pair@MV?$SmartPointer@VMatrixProvider@@@@@std@@",
+        "descriptor_va": 10563388,
+        "descriptor_file_offset": 6369084,
+        "type_info_vfptr": 9228300,
+        "aligned_rdata_descriptor_ref_vas": [],
+        "witnessed_complete_object_locators": []
+      },
+      {
+        "name": ".?AU?$pair@MV?$SmartPointer@VVector4Provider@@@@@std@@",
+        "descriptor_va": 10563452,
+        "descriptor_file_offset": 6369148,
+        "type_info_vfptr": 9228300,
+        "aligned_rdata_descriptor_ref_vas": [],
+        "witnessed_complete_object_locators": []
+      },
+      {
+        "name": ".?AVtype_info@@",
+        "descriptor_va": 10568080,
+        "descriptor_file_offset": 6373776,
+        "type_info_vfptr": 9228300,
+        "aligned_rdata_descriptor_ref_vas": [
+          10038924,
+          10038956
+        ],
+        "witnessed_complete_object_locators": [
+          {
+            "locator_va": 10038912,
+            "hierarchy_va": 10038932,
+            "base_array_va": 10038948,
+            "base_descriptor_count": 1,
+            "vfptr_candidates_va": [
+              9228300
+            ]
+          }
+        ]
+      },
+      {
+        "name": ".?AVNubExceptionWithAddress@Mercury@@",
+        "descriptor_va": 10820376,
+        "descriptor_file_offset": 6626072,
+        "type_info_vfptr": 9228300,
+        "aligned_rdata_descriptor_ref_vas": [
+          10454368
+        ],
+        "witnessed_complete_object_locators": []
+      }
+    ]
+  },
+  "python_static_type_name_anchors": {
+    "method": "Scan aligned .data dwords for (ob_refcnt=1, ob_type=self VA, ob_size=0) with pointer at +12 to ASCII type in .rdata. Use the sole such metatype VA, then scan for (1, metatype, 0, tp_name pointer); require NUL-terminated 1..180 printable ASCII bytes in .rdata/.data, preserving punctuation and spaces. No runtime import or type initialization.",
+    "metatype_record_va": 10572672,
+    "count": 211,
+    "unique_names": 211,
+    "excluded_header_candidates": [
+      {
+        "record_va": 10820112,
+        "tp_name_pointer": 0,
+        "reason": "tp_name not in raw-backed .rdata/.data"
+      }
+    ],
+    "limitations": "Static CPython-2-layout candidates, not proof of registration, complete inheritance, original source, ownership, version, or runtime reachability. Does not count deferred/null/heap-created records or alternate metatypes. Domain/engine bindings and builtins coexist. Cannot be summed with C++ descriptors into a class census.",
+    "records": [
+      {
+        "name": "Physics",
+        "record_va": 10539648,
+        "record_file_offset": 6345344,
+        "tp_name_va": 9079996,
+        "tp_basicsize": 464,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PlayerMProv",
+        "record_va": 10539960,
+        "record_file_offset": 6345656,
+        "tp_name_va": 9091936,
+        "tp_basicsize": 12,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "LatencyInfo",
+        "record_va": 10540208,
+        "record_file_offset": 6345904,
+        "tp_name_va": 9092524,
+        "tp_basicsize": 12,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyChunkSpotLight",
+        "record_va": 10541128,
+        "record_file_offset": 6346824,
+        "tp_name_va": 9104172,
+        "tp_basicsize": 56,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyChunkLight",
+        "record_va": 10541344,
+        "record_file_offset": 6347040,
+        "tp_name_va": 9104432,
+        "tp_basicsize": 56,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "AutoAim",
+        "record_va": 10541560,
+        "record_file_offset": 6347256,
+        "tp_name_va": 9104548,
+        "tp_basicsize": 36,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Targeting",
+        "record_va": 10541752,
+        "record_file_offset": 6347448,
+        "tp_name_va": 9104536,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "CameraSpeed",
+        "record_va": 10541944,
+        "record_file_offset": 6347640,
+        "tp_name_va": 9104524,
+        "tp_basicsize": 100,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyTarget",
+        "record_va": 10542144,
+        "record_file_offset": 6347840,
+        "tp_name_va": 9106144,
+        "tp_basicsize": 8,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "ActionMatcher",
+        "record_va": 10542440,
+        "record_file_offset": 6348136,
+        "tp_name_va": 9112808,
+        "tp_basicsize": 128,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "ChunkPortal",
+        "record_va": 10542640,
+        "record_file_offset": 6348336,
+        "tp_name_va": 9113892,
+        "tp_basicsize": 44,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PySceneRenderer",
+        "record_va": 10542848,
+        "record_file_offset": 6348544,
+        "tp_name_va": 9115264,
+        "tp_basicsize": 104,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyEntities",
+        "record_va": 10543104,
+        "record_file_offset": 6348800,
+        "tp_name_va": 9115636,
+        "tp_basicsize": 12,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "ServerDiscovery",
+        "record_va": 10543376,
+        "record_file_offset": 6349072,
+        "tp_name_va": 9115796,
+        "tp_basicsize": 84,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "ServerDiscovery::Details",
+        "record_va": 10543568,
+        "record_file_offset": 6349264,
+        "tp_name_va": 9115768,
+        "tp_basicsize": 136,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "LatencyGUIComponent",
+        "record_va": 10543816,
+        "record_file_offset": 6349512,
+        "tp_name_va": 9117048,
+        "tp_basicsize": 336,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "EntityDirProvider",
+        "record_va": 10544016,
+        "record_file_offset": 6349712,
+        "tp_name_va": 9117296,
+        "tp_basicsize": 24,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "DiffDirProvider",
+        "record_va": 10544208,
+        "record_file_offset": 6349904,
+        "tp_name_va": 9117280,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "ScanDirProvider",
+        "record_va": 10544400,
+        "record_file_offset": 6350096,
+        "tp_name_va": 9117264,
+        "tp_basicsize": 32,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Entity",
+        "record_va": 10545160,
+        "record_file_offset": 6350856,
+        "tp_name_va": 9079988,
+        "tp_basicsize": 264,
+        "tp_itemsize": 0,
+        "tp_flags": 132587
+      },
+      {
+        "name": "EntityMProv",
+        "record_va": 10545352,
+        "record_file_offset": 6351048,
+        "tp_name_va": 9118204,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyChunkModel",
+        "record_va": 10545680,
+        "record_file_offset": 6351376,
+        "tp_name_va": 9121440,
+        "tp_basicsize": 16,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Filter",
+        "record_va": 10545888,
+        "record_file_offset": 6351584,
+        "tp_name_va": 9121764,
+        "tp_basicsize": 16,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "DumbFilter",
+        "record_va": 10546080,
+        "record_file_offset": 6351776,
+        "tp_name_va": 9121752,
+        "tp_basicsize": 48,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "AvatarFilter",
+        "record_va": 10546272,
+        "record_file_offset": 6351968,
+        "tp_name_va": 9121736,
+        "tp_basicsize": 384,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "AvatarDropFilter",
+        "record_va": 10546480,
+        "record_file_offset": 6352176,
+        "tp_name_va": 9121716,
+        "tp_basicsize": 384,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PlayerAvatarFilter",
+        "record_va": 10546672,
+        "record_file_offset": 6352368,
+        "tp_name_va": 9121696,
+        "tp_basicsize": 56,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "BoidsFilter",
+        "record_va": 10546864,
+        "record_file_offset": 6352560,
+        "tp_name_va": 9121684,
+        "tp_basicsize": 440,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "ServerCaller",
+        "record_va": 10547120,
+        "record_file_offset": 6352816,
+        "tp_name_va": 9122844,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyServer",
+        "record_va": 10547312,
+        "record_file_offset": 6353008,
+        "tp_name_va": 9122832,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "WeatherSystem",
+        "record_va": 10548520,
+        "record_file_offset": 6354216,
+        "tp_name_va": 9145180,
+        "tp_basicsize": 116,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Weather",
+        "record_va": 10548712,
+        "record_file_offset": 6354408,
+        "tp_name_va": 9129136,
+        "tp_basicsize": 76,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyModel",
+        "record_va": 10549168,
+        "record_file_offset": 6354864,
+        "tp_name_va": 9152176,
+        "tp_basicsize": 512,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "FootTrigger",
+        "record_va": 10549608,
+        "record_file_offset": 6355304,
+        "tp_name_va": 9154416,
+        "tp_basicsize": 96,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "BaseNodeInfo",
+        "record_va": 10549880,
+        "record_file_offset": 6355576,
+        "tp_name_va": 9155100,
+        "tp_basicsize": 32,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "TrackerNodeInfo",
+        "record_va": 10550072,
+        "record_file_offset": 6355768,
+        "tp_name_va": 9155084,
+        "tp_basicsize": 64,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "ArmTrackerNodeInfo",
+        "record_va": 10550264,
+        "record_file_offset": 6355960,
+        "tp_name_va": 9155064,
+        "tp_basicsize": 80,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "OrthogonalNodeInfo",
+        "record_va": 10550456,
+        "record_file_offset": 6356152,
+        "tp_name_va": 9155044,
+        "tp_basicsize": 56,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "BlendNodeInfo",
+        "record_va": 10550648,
+        "record_file_offset": 6356344,
+        "tp_name_va": 9155028,
+        "tp_basicsize": 48,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Tracker",
+        "record_va": 10550840,
+        "record_file_offset": 6356536,
+        "tp_name_va": 9154408,
+        "tp_basicsize": 88,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyMorphControl",
+        "record_va": 10551064,
+        "record_file_offset": 6356760,
+        "tp_name_va": 9157588,
+        "tp_basicsize": 76,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PySplodge",
+        "record_va": 10551264,
+        "record_file_offset": 6356960,
+        "tp_name_va": 9157664,
+        "tp_basicsize": 40,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyModelObstacle",
+        "record_va": 10551496,
+        "record_file_offset": 6357192,
+        "tp_name_va": 9157840,
+        "tp_basicsize": 88,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyModelRenderer",
+        "record_va": 10551744,
+        "record_file_offset": 6357440,
+        "tp_name_va": 9158596,
+        "tp_basicsize": 100,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Oscillator",
+        "record_va": 10551992,
+        "record_file_offset": 6357688,
+        "tp_name_va": 9159004,
+        "tp_basicsize": 32,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Oscillator2",
+        "record_va": 10552184,
+        "record_file_offset": 6357880,
+        "tp_name_va": 9158992,
+        "tp_basicsize": 32,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Homer",
+        "record_va": 10552400,
+        "record_file_offset": 6358096,
+        "tp_name_va": 9159132,
+        "tp_basicsize": 76,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Bouncer",
+        "record_va": 10552600,
+        "record_file_offset": 6358296,
+        "tp_name_va": 9159356,
+        "tp_basicsize": 80,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Propellor",
+        "record_va": 10552896,
+        "record_file_offset": 6358592,
+        "tp_name_va": 9159808,
+        "tp_basicsize": 68,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Servo",
+        "record_va": 10553096,
+        "record_file_offset": 6358792,
+        "tp_name_va": 9160524,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "LinearHomer",
+        "record_va": 10553296,
+        "record_file_offset": 6358992,
+        "tp_name_va": 9160568,
+        "tp_basicsize": 176,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Orbitor",
+        "record_va": 10553496,
+        "record_file_offset": 6359192,
+        "tp_name_va": 9160740,
+        "tp_basicsize": 80,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "BoxAttachment",
+        "record_va": 10553696,
+        "record_file_offset": 6359392,
+        "tp_name_va": 9161008,
+        "tp_basicsize": 128,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "SkeletonCollider",
+        "record_va": 10553896,
+        "record_file_offset": 6359592,
+        "tp_name_va": 9161516,
+        "tp_basicsize": 52,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyAttachment",
+        "record_va": 10554352,
+        "record_file_offset": 6360048,
+        "tp_name_va": 9162636,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "MatrixProviderLiaison",
+        "record_va": 10554544,
+        "record_file_offset": 6360240,
+        "tp_name_va": 9162612,
+        "tp_basicsize": 16,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyModelNode",
+        "record_va": 10554736,
+        "record_file_offset": 6360432,
+        "tp_name_va": 9162872,
+        "tp_basicsize": 160,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Motor",
+        "record_va": 10554992,
+        "record_file_offset": 6360688,
+        "tp_name_va": 9163948,
+        "tp_basicsize": 16,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "ActionQueuer",
+        "record_va": 10555184,
+        "record_file_offset": 6360880,
+        "tp_name_va": 9164020,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyFashion",
+        "record_va": 10555600,
+        "record_file_offset": 6361296,
+        "tp_name_va": 9165952,
+        "tp_basicsize": 12,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyDye",
+        "record_va": 10555792,
+        "record_file_offset": 6361488,
+        "tp_name_va": 9165964,
+        "tp_basicsize": 88,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyArrayDataInstance",
+        "record_va": 10558360,
+        "record_file_offset": 6364056,
+        "tp_name_va": 9205276,
+        "tp_basicsize": 40,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyClassDataInstance",
+        "record_va": 10558576,
+        "record_file_offset": 6364272,
+        "tp_name_va": 9205240,
+        "tp_basicsize": 40,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyFixedDictDataInstance",
+        "record_va": 10558768,
+        "record_file_offset": 6364464,
+        "tp_name_va": 9205216,
+        "tp_basicsize": 40,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "MethodResponse",
+        "record_va": 10559224,
+        "record_file_offset": 6364920,
+        "tp_name_va": 9214472,
+        "tp_basicsize": 44,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "RemoteEntityMethod",
+        "record_va": 10559432,
+        "record_file_offset": 6365128,
+        "tp_name_va": 9214800,
+        "tp_basicsize": 16,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyEntityMailBox",
+        "record_va": 10559624,
+        "record_file_offset": 6365320,
+        "tp_name_va": 9214784,
+        "tp_basicsize": 12,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "InputCursor",
+        "record_va": 10559832,
+        "record_file_offset": 6365528,
+        "tp_name_va": 9215592,
+        "tp_basicsize": 12,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "MatrixProvider",
+        "record_va": 10560032,
+        "record_file_offset": 6365728,
+        "tp_name_va": 9219756,
+        "tp_basicsize": 12,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyMatrix",
+        "record_va": 10560224,
+        "record_file_offset": 6365920,
+        "tp_name_va": 9219744,
+        "tp_basicsize": 80,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "MatrixProduct",
+        "record_va": 10560416,
+        "record_file_offset": 6366112,
+        "tp_name_va": 9219728,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "MatrixAnimation",
+        "record_va": 10560608,
+        "record_file_offset": 6366304,
+        "tp_name_va": 9219712,
+        "tp_basicsize": 76,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyColour",
+        "record_va": 10560800,
+        "record_file_offset": 6366496,
+        "tp_name_va": 9219700,
+        "tp_basicsize": 16,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Vector4Provider",
+        "record_va": 10560992,
+        "record_file_offset": 6366688,
+        "tp_name_va": 9219684,
+        "tp_basicsize": 12,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Vector4Basic",
+        "record_va": 10561184,
+        "record_file_offset": 6366880,
+        "tp_name_va": 9219668,
+        "tp_basicsize": 28,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Vector4Product",
+        "record_va": 10561376,
+        "record_file_offset": 6367072,
+        "tp_name_va": 9219652,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Vector4TimeManipulator",
+        "record_va": 10561568,
+        "record_file_offset": 6367264,
+        "tp_name_va": 9219628,
+        "tp_basicsize": 36,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Vector4Animation",
+        "record_va": 10561760,
+        "record_file_offset": 6367456,
+        "tp_name_va": 9219608,
+        "tp_basicsize": 76,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Vector4LFO",
+        "record_va": 10561952,
+        "record_file_offset": 6367648,
+        "tp_name_va": 9219596,
+        "tp_basicsize": 36,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Vector4MatrixAdaptor",
+        "record_va": 10562144,
+        "record_file_offset": 6367840,
+        "tp_name_va": 9219572,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Vector4Swizzle",
+        "record_va": 10562336,
+        "record_file_offset": 6368032,
+        "tp_name_va": 9219556,
+        "tp_basicsize": 28,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Vector4Combiner",
+        "record_va": 10562528,
+        "record_file_offset": 6368224,
+        "tp_name_va": 9219540,
+        "tp_basicsize": 24,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Vector4Register",
+        "record_va": 10562720,
+        "record_file_offset": 6368416,
+        "tp_name_va": 9219524,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Vector4Shader",
+        "record_va": 10562912,
+        "record_file_offset": 6368608,
+        "tp_name_va": 9219508,
+        "tp_basicsize": 44,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "Math.Vector2",
+        "record_va": 10564872,
+        "record_file_offset": 6370568,
+        "tp_name_va": 9219796,
+        "tp_basicsize": 24,
+        "tp_itemsize": 0,
+        "tp_flags": 131579
+      },
+      {
+        "name": "Math.Vector3",
+        "record_va": 10565064,
+        "record_file_offset": 6370760,
+        "tp_name_va": 9219812,
+        "tp_basicsize": 28,
+        "tp_itemsize": 0,
+        "tp_flags": 131579
+      },
+      {
+        "name": "Math.Vector4",
+        "record_va": 10565256,
+        "record_file_offset": 6370952,
+        "tp_name_va": 9219828,
+        "tp_basicsize": 32,
+        "tp_itemsize": 0,
+        "tp_flags": 131579
+      },
+      {
+        "name": "PyDataSection",
+        "record_va": 10565464,
+        "record_file_offset": 6371160,
+        "tp_name_va": 9222884,
+        "tp_basicsize": 12,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PatrolPath",
+        "record_va": 10566440,
+        "record_file_offset": 6372136,
+        "tp_name_va": 9226100,
+        "tp_basicsize": 12,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyObjectPlus",
+        "record_va": 10566720,
+        "record_file_offset": 6372416,
+        "tp_name_va": 9226736,
+        "tp_basicsize": 8,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyOutputWriter",
+        "record_va": 10566912,
+        "record_file_offset": 6372608,
+        "tp_name_va": 9226856,
+        "tp_basicsize": 44,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PySTLSequence",
+        "record_va": 10567160,
+        "record_file_offset": 6372856,
+        "tp_name_va": 9227124,
+        "tp_basicsize": 16,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "FailedUnpickle",
+        "record_va": 10567360,
+        "record_file_offset": 6373056,
+        "tp_name_va": 9227744,
+        "tp_basicsize": 36,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "ResTblStruct",
+        "record_va": 10567552,
+        "record_file_offset": 6373248,
+        "tp_name_va": 9227816,
+        "tp_basicsize": 16,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "ResourceTable",
+        "record_va": 10567760,
+        "record_file_offset": 6373456,
+        "tp_name_va": 9227800,
+        "tp_basicsize": 52,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "BoundingBoxGUIComponent",
+        "record_va": 10568136,
+        "record_file_offset": 6373832,
+        "tp_name_va": 9231112,
+        "tp_basicsize": 560,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyTextureProvider",
+        "record_va": 10568336,
+        "record_file_offset": 6374032,
+        "tp_name_va": 9231484,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "SimpleGUIComponent",
+        "record_va": 10568536,
+        "record_file_offset": 6374232,
+        "tp_name_va": 9231464,
+        "tp_basicsize": 320,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "TextGUIComponent",
+        "record_va": 10568872,
+        "record_file_offset": 6374568,
+        "tp_name_va": 9235956,
+        "tp_basicsize": 384,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "MouseCursor",
+        "record_va": 10569104,
+        "record_file_offset": 6374800,
+        "tp_name_va": 9236464,
+        "tp_basicsize": 44,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "GoboComponent",
+        "record_va": 10569296,
+        "record_file_offset": 6374992,
+        "tp_name_va": 9236872,
+        "tp_basicsize": 336,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "MeshGUIAdaptor",
+        "record_va": 10569552,
+        "record_file_offset": 6375248,
+        "tp_name_va": 9237216,
+        "tp_basicsize": 336,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "GraphGUIComponent",
+        "record_va": 10569752,
+        "record_file_offset": 6375448,
+        "tp_name_va": 9237416,
+        "tp_basicsize": 384,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "GuiAttachment",
+        "record_va": 10569952,
+        "record_file_offset": 6375648,
+        "tp_name_va": 9237620,
+        "tp_basicsize": 24,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "WindowGUIComponent",
+        "record_va": 10570152,
+        "record_file_offset": 6375848,
+        "tp_name_va": 9237692,
+        "tp_basicsize": 480,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "WorldToClipMP",
+        "record_va": 10570352,
+        "record_file_offset": 6376048,
+        "tp_name_va": 9237984,
+        "tp_basicsize": 16,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "MatrixGUIShader",
+        "record_va": 10570544,
+        "record_file_offset": 6376240,
+        "tp_name_va": 9237968,
+        "tp_basicsize": 68,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "ColourGUIShader",
+        "record_va": 10570760,
+        "record_file_offset": 6376456,
+        "tp_name_va": 9238124,
+        "tp_basicsize": 104,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "ClipGUIShader",
+        "record_va": 10570976,
+        "record_file_offset": 6376672,
+        "tp_name_va": 9238208,
+        "tp_basicsize": 52,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "AlphaGUIShader",
+        "record_va": 10571192,
+        "record_file_offset": 6376888,
+        "tp_name_va": 9238496,
+        "tp_basicsize": 44,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "ConsoleGUIComponent",
+        "record_va": 10571408,
+        "record_file_offset": 6377104,
+        "tp_name_va": 9238756,
+        "tp_basicsize": 336,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "FrameGUIComponent",
+        "record_va": 10571720,
+        "record_file_offset": 6377416,
+        "tp_name_va": 9239516,
+        "tp_basicsize": 352,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "GUIShader",
+        "record_va": 10571920,
+        "record_file_offset": 6377616,
+        "tp_name_va": 9239808,
+        "tp_basicsize": 12,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "type",
+        "record_va": 10572672,
+        "record_file_offset": 6378368,
+        "tp_name_va": 9113816,
+        "tp_basicsize": 424,
+        "tp_itemsize": 20,
+        "tp_flags": 148971
+      },
+      {
+        "name": "object",
+        "record_va": 10572952,
+        "record_file_offset": 6378648,
+        "tp_name_va": 9243676,
+        "tp_basicsize": 8,
+        "tp_itemsize": 0,
+        "tp_flags": 132587
+      },
+      {
+        "name": "super",
+        "record_va": 10576392,
+        "record_file_offset": 6382088,
+        "tp_name_va": 9239844,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 148971
+      },
+      {
+        "name": "NoneType",
+        "record_va": 10576632,
+        "record_file_offset": 6382328,
+        "tp_name_va": 9247372,
+        "tp_basicsize": 0,
+        "tp_itemsize": 0,
+        "tp_flags": 0
+      },
+      {
+        "name": "NotImplementedType",
+        "record_va": 10576832,
+        "record_file_offset": 6382528,
+        "tp_name_va": 9247352,
+        "tp_basicsize": 0,
+        "tp_itemsize": 0,
+        "tp_flags": 0
+      },
+      {
+        "name": "tuple",
+        "record_va": 10577288,
+        "record_file_offset": 6382984,
+        "tp_name_va": 9222444,
+        "tp_basicsize": 12,
+        "tp_itemsize": 4,
+        "tp_flags": 148971
+      },
+      {
+        "name": "tupleiterator",
+        "record_va": 10577568,
+        "record_file_offset": 6383264,
+        "tp_name_va": 9248360,
+        "tp_basicsize": 16,
+        "tp_itemsize": 0,
+        "tp_flags": 147947
+      },
+      {
+        "name": "bool",
+        "record_va": 10588440,
+        "record_file_offset": 6394136,
+        "tp_name_va": 9090904,
+        "tp_basicsize": 12,
+        "tp_itemsize": 0,
+        "tp_flags": 131579
+      },
+      {
+        "name": "basestring",
+        "record_va": 10597120,
+        "record_file_offset": 6402816,
+        "tp_name_va": 9258540,
+        "tp_basicsize": 0,
+        "tp_itemsize": 0,
+        "tp_flags": 132587
+      },
+      {
+        "name": "str",
+        "record_va": 10597456,
+        "record_file_offset": 6403152,
+        "tp_name_va": 9258536,
+        "tp_basicsize": 24,
+        "tp_itemsize": 1,
+        "tp_flags": 132603
+      },
+      {
+        "name": "sortwrapper",
+        "record_va": 10597688,
+        "record_file_offset": 6403384,
+        "tp_name_va": 9261164,
+        "tp_basicsize": 16,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "cmpwrapper",
+        "record_va": 10597928,
+        "record_file_offset": 6403624,
+        "tp_name_va": 9261152,
+        "tp_basicsize": 12,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "list",
+        "record_va": 10599152,
+        "record_file_offset": 6404848,
+        "tp_name_va": 9196236,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 148971
+      },
+      {
+        "name": "listiterator",
+        "record_va": 10599432,
+        "record_file_offset": 6405128,
+        "tp_name_va": 9261100,
+        "tp_basicsize": 16,
+        "tp_itemsize": 0,
+        "tp_flags": 147947
+      },
+      {
+        "name": "listreverseiterator",
+        "record_va": 10599664,
+        "record_file_offset": 6405360,
+        "tp_name_va": 9261080,
+        "tp_basicsize": 16,
+        "tp_itemsize": 0,
+        "tp_flags": 147947
+      },
+      {
+        "name": "builtin_function_or_method",
+        "record_va": 10602136,
+        "record_file_offset": 6407832,
+        "tp_name_va": 9265192,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 147947
+      },
+      {
+        "name": "weakref",
+        "record_va": 10602328,
+        "record_file_offset": 6408024,
+        "tp_name_va": 9265520,
+        "tp_basicsize": 28,
+        "tp_itemsize": 0,
+        "tp_flags": 148971
+      },
+      {
+        "name": "weakproxy",
+        "record_va": 10602728,
+        "record_file_offset": 6408424,
+        "tp_name_va": 9265508,
+        "tp_basicsize": 28,
+        "tp_itemsize": 0,
+        "tp_flags": 147963
+      },
+      {
+        "name": "weakcallableproxy",
+        "record_va": 10602920,
+        "record_file_offset": 6408616,
+        "tp_name_va": 9265488,
+        "tp_basicsize": 28,
+        "tp_itemsize": 0,
+        "tp_flags": 147963
+      },
+      {
+        "name": "dict",
+        "record_va": 10604984,
+        "record_file_offset": 6410680,
+        "tp_name_va": 9243864,
+        "tp_basicsize": 124,
+        "tp_itemsize": 0,
+        "tp_flags": 148971
+      },
+      {
+        "name": "dictionary-keyiterator",
+        "record_va": 10605264,
+        "record_file_offset": 6410960,
+        "tp_name_va": 9265872,
+        "tp_basicsize": 28,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "dictionary-valueiterator",
+        "record_va": 10605456,
+        "record_file_offset": 6411152,
+        "tp_name_va": 9265844,
+        "tp_basicsize": 28,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "dictionary-itemiterator",
+        "record_va": 10605648,
+        "record_file_offset": 6411344,
+        "tp_name_va": 9265820,
+        "tp_basicsize": 28,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "float",
+        "record_va": 10609848,
+        "record_file_offset": 6415544,
+        "tp_name_va": 9091768,
+        "tp_basicsize": 16,
+        "tp_itemsize": 0,
+        "tp_flags": 132603
+      },
+      {
+        "name": "int",
+        "record_va": 10610664,
+        "record_file_offset": 6416360,
+        "tp_name_va": 9094396,
+        "tp_basicsize": 12,
+        "tp_itemsize": 0,
+        "tp_flags": 132603
+      },
+      {
+        "name": "classobj",
+        "record_va": 10611048,
+        "record_file_offset": 6416744,
+        "tp_name_va": 9273492,
+        "tp_basicsize": 32,
+        "tp_itemsize": 0,
+        "tp_flags": 147947
+      },
+      {
+        "name": "instance",
+        "record_va": 10611608,
+        "record_file_offset": 6417304,
+        "tp_name_va": 9094784,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 147963
+      },
+      {
+        "name": "instancemethod",
+        "record_va": 10612000,
+        "record_file_offset": 6417696,
+        "tp_name_va": 9273284,
+        "tp_basicsize": 24,
+        "tp_itemsize": 0,
+        "tp_flags": 147947
+      },
+      {
+        "name": "long",
+        "record_va": 10613760,
+        "record_file_offset": 6419456,
+        "tp_name_va": 9275120,
+        "tp_basicsize": 14,
+        "tp_itemsize": 2,
+        "tp_flags": 132603
+      },
+      {
+        "name": "module",
+        "record_va": 10622400,
+        "record_file_offset": 6428096,
+        "tp_name_va": 9277556,
+        "tp_basicsize": 12,
+        "tp_itemsize": 0,
+        "tp_flags": 148971
+      },
+      {
+        "name": "unicode",
+        "record_va": 10631968,
+        "record_file_offset": 6437664,
+        "tp_name_va": 9255084,
+        "tp_basicsize": 24,
+        "tp_itemsize": 0,
+        "tp_flags": 132603
+      },
+      {
+        "name": "method_descriptor",
+        "record_va": 10632648,
+        "record_file_offset": 6438344,
+        "tp_name_va": 9281052,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 147947
+      },
+      {
+        "name": "classmethod_descriptor",
+        "record_va": 10632840,
+        "record_file_offset": 6438536,
+        "tp_name_va": 9281028,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 147947
+      },
+      {
+        "name": "member_descriptor",
+        "record_va": 10633032,
+        "record_file_offset": 6438728,
+        "tp_name_va": 9281008,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 147947
+      },
+      {
+        "name": "getset_descriptor",
+        "record_va": 10633224,
+        "record_file_offset": 6438920,
+        "tp_name_va": 9280988,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 147947
+      },
+      {
+        "name": "wrapper_descriptor",
+        "record_va": 10633416,
+        "record_file_offset": 6439112,
+        "tp_name_va": 9280968,
+        "tp_basicsize": 24,
+        "tp_itemsize": 0,
+        "tp_flags": 147947
+      },
+      {
+        "name": "dictproxy",
+        "record_va": 10633808,
+        "record_file_offset": 6439504,
+        "tp_name_va": 9280508,
+        "tp_basicsize": 12,
+        "tp_itemsize": 0,
+        "tp_flags": 147947
+      },
+      {
+        "name": "method-wrapper",
+        "record_va": 10634120,
+        "record_file_offset": 6439816,
+        "tp_name_va": 9280492,
+        "tp_basicsize": 16,
+        "tp_itemsize": 0,
+        "tp_flags": 147947
+      },
+      {
+        "name": "property",
+        "record_va": 10634904,
+        "record_file_offset": 6440600,
+        "tp_name_va": 9136876,
+        "tp_basicsize": 24,
+        "tp_itemsize": 0,
+        "tp_flags": 148971
+      },
+      {
+        "name": "function",
+        "record_va": 10635704,
+        "record_file_offset": 6441400,
+        "tp_name_va": 9255964,
+        "tp_basicsize": 44,
+        "tp_itemsize": 0,
+        "tp_flags": 147947
+      },
+      {
+        "name": "classmethod",
+        "record_va": 10636568,
+        "record_file_offset": 6442264,
+        "tp_name_va": 9281992,
+        "tp_basicsize": 12,
+        "tp_itemsize": 0,
+        "tp_flags": 148971
+      },
+      {
+        "name": "staticmethod",
+        "record_va": 10637280,
+        "record_file_offset": 6442976,
+        "tp_name_va": 9281976,
+        "tp_basicsize": 12,
+        "tp_itemsize": 0,
+        "tp_flags": 148971
+      },
+      {
+        "name": "iterator",
+        "record_va": 10637560,
+        "record_file_offset": 6443256,
+        "tp_name_va": 9282936,
+        "tp_basicsize": 16,
+        "tp_itemsize": 0,
+        "tp_flags": 147947
+      },
+      {
+        "name": "callable-iterator",
+        "record_va": 10637752,
+        "record_file_offset": 6443448,
+        "tp_name_va": 9282916,
+        "tp_basicsize": 16,
+        "tp_itemsize": 0,
+        "tp_flags": 147947
+      },
+      {
+        "name": "PyCObject",
+        "record_va": 10638256,
+        "record_file_offset": 6443952,
+        "tp_name_va": 9284344,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 0
+      },
+      {
+        "name": "ellipsis",
+        "record_va": 10639992,
+        "record_file_offset": 6445688,
+        "tp_name_va": 9284128,
+        "tp_basicsize": 0,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "slice",
+        "record_va": 10640688,
+        "record_file_offset": 6446384,
+        "tp_name_va": 9284120,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "traceback",
+        "record_va": 10640960,
+        "record_file_offset": 6446656,
+        "tp_name_va": 9284880,
+        "tp_basicsize": 24,
+        "tp_itemsize": 0,
+        "tp_flags": 147947
+      },
+      {
+        "name": "file",
+        "record_va": 10645232,
+        "record_file_offset": 6450928,
+        "tp_name_va": 9285052,
+        "tp_basicsize": 68,
+        "tp_itemsize": 0,
+        "tp_flags": 132587
+      },
+      {
+        "name": "complex",
+        "record_va": 10645904,
+        "record_file_offset": 6451600,
+        "tp_name_va": 9286532,
+        "tp_basicsize": 24,
+        "tp_itemsize": 0,
+        "tp_flags": 132587
+      },
+      {
+        "name": "code",
+        "record_va": 10646616,
+        "record_file_offset": 6452312,
+        "tp_name_va": 9252172,
+        "tp_basicsize": 68,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "setiterator",
+        "record_va": 10661112,
+        "record_file_offset": 6466808,
+        "tp_name_va": 9291000,
+        "tp_basicsize": 24,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "set",
+        "record_va": 10663056,
+        "record_file_offset": 6468752,
+        "tp_name_va": 9222036,
+        "tp_basicsize": 100,
+        "tp_itemsize": 0,
+        "tp_flags": 148987
+      },
+      {
+        "name": "frozenset",
+        "record_va": 10663672,
+        "record_file_offset": 6469368,
+        "tp_name_va": 9290828,
+        "tp_basicsize": 100,
+        "tp_itemsize": 0,
+        "tp_flags": 148987
+      },
+      {
+        "name": "frame",
+        "record_va": 10664152,
+        "record_file_offset": 6469848,
+        "tp_name_va": 9168820,
+        "tp_basicsize": 316,
+        "tp_itemsize": 4,
+        "tp_flags": 147947
+      },
+      {
+        "name": "symtable entry",
+        "record_va": 10665128,
+        "record_file_offset": 6470824,
+        "tp_name_va": 9296504,
+        "tp_basicsize": 56,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "generator",
+        "record_va": 10677784,
+        "record_file_offset": 6483480,
+        "tp_name_va": 9151184,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 147947
+      },
+      {
+        "name": "cell",
+        "record_va": 10678320,
+        "record_file_offset": 6484016,
+        "tp_name_va": 9120668,
+        "tp_basicsize": 12,
+        "tp_itemsize": 0,
+        "tp_flags": 147947
+      },
+      {
+        "name": "buffer",
+        "record_va": 10702728,
+        "record_file_offset": 6508424,
+        "tp_name_va": 9299680,
+        "tp_basicsize": 32,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "xrange",
+        "record_va": 10703504,
+        "record_file_offset": 6509200,
+        "tp_name_va": 9299648,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "rangeiterator",
+        "record_va": 10703784,
+        "record_file_offset": 6509480,
+        "tp_name_va": 9305360,
+        "tp_basicsize": 24,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "enumerate",
+        "record_va": 10704344,
+        "record_file_offset": 6510040,
+        "tp_name_va": 9299668,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 148971
+      },
+      {
+        "name": "reversed",
+        "record_va": 10704720,
+        "record_file_offset": 6510416,
+        "tp_name_va": 9299656,
+        "tp_basicsize": 16,
+        "tp_itemsize": 0,
+        "tp_flags": 148971
+      },
+      {
+        "name": "thread.lock",
+        "record_va": 10776624,
+        "record_file_offset": 6582320,
+        "tp_name_va": 9980440,
+        "tp_basicsize": 12,
+        "tp_itemsize": 0,
+        "tp_flags": 0
+      },
+      {
+        "name": "PyParticleSystem",
+        "record_va": 10820600,
+        "record_file_offset": 6626296,
+        "tp_name_va": 10015856,
+        "tp_basicsize": 64,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyMetaParticleSystem",
+        "record_va": 10821008,
+        "record_file_offset": 6626704,
+        "tp_name_va": 10016784,
+        "tp_basicsize": 24,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PySourcePSA",
+        "record_va": 10821464,
+        "record_file_offset": 6627160,
+        "tp_name_va": 10017692,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyParticleSystemRenderer",
+        "record_va": 10821784,
+        "record_file_offset": 6627480,
+        "tp_name_va": 10018988,
+        "tp_basicsize": 16,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyParticleSystemAction",
+        "record_va": 10822072,
+        "record_file_offset": 6627768,
+        "tp_name_va": 10019472,
+        "tp_basicsize": 16,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PySpriteParticleRenderer",
+        "record_va": 10822328,
+        "record_file_offset": 6628024,
+        "tp_name_va": 10020360,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyBlurParticleRenderer",
+        "record_va": 10822560,
+        "record_file_offset": 6628256,
+        "tp_name_va": 10021692,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyTrailParticleRenderer",
+        "record_va": 10822792,
+        "record_file_offset": 6628488,
+        "tp_name_va": 10021932,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyAmpParticleRenderer",
+        "record_va": 10823024,
+        "record_file_offset": 6628720,
+        "tp_name_va": 10022216,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyVisualParticleRenderer",
+        "record_va": 10823256,
+        "record_file_offset": 6628952,
+        "tp_name_va": 10022512,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyMeshParticleRenderer",
+        "record_va": 10823488,
+        "record_file_offset": 6629184,
+        "tp_name_va": 10022780,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyPointSpriteParticleRenderer",
+        "record_va": 10823720,
+        "record_file_offset": 6629416,
+        "tp_name_va": 10023440,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PySinkPSA",
+        "record_va": 10823952,
+        "record_file_offset": 6629648,
+        "tp_name_va": 10023832,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyBarrierPSA",
+        "record_va": 10824184,
+        "record_file_offset": 6629880,
+        "tp_name_va": 10023992,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyForcePSA",
+        "record_va": 10824512,
+        "record_file_offset": 6630208,
+        "tp_name_va": 10024524,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyStreamPSA",
+        "record_va": 10824744,
+        "record_file_offset": 6630440,
+        "tp_name_va": 10024636,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyJitterPSA",
+        "record_va": 10824976,
+        "record_file_offset": 6630672,
+        "tp_name_va": 10024788,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyScalerPSA",
+        "record_va": 10825240,
+        "record_file_offset": 6630936,
+        "tp_name_va": 10025144,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyNodeClampPSA",
+        "record_va": 10825472,
+        "record_file_offset": 6631168,
+        "tp_name_va": 10025284,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyCollidePSA",
+        "record_va": 10825704,
+        "record_file_offset": 6631400,
+        "tp_name_va": 10025388,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyMatrixSwarmPSA",
+        "record_va": 10825936,
+        "record_file_offset": 6631632,
+        "tp_name_va": 10025744,
+        "tp_basicsize": 60,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PySplatPSA",
+        "record_va": 10826168,
+        "record_file_offset": 6631864,
+        "tp_name_va": 10025828,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyMagnetPSA",
+        "record_va": 10826400,
+        "record_file_offset": 6632096,
+        "tp_name_va": 10025928,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyFlarePSA",
+        "record_va": 10826632,
+        "record_file_offset": 6632328,
+        "tp_name_va": 10026068,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyOrbitorPSA",
+        "record_va": 10826864,
+        "record_file_offset": 6632560,
+        "tp_name_va": 10026372,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PyTintShaderPSA",
+        "record_va": 10827096,
+        "record_file_offset": 6632792,
+        "tp_name_va": 10026536,
+        "tp_basicsize": 20,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PySound",
+        "record_va": 10827472,
+        "record_file_offset": 6633168,
+        "tp_name_va": 10035444,
+        "tp_basicsize": 32,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "PySoundParameter",
+        "record_va": 10827728,
+        "record_file_offset": 6633424,
+        "tp_name_va": 10036240,
+        "tp_basicsize": 32,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "DirectionCursor",
+        "record_va": 10828072,
+        "record_file_offset": 6633768,
+        "tp_name_va": 10036756,
+        "tp_basicsize": 112,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "ProjectionAccess",
+        "record_va": 10828328,
+        "record_file_offset": 6634024,
+        "tp_name_va": 10037648,
+        "tp_basicsize": 28,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "BaseCamera",
+        "record_va": 10828544,
+        "record_file_offset": 6634240,
+        "tp_name_va": 10037708,
+        "tp_basicsize": 160,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "FlexiCam",
+        "record_va": 10828856,
+        "record_file_offset": 6634552,
+        "tp_name_va": 10038020,
+        "tp_basicsize": 272,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "CursorCamera",
+        "record_va": 10829056,
+        "record_file_offset": 6634752,
+        "tp_name_va": 10038332,
+        "tp_basicsize": 320,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      },
+      {
+        "name": "FreeCamera",
+        "record_va": 10829304,
+        "record_file_offset": 6635000,
+        "tp_name_va": 10038708,
+        "tp_basicsize": 176,
+        "tp_itemsize": 0,
+        "tp_flags": 131563
+      }
+    ]
+  },
+  "additional_manifest_dependencies": {
+    "scope": "All 20 inventory images. Three-level PE resource traversal restricted to numeric RT_MANIFEST (24); listed leaves are embedded and file-backed. Listed dependent assemblies are declarations, not observed loader resolution. No external manifests/configs evaluated.",
+    "resources": [
+      {
+        "image": "Storm Hawks Sky Race/Uninstal.exe",
+        "resource_id": 1,
+        "language_id": 1033,
+        "rva": 82744,
+        "file_offset": 78648,
+        "byte_size": 794,
+        "declared_dependent_assemblies": [
+          {
+            "type": "win32",
+            "name": "Microsoft.Windows.Common-Controls",
+            "version": "6.0.0.0",
+            "processorArchitecture": "X86"
+          }
+        ]
+      },
+      {
+        "image": "Storm Hawks Sky Race/dev/game/libeay32.dll",
+        "resource_id": 2,
+        "language_id": 1033,
+        "rva": 992384,
+        "file_offset": 980096,
+        "byte_size": 338,
+        "declared_dependent_assemblies": [
+          {
+            "type": "win32",
+            "name": "Microsoft.VC80.CRT",
+            "version": "8.0.50608.0",
+            "processorArchitecture": "x86"
+          }
+        ]
+      },
+      {
+        "image": "Storm Hawks Sky Race/dev/game/sho.exe",
+        "resource_id": 1,
+        "language_id": 1033,
+        "rva": 6785572,
+        "file_offset": 6650404,
+        "byte_size": 338,
+        "declared_dependent_assemblies": [
+          {
+            "type": "win32",
+            "name": "Microsoft.VC80.CRT",
+            "version": "8.0.50608.0",
+            "processorArchitecture": "x86"
+          }
+        ]
+      },
+      {
+        "image": "Storm Hawks Sky Race/dev/game/ssleay32.dll",
+        "resource_id": 2,
+        "language_id": 1033,
+        "rva": 189568,
+        "file_offset": 189568,
+        "byte_size": 338,
+        "declared_dependent_assemblies": [
+          {
+            "type": "win32",
+            "name": "Microsoft.VC80.CRT",
+            "version": "8.0.50608.0",
+            "processorArchitecture": "x86"
+          }
+        ]
+      },
+      {
+        "image": "Storm Hawks Sky Race/dev/game/umbra.dll",
+        "resource_id": 2,
+        "language_id": 1033,
+        "rva": 877520,
+        "file_offset": 270800,
+        "byte_size": 86,
+        "declared_dependent_assemblies": []
+      }
+    ]
+  },
+  "runtimeg_static_crosscheck": {
+    "scope": "Cross-check of RuntimeG. All addresses preferred-image VAs; evidence is static only. No calling convention, live execution, reachability, x87 equality, or source-level name for the leaf asserted.",
+    "primary_leaf": {
+      "start_va": 6301600,
+      "start_rva": 2107296,
+      "file_offset": 2107296,
+      "size_bytes": 35,
+      "sha256": "1b8976a3094256813fb8510c91d651e4eef5ca93bc095c4e4210271b1dac3d1a",
+      "instruction_count": 13,
+      "mnemonic_counts": {
+        "mov": 1,
+        "fld": 4,
+        "fmul": 4,
+        "faddp": 3,
+        "ret": 1
+      }
+    },
+    "primary_summary": "ECX and pointer at [ESP+4] address 4 m32 float inputs each. Four FLD+FMUL pairs at +12,+8,+4,+0; three FADDP; ST(0) live at RET 4. No explicit data-memory store in this leaf; x87 state, EAX, ESP and control flow are not unchanged.",
+    "all_raw_e8_rel32_text_candidates_to_leaf": [
+      6698201
+    ],
+    "named_caller_context": {
+      "type_name": "Vector4Combiner",
+      "type_record_va": 10562528,
+      "name_va": 9219540,
+      "type_slot_0x9c_va": 6708864,
+      "source_call_va": 6708881,
+      "source_call_target_va": 6708720,
+      "vfptr_store_va": 6708797,
+      "stored_vtable_va": 9222016,
+      "slot_plus_0x10_va": 9222032,
+      "slot_value": 6697840,
+      "constructor_default_selector": 2,
+      "ctor_initial_operand_pointers": "both zero at object +0x10/+0x14",
+      "jump_table_va": 6698416,
+      "selector_checked": 4,
+      "target_of_selected_entry": 6698194,
+      "case_window": {
+        "start_va": 6698194,
+        "start_rva": 2503890,
+        "file_offset": 2503890,
+        "size_bytes": 31,
+        "sha256": "189eda8bf02754e2f1dbadbee4bc381838db3965ec20f546f7b4456c902bb7fa",
+        "instruction_count": 12,
+        "mnemonic_counts": {
+          "lea": 1,
+          "push": 1,
+          "mov": 1,
+          "call": 1,
+          "fst": 3,
+          "fstp": 1,
+          "pop": 2,
+          "add": 1,
+          "ret": 1
+        }
+      },
+      "stores_after_return": "FST m32 at ESI+0,+4,+8; FSTP m32 at ESI+12."
+    },
+    "alternate_leaf": {
+      "start_va": 4322912,
+      "start_rva": 128608,
+      "file_offset": 128608,
+      "size_bytes": 60,
+      "sha256": "f860ae9c14a977a169a4aefb78a2b400cb2dcd0c94cd283c5e99908e7ef62bad",
+      "instruction_count": 14,
+      "mnemonic_counts": {
+        "mov": 3,
+        "fld": 5,
+        "fstp": 5,
+        "ret": 1
+      }
+    },
+    "alternate_direct_call_va": 5923292,
+    "alternate_summary": "Five x87 m32 FLD/FSTP copies to object offsets +0xc4 through +0xd4, one byte to +0xd8, RET 4. 21 bytes of explicit destination stores; not a general raw-bit memcpy for arbitrary x87 inputs."
+  }
+}

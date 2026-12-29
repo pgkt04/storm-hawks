@@ -1,0 +1,791 @@
+{
+  "authorization": "none",
+  "contact_counts": {
+    "ledger-resume": 64,
+    "ledger-target": 42,
+    "pe-absolute-offset": 1,
+    "program.resume": 26,
+    "raw.e8-resume": 63,
+    "raw.embedded-resume": 2,
+    "raw.embedded-target": 12,
+    "raw.listed-target": 42,
+    "typed-BRANCH-ram": 2,
+    "typed-CBRANCH-ram": 40,
+    "typed-STORE-const": 27,
+    "typed-own-return": 37
+  },
+  "contacts_sha256": "3e92a59cba9648c57c6e562f1e1e835650ece14ba0e96165e0ab6632b85781fd",
+  "counts": {
+    "bind": 3,
+    "branch": 130985,
+    "call": 61384,
+    "data": 1,
+    "initializer": 1,
+    "invoke": 5,
+    "native": 1137256,
+    "ret": 31645,
+    "service": 1902,
+    "stop": 59515
+  },
+  "ctors": "edb83d815bf4efc87eb76cc0a75d89235817769f695157d1542bf7da72518ebe",
+  "families": {
+    "release_new": 37
+  },
+  "footprints": {
+    "app-seal-source": 3,
+    "ctor-pair": 1,
+    "legacy-allocation": 4,
+    "path": 8,
+    "period-tick-window": 10,
+    "prior-allocation": 987,
+    "prior-release": 3,
+    "prior-release-gate": 1,
+    "prior-veto": 37,
+    "scale": 2,
+    "seal-body": 1,
+    "vector": 4
+  },
+  "functions": "42998fd3f741f6bf46bfbaa357699abaa569f3b851b399992d660914f93b9226",
+  "guard_source_files": {
+    "allocation.hpp": 1,
+    "app_strchr.hpp": 15,
+    "class_window.hpp": 1,
+    "class_window_frame.hpp": 6,
+    "command_crt.hpp": 1,
+    "compare_service.hpp": 1,
+    "core_crt.hpp": 5,
+    "ctor_sources.hpp": 292,
+    "ctor_storage.hpp": 3,
+    "getenv_res_path.hpp": 5,
+    "init_order.hpp": 1,
+    "lead_byte_ascii.hpp": 1,
+    "main.cpp": 2,
+    "module_attributes.hpp": 7,
+    "move_secure.hpp": 2,
+    "path_rules.hpp": 8,
+    "period_services.hpp": 11,
+    "program.cpp": 7,
+    "scalar32.hpp": 1,
+    "scale_storage.hpp": 5,
+    "service.cpp": 2,
+    "startup_c.hpp": 10,
+    "text_calls.hpp": 2,
+    "tick_service.hpp": 1,
+    "vector_frame.hpp": 15,
+    "win_paths.hpp": 1,
+    "window_caller.hpp": 7,
+    "window_services.hpp": 1,
+    "window_store.hpp": 1
+  },
+  "handlers": {
+    "catch": 1457,
+    "fs": 6870,
+    "safe": 6870,
+    "scope": 16,
+    "unwind": 14773
+  },
+  "holds": 4,
+  "holds_sha256": "1c71d8ee6e3114daf4b46a7933f89c0a7f228dad9d5e9ab7a17652d130af44e6",
+  "image": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "index": "f685de12bcea06f61f4ac4a25112f11057b59accd98239a25b07878400e6758c",
+  "path_origins": {
+    "0x695194": {
+      "handler_roles": [
+        "scope"
+      ]
+    },
+    "0x894000": {
+      "table_slot": [
+        [
+          "912",
+          "0x8a5888"
+        ]
+      ]
+    },
+    "0x89e200": {
+      "registration_push_then_call": [
+        [
+          "0x89199a",
+          "0x89199f"
+        ]
+      ]
+    }
+  },
+  "paths_sha256": "44e048785b8014e82cb423f29a9597f71108a4ecaf23dc945fb9ecda79c27830",
+  "peer": {
+    "by_kind": {
+      "ledger.resume": 64,
+      "ledger.target": 42,
+      "pe.le32-file-offset": 1,
+      "program.resume": 26,
+      "raw.e8-resume": 63,
+      "raw.embedded-resume": 2,
+      "raw.embedded-target": 12,
+      "raw.listed-target": 42,
+      "typed.BRANCH": 2,
+      "typed.CBRANCH": 40,
+      "typed.operand": 27,
+      "typed.own-store": 37
+    },
+    "common_arrival_holds": 36,
+    "compared": 358,
+    "contacts_sha256": "c3e2bba156aabc96798bcdab4f2f0ed25e2a26a5d7795464c82888f1d168db5c",
+    "other_arrival_holds": [],
+    "scope": "exact shared contact/strict-verdict multiset and aggregate veto; neither clear status nor a grant",
+    "summary_sha256": "75504656395c1332563dab5e8e631d23f724efc23457013f4496201ffbf9f218",
+    "veto_union": 37,
+    "windows": 37
+  },
+  "policy": "9b0cd8fb2deb2e2ca2c9b75de64826c1306bded8fe12b07887fd9a8df99711dc",
+  "roles": {
+    "app-seal-source": {
+      "addresses": 182,
+      "owners": 3,
+      "same_owner": 0,
+      "to_all-resumes": [
+        1003,
+        0
+      ],
+      "to_w25": [
+        1003,
+        0
+      ]
+    },
+    "bind": {
+      "addresses": 3,
+      "owners": 3,
+      "same_owner": 0,
+      "to_all-resumes": [
+        968,
+        0
+      ],
+      "to_w25": [
+        968,
+        0
+      ]
+    },
+    "c-callback": {
+      "addresses": 2,
+      "from_all-resumes": [
+        119,
+        0
+      ],
+      "from_w25": [
+        119,
+        0
+      ],
+      "interior_only_all-resumes": 0,
+      "interior_only_w25": 0,
+      "owners": 2,
+      "same_owner": 0,
+      "to_all-resumes": [
+        2,
+        0
+      ],
+      "to_w25": [
+        2,
+        0
+      ]
+    },
+    "c-init-helper": {
+      "addresses": 1,
+      "from_all-resumes": [
+        1,
+        0
+      ],
+      "from_w25": [
+        1,
+        0
+      ],
+      "interior_only_all-resumes": 0,
+      "interior_only_w25": 0,
+      "owners": 1,
+      "same_owner": 0
+    },
+    "ctor-pair": {
+      "addresses": 140,
+      "owners": 1,
+      "same_owner": 0,
+      "to_all-resumes": [
+        3644,
+        0
+      ],
+      "to_w25": [
+        3644,
+        0
+      ]
+    },
+    "ctor-pair-source": {
+      "addresses": 292,
+      "from_all-resumes": [
+        27508,
+        0
+      ],
+      "from_w25": [
+        27508,
+        0
+      ],
+      "interior_only_all-resumes": 0,
+      "interior_only_w25": 0,
+      "owners": 292,
+      "same_owner": 0,
+      "to_all-resumes": [
+        438,
+        0
+      ],
+      "to_w25": [
+        438,
+        0
+      ]
+    },
+    "data": {
+      "addresses": 1,
+      "owners": 1,
+      "same_owner": 0,
+      "to_all-resumes": [
+        67,
+        0
+      ],
+      "to_w25": [
+        67,
+        0
+      ]
+    },
+    "denied-target": {
+      "addresses": 26,
+      "from_all-resumes": [
+        17903,
+        0
+      ],
+      "from_w25": [
+        17903,
+        0
+      ],
+      "interior_only_all-resumes": 0,
+      "interior_only_w25": 0,
+      "owners": 26,
+      "same_owner": 0
+    },
+    "entry": {
+      "addresses": 1,
+      "from_all-resumes": [
+        608,
+        0
+      ],
+      "from_w25": [
+        608,
+        0
+      ],
+      "interior_only_all-resumes": 0,
+      "interior_only_w25": 0,
+      "owners": 1,
+      "same_owner": 0
+    },
+    "exit-producer": {
+      "addresses": 1084,
+      "owners": 1049,
+      "same_owner": 0
+    },
+    "exit-root": {
+      "addresses": 1080,
+      "from_all-resumes": [
+        20965,
+        1
+      ],
+      "from_w25": [
+        20950,
+        1
+      ],
+      "interior_only_all-resumes": 0,
+      "interior_only_w25": 0,
+      "owners": 816,
+      "same_owner": 0,
+      "to_all-resumes": [
+        1080,
+        0
+      ],
+      "to_w25": [
+        1080,
+        0
+      ]
+    },
+    "frame-target": {
+      "addresses": 2,
+      "from_all-resumes": [
+        32,
+        0
+      ],
+      "from_w25": [
+        32,
+        0
+      ],
+      "interior_only_all-resumes": 0,
+      "interior_only_w25": 0,
+      "owners": 2,
+      "same_owner": 0
+    },
+    "frozen-guard-literal": {
+      "addresses": 381,
+      "owners": 322,
+      "same_owner": 0,
+      "to_all-resumes": [
+        140698,
+        2
+      ],
+      "to_w25": [
+        140693,
+        2
+      ]
+    },
+    "guard-service": {
+      "addresses": 10,
+      "owners": 5,
+      "same_owner": 0,
+      "to_all-resumes": [
+        134422,
+        2
+      ],
+      "to_w25": [
+        134417,
+        2
+      ]
+    },
+    "handler": {
+      "addresses": 23116,
+      "from_all-resumes": [
+        112409,
+        0
+      ],
+      "from_w25": [
+        112409,
+        0
+      ],
+      "interior_only_all-resumes": 0,
+      "interior_only_w25": 0,
+      "owners": 16234,
+      "same_owner": 0,
+      "to_all-resumes": [
+        25637,
+        1
+      ],
+      "to_w25": [
+        25634,
+        1
+      ]
+    },
+    "initializer": {
+      "addresses": 1,
+      "owners": 1,
+      "same_owner": 0,
+      "to_all-resumes": [
+        41,
+        0
+      ],
+      "to_w25": [
+        41,
+        0
+      ]
+    },
+    "initializer-root": {
+      "addresses": 1301,
+      "from_all-resumes": [
+        59916,
+        1
+      ],
+      "from_w25": [
+        59915,
+        1
+      ],
+      "interior_only_all-resumes": 0,
+      "interior_only_w25": 0,
+      "owners": 1301,
+      "same_owner": 0,
+      "to_all-resumes": [
+        1301,
+        0
+      ],
+      "to_w25": [
+        1301,
+        0
+      ]
+    },
+    "installer": {
+      "addresses": 6870,
+      "owners": 6866,
+      "same_owner": 34
+    },
+    "invoke": {
+      "addresses": 5,
+      "owners": 3,
+      "same_owner": 0,
+      "to_all-resumes": [
+        1001,
+        0
+      ],
+      "to_w25": [
+        1001,
+        0
+      ]
+    },
+    "legacy-allocation": {
+      "addresses": 114,
+      "owners": 4,
+      "same_owner": 0,
+      "to_all-resumes": [
+        7871,
+        0
+      ],
+      "to_w25": [
+        7871,
+        0
+      ]
+    },
+    "named-boundary": {
+      "addresses": 24,
+      "owners": 15,
+      "same_owner": 0,
+      "to_all-resumes": [
+        43416,
+        2
+      ],
+      "to_w25": [
+        43411,
+        2
+      ]
+    },
+    "native-review": {
+      "addresses": 9,
+      "from_all-resumes": [
+        5873,
+        0
+      ],
+      "from_w25": [
+        5873,
+        0
+      ],
+      "interior_only_all-resumes": 0,
+      "interior_only_w25": 0,
+      "owners": 9,
+      "same_owner": 0
+    },
+    "orphan-target": {
+      "addresses": 3228,
+      "owners": 739,
+      "same_owner": 1
+    },
+    "path": {
+      "addresses": 3872,
+      "owners": 6,
+      "same_owner": 0,
+      "to_all-resumes": [
+        11257,
+        0
+      ],
+      "to_w25": [
+        11257,
+        0
+      ]
+    },
+    "period-tick-window": {
+      "addresses": 1104,
+      "owners": 8,
+      "same_owner": 0,
+      "to_all-resumes": [
+        7729,
+        0
+      ],
+      "to_w25": [
+        7729,
+        0
+      ]
+    },
+    "policy": {
+      "addresses": 39,
+      "owners": 25,
+      "same_owner": 0,
+      "to_all-resumes": [
+        5122,
+        0
+      ],
+      "to_w25": [
+        5122,
+        0
+      ]
+    },
+    "policy-evidence": {
+      "addresses": 120,
+      "owners": 56,
+      "same_owner": 0,
+      "to_all-resumes": [
+        5227,
+        0
+      ],
+      "to_w25": [
+        5227,
+        0
+      ]
+    },
+    "prior-allocation": {
+      "addresses": 15093,
+      "owners": 750,
+      "same_owner": 2,
+      "to_all-resumes": [
+        113924,
+        1
+      ],
+      "to_w25": [
+        113922,
+        1
+      ]
+    },
+    "prior-release": {
+      "addresses": 198,
+      "owners": 3,
+      "same_owner": 0,
+      "to_all-resumes": [
+        1297,
+        0
+      ],
+      "to_w25": [
+        1297,
+        0
+      ]
+    },
+    "prior-release-gate": {
+      "addresses": 36,
+      "owners": 1,
+      "same_owner": 0,
+      "to_all-resumes": [
+        120,
+        0
+      ],
+      "to_w25": [
+        120,
+        0
+      ]
+    },
+    "prior-veto": {
+      "addresses": 571,
+      "owners": 31,
+      "same_owner": 0,
+      "to_all-resumes": [
+        25591,
+        0
+      ],
+      "to_w25": [
+        25591,
+        0
+      ]
+    },
+    "registration": {
+      "addresses": 1084,
+      "owners": 1049,
+      "same_owner": 0,
+      "to_all-resumes": [
+        66019,
+        0
+      ],
+      "to_w25": [
+        66019,
+        0
+      ]
+    },
+    "registration-helper": {
+      "addresses": 2,
+      "from_all-resumes": [
+        34,
+        0
+      ],
+      "from_w25": [
+        34,
+        0
+      ],
+      "interior_only_all-resumes": 0,
+      "interior_only_w25": 0,
+      "owners": 2,
+      "same_owner": 0,
+      "to_all-resumes": [
+        66022,
+        0
+      ],
+      "to_w25": [
+        66022,
+        0
+      ]
+    },
+    "scale": {
+      "addresses": 105,
+      "owners": 2,
+      "same_owner": 0,
+      "to_all-resumes": [
+        128747,
+        2
+      ],
+      "to_w25": [
+        128742,
+        2
+      ]
+    },
+    "script-accepted": {
+      "addresses": 37,
+      "from_all-resumes": [
+        300,
+        0
+      ],
+      "from_w25": [
+        300,
+        0
+      ],
+      "interior_only_all-resumes": 0,
+      "interior_only_w25": 0,
+      "owners": 37,
+      "same_owner": 0
+    },
+    "script-closure": {
+      "addresses": 42,
+      "owners": 42,
+      "same_owner": 0,
+      "to_all-resumes": [
+        2710,
+        0
+      ],
+      "to_w25": [
+        2710,
+        0
+      ]
+    },
+    "script-documented": {
+      "addresses": 805,
+      "from_all-resumes": [
+        21102,
+        0
+      ],
+      "from_w25": [
+        21102,
+        0
+      ],
+      "interior_only_all-resumes": 0,
+      "interior_only_w25": 0,
+      "owners": 134,
+      "same_owner": 0,
+      "to_all-resumes": [
+        913,
+        0
+      ],
+      "to_w25": [
+        913,
+        0
+      ]
+    },
+    "script-source": {
+      "addresses": 1108,
+      "from_all-resumes": [
+        4893,
+        0
+      ],
+      "from_w25": [
+        4893,
+        0
+      ],
+      "interior_only_all-resumes": 0,
+      "interior_only_w25": 0,
+      "owners": 68,
+      "same_owner": 0,
+      "to_all-resumes": [
+        5074,
+        0
+      ],
+      "to_w25": [
+        5074,
+        0
+      ]
+    },
+    "seal-body": {
+      "addresses": 805,
+      "owners": 1,
+      "same_owner": 0,
+      "to_all-resumes": [
+        1459,
+        0
+      ],
+      "to_w25": [
+        1459,
+        0
+      ]
+    },
+    "service": {
+      "addresses": 1902,
+      "owners": 1390,
+      "same_owner": 2
+    },
+    "typed-frame": {
+      "addresses": 16,
+      "owners": 8,
+      "same_owner": 0,
+      "to_all-resumes": [
+        68448,
+        1
+      ],
+      "to_w25": [
+        68445,
+        1
+      ]
+    },
+    "typed-frame-return": {
+      "addresses": 2,
+      "owners": 2,
+      "same_owner": 0,
+      "to_all-resumes": [
+        68480,
+        1
+      ],
+      "to_w25": [
+        68477,
+        1
+      ]
+    },
+    "vector": {
+      "addresses": 333,
+      "owners": 4,
+      "same_owner": 0,
+      "to_all-resumes": [
+        51206,
+        2
+      ],
+      "to_w25": [
+        51201,
+        2
+      ]
+    },
+    "window-callback": {
+      "addresses": 1,
+      "from_all-resumes": [
+        724,
+        0
+      ],
+      "from_w25": [
+        724,
+        0
+      ],
+      "interior_only_all-resumes": 0,
+      "interior_only_w25": 0,
+      "owners": 1,
+      "same_owner": 0,
+      "to_all-resumes": [
+        1,
+        0
+      ],
+      "to_w25": [
+        1,
+        0
+      ]
+    }
+  },
+  "sites": "ce00c25a3f64b917cbce040a4770b99fe5ebd826b4d27338aeb01958a92442c5",
+  "w18": "94b761f5ec86df41a4bf26b8ca7be780141e554d0b74f607420091f54eceab25",
+  "w18_release_proof": "9223a5dfc7de9b38930d6f5bd6feb542b0a50383d640f566c3036b8e44f0b9ef",
+  "w25": "c55a97a12591c753a7f10f009bb14d0368f3d22ef15300eaa53189521048a2f2",
+  "w25_exclusions": "e2428326068808677e22e89569b4d76d4142ed02a02e330cf68d8df8186d5115",
+  "windows": 37,
+  "windows_sha256": "9822757b0296071d543fc31f16f82aa96a592e029a58e88405c7c0f8f43fe7dd"
+}

@@ -1,0 +1,2540 @@
+{
+  "entry_va": "0x694faa",
+  "native_review": [
+    {
+      "name": "crt",
+      "entry": "0x694ce9",
+      "review_only": true,
+      "states": 30,
+      "truncated": false,
+      "first_stops": [
+        {
+          "rank": 1,
+          "va": "0x694d01",
+          "size": "6",
+          "ops": "4",
+          "owner": "0x694ce9",
+          "mnemonic": "CALL",
+          "kind": "stop",
+          "target": "",
+          "reason": "import:KERNEL32.dll!GetStartupInfoA",
+          "cause": "emitted-stop",
+          "steps": 29,
+          "destination": null,
+          "checkpoint": null,
+          "pending_resumes": []
+        }
+      ],
+      "stop_count": 1
+    },
+    {
+      "name": "winmain",
+      "entry": "0x4014b0",
+      "review_only": true,
+      "states": 37,
+      "truncated": false,
+      "first_stops": [
+        {
+          "rank": 1,
+          "va": "0x4010c3",
+          "size": "6",
+          "ops": "4",
+          "owner": "0x401080",
+          "mnemonic": "CALL",
+          "kind": "stop",
+          "target": "",
+          "reason": "import:MSVCR80.dll!strtok",
+          "cause": "emitted-stop",
+          "steps": 36,
+          "destination": null,
+          "checkpoint": null,
+          "pending_resumes": [
+            "0x4014e7"
+          ]
+        }
+      ],
+      "stop_count": 1
+    },
+    {
+      "name": "config",
+      "entry": "0x42b310",
+      "review_only": true,
+      "states": 17,
+      "truncated": false,
+      "first_stops": [
+        {
+          "rank": 1,
+          "va": "0x42b33d",
+          "size": "2",
+          "ops": "10",
+          "owner": "0x42b310",
+          "mnemonic": "FLDZ",
+          "kind": "stop",
+          "target": "",
+          "reason": "instruction:FLDZ",
+          "cause": "emitted-stop",
+          "steps": 16,
+          "destination": null,
+          "checkpoint": null,
+          "pending_resumes": []
+        }
+      ],
+      "stop_count": 1
+    },
+    {
+      "name": "app",
+      "entry": "0x42f170",
+      "review_only": true,
+      "states": 105,
+      "truncated": false,
+      "first_stops": [
+        {
+          "rank": 1,
+          "va": "0x623e4f",
+          "size": "2",
+          "ops": "4",
+          "owner": "0x623e00",
+          "mnemonic": "CALL",
+          "kind": "stop",
+          "target": "",
+          "reason": "not-near-direct-call",
+          "cause": "emitted-stop",
+          "steps": 58,
+          "destination": null,
+          "checkpoint": null,
+          "pending_resumes": [
+            "0x42f1a8"
+          ]
+        },
+        {
+          "rank": 2,
+          "va": "0x62317e",
+          "size": "5",
+          "ops": "3",
+          "owner": "0x623130",
+          "mnemonic": "CALL",
+          "kind": "stop",
+          "target": "0x694fd8",
+          "reason": "call-thunk",
+          "cause": "emitted-stop",
+          "steps": 70,
+          "destination": null,
+          "checkpoint": null,
+          "pending_resumes": [
+            "0x42f1a2",
+            "0x6233f5",
+            "0x623376"
+          ]
+        }
+      ],
+      "stop_count": 2
+    },
+    {
+      "name": "devices",
+      "entry": "0x426650",
+      "review_only": true,
+      "states": 110,
+      "truncated": false,
+      "first_stops": [
+        {
+          "rank": 1,
+          "va": "0x45de5f",
+          "size": "6",
+          "ops": "4",
+          "owner": "0x45de30",
+          "mnemonic": "CALL",
+          "kind": "stop",
+          "target": "",
+          "reason": "import:KERNEL32.dll!GetTickCount",
+          "cause": "emitted-stop",
+          "steps": 35,
+          "destination": null,
+          "checkpoint": null,
+          "pending_resumes": [
+            "0x4266bf",
+            "0x45e022"
+          ]
+        },
+        {
+          "rank": 2,
+          "va": "0x45de41",
+          "size": "6",
+          "ops": "4",
+          "owner": "0x45de30",
+          "mnemonic": "CALL",
+          "kind": "stop",
+          "target": "",
+          "reason": "offline:device.optional_module",
+          "cause": "policy-gated",
+          "steps": 36,
+          "destination": null,
+          "checkpoint": "device.optional_module",
+          "pending_resumes": [
+            "0x4266bf",
+            "0x45e022"
+          ]
+        },
+        {
+          "rank": 3,
+          "va": "0x401ad0",
+          "size": "5",
+          "ops": "19",
+          "owner": "0x401ad0",
+          "mnemonic": "ADD.LOCK",
+          "kind": "stop",
+          "target": "",
+          "reason": "instruction:ADD.LOCK",
+          "cause": "emitted-stop",
+          "steps": 53,
+          "destination": null,
+          "checkpoint": null,
+          "pending_resumes": [
+            "0x4266df",
+            "0x424feb"
+          ]
+        },
+        {
+          "rank": 4,
+          "va": "0x4266f7",
+          "size": "6",
+          "ops": "4",
+          "owner": "0x426650",
+          "mnemonic": "CALL",
+          "kind": "stop",
+          "target": "",
+          "reason": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+          "cause": "emitted-stop",
+          "steps": 60,
+          "destination": null,
+          "checkpoint": null,
+          "pending_resumes": []
+        },
+        {
+          "rank": 5,
+          "va": "0x694c05",
+          "size": "2",
+          "ops": "4",
+          "owner": "0x694bed",
+          "mnemonic": "CALL",
+          "kind": "stop",
+          "target": "",
+          "reason": "not-near-direct-call",
+          "cause": "emitted-stop",
+          "steps": 72,
+          "destination": null,
+          "checkpoint": null,
+          "pending_resumes": [
+            "0x4266d8",
+            "0x46e387",
+            "0x694c95"
+          ]
+        }
+      ],
+      "stop_count": 5
+    },
+    {
+      "name": "scripts",
+      "entry": "0x42f830",
+      "review_only": true,
+      "states": 66,
+      "truncated": false,
+      "first_stops": [
+        {
+          "rank": 1,
+          "va": "0x45de5f",
+          "size": "6",
+          "ops": "4",
+          "owner": "0x45de30",
+          "mnemonic": "CALL",
+          "kind": "stop",
+          "target": "",
+          "reason": "import:KERNEL32.dll!GetTickCount",
+          "cause": "emitted-stop",
+          "steps": 32,
+          "destination": null,
+          "checkpoint": null,
+          "pending_resumes": [
+            "0x42f897",
+            "0x45e022"
+          ]
+        },
+        {
+          "rank": 2,
+          "va": "0x45de41",
+          "size": "6",
+          "ops": "4",
+          "owner": "0x45de30",
+          "mnemonic": "CALL",
+          "kind": "stop",
+          "target": "",
+          "reason": "offline:device.optional_module",
+          "cause": "policy-gated",
+          "steps": 33,
+          "destination": null,
+          "checkpoint": "device.optional_module",
+          "pending_resumes": [
+            "0x42f897",
+            "0x45e022"
+          ]
+        },
+        {
+          "rank": 3,
+          "va": "0x44cbd4",
+          "size": "6",
+          "ops": "4",
+          "owner": "0x44cb90",
+          "mnemonic": "CALL",
+          "kind": "stop",
+          "target": "",
+          "reason": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+          "cause": "emitted-stop",
+          "steps": 51,
+          "destination": null,
+          "checkpoint": null,
+          "pending_resumes": [
+            "0x42f8ab"
+          ]
+        }
+      ],
+      "stop_count": 3
+    },
+    {
+      "name": "entities",
+      "entry": "0x47eb70",
+      "review_only": true,
+      "states": 21,
+      "truncated": false,
+      "first_stops": [
+        {
+          "rank": 1,
+          "va": "0x47ebb9",
+          "size": "6",
+          "ops": "4",
+          "owner": "0x47eb70",
+          "mnemonic": "CALL",
+          "kind": "stop",
+          "target": "",
+          "reason": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+          "cause": "emitted-stop",
+          "steps": 20,
+          "destination": null,
+          "checkpoint": null,
+          "pending_resumes": []
+        }
+      ],
+      "stop_count": 1
+    },
+    {
+      "name": "personality",
+      "entry": "0x42c040",
+      "review_only": true,
+      "states": 82,
+      "truncated": false,
+      "first_stops": [
+        {
+          "rank": 1,
+          "va": "0x401ad0",
+          "size": "5",
+          "ops": "19",
+          "owner": "0x401ad0",
+          "mnemonic": "ADD.LOCK",
+          "kind": "stop",
+          "target": "",
+          "reason": "instruction:ADD.LOCK",
+          "cause": "emitted-stop",
+          "steps": 39,
+          "destination": null,
+          "checkpoint": null,
+          "pending_resumes": [
+            "0x42c094",
+            "0x424feb"
+          ]
+        },
+        {
+          "rank": 2,
+          "va": "0x42c0a9",
+          "size": "6",
+          "ops": "4",
+          "owner": "0x42c040",
+          "mnemonic": "CALL",
+          "kind": "stop",
+          "target": "",
+          "reason": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+          "cause": "emitted-stop",
+          "steps": 46,
+          "destination": null,
+          "checkpoint": null,
+          "pending_resumes": []
+        },
+        {
+          "rank": 3,
+          "va": "0x694c05",
+          "size": "2",
+          "ops": "4",
+          "owner": "0x694bed",
+          "mnemonic": "CALL",
+          "kind": "stop",
+          "target": "",
+          "reason": "not-near-direct-call",
+          "cause": "emitted-stop",
+          "steps": 58,
+          "destination": null,
+          "checkpoint": null,
+          "pending_resumes": [
+            "0x42c08d",
+            "0x46e387",
+            "0x694c95"
+          ]
+        }
+      ],
+      "stop_count": 3
+    },
+    {
+      "name": "main_loop",
+      "entry": "0x42acf0",
+      "review_only": true,
+      "states": 153,
+      "truncated": false,
+      "first_stops": [
+        {
+          "rank": 1,
+          "va": "0x41f14f",
+          "size": "5",
+          "ops": "3",
+          "owner": "0x41f120",
+          "mnemonic": "CALL",
+          "kind": "stop",
+          "target": "0x694fd8",
+          "reason": "call-thunk",
+          "cause": "emitted-stop",
+          "steps": 30,
+          "destination": null,
+          "checkpoint": null,
+          "pending_resumes": [
+            "0x42ad1e"
+          ]
+        },
+        {
+          "rank": 2,
+          "va": "0x62126a",
+          "size": "6",
+          "ops": "11",
+          "owner": "0x621250",
+          "mnemonic": "FLD",
+          "kind": "stop",
+          "target": "",
+          "reason": "instruction:FLD",
+          "cause": "emitted-stop",
+          "steps": 48,
+          "destination": null,
+          "checkpoint": null,
+          "pending_resumes": [
+            "0x42ad25"
+          ]
+        },
+        {
+          "rank": 3,
+          "va": "0x42ad2e",
+          "size": "6",
+          "ops": "4",
+          "owner": "0x42acf0",
+          "mnemonic": "CALL",
+          "kind": "stop",
+          "target": "",
+          "reason": "import:MSVCP80.dll!??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z",
+          "cause": "emitted-stop",
+          "steps": 60,
+          "destination": null,
+          "checkpoint": null,
+          "pending_resumes": []
+        },
+        {
+          "rank": 4,
+          "va": "0x620fef",
+          "size": "2",
+          "ops": "4",
+          "owner": "0x620fc0",
+          "mnemonic": "CALL",
+          "kind": "stop",
+          "target": "",
+          "reason": "not-near-direct-call",
+          "cause": "emitted-stop",
+          "steps": 70,
+          "destination": null,
+          "checkpoint": null,
+          "pending_resumes": [
+            "0x42ad25",
+            "0x621313"
+          ]
+        },
+        {
+          "rank": 5,
+          "va": "0x621099",
+          "size": "3",
+          "ops": "23",
+          "owner": "0x620fc0",
+          "mnemonic": "ADC",
+          "kind": "stop",
+          "target": "",
+          "reason": "instruction:ADC",
+          "cause": "emitted-stop",
+          "steps": 83,
+          "destination": null,
+          "checkpoint": null,
+          "pending_resumes": [
+            "0x42ad25",
+            "0x621313"
+          ]
+        },
+        {
+          "rank": 6,
+          "va": "0x6210f4",
+          "size": "4",
+          "ops": "13",
+          "owner": "0x620fc0",
+          "mnemonic": "FILD",
+          "kind": "stop",
+          "target": "",
+          "reason": "instruction:FILD",
+          "cause": "emitted-stop",
+          "steps": 85,
+          "destination": null,
+          "checkpoint": null,
+          "pending_resumes": [
+            "0x42ad25",
+            "0x621313"
+          ]
+        }
+      ],
+      "stop_count": 6
+    }
+  ],
+  "scope": "Static direct-flow candidates only. Review seeds are independent; no runtime reachability or grants.",
+  "frontier": {
+    "states": 57,
+    "max_states": 50000,
+    "max_depth": 32,
+    "truncated": false,
+    "cut_edges": {},
+    "first_stops": [
+      {
+        "rank": 1,
+        "va": "0x69579b",
+        "size": "6",
+        "ops": "4",
+        "owner": "0x695766",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "",
+        "reason": "import:KERNEL32.dll!GetSystemTimeAsFileTime",
+        "cause": "emitted-stop",
+        "steps": 16,
+        "destination": null,
+        "checkpoint": null,
+        "pending_resumes": [
+          "0x694faf"
+        ]
+      },
+      {
+        "rank": 2,
+        "va": "0x694d01",
+        "size": "6",
+        "ops": "4",
+        "owner": "0x694ce9",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "",
+        "reason": "import:KERNEL32.dll!GetStartupInfoA",
+        "cause": "emitted-stop",
+        "steps": 52,
+        "destination": null,
+        "checkpoint": null,
+        "pending_resumes": []
+      }
+    ]
+  },
+  "checkpoint_review": [
+    {
+      "rank": 1,
+      "id": "crt.entry",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "694faa",
+      "if_presented": "reached",
+      "additional_evidence_vas": "-",
+      "path_condition_and_scope": "Preferred entry from PE header and W1; examining the entry instruction does not execute TLS, CRT, imports or initializers.",
+      "site": {
+        "va": "0x694faa",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x694faa",
+        "mnemonic": "CALL",
+        "kind": "call",
+        "target": "0x695766",
+        "reason": ""
+      },
+      "mapping": "listed",
+      "entry_walk_steps": 0
+    },
+    {
+      "rank": 2,
+      "id": "crt.constructor_dispatch",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "694da1",
+      "if_presented": "unsupported",
+      "additional_evidence_vas": "694d97 694d9c",
+      "path_condition_and_scope": "CRT-state dependent initializer walk. A valid table span is not a model of constructor effects; do not dispatch callbacks.",
+      "site": {
+        "va": "0x694da1",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x694ce9",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x69572e",
+        "reason": "offline:crt.constructor_dispatch"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 3,
+      "id": "app.init",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "401611",
+      "if_presented": "reached",
+      "additional_evidence_vas": "401585 401600",
+      "path_condition_and_scope": "WinMain call-site marker after window and App construction on this path; does not enter the callee or imply successful initialization.",
+      "site": {
+        "va": "0x401611",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x4014b0",
+        "mnemonic": "CALL",
+        "kind": "call",
+        "target": "0x42f170",
+        "reason": ""
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 4,
+      "id": "app.root_init",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "42f2ce",
+      "if_presented": "unsupported",
+      "additional_evidence_vas": "42f2c3",
+      "path_condition_and_scope": "Root virtual task dispatch. Registration/order evidence does not prove every task runs or earlier tasks succeeded.",
+      "site": {
+        "va": "0x42f2ce",
+        "size": "2",
+        "ops": "4",
+        "owner": "0x42f170",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "",
+        "reason": "offline:app.root_init"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 5,
+      "id": "device.init",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "426650",
+      "if_presented": "reached",
+      "additional_evidence_vas": "426754 42675b",
+      "path_condition_and_scope": "Device task entry is present; the input-device failure branch is before the Winsock wrapper. No device initialized by this gate.",
+      "site": {
+        "va": "0x426650",
+        "size": "1",
+        "ops": "3",
+        "owner": "0x426650",
+        "mnemonic": "PUSH",
+        "kind": "native",
+        "target": "",
+        "reason": ""
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 6,
+      "id": "device.optional_module",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "45de41",
+      "if_presented": "gated",
+      "additional_evidence_vas": "4266ac 4266ba 45de53",
+      "path_condition_and_scope": "Conditional statistics getter on device setup and module-cache miss; can load PSAPI and resolve GetProcessMemoryInfo before Winsock. Not an inevitable first module load.",
+      "site": {
+        "va": "0x45de41",
+        "size": "6",
+        "ops": "4",
+        "owner": "0x45de30",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "",
+        "reason": "offline:device.optional_module"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 7,
+      "id": "device.direct_input",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "426754",
+      "if_presented": "gated",
+      "additional_evidence_vas": "650aca 696ca0",
+      "path_condition_and_scope": "Block native input device setup. Later Winsock and logger sites remain independently reviewable, not subsequent observations.",
+      "site": {
+        "va": "0x426754",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x426650",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x650ab0",
+        "reason": "offline:device.direct_input"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 8,
+      "id": "winsock.start",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "42679c",
+      "if_presented": "gated",
+      "additional_evidence_vas": "7bfbcd 82adbc",
+      "path_condition_and_scope": "On the device path after input setup; the wrapper guards initialization. Block before entering wrapper; host ordinal #115 is not a successful WSAStartup.",
+      "site": {
+        "va": "0x42679c",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x426650",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x7bfba0",
+        "reason": "offline:winsock.start"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 9,
+      "id": "winsock.api_start",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "7bfbcd",
+      "if_presented": "gated",
+      "additional_evidence_vas": "7bfbb4 7bfbbb 7bfbc1 7bfbc6 82adbc",
+      "path_condition_and_scope": "Wrapper checks flag, stores one before calling WSAStartup(2.2); set flag is not evidence that the call succeeded.",
+      "site": {
+        "va": "0x7bfbcd",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x7bfba0",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x82adbc",
+        "reason": "offline:winsock.api_start"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 10,
+      "id": "updater.construct",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "4267a1",
+      "if_presented": "reached",
+      "additional_evidence_vas": "4771a8 4771f3 477232 47723f 47724a",
+      "path_condition_and_scope": "First-use singleton call-site marker, not a resource scan. Absent updaterEnabled in pinned shipped config selects false default.",
+      "site": {
+        "va": "0x4267a1",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x426650",
+        "mnemonic": "CALL",
+        "kind": "call",
+        "target": "0x4772c0",
+        "reason": ""
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 11,
+      "id": "updater.device_root",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "46ef30",
+      "if_presented": "gated",
+      "additional_evidence_vas": "4267a8 46ef34",
+      "path_condition_and_scope": "Default false bypasses the dyn/ search-root path. Never project a changed or unknown setting into permission to modify resource roots.",
+      "site": {
+        "va": "0x46ef30",
+        "size": "4",
+        "ops": "12",
+        "owner": "0x46ef00",
+        "mnemonic": "CMP",
+        "kind": "stop",
+        "target": "",
+        "reason": "offline:updater.device_root"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 12,
+      "id": "connection.first_use",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "4267b3",
+      "if_presented": "gated",
+      "additional_evidence_vas": "43efd5 43efdb 43eff0",
+      "path_condition_and_scope": "ConnectionControl on first construction can open endpoints before script chooses offline. Block the boundary, not just login.",
+      "site": {
+        "va": "0x4267b3",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x426650",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x43efb0",
+        "reason": "offline:connection.first_use"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 13,
+      "id": "network.mercury_socket",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "43ee2e",
+      "if_presented": "gated",
+      "additional_evidence_vas": "457b74 7bdd7b 7bb28f 7bb3ac",
+      "path_condition_and_scope": "Mercury constructor and normal socket/bind path; allocation, mode and socket return determine which lower sites are taken.",
+      "site": {
+        "va": "0x43ee2e",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x43ede0",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x457a80",
+        "reason": "offline:network.mercury_socket"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 14,
+      "id": "network.own_host_lookup",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "7b36d1",
+      "if_presented": "gated",
+      "additional_evidence_vas": "7bb45d 7bb47e 7b36db",
+      "path_condition_and_scope": "Normal bound-address/interface branch calls own-host name and resolver. Resolver traffic is not implied by a call site.",
+      "site": {
+        "va": "0x7b36d1",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x7b3690",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x6958dc",
+        "reason": "offline:network.own_host_lookup"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 15,
+      "id": "logger.socket",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "43ee9a",
+      "if_presented": "gated",
+      "additional_evidence_vas": "43dfbe 6958ee",
+      "path_condition_and_scope": "Distinct UDP logger endpoint. Normal socket branch leads to WS2_32 #23.",
+      "site": {
+        "va": "0x43ee9a",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x43ede0",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x43dfb0",
+        "reason": "offline:logger.socket"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 16,
+      "id": "logger.bind",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "43eea3",
+      "if_presented": "gated",
+      "additional_evidence_vas": "43e02e 43e071 6958f4",
+      "path_condition_and_scope": "Bind via endpoint wrapper; alternate socket mode differs. Neither wildcard nor loopback is permitted.",
+      "site": {
+        "va": "0x43eea3",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x43ede0",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x43e020",
+        "reason": "offline:logger.bind"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 17,
+      "id": "logger.find",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "43ef3c",
+      "if_presented": "gated",
+      "additional_evidence_vas": "7c24f8 7c2182 7c2193 7c05b7 7c05ec 7c05f8",
+      "path_condition_and_scope": "First-use logger construction can issue message_logger with destination -1, without the ServerDiscovery searching setter.",
+      "site": {
+        "va": "0x43ef3c",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x43ede0",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x7c2410",
+        "reason": "offline:logger.find"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 18,
+      "id": "logger.broadcast",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "7cc05d",
+      "if_presented": "gated",
+      "additional_evidence_vas": "7cbfa5 7cbfbb 7cbfd3 7cc03b 7cc049 7cc052 7cbd68",
+      "path_condition_and_scope": "Selected transaction path: broadcast option, UDP port 20018, bounded retries; attempts and success must not be conflated.",
+      "site": {
+        "va": "0x7cc05d",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x7cbf60",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x7cbc90",
+        "reason": "offline:logger.broadcast"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 19,
+      "id": "logger.wait_reply",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "7cc0b9",
+      "if_presented": "gated",
+      "additional_evidence_vas": "7cc0de 48c903 695918",
+      "path_condition_and_scope": "Wait/select and possible receive after send. No reply, service or elapsed timeout established.",
+      "site": {
+        "va": "0x7cc0b9",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x7cbf60",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x82adb0",
+        "reason": "offline:logger.wait_reply"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 20,
+      "id": "logger.accept_destination",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "7c213c",
+      "if_presented": "gated",
+      "additional_evidence_vas": "7c088d",
+      "path_condition_and_scope": "Positive logger count from a reply may select a later log destination. Do not treat the first broadcast address as the only possible destination.",
+      "site": {
+        "va": "0x7c213c",
+        "size": "5",
+        "ops": "3",
+        "owner": "",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x7c1f30",
+        "reason": "offline:logger.accept_destination"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 21,
+      "id": "script.jobs_dispatch",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "65a7bf",
+      "if_presented": "unsupported",
+      "additional_evidence_vas": "42f8a6 44cc2c 65ab79",
+      "path_condition_and_scope": "Job vtable dispatch; a stored provider is not authorization to invoke a script or plugin.",
+      "site": {
+        "va": "0x65a7bf",
+        "size": "2",
+        "ops": "4",
+        "owner": "0x65a770",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "",
+        "reason": "offline:script.jobs_dispatch"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 22,
+      "id": "discovery.provider",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "891920",
+      "if_presented": "reached",
+      "additional_evidence_vas": "891934 48fb52 48f92e 48f981 48f99e",
+      "path_condition_and_scope": "Provider registration and possible constructor are separate. Constructor clears searching before task registration. No search implied.",
+      "site": {
+        "va": "0x891920",
+        "size": "5",
+        "ops": "3",
+        "owner": "",
+        "mnemonic": "PUSH",
+        "kind": "native",
+        "target": "",
+        "reason": ""
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 23,
+      "id": "updater.stocktake",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "47cd5f",
+      "if_presented": "gated",
+      "additional_evidence_vas": "42fc99 47cd66",
+      "path_condition_and_scope": "Disabled shipped config branches around scan; enabled or unknown state remains denied, no implicit file access.",
+      "site": {
+        "va": "0x47cd5f",
+        "size": "3",
+        "ops": "12",
+        "owner": "0x47cd20",
+        "mnemonic": "CMP",
+        "kind": "stop",
+        "target": "",
+        "reason": "offline:updater.stocktake"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 24,
+      "id": "plugins.sound_init",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "4273ea",
+      "if_presented": "gated",
+      "additional_evidence_vas": "813d16 817958",
+      "path_condition_and_scope": "Device init may enter supplied audio middleware. Deny before factory, not after examining plugin exports.",
+      "site": {
+        "va": "0x4273ea",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x426650",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x813bc0",
+        "reason": "offline:plugins.sound_init"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 25,
+      "id": "plugins.event_dispatch",
+      "phase": "startup",
+      "image": "sho",
+      "primary_va": "813d2b",
+      "if_presented": "unsupported",
+      "additional_evidence_vas": "813d16",
+      "path_condition_and_scope": "Create success and returned event interface required for virtual init. No interface object or fabricated failure/success.",
+      "site": {
+        "va": "0x813d2b",
+        "size": "2",
+        "ops": "4",
+        "owner": "0x813bc0",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "",
+        "reason": "offline:plugins.event_dispatch"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 26,
+      "id": "plugins.default_path",
+      "phase": "startup",
+      "image": "event",
+      "primary_va": "100132e4",
+      "if_presented": "reached",
+      "additional_evidence_vas": "10002d87 100132e9",
+      "path_condition_and_scope": "Factory's default plugin-path literal is the working directory. No path resolution, directory or loaded module evidenced.",
+      "mapping": "other-image"
+    },
+    {
+      "rank": 27,
+      "id": "plugins.scan_dispatch",
+      "phase": "startup",
+      "image": "event",
+      "primary_va": "10015e93",
+      "if_presented": "unsupported",
+      "additional_evidence_vas": "10015eb0",
+      "path_condition_and_scope": "On success, init calls the plugin scan vtable slot before core initialization. Effective implementation/CWD are not runtime observations.",
+      "mapping": "other-image"
+    },
+    {
+      "rank": 28,
+      "id": "plugins.enumerate",
+      "phase": "startup",
+      "image": "event",
+      "primary_va": "1001628e",
+      "if_presented": "gated",
+      "additional_evidence_vas": "10016279 100162bf 100162ff",
+      "path_condition_and_scope": "Non-null plugin path: _findfirst wildcard enumeration, filter for DLL names. Block before opening the directory.",
+      "mapping": "other-image"
+    },
+    {
+      "rank": 29,
+      "id": "plugins.load",
+      "phase": "startup",
+      "image": "event",
+      "primary_va": "10016320",
+      "if_presented": "gated",
+      "additional_evidence_vas": "1001a2c0",
+      "path_condition_and_scope": "Enumerated suffix match can call core loadPlugin through the imported thunk. Not proof any DLL is a plugin.",
+      "mapping": "other-image"
+    },
+    {
+      "rank": 30,
+      "id": "plugins.os_loader",
+      "phase": "startup",
+      "image": "core",
+      "primary_va": "10002efe",
+      "if_presented": "gated",
+      "additional_evidence_vas": "1001d477 100708f9 100653bb 100653cd 10065404",
+      "path_condition_and_scope": "Core wrapper can LoadLibraryA before plugin exports are queried. Per-image encoded slot, not a raw LE IAT VA; no dynamic load.",
+      "mapping": "other-image"
+    },
+    {
+      "rank": 31,
+      "id": "shared.sendto",
+      "phase": "transport",
+      "image": "sho",
+      "primary_va": "7b39b8",
+      "if_presented": "gated",
+      "additional_evidence_vas": "7b3906 7b390b 82ad9e",
+      "path_condition_and_scope": "Shared sender on the ordinary endpoint branch. Not evidence of a specific caller, destination, packet or listener.",
+      "site": {
+        "va": "0x7b39b8",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x7b3900",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x82ad9e",
+        "reason": "offline:shared.sendto"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 32,
+      "id": "shared.recvfrom",
+      "phase": "transport",
+      "image": "sho",
+      "primary_va": "48c903",
+      "if_presented": "gated",
+      "additional_evidence_vas": "48c841 48c8c9 695918",
+      "path_condition_and_scope": "Common receive sink under normal mode; do not infer which caller supplied an endpoint or that data was received.",
+      "site": {
+        "va": "0x48c903",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x48c840",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x695918",
+        "reason": "offline:shared.recvfrom"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 33,
+      "id": "discovery.tick_guard",
+      "phase": "frame",
+      "image": "sho",
+      "primary_va": "490453",
+      "if_presented": "reached",
+      "additional_evidence_vas": "490457 490472",
+      "path_condition_and_scope": "Searching starts false: cmp/je skips receiving. This is a gate-condition marker only, not proof of a frame.",
+      "site": {
+        "va": "0x490453",
+        "size": "4",
+        "ops": "12",
+        "owner": "0x490450",
+        "mnemonic": "CMP",
+        "kind": "native",
+        "target": "",
+        "reason": ""
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 34,
+      "id": "discovery.enable",
+      "phase": "frame",
+      "image": "sho",
+      "primary_va": "48fc6e",
+      "if_presented": "gated",
+      "additional_evidence_vas": "48f9c7 48f9ca 48f9d3 48f9d6 48fa56 48fa60 48fa7e",
+      "path_condition_and_scope": "Explicit setter after conversion; unchanged flag returns; changed true can open/bind/configure a socket. No enable action supplied.",
+      "site": {
+        "va": "0x48fc6e",
+        "size": "5",
+        "ops": "3",
+        "owner": "",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x48f9c0",
+        "reason": "offline:discovery.enable"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 35,
+      "id": "discovery.query",
+      "phase": "frame",
+      "image": "sho",
+      "primary_va": "48faf7",
+      "if_presented": "gated",
+      "additional_evidence_vas": "48c4a7 48c4ca 48c4cc 48c4df 7cbd68",
+      "path_condition_and_scope": "With changed true and valid handle, search names LoginInterface and also targets UDP/20018. Not the startup logger.",
+      "site": {
+        "va": "0x48faf7",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x48f9c0",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x48c460",
+        "reason": "offline:discovery.query"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 36,
+      "id": "discovery.receive",
+      "phase": "frame",
+      "image": "sho",
+      "primary_va": "4901d1",
+      "if_presented": "gated",
+      "additional_evidence_vas": "490457 490472 48c841 48c8c9 48c903",
+      "path_condition_and_scope": "Only with searching true; receive wrapper has alternate transports. Ordinary path leads to recvfrom.",
+      "site": {
+        "va": "0x4901d1",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x490170",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x48c840",
+        "reason": "offline:discovery.receive"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 37,
+      "id": "discovery.probe",
+      "phase": "frame",
+      "image": "sho",
+      "primary_va": "4903c6",
+      "if_presented": "gated",
+      "additional_evidence_vas": "49037c 490399",
+      "path_condition_and_scope": "A matching, nonempty discovery reply can request further probe traffic. No reply or peer is assumed.",
+      "site": {
+        "va": "0x4903c6",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x490170",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x7be380",
+        "reason": "offline:discovery.probe"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 38,
+      "id": "watcher.receive",
+      "phase": "frame",
+      "image": "sho",
+      "primary_va": "7b3a5b",
+      "if_presented": "gated",
+      "additional_evidence_vas": "422f06 7b3dd5 7b39e1 48c903",
+      "path_condition_and_scope": "Separate watcher path: disabled receive byte +0x20 in constructed state, plus handler and reentry checks before polling.",
+      "site": {
+        "va": "0x7b3a5b",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x7b39d0",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x48c840",
+        "reason": "offline:watcher.receive"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 39,
+      "id": "updater.traversal",
+      "phase": "connection",
+      "image": "sho",
+      "primary_va": "47c67b",
+      "if_presented": "gated",
+      "additional_evidence_vas": "43eb38 47c683",
+      "path_condition_and_scope": "Ordinary logon/disconnect update traversal is config-gated. Does not guard server orders or direct script restart.",
+      "site": {
+        "va": "0x47c67b",
+        "size": "4",
+        "ops": "12",
+        "owner": "0x47c640",
+        "mnemonic": "CMP",
+        "kind": "stop",
+        "target": "",
+        "reason": "offline:updater.traversal"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 40,
+      "id": "updater.server_order",
+      "phase": "connection",
+      "image": "sho",
+      "primary_va": "44296c",
+      "if_presented": "gated",
+      "additional_evidence_vas": "45216b 45c4f6 47c0b6 47c188",
+      "path_condition_and_scope": "Conditional server-dispatch routes can start download or install; version-tag connection guard is not updaterEnabled.",
+      "site": {
+        "va": "0x44296c",
+        "size": "5",
+        "ops": "3",
+        "owner": "",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x47bfd0",
+        "reason": "offline:updater.server_order"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 41,
+      "id": "updater.script_install",
+      "phase": "request",
+      "image": "sho",
+      "primary_va": "477bca",
+      "if_presented": "gated",
+      "additional_evidence_vas": "4765c3 4765f1",
+      "path_condition_and_scope": "Install-and-relaunch binding does not use the ordinary stocktake guard.",
+      "site": null,
+      "mapping": "unlisted"
+    },
+    {
+      "rank": 42,
+      "id": "updater.pending_relaunch",
+      "phase": "frame",
+      "image": "sho",
+      "primary_va": "47847f",
+      "if_presented": "gated",
+      "additional_evidence_vas": "47bf06 478406",
+      "path_condition_and_scope": "Pending-worker path to relaunch; worker completion does not prove download succeeded.",
+      "site": {
+        "va": "0x47847f",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x4783d0",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x4203f0",
+        "reason": "offline:updater.pending_relaunch"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 43,
+      "id": "updater.direct_restart",
+      "phase": "request",
+      "image": "sho",
+      "primary_va": "44c429",
+      "if_presented": "gated",
+      "additional_evidence_vas": "420438 420441 420454",
+      "path_condition_and_scope": "Independent restart binding reaches host process creation. Never infer creation succeeded from WM_CLOSE.",
+      "site": {
+        "va": "0x44c429",
+        "size": "5",
+        "ops": "3",
+        "owner": "",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x4203f0",
+        "reason": "offline:updater.direct_restart"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 44,
+      "id": "process.create",
+      "phase": "request",
+      "image": "sho",
+      "primary_va": "420441",
+      "if_presented": "gated",
+      "additional_evidence_vas": "4203f3 4203fb 42043f 496708 49670a",
+      "path_condition_and_scope": "CreateProcessA sink, no application name. Separate quit-only caller passes zero; not every call to the relaunch helper creates a process.",
+      "site": {
+        "va": "0x420441",
+        "size": "6",
+        "ops": "4",
+        "owner": "0x4203f0",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "",
+        "reason": "offline:process.create"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 45,
+      "id": "watcher.exit_registration",
+      "phase": "lifetime",
+      "image": "sho",
+      "primary_va": "7b401a",
+      "if_presented": "reached",
+      "additional_evidence_vas": "7b4015 8a2ac9",
+      "path_condition_and_scope": "Lazy singleton exit registration is a marker, not teardown execution; the cleanup tail jumps to the nub destructor.",
+      "site": {
+        "va": "0x7b401a",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x7b3fd0",
+        "mnemonic": "CALL",
+        "kind": "call",
+        "target": "0x694c8c",
+        "reason": ""
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 46,
+      "id": "watcher.exit_control",
+      "phase": "teardown",
+      "image": "sho",
+      "primary_va": "7b3e39",
+      "if_presented": "gated",
+      "additional_evidence_vas": "7b3db1 8a2ac9 7b3e2c 7b3e33 7b3c58 7b3d04 7b3d28 7b3d30",
+      "path_condition_and_scope": "Only when control flag +4 set and option succeeds: broadcast control to UDP/20017, not the logger lookup. Keep denial through destruction.",
+      "site": {
+        "va": "0x7b3e39",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x7b3e00",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x7b3c20",
+        "reason": "offline:watcher.exit_control"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 47,
+      "id": "watcher.exit_notify",
+      "phase": "teardown",
+      "image": "sho",
+      "primary_va": "7b3e47",
+      "if_presented": "gated",
+      "additional_evidence_vas": "7b3e40 7b380f 7b3822 7cc5a1 7cc5b6 7cc5d0",
+      "path_condition_and_scope": "Only after control success: separate temporary endpoint for loopback notification via transaction (port 20018). Loopback is not exempt.",
+      "site": {
+        "va": "0x7b3e47",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x7b3e00",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x7b3730",
+        "reason": "offline:watcher.exit_notify"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 48,
+      "id": "watcher.close",
+      "phase": "teardown",
+      "image": "sho",
+      "primary_va": "7b3ea4",
+      "if_presented": "gated",
+      "additional_evidence_vas": "7b3e4c 7b3e53 7b3e58 7b3e75 695900",
+      "path_condition_and_scope": "Later close call can receive -1 after previous close; it proves neither a live socket nor successful shutdown.",
+      "site": {
+        "va": "0x7b3ea4",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x7b3e00",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x695900",
+        "reason": "offline:watcher.close"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 49,
+      "id": "discovery.finish",
+      "phase": "teardown",
+      "image": "sho",
+      "primary_va": "490040",
+      "if_presented": "gated",
+      "additional_evidence_vas": "490023 49002d 49006c",
+      "path_condition_and_scope": "If searching/endpoint state requires cleanup, finish can close the endpoint. No prior search or acquired handle assumed.",
+      "site": {
+        "va": "0x490040",
+        "size": "5",
+        "ops": "3",
+        "owner": "",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x695900",
+        "reason": "offline:discovery.finish"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 50,
+      "id": "discovery.destroy",
+      "phase": "teardown",
+      "image": "sho",
+      "primary_va": "48ff56",
+      "if_presented": "gated",
+      "additional_evidence_vas": "48ff34 48ff92",
+      "path_condition_and_scope": "Destructor conditionally closes and removes named task; deletion is not evidence of prior network traffic.",
+      "site": {
+        "va": "0x48ff56",
+        "size": "5",
+        "ops": "3",
+        "owner": "0x48ff00",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "0x695900",
+        "reason": "offline:discovery.destroy"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 51,
+      "id": "plugins.event_release",
+      "phase": "teardown",
+      "image": "sho",
+      "primary_va": "813acb",
+      "if_presented": "unsupported",
+      "additional_evidence_vas": "-",
+      "path_condition_and_scope": "Conditional project-release virtual call in SoundManager destructor. Do not invoke provider or invent a destructor result.",
+      "site": {
+        "va": "0x813acb",
+        "size": "2",
+        "ops": "4",
+        "owner": "0x813a80",
+        "mnemonic": "CALL",
+        "kind": "stop",
+        "target": "",
+        "reason": "offline:plugins.event_release"
+      },
+      "mapping": "listed"
+    },
+    {
+      "rank": 52,
+      "id": "plugins.winsock_cleanup",
+      "phase": "teardown",
+      "image": "core",
+      "primary_va": "10002fd2",
+      "if_presented": "gated",
+      "additional_evidence_vas": "10002f83 10002fb6 10002fbd 10074c6a",
+      "path_condition_and_scope": "FMOD's separate WSOCK32 cleanup wrapper depends on its own startup flag. Not a WS2_32 cleanup import in sho.exe.",
+      "mapping": "other-image"
+    }
+  ],
+  "script_review": [
+    {
+      "rank": 1,
+      "script": "entities/client/BWPersonality.pyc",
+      "record_file_offset": "0x8",
+      "qualified_scope": "<module>",
+      "review_phase": "00_entities",
+      "evidence": [
+        {
+          "line": 2,
+          "candidate_phases": [
+            "00_entities",
+            "00_import",
+            "01_init",
+            "02_local",
+            "03_select",
+            "04_spawn",
+            "05_avatar",
+            "06_world_ui",
+            "07_deferred",
+            "branch_edit_or_empty",
+            "branch_login_or_exit",
+            "shared_dispatch",
+            "shared_gui_candidates"
+          ],
+          "offset_target_pairs": "151:open;184:__import__",
+          "review_context": "Log stream setup; publish Startup on __main__. Entity imports may pull this forward."
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "script": "entities/client/Bitcasters/Const.pyc",
+      "record_file_offset": "0x8",
+      "qualified_scope": "<module>",
+      "review_phase": "00_entities",
+      "evidence": [
+        {
+          "line": 3,
+          "candidate_phases": [
+            "00_entities",
+            "00_import",
+            "01_init",
+            "02_local",
+            "03_select",
+            "04_spawn",
+            "05_avatar",
+            "06_world_ui",
+            "07_deferred",
+            "branch_edit_or_empty",
+            "branch_login_or_exit",
+            "shared_dispatch",
+            "shared_gui_candidates"
+          ],
+          "offset_target_pairs": "45:file",
+          "review_context": "Optional server_id.txt; a read is not a connection."
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "script": "entities/client/BWPersonality.pyc",
+      "record_file_offset": "0x467",
+      "qualified_scope": "init",
+      "review_phase": "01_init",
+      "evidence": [
+        {
+          "line": 4,
+          "candidate_phases": [
+            "01_init"
+          ],
+          "offset_target_pairs": "19:KeyHandler;58:ResMgr.openSection;111:shutil.copyfile;168:file;291:eval",
+          "review_context": "Key handler, config/default copy, optional offline marker and optional longer second-line expression."
+        },
+        {
+          "line": 5,
+          "candidate_phases": [
+            "01_init"
+          ],
+          "offset_target_pairs": "359:RepeatedTask.run;378:BigWorld.setGraphicsSetting;420:ConnectionManager;453:LoadScreenController;482:InitSound;498:BigWorld.CursorCamera;501:BigWorld.camera",
+          "review_context": "Scheduler, graphics, manager, progress controller, sound config, camera."
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "script": "entities/client/ConnectionManager.pyc",
+      "record_file_offset": "0x183",
+      "qualified_scope": "ConnectionManager.__init__",
+      "review_phase": "01_init",
+      "evidence": [
+        {
+          "line": 6,
+          "candidate_phases": [
+            "01_init"
+          ],
+          "offset_target_pairs": "56:BigWorld.createSpace;77:addGeometry",
+          "review_context": "Initial space and geometry even on the local branch; not yet the player spawn."
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "script": "entities/client/Bitcasters/Const.pyc",
+      "record_file_offset": "0x205",
+      "qualified_scope": "addGeometry",
+      "review_phase": "01_init",
+      "evidence": [
+        {
+          "line": 7,
+          "candidate_phases": [
+            "01_init"
+          ],
+          "offset_target_pairs": "19:BigWorld.addSpaceGeometryMapping",
+          "review_context": "Initial geometry mapping."
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "script": "entities/client/BWPersonality.pyc",
+      "record_file_offset": "0xd86",
+      "qualified_scope": "start",
+      "review_phase": "01_init",
+      "evidence": [
+        {
+          "line": 8,
+          "candidate_phases": [
+            "01_init"
+          ],
+          "offset_target_pairs": "15:BigWorld.listVideoModes;81:BigWorld.FullScreenApsectRatio",
+          "review_context": "Fullscreen typo only in locked branch with matching modes; not a resolved binding."
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "script": "entities/client/BWPersonality.pyc",
+      "record_file_offset": "0x7c7",
+      "qualified_scope": "init.onSpaceLoaded",
+      "review_phase": "01_init",
+      "evidence": [
+        {
+          "line": 11,
+          "candidate_phases": [
+            "01_init"
+          ],
+          "offset_target_pairs": "15:BigWorld.callback;31:BigWorld.callback",
+          "review_context": "Fade and enterGame scheduled separately."
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "script": "entities/client/BWPersonality.pyc",
+      "record_file_offset": "0x1012",
+      "qualified_scope": "enterGame",
+      "review_phase": "02_local",
+      "evidence": [
+        {
+          "line": 12,
+          "candidate_phases": [
+            "02_local"
+          ],
+          "offset_target_pairs": "177:changeMode;191:changeMode",
+          "review_context": "Empty space: Prelogin condition includes 1==0; Login is the alternative, not automatic submit."
+        },
+        {
+          "line": 13,
+          "candidate_phases": [
+            "02_local"
+          ],
+          "offset_target_pairs": "221:cursor;250:changeMode;265:changeMode().setProgress;272:FakeAccount;296:BigWorld.callback",
+          "review_context": "Nonempty space: mouse, Loading(next=None), FakeAccount, deferred loaded."
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "script": "entities/client/BWPersonality.pyc",
+      "record_file_offset": "0x1242",
+      "qualified_scope": "enterGame.<lambda>",
+      "review_phase": "02_local",
+      "evidence": [
+        {
+          "line": 14,
+          "candidate_phases": [
+            "02_local"
+          ],
+          "offset_target_pairs": "12:CM.account.loaded",
+          "review_context": "Empty tuple to CM.account.loaded; callback ordering unresolved."
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "script": "entities/client/Bitcasters/mode/Prelogin.pyc",
+      "record_file_offset": "0x22a",
+      "qualified_scope": "FakeAccount.loaded",
+      "review_phase": "02_local",
+      "evidence": [
+        {
+          "line": 15,
+          "candidate_phases": [
+            "02_local"
+          ],
+          "offset_target_pairs": "46:CM.makeScene;61:self.selectCharacters",
+          "review_context": "Preview then selectCharacters."
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "script": "entities/client/ConnectionManager.pyc",
+      "record_file_offset": "0xce3",
+      "qualified_scope": "ConnectionManager.makeScene",
+      "review_phase": "02_local",
+      "evidence": [
+        {
+          "line": 16,
+          "candidate_phases": [
+            "02_local"
+          ],
+          "offset_target_pairs": "69:addViewer;73:CharCreationScene",
+          "review_context": "Viewer looked up in entities; build preview scene."
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "script": "entities/client/Bitcasters/Const.pyc",
+      "record_file_offset": "0x2e8",
+      "qualified_scope": "addViewer",
+      "review_phase": "02_local",
+      "evidence": [
+        {
+          "line": 17,
+          "candidate_phases": [
+            "02_local"
+          ],
+          "offset_target_pairs": "24:BigWorld.createEntity",
+          "review_context": "SpaceViewer entity, not Avatar."
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "script": "entities/client/CharCreationScene.pyc",
+      "record_file_offset": "0x348",
+      "qualified_scope": "CharCreationScene.setViewer",
+      "review_phase": "02_local",
+      "evidence": [
+        {
+          "line": 18,
+          "candidate_phases": [
+            "02_local"
+          ],
+          "offset_target_pairs": "33:HumanCharacter;63:BigWorld.controlEntity",
+          "review_context": "CharacterModel source stale; viewer requires model, motors, physics and control."
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "script": "entities/client/Bitcasters/mode/Prelogin.pyc",
+      "record_file_offset": "0x41a",
+      "qualified_scope": "FakeAccount.selectCharacters",
+      "review_phase": "02_local",
+      "evidence": [
+        {
+          "line": 19,
+          "candidate_phases": [
+            "02_local"
+          ],
+          "offset_target_pairs": "24:BWPersonality.changeMode",
+          "review_context": "Pass online=False to CharSelection."
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "script": "entities/client/CharCreationScene.pyc",
+      "record_file_offset": "0x9d1",
+      "qualified_scope": "CharCreationScene.adjustModel",
+      "review_phase": "02_local",
+      "evidence": [
+        {
+          "line": 33,
+          "candidate_phases": [
+            "02_local"
+          ],
+          "offset_target_pairs": "100:v.apply_to;131:setattr",
+          "review_context": "Equipment dispatch or dynamic setattr for model fields."
+        }
+      ]
+    },
+    {
+      "rank": 16,
+      "script": "entities/client/Bitcasters/mode/CharSelection.pyc",
+      "record_file_offset": "0x9e6",
+      "qualified_scope": "CharSelection.__init__",
+      "review_phase": "03_select",
+      "evidence": [
+        {
+          "line": 27,
+          "candidate_phases": [
+            "03_select"
+          ],
+          "offset_target_pairs": "30:BigWorld.callback;46:self._refresh_later;53:_load_offline_characters;205:BWPersonality.changeMode;263:create;323:Mode.__init__;348:BigWorld.callback",
+          "review_context": "Early click and refresh scheduled before load. Empty => creation; otherwise cap at five, layer, keymap, second click."
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "script": "entities/client/Bitcasters/mode/CharSelection.pyc",
+      "record_file_offset": "0x2b8",
+      "qualified_scope": "_load_offline_characters",
+      "review_phase": "03_select",
+      "evidence": [
+        {
+          "line": 28,
+          "candidate_phases": [
+            "03_select"
+          ],
+          "offset_target_pairs": "18:open;119:eval",
+          "review_context": "Local player.dat read; dict-shaped records evaluated. Missing/invalid input changes branches."
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "script": "entities/client/Bitcasters/mode/CharSelection.pyc",
+      "record_file_offset": "0xb6f",
+      "qualified_scope": "CharSelection.__init__.<lambda>",
+      "review_phase": "03_select",
+      "evidence": [
+        {
+          "line": 29,
+          "candidate_phases": [
+            "03_select"
+          ],
+          "offset_target_pairs": "12:self.layer.click_char",
+          "review_context": "Two distinct callbacks; early one can be scheduled even on empty branch."
+        }
+      ]
+    },
+    {
+      "rank": 19,
+      "script": "entities/client/Bitcasters/mode/CharSelection.pyc",
+      "record_file_offset": "0xc92",
+      "qualified_scope": "CharSelection.__init__.<lambda>",
+      "review_phase": "03_select",
+      "evidence": [
+        {
+          "line": 30,
+          "candidate_phases": [
+            "03_select"
+          ],
+          "offset_target_pairs": "12:self.layer.click_char",
+          "review_context": "Two distinct callbacks; early one can be scheduled even on empty branch."
+        }
+      ]
+    },
+    {
+      "rank": 20,
+      "script": "entities/client/Bitcasters/mode/CharSelection.pyc",
+      "record_file_offset": "0xee7",
+      "qualified_scope": "CharSelection._load_and_apply",
+      "review_phase": "03_select",
+      "evidence": [
+        {
+          "line": 31,
+          "candidate_phases": [
+            "03_select"
+          ],
+          "offset_target_pairs": "6:_load_offline_characters;216:self.layer.click_char",
+          "review_context": "Deferred reload replaces list without initial cap; surviving layer and selected index unknown."
+        }
+      ]
+    },
+    {
+      "rank": 21,
+      "script": "entities/client/Bitcasters/layers/CharSelection.pyc",
+      "record_file_offset": "0xdc5",
+      "qualified_scope": "Layer.click_char",
+      "review_phase": "03_select",
+      "evidence": [
+        {
+          "line": 32,
+          "candidate_phases": [
+            "03_select"
+          ],
+          "offset_target_pairs": "54:self.scene.show;131:self.scene.adjustModel",
+          "review_context": "Show preview and apply record fields."
+        }
+      ]
+    },
+    {
+      "rank": 22,
+      "script": "entities/client/Bitcasters/mode/CharSelection.pyc",
+      "record_file_offset": "0x148f",
+      "qualified_scope": "CharSelection.click_done",
+      "review_phase": "03_select",
+      "evidence": [
+        {
+          "line": 36,
+          "candidate_phases": [
+            "03_select"
+          ],
+          "offset_target_pairs": "50:self._refresh_later;85:self.layer.scene._destroy;112:BWPersonality.EnterOnlineWorld;129:BWPersonality.EnterOfflineWorld",
+          "review_context": "Delayed refresh; selected record then destroy preview. Online and local calls are alternatives."
+        }
+      ]
+    },
+    {
+      "rank": 23,
+      "script": "entities/client/BWPersonality.pyc",
+      "record_file_offset": "0x3bcb",
+      "qualified_scope": "EnterOfflineWorld",
+      "review_phase": "04_spawn",
+      "evidence": [
+        {
+          "line": 37,
+          "candidate_phases": [
+            "04_spawn"
+          ],
+          "offset_target_pairs": "45:BigWorld.createSpace;104:BigWorld.addSpaceGeometryMapping;183:BigWorld.addSpaceGeometryMapping;330:myconfig.readString;351:myconfig.readVector3;357:BigWorld.createEntity",
+          "review_context": "New space; mapping fallback on exception. Config selects entity type and direction."
+        },
+        {
+          "line": 38,
+          "candidate_phases": [
+            "04_spawn"
+          ],
+          "offset_target_pairs": "400:BigWorld.player;416:BigWorld.player;422:BigWorld.controlEntity;557:deserialize;625:deserialize;698:serialize;719:serialize",
+          "review_context": "Set player from entities, grant control, deserialize equipped/bag and serialize wardrobe alternatives."
+        },
+        {
+          "line": 40,
+          "candidate_phases": [
+            "04_spawn"
+          ],
+          "offset_target_pairs": "937:BigWorld.player().enterWorld;1008:fixCamera",
+          "review_context": "Explicit player.enterWorld then fixCamera on success. Native player specialization/order unresolved."
+        },
+        {
+          "line": 54,
+          "candidate_phases": [
+            "04_spawn"
+          ],
+          "offset_target_pairs": "1024:BigWorld.callback;1043:BigWorld.callback;1062:BigWorld.callback;1081:BigWorld.callback",
+          "review_context": "Console and three vendor callbacks; relative order with WorldMode not established."
+        }
+      ]
+    },
+    {
+      "rank": 24,
+      "script": "entities/client/BWPersonality.pyc",
+      "record_file_offset": "0x4190",
+      "qualified_scope": "EnterOfflineWorld._ensure_property",
+      "review_phase": "04_spawn",
+      "evidence": [
+        {
+          "line": 39,
+          "candidate_phases": [
+            "04_spawn"
+          ],
+          "offset_target_pairs": "12:getattr;66:setattr",
+          "review_context": "Read before fallback assignment; existing values may survive."
+        }
+      ]
+    },
+    {
+      "rank": 25,
+      "script": "entities/client/Avatar.pyc",
+      "record_file_offset": "0x38ad",
+      "qualified_scope": "PlayerAvatar.enterWorld",
+      "review_phase": "05_avatar",
+      "evidence": [
+        {
+          "line": 41,
+          "candidate_phases": [
+            "05_avatar"
+          ],
+          "offset_target_pairs": "42:BWPersonality.changeMode;69:LoadScreenController;79:BWPersonality.fixCamera;104:BigWorld.callback;117:Avatar.enterWorld;127:__import__;139:__import__().attach",
+          "review_context": "Candidate player path: Loading(next=WorldMode), controller, camera, deferred projection, Avatar.enterWorld, Physics.attach Biped."
+        },
+        {
+          "line": 45,
+          "candidate_phases": [
+            "05_avatar"
+          ],
+          "offset_target_pairs": "173:target.caps;207:self.model.node;225:self.model.node;243:self.model.getSound;261:self.model.getSound;294:BigWorld.FootTrigger;318:BigWorld.FootTrigger;408:RepeatedTask;426:self.thread.start",
+          "review_context": "Target, nodes, sound handles, foot triggers and position polling."
+        }
+      ]
+    },
+    {
+      "rank": 26,
+      "script": "entities/client/Avatar.pyc",
+      "record_file_offset": "0x399",
+      "qualified_scope": "Avatar.enterWorld",
+      "review_phase": "05_avatar",
+      "evidence": [
+        {
+          "line": 42,
+          "candidate_phases": [
+            "05_avatar"
+          ],
+          "offset_target_pairs": "18:BigWorld.AvatarFilter;205:open;294:eval;576:HumanCharacter;691:self.refreshEquipment;704:BigWorld.addShadowEntity;773:User;858:self.user.setVehicle",
+          "review_context": "Avatar filter, guarded save read/evaluation, appearance, equipment, shadow, user and vehicle."
+        }
+      ]
+    },
+    {
+      "rank": 27,
+      "script": "entities/client/User.pyc",
+      "record_file_offset": "0x9b6",
+      "qualified_scope": "User.setVehicle",
+      "review_phase": "05_avatar",
+      "evidence": [
+        {
+          "line": 43,
+          "candidate_phases": [
+            "05_avatar"
+          ],
+          "offset_target_pairs": "22:Skyride;261:__import__;273:__import__().attach",
+          "review_context": "Vehicle creation and Physics.attach; actual class depends on state."
+        }
+      ]
+    },
+    {
+      "rank": 28,
+      "script": "entities/client/Physics.pyc",
+      "record_file_offset": "0x42",
+      "qualified_scope": "attach",
+      "review_phase": "05_avatar",
+      "evidence": [
+        {
+          "line": 44,
+          "candidate_phases": [
+            "05_avatar"
+          ],
+          "offset_target_pairs": "56:__import__;62:getattr;93:ph.FILTER;112:BigWorld.AvatarFilter;236:ph",
+          "review_context": "Dynamic <name>Physics module and class; player FILTER constructor or nonplayer AvatarFilter."
+        }
+      ]
+    },
+    {
+      "rank": 29,
+      "script": "entities/client/Avatar.pyc",
+      "record_file_offset": "0x3f90",
+      "qualified_scope": "PlayerAvatar.pollForPositions",
+      "review_phase": "05_avatar",
+      "evidence": [
+        {
+          "line": 46,
+          "candidate_phases": [
+            "05_avatar"
+          ],
+          "offset_target_pairs": "28:self.base.getPos",
+          "review_context": "Only for pending IDs. Avatar.def BaseMethods.getPos; no local provider proved."
+        }
+      ]
+    },
+    {
+      "rank": 30,
+      "script": "entities/client/Avatar.pyc",
+      "record_file_offset": "0x3ad9",
+      "qualified_scope": "PlayerAvatar.enterWorld.<lambda>",
+      "review_phase": "05_avatar",
+      "evidence": [
+        {
+          "line": 47,
+          "candidate_phases": [
+            "05_avatar"
+          ],
+          "offset_target_pairs": "9:screen.setProgress",
+          "review_context": "Load controller completion drives screen progress."
+        }
+      ]
+    },
+    {
+      "rank": 31,
+      "script": "entities/client/Bitcasters/mode/WorldMode.pyc",
+      "record_file_offset": "0x1519",
+      "qualified_scope": "WorldMode.__init__",
+      "review_phase": "06_world_ui",
+      "evidence": [
+        {
+          "line": 50,
+          "candidate_phases": [
+            "06_world_ui"
+          ],
+          "offset_target_pairs": "6:cursor;35:create;368:Mode.__init__;408:BigWorld.callback;427:BigWorld.player().base.checkGold",
+          "review_context": "Cursor, PlayerStatus, keymap, schedule chat, then unguarded base.checkGold if reached."
+        }
+      ]
+    },
+    {
+      "rank": 32,
+      "script": "entities/client/Bitcasters/mode/WorldMode.pyc",
+      "record_file_offset": "0x1738",
+      "qualified_scope": "WorldMode.__init__.attachChatConsole",
+      "review_phase": "06_world_ui",
+      "evidence": [
+        {
+          "line": 51,
+          "candidate_phases": [
+            "06_world_ui"
+          ],
+          "offset_target_pairs": "25:create;79:CONSOLE.attachTo;89:CONSOLE.getFriendNames;105:self.set_selection",
+          "review_context": "ChatConsole creation conditional; attach, friend list and selection."
+        }
+      ]
+    },
+    {
+      "rank": 33,
+      "script": "entities/client/Bitcasters/layers/PlayerStatus.pyc",
+      "record_file_offset": "0xbd1",
+      "qualified_scope": "Layer.postinit",
+      "review_phase": "06_world_ui",
+      "evidence": [
+        {
+          "line": 52,
+          "candidate_phases": [
+            "06_world_ui"
+          ],
+          "offset_target_pairs": "25:RepeatedTask;43:self.thread.start;66:self.components[].setMapping;98:BigWorld.player",
+          "review_context": "Deferred HUD update, map and player name."
+        }
+      ]
+    },
+    {
+      "rank": 34,
+      "script": "entities/client/Bitcasters/layers/PlayerStatus.pyc",
+      "record_file_offset": "0x1156",
+      "qualified_scope": "Layer.update",
+      "review_phase": "06_world_ui",
+      "evidence": [
+        {
+          "line": 53,
+          "candidate_phases": [
+            "06_world_ui"
+          ],
+          "offset_target_pairs": "194:player.ph.setDirection",
+          "review_context": "Physics direction update; not evidence of movement."
+        }
+      ]
+    },
+    {
+      "rank": 35,
+      "script": "entities/client/Bitcasters/RepeatedTask.pyc",
+      "record_file_offset": "0x997",
+      "qualified_scope": "RepeatedTask.run",
+      "review_phase": "shared",
+      "evidence": [
+        {
+          "line": 9,
+          "candidate_phases": [
+            "shared_dispatch"
+          ],
+          "offset_target_pairs": "28:BigWorld.time;167:?;242:BigWorld.callback",
+          "review_context": "Clock, indirect task action (complex arguments), reschedule; callback scheduling is not delivery."
+        }
+      ]
+    },
+    {
+      "rank": 36,
+      "script": "entities/client/LoadScreenController.pyc",
+      "record_file_offset": "0x485",
+      "qualified_scope": "LoadScreenController.check",
+      "review_phase": "shared",
+      "evidence": [
+        {
+          "line": 10,
+          "candidate_phases": [
+            "shared_dispatch"
+          ],
+          "offset_target_pairs": "9:BigWorld.spaceLoadStatus;55:self.screen.setProgress;88:self.task.suspend;108:self.callback",
+          "review_context": "Progress from spaceLoadStatus(-1); suspend and invoke provided callback at threshold."
+        }
+      ]
+    },
+    {
+      "rank": 37,
+      "script": "entities/client/BWPersonality.pyc",
+      "record_file_offset": "0x36a",
+      "qualified_scope": "changeMode",
+      "review_phase": "shared",
+      "evidence": [
+        {
+          "line": 20,
+          "candidate_phases": [
+            "shared_dispatch"
+          ],
+          "offset_target_pairs": "19:globals;29:getattr;38:getattr();53:_handler.continueWith",
+          "review_context": "Lookup globals()[name], getattr of same name; instantiate then continueWith."
+        }
+      ]
+    },
+    {
+      "rank": 38,
+      "script": "entities/client/Bitcasters/mode/Mode.pyc",
+      "record_file_offset": "0x84",
+      "qualified_scope": "Mode.__init__",
+      "review_phase": "shared",
+      "evidence": [
+        {
+          "line": 21,
+          "candidate_phases": [
+            "shared_dispatch"
+          ],
+          "offset_target_pairs": "24:__import__;30:__import__().player",
+          "review_context": "Dynamic BigWorld import and player lookup; player existence not established."
+        }
+      ]
+    },
+    {
+      "rank": 39,
+      "script": "entities/client/Bitcasters/mode/cursor.pyc",
+      "record_file_offset": "0x17c",
+      "qualified_scope": "_cursor_impl.__call__",
+      "review_phase": "shared",
+      "evidence": [
+        {
+          "line": 22,
+          "candidate_phases": [
+            "shared_dispatch"
+          ],
+          "offset_target_pairs": "83:getattr;204:x",
+          "review_context": "Method by cursor name; mouse and direction are distinct."
+        }
+      ]
+    },
+    {
+      "rank": 40,
+      "script": "entities/client/Bitcasters/layers/Factory.pyc",
+      "record_file_offset": "0x316e",
+      "qualified_scope": "create",
+      "review_phase": "shared",
+      "evidence": [
+        {
+          "line": 23,
+          "candidate_phases": [
+            "shared_dispatch"
+          ],
+          "offset_target_pairs": "15:__import__;30:getattr;70:deepcopy;85:module.Layer",
+          "review_context": "Bitcasters.layers fromlist=[name]; getattr then layer constructor with copied data."
+        }
+      ]
+    },
+    {
+      "rank": 41,
+      "script": "entities/client/Bitcasters/layers/Factory.pyc",
+      "record_file_offset": "0x162e",
+      "qualified_scope": "Layer.__init__",
+      "review_phase": "shared",
+      "evidence": [
+        {
+          "line": 24,
+          "candidate_phases": [
+            "shared_dispatch"
+          ],
+          "offset_target_pairs": "12:self.preinit;151:Viewport.__init__;186:_compile;269:GUI.reSort;288:self.postinit",
+          "review_context": "Preinit, viewport, component compilation, local GUI import, postinit."
+        }
+      ]
+    },
+    {
+      "rank": 42,
+      "script": "entities/client/Bitcasters/layers/Factory.pyc",
+      "record_file_offset": "0x1f5",
+      "qualified_scope": "_compile",
+      "review_phase": "shared",
+      "evidence": [
+        {
+          "line": 25,
+          "candidate_phases": [
+            "shared_dispatch"
+          ],
+          "offset_target_pairs": "86:globals;99:item[].title",
+          "review_context": "Component class selected by item type through globals; assets not inspected."
+        }
+      ]
+    },
+    {
+      "rank": 43,
+      "script": "entities/client/Bitcasters/GUI/Component.pyc",
+      "record_file_offset": "0x57da",
+      "qualified_scope": "loadSprites",
+      "review_phase": "shared",
+      "evidence": [
+        {
+          "line": 26,
+          "candidate_phases": [
+            "shared_gui_candidates"
+          ],
+          "offset_target_pairs": "12:file;42:eval",
+          "review_context": "When component data not initialized: gui/common.bsd expression."
+        }
+      ]
+    },
+    {
+      "rank": 44,
+      "script": "entities/client/KeyHandler.pyc",
+      "record_file_offset": "0x755",
+      "qualified_scope": "KeyHandler.handleKeyEvent",
+      "review_phase": "shared",
+      "evidence": [
+        {
+          "line": 34,
+          "candidate_phases": [
+            "shared_dispatch"
+          ],
+          "offset_target_pairs": "346:mode.key;349:self.continueWith",
+          "review_context": "If event reaches active mode."
+        }
+      ]
+    },
+    {
+      "rank": 45,
+      "script": "entities/client/Bitcasters/mode/Mode.pyc",
+      "record_file_offset": "0x1fb",
+      "qualified_scope": "Mode.key",
+      "review_phase": "shared",
+      "evidence": [
+        {
+          "line": 35,
+          "candidate_phases": [
+            "shared_dispatch"
+          ],
+          "offset_target_pairs": "58:mapping;100:mapping[]",
+          "review_context": "Callable or indexed command; selected keymap may point to click_done."
+        }
+      ]
+    },
+    {
+      "rank": 46,
+      "script": "entities/client/Bitcasters/mode/Loading.pyc",
+      "record_file_offset": "0x3bf",
+      "qualified_scope": "Loading.setProgress",
+      "review_phase": "shared",
+      "evidence": [
+        {
+          "line": 48,
+          "candidate_phases": [
+            "shared_dispatch"
+          ],
+          "offset_target_pairs": "15:self.layer.set;59:BigWorld.callback",
+          "review_context": "Layer completion and truthy next required; first local Loading(next=None) cannot itself enter WorldMode."
+        }
+      ]
+    },
+    {
+      "rank": 47,
+      "script": "entities/client/Bitcasters/mode/Loading.pyc",
+      "record_file_offset": "0x422",
+      "qualified_scope": "Loading.setProgress.transition",
+      "review_phase": "shared",
+      "evidence": [
+        {
+          "line": 49,
+          "candidate_phases": [
+            "shared_dispatch"
+          ],
+          "offset_target_pairs": "24:BWPersonality.changeMode",
+          "review_context": "Dynamic self.next transition."
+        }
+      ]
+    },
+    {
+      "rank": 48,
+      "script": "entities/client/Bitcasters/mode/CharSelection.pyc",
+      "record_file_offset": "0x13b4",
+      "qualified_scope": "CharSelection.click_back",
+      "review_phase": "alternative",
+      "evidence": [
+        {
+          "line": 55,
+          "candidate_phases": [
+            "branch_login_or_exit"
+          ],
+          "offset_target_pairs": "12:self.layer.scene._destroy;25:BWPersonality.CM.restartLogin",
+          "review_context": "Alternative: destroy scene and restart login."
+        }
+      ]
+    },
+    {
+      "rank": 49,
+      "script": "entities/client/Bitcasters/mode/Login.pyc",
+      "record_file_offset": "0x5d6",
+      "qualified_scope": "Login.click_done",
+      "review_phase": "alternative",
+      "evidence": [
+        {
+          "line": 56,
+          "candidate_phases": [
+            "branch_login_or_exit"
+          ],
+          "offset_target_pairs": "70:BWPersonality.CM.connectToBigWorld",
+          "review_context": "Separate submit route to ConnectionManager."
+        }
+      ]
+    },
+    {
+      "rank": 50,
+      "script": "entities/client/ConnectionManager.pyc",
+      "record_file_offset": "0xaf6",
+      "qualified_scope": "ConnectionManager.connectToBigWorld",
+      "review_phase": "alternative",
+      "evidence": [
+        {
+          "line": 57,
+          "candidate_phases": [
+            "branch_login_or_exit"
+          ],
+          "offset_target_pairs": "72:BigWorld.callback",
+          "review_context": "Schedule connect callback; not the manager constructor."
+        }
+      ]
+    },
+    {
+      "rank": 51,
+      "script": "entities/client/ConnectionManager.pyc",
+      "record_file_offset": "0xb77",
+      "qualified_scope": "ConnectionManager.connectToBigWorld.<lambda>",
+      "review_phase": "alternative",
+      "evidence": [
+        {
+          "line": 58,
+          "candidate_phases": [
+            "branch_login_or_exit"
+          ],
+          "offset_target_pairs": "21:BigWorld.connect",
+          "review_context": "BigWorld.connect binding candidate; network outcome unknown."
+        }
+      ]
+    },
+    {
+      "rank": 52,
+      "script": "entities/client/BWPersonality.pyc",
+      "record_file_offset": "0x1426",
+      "qualified_scope": "fini",
+      "review_phase": "alternative",
+      "evidence": [
+        {
+          "line": 59,
+          "candidate_phases": [
+            "branch_login_or_exit"
+          ],
+          "offset_target_pairs": "43:BigWorld.player().user.avatar.base.logOff;91:BigWorld.disconnect",
+          "review_context": "Conditional logOff via base, then disconnect. Not a startup dependency."
+        }
+      ]
+    }
+  ]
+}

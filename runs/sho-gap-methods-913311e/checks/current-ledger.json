@@ -1,0 +1,733 @@
+{
+  "activation_authority": false,
+  "after": {
+    "blocks": 45821,
+    "functions": 34277,
+    "gaps": 27440,
+    "instructions": 1423105,
+    "kinds": {
+      "bind": 3,
+      "branch": 131013,
+      "call": 61463,
+      "data": 5,
+      "initializer": 1,
+      "invoke": 5,
+      "native": 1137683,
+      "ret": 31696,
+      "service": 1969,
+      "stop": 59265,
+      "switch": 2
+    },
+    "ops": 6215868,
+    "unlisted_bytes": 449284
+  },
+  "approved_sha": "70b600111846cff7e3b1849e49d911413c8178750607f093513853b24e471b38",
+  "baseline_sha": [
+    "237e1e27739d36c1288f166431385734750bfc8f334f0e14bbfbedad79cf4915",
+    "3ce58333612445f60d97e7669cd93460340bbccbfcbd595a68393218dc2aa068",
+    "6280b351087533c3bf25f81feefdc81b4d2fd01d1a1fb07799f3fa65c729d4cb"
+  ],
+  "bytes": 1118,
+  "edges_after": 61464,
+  "eligible": 47,
+  "kinds": {
+    "branch": 28,
+    "call": 54,
+    "native": 275,
+    "ret": 51
+  },
+  "labels_before": {
+    "data": 97,
+    "entry": 968,
+    "gap": 125,
+    "unowned": 653
+  },
+  "labels_promoted": {
+    "0x48b3c0": [
+      [
+        "members",
+        "351",
+        "PyEntities",
+        "has_key",
+        "method",
+        "0x48b3c0",
+        "0xa0e0c0"
+      ]
+    ],
+    "0x48b3f0": [
+      [
+        "members",
+        "350",
+        "PyEntities",
+        "get",
+        "method",
+        "0x48b3f0",
+        "0xa0e0d0"
+      ]
+    ],
+    "0x48b6a0": [
+      [
+        "protocols",
+        "3",
+        "PyEntities",
+        "mp_subscript",
+        "protocol",
+        "0x48b6a0",
+        "0xa0dff4"
+      ]
+    ],
+    "0x49e800": [
+      [
+        "members",
+        "143",
+        "Entity",
+        "addTrap",
+        "method",
+        "0x49e800",
+        "0xa0e9f0"
+      ]
+    ],
+    "0x661440": [
+      [
+        "protocols",
+        "48",
+        "Math.Vector4",
+        "sq_ass_item",
+        "protocol",
+        "0x661440",
+        "0xa13360"
+      ]
+    ],
+    "0x661690": [
+      [
+        "protocols",
+        "33",
+        "Math.Vector3",
+        "sq_ass_item",
+        "protocol",
+        "0x661690",
+        "0xa13388"
+      ]
+    ],
+    "0x661750": [
+      [
+        "members",
+        "258",
+        "Math.Vector4",
+        "set",
+        "method",
+        "0x661750",
+        "0xa1314c"
+      ]
+    ],
+    "0x661780": [
+      [
+        "members",
+        "257",
+        "Math.Vector4",
+        "scale",
+        "method",
+        "0x661780",
+        "0xa1315c"
+      ]
+    ],
+    "0x661840": [
+      [
+        "members",
+        "245",
+        "Math.Vector4",
+        "cross2D",
+        "method",
+        "0x661840",
+        "0xa1319c"
+      ]
+    ],
+    "0x661860": [
+      [
+        "members",
+        "247",
+        "Math.Vector4",
+        "distTo",
+        "method",
+        "0x661860",
+        "0xa131ac"
+      ]
+    ],
+    "0x6618c0": [
+      [
+        "members",
+        "205",
+        "Math.Vector2",
+        "flatDistTo",
+        "method",
+        "0x6618c0",
+        "0xa132ec"
+      ],
+      [
+        "members",
+        "250",
+        "Math.Vector4",
+        "flatDistTo",
+        "method",
+        "0x6618c0",
+        "0xa131cc"
+      ]
+    ],
+    "0x6618e0": [
+      [
+        "members",
+        "204",
+        "Math.Vector2",
+        "flatDistSqrTo",
+        "method",
+        "0x6618e0",
+        "0xa132fc"
+      ],
+      [
+        "members",
+        "249",
+        "Math.Vector4",
+        "flatDistSqrTo",
+        "method",
+        "0x6618e0",
+        "0xa131dc"
+      ]
+    ],
+    "0x662590": [
+      [
+        "members",
+        "234",
+        "Math.Vector3",
+        "scale",
+        "method",
+        "0x662590",
+        "0xa1320c"
+      ]
+    ],
+    "0x6625f0": [
+      [
+        "members",
+        "236",
+        "Math.Vector3",
+        "tuple",
+        "method",
+        "0x6625f0",
+        "0xa1322c"
+      ]
+    ],
+    "0x662650": [
+      [
+        "members",
+        "223",
+        "Math.Vector3",
+        "distTo",
+        "method",
+        "0x662650",
+        "0xa1324c"
+      ]
+    ],
+    "0x662680": [
+      [
+        "members",
+        "222",
+        "Math.Vector3",
+        "distSqrTo",
+        "method",
+        "0x662680",
+        "0xa1325c"
+      ]
+    ],
+    "0x6626b0": [
+      [
+        "members",
+        "226",
+        "Math.Vector3",
+        "flatDistTo",
+        "method",
+        "0x6626b0",
+        "0xa1326c"
+      ]
+    ],
+    "0x6626e0": [
+      [
+        "members",
+        "225",
+        "Math.Vector3",
+        "flatDistSqrTo",
+        "method",
+        "0x6626e0",
+        "0xa1327c"
+      ]
+    ],
+    "0x662740": [
+      [
+        "members",
+        "220",
+        "Math.Vector3",
+        "__setstate__",
+        "method",
+        "0x662740",
+        "0xa1329c"
+      ]
+    ],
+    "0x662770": [
+      [
+        "members",
+        "213",
+        "Math.Vector2",
+        "set",
+        "method",
+        "0x662770",
+        "0xa132ac"
+      ]
+    ],
+    "0x6627d0": [
+      [
+        "members",
+        "214",
+        "Math.Vector2",
+        "tuple",
+        "method",
+        "0x6627d0",
+        "0xa132cc"
+      ]
+    ],
+    "0x664210": [
+      [
+        "protocols",
+        "47",
+        "Math.Vector4",
+        "sq_slice",
+        "protocol",
+        "0x664210",
+        "0xa1335c"
+      ]
+    ],
+    "0x664480": [
+      [
+        "protocols",
+        "32",
+        "Math.Vector3",
+        "sq_slice",
+        "protocol",
+        "0x664480",
+        "0xa13384"
+      ]
+    ],
+    "0x664610": [
+      [
+        "protocols",
+        "17",
+        "Math.Vector2",
+        "sq_slice",
+        "protocol",
+        "0x664610",
+        "0xa1344c"
+      ]
+    ],
+    "0x664640": [
+      [
+        "protocols",
+        "18",
+        "Math.Vector2",
+        "sq_ass_item",
+        "protocol",
+        "0x664640",
+        "0xa13450"
+      ]
+    ],
+    "0x664a90": [
+      [
+        "members",
+        "202",
+        "Math.Vector2",
+        "distTo",
+        "method",
+        "0x664a90",
+        "0xa13484"
+      ]
+    ],
+    "0x664af0": [
+      [
+        "members",
+        "199",
+        "Math.Vector2",
+        "__setstate__",
+        "method",
+        "0x664af0",
+        "0xa134a4"
+      ]
+    ],
+    "0x7387f0": [
+      [
+        "slots",
+        "959",
+        "frozenset",
+        "tp_hash",
+        "slot",
+        "0x7387f0",
+        "0xa2b734"
+      ]
+    ],
+    "0x81ae50": [
+      [
+        "members",
+        "138",
+        "DirectionCursor",
+        "yawPitch",
+        "method",
+        "0x81ae50",
+        "0xa53a00"
+      ]
+    ]
+  },
+  "mode": "pre",
+  "old_incoming": {
+    "0x65b8c0": [
+      "target:0x65c100"
+    ]
+  },
+  "operations": 1585,
+  "ordinary_added": [
+    [
+      "0x48b3c0",
+      "0x48b3c9",
+      "0x48b2c0",
+      "0x48b3ce"
+    ],
+    [
+      "0x48b3f0",
+      "0x48b3f9",
+      "0x48b360",
+      "0x48b3fe"
+    ],
+    [
+      "0x48b6a0",
+      "0x48b6a6",
+      "0x7051a0",
+      "0x48b6ab"
+    ],
+    [
+      "0x48b6a0",
+      "0x48b6b0",
+      "0x6e0fc0",
+      "0x48b6b5"
+    ],
+    [
+      "0x48b6a0",
+      "0x48b6be",
+      "0x48b250",
+      "0x48b6c3"
+    ],
+    [
+      "0x48b6a0",
+      "0x48b6d4",
+      "0x6e15d0",
+      "0x48b6d9"
+    ],
+    [
+      "0x49e800",
+      "0x49e809",
+      "0x49e380",
+      "0x49e80e"
+    ],
+    [
+      "0x661440",
+      "0x661455",
+      "0x65dad0",
+      "0x66145a"
+    ],
+    [
+      "0x661440",
+      "0x661467",
+      "0x65dad0",
+      "0x66146c"
+    ],
+    [
+      "0x661690",
+      "0x6616a5",
+      "0x65e570",
+      "0x6616aa"
+    ],
+    [
+      "0x661690",
+      "0x6616b7",
+      "0x65e570",
+      "0x6616bc"
+    ],
+    [
+      "0x661750",
+      "0x661760",
+      "0x65db50",
+      "0x661765"
+    ],
+    [
+      "0x661750",
+      "0x66176d",
+      "0x65db50",
+      "0x661772"
+    ],
+    [
+      "0x661780",
+      "0x661790",
+      "0x65dcd0",
+      "0x661795"
+    ],
+    [
+      "0x661780",
+      "0x66179d",
+      "0x65dcd0",
+      "0x6617a2"
+    ],
+    [
+      "0x661840",
+      "0x66184b",
+      "0x6e0f80",
+      "0x661850"
+    ],
+    [
+      "0x661860",
+      "0x661870",
+      "0x65df30",
+      "0x661875"
+    ],
+    [
+      "0x661860",
+      "0x66187d",
+      "0x65df30",
+      "0x661882"
+    ],
+    [
+      "0x6618c0",
+      "0x6618cb",
+      "0x6e0f80",
+      "0x6618d0"
+    ],
+    [
+      "0x6618e0",
+      "0x6618eb",
+      "0x6e0f80",
+      "0x6618f0"
+    ],
+    [
+      "0x662590",
+      "0x6625a0",
+      "0x65ebc0",
+      "0x6625a5"
+    ],
+    [
+      "0x662590",
+      "0x6625ad",
+      "0x65ebc0",
+      "0x6625b2"
+    ],
+    [
+      "0x6625f0",
+      "0x662600",
+      "0x65ed00",
+      "0x662605"
+    ],
+    [
+      "0x6625f0",
+      "0x66260d",
+      "0x65ed00",
+      "0x662612"
+    ],
+    [
+      "0x662650",
+      "0x662660",
+      "0x65ee10",
+      "0x662665"
+    ],
+    [
+      "0x662650",
+      "0x66266d",
+      "0x65ee10",
+      "0x662672"
+    ],
+    [
+      "0x662680",
+      "0x662690",
+      "0x65eeb0",
+      "0x662695"
+    ],
+    [
+      "0x662680",
+      "0x66269d",
+      "0x65eeb0",
+      "0x6626a2"
+    ],
+    [
+      "0x6626b0",
+      "0x6626c0",
+      "0x65f780",
+      "0x6626c5"
+    ],
+    [
+      "0x6626b0",
+      "0x6626cd",
+      "0x65f780",
+      "0x6626d2"
+    ],
+    [
+      "0x6626e0",
+      "0x6626f0",
+      "0x65f820",
+      "0x6626f5"
+    ],
+    [
+      "0x6626e0",
+      "0x6626fd",
+      "0x65f820",
+      "0x662702"
+    ],
+    [
+      "0x662740",
+      "0x662750",
+      "0x65ef50",
+      "0x662755"
+    ],
+    [
+      "0x662740",
+      "0x66275d",
+      "0x65ef50",
+      "0x662762"
+    ],
+    [
+      "0x662770",
+      "0x662780",
+      "0x660fd0",
+      "0x662785"
+    ],
+    [
+      "0x662770",
+      "0x66278d",
+      "0x660fd0",
+      "0x662792"
+    ],
+    [
+      "0x6627d0",
+      "0x6627e0",
+      "0x65f1a0",
+      "0x6627e5"
+    ],
+    [
+      "0x6627d0",
+      "0x6627ed",
+      "0x65f1a0",
+      "0x6627f2"
+    ],
+    [
+      "0x664210",
+      "0x664225",
+      "0x661960",
+      "0x66422a"
+    ],
+    [
+      "0x664210",
+      "0x664237",
+      "0x661960",
+      "0x66423c"
+    ],
+    [
+      "0x664480",
+      "0x664495",
+      "0x661b80",
+      "0x66449a"
+    ],
+    [
+      "0x664480",
+      "0x6644a7",
+      "0x661b80",
+      "0x6644ac"
+    ],
+    [
+      "0x664610",
+      "0x664625",
+      "0x662230",
+      "0x66462a"
+    ],
+    [
+      "0x664610",
+      "0x664637",
+      "0x662230",
+      "0x66463c"
+    ],
+    [
+      "0x664640",
+      "0x664655",
+      "0x6623b0",
+      "0x66465a"
+    ],
+    [
+      "0x664640",
+      "0x664667",
+      "0x6623b0",
+      "0x66466c"
+    ],
+    [
+      "0x664a90",
+      "0x664aa0",
+      "0x662910",
+      "0x664aa5"
+    ],
+    [
+      "0x664a90",
+      "0x664aad",
+      "0x662910",
+      "0x664ab2"
+    ],
+    [
+      "0x664af0",
+      "0x664b00",
+      "0x662a30",
+      "0x664b05"
+    ],
+    [
+      "0x664af0",
+      "0x664b0d",
+      "0x662a30",
+      "0x664b12"
+    ],
+    [
+      "0x7387f0",
+      "0x73881f",
+      "0x738310",
+      "0x738824"
+    ],
+    [
+      "0x7387f0",
+      "0x738856",
+      "0x738310",
+      "0x73885b"
+    ],
+    [
+      "0x81ae50",
+      "0x81ae60",
+      "0x81abf0",
+      "0x81ae65"
+    ],
+    [
+      "0x81ae50",
+      "0x81ae6d",
+      "0x81abf0",
+      "0x81ae72"
+    ]
+  ],
+  "owners_sha": "bf2fcabcbaf852dea279db0ddd1d25f03f2dd2ebfc1c7792e10b220d65610142",
+  "projections": {
+    "bands/00480000.cpp": "1f93f3d74adae60a24d0d4813f78ac963676eadbc97fd18e28829e2b4677c004",
+    "bands/00490000.cpp": "cfb2b9afd161183dc64932e890c4b48083c9ed77bca6a0060dffded1ab97490c",
+    "bands/00660000.cpp": "214488e0356f161653b123f6381cdab6846285aaca9b61021a04e193bd33dbfe",
+    "bands/00730000.cpp": "a606ce43c9b759e0c9c0129eb99c34a4818017cbbfc9bab52abadca03d8556b6",
+    "bands/00810000.cpp": "ff6aa5b1d91cf7e6dfd8032f55b136a5d19820f2a4767ca32073485094976c29",
+    "functions.tsv": "a8f0066c811f45e7df40a535514c67c7961622cc4a9564c7f0990c9971f50a08",
+    "gaps.tsv": "b9724355e34aaaa057cb9af40c3ca1c67c66e45767e842d021e8d328644d7435",
+    "link_symbols.txt": "7ff0cee2ab451ae516c074606259af6f002594a765cbb48bbf732bc77f494601",
+    "program.cpp": "1236c6f7637b8cd6aa40e55516b9cb9ed573d1d26bf9d7dae9718ed2eadc1091",
+    "sites.tsv": "771f1b074e08983ab314e5b0155e9daae42fd4fd27a9008a1f26aaca881b267b",
+    "unlisted.bin": "9d04cc9e1dbe5dd7fe052aa8525e5cfdbf119a0ef138bc86e217508ce76cffaa"
+  },
+  "selected": 29,
+  "sites": 408
+}

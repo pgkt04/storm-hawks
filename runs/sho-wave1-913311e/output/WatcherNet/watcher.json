@@ -1,0 +1,1485 @@
+{
+  "client": "Storm Hawks Sky Race/dev/game/sho.exe",
+  "sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+  "census": "runs/sho-wave0-913311e/output/client-functions.tsv",
+  "va_base": "0x400000",
+  "rel32_scope_half_open": [
+    "0x401000",
+    "0x8a37f7"
+  ],
+  "absolute_scope_half_open": [
+    "0x401000",
+    "0xa54000"
+  ],
+  "manual_half_open": [
+    [
+      "0x41fbc0",
+      "0x41fbe2"
+    ],
+    [
+      "0x7b3890",
+      "0x7b3894"
+    ],
+    [
+      "0x7b4040",
+      "0x7b4062"
+    ],
+    [
+      "0x88f100",
+      "0x88f125"
+    ],
+    [
+      "0x891920",
+      "0x891939"
+    ],
+    [
+      "0x898b90",
+      "0x898ba9"
+    ],
+    [
+      "0x8a2ab0",
+      "0x8a2ace"
+    ]
+  ],
+  "incoming": {
+    "0x7b3fd0": {
+      "label": "singleton",
+      "absolute_candidates": [],
+      "direct": {
+        "0x422efc": {
+          "owner": "0x422e70",
+          "basis": "W0",
+          "insn": "call 0x7b3fd0"
+        },
+        "0x42f393": {
+          "owner": "0x42f350",
+          "basis": "W0",
+          "insn": "call 0x7b3fd0"
+        },
+        "0x7b404e": {
+          "owner": "0x7b4040",
+          "basis": "manual",
+          "insn": "call 0x7b3fd0"
+        }
+      }
+    },
+    "0x7b3f10": {
+      "label": "construct outer",
+      "absolute_candidates": [],
+      "direct": {
+        "0x7b4010": {
+          "owner": "0x7b3fd0",
+          "basis": "W0",
+          "insn": "call 0x7b3f10"
+        }
+      }
+    },
+    "0x7b3da0": {
+      "label": "construct nub",
+      "absolute_candidates": [],
+      "direct": {
+        "0x7b3f3f": {
+          "owner": "0x7b3f10",
+          "basis": "W0",
+          "insn": "call 0x7b3da0"
+        }
+      }
+    },
+    "0x7b38d0": {
+      "label": "construct handler",
+      "absolute_candidates": [],
+      "direct": {
+        "0x7b3f5b": {
+          "owner": "0x7b3f10",
+          "basis": "W0",
+          "insn": "call 0x7b38d0"
+        }
+      }
+    },
+    "0x7b3870": {
+      "label": "install handler",
+      "absolute_candidates": [],
+      "direct": {
+        "0x7b3f68": {
+          "owner": "0x7b3f10",
+          "basis": "W0",
+          "insn": "call 0x7b3870"
+        }
+      }
+    },
+    "0x7b3890": {
+      "label": "handle",
+      "absolute_candidates": [],
+      "direct": {
+        "0x7b4043": {
+          "owner": "0x7b4040",
+          "basis": "manual",
+          "insn": "call 0x7b3890"
+        }
+      }
+    },
+    "0x7b4040": {
+      "label": "outer virtual callback",
+      "absolute_candidates": [
+        "0x989758"
+      ],
+      "direct": {}
+    },
+    "0x7b39d0": {
+      "label": "receiveRequest",
+      "absolute_candidates": [],
+      "direct": {
+        "0x422f06": {
+          "owner": "0x422e70",
+          "basis": "W0",
+          "insn": "call 0x7b39d0"
+        },
+        "0x42f39d": {
+          "owner": "0x42f350",
+          "basis": "W0",
+          "insn": "call 0x7b39d0"
+        },
+        "0x7b4058": {
+          "owner": "0x7b4040",
+          "basis": "manual",
+          "insn": "call 0x7b39d0"
+        }
+      }
+    },
+    "0x7b3900": {
+      "label": "send wrapper",
+      "absolute_candidates": [],
+      "direct": {
+        "0x7b3b91": {
+          "owner": "0x7b39d0",
+          "basis": "W0",
+          "insn": "call 0x7b3900"
+        },
+        "0x7b3d30": {
+          "owner": "0x7b3c20",
+          "basis": "W0",
+          "insn": "call 0x7b3900"
+        },
+        "0x7bbc75": {
+          "owner": "0x7bbc30",
+          "basis": "W0",
+          "insn": "call 0x7b3900"
+        },
+        "0x7c088d": {
+          "owner": "0x7c07f0",
+          "basis": "W0",
+          "insn": "call 0x7b3900"
+        },
+        "0x7c0ad8": {
+          "owner": "0x7c09f0",
+          "basis": "W0",
+          "insn": "call 0x7b3900"
+        },
+        "0x7c207f": {
+          "owner": "0x7c1f30",
+          "basis": "W0",
+          "insn": "call 0x7b3900"
+        },
+        "0x7cbd68": {
+          "owner": "0x7cbc90",
+          "basis": "W0",
+          "insn": "call 0x7b3900"
+        }
+      }
+    },
+    "0x48c840": {
+      "label": "receive wrapper",
+      "absolute_candidates": [],
+      "direct": {
+        "0x48ce77": {
+          "owner": "0x48ce50",
+          "basis": "W0",
+          "insn": "call 0x48c840"
+        },
+        "0x4901d1": {
+          "owner": "0x490170",
+          "basis": "W0",
+          "insn": "call 0x48c840"
+        },
+        "0x7b3a5b": {
+          "owner": "0x7b39d0",
+          "basis": "W0",
+          "insn": "call 0x48c840"
+        },
+        "0x7cc0de": {
+          "owner": "0x7cbf60",
+          "basis": "W0",
+          "insn": "call 0x48c840"
+        }
+      }
+    },
+    "0x7b3c20": {
+      "label": "control",
+      "absolute_candidates": [],
+      "direct": {
+        "0x7b3e39": {
+          "owner": "0x7b3e00",
+          "basis": "W0",
+          "insn": "call 0x7b3c20"
+        }
+      }
+    },
+    "0x7b3730": {
+      "label": "machined notification",
+      "absolute_candidates": [],
+      "direct": {
+        "0x7b3e47": {
+          "owner": "0x7b3e00",
+          "basis": "W0",
+          "insn": "call 0x7b3730"
+        }
+      }
+    },
+    "0x7b3e00": {
+      "label": "teardown nub",
+      "absolute_candidates": [],
+      "direct": {
+        "0x7b3fa6": {
+          "owner": "0x7b3f90",
+          "basis": "W0",
+          "insn": "call 0x7b3e00"
+        },
+        "0x880b76": {
+          "owner": "0x880b70",
+          "basis": "W0",
+          "insn": "jmp 0x7b3e00"
+        },
+        "0x8a2ac9": {
+          "owner": "0x8a2ab0",
+          "basis": "manual",
+          "insn": "jmp 0x7b3e00"
+        }
+      }
+    },
+    "0x7b3f90": {
+      "label": "deleting destructor",
+      "absolute_candidates": [
+        "0x989754"
+      ],
+      "direct": {}
+    },
+    "0x8a2ab0": {
+      "label": "exit callback",
+      "absolute_candidates": [
+        "0x7b4016"
+      ],
+      "direct": {}
+    },
+    "0x422e70": {
+      "label": "Device/App slot +8",
+      "absolute_candidates": [
+        "0x8a869c"
+      ],
+      "direct": {}
+    },
+    "0x42f350": {
+      "label": "loading callback",
+      "absolute_candidates": [
+        "0x42fafd"
+      ],
+      "direct": {
+        "0x42f66b": {
+          "owner": "0x42f350",
+          "basis": "W0",
+          "insn": "call 0x42f350"
+        }
+      }
+    },
+    "0x43dfb0": {
+      "label": "socket wrapper",
+      "absolute_candidates": [],
+      "direct": {
+        "0x43ee9a": {
+          "owner": "0x43ede0",
+          "basis": "W0",
+          "insn": "call 0x43dfb0"
+        },
+        "0x48fa56": {
+          "owner": "0x48f9c0",
+          "basis": "W0",
+          "insn": "call 0x43dfb0"
+        },
+        "0x7b75cf": {
+          "owner": "0x7b7580",
+          "basis": "W0",
+          "insn": "call 0x43dfb0"
+        },
+        "0x7bb28f": {
+          "owner": "0x7bb1f0",
+          "basis": "W0",
+          "insn": "call 0x43dfb0"
+        },
+        "0x7cc5a1": {
+          "owner": "0x7cc550",
+          "basis": "W0",
+          "insn": "call 0x43dfb0"
+        }
+      }
+    },
+    "0x43e020": {
+      "label": "bind wrapper",
+      "absolute_candidates": [],
+      "direct": {
+        "0x43eea3": {
+          "owner": "0x43ede0",
+          "basis": "W0",
+          "insn": "call 0x43e020"
+        },
+        "0x48fa60": {
+          "owner": "0x48f9c0",
+          "basis": "W0",
+          "insn": "call 0x43e020"
+        },
+        "0x7bb3ac": {
+          "owner": "0x7bb1f0",
+          "basis": "W0",
+          "insn": "call 0x43e020"
+        },
+        "0x7cc5b6": {
+          "owner": "0x7cc550",
+          "basis": "W0",
+          "insn": "call 0x43e020"
+        }
+      }
+    },
+    "0x7cc550": {
+      "label": "temporary endpoint",
+      "absolute_candidates": [],
+      "direct": {
+        "0x7b3822": {
+          "owner": "0x7b3730",
+          "basis": "W0",
+          "insn": "call 0x7cc550"
+        },
+        "0x7b4cfb": {
+          "owner": "0x7b4c00",
+          "basis": "W0",
+          "insn": "call 0x7cc550"
+        }
+      }
+    },
+    "0x7cbf60": {
+      "label": "machined transaction",
+      "absolute_candidates": [],
+      "direct": {
+        "0x7b7630": {
+          "owner": "0x7b7580",
+          "basis": "W0",
+          "insn": "call 0x7cbf60"
+        },
+        "0x7c05f8": {
+          "owner": "0x7c0570",
+          "basis": "W0",
+          "insn": "call 0x7cbf60"
+        },
+        "0x7cc5d0": {
+          "owner": "0x7cc550",
+          "basis": "W0",
+          "insn": "call 0x7cbf60"
+        }
+      }
+    },
+    "0x7cbc90": {
+      "label": "machined send",
+      "absolute_candidates": [],
+      "direct": {
+        "0x48c4df": {
+          "owner": "0x48c460",
+          "basis": "W0",
+          "insn": "call 0x7cbc90"
+        },
+        "0x7cc05d": {
+          "owner": "0x7cbf60",
+          "basis": "W0",
+          "insn": "call 0x7cbc90"
+        }
+      }
+    },
+    "0x7b4c00": {
+      "label": "separate Mercury path",
+      "absolute_candidates": [],
+      "direct": {
+        "0x7bb223": {
+          "owner": "0x7bb1f0",
+          "basis": "W0",
+          "insn": "call 0x7b4c00"
+        },
+        "0x7bb4e2": {
+          "owner": "0x7bb1f0",
+          "basis": "W0",
+          "insn": "call 0x7b4c00"
+        },
+        "0x7bd0e6": {
+          "owner": "0x7bcf60",
+          "basis": "W0",
+          "insn": "call 0x7b4c00"
+        }
+      }
+    },
+    "0x6958ee": {
+      "label": "socket thunk",
+      "absolute_candidates": [],
+      "direct": {
+        "0x43dfbe": {
+          "owner": "0x43dfb0",
+          "basis": "W0",
+          "insn": "call 0x6958ee"
+        },
+        "0x43dff7": {
+          "owner": "0x43dfb0",
+          "basis": "W0",
+          "insn": "call 0x6958ee"
+        }
+      }
+    },
+    "0x6958f4": {
+      "label": "bind thunk",
+      "absolute_candidates": [],
+      "direct": {
+        "0x43e071": {
+          "owner": "0x43e020",
+          "basis": "W0",
+          "insn": "call 0x6958f4"
+        },
+        "0x43e0ad": {
+          "owner": "0x43e020",
+          "basis": "W0",
+          "insn": "call 0x6958f4"
+        }
+      }
+    },
+    "0x695918": {
+      "label": "recvfrom thunk",
+      "absolute_candidates": [],
+      "direct": {
+        "0x48c903": {
+          "owner": "0x48c840",
+          "basis": "W0",
+          "insn": "call 0x695918"
+        }
+      }
+    },
+    "0x82ad9e": {
+      "label": "sendto thunk",
+      "absolute_candidates": [],
+      "direct": {
+        "0x7b39b8": {
+          "owner": "0x7b3900",
+          "basis": "W0",
+          "insn": "call 0x82ad9e"
+        }
+      }
+    }
+  },
+  "selected_ws2_slots": {
+    "0x8a48f8": {
+      "ordinal": 18,
+      "label": "select",
+      "absolute_candidates": [
+        "0x82adb2"
+      ]
+    },
+    "0x8a4904": {
+      "ordinal": 20,
+      "label": "sendto",
+      "absolute_candidates": [
+        "0x82ada0"
+      ]
+    },
+    "0x8a490c": {
+      "ordinal": 6,
+      "label": "getsockname",
+      "absolute_candidates": [
+        "0x82ad94"
+      ]
+    },
+    "0x8a4914": {
+      "ordinal": 19,
+      "label": "send",
+      "absolute_candidates": [
+        "0x6958e4"
+      ]
+    },
+    "0x8a491c": {
+      "ordinal": 23,
+      "label": "socket",
+      "absolute_candidates": [
+        "0x6958f0"
+      ]
+    },
+    "0x8a4920": {
+      "ordinal": 2,
+      "label": "bind",
+      "absolute_candidates": [
+        "0x6958f6"
+      ]
+    },
+    "0x8a4924": {
+      "ordinal": 8,
+      "label": "htonl",
+      "absolute_candidates": [
+        "0x6958fc"
+      ]
+    },
+    "0x8a4928": {
+      "ordinal": 3,
+      "label": "closesocket",
+      "absolute_candidates": [
+        "0x695902"
+      ]
+    },
+    "0x8a492c": {
+      "ordinal": 9,
+      "label": "htons",
+      "absolute_candidates": [
+        "0x695908"
+      ]
+    },
+    "0x8a4934": {
+      "ordinal": 21,
+      "label": "setsockopt",
+      "absolute_candidates": [
+        "0x695914"
+      ]
+    },
+    "0x8a4938": {
+      "ordinal": 17,
+      "label": "recvfrom",
+      "absolute_candidates": [
+        "0x69591a"
+      ]
+    }
+  },
+  "singleton_literal_hits": {
+    "0xa6ebf8": [
+      "0x7b4004",
+      "0x7b4023",
+      "0x8a2abc"
+    ],
+    "0xa6ebfc": [
+      "0x8a2ac5"
+    ],
+    "0xa6ec90": [
+      "0x8a2ab2"
+    ],
+    "0xa6ec98": [
+      "0x7b3ff7",
+      "0x7b3fff",
+      "0x880bb1",
+      "0x880bb9"
+    ]
+  },
+  "table_dwords": {
+    "0x8a4af8": "0x88f100",
+    "0x8a552c": "0x891920",
+    "0x8a6268": "0x898b90",
+    "0xa163bc": "0xa162f8",
+    "0xa16304": "0x8d1a8c",
+    "0xa0d160": "0x8a8694",
+    "0x8a869c": "0x422e70",
+    "0x8a86a4": "0x41fbc0",
+    "0x8c6500": "0x621bc0",
+    "0x8b4c20": "0x4c34c0",
+    "0x989754": "0x7b3f90",
+    "0x989758": "0x7b4040",
+    "0x989548": "0x7b3c00",
+    "0x98954c": "0x4428d0",
+    "0x989550": "0x4428d0",
+    "0x989554": "0x7b38a0"
+  },
+  "binding_labels": {
+    "0x8ccdd4": "addWatcher",
+    "0x8ab228": "BigWorld",
+    "0x8d1a8c": "NoneType",
+    "0x8b1ce8": "serverDiscovery"
+  },
+  "sites": {
+    "frame": {
+      "0x401696": {
+        "owner": "0x4014b0",
+        "basis": "W0",
+        "insn": "movzx eax, byte ptr [0xa53ed0]"
+      },
+      "0x4016a4": {
+        "owner": "0x4014b0",
+        "basis": "W0",
+        "insn": "call 0x42acf0"
+      },
+      "0x42ade9": {
+        "owner": "0x42acf0",
+        "basis": "W0",
+        "insn": "fcomp dword ptr [esi + 0x4f0]"
+      },
+      "0x42adf4": {
+        "owner": "0x42acf0",
+        "basis": "W0",
+        "insn": "jp 0x42afe0"
+      },
+      "0x42ae09": {
+        "owner": "0x42acf0",
+        "basis": "W0",
+        "insn": "cmp byte ptr [esp + 0x44], 0"
+      },
+      "0x42ae0e": {
+        "owner": "0x42acf0",
+        "basis": "W0",
+        "insn": "je 0x42aec1"
+      },
+      "0x42ae3d": {
+        "owner": "0x42acf0",
+        "basis": "W0",
+        "insn": "call 0x6233b0"
+      },
+      "0x42ae50": {
+        "owner": "0x42acf0",
+        "basis": "W0",
+        "insn": "mov eax, dword ptr [edx + 8]"
+      },
+      "0x42ae53": {
+        "owner": "0x42acf0",
+        "basis": "W0",
+        "insn": "call eax"
+      },
+      "0x42aefb": {
+        "owner": "0x42acf0",
+        "basis": "W0",
+        "insn": "mov eax, dword ptr [edx + 0x10]"
+      },
+      "0x621be1": {
+        "owner": "0x621bc0",
+        "basis": "W0",
+        "insn": "mov eax, dword ptr [edx + 8]"
+      },
+      "0x621be8": {
+        "owner": "0x621bc0",
+        "basis": "W0",
+        "insn": "call eax"
+      },
+      "0x62336b": {
+        "owner": "0x623340",
+        "basis": "W0",
+        "insn": "mov dword ptr [esi], 0x8c64f8"
+      },
+      "0x88f102": {
+        "owner": "0x88f100",
+        "basis": "manual",
+        "insn": "push 0x8a86a8"
+      },
+      "0x88f107": {
+        "owner": "0x88f100",
+        "basis": "manual",
+        "insn": "push 0xa0d160"
+      },
+      "0x88f112": {
+        "owner": "0x88f100",
+        "basis": "manual",
+        "insn": "call 0x623e00"
+      },
+      "0x41fbdf": {
+        "owner": "0x41fbc0",
+        "basis": "manual",
+        "insn": "ret 4"
+      },
+      "0x422efc": {
+        "owner": "0x422e70",
+        "basis": "W0",
+        "insn": "call 0x7b3fd0"
+      },
+      "0x422f06": {
+        "owner": "0x422e70",
+        "basis": "W0",
+        "insn": "call 0x7b39d0"
+      }
+    },
+    "loading": {
+      "0x42f94b": {
+        "owner": "0x42f830",
+        "basis": "W0",
+        "insn": "mov dword ptr [0xa53ffc], eax"
+      },
+      "0x42f97c": {
+        "owner": "0x42f830",
+        "basis": "W0",
+        "insn": "je 0x42f9d9"
+      },
+      "0x42f9d4": {
+        "owner": "0x42f830",
+        "basis": "W0",
+        "insn": "jmp 0x42fb21"
+      },
+      "0x42f9f5": {
+        "owner": "0x42f830",
+        "basis": "W0",
+        "insn": "mov dword ptr [0xa53ffc], ebx"
+      },
+      "0x42fafc": {
+        "owner": "0x42f830",
+        "basis": "W0",
+        "insn": "push 0x42f350"
+      },
+      "0x42fb0c": {
+        "owner": "0x42f830",
+        "basis": "W0",
+        "insn": "call 0x4c3bd0"
+      },
+      "0x4c3c20": {
+        "owner": "0x4c3bd0",
+        "basis": "W0",
+        "insn": "mov dword ptr [esi + 0xc], eax"
+      },
+      "0x4c3511": {
+        "owner": "0x4c34c0",
+        "basis": "W0",
+        "insn": "mov eax, dword ptr [esi + 0xc]"
+      },
+      "0x4c351d": {
+        "owner": "0x4c34c0",
+        "basis": "W0",
+        "insn": "call eax"
+      },
+      "0x42f37c": {
+        "owner": "0x42f350",
+        "basis": "W0",
+        "insn": "call 0x401000"
+      },
+      "0x42f383": {
+        "owner": "0x42f350",
+        "basis": "W0",
+        "insn": "je 0x42f6c0"
+      },
+      "0x42f38b": {
+        "owner": "0x42f350",
+        "basis": "W0",
+        "insn": "cmp dword ptr [0xa53ffc], edi"
+      },
+      "0x42f391": {
+        "owner": "0x42f350",
+        "basis": "W0",
+        "insn": "je 0x42f3a9"
+      },
+      "0x42f393": {
+        "owner": "0x42f350",
+        "basis": "W0",
+        "insn": "call 0x7b3fd0"
+      },
+      "0x42f39d": {
+        "owner": "0x42f350",
+        "basis": "W0",
+        "insn": "call 0x7b39d0"
+      },
+      "0x42f66b": {
+        "owner": "0x42f350",
+        "basis": "W0",
+        "insn": "call 0x42f350"
+      }
+    },
+    "lifetime": {
+      "0x7b3ff5": {
+        "owner": "0x7b3fd0",
+        "basis": "W0",
+        "insn": "test byte ptr [0xa6ec98], al"
+      },
+      "0x7b3ffb": {
+        "owner": "0x7b3fd0",
+        "basis": "W0",
+        "insn": "jne 0x7b4022"
+      },
+      "0x7b3ffd": {
+        "owner": "0x7b3fd0",
+        "basis": "W0",
+        "insn": "or dword ptr [0xa6ec98], eax"
+      },
+      "0x7b4003": {
+        "owner": "0x7b3fd0",
+        "basis": "W0",
+        "insn": "mov ecx, 0xa6ebf8"
+      },
+      "0x7b4010": {
+        "owner": "0x7b3fd0",
+        "basis": "W0",
+        "insn": "call 0x7b3f10"
+      },
+      "0x7b4015": {
+        "owner": "0x7b3fd0",
+        "basis": "W0",
+        "insn": "push 0x8a2ab0"
+      },
+      "0x7b401a": {
+        "owner": "0x7b3fd0",
+        "basis": "W0",
+        "insn": "call 0x694c8c"
+      },
+      "0x7b4022": {
+        "owner": "0x7b3fd0",
+        "basis": "W0",
+        "insn": "mov eax, 0xa6ebf8"
+      },
+      "0x7b3f3a": {
+        "owner": "0x7b3f10",
+        "basis": "W0",
+        "insn": "lea edi, [esi + 4]"
+      },
+      "0x7b3f3f": {
+        "owner": "0x7b3f10",
+        "basis": "W0",
+        "insn": "call 0x7b3da0"
+      },
+      "0x7b3f44": {
+        "owner": "0x7b3f10",
+        "basis": "W0",
+        "insn": "lea ebx, [esi + 0x98]"
+      },
+      "0x7b3f55": {
+        "owner": "0x7b3f10",
+        "basis": "W0",
+        "insn": "mov dword ptr [esi], 0x989754"
+      },
+      "0x7b3f5b": {
+        "owner": "0x7b3f10",
+        "basis": "W0",
+        "insn": "call 0x7b38d0"
+      },
+      "0x7b3f68": {
+        "owner": "0x7b3f10",
+        "basis": "W0",
+        "insn": "call 0x7b3870"
+      },
+      "0x7b3db1": {
+        "owner": "0x7b3da0",
+        "basis": "W0",
+        "insn": "mov byte ptr [esi + 4], bl"
+      },
+      "0x7b3db4": {
+        "owner": "0x7b3da0",
+        "basis": "W0",
+        "insn": "mov dword ptr [esi + 8], ebx"
+      },
+      "0x7b3db7": {
+        "owner": "0x7b3da0",
+        "basis": "W0",
+        "insn": "mov byte ptr [esi + 0xc], bl"
+      },
+      "0x7b3dd5": {
+        "owner": "0x7b3da0",
+        "basis": "W0",
+        "insn": "mov byte ptr [esi + 0x20], bl"
+      },
+      "0x7b3de8": {
+        "owner": "0x7b3da0",
+        "basis": "W0",
+        "insn": "mov dword ptr [esi + 0x30], ebx"
+      },
+      "0x7b3deb": {
+        "owner": "0x7b3da0",
+        "basis": "W0",
+        "insn": "mov dword ptr [esi + 0x24], 0xffffffff"
+      },
+      "0x7b38d6": {
+        "owner": "0x7b38d0",
+        "basis": "W0",
+        "insn": "mov dword ptr [eax], 0x989548"
+      },
+      "0x7b38dc": {
+        "owner": "0x7b38d0",
+        "basis": "W0",
+        "insn": "mov dword ptr [eax + 4], ecx"
+      },
+      "0x7b3870": {
+        "owner": "0x7b3870",
+        "basis": "W0",
+        "insn": "cmp byte ptr [ecx + 0xc], 0"
+      },
+      "0x7b388a": {
+        "owner": "0x7b3870",
+        "basis": "W0",
+        "insn": "mov dword ptr [ecx + 8], eax"
+      }
+    },
+    "receive": {
+      "0x7b3890": {
+        "owner": "0x7b3890",
+        "basis": "manual",
+        "insn": "mov eax, dword ptr [ecx + 0x24]"
+      },
+      "0x7b4043": {
+        "owner": "0x7b4040",
+        "basis": "manual",
+        "insn": "call 0x7b3890"
+      },
+      "0x7b4048": {
+        "owner": "0x7b4040",
+        "basis": "manual",
+        "insn": "cmp dword ptr [esp + 4], eax"
+      },
+      "0x7b404c": {
+        "owner": "0x7b4040",
+        "basis": "manual",
+        "insn": "jne 0x7b405d"
+      },
+      "0x7b4058": {
+        "owner": "0x7b4040",
+        "basis": "manual",
+        "insn": "call 0x7b39d0"
+      },
+      "0x7b39e1": {
+        "owner": "0x7b39d0",
+        "basis": "W0",
+        "insn": "cmp byte ptr [esi + 0x20], 0"
+      },
+      "0x7b39e5": {
+        "owner": "0x7b39d0",
+        "basis": "W0",
+        "insn": "jne 0x7b39f9"
+      },
+      "0x7b39e7": {
+        "owner": "0x7b39d0",
+        "basis": "W0",
+        "insn": "xor al, al"
+      },
+      "0x7b39f8": {
+        "owner": "0x7b39d0",
+        "basis": "W0",
+        "insn": "ret"
+      },
+      "0x7b39fc": {
+        "owner": "0x7b39d0",
+        "basis": "W0",
+        "insn": "cmp dword ptr [esi + 8], ebx"
+      },
+      "0x7b3a21": {
+        "owner": "0x7b39d0",
+        "basis": "W0",
+        "insn": "cmp byte ptr [esi + 0xc], bl"
+      },
+      "0x7b3a53": {
+        "owner": "0x7b39d0",
+        "basis": "W0",
+        "insn": "lea ecx, [esi + 0x24]"
+      },
+      "0x7b3a57": {
+        "owner": "0x7b39d0",
+        "basis": "W0",
+        "insn": "mov byte ptr [esi + 0xc], 1"
+      },
+      "0x7b3a5b": {
+        "owner": "0x7b39d0",
+        "basis": "W0",
+        "insn": "call 0x48c840"
+      },
+      "0x48c841": {
+        "owner": "0x48c840",
+        "basis": "W0",
+        "insn": "mov eax, dword ptr [0xa6ecac]"
+      },
+      "0x48c848": {
+        "owner": "0x48c840",
+        "basis": "W0",
+        "insn": "je 0x48c8c9"
+      },
+      "0x48c8c9": {
+        "owner": "0x48c840",
+        "basis": "W0",
+        "insn": "cmp dword ptr [0xa6eca4], 0"
+      },
+      "0x48c903": {
+        "owner": "0x48c840",
+        "basis": "W0",
+        "insn": "call 0x695918"
+      },
+      "0x7b3aa2": {
+        "owner": "0x7b39d0",
+        "basis": "W0",
+        "insn": "cmp eax, 8"
+      },
+      "0x7b3b0f": {
+        "owner": "0x7b39d0",
+        "basis": "W0",
+        "insn": "call edx"
+      },
+      "0x7b3b61": {
+        "owner": "0x7b39d0",
+        "basis": "W0",
+        "insn": "call eax"
+      },
+      "0x7b3bd9": {
+        "owner": "0x7b39d0",
+        "basis": "W0",
+        "insn": "call edx"
+      },
+      "0x7b3b91": {
+        "owner": "0x7b39d0",
+        "basis": "W0",
+        "insn": "call 0x7b3900"
+      },
+      "0x7b3b9d": {
+        "owner": "0x7b39d0",
+        "basis": "W0",
+        "insn": "mov byte ptr [esi + 0xc], 0"
+      }
+    },
+    "control": {
+      "0x7b3c41": {
+        "owner": "0x7b3c20",
+        "basis": "W0",
+        "insn": "mov ecx, dword ptr [esi + 0x24]"
+      },
+      "0x7b3c44": {
+        "owner": "0x7b3c20",
+        "basis": "W0",
+        "insn": "push 0x20"
+      },
+      "0x7b3c49": {
+        "owner": "0x7b3c20",
+        "basis": "W0",
+        "insn": "push 0xffff"
+      },
+      "0x7b3c53": {
+        "owner": "0x7b3c20",
+        "basis": "W0",
+        "insn": "mov byte ptr [esp + 0x27], 1"
+      },
+      "0x7b3c58": {
+        "owner": "0x7b3c20",
+        "basis": "W0",
+        "insn": "call 0x695912"
+      },
+      "0x7b3c5f": {
+        "owner": "0x7b3c20",
+        "basis": "W0",
+        "insn": "je 0x7b3c77"
+      },
+      "0x7b3d04": {
+        "owner": "0x7b3c20",
+        "basis": "W0",
+        "insn": "push 0x4e31"
+      },
+      "0x7b3d10": {
+        "owner": "0x7b3c20",
+        "basis": "W0",
+        "insn": "call 0x695906"
+      },
+      "0x7b3d1a": {
+        "owner": "0x7b3c20",
+        "basis": "W0",
+        "insn": "push 0x70"
+      },
+      "0x7b3d28": {
+        "owner": "0x7b3c20",
+        "basis": "W0",
+        "insn": "mov dword ptr [esp + 0x24], 0xffffffff"
+      },
+      "0x7b3d30": {
+        "owner": "0x7b3c20",
+        "basis": "W0",
+        "insn": "call 0x7b3900"
+      },
+      "0x7b3d35": {
+        "owner": "0x7b3c20",
+        "basis": "W0",
+        "insn": "cmp eax, 0x70"
+      },
+      "0x7b3d5e": {
+        "owner": "0x7b3c20",
+        "basis": "W0",
+        "insn": "mov byte ptr [esp + 0x27], bl"
+      },
+      "0x7b3d62": {
+        "owner": "0x7b3c20",
+        "basis": "W0",
+        "insn": "call 0x695912"
+      },
+      "0x7b3d69": {
+        "owner": "0x7b3c20",
+        "basis": "W0",
+        "insn": "je 0x7b3d7a"
+      },
+      "0x7b3906": {
+        "owner": "0x7b3900",
+        "basis": "W0",
+        "insn": "mov eax, dword ptr [esi + 0xc]"
+      },
+      "0x7b390b": {
+        "owner": "0x7b3900",
+        "basis": "W0",
+        "insn": "je 0x7b39a2"
+      },
+      "0x7b3995": {
+        "owner": "0x7b3900",
+        "basis": "W0",
+        "insn": "call 0x6958e2"
+      },
+      "0x7b39b8": {
+        "owner": "0x7b3900",
+        "basis": "W0",
+        "insn": "call 0x82ad9e"
+      }
+    },
+    "teardown": {
+      "0x8a2ac4": {
+        "owner": "0x8a2ab0",
+        "basis": "manual",
+        "insn": "mov ecx, 0xa6ebfc"
+      },
+      "0x8a2ac9": {
+        "owner": "0x8a2ab0",
+        "basis": "manual",
+        "insn": "jmp 0x7b3e00"
+      },
+      "0x7b3fa6": {
+        "owner": "0x7b3f90",
+        "basis": "W0",
+        "insn": "call 0x7b3e00"
+      },
+      "0x880b76": {
+        "owner": "0x880b70",
+        "basis": "W0",
+        "insn": "jmp 0x7b3e00"
+      },
+      "0x7b3e2c": {
+        "owner": "0x7b3e00",
+        "basis": "W0",
+        "insn": "cmp byte ptr [esi + 4], bl"
+      },
+      "0x7b3e33": {
+        "owner": "0x7b3e00",
+        "basis": "W0",
+        "insn": "je 0x7b3e4c"
+      },
+      "0x7b3e39": {
+        "owner": "0x7b3e00",
+        "basis": "W0",
+        "insn": "call 0x7b3c20"
+      },
+      "0x7b3e40": {
+        "owner": "0x7b3e00",
+        "basis": "W0",
+        "insn": "jne 0x7b3e4c"
+      },
+      "0x7b3e44": {
+        "owner": "0x7b3e00",
+        "basis": "W0",
+        "insn": "mov byte ptr [esi + 4], bl"
+      },
+      "0x7b3e47": {
+        "owner": "0x7b3e00",
+        "basis": "W0",
+        "insn": "call 0x7b3730"
+      },
+      "0x7b3e4c": {
+        "owner": "0x7b3e00",
+        "basis": "W0",
+        "insn": "cmp dword ptr [esi + 0x24], -1"
+      },
+      "0x7b3e53": {
+        "owner": "0x7b3e00",
+        "basis": "W0",
+        "insn": "je 0x7b3e7b"
+      },
+      "0x7b3e58": {
+        "owner": "0x7b3e00",
+        "basis": "W0",
+        "insn": "call 0x695900"
+      },
+      "0x7b3e75": {
+        "owner": "0x7b3e00",
+        "basis": "W0",
+        "insn": "mov dword ptr [edi], 0xffffffff"
+      },
+      "0x7b3ea4": {
+        "owner": "0x7b3e00",
+        "basis": "W0",
+        "insn": "call 0x695900"
+      }
+    },
+    "temporary": {
+      "0x7b3781": {
+        "owner": "0x7b3730",
+        "basis": "W0",
+        "insn": "cmp byte ptr [esi + 4], 0"
+      },
+      "0x7b380f": {
+        "owner": "0x7b3730",
+        "basis": "W0",
+        "insn": "push 0x7f000001"
+      },
+      "0x7b3814": {
+        "owner": "0x7b3730",
+        "basis": "W0",
+        "insn": "call 0x6958fa"
+      },
+      "0x7b3819": {
+        "owner": "0x7b3730",
+        "basis": "W0",
+        "insn": "push 0"
+      },
+      "0x7b381b": {
+        "owner": "0x7b3730",
+        "basis": "W0",
+        "insn": "push eax"
+      },
+      "0x7b381c": {
+        "owner": "0x7b3730",
+        "basis": "W0",
+        "insn": "push 0"
+      },
+      "0x7b3822": {
+        "owner": "0x7b3730",
+        "basis": "W0",
+        "insn": "call 0x7cc550"
+      },
+      "0x7cc597": {
+        "owner": "0x7cc550",
+        "basis": "W0",
+        "insn": "push 2"
+      },
+      "0x7cc5a1": {
+        "owner": "0x7cc550",
+        "basis": "W0",
+        "insn": "call 0x43dfb0"
+      },
+      "0x7cc5aa": {
+        "owner": "0x7cc550",
+        "basis": "W0",
+        "insn": "je 0x7cc613"
+      },
+      "0x7cc5b6": {
+        "owner": "0x7cc550",
+        "basis": "W0",
+        "insn": "call 0x43e020"
+      },
+      "0x7cc5bd": {
+        "owner": "0x7cc550",
+        "basis": "W0",
+        "insn": "jne 0x7cc613"
+      },
+      "0x7cc5d0": {
+        "owner": "0x7cc550",
+        "basis": "W0",
+        "insn": "call 0x7cbf60"
+      },
+      "0x7cc5dc": {
+        "owner": "0x7cc550",
+        "basis": "W0",
+        "insn": "call 0x695900"
+      },
+      "0x7cc618": {
+        "owner": "0x7cc550",
+        "basis": "W0",
+        "insn": "call 0x695900"
+      },
+      "0x43e02e": {
+        "owner": "0x43e020",
+        "basis": "W0",
+        "insn": "cmp dword ptr [0xa6eca8], 0"
+      },
+      "0x43e04b": {
+        "owner": "0x43e020",
+        "basis": "W0",
+        "insn": "push 0x7f000001"
+      },
+      "0x43e071": {
+        "owner": "0x43e020",
+        "basis": "W0",
+        "insn": "call 0x6958f4"
+      },
+      "0x43e0ad": {
+        "owner": "0x43e020",
+        "basis": "W0",
+        "insn": "call 0x6958f4"
+      }
+    },
+    "separate_logger": {
+      "0x43ee5f": {
+        "owner": "0x43ede0",
+        "basis": "W0",
+        "insn": "lea esi, [edi + 0x30]"
+      },
+      "0x43ee75": {
+        "owner": "0x43ede0",
+        "basis": "W0",
+        "insn": "mov dword ptr [esi + 0xc], ebx"
+      },
+      "0x43ee9a": {
+        "owner": "0x43ede0",
+        "basis": "W0",
+        "insn": "call 0x43dfb0"
+      },
+      "0x43eea3": {
+        "owner": "0x43ede0",
+        "basis": "W0",
+        "insn": "call 0x43e020"
+      },
+      "0x43ef25": {
+        "owner": "0x43ede0",
+        "basis": "W0",
+        "insn": "push esi"
+      },
+      "0x43ef3c": {
+        "owner": "0x43ede0",
+        "basis": "W0",
+        "insn": "call 0x7c2410"
+      },
+      "0x7c2496": {
+        "owner": "0x7c2410",
+        "basis": "W0",
+        "insn": "mov dword ptr [esi + 0x40], eax"
+      },
+      "0x7c24f8": {
+        "owner": "0x7c2410",
+        "basis": "W0",
+        "insn": "call 0x7c2180"
+      },
+      "0x7c2193": {
+        "owner": "0x7c2180",
+        "basis": "W0",
+        "insn": "call 0x7c0570"
+      },
+      "0x7c05e4": {
+        "owner": "0x7c0570",
+        "basis": "W0",
+        "insn": "mov ecx, dword ptr [esi + 0x40]"
+      },
+      "0x7c05ec": {
+        "owner": "0x7c0570",
+        "basis": "W0",
+        "insn": "push -1"
+      },
+      "0x7c05f8": {
+        "owner": "0x7c0570",
+        "basis": "W0",
+        "insn": "call 0x7cbf60"
+      },
+      "0x7cbfa5": {
+        "owner": "0x7cbf60",
+        "basis": "W0",
+        "insn": "cmp dword ptr [ebp + 0xc], -1"
+      },
+      "0x7cbfbb": {
+        "owner": "0x7cbf60",
+        "basis": "W0",
+        "insn": "jne 0x7cbfd8"
+      },
+      "0x7cbfd3": {
+        "owner": "0x7cbf60",
+        "basis": "W0",
+        "insn": "call 0x695912"
+      },
+      "0x7cc049": {
+        "owner": "0x7cbf60",
+        "basis": "W0",
+        "insn": "push 0x4e32"
+      },
+      "0x7cc052": {
+        "owner": "0x7cbf60",
+        "basis": "W0",
+        "insn": "call 0x695906"
+      },
+      "0x7cc05d": {
+        "owner": "0x7cbf60",
+        "basis": "W0",
+        "insn": "call 0x7cbc90"
+      },
+      "0x7cbd68": {
+        "owner": "0x7cbc90",
+        "basis": "W0",
+        "insn": "call 0x7b3900"
+      },
+      "0x7cc0de": {
+        "owner": "0x7cbf60",
+        "basis": "W0",
+        "insn": "call 0x48c840"
+      }
+    },
+    "peer_discovery": {
+      "0x891920": {
+        "owner": "0x891920",
+        "basis": "manual",
+        "insn": "push 0x48fb10"
+      },
+      "0x891925": {
+        "owner": "0x891920",
+        "basis": "manual",
+        "insn": "push 0x8b1ce8"
+      },
+      "0x89192a": {
+        "owner": "0x891920",
+        "basis": "manual",
+        "insn": "push 0x8ab228"
+      },
+      "0x891934": {
+        "owner": "0x891920",
+        "basis": "manual",
+        "insn": "call 0x65a6f0"
+      }
+    },
+    "address_query": {
+      "0x7b3768": {
+        "owner": "0x7b3730",
+        "basis": "W0",
+        "insn": "lea ecx, [esi + 0x24]"
+      },
+      "0x7b3773": {
+        "owner": "0x7b3730",
+        "basis": "W0",
+        "insn": "call 0x7b3600"
+      },
+      "0x7b3615": {
+        "owner": "0x7b3600",
+        "basis": "W0",
+        "insn": "cmp dword ptr [eax + 0xc], 0"
+      },
+      "0x7b365e": {
+        "owner": "0x7b3600",
+        "basis": "W0",
+        "insn": "call 0x82ad92"
+      },
+      "0x82ad92": {
+        "owner": "0x82ad92",
+        "basis": "W0",
+        "insn": "jmp dword ptr [0x8a490c]"
+      }
+    },
+    "script_binding": {
+      "0x898b90": {
+        "owner": "0x898b90",
+        "basis": "manual",
+        "insn": "push 0x6f7690"
+      },
+      "0x898b95": {
+        "owner": "0x898b90",
+        "basis": "manual",
+        "insn": "push 0x8ccdd4"
+      },
+      "0x898b9a": {
+        "owner": "0x898b90",
+        "basis": "manual",
+        "insn": "push 0x8ab228"
+      },
+      "0x898ba4": {
+        "owner": "0x898b90",
+        "basis": "manual",
+        "insn": "call 0x65a6a0"
+      },
+      "0x6f7690": {
+        "owner": "0x6f7690",
+        "basis": "W0",
+        "insn": "add dword ptr [0xa163b8], 1"
+      },
+      "0x6f7697": {
+        "owner": "0x6f7690",
+        "basis": "W0",
+        "insn": "mov eax, 0xa163b8"
+      },
+      "0x6f769c": {
+        "owner": "0x6f7690",
+        "basis": "W0",
+        "insn": "ret"
+      }
+    }
+  }
+}

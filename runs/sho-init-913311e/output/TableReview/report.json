@@ -1,0 +1,230 @@
+{
+ "image": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+ "functions": "e802a8a0960dc9f8bfb683ed6e2d5f61decf08660b5b3050b47f6c4fd9d1222e",
+ "entries": 34029,
+ "tables": {
+  "C": {
+   "begin": "0x8a68d4",
+   "end_exclusive": "0x8a68e0",
+   "slots": 3,
+   "null": 1,
+   "nonnull": 2,
+   "first_nonnull": "0x694ec8",
+   "last_nonnull": "0x6958aa",
+   "word_at_end": "0x0",
+   "null_runs": 1
+  },
+  "C++": {
+   "begin": "0x8a4a48",
+   "end_exclusive": "0x8a68d0",
+   "slots": 1954,
+   "null": 653,
+   "nonnull": 1301,
+   "first_nonnull": "0x694c9e",
+   "last_nonnull": "0x89cb70",
+   "word_at_end": "0x0",
+   "null_runs": 40
+  }
+ },
+ "disposition": {
+  "defined": 1170,
+  "existing": 133
+ },
+ "root_name_source": {
+  "DEFAULT": 1303
+ },
+ "instructions_checked": 12242,
+ "exits": {
+  "leaves-by-jmp": 1,
+  "ret": 1306
+ },
+ "outgoing": {
+  "C/call/entry": 1,
+  "C/call/unowned-undecoded": 3,
+  "C/icall/import": 6,
+  "C++/call/entry": 1673,
+  "C++/call/thunk-entry": 11,
+  "C++/icall/computed": 19,
+  "C++/icall/import": 296,
+  "boot/call/entry": 5,
+  "boot/call/thunk-entry": 3,
+  "boot/icall/cell-zero": 1,
+  "boot/icall/import": 7,
+  "boot/jmp/entry": 1
+ },
+ "missing": {
+  "unowned-undecoded": [
+   "0x6955fe",
+   "0x69573a",
+   "0x695763"
+  ]
+ },
+ "startup_closure": {
+  "bodies": 27,
+  "uncovered": {
+   "0x69573a": {
+    "bytes": 41,
+    "instructions": 18,
+    "listing_header": false,
+    "calls": [
+     "0x6958d6",
+     "0x6958d0"
+    ],
+    "import": "",
+    "empty_callback_walk": null,
+    "decode": [
+     "push esi",
+     "push 0x30000",
+     "push 0x10000",
+     "xor esi,esi",
+     "push esi",
+     "call 0x6958d6",
+     "add esp,0xc",
+     "test eax,eax",
+     "je 0x695761",
+     "push esi",
+     "push esi",
+     "push esi",
+     "push esi",
+     "push esi",
+     "call 0x6958d0",
+     "add esp,0x14",
+     "pop esi",
+     "ret"
+    ],
+    "encoded_direct_sites": [
+     "0x694f90"
+    ]
+   },
+   "0x6958d0": {
+    "bytes": 6,
+    "instructions": 1,
+    "listing_header": false,
+    "calls": [],
+    "import": "MSVCR80.dll!_invoke_watson",
+    "empty_callback_walk": null,
+    "decode": [
+     "ijmp 0x8a4500"
+    ],
+    "encoded_direct_sites": [
+     "0x695759"
+    ]
+   },
+   "0x6958d6": {
+    "bytes": 6,
+    "instructions": 1,
+    "listing_header": false,
+    "calls": [],
+    "import": "MSVCR80.dll!_controlfp_s",
+    "empty_callback_walk": null,
+    "decode": [
+     "ijmp 0x8a44fc"
+    ],
+    "encoded_direct_sites": [
+     "0x695748"
+    ]
+   },
+   "0x695763": {
+    "bytes": 3,
+    "instructions": 2,
+    "listing_header": false,
+    "calls": [],
+    "import": "",
+    "empty_callback_walk": null,
+    "decode": [
+     "xor eax,eax",
+     "ret"
+    ],
+    "encoded_direct_sites": [
+     "0x694f76"
+    ]
+   },
+   "0x6955fe": {
+    "bytes": 36,
+    "instructions": 17,
+    "listing_header": false,
+    "calls": [],
+    "import": "",
+    "empty_callback_walk": [
+     "0x999b9c",
+     "0x999b9c"
+    ],
+    "decode": [
+     "push esi",
+     "push edi",
+     "mov eax,0x999b9c",
+     "mov edi,0x999b9c",
+     "cmp eax,edi",
+     "mov esi,eax",
+     "jae 0x69561f",
+     "load eax,[esi]",
+     "test eax,eax",
+     "je 0x695618",
+     "icall eax",
+     "add esi,0x4",
+     "cmp esi,edi",
+     "jb 0x695610",
+     "pop edi",
+     "pop esi",
+     "ret"
+    ],
+    "encoded_direct_sites": [
+     "0x694f71"
+    ]
+   }
+  }
+ },
+ "exit_walk_695622": [
+  "0x999ba4",
+  "0x999ba4"
+ ],
+ "managed_flag": 0,
+ "c_returns": {
+  "0x694ec8": {
+   "rets": 1,
+   "zero": true
+  },
+  "0x6958aa": {
+   "rets": 1,
+   "zero": true
+  }
+ },
+ "tail_bodies": {
+  "0x4332b0": {
+   "root": "0x88f6f0",
+   "encoded_direct_sites": [
+    "0x88f6f5"
+   ],
+   "encoded_pointers": 0
+  },
+  "0x4a2f00": {
+   "root": "0x891f20",
+   "encoded_direct_sites": [
+    "0x891f25"
+   ],
+   "encoded_pointers": 0
+  },
+  "0x53a1a0": {
+   "root": "0x894770",
+   "encoded_direct_sites": [
+    "0x894775"
+   ],
+   "encoded_pointers": 0
+  },
+  "0x61fdb0": {
+   "root": "0x8974a0",
+   "encoded_direct_sites": [
+    "0x8974a5"
+   ],
+   "encoded_pointers": 0
+  },
+  "0x7c56e0": {
+   "root": "0x89a380",
+   "encoded_direct_sites": [
+    "0x89a380"
+   ],
+   "encoded_pointers": 0
+  }
+ },
+ "bands_read": 8
+}

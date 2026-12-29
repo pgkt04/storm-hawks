@@ -1,0 +1,85 @@
+--- a/tools/lift/whole/check_local_services.py
++++ b/tools/lift/whole/check_local_services.py
+@@ -77,2 +77,14 @@
+ WINDOW_CALLS = {0x4014fb: 'load_cursor', 0x401531: 'register_class'}
+-RESTRICTED = LIBRARIES.keys() | PATH_ABI.keys() | LDIV_ABI.keys() | RELEASE_ABI.keys() | WINDOW_ABI.keys()
++TIMER_ABI = {'period_begin': ('WINMM.dll', 'timeBeginPeriod', 1, False, True),
++             'period_end': ('WINMM.dll', 'timeEndPeriod', 1, False, True),
++             'time_get': ('WINMM.dll', 'timeGetTime', 0, False, True)}
++TIMER_CALLS = {0x4015e8: 'period_begin', 0x4016c4: 'period_end',
++               0x42b3c5: 'period_begin', 0x42b3cb: 'time_get'}
++# These must also be accounted for, including their active stop statements.
++TIMER_REFUSALS = {0x420518: 'time_get', 0x42f327: 'time_get'}
++TIMER_PARENTS = {(0x694e24, 0x4014b0, 0x694e29, '0x694ce9'),
++                 (0x401600, 0x42b310, 0x401605, '0x4014b0'),
++                 (0x42b393, 0x811b80, 0x42b398, '0x42b310')}
++RESTRICTED = (LIBRARIES.keys() | PATH_ABI.keys() | LDIV_ABI.keys() | RELEASE_ABI.keys() |
++              WINDOW_ABI.keys() | TIMER_ABI.keys())
++
+@@ -218,1 +230,3 @@
++    if TIMER_ABI.keys() & set(names):
++        required.update(TIMER_ABI)
+     if WINDOW_ABI.keys() & set(names):
+@@ -615,1 +629,32 @@
++def timer_sites(pe, imports, functions, denied, owner, base, text):
++    # All occurrences of each *operand*, not just the currently granted calls.
++    slots = {}
++    for name, slot in (('period_begin', 0x8a48d8), ('period_end', 0x8a48dc), ('time_get', 0x8a48e0)):
++        symbol = TIMER_ABI[name][:2]
++        need([va for va, key in imports.items() if key == symbol] == [slot], 'timer', 'wrong or duplicate import')
++        operand = struct.pack('<I', slot)
++        pcs = {pc for pc, service in (TIMER_CALLS | TIMER_REFUSALS).items() if service == name}
++        hits = {base + m.start() - 2 for m in re.finditer(re.escape(operand), text)}
++        need(hits == pcs and all(pe.raw(pc - pe.base, 6) == b'\xff\x15' + operand for pc in pcs),
++             'timer', f'{name} changed import use')
++        slots[slot] = name, '!'.join(symbol)
++    # Bind argument setup, neighboring import and first result use, including the two refusals.
++    for home, first, limit, pin in (
++        (0x4014b0, 0x4015e6, 0x401605, '49c3132fc0bd0106fc210cb925c883d1f5d31ef47d1a622e1d43a58989c1b937'),
++        (0x4014b0, 0x4016c2, 0x4016e3, 'b647119fb3a9b464c55d1681127c4cc8f8027f52973b391f9433c7fadee27a30'),
++        (0x420510, 0x420510, 0x420527, '7fd2809603fc06ec7888090abb127c44be8f0fd7529f53ee84952128338e65be'),
++        (0x42b310, 0x42b3b3, 0x42b3f2, '6522e3946e7147ae0a486fb0f9132b1ee77b716819dcb05042130e08e590d087'),
++        (0x42f170, 0x42f31e, 0x42f344, 'eee1b641e914ec2ac759b426f02083ff431dc833c1beaa1b82e3592009d679e5'),
++    ):
++        need(home in functions and not functions[home][0] and
++             all(owner(va) == home and va not in denied for va in range(first, limit)) and
++             hashlib.sha256(pe.raw(first - pe.base, limit - first)).hexdigest() == pin,
++             'timer', f'{first:#x} wrong bytes, owner or policy')
++    for pc, target, resume, home in TIMER_PARENTS:
++        need(all(owner(v) == int(home, 16) and v not in denied for v in range(pc, resume + 1)) and
++             pe.raw(pc - pe.base, 5) == b'\xe8' + struct.pack('<i', target - resume),
++             'timer', f'{pc:#x} wrong direct caller')
++    return slots
++
++
+ def derive(pe, sites, functions, denied, imports, grants, ordinals):
+@@ -660,1 +705,4 @@
++    if 'period_begin' in ordinals:
++        slots.update(timer_sites(pe, imports, functions, denied, home_at, base, text))
++        approved.update(TIMER_CALLS)
+     if 'load_cursor' in ordinals:
+@@ -689,1 +737,4 @@
+         restricted = size == 5 or service[0] in RESTRICTED
++        if service[0] in TIMER_ABI:
++            need(size == 6 and eligible and home == owner and following == va + size,
++                 'timer', f'{va:#x} missing direct same-owner continuation')
+@@ -771,1 +822,6 @@
++    if 'period_begin' in ordinals:
++        need(all(edge in edges and edge[0] not in framed for edge in TIMER_PARENTS),
++             'timer', 'missing ordinary parent edge')
++        need(TIMER_REFUSALS.keys() <= stops.keys() and TIMER_REFUSALS.keys() <= direct,
++             'timer', 'missing direct tick refusal')
+     raw = set()
+@@ -1050,1 +1106,2 @@
++    cli.add_argument('--require-timer-services', action='store_true', help='require the restricted timer profile')
+     a = cli.parse_args()
+@@ -1087,1 +1144,5 @@
++            if 'period_begin' in counts:
++                expected += len(TIMER_CALLS)
++                need({name: counts.get(name) for name in TIMER_ABI} == Counter(TIMER_CALLS.values()),
++                     'coverage', 'wrong timer counts')
+             if 'load_cursor' in counts:
+@@ -1092,1 +1153,3 @@
++        need(not a.require_timer_services or TIMER_ABI.keys() <= counts.keys(),
++             'coverage', 'restricted timer profile required')
+     except (Reject, OSError, ValueError, KeyError, IndexError, struct.error) as why:

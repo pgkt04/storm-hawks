@@ -1,0 +1,188 @@
+{
+  "baseline": {
+    "catalog": "6c9d356ea94d056bbcd25f284c296b4ab91b3187f8d93c7441cd86be40993fec",
+    "extra_services": 7,
+    "sites": "b938f55a8e543c2971b1b073c5537a696abc7610b454974d62eb0742d5becdca"
+  },
+  "counter_grants": [],
+  "held": {
+    "0x74f4b6": {
+      "branch": "JZ",
+      "bypass": "0x74f4ab",
+      "conditional_ret": "0x74f4eb",
+      "fallthrough": "0x74f4c0",
+      "owner": "0x74f490",
+      "push": "0x74f4b5",
+      "resume": "0x74f4bc",
+      "slot": "0x8a413c",
+      "status": "HOLD",
+      "stopped_consumer": "0x74f4c6",
+      "taken": "0x74f4dc"
+    },
+    "0x74f581": {
+      "branch": "JL",
+      "bypass": "0x74f577",
+      "conditional_ret": "0x74f596",
+      "fallthrough": "0x74f58b",
+      "owner": "0x74f570",
+      "push": "0x74f579",
+      "resume": "0x74f587",
+      "slot": "0x8a4144",
+      "status": "HOLD",
+      "stopped_consumer": "0x74f58f",
+      "taken": "0x74f595"
+    },
+    "0x74f640": {
+      "branch": "JL",
+      "bypass": "0x74f636",
+      "conditional_ret": "0x74f656",
+      "fallthrough": "0x74f64a",
+      "owner": "0x74f5e0",
+      "push": "0x74f638",
+      "resume": "0x74f646",
+      "slot": "0x8a4144",
+      "status": "HOLD",
+      "stopped_consumer": "0x74f64e",
+      "taken": "0x74f654"
+    },
+    "0x74f781": {
+      "branch": "JL",
+      "bypass": "0x74f777",
+      "conditional_ret": "0x74f79a",
+      "fallthrough": "0x74f78b",
+      "owner": "0x74f6f0",
+      "push": "0x74f779",
+      "resume": "0x74f787",
+      "slot": "0x8a4144",
+      "status": "HOLD",
+      "stopped_consumer": "0x74f78f",
+      "taken": "0x74f795"
+    },
+    "0x74f88e": {
+      "branch": "JL",
+      "bypass": "0x74f884",
+      "conditional_ret": "0x74f8a4",
+      "fallthrough": "0x74f898",
+      "owner": "0x74f810",
+      "push": "0x74f886",
+      "resume": "0x74f894",
+      "slot": "0x8a4144",
+      "status": "HOLD",
+      "stopped_consumer": "0x74f89c",
+      "taken": "0x74f8a2"
+    }
+  },
+  "issuer_stops": [
+    "0x74f6b6",
+    "0x74f471"
+  ],
+  "ordinary_callers": {
+    "0x74f420": [
+      "0x74f6c6"
+    ],
+    "0x74f490": [
+      "0x74f552",
+      "0x74f5ef",
+      "0x74f721",
+      "0x74f83a"
+    ],
+    "0x74f510": [
+      "0x78da6d"
+    ],
+    "0x74f540": [
+      "0x6f5c9f",
+      "0x6f5cbb",
+      "0x706b76",
+      "0x706bbe",
+      "0x706c53",
+      "0x708fc9",
+      "0x715619",
+      "0x7157de",
+      "0x715a7b",
+      "0x715be3",
+      "0x715ce4",
+      "0x75591d",
+      "0x75f427",
+      "0x75f622",
+      "0x78da5b"
+    ],
+    "0x74f570": [
+      "0x6f90e3",
+      "0x706b96",
+      "0x706c08",
+      "0x708fbb",
+      "0x715632",
+      "0x715817",
+      "0x715aa6",
+      "0x715c2a",
+      "0x715cf8",
+      "0x755981",
+      "0x75f556",
+      "0x75f73c",
+      "0x78da64"
+    ],
+    "0x74f5e0": [
+      "0x7159f6"
+    ],
+    "0x74f6a0": [
+      "0x6f5c76",
+      "0x706b69",
+      "0x7155de",
+      "0x74f7a9",
+      "0x7558f2"
+    ],
+    "0x74f6f0": [
+      "0x74f7da",
+      "0x74f7f7"
+    ],
+    "0x74f7a0": [
+      "0x715d10"
+    ],
+    "0x74f810": [
+      "0x715873",
+      "0x715bbe"
+    ]
+  },
+  "post": {
+    "catalog": "ccfcca3df89eb47d31988ef31caf30e96353e8c1520ed5917278ec50c1dd2899",
+    "extra_services": 8,
+    "sites": "8da3aedcff244e4652aa0db7315cbc64e37cea3c9d36fff0afbaeed1202d9d7f"
+  },
+  "refused_controls": [
+    "alternate-entry",
+    "disconnected",
+    "wrong-copy-source",
+    "wrong-field-base",
+    "post-cycle",
+    "unknown-post-call",
+    "overlap",
+    "partial-word",
+    "truncated-window",
+    "extra-service",
+    "duplicate-service",
+    "missing-stop"
+  ],
+  "scope": "Static owner graphs; stopped-call continuations structural only. No provenance or outcome inferred.",
+  "stopped_unowned": "0x75fa36",
+  "unmatched_near_shapes": {
+    "0x6f5d50": "0x74f570",
+    "0x71593b": "0x74f540",
+    "0x7159b5": "0x74f570",
+    "0x7159cb": "0x74f570",
+    "0x75eff8": "0x74f540",
+    "0x75f10c": "0x74f570",
+    "0x75f1ad": "0x74f540",
+    "0x75f392": "0x74f570",
+    "0x75f781": "0x74f540",
+    "0x75f7b9": "0x74f570",
+    "0x75f7ec": "0x74f570",
+    "0x75f815": "0x74f570",
+    "0x78daba": "0x74f540",
+    "0x78daeb": "0x74f540",
+    "0x78dafb": "0x74f570",
+    "0x78db1c": "0x74f570",
+    "0x78db4b": "0x74f540",
+    "0x78db5b": "0x74f570",
+    "0x78e2e6": "0x74f6a0"
+  }
+}

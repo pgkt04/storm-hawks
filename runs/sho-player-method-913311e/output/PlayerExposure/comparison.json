@@ -1,0 +1,424 @@
+{
+ "all_old_ordinary_records": 2685,
+ "cuts": {
+  "first-effect": {
+   "external": {
+    "count": 8539,
+    "sha256_le32": "4403d608b5ae57901b2e6e587a7671bf55fc67fca9c83119003b91fdae424e41"
+   },
+   "intersection": {
+    "count": 21,
+    "sha256_le32": "9059d54a857b574d1aeaeb8f6dcc8bd70057bf15e3fbd3ad8c650897d513dd3c"
+   },
+   "labels": {
+    "count": 8587,
+    "sha256_le32": "259fe6d9bdbaf35a369b97ec0816530819e81a0aed1a47bb8049cc1653cbb2ff"
+   },
+   "targets": 6
+  },
+  "first-protected": {
+   "external": {
+    "count": 6325,
+    "sha256_le32": "040647b8e4c6fffae70070e0805ebc348e6613b889f597065725d26e55f507d1"
+   },
+   "intersection": {
+    "count": 0,
+    "sha256_le32": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   "labels": {
+    "count": 6361,
+    "sha256_le32": "2d98f2b7453f86eb56e04a1a8522ef6370c65ad9fe8d1a9d77ebe11ddd3f47c4"
+   },
+   "targets": 5
+  },
+  "liberal": {
+   "external": {
+    "count": 12401,
+    "sha256_le32": "f9a9c6d2a6571ed23a90f2eb2324562e53c5fcfd23d907612b2a83bcfe88bbb1"
+   },
+   "intersection": {
+    "count": 36,
+    "sha256_le32": "2d3f7aad8ff88b4807be528412e2f1035c5548416ec525937325794cadcf5c47"
+   },
+   "labels": {
+    "count": 12449,
+    "sha256_le32": "67a5dec5d11f0d32c4c496f310ebd63c55085d82be7496f13137737db391567b"
+   },
+   "targets": 6
+  },
+  "matched": {
+   "external": {
+    "count": 9107,
+    "sha256_le32": "cd0b1a9d8ce3560225322f365b46cefe406b69d1eaa2d575b87d394f05ddf8fe"
+   },
+   "intersection": {
+    "count": 36,
+    "sha256_le32": "2d3f7aad8ff88b4807be528412e2f1035c5548416ec525937325794cadcf5c47"
+   },
+   "labels": {
+    "count": 9155,
+    "sha256_le32": "83bc03cd2cf550fbab804f421e9b433a292133efb018af1fb8647dc8551aff11"
+   },
+   "targets": 6
+  }
+ },
+ "eligible_vectors": 23,
+ "native_authority": false,
+ "owned_origin_cuts": [
+  [
+   "C++-root",
+   "matched"
+  ],
+  [
+   "C++-root",
+   "liberal"
+  ],
+  [
+   "C-call",
+   "matched"
+  ],
+  [
+   "C-call",
+   "liberal"
+  ],
+  [
+   "C-callback",
+   "matched"
+  ],
+  [
+   "C-callback",
+   "liberal"
+  ],
+  [
+   "PE-entry",
+   "matched"
+  ],
+  [
+   "PE-entry",
+   "liberal"
+  ],
+  [
+   "W22-getter-closure",
+   "matched"
+  ],
+  [
+   "W22-getter-closure",
+   "liberal"
+  ],
+  [
+   "W22-preserved-held",
+   "matched"
+  ],
+  [
+   "W22-preserved-held",
+   "liberal"
+  ],
+  [
+   "W22-script-witness",
+   "matched"
+  ],
+  [
+   "W22-script-witness",
+   "liberal"
+  ],
+  [
+   "W39-all-annotation-witnesses",
+   "matched"
+  ],
+  [
+   "W39-all-annotation-witnesses",
+   "liberal"
+  ],
+  [
+   "W39-registration-witness",
+   "matched"
+  ],
+  [
+   "W39-registration-witness",
+   "liberal"
+  ],
+  [
+   "W40-four-previous-owner",
+   "matched"
+  ],
+  [
+   "W40-four-previous-owner",
+   "liberal"
+  ],
+  [
+   "bind",
+   "matched"
+  ],
+  [
+   "bind",
+   "liberal"
+  ],
+  [
+   "cancel-registration",
+   "matched"
+  ],
+  [
+   "cancel-registration",
+   "liberal"
+  ],
+  [
+   "checkpoint-evidence",
+   "matched"
+  ],
+  [
+   "checkpoint-evidence",
+   "liberal"
+  ],
+  [
+   "data",
+   "matched"
+  ],
+  [
+   "data",
+   "liberal"
+  ],
+  [
+   "exit-callback",
+   "matched"
+  ],
+  [
+   "exit-callback",
+   "liberal"
+  ],
+  [
+   "exit-register",
+   "matched"
+  ],
+  [
+   "exit-register",
+   "liberal"
+  ],
+  [
+   "exit-register-owner",
+   "matched"
+  ],
+  [
+   "exit-register-owner",
+   "liberal"
+  ],
+  [
+   "frame",
+   "matched"
+  ],
+  [
+   "frame",
+   "liberal"
+  ],
+  [
+   "handler",
+   "matched"
+  ],
+  [
+   "handler",
+   "liberal"
+  ],
+  [
+   "held-C++-dispatcher",
+   "matched"
+  ],
+  [
+   "held-C++-dispatcher",
+   "liberal"
+  ],
+  [
+   "initializer",
+   "matched"
+  ],
+  [
+   "initializer",
+   "liberal"
+  ],
+  [
+   "installer-owner",
+   "matched"
+  ],
+  [
+   "installer-owner",
+   "liberal"
+  ],
+  [
+   "invoke",
+   "matched"
+  ],
+  [
+   "invoke",
+   "liberal"
+  ],
+  [
+   "listed-installer",
+   "matched"
+  ],
+  [
+   "listed-installer",
+   "liberal"
+  ],
+  [
+   "method-creator-member-witness",
+   "matched"
+  ],
+  [
+   "method-creator-member-witness",
+   "liberal"
+  ],
+  [
+   "named-exit",
+   "matched"
+  ],
+  [
+   "named-exit",
+   "liberal"
+  ],
+  [
+   "named-registration",
+   "matched"
+  ],
+  [
+   "named-registration",
+   "liberal"
+  ],
+  [
+   "native-review",
+   "matched"
+  ],
+  [
+   "native-review",
+   "liberal"
+  ],
+  [
+   "policy",
+   "matched"
+  ],
+  [
+   "policy",
+   "liberal"
+  ],
+  [
+   "raw-installer",
+   "matched"
+  ],
+  [
+   "raw-installer",
+   "liberal"
+  ],
+  [
+   "resolved-handler",
+   "matched"
+  ],
+  [
+   "resolved-handler",
+   "liberal"
+  ],
+  [
+   "service",
+   "matched"
+  ],
+  [
+   "service",
+   "liberal"
+  ],
+  [
+   "service-refusal",
+   "matched"
+  ],
+  [
+   "service-refusal",
+   "liberal"
+  ],
+  [
+   "switch-identities",
+   "matched"
+  ],
+  [
+   "switch-identities",
+   "liberal"
+  ],
+  [
+   "sync-creator",
+   "matched"
+  ],
+  [
+   "sync-creator",
+   "liberal"
+  ],
+  [
+   "sync-creator-owner",
+   "matched"
+  ],
+  [
+   "sync-creator-owner",
+   "liberal"
+  ],
+  [
+   "window-procedure",
+   "matched"
+  ],
+  [
+   "window-procedure",
+   "liberal"
+  ]
+ ],
+ "pairs": {
+  "C++-root": "constructor",
+  "C-call": "initializer",
+  "C-callback": "C-callback",
+  "PE-entry": "entry",
+  "W22-getter-closure": "W22-all-clear",
+  "W22-preserved-held": "W22-hold",
+  "W22-script-witness": "W22-script-witness",
+  "W39-all-annotation-witnesses": "label-witness",
+  "W39-registration-witness": "helper-call-0x65a6a0-owner",
+  "W40-four-previous-owner": "prior-four",
+  "allocation": "allocation",
+  "bind": "bind",
+  "cancel-registration": "named-registration-0x44ff10",
+  "checkpoint": "checkpoint",
+  "checkpoint-evidence": "checkpoint-reference",
+  "data": "data",
+  "descriptor-gap": "unlisted-descriptor-pair",
+  "exit-callback": "exit",
+  "exit-register": "registration",
+  "exit-register-owner": "registration-owner",
+  "frame": "typed-frame",
+  "gated-destination": "denied-target",
+  "handler": "handler",
+  "held-C++-dispatcher": "held-C++-dispatcher",
+  "initializer": "initializer",
+  "installer-owner": "installer-owner",
+  "invoke": "invoke",
+  "listed-installer": "listed-installer",
+  "method-creator-member-witness": "member-call",
+  "named-exit": "named-exit-0x43d430",
+  "named-registration": "named-registration-0x43d430",
+  "native-review": "review-only",
+  "old-resume": "resume",
+  "owner": "old-entry",
+  "policy": "denied",
+  "previous-authority-evidence": "prior-approval-literal",
+  "raw-installer": "installer",
+  "resolved-handler": "protected-record",
+  "service": "service",
+  "service-refusal": "not-service",
+  "switch": "switch",
+  "switch-identities": "switch-fields",
+  "sync-creator": "creator",
+  "sync-creator-owner": "creator-owner",
+  "thunk": "thunk",
+  "timestamp": "timestamp",
+  "window-procedure": "window-procedure"
+ },
+ "peer": "PlayerPaths",
+ "post_W41_checked": false,
+ "receipts": {
+  "PlayerExposure\\w40-empty.json": "d6c991c7488643c855f58ff78693b06e5df23287233318495cb8cd21babd3922",
+  "PlayerExposure\\w40-player.json": "777710ddd4b4efc82f7ea1e12854ff7676cf566f5068dec85c445861d7b63477",
+  "PlayerPaths\\w40-empty-post.json": "f0ef053772b62914d9b654360c64cd20951d5ea2c2359cd8565437e2f665bf6f",
+  "PlayerPaths\\w40-player.json": "9daea4c13d2a4bc39946d00770c55153064c6f11c0e934013a4c62dc3963794f"
+ },
+ "role_sets": 47,
+ "status": "OK: W40 forecast and unchanged empty identity only"
+}

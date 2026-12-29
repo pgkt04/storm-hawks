@@ -1,0 +1,220 @@
+{
+  "bytecode_equivalence": "NOT_TESTED",
+  "controls": {
+    "duplicate": "lineage_mismatch",
+    "missing": "lineage_mismatch",
+    "mtime": "lineage_mismatch",
+    "overlay_alias": "lineage_mismatch",
+    "redirect_original_pin": {
+      "exit": 2,
+      "result": {
+        "detail": "digest_mismatch: request",
+        "refused": "digest_mismatch"
+      }
+    },
+    "redirect_updated_pin": {
+      "exit": 0,
+      "lineage": "lineage_mismatch",
+      "result": {
+        "compiled": 0,
+        "modules": 1
+      }
+    },
+    "relocated_same_pin": {
+      "exit": 0,
+      "lineage": "wrong_request_location",
+      "result": {
+        "compiled": 0,
+        "modules": 1
+      }
+    },
+    "reordered": "lineage_mismatch",
+    "same_pin_hardlink": "not_single_regular_file",
+    "stale_character": "lineage_mismatch",
+    "stale_digest": {
+      "exit": 2,
+      "result": {
+        "detail": "digest_mismatch: request",
+        "refused": "digest_mismatch"
+      }
+    },
+    "stale_file": {
+      "exit": 2,
+      "result": {
+        "detail": "source_changed: Sample",
+        "refused": "source_changed"
+      }
+    },
+    "valid": {
+      "exit": 0,
+      "result": {
+        "compiled": 0,
+        "modules": 1
+      }
+    },
+    "wrong_label": "lineage_mismatch"
+  },
+  "counts": {
+    "alerts": 1,
+    "character_edits": 4,
+    "input_bytes_checked": 506891,
+    "line_ending_changes": 0,
+    "needs_final_lf": 100,
+    "nondefault_labels": 22,
+    "overlays_checked": 21,
+    "patches_checked": 81,
+    "source_target_pairs_checked": 105
+  },
+  "index_sha256": "f1df56ba08eb17478fe53854a19a5916541b60ce678befd7191bc6ecff9d72ab",
+  "ledger_sha256": "a99dd7c8d27195edb22120775cfb7e2f379b553312040a2bae4bba38c2f7225d",
+  "manifest_sha256": "16c6659f42e633e25a98c6e25102bb3b2c44effd12df51e460491008279340d6",
+  "metadata_only": [
+    "entities/client/keys"
+  ],
+  "modules": 106,
+  "overlays": [
+    {
+      "module": "entities/client/Bitcasters/GUI/Button",
+      "output_sha256": "0e52ef1c6dd60802992158d8888f46aefe3e9cdc087e1c0159f9e8f7e2c6a4b5",
+      "patches": 4,
+      "verification": "BYTES_AND_SPANS"
+    },
+    {
+      "module": "entities/client/Bitcasters/GUI/Checkbox",
+      "output_sha256": "9656322eb88452b28e5482b2d5834410a3bb442232e4c0b98b8471b303429fc7",
+      "patches": 2,
+      "verification": "BYTES_AND_SPANS"
+    },
+    {
+      "module": "entities/client/Bitcasters/GUI/Clickable",
+      "output_sha256": "ae6761529bd55185dd3f5a6bdfa5f10afcc25d2f23b6e6489aaf53d6599cc1f4",
+      "patches": 10,
+      "verification": "BYTES_AND_SPANS"
+    },
+    {
+      "module": "entities/client/Bitcasters/GUI/Draggable",
+      "output_sha256": "6840c1abaead8e3125aa60470bfa838f47ea802b6fa8207e1e6f537e91f0b02c",
+      "patches": 1,
+      "verification": "BYTES_AND_SPANS"
+    },
+    {
+      "module": "entities/client/Bitcasters/GUI/Gauge",
+      "output_sha256": "7eeb7b113c1f4848c343f48d278f799088b27f2b5420b584dfa341b45a8d6fd7",
+      "patches": 2,
+      "verification": "BYTES_AND_SPANS"
+    },
+    {
+      "module": "entities/client/Bitcasters/GUI/Label",
+      "output_sha256": "d150627f796c906e99823cdc3b1a2b68c6b6a63e26e50e7f845f50bc56be31b1",
+      "patches": 3,
+      "verification": "BYTES_AND_SPANS"
+    },
+    {
+      "module": "entities/client/Bitcasters/GUI/MouseEventHandler",
+      "output_sha256": "fec66ac6279d7203176dc7f16d6c0cfae5204c425bf7e2050254de45b4716a73",
+      "patches": 1,
+      "verification": "BYTES_AND_SPANS"
+    },
+    {
+      "module": "entities/client/Bitcasters/GUI/Slider",
+      "output_sha256": "c8390c49a6acf8a642698ffd0e5972915b6a0db121dc99534bafe8715552c7f8",
+      "patches": 2,
+      "verification": "BYTES_AND_SPANS"
+    },
+    {
+      "module": "entities/client/Bitcasters/GUI/TextField",
+      "output_sha256": "e6f3dcc3dfabad3c47f36869c9cc4fcbf0d878ff54ab042e11a11501e8c6431f",
+      "patches": 3,
+      "verification": "BYTES_AND_SPANS"
+    },
+    {
+      "module": "entities/client/Bitcasters/GUI/Tooltip",
+      "output_sha256": "dc1795202bc5393556121ac0e488c03162ae89ad7cb1fa2527fb05cbec345310",
+      "patches": 1,
+      "verification": "BYTES_AND_SPANS"
+    },
+    {
+      "module": "entities/client/Bitcasters/GUI/Viewport",
+      "output_sha256": "6c6b5cfab1c2c72f1433a98254ced923b24c4fd7f1ac5e66173977447f420560",
+      "patches": 13,
+      "verification": "BYTES_AND_SPANS"
+    },
+    {
+      "module": "entities/client/Bitcasters/RepeatedTask",
+      "output_sha256": "cbcf3ec87c185849a5184f543238dcc18581fe17a1606257e1b2076d2ab5ef00",
+      "patches": 2,
+      "verification": "BYTES_AND_SPANS"
+    },
+    {
+      "module": "entities/client/Bitcasters/layers/Factory",
+      "output_sha256": "61a751730e21328fffff3bc39e90626a505377200199f3571481113614fd2386",
+      "patches": 22,
+      "verification": "BYTES_AND_SPANS"
+    },
+    {
+      "module": "entities/client/Bitcasters/layers/PlayerStatus",
+      "output_sha256": "cb00cd986072fb7417973448b67990ad216e1bd0f88cfe4a7ff74fe99ff2baac",
+      "patches": 1,
+      "verification": "BYTES_AND_SPANS"
+    },
+    {
+      "module": "entities/client/Bitcasters/layers/circle_menu",
+      "output_sha256": "e9a9ab9144aee819b863d0c042c7d38f5fc08672205ff2a87cd660bbbe0990e7",
+      "patches": 2,
+      "verification": "BYTES_AND_SPANS"
+    },
+    {
+      "module": "entities/client/Bitcasters/layers/inventory",
+      "output_sha256": "956e8043a728da3595f72c19a5e109526d9170587623b9a72c95373ca667923a",
+      "patches": 4,
+      "verification": "BYTES_AND_SPANS"
+    },
+    {
+      "module": "entities/client/Bitcasters/layers/rectangle_menu",
+      "output_sha256": "207552cc888e1cc13d79588c7e2d3d0851e43e42fba81291c2a4355983c610f9",
+      "patches": 3,
+      "verification": "BYTES_AND_SPANS"
+    },
+    {
+      "module": "entities/client/LoadScreenController",
+      "output_sha256": "1786ae766cf71ce4690155f3552e2248ba517c1f9ff296965e4b6fbfb59e15f5",
+      "patches": 2,
+      "verification": "BYTES_AND_SPANS"
+    },
+    {
+      "module": "entities/client/Startup",
+      "output_sha256": "c96a699f3c04ee4198374f85c1b70b93359838f791550a0556dece5b7e471bc6",
+      "patches": 1,
+      "verification": "BYTES_AND_SPANS"
+    },
+    {
+      "module": "entities/client/keys",
+      "output_sha256": "d16d376eddbd59f256bd531a13e8c84e9a46bac839ce69e42950325b0bc71215",
+      "patches": 2,
+      "verification": "METADATA_ONLY"
+    },
+    {
+      "module": "entities/common/InventoryItem",
+      "output_sha256": "4a7daf6585035819dcd0206802d6c0017ffed00554de658fa48d113d4431f543",
+      "patches": 1,
+      "verification": "BYTES_AND_SPANS"
+    },
+    {
+      "module": "entities/common/prettyprint",
+      "output_sha256": "da24f21f6e238874d440c7a786ef30e732f54fb2a097c778c69197283b386a6c",
+      "patches": 1,
+      "verification": "BYTES_AND_SPANS"
+    }
+  ],
+  "request_sha256": "8c78ae0e887210acd89869657fa3f0bcd3b4cb9ab20bb875ea86a87adf2148fb",
+  "request_size": 36350,
+  "tools": {
+    "tools/py25/denied_images.json": "c4c13a110db5ac9c0bf23b82830cd633a38da38816bffb082983e13cf6626235",
+    "tools/py25/inventory.py": "301e7c99a3d716e3063b25c21f2253a8311e028792504ca45e865def681b2161",
+    "tools/py25/prepare.py": "015d6db9d7909c83a2dbd746f5fe59f51e669e751373edd0df74213ffde6bf50",
+    "tools/py25/py25_compile.py": "f403e4f6e8c2a0b0d0c500de1b08f0aa6856ff240282a527e349e5b337fbe634",
+    "tools/py25/py25_worker.py": "58608c5d35171b5f4c5d04d1cd506740090207e9c2bee720fcd269ade0cf9f12",
+    "tools/py25/py_drift.py": "e18ac216bd3e0f9ca332e5d3187e4ebe4ea95b93bc65ab0f47f9b0700265fb0b",
+    "tools/py25/pyc_compare.py": "779ac6204ea0ddfcb6c1a64aef304da705ed93d570a1724614193d1a7046da2d"
+  }
+}

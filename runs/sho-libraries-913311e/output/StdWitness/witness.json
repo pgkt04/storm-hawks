@@ -1,0 +1,1083 @@
+{
+ "summary": {
+  "functions_with_member_slots": 8899,
+  "split_bodies_excluded": 2,
+  "analysed": 8897,
+  "refused": {},
+  "esp_balanced_functions": 3174,
+  "member_calls_with_known_this": 13808
+ },
+ "layout": {
+  "extent": 28,
+  "array_witnesses": 5,
+  "selector": {
+   "offset": 24,
+   "inline_when_unsigned_below": 16
+  },
+  "inline_bytes_or_pointer": 4,
+  "accessed": [
+   [
+    4,
+    4,
+    "r"
+   ],
+   [
+    20,
+    4,
+    "r"
+   ],
+   [
+    24,
+    4,
+    "r"
+   ]
+  ],
+  "never_accessed": "no client witness for any other offset, or for any client write"
+ },
+ "probes": [
+  {
+   "owner": "0x4046d0",
+   "balanced": true,
+   "direct_accesses": [],
+   "members": [
+    {
+     "call": "0x404760",
+     "this_from_entry_esp": -100,
+     "name": "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+    },
+    {
+     "call": "0x404777",
+     "this_from_entry_esp": -72,
+     "name": "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+    },
+    {
+     "call": "0x4047a5",
+     "this_from_entry_esp": -72,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x4047b7",
+     "this_from_entry_esp": -100,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x4047ff",
+     "this_from_entry_esp": -44,
+     "name": "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+    },
+    {
+     "call": "0x404816",
+     "this_from_entry_esp": -44,
+     "name": "??Y?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PBD@Z"
+    },
+    {
+     "call": "0x404820",
+     "this_from_entry_esp": -44,
+     "name": "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ"
+    },
+    {
+     "call": "0x40483c",
+     "this_from_entry_esp": -44,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x40485d",
+     "this_from_entry_esp": -152,
+     "name": "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+    }
+   ]
+  },
+  {
+   "owner": "0x404190",
+   "balanced": true,
+   "direct_accesses": [],
+   "members": [
+    {
+     "call": "0x404229",
+     "this_from_entry_esp": -100,
+     "name": "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+    },
+    {
+     "call": "0x40423f",
+     "this_from_entry_esp": -72,
+     "name": "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+    },
+    {
+     "call": "0x404276",
+     "this_from_entry_esp": -72,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x404288",
+     "this_from_entry_esp": -100,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x4042b7",
+     "this_from_entry_esp": -100,
+     "name": "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x4042fc",
+     "this_from_entry_esp": -100,
+     "name": "??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z"
+    },
+    {
+     "call": "0x404311",
+     "this_from_entry_esp": -44,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x404325",
+     "this_from_entry_esp": -100,
+     "name": "??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z"
+    },
+    {
+     "call": "0x404337",
+     "this_from_entry_esp": 4,
+     "name": "??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PBD@Z"
+    },
+    {
+     "call": "0x404382",
+     "this_from_entry_esp": -72,
+     "name": "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ"
+    },
+    {
+     "call": "0x4043be",
+     "this_from_entry_esp": -128,
+     "name": "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+    },
+    {
+     "call": "0x404441",
+     "this_from_entry_esp": -128,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x40445b",
+     "this_from_entry_esp": -44,
+     "name": "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+    },
+    {
+     "call": "0x4044a5",
+     "this_from_entry_esp": -156,
+     "name": "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+    },
+    {
+     "call": "0x4044d3",
+     "this_from_entry_esp": -156,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x404528",
+     "this_from_entry_esp": null,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x40458f",
+     "this_from_entry_esp": -44,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x4045fe",
+     "this_from_entry_esp": -72,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x404639",
+     "this_from_entry_esp": -44,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x404652",
+     "this_from_entry_esp": -100,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x404692",
+     "this_from_entry_esp": 4,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    }
+   ]
+  },
+  {
+   "owner": "0x4023a0",
+   "balanced": true,
+   "direct_accesses": [
+    "4024e6:+14",
+    "402775:+14"
+   ],
+   "members": [
+    {
+     "call": "0x402451",
+     "this_from_entry_esp": -100,
+     "name": "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x402484",
+     "this_from_entry_esp": -100,
+     "name": "??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z"
+    },
+    {
+     "call": "0x40249b",
+     "this_from_entry_esp": -180,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x4024a8",
+     "this_from_entry_esp": -100,
+     "name": "??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z"
+    },
+    {
+     "call": "0x4024b7",
+     "this_from_entry_esp": -180,
+     "name": "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+    },
+    {
+     "call": "0x4024e0",
+     "this_from_entry_esp": -180,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x4024ff",
+     "this_from_entry_esp": -44,
+     "name": "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z"
+    },
+    {
+     "call": "0x402519",
+     "this_from_entry_esp": -72,
+     "name": "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z"
+    },
+    {
+     "call": "0x402533",
+     "this_from_entry_esp": -72,
+     "name": "?rbegin@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$reverse_iterator@V?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@XZ"
+    },
+    {
+     "call": "0x402555",
+     "this_from_entry_esp": -72,
+     "name": "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD@Z"
+    },
+    {
+     "call": "0x402567",
+     "this_from_entry_esp": -72,
+     "name": "??Y?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PBD@Z"
+    },
+    {
+     "call": "0x402579",
+     "this_from_entry_esp": -72,
+     "name": "??Y?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PBD@Z"
+    },
+    {
+     "call": "0x4025ea",
+     "this_from_entry_esp": -152,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x4025fb",
+     "this_from_entry_esp": -44,
+     "name": "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ"
+    },
+    {
+     "call": "0x402674",
+     "this_from_entry_esp": -72,
+     "name": "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ"
+    },
+    {
+     "call": "0x4026d8",
+     "this_from_entry_esp": -100,
+     "name": "?rbegin@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$reverse_iterator@V?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@XZ"
+    },
+    {
+     "call": "0x4026f7",
+     "this_from_entry_esp": -100,
+     "name": "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD@Z"
+    },
+    {
+     "call": "0x402730",
+     "this_from_entry_esp": -100,
+     "name": "??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z"
+    },
+    {
+     "call": "0x402745",
+     "this_from_entry_esp": -152,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x40275a",
+     "this_from_entry_esp": -72,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x40276f",
+     "this_from_entry_esp": -44,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x4027f2",
+     "this_from_entry_esp": -180,
+     "name": "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+    },
+    {
+     "call": "0x40289c",
+     "this_from_entry_esp": -180,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x4028b1",
+     "this_from_entry_esp": -100,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    }
+   ]
+  },
+  {
+   "owner": "0x813160",
+   "balanced": false,
+   "direct_accesses": [
+    "8131f3:+14",
+    "8131f8:+18",
+    "8131fe:+4",
+    "813235:+18",
+    "81323d:+4",
+    "813283:+14",
+    "81328e:+14",
+    "8133ea:+4",
+    "813685:+18"
+   ],
+   "members": [
+    {
+     "call": "0x8131c9",
+     "this_from_entry_esp": -132,
+     "name": "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x8131dc",
+     "this_from_entry_esp": -104,
+     "name": "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x81326b",
+     "this_from_entry_esp": null,
+     "name": "?find@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z"
+    },
+    {
+     "call": "0x81329f",
+     "this_from_entry_esp": null,
+     "name": "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@II@Z"
+    },
+    {
+     "call": "0x813325",
+     "this_from_entry_esp": null,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x8133ab",
+     "this_from_entry_esp": null,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x8133ce",
+     "this_from_entry_esp": null,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x813426",
+     "this_from_entry_esp": null,
+     "name": "?substr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV12@II@Z"
+    },
+    {
+     "call": "0x813439",
+     "this_from_entry_esp": null,
+     "name": "??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z"
+    },
+    {
+     "call": "0x81344b",
+     "this_from_entry_esp": null,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x813467",
+     "this_from_entry_esp": null,
+     "name": "?rfind@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z"
+    },
+    {
+     "call": "0x813491",
+     "this_from_entry_esp": null,
+     "name": "?substr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV12@II@Z"
+    },
+    {
+     "call": "0x8134a4",
+     "this_from_entry_esp": null,
+     "name": "??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z"
+    },
+    {
+     "call": "0x8134b6",
+     "this_from_entry_esp": null,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x8134cc",
+     "this_from_entry_esp": null,
+     "name": "?substr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV12@II@Z"
+    },
+    {
+     "call": "0x8134df",
+     "this_from_entry_esp": null,
+     "name": "??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z"
+    },
+    {
+     "call": "0x8134f1",
+     "this_from_entry_esp": null,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x813599",
+     "this_from_entry_esp": null,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x8135ab",
+     "this_from_entry_esp": null,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x8135c0",
+     "this_from_entry_esp": null,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x81363e",
+     "this_from_entry_esp": null,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x81367d",
+     "this_from_entry_esp": null,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x8136b8",
+     "this_from_entry_esp": null,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x8136cd",
+     "this_from_entry_esp": null,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    }
+   ]
+  },
+  {
+   "owner": "0x813700",
+   "balanced": true,
+   "direct_accesses": [
+    "813735:+14",
+    "813758:+14",
+    "813771:+14",
+    "8137d5:+18",
+    "8137db:+4"
+   ],
+   "members": [
+    {
+     "call": "0x813752",
+     "this_from_entry_esp": null,
+     "name": "?rfind@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z"
+    },
+    {
+     "call": "0x81376b",
+     "this_from_entry_esp": -44,
+     "name": "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z"
+    },
+    {
+     "call": "0x813786",
+     "this_from_entry_esp": null,
+     "name": "?substr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV12@II@Z"
+    },
+    {
+     "call": "0x813796",
+     "this_from_entry_esp": -44,
+     "name": "??Y?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z"
+    },
+    {
+     "call": "0x8137a4",
+     "this_from_entry_esp": -72,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    },
+    {
+     "call": "0x8137cb",
+     "this_from_entry_esp": -44,
+     "name": "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ"
+    }
+   ]
+  }
+ ],
+ "eax_used_as_string_address": {
+  "?substr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV12@II@Z": 23,
+  "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z": 24,
+  "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ": 5,
+  "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z": 3,
+  "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z": 35,
+  "?str@?$basic_stringstream@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ": 3,
+  "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@DABV10@@Z": 1,
+  "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBDI@Z": 1,
+  "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@D@Z": 1
+ },
+ "sibling_4_byte_elements": {
+  "functions": 9,
+  "this_accesses": {
+   "+14:4r": {
+    "plain": 26
+   },
+   "+18:4r": {
+    "plain": 16,
+    "limit 4": 9
+   },
+   "+4:4r": {
+    "plain": 32
+   },
+   "+14:4w": {
+    "plain": 16
+   },
+   "+4:4w": {
+    "plain": 5
+   }
+  }
+ },
+ "abi": {
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z": {
+   "slot": "0x8a4268",
+   "callee_pop": 8,
+   "equations": 1,
+   "conflict": null
+  },
+  "?replace@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@IIPBD@Z": {
+   "slot": "0x8a426c",
+   "callee_pop": 12,
+   "equations": 1,
+   "conflict": null
+  },
+  "?push_back@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXD@Z": {
+   "slot": "0x8a4278",
+   "callee_pop": 4,
+   "equations": 1,
+   "conflict": null
+  },
+  "?find@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDI@Z": {
+   "slot": "0x8a427c",
+   "callee_pop": 8,
+   "equations": 1,
+   "conflict": null
+  },
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD@Z": {
+   "slot": "0x8a4290",
+   "callee_pop": 4,
+   "equations": 1,
+   "conflict": null
+  },
+  "?reserve@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z": {
+   "slot": "0x8a4294",
+   "callee_pop": 4,
+   "equations": 1,
+   "conflict": null
+  },
+  "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@1@0@Z": {
+   "slot": "0x8a42bc",
+   "callee_pop": 16,
+   "equations": 1,
+   "conflict": null
+  },
+  "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z": {
+   "slot": "0x8a42c0",
+   "callee_pop": 12,
+   "equations": 3,
+   "conflict": null
+  },
+  "?find@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIDI@Z": {
+   "slot": "0x8a42c4",
+   "callee_pop": 8,
+   "equations": 3,
+   "conflict": null
+  },
+  "?find@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z": {
+   "slot": "0x8a42d4",
+   "callee_pop": null,
+   "equations": 0,
+   "conflict": null
+  },
+  "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@II@Z": {
+   "slot": "0x8a42d8",
+   "callee_pop": null,
+   "equations": 0,
+   "conflict": null
+  },
+  "?rfind@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDII@Z": {
+   "slot": "0x8a42dc",
+   "callee_pop": 12,
+   "equations": 1,
+   "conflict": null
+  },
+  "?_Tidy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEX_NI@Z": {
+   "slot": "0x8a42e8",
+   "callee_pop": null,
+   "equations": 0,
+   "conflict": null
+  },
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z": {
+   "slot": "0x8a42ec",
+   "callee_pop": null,
+   "equations": 0,
+   "conflict": null
+  },
+  "?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBD@Z": {
+   "slot": "0x8a42f0",
+   "callee_pop": 12,
+   "equations": 1,
+   "conflict": null
+  },
+  "?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHPBD@Z": {
+   "slot": "0x8a42f4",
+   "callee_pop": null,
+   "equations": 0,
+   "conflict": null
+  },
+  "?find_first_not_of@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDI@Z": {
+   "slot": "0x8a4328",
+   "callee_pop": 8,
+   "equations": 6,
+   "conflict": null
+  },
+  "?rend@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV?$reverse_iterator@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@XZ": {
+   "slot": "0x8a432c",
+   "callee_pop": null,
+   "equations": 0,
+   "conflict": null
+  },
+  "?rbegin@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV?$reverse_iterator@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@XZ": {
+   "slot": "0x8a4330",
+   "callee_pop": null,
+   "equations": 0,
+   "conflict": null
+  },
+  "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBD@Z": {
+   "slot": "0x8a4334",
+   "callee_pop": 4,
+   "equations": 158,
+   "conflict": null
+  },
+  "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ": {
+   "slot": "0x8a4338",
+   "callee_pop": 0,
+   "equations": 455,
+   "conflict": null
+  },
+  "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z": {
+   "slot": "0x8a433c",
+   "callee_pop": 4,
+   "equations": 503,
+   "conflict": null
+  },
+  "?substr@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV12@II@Z": {
+   "slot": "0x8a4340",
+   "callee_pop": 12,
+   "equations": 1,
+   "conflict": null
+  },
+  "?length@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ": {
+   "slot": "0x8a4344",
+   "callee_pop": 0,
+   "equations": 8,
+   "conflict": null
+  },
+  "?find_last_of@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDI@Z": {
+   "slot": "0x8a4348",
+   "callee_pop": 8,
+   "equations": 4,
+   "conflict": null
+  },
+  "?c_str@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ": {
+   "slot": "0x8a4354",
+   "callee_pop": 0,
+   "equations": 195,
+   "conflict": null
+  },
+  "??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z": {
+   "slot": "0x8a4358",
+   "callee_pop": 4,
+   "equations": 146,
+   "conflict": null
+  },
+  "?size@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ": {
+   "slot": "0x8a435c",
+   "callee_pop": 0,
+   "equations": 12,
+   "conflict": null
+  },
+  "?find_first_of@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDI@Z": {
+   "slot": "0x8a4360",
+   "callee_pop": 8,
+   "equations": 2,
+   "conflict": null
+  },
+  "?swap@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXAAV12@@Z": {
+   "slot": "0x8a4364",
+   "callee_pop": 4,
+   "equations": 3,
+   "conflict": null
+  },
+  "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ": {
+   "slot": "0x8a43b0",
+   "callee_pop": 0,
+   "equations": 77,
+   "conflict": null
+  },
+  "??Y?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PBD@Z": {
+   "slot": "0x8a43b8",
+   "callee_pop": 4,
+   "equations": 57,
+   "conflict": null
+  },
+  "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD@Z": {
+   "slot": "0x8a43bc",
+   "callee_pop": 4,
+   "equations": 9,
+   "conflict": null
+  },
+  "?rbegin@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$reverse_iterator@V?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@XZ": {
+   "slot": "0x8a43c0",
+   "callee_pop": 4,
+   "equations": 2,
+   "conflict": null
+  },
+  "??Y?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@D@Z": {
+   "slot": "0x8a43c4",
+   "callee_pop": 4,
+   "equations": 2,
+   "conflict": null
+  },
+  "??A?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAADU_Size_type_nosscl@01@@Z": {
+   "slot": "0x8a43c8",
+   "callee_pop": 4,
+   "equations": 22,
+   "conflict": null
+  },
+  "?begin@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ": {
+   "slot": "0x8a43cc",
+   "callee_pop": null,
+   "equations": 0,
+   "conflict": null
+  },
+  "?end@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ": {
+   "slot": "0x8a43d0",
+   "callee_pop": null,
+   "equations": 0,
+   "conflict": null
+  },
+  "?find_last_not_of@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIPBDI@Z": {
+   "slot": "0x8a43d8",
+   "callee_pop": 8,
+   "equations": 3,
+   "conflict": null
+  },
+  "??A?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEABDU_Size_type_nosscl@01@@Z": {
+   "slot": "0x8a43dc",
+   "callee_pop": 4,
+   "equations": 23,
+   "conflict": null
+  },
+  "??4?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@PBD@Z": {
+   "slot": "0x8a43e0",
+   "callee_pop": 4,
+   "equations": 23,
+   "conflict": null
+  },
+  "??Y?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z": {
+   "slot": "0x8a43ec",
+   "callee_pop": 4,
+   "equations": 4,
+   "conflict": null
+  },
+  "?insert@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@IID@Z": {
+   "slot": "0x8a43f0",
+   "callee_pop": 12,
+   "equations": 1,
+   "conflict": null
+  },
+  "?clear@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXXZ": {
+   "slot": "0x8a43f4",
+   "callee_pop": 0,
+   "equations": 1,
+   "conflict": null
+  },
+  "?find_first_of@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIDI@Z": {
+   "slot": "0x8a4404",
+   "callee_pop": 8,
+   "equations": 5,
+   "conflict": null
+  },
+  "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z": {
+   "slot": "0x8a4410",
+   "callee_pop": 8,
+   "equations": 4,
+   "conflict": null
+  },
+  "?rfind@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIDI@Z": {
+   "slot": "0x8a4414",
+   "callee_pop": null,
+   "equations": 0,
+   "conflict": null
+  },
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z": {
+   "slot": "0x8a4418",
+   "callee_pop": 8,
+   "equations": 6,
+   "conflict": null
+  },
+  "?find_last_of@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIDI@Z": {
+   "slot": "0x8a4430",
+   "callee_pop": 8,
+   "equations": 19,
+   "conflict": null
+  },
+  "?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHABV12@@Z": {
+   "slot": "0x8a4438",
+   "callee_pop": 4,
+   "equations": 1,
+   "conflict": null
+  },
+  "??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBDI@Z": {
+   "slot": "0x8a4440",
+   "callee_pop": 8,
+   "equations": 4,
+   "conflict": null
+  },
+  "?data@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEPBDXZ": {
+   "slot": "0x8a4444",
+   "callee_pop": 0,
+   "equations": 1,
+   "conflict": null
+  },
+  "?resize@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXI@Z": {
+   "slot": "0x8a4460",
+   "callee_pop": 4,
+   "equations": 1,
+   "conflict": null
+  },
+  "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@V32@@Z": {
+   "slot": "0x8a4464",
+   "callee_pop": null,
+   "equations": 0,
+   "conflict": null
+  },
+  "?end@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ": {
+   "slot": "0x8a4468",
+   "callee_pop": 4,
+   "equations": 2,
+   "conflict": null
+  },
+  "?begin@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBE?AV?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ": {
+   "slot": "0x8a446c",
+   "callee_pop": 4,
+   "equations": 5,
+   "conflict": null
+  },
+  "?find@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIABV12@I@Z": {
+   "slot": "0x8a4478",
+   "callee_pop": 8,
+   "equations": 3,
+   "conflict": null
+  },
+  "?replace@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@IIABV12@@Z": {
+   "slot": "0x8a447c",
+   "callee_pop": 12,
+   "equations": 3,
+   "conflict": null
+  },
+  "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z": {
+   "slot": "0x8a44ac",
+   "callee_pop": null,
+   "equations": 0,
+   "conflict": null
+  },
+  "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z": {
+   "slot": "0x8a44b0",
+   "callee_pop": 8,
+   "equations": 5,
+   "conflict": null
+  },
+  "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@@Z": {
+   "slot": "0x8a44bc",
+   "callee_pop": 4,
+   "equations": 11,
+   "conflict": null
+  }
+ },
+ "fields": [
+  {
+   "offset": 4,
+   "width": 4,
+   "mode": "r",
+   "base": "pointer",
+   "sites": 4,
+   "functions": 2,
+   "first": [
+    "0x8131fe",
+    "0x81323d",
+    "0x8133ea",
+    "0x8137db"
+   ],
+   "unsigned_limits": {}
+  },
+  {
+   "offset": 20,
+   "width": 4,
+   "mode": "r",
+   "base": "frame",
+   "sites": 19,
+   "functions": 14,
+   "first": [
+    "0x4024e6",
+    "0x402775",
+    "0x41ed96",
+    "0x47b5cf"
+   ],
+   "unsigned_limits": {
+    "0": 9
+   }
+  },
+  {
+   "offset": 20,
+   "width": 4,
+   "mode": "r",
+   "base": "global",
+   "sites": 2,
+   "functions": 2,
+   "first": [
+    "0x425fc5",
+    "0x426a5d"
+   ],
+   "unsigned_limits": {}
+  },
+  {
+   "offset": 20,
+   "width": 4,
+   "mode": "r",
+   "base": "pointer",
+   "sites": 28,
+   "functions": 21,
+   "first": [
+    "0x402d78",
+    "0x40821c",
+    "0x4088b5",
+    "0x408b4c"
+   ],
+   "unsigned_limits": {
+    "0": 14,
+    "3": 1
+   }
+  },
+  {
+   "offset": 24,
+   "width": 4,
+   "mode": "r",
+   "base": "pointer",
+   "sites": 4,
+   "functions": 2,
+   "first": [
+    "0x8131f8",
+    "0x813235",
+    "0x813685",
+    "0x8137d5"
+   ],
+   "unsigned_limits": {
+    "16": 3
+   }
+  }
+ ],
+ "arrays": [
+  {
+   "call": 4507795,
+   "helper": 6902320,
+   "base": null,
+   "size": 28,
+   "count": null,
+   "owner": 4507664
+  },
+  {
+   "call": 4510063,
+   "helper": 6902089,
+   "base": null,
+   "size": 28,
+   "count": null,
+   "owner": 4510032
+  },
+  {
+   "call": 4520992,
+   "helper": 6902089,
+   "base": null,
+   "size": 28,
+   "count": null,
+   "owner": null
+  },
+  {
+   "call": 9056943,
+   "helper": 6902089,
+   "base": 10945536,
+   "size": 28,
+   "count": 4,
+   "owner": null
+  },
+  {
+   "call": 9056975,
+   "helper": 6902089,
+   "base": 10945648,
+   "size": 28,
+   "count": 3,
+   "owner": null
+  }
+ ],
+ "selects": [
+  {
+   "cmp": 8466936,
+   "base": [
+    [
+     "v",
+     8466857,
+     24
+    ],
+    0
+   ],
+   "typed_at": 8467051,
+   "field": 24,
+   "below": 16,
+   "storage": 4,
+   "owner": 8466784
+  },
+  {
+   "cmp": 8468437,
+   "base": [
+    [
+     "v",
+     8468273,
+     24
+    ],
+    0
+   ],
+   "typed_at": 8468306,
+   "field": 24,
+   "below": 16,
+   "storage": 4,
+   "owner": 8468224
+  }
+ ],
+ "by_value_callee_pop": {
+  "0": 3,
+  "28": 23,
+  "48": 1,
+  "56": 2,
+  "60": 1
+ },
+ "globals": {
+  "count": 105,
+  "minimum_gap": 28,
+  "gap_equal_minimum": 28
+ }
+}

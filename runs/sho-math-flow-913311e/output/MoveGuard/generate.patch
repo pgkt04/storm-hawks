@@ -1,0 +1,27 @@
+--- a/tools/lift/whole/generate.py
++++ b/tools/lift/whole/generate.py
+@@ -34,6 +34,7 @@
+ import rotate_shapes
+ import shift_shapes
+ import scalar_shape
++import cmov_shape
+ import compare_shape
+ import convert_shape
+ import import_flow
+@@ -82,7 +83,7 @@
+ 
+ # Each matcher consumes either the exact instruction slice or the pinned image.
+ # Keep the dispatch and warm-cache dependencies in one place.
+-SLICE_MATCHERS = (control_word, status_shape, fp_compare, fp_arithmetic)
++SLICE_MATCHERS = (control_word, status_shape, fp_compare, fp_arithmetic, cmov_shape)
+ IMAGE_MATCHERS = (lahf_shape, carry_shapes, rotate_shapes, shift_shapes, scalar_shape, compare_shape, convert_shape)
+ SLICE_LOWER = {form: module.lower for module in SLICE_MATCHERS for form in module.FORMS}
+ IMAGE_LOWER = {form: module.lower for module in IMAGE_MATCHERS for form in module.FORMS}
+@@ -486,6 +487,7 @@
+         for key, bodies in sorted(groups.items()):
+             yield key, ('#include "header_access.hpp"\n#include "cpu_view.hpp"\n#include "scalar_service.hpp"\n'
+                         '#include "carry_ops.hpp"\n#include "integer_rotate.hpp"\n#include "double_shift.hpp"\n'
++                        '#include "conditional_move.hpp"\n'
+                         '#include "float_convert.hpp"\n'
+                         '#include "compare_service.hpp"\n#include "lahf.hpp"\nnamespace whole {\n'
+                         + ''.join(bodies) + '}\n').encode('ascii')

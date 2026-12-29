@@ -1,0 +1,102 @@
+--- a/tools/lift/whole/x87_unit.hpp
++++ b/tools/lift/whole/x87_unit.hpp
+@@ -8,9 +8,10 @@
+ #include <array>
+ #include <optional>
++#include <utility>
+ 
+ namespace whole {
+ 
+-// The six scalar forms proved by x87_shapes. No inferred reset state, host FP,
+-// logical-register shuffles, or owned RAM. This is not a general x87 device.
++// Byte/IR-qualified x87 data operations over an explicit physical stack image.
++// No inferred reset state, host floating point, or owned RAM.
+ class X87Unit {
+     using Status = pcode::Status;
+@@ -60,4 +61,22 @@
+     class Host {
+     public:
++        [[nodiscard]] Status fxch(Insn insn, u16 fip, unsigned i) noexcept {
++            return reg_op(insn, fip, i, RegOp::exchange);
++        }
++        [[nodiscard]] Status fld_st(Insn insn, u16 fip, unsigned i) noexcept {
++            return reg_op(insn, fip, i, RegOp::load);
++        }
++        [[nodiscard]] Status fst_st(Insn insn, u16 fip, unsigned i) noexcept {
++            return reg_op(insn, fip, i, RegOp::store);
++        }
++        [[nodiscard]] Status fstp_st(Insn insn, u16 fip, unsigned i) noexcept {
++            return reg_op(insn, fip, i, RegOp::store_pop);
++        }
++        [[nodiscard]] Status fchs(Insn insn, u16 fip) noexcept {
++            return reg_op(insn, fip, 0, RegOp::negate);
++        }
++        [[nodiscard]] Status fabs(Insn insn, u16 fip) noexcept {
++            return reg_op(insn, fip, 0, RegOp::absolute);
++        }
+         [[nodiscard]] Status fldz(Insn insn, u16 fip, u16 cvt) noexcept {
+             return literal(insn, fip, cvt, pcode::F32{0});
+@@ -91,4 +110,63 @@
+         [[nodiscard]] u8 top() const noexcept { return (unit_.fp_.status() >> 11) & 7u; }
+         [[nodiscard]] static u8 bit(u8 slot) noexcept { return static_cast<u8>(1u << slot); }
++
++        enum class RegOp { exchange, load, store, store_pop, negate, absolute };
++
++        // Do not assume what an x87 implementation does with pseudo/unnormal
++        // encodings. Nor synthesize an invalid-operand response for an SNaN
++        // stored into an empty register. No conversions or host FP comparisons.
++        [[nodiscard]] static bool movable(const pcode::F80& v, bool into_hole) noexcept {
++            const unsigned exp = ((v.bytes[9] & 0x7fu) << 8) | v.bytes[8];
++            if ((exp != 0) != ((v.bytes[7] & 0x80u) != 0)) return false;
++            if (!into_hole || exp != 0x7fffu || (v.bytes[7] & 0x40u)) return true;
++            if (v.bytes[7] & 0x3fu) return false;
++            for (unsigned j = 0; j < 7; ++j) if (v.bytes[j]) return false;
++            return true;  // infinity, not a signaling NaN
++        }
++
++        [[nodiscard]] Status reg_op(Insn insn, u16 fip, unsigned i, RegOp op) noexcept {
++            const Site where = insn.at(Site::whole_instruction);
++            // Only the proved FLD ST(i) shape can lack an explicit FIP COPY.
++            if (i >= 8 || (fip == Site::whole_instruction && op != RegOp::load))
++                return refuse(where, pcode::FpStack::unsupported_shape);
++            const bool push = op == RegOp::load, pop = op == RegOp::store_pop;
++            Ledger next = unit_.fp_;
++            u8 slot;
++            if (auto s = begin(insn, next, push, slot); s != Status::ok) return s;
++            const u8 t = top(), arg = static_cast<u8>((t + i) & 7u);  // pre-TOP
++            auto tags = unit_.occupied_;
++            if ((push || op == RegOp::exchange) && !(tags & bit(arg)))
++                return refuse(where, pcode::FpStack::stack_underflow);
++            auto& lanes = unit_.physical_;
++            const bool into_hole = (op == RegOp::store || pop) && !(tags & bit(arg));
++            if (!movable(lanes[push ? arg : t], into_hole) ||
++                (op == RegOp::exchange && i != 0 && !movable(lanes[arg], false)))
++                return refuse(where, Ledger::unsupported);
++            const u8 after = pop ? static_cast<u8>((t + 1u) & 7u) : slot;
++            // No rounding in any admitted register form. C1=0 on success;
++            // leave the other condition-code backing bits and sticky flags alone.
++            if (auto s = next.admit_exact_result(); s != Status::ok) return refuse(where, s);
++            if (auto s = next.commit_with_top(t, after); s != Status::ok) return refuse(where, s);
++
++            switch (op) {
++            case RegOp::load:
++                lanes[slot] = lanes[arg];
++                tags |= bit(slot);
++                break;
++            case RegOp::store:
++            case RegOp::store_pop:
++                lanes[arg] = lanes[t];
++                tags |= bit(arg);
++                if (pop) tags &= static_cast<u8>(~bit(t));  // retain popped bytes, even for i=0
++                break;
++            case RegOp::exchange:
++                if (i != 0) std::swap(lanes[t], lanes[arg]);
++                break;
++            case RegOp::negate:   lanes[t].bytes[9] ^= 0x80u; break;
++            case RegOp::absolute: lanes[t].bytes[9] &= 0x7fu; break;
++            }
++            publish(next, insn.at(fip), tags);
++            return Status::ok;
++        }
+ 
+         // Stage only a small status ledger. Never speculatively change lanes,

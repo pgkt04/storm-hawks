@@ -1,0 +1,126 @@
+{
+  "W1": {
+    "digests": {
+      "coverage.json": "0f0f0aaa96a558b497c1ce08bd7a9ddb60d8f0eaa28aa10f4485bde839770b2c",
+      "pcode_runtime.hpp": "69f348c9b7ee475a676a09c693d3b0ededc011ea7ed8c8542a1266f5c839a040",
+      "x87_pilot.hpp": "27685c6e9f9fae0c424ad86273b3eecd462929a725a0b2394f03f6230097b893",
+      "x87_pilot_probe.cpp": "51b3017c7a5b80c4f6d68fcffca0d0260d31232a72a3ba91eeb6477e09d96ff4"
+    },
+    "initial": {
+      "unchanged": [],
+      "written": [
+        "coverage.json",
+        "pcode_runtime.hpp",
+        "x87_pilot.hpp",
+        "x87_pilot_probe.cpp",
+        ".pilot-emit.json"
+      ]
+    },
+    "repeat": {
+      "unchanged": [
+        "coverage.json",
+        "pcode_runtime.hpp",
+        "x87_pilot.hpp",
+        "x87_pilot_probe.cpp",
+        ".pilot-emit.json"
+      ],
+      "written": []
+    },
+    "warm": {
+      "emit": {
+        "action": "reuse",
+        "dependencies": {
+          "bundled_runtime": "69f348c9b7ee475a676a09c693d3b0ededc011ea7ed8c8542a1266f5c839a040",
+          "emitter": "849945e2d81b3aece7deccfcc57671cadc56c3544c662cb57e3197bddf7b4c9d",
+          "image": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+          "inline": false,
+          "options": [],
+          "pilot": "5d6165061336a39a21f9cdc94fd652b8a06ac41dc5d9055811c4ae472a8b6f8c",
+          "python": [
+            "CPython",
+            "3.12.4"
+          ],
+          "registers": "dedcd8a3d57c1ebf113ab720e9732c030702b08ac12332d7f1d2e2e71375261c"
+        },
+        "key": "a344e52b1459f1c6598c0b668d45f3e846561f13d53ae53e11babc2c4ea1e5ed",
+        "outputs": [
+          "coverage.json",
+          "pcode_runtime.hpp",
+          "x87_pilot.hpp",
+          "x87_pilot_probe.cpp"
+        ],
+        "reasons": [],
+        "schema": 1,
+        "stage": "emit"
+      },
+      "object": {
+        "action": "blocked",
+        "reasons": [
+          "unbound: compiler_sha256",
+          "unbound: environment_sha256"
+        ]
+      }
+    }
+  },
+  "W1_object_sha256": "501cd663c475b982b418ee574bde70b72bd9cc821b319130e9a0c520a48091f7",
+  "W1_report_sha256": "4f76c57934f9d9fea0c135fc0ef5ce61f4f3918ee4c1be5ff8b3be74ffd9aa99",
+  "W2": {
+    "digests": {
+      "coverage.json": "dec590e06eab52dc1bf9802b893e8f250a78532d3dc7dd5663bfaf2866a8b297",
+      "integer_pilot.hpp": "4af27ce2d4e3f04f68fe01a787174389932fae8eef9e61a9845125b37219f212",
+      "integer_pilot_probe.cpp": "9c676d89828722264552ab3c01ee866fb4378f731c028b882baa75ecf36a3d42"
+    },
+    "initial": {
+      "unchanged": [],
+      "written": [
+        "coverage.json",
+        "integer_pilot.hpp",
+        "integer_pilot_probe.cpp",
+        ".pilot-emit.json"
+      ]
+    },
+    "repeat": {
+      "unchanged": [
+        "coverage.json",
+        "integer_pilot.hpp",
+        "integer_pilot_probe.cpp",
+        ".pilot-emit.json"
+      ],
+      "written": []
+    },
+    "warm": {
+      "emit": {
+        "action": "reuse",
+        "dependencies": {
+          "emitter": "55661fbc602e145edfe89058bcc22518d8f3a6e0baf29d8cf0b674ba412110da",
+          "image": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+          "inline": true,
+          "options": [],
+          "pilot": "375b12ee2155443c03331e52261a9dd3e1dcbeadc42a7165da96a640c4b0e997",
+          "python": [
+            "CPython",
+            "3.12.4"
+          ],
+          "registers": "7c4018a6286e706f7c606d25f4fe8fedacea059110b00a9bbb6fafe47ff80996"
+        },
+        "key": "2839e8fb8798608dcb6fc4b1d1a681a3c52a8cd160189957327e594b65ed24fd",
+        "outputs": [
+          "coverage.json",
+          "integer_pilot.hpp",
+          "integer_pilot_probe.cpp"
+        ],
+        "reasons": [],
+        "schema": 1,
+        "stage": "emit"
+      },
+      "object": {
+        "action": "blocked",
+        "reasons": [
+          "unbound: compiler_sha256",
+          "unbound: environment_sha256"
+        ]
+      }
+    }
+  },
+  "scope": "pinned artifact replay only, not producer or build provenance"
+}

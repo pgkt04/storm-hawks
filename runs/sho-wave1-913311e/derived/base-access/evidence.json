@@ -1,0 +1,304 @@
+{
+ "input_sha256": "9ea1b79474ee430141b8da1064b347d5e95c1a5b7175d31fe20b6d82d2ce56dd",
+ "scope": "Static evidence, not a runtime reachability result",
+ "script_call": {
+  "script": "entities/client/Bitcasters/mode/WorldMode.pyc",
+  "record_file_offset": "0x1519",
+  "qualified_scope": "WorldMode.__init__",
+  "candidate_phases": "06_world_ui",
+  "call_offset": "427",
+  "receiver": "BigWorld.player()",
+  "member": "BaseMethods.checkGold",
+  "positional": "0",
+  "Avatar_def_entry": "0x11e2",
+  "Avatar_Exposed": "True",
+  "Avatar_Arg_count": "0"
+ },
+ "Entity_base_access": {
+  "map_anchor": "Entity",
+  "map_va": "0x00a57190",
+  "name": "base",
+  "name_va": "0x008b2b94",
+  "key_push_va": "0x0049dd15",
+  "key_ctor_call_va": "0x0049dd28",
+  "writer_va": "0x0049da70",
+  "map_load_va": "0x0049dd48",
+  "insert_call_va": "0x0049dd4d",
+  "insert_target_va": "0x0049c870",
+  "registry_class": "attribute_registry",
+  "name_helper_call_va": "0x0049dd6a",
+  "pair_kind": "plain_pointer",
+  "get_this_adjustment": "",
+  "get_adjustment_source_va": "",
+  "set_this_adjustment": "",
+  "set_adjustment_source_va": "",
+  "getter_va": "0x00496f90",
+  "getter_literal_va": "0x0049dd1e",
+  "getter_pair_store_va": "0x0049dd2e",
+  "setter_va": "0x00497be0",
+  "setter_literal_va": "0x0049dd23",
+  "setter_pair_store_va": "0x0049dd32",
+  "setter_evidence": "read_only_diagnostic",
+  "diagnostic_va": "0x008b24ec",
+  "method_creator_call_va": "",
+  "methoddef_va": "",
+  "native_name": "",
+  "method_flags": "",
+  "method_va": "",
+  "writer_call_va": "0x0049f870"
+ },
+ "PyServer_lookup_and_ServerCaller_call": [
+  {
+   "type": "ServerCaller",
+   "type_va": "0x00a0efb0",
+   "slot": "tp_call",
+   "offset": "0x40",
+   "cell_va": "0x00a0eff0",
+   "cell_file_offset": "0x0060eff0",
+   "target_va": "0x004a9cc0",
+   "target_file_offset": "0x000a9cc0",
+   "w0_coverage": "absent",
+   "w0_owner_entry_va": ""
+  },
+  {
+   "type": "PyServer",
+   "type_va": "0x00a0f070",
+   "slot": "tp_getattro",
+   "offset": "0x48",
+   "cell_va": "0x00a0f0b8",
+   "cell_file_offset": "0x0060f0b8",
+   "target_va": "0x004aa9a0",
+   "target_file_offset": "0x000aa9a0",
+   "w0_coverage": "absent",
+   "w0_owner_entry_va": ""
+  }
+ ],
+ "literal_type": {
+  "va": "0xa163b8",
+  "type_va": "0xa162f8",
+  "type_name": "NoneType"
+ },
+ "evidence": [
+  {
+   "va": "0x497a70",
+   "mnemonic": "mov",
+   "operand": "ecx, dword ptr [ecx + 8]",
+   "width": 3,
+   "sha256": "de34304ce085c9b46130187e9c8c335793377e43b7a3a87e451a49201b286e31"
+  },
+  {
+   "va": "0x496fb4",
+   "mnemonic": "call",
+   "operand": "0x44a970",
+   "width": 5,
+   "sha256": "c7167dc489122cf61f0b89775a5bca4aaced76070210c135049f99e73deb9c5b"
+  },
+  {
+   "va": "0x496fbe",
+   "mnemonic": "je",
+   "operand": "0x496ff9",
+   "width": 2,
+   "sha256": "ef46a230cfb0c087fdd8883bc989a3eaa253428f9f6033335e0cee7173c42a92"
+  },
+  {
+   "va": "0x496fd1",
+   "mnemonic": "je",
+   "operand": "0x496ff9",
+   "width": 2,
+   "sha256": "cf8ada1bf4e53490510a9d5f05fbe01be89db154a72cdf8e44d437ea1208733e"
+  },
+  {
+   "va": "0x496ff8",
+   "mnemonic": "ret",
+   "operand": "",
+   "width": 1,
+   "sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
+  },
+  {
+   "va": "0x496ff9",
+   "mnemonic": "cmp",
+   "operand": "dword ptr [esi + 0x38], 0",
+   "width": 4,
+   "sha256": "7cf18a1d81a13e7daf73578617e609bd2b300f8c03ebe896378d09eed34b7612"
+  },
+  {
+   "va": "0x451e40",
+   "mnemonic": "xor",
+   "operand": "eax, eax",
+   "width": 2,
+   "sha256": "72fb562c9d90dfcc008e5b0a391395fd2a244bb6bc231e2621a8ec6860d21fa3"
+  },
+  {
+   "va": "0x451e42",
+   "mnemonic": "cmp",
+   "operand": "dword ptr [ecx + 0x698], eax",
+   "width": 6,
+   "sha256": "280d515d5c1f6dc80530b49e19ae54bc454b2072e1ccabf162234e829086215a"
+  },
+  {
+   "va": "0x451e48",
+   "mnemonic": "setne",
+   "operand": "al",
+   "width": 3,
+   "sha256": "b4b5d99b9e26a7b2385387580c69d872aa380120dba2252717a826435b88b024"
+  },
+  {
+   "va": "0x451e4b",
+   "mnemonic": "ret",
+   "operand": "",
+   "width": 1,
+   "sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
+  },
+  {
+   "va": "0x4a9980",
+   "mnemonic": "push",
+   "operand": "ebx",
+   "width": 1,
+   "sha256": "8de0b3c47f112c59745f717a626932264c422a7563954872e237b223af4ad643"
+  },
+  {
+   "va": "0x4a9981",
+   "mnemonic": "push",
+   "operand": "esi",
+   "width": 1,
+   "sha256": "de5a6f78116eca62d7fc5ce159d23ae6b889b365a1739ad2cf36f925a140d0cc"
+  },
+  {
+   "va": "0x4a9982",
+   "mnemonic": "push",
+   "operand": "edi",
+   "width": 1,
+   "sha256": "fcb5f40df9be6bae66c1d77a6c15968866a9e6cbd7314ca432b019d17392f6f4"
+  },
+  {
+   "va": "0x4a9983",
+   "mnemonic": "mov",
+   "operand": "esi, ecx",
+   "width": 2,
+   "sha256": "f7f55aeb563f96b4cba54af81ceeed57ee70e798f4823259a7b30067b3ce82e0"
+  },
+  {
+   "va": "0x4a9985",
+   "mnemonic": "call",
+   "operand": "0x44a970",
+   "width": 5,
+   "sha256": "1ed06349721946d924285a180c1cf52b5a4ac8c4bdd6f0647340d70f12846a4b"
+  },
+  {
+   "va": "0x4a998a",
+   "mnemonic": "mov",
+   "operand": "edi, dword ptr [eax + 4]",
+   "width": 3,
+   "sha256": "fcb3cf233a375b0ccb8d1bdd2805cf7ee8c0e362c1fecefce00862bc72ff3b52"
+  },
+  {
+   "va": "0x4a998d",
+   "mnemonic": "test",
+   "operand": "edi, edi",
+   "width": 2,
+   "sha256": "b463fde2f176b10c0e80b1f97881ca31237a98500f6a80da7581395d4c0fc86d"
+  },
+  {
+   "va": "0x4a998f",
+   "mnemonic": "je",
+   "operand": "0x4a9a5b",
+   "width": 6,
+   "sha256": "0e66461f06b776ef2da99e1ac462ad3aba997cb50ffd5cbd5cedf056b855e85a"
+  },
+  {
+   "va": "0x4a9995",
+   "mnemonic": "mov",
+   "operand": "eax, dword ptr [esi + 8]",
+   "width": 3,
+   "sha256": "1781395ecac1f03760894fa4ba528b8de1bcff4981886ab8412aadd7c3a13a22"
+  },
+  {
+   "va": "0x4a9998",
+   "mnemonic": "cmp",
+   "operand": "dword ptr [eax + 8], 0x40000000",
+   "width": 7,
+   "sha256": "3d2fb01c017655777fb1e12968cd178add97835a8b55e908ce8dd0557f0f7f84"
+  },
+  {
+   "va": "0x4a999f",
+   "mnemonic": "jge",
+   "operand": "0x4a9a5b",
+   "width": 6,
+   "sha256": "1062c113360f19389917c0343e3df16683ae8a3abbd49c6d5c20c5952dfe94d6"
+  },
+  {
+   "va": "0x4a99a5",
+   "mnemonic": "mov",
+   "operand": "ecx, edi",
+   "width": 2,
+   "sha256": "cb46877503175f8230785c653a78fd657dda0b136ba5b7b901ec049c5e324681"
+  },
+  {
+   "va": "0x4a99a7",
+   "mnemonic": "call",
+   "operand": "0x451e40",
+   "width": 5,
+   "sha256": "66844ae759754990ed58600fa185d77bb9bda49e1e3aef11e97330194f70eda5"
+  },
+  {
+   "va": "0x4a99ac",
+   "mnemonic": "test",
+   "operand": "al, al",
+   "width": 2,
+   "sha256": "cefb6ab22ceb39e9ba061187c8ea79abd8c6dd3fb3031ce67c7cb6be1fe8b2e0"
+  },
+  {
+   "va": "0x4a99ae",
+   "mnemonic": "je",
+   "operand": "0x4a9a5b",
+   "width": 6,
+   "sha256": "9b682d3722df569eabdde3dfd6e5e46a6319f44e6f2a5e26ef8a8317c05d25e8"
+  },
+  {
+   "va": "0x4a9a5b",
+   "mnemonic": "add",
+   "operand": "dword ptr [0xa163b8], 1",
+   "width": 7,
+   "sha256": "ed05f182510eab73a8f29bf448239f7752676b0def2606bb321995fa6aeefb35"
+  },
+  {
+   "va": "0x4a9a62",
+   "mnemonic": "pop",
+   "operand": "edi",
+   "width": 1,
+   "sha256": "d2e2adf7177b7a8afddbc12d1634cf23ea1a71020f6a1308070a16400fb68fde"
+  },
+  {
+   "va": "0x4a9a63",
+   "mnemonic": "pop",
+   "operand": "esi",
+   "width": 1,
+   "sha256": "74cd9ef9c7e15f57bdad73c511462ca65cb674c46c49639c60f1b44650fa1dcb"
+  },
+  {
+   "va": "0x4a9a64",
+   "mnemonic": "mov",
+   "operand": "eax, 0xa163b8",
+   "width": 5,
+   "sha256": "320b9a55768e1aad3d1d4624c553fb7c3499b78a71a424ee310c79e5fda8c752"
+  },
+  {
+   "va": "0x4a9a69",
+   "mnemonic": "pop",
+   "operand": "ebx",
+   "width": 1,
+   "sha256": "245843abef9e72e7efac30138a994bf6301e7e1d7d7042a33d42e863d2638811"
+  },
+  {
+   "va": "0x4a9a6a",
+   "mnemonic": "ret",
+   "operand": "4",
+   "width": 3,
+   "sha256": "e598d0c3ba86d917b177d7adde0556aa99bc355543c57aee0a3e50b684dd7e99"
+  }
+ ],
+ "limitations": [
+  "If attribute lookup reaches ServerCaller, no server pointer, signed entity ID >= 0x40000000, or absent channel returns None before argument serialization.",
+  "Lookup and entity construction can still raise. This is not a local implementation of checkGold or a grant of local gold."
+ ]
+}
