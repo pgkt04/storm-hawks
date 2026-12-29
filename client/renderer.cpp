@@ -799,6 +799,7 @@ float4 markerPS(Marker m):SV_Target {
     std::unordered_map<std::string, Packet> models;
     std::unique_ptr<Animator> animator;
     std::unique_ptr<Lighting> lighting;
+    Dust dust;
     std::unordered_map<const SkinPiece*, SkinPool> skins;
     std::vector<Shown> shown; // figures posed this frame; capacity is kept between frames
     size_t shownCount = 0;
@@ -1172,6 +1173,7 @@ float4 markerPS(Marker m):SV_Target {
     world.clear();
     moving.clear();
     animated.reset(); // release the previous space before uploading the next on a 32-bit process
+    dust = {};
     const auto lights = lighting->place(src);
     if (space.empty())
     {
@@ -1640,7 +1642,8 @@ float4 markerPS(Marker m):SV_Target {
     context->VSSetShader(sceneVS.Get(), nullptr, 0);
     context->PSSetShader(scenePS.Get(), nullptr, 0);
     geometry(translucent, false, true);
-    lighting->effects(context.Get(), f.camera, {cb.forward.x, cb.forward.y, cb.forward.z}, f.seconds);
+    dust.update(f.seconds, f.sand);
+    lighting->effects(context.Get(), f.camera, {cb.forward.x, cb.forward.y, cb.forward.z}, f.seconds, dust);
     if (debug.wireframe())
       context->RSSetState(raster.Get());
     if (!debug.hideHud())

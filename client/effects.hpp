@@ -23,7 +23,7 @@ namespace sky
     }
   };
 
-  // Pickup, boost, dust and jet overlays. Events are inferred by comparing frames.
+  // Pickup, boost and jet overlays. Events are inferred by comparing frames.
   class Effects
   {
   public:
@@ -73,8 +73,7 @@ namespace sky
       enum class Kind : uint8_t
       {
         mote,
-        spark,
-        dust
+        spark
       } kind;
       Vec3 position, velocity;
       float born, life, size;
@@ -117,7 +116,7 @@ namespace sky
     Geometry m_geometry;
     std::string m_space, m_mode, m_vehicle;
     Vec3 m_player;
-    float m_seconds = 0, m_speed = 0, m_climb = 0, m_dust_left = 0, m_boost_until = 0, m_shifted_at = -1;
+    float m_seconds = 0, m_speed = 0, m_boost_until = 0, m_shifted_at = -1;
     int m_crystals = 0, m_boosts = 0, m_target = -1;
     bool m_synced = false, m_shifting = false;
     uint32_t m_serial = 0, m_random = 0x9e3779b9u;
@@ -136,7 +135,6 @@ namespace sky
     void observe_boosts(const Frame& f, const Mount& mount, const Travel& travel);
     void observe_shift(const Frame& f, const Mount& mount);
     void observe_gates(const Frame& f, const Mount& mount, const Travel& travel);
-    void raise_dust(const Frame& f, const Mount& mount, const Travel& travel);
     void extend_trail(const JetSockets& jets, float now);
 
     void advance(float now, float dt);
@@ -152,7 +150,6 @@ namespace sky
     const Wake& wake(size_t age) const;
 
     void paint(Brush& brush, const Mount& mount) const;
-    void paint_dust(Brush& brush) const;
     void paint_trail(Brush& brush, const Mount& mount, size_t side) const;
     void paint_jet(Brush& brush, const Mount& mount, size_t side) const;
     void paint_pulse(Brush& brush, const Mount& mount, const Pulse& p) const;

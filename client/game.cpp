@@ -107,6 +107,23 @@ namespace sky
       }
     }
 
+    // The ground under the bike's HP_dirt. Its sand falls at most half a metre, and the bike rides half a metre up.
+    std::optional<Vec3> rear_contact(const Rider& rider, const Collision& ground)
+    {
+      constexpr double behind = 1.729;
+      if (rider.vehicle != "bike")
+        return {};
+      const double level = behind * std::cos(rider.pitch);
+      Vec3 at{
+        static_cast<float>(rider.position.x - level * std::sin(rider.yaw)),
+        static_cast<float>(rider.position.y - behind * std::sin(rider.pitch)),
+        static_cast<float>(rider.position.z - level * std::cos(rider.yaw))
+      };
+      if (!ground.floor(at, 1, 1.1f, at.y))
+        return {};
+      return at;
+    }
+
     Frame snapshot(Session& s, const Input& input, float tilt)
     {
       Frame f;
@@ -119,6 +136,7 @@ namespace sky
       f.vehicle = s.rider.vehicle;
       f.heading = static_cast<float>(s.rider.yaw);
       f.speed = static_cast<float>(std::abs(s.rider.speed));
+      f.sand = rear_contact(s.rider, *s.ground);
       f.appearance = s.appearance();
       if (s.notice_until > s.now)
         f.notice = s.notice;

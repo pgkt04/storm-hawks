@@ -1,5 +1,6 @@
 #pragma once
 #include "animation.hpp"
+#include "dust.hpp"
 #include <d3d11.h>
 #include <wrl/client.h>
 #include <cstdint>
@@ -40,9 +41,9 @@ namespace sky
     // It owns b2, s3, VS t3-t5 and PS t6.
     static const char* shader();
     void bind(ID3D11DeviceContext* context, Vec3 eye, float seconds);
-    // Smoke, then flares. Needs the renderer's frame constants in b0 and its depth buffer bound;
+    // Smoke and dust, then flares. Needs the renderer's frame constants in b0 and its depth buffer bound;
     // leaves input layout, topology, shaders and blending changed.
-    void effects(ID3D11DeviceContext* context, Vec3 eye, Vec3 forward, float seconds);
+    void effects(ID3D11DeviceContext* context, Vec3 eye, Vec3 forward, float seconds, const Dust& dust);
 
   private:
     struct State;

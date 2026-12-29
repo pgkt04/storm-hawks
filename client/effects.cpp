@@ -17,11 +17,11 @@ namespace sky
     constexpr float crystalFlash = 32.f / 30, boostFlash = 1, shiftTime = .5f, gateFlash = .55f;
     constexpr float moteDelay = .6f, moteRate = 4, motePeriod = 1.5f, moteLife = .9f;
     constexpr float trailTime = 1.5f, trailLife = 1.5f, trailWidth = .15f;
-    constexpr float dustLife = 2, bikeGravity = 45, reach = 5;
+    constexpr float reach = 5;
     // Neither vehicle can exceed this on ordinary thrust (3.5 * 13.5 m/s).
     constexpr float cruise = 48.5f, topSpeed = 85;
 
-    constexpr ui::Color energy = 0xff00a6e7, jet = 0xff51bfff, white = 0xffe2f6ff, sand = 0xffde9e68, gold = 0xffffcf57;
+    constexpr ui::Color energy = 0xff00a6e7, jet = 0xff51bfff, white = 0xffe2f6ff, gold = 0xffffcf57;
 
     Vec3 operator+(Vec3 a, Vec3 b)
     {
@@ -349,7 +349,7 @@ namespace sky
   {
     m_particle_count = m_pulse_count = m_trail_count = m_trail_next = 0;
     m_items.clear();
-    m_boost_until = m_climb = m_dust_left = 0;
+    m_boost_until = 0;
     m_shifted_at = -1;
     m_synced = m_shifting = false;
   }
@@ -467,10 +467,7 @@ namespace sky
     observe_boosts(f, mount, travel);
     observe_shift(f, mount);
     observe_gates(f, mount, travel);
-    if (dt <= 0)
-      return;
-    raise_dust(f, mount, travel);
-    if (mount.jets && f.seconds < m_boost_until)
+    if (dt > 0 && mount.jets && f.seconds < m_boost_until)
       extend_trail(*mount.jets, f.seconds);
   }
 
@@ -549,31 +546,6 @@ namespace sky
     burst(travel, gold, 12, 5);
   }
 
-  void Effects::raise_dust(const Frame& f, const Mount& mount, const Travel& travel)
-  {
-    // Sand needs contact. An unsupported bike accelerates at exactly gravity;
-    // slopes change its height too, but not at that constant rate.
-    const float previous = std::exchange(m_climb, travel.moved.y / travel.dt);
-    const bool falling = std::abs((m_climb - previous) / travel.dt + bikeGravity) < 12;
-    if (f.vehicle != "bike" || mount.shifting || falling || f.speed <= .5f)
-    {
-      m_dust_left = 0;
-      return;
-    }
-    const float distance = length(travel.moved), step = std::max(.5f, f.speed * .022f);
-    const Vec3 tail = place(mount.pose, {0, .12f, -1.73f});
-    m_dust_left += distance;
-    for (int i = 0; m_dust_left >= step && i < 8; ++i)
-    {
-      m_dust_left -= step;
-      const float back = distance > 0 ? std::min(1.f, m_dust_left / distance) : 0;
-      const Vec3 offset{chance(-.45f, .45f), chance(0, .2f), chance(-.45f, .45f)};
-      const Vec3 velocity{chance(-.3f, .3f), chance(.1f, .4f), chance(-.3f, .3f)};
-      add({Particle::Kind::dust, tail - travel.moved * back + offset, velocity, travel.now, dustLife, chance(.35f, .5f), sand});
-    }
-    m_dust_left = std::min(m_dust_left, step);
-  }
-
   void Effects::extend_trail(const JetSockets& jets, float now)
   {
     if (m_trail_count && now - wake(0).born < trailLife / static_cast<float>(m_trail.size()))
@@ -604,7 +576,7 @@ namespace sky
       if (p.kind == Particle::Kind::mote)
         p.velocity.y += (.2f - p.velocity.y) * (1 - std::exp2(-dt / .5f));
       else
-        p.velocity = p.velocity * std::exp2(-dt / (p.kind == Particle::Kind::spark ? .3f : 1.f));
+        p.velocity = p.velocity * std::exp2(-dt / .3f);
       p.position = p.position + p.velocity * dt;
       ++i;
     }
@@ -651,7 +623,6 @@ namespace sky
 
   void Effects::paint(Brush& brush, const Mount& mount) const
   {
-    paint_dust(brush);
     for (size_t side = 0; side < 2; ++side)
     {
       paint_trail(brush, mount, side);
@@ -661,20 +632,6 @@ namespace sky
     for (size_t i = 0; i < m_pulse_count; ++i)
       paint_pulse(brush, mount, m_pulses[i]);
     paint_sparks(brush);
-  }
-
-  void Effects::paint_dust(Brush& brush) const
-  {
-    constexpr float dense = .521f, thin = .282f, thinned = .395f;
-    for (size_t i = 0; i < m_particle_count; ++i)
-    {
-      const auto& p = m_particles[i];
-      if (p.kind != Particle::Kind::dust)
-        continue;
-      const float age = m_seconds - p.born;
-      const float tint = age < thinned ? mix(dense, thin, age / thinned) : thin * (1 - (age - thinned) / (dustLife - thinned));
-      brush.glow(p.position, std::min(1.5f, p.size + age * .5f), p.color, tint * .55f);
-    }
   }
 
   void Effects::paint_trail(Brush& brush, const Mount& mount, size_t side) const

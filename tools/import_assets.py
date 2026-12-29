@@ -185,6 +185,8 @@ def resources(what):
             print(json.dumps(builder.finish(name)), flush=True)
         print(json.dumps(actors.prepare_animation(store, Builder, APP/'data')), flush=True)
         output(APP/'data/actors.txt', ('\n'.join(actors.KEYS)+'\n').encode('ascii'))
+        sand = 'vfx/particles/sand_puffs01.dds'
+        Builder(store).texture(sand, store.read(sand))
     if what in ('all', 'artwork'):
         from importers import artwork
         print(json.dumps(artwork.prepare(store, APP/'data')), flush=True)

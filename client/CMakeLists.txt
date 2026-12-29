@@ -43,7 +43,7 @@ add_library(SkyGameplay STATIC
     ride_motion.cpp pose_logic.cpp track_data.cpp triggers.cpp race_flow.cpp course_logic.cpp)
 target_link_libraries(SkyGameplay PUBLIC SkyWorld PRIVATE winmm)
 add_library(SkyView STATIC
-    renderer.cpp animation.cpp hud.cpp effects.cpp lighting.cpp scenery.cpp artwork.cpp
+    renderer.cpp animation.cpp hud.cpp effects.cpp dust.cpp lighting.cpp scenery.cpp artwork.cpp
     canvas.cpp canvas_input.cpp debug_menu.cpp)
 target_link_libraries(SkyView PRIVATE DearImGui gdi32 gdiplus)
 add_executable(SkyClient WIN32 client.cpp game.cpp play_ui.cpp pilots.cpp wardrobe.cpp
@@ -54,7 +54,7 @@ set_target_properties(SkyClient SkyGuard PROPERTIES RUNTIME_OUTPUT_DIRECTORY_REL
 
 include(CTest)
 if(BUILD_TESTING)
-    foreach(name IN ITEMS WorldCollision SceneDraw Cockpit SoundEvents WorldEffects MapDocument MapStudio
+    foreach(name IN ITEMS WorldCollision SceneDraw Cockpit SoundEvents WorldEffects Dust MapDocument MapStudio
             Rivalry ActorClips Lighting SaveCodec RosterLogic OutfitLogic TradeLogic CourseLogic PoseLogic Triggers)
         add_executable(check_${name} ../tests/client/test_${name}.cpp)
         target_link_libraries(check_${name} PRIVATE SkyGameplay SkyView winmm)

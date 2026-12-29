@@ -278,6 +278,11 @@ float4 probePS(Pixel v):SV_Target {return 0;}
       sizeof(Emitter) == 136 && sizeof(Tint) == 20 && sizeof(LightRef) == 16
     );
 
+    // The sheet holds five frames at .3 a second, so a puff fades before it leaves the first.
+    constexpr const char* dustTexture = "vfx/particles/sand_puffs01.dds";
+    constexpr float dustFrame = 1.f / 5, dustGrowth = 1, dustLimit = 3;
+    constexpr std::array<Tint, 3> dustTints{{{0, {1, 1, 1, .5214f}}, {.3952f, {1, 1, 1, .2824f}}, {Dust::life, {1, 1, 1, 0}}}};
+
     struct Smoke
     {
       Emitter shape;
@@ -525,7 +530,7 @@ float4 probePS(Pixel v):SV_Target {return 0;}
       return gap > 0 ? mix(k.back()[1], k[0][1], (t - k.back()[0]) / gap) : k.back()[1];
     }
 
-    Rgba tint(const std::vector<Tint>& keys, float age)
+    Rgba tint(std::span<const Tint> keys, float age)
     {
       if (age <= keys.front().time)
         return keys.front().colour;
@@ -631,7 +636,7 @@ float4 probePS(Pixel v):SV_Target {return 0;}
     ComPtr<ID3D11ShaderResourceView> buffer(const void* data, size_t bytes, DXGI_FORMAT format, UINT stride) const;
     const Room* room(Vec3 p, int32_t* index = nullptr) const;
     template <class Use> uint32_t list(Use use, std::map<std::vector<uint32_t>, uint32_t>& known);
-    void emit(Vec3 eye, Vec3 forward, float seconds);
+    void emit(Vec3 eye, Vec3 forward, float seconds, const Dust& dust);
   };
 
   ComPtr<ID3D11ShaderResourceView> Lighting::State::buffer(const void* data, size_t bytes, DXGI_FORMAT format, UINT stride) const
@@ -1027,7 +1032,8 @@ float4 probePS(Pixel v):SV_Target {return 0;}
     {
       for (const auto& name : look->textures)
         s.images.push_back(s.textures(name));
-      sprite_count = look->flares.size() + 1;
+      s.images.push_back(s.textures(dustTexture));
+      sprite_count = look->flares.size() + 1 + Dust::capacity;
       if (s.map)
         for (const auto& e : s.map->smoke)
           sprite_count += static_cast<size_t>(std::ceil(e.shape.rate * e.shape.life)) + 1;
@@ -1097,7 +1103,7 @@ float4 probePS(Pixel v):SV_Target {return 0;}
     context->PSSetSamplers(3, 1, s.sampler.GetAddressOf());
   }
 
-  void Lighting::State::emit(Vec3 eye, Vec3 forward, float seconds)
+  void Lighting::State::emit(Vec3 eye, Vec3 forward, float seconds, const Dust& dust)
   {
     items.clear();
     const Map* look = map ? map : maps.empty() ? nullptr : &maps.front();
@@ -1140,6 +1146,17 @@ float4 probePS(Pixel v):SV_Target {return 0;}
           );
         }
       }
+    for (const auto& puff : dust.puffs())
+    {
+      const float age = seconds - puff.born;
+      if (age >= Dust::life)
+        continue;
+      const float distance = dot(sub(puff.position, eye), forward), size = std::min(dustLimit, puff.size + dustGrowth * age);
+      if (distance < -size)
+        continue;
+      const auto texture = static_cast<uint32_t>(images.size() - 1);
+      items.push_back({distance, Haze, texture, {puff.position, size, tint(dustTints, age), puff.turn, 0, dustFrame, 0}});
+    }
     for (const auto& f : look->flares)
     {
       if (f.sun)
@@ -1172,7 +1189,7 @@ float4 probePS(Pixel v):SV_Target {return 0;}
     );
   }
 
-  void Lighting::effects(ID3D11DeviceContext* context, Vec3 eye, Vec3 forward, float seconds)
+  void Lighting::effects(ID3D11DeviceContext* context, Vec3 eye, Vec3 forward, float seconds, const Dust& dust)
   {
     auto& s = *m_state;
     if (s.images.empty())
@@ -1186,7 +1203,7 @@ float4 probePS(Pixel v):SV_Target {return 0;}
       s.visible = clamp01(s.visible + (seen ? step : -step));
       s.probed = seconds;
     }
-    s.emit(eye, forward, seconds);
+    s.emit(eye, forward, seconds, dust);
     const bool ahead = dot(s.day.way, forward) > .05f;
     if (!ahead)
       s.visible = 0;

@@ -611,8 +611,12 @@ namespace sky
           capture("walk");
           route(m_game, 'B');
           for (int i = 0; i < 48; ++i)
+          {
             step(.35f, 1);
+            m_renderer.draw(m_f);
+          }
           expect(m_f.vehicle == "bike" && std::abs(pilot_roll()) > .01f, "bike did not bank into turn");
+          expect(m_f.sand.has_value(), "driving raises no sand");
           capture("bike");
           route(m_game, VK_SHIFT);
           step(.35f, 1);
@@ -627,7 +631,16 @@ namespace sky
           start = m_f.player;
           for (int i = 0; i < 114; ++i)
           {
-            step(0, 1, i < 70 ? 1.f : 0.f);
+            // Halfway into this bank is where the right engine's flame used to fall off.
+            const bool banking = i > 31 && i < 53;
+            step(banking ? -.5f : 0, 1, i < 70 ? 1.f : 0.f);
+            if (banking)
+              m_renderer.draw(m_f);
+            if (i == 52)
+            {
+              expect(pilot().clip == "leftplane" && !m_f.insidePilot(), "banking plane is not in view");
+              capture("flight-turn");
+            }
             if (i == 14)
             {
               expect(
@@ -637,6 +650,7 @@ namespace sky
             }
           }
           expect(m_f.vehicle == "plane" && m_f.player.y > start.y + 3 && dist(start, m_f.player) > 3, "no lift-off");
+          expect(!m_f.sand, "the plane raises sand");
           capture("flight");
           route(m_game, 'Q');
           for (int j = 0; j < 48; ++j)

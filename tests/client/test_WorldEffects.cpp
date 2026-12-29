@@ -36,7 +36,7 @@ namespace
   // What one frame submitted, in vertices. masked is the strongest alpha over a readout.
   struct Ink
   {
-    int visible = 0, blue = 0, sand = 0, gold = 0, total = 0;
+    int visible = 0, blue = 0, gold = 0, total = 0;
     int masked = 0;
   };
 
@@ -98,7 +98,6 @@ namespace
           continue;
         ++ink.visible;
         ink.blue += blue(v.color) > red(v.color);
-        ink.sand += red(v.color) == 222;
         ink.gold += red(v.color) == 255;
       }
       // Rasterization interpolates alpha, so inspect edges and not only vertices.
@@ -301,31 +300,18 @@ namespace
     }
   }
 
-  void sand_and_jets()
+  void jets()
   {
     Stage s;
     s.vehicle("bike");
     s.draw();
-    require(s.step().blue > 0 && !s.step().sand, "idling bike has no jets or raises sand");
-    int ground = 0, air = 0, most = 0;
+    require(s.step().blue > 0, "idling bike has no jets");
+    int most = 0;
     for (int i = 0; i < 120; ++i)
-    {
-      const auto ink = s.ride(30);
-      ground = ink.sand;
-      most = std::max(most, ink.total);
-    }
-    require(ground > 0, "moving bike raised no sand");
-    float fall = 11;
-    for (int i = 0; i < 140; ++i)
-    {
-      fall -= 45 * tick;
-      air = s.ride(30, fall * tick).sand;
-    }
-    require(!air, "airborne bike still raised sand");
+      most = std::max(most, s.ride(30).total);
     s.vehicle("plane");
     for (int i = 0; i < 60; ++i)
       most = std::max(most, s.ride(45).total);
-    require(!s.ride(45).sand, "aircraft raised sand");
     require(most < 20000, "effects geometry is not bounded");
     s.vehicle("avatar");
     s.step();
@@ -432,7 +418,7 @@ int main()
     surface();
     boosts();
     leaning_trail();
-    sand_and_jets();
+    jets();
     transformation();
     race_events();
     lifecycle();

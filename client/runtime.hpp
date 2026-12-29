@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <filesystem>
 #include <functional>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -83,6 +84,7 @@ namespace sky
     float raceClock = 0;
     float seconds = 0, speed = 0, heading = 0, elapsed = 0;
     Vec3 camera, focus, player, next;
+    std::optional<Vec3> sand; // where the bike's rear wheel touches the ground
     std::string mode, space, vehicle, name, message, result, notice;
     int64_t gold = 0;
     int laps = 0, totalLaps = 0, crystals = 0, boosts = 0, target = -1;
