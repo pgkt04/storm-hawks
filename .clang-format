@@ -1,21 +1,18 @@
 BasedOnStyle: LLVM
-ColumnLimit: 120
-UseTab: ForIndentation
-TabWidth: 4
-IndentWidth: 4
-AccessModifierOffset: -4
+ColumnLimit: 140
+UseTab: Never
+IndentWidth: 2
+AccessModifierOffset: -2
+ContinuationIndentWidth: 2
+AlignAfterOpenBracket: BlockIndent
 NamespaceIndentation: All
 IndentCaseLabels: true
 BreakBeforeBraces: Allman
-AllowShortFunctionsOnASingleLine: Empty
+AllowShortFunctionsOnASingleLine: None
 AllowShortLambdasOnASingleLine: Inline
 PointerAlignment: Left
-SpacesInParens: Custom
-SpacesInParensOptions:
-  InConditionalStatements: true
-  InCStyleCasts: true
-  Other: true
-SpacesInSquareBrackets: true
+SpacesInParens: Never
+SpacesInSquareBrackets: false
 SortIncludes: Never
 SortUsingDeclarations: Never
 FixNamespaceComments: false

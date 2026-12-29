@@ -1,6 +1,7 @@
 #pragma once
 #include <cstdint>
 #include <filesystem>
+#include <functional>
 #include <string>
 #include <vector>
 
@@ -8,127 +9,128 @@ struct HWND__;
 
 namespace sky
 {
-	using Path = std::filesystem::path;
+  using Path = std::filesystem::path;
 
-	struct Vec3
-	{
-		float x = 0, y = 0, z = 0;
-	};
+  struct Vec3
+  {
+    float x = 0, y = 0, z = 0;
+  };
 
-	struct Vertex
-	{
-		Vec3 position;
-		Vec3 normal;
-		float u, v;
-	};
+  struct Vertex
+  {
+    Vec3 position;
+    Vec3 normal;
+    float u, v;
+  };
 
-	// All transforms are row major 4x3 in metres, basis rows then translation, Y up.
-	struct Transform
-	{
-		Vec3 x{ 1, 0, 0 }, y{ 0, 1, 0 }, z{ 0, 0, 1 }, position{};
-	};
+  // All transforms are row major 4x3 in metres, basis rows then translation, Y up.
+  struct Transform
+  {
+    Vec3 x{1, 0, 0}, y{0, 1, 0}, z{0, 0, 1}, position{};
+  };
 
-	struct Mesh
-	{
-		std::string texture;         // relative DDS key or empty for plain color
-		uint32_t color = 0xffffffff; // 0xAARRGGBB diffuse multiplier
-		std::vector<Vertex> vertices;
-		std::vector<uint32_t> indices;
-		bool additive = false;
-		bool solid = true;
-	};
+  struct Mesh
+  {
+    std::string texture;         // relative DDS key or empty for plain color
+    uint32_t color = 0xffffffff; // 0xAARRGGBB diffuse multiplier
+    std::vector<Vertex> vertices;
+    std::vector<uint32_t> indices;
+    bool additive = false;
+    bool solid = true;
+  };
 
-	struct Instance
-	{
-		uint32_t mesh;
-		Transform world;
-	};
+  struct Instance
+  {
+    uint32_t mesh;
+    Transform world;
+  };
 
-	struct Scene
-	{
-		std::vector<Mesh> meshes;
-		std::vector<Instance> instances;
-	};
+  struct Scene
+  {
+    std::vector<Mesh> meshes;
+    std::vector<Instance> instances;
+  };
 
-	struct Appearance
-	{
-		int gender = 1, hair = 1, clothes = 1, skin = 255, eyes = 0, hair1 = 77, hair2 = 83, cloth1 = 67, cloth2 = 36,
-		    item = 0;
-		bool operator==( const Appearance& ) const = default;
-	};
+  struct Appearance
+  {
+    int gender = 1, hair = 1, clothes = 1, skin = 255, eyes = 0, hair1 = 77, hair2 = 83, cloth1 = 67, cloth2 = 36, item = 0;
+    bool operator==(const Appearance&) const = default;
+  };
 
-	struct Actor
-	{
-		std::string model;
-		Vec3 position;
-		float yaw = 0, pitch = 0, roll = 0, scale = 1;
-		std::string clip;
-		float phase = 0;
-		bool pilot = false, ghost = false;
-	};
+  struct Actor
+  {
+    std::string model;
+    Vec3 position;
+    float yaw = 0, pitch = 0, roll = 0, scale = 1;
+    std::string clip;
+    float phase = 0;
+    bool pilot = false, ghost = false;
+  };
 
-	struct Frame
-	{
-		Appearance appearance;
-		int trackId = -1, custom = 0, held = 0;
-		std::vector<float> gateRadii;
-		std::string rivalry;
-		bool raceFinished = false, mailWaiting = false;
-		float raceClock = 0;
-		float seconds = 0, speed = 0, heading = 0, elapsed = 0;
-		Vec3 camera, focus, player, next;
-		std::string mode, space, vehicle, name, message, result, notice;
-		int64_t gold = 0;
-		int laps = 0, totalLaps = 0, crystals = 0, boosts = 0, target = -1;
-		bool paused = false, help = false, panel = false, preview = false, editing = false, playtest = false,
-		     freeCamera = false;
-		std::vector<Actor> actors;
-		std::vector<Vec3> gates;
+  struct Frame
+  {
+    Appearance appearance;
+    int trackId = -1, custom = 0, held = 0;
+    std::vector<float> gateRadii;
+    std::string rivalry;
+    bool raceFinished = false, mailWaiting = false;
+    float raceClock = 0;
+    float seconds = 0, speed = 0, heading = 0, elapsed = 0;
+    Vec3 camera, focus, player, next;
+    std::string mode, space, vehicle, name, message, result, notice;
+    int64_t gold = 0;
+    int laps = 0, totalLaps = 0, crystals = 0, boosts = 0, target = -1;
+    bool paused = false, help = false, panel = false, preview = false, editing = false, playtest = false, freeCamera = false;
+    std::vector<Actor> actors;
+    std::vector<Vec3> gates;
 
-		bool insidePilot() const
-		{
-			const float x = camera.x - player.x, y = camera.y - player.y, z = camera.z - player.z;
-			const float radius = vehicle == "avatar" ? 1.7f : 2.7f;
-			return y > -1 && y < 3.2f && x * x + z * z < radius * radius;
-		}
-	};
+    bool insidePilot() const
+    {
+      const float x = camera.x - player.x, y = camera.y - player.y, z = camera.z - player.z;
+      const float radius = vehicle == "avatar" ? 1.7f : 2.7f;
+      return y > -1 && y < 3.2f && x * x + z * z < radius * radius;
+    }
+  };
 
-	class Renderer
-	{
-	public:
-		Renderer( HWND__* window, const Path& data, int width, int height );
-		~Renderer();
-		Renderer( const Renderer& ) = delete;
-		Renderer& operator=( const Renderer& ) = delete;
-		void setScene( const Scene& scene, const std::string& space = {} );
-		void setModel( const std::string& key, const Scene& model );
-		void resize( int width, int height );
-		void draw( const Frame& frame, const Path& capture = {} );
+  bool blocks_pilot(const Frame&, const Actor&);
 
-	private:
-		struct State;
-		State* state;
-	};
+  class Renderer
+  {
+  public:
+    Renderer(HWND__* window, const Path& data, int width, int height);
+    ~Renderer();
+    Renderer(const Renderer&) = delete;
+    Renderer& operator=(const Renderer&) = delete;
+    void setScene(const Scene& scene, const std::string& space = {});
+    void setModel(const std::string& key, const Scene& model);
+    void setOverlay(std::function<void(const Frame&)> overlay);
+    void resize(int width, int height);
+    void draw(const Frame& frame, const Path& capture = {});
 
-	// BGRA top-down, alpha-premultiplied. Size = width * height dwords.
-	void drawHud( const Frame&, int width, int height, std::vector<uint32_t>& pixels );
+  private:
+    struct State;
+    State* m_state;
+  };
 
-	class Collision
-	{
-	public:
-		explicit Collision( const Scene& scene );
-		~Collision();
-		Collision( const Collision& ) = delete;
-		Collision& operator=( const Collision& ) = delete;
-		// Return highest traversable surface within [pos.y - below, pos.y + above].
-		bool floor( Vec3 pos, float below, float above, float& height ) const;
-		// Move body (feet position); return clipped position against world geometry.
-		Vec3 move( Vec3 from, Vec3 to, float radius, float height ) const;
-		// Occlusion test; distance measured in metres from origin along segment.
-		bool ray( Vec3 from, Vec3 to, float& distance ) const;
+  // BGRA top-down, alpha-premultiplied. Size = width * height dwords.
+  void drawHud(const Frame&, int width, int height, std::vector<uint32_t>& pixels);
 
-	private:
-		struct State;
-		State* state;
-	};
+  class Collision
+  {
+  public:
+    explicit Collision(const Scene& scene);
+    ~Collision();
+    Collision(const Collision&) = delete;
+    Collision& operator=(const Collision&) = delete;
+    // Return highest traversable surface within [pos.y - below, pos.y + above].
+    bool floor(Vec3 pos, float below, float above, float& height) const;
+    // Move body (feet position); return clipped position against world geometry.
+    Vec3 move(Vec3 from, Vec3 to, float radius, float height) const;
+    // Occlusion test; distance measured in metres from origin along segment.
+    bool ray(Vec3 from, Vec3 to, float& distance) const;
+
+  private:
+    struct State;
+    State* m_state;
+  };
 }

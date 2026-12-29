@@ -3,34 +3,51 @@
 
 namespace sky
 {
-	class Game;
-	// The renderer suppresses vendors between the camera and the pilot.
-	bool blocksPilot( const Frame&, const Actor& );
+  class Game;
 
-	enum class TownSpot : unsigned char;
+  namespace ui
+  {
+    struct Plate;
+  }
 
-	class Town
-	{
-	public:
-		void open( float x, float y );
-		void reset();
-		bool draw( Game&, const Frame& );
-		void hint( Game&, const Frame& ) const;
-		int use( Game&, const Frame&, float x, float y ) const;
-		static int nearestVendor( const Frame& ); // -1 none, 0 Endo, 1 Arix
-		int choice = 0;
+  enum class TownSpot : unsigned char;
 
-	private:
-		enum class Page
-		{
-			world,
-			gestures,
-			options,
-			quit
-		} page = Page::world;
-		float anchorX = 0, anchorY = 0;
-		bool opening = false, sound = false;
-		TownSpot selected{}, guide{};
-		std::string guidePilot, error;
-	};
+  class Town
+  {
+  public:
+    void open(float x, float y);
+    void reset();
+    bool draw(Game&, const Frame&);
+    void hint(Game&, const Frame&) const;
+    int use(Game&, const Frame&, float x, float y) const;
+    static int nearestVendor(const Frame&); // -1 none, 0 Endo, 1 Arix
+    int choice = 0;
+
+  private:
+    enum class Page
+    {
+      world,
+      gestures,
+      options,
+      quit
+    } m_page = Page::world;
+
+    void turn(Page);
+    void choose(int result);
+    void command(Game&, const char* request);
+    void world(Game&, const Frame&, const ui::Plate&);
+    void console(Game&, const ui::Plate&, bool ready);
+    void vendor(const ui::Plate&, bool ready);
+    void pilot(Game&, const Frame&, const ui::Plate&);
+    void guide_me(const Frame&, const ui::Plate&);
+    void shortcuts(Game&, const Frame&, const ui::Plate&);
+    void gestures(Game&, const ui::Plate&);
+    void options(Game&, const ui::Plate&);
+    void quit(const ui::Plate&);
+
+    float m_anchor_x = 0, m_anchor_y = 0;
+    bool m_opening = false, m_closing = false, m_sound = false;
+    TownSpot m_selected{}, m_guide{};
+    std::string m_guide_pilot, m_error;
+  };
 } // namespace sky

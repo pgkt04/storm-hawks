@@ -2,83 +2,74 @@
 #include "runtime.hpp"
 #include <windows.h>
 #include <array>
-#include <functional>
 
 struct ID3D11Device;
 struct ID3D11DeviceContext;
 
 namespace sky
 {
-	struct RenderStats
-	{
-		int width, height, sceneWidth, sceneHeight;
-		bool software;
-		unsigned samples, shadowSize;
-		size_t meshes, models, visible, batches, shadowBatches;
-	};
+  struct RenderStats
+  {
+    int width, height, sceneWidth, sceneHeight;
+    bool software;
+    unsigned samples, shadowSize;
+    size_t meshes, models, visible, batches, shadowBatches;
+  };
 
-	// Each renderer owns its ImGui context. Win32 sends messages before the device
-	// exists and during teardown, so current() can be null in the window procedure.
-	class DebugMenu
-	{
-	public:
-		DebugMenu() = default;
-		DebugMenu( const DebugMenu& ) = delete;
-		DebugMenu& operator=( const DebugMenu& ) = delete;
-		~DebugMenu();
-		void init( HWND window, ID3D11Device* device, ID3D11DeviceContext* context );
-		static DebugMenu* current();
-		bool message( HWND window, UINT msg, WPARAM key, LPARAM arg );
-		void toggle();
+  // Each renderer owns its ImGui context. Win32 sends messages before the device
+  // exists and during teardown, so current() can be null in the window procedure.
+  class DebugMenu
+  {
+  public:
+    DebugMenu() = default;
+    DebugMenu(const DebugMenu&) = delete;
+    DebugMenu& operator=(const DebugMenu&) = delete;
+    ~DebugMenu();
+    void init(HWND window, ID3D11Device* device, ID3D11DeviceContext* context);
+    static DebugMenu* current();
+    bool message(HWND window, UINT msg, WPARAM key, LPARAM arg);
+    void toggle();
 
-		bool visible() const
-		{
-			return open;
-		}
+    bool visible() const
+    {
+      return m_open;
+    }
 
-		bool active() const
-		{
-			return open || layers != nullptr;
-		}
+    bool frozen() const
+    {
+      return m_open && m_freeze;
+    }
 
-		bool modal = false;
-		std::function<void( const Frame& )> layers;
+    bool wireframe() const
+    {
+      return m_open && m_lines;
+    }
 
-		bool frozen() const
-		{
-			return open && freeze;
-		}
+    bool hideHud() const
+    {
+      return m_open && m_hide;
+    }
 
-		bool wireframe() const
-		{
-			return open && lines;
-		}
+    bool typing() const;
+    void build(const Frame& frame, const RenderStats& stats);
+    void render();
 
-		bool hideHud() const
-		{
-			return open && hide;
-		}
-
-		bool typing() const;
-		void build( const Frame& frame, const RenderStats& stats );
-		void render();
-
-	private:
-		enum class Page
-		{
-			Pilot,
-			Race,
-			Actors,
-			Render
-		} page = Page::Pilot;
-		bool open = false, freeze = false, lines = false, hide = false;
-		bool mouseHeld = false, editing = false, firstFrame = true;
-		char filter[ 64 ]{};
-		std::array<float, 120> times{};
-		int next = 0, samples = 0;
-		float total = 0;
-		void performance();
-		void diagnostics( const Frame& f, const RenderStats& stats );
-		void actors( const Frame& frame );
-	};
+  private:
+    enum class Page
+    {
+      Pilot,
+      Race,
+      Actors,
+      Render
+    } m_page = Page::Pilot;
+    bool m_open = false, m_freeze = false, m_lines = false, m_hide = false;
+    bool m_mouse_held = false, m_editing = false, m_first_frame = true;
+    char m_filter[64]{};
+    std::array<float, 120> m_times{};
+    int m_next = 0, m_samples = 0;
+    float m_total = 0;
+    void performance();
+    void diagnostics(const Frame& f, const RenderStats& stats);
+    void actors(const Frame& frame);
+  };
 }

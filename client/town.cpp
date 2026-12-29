@@ -1,487 +1,588 @@
 #include "town.hpp"
 #include "effects.hpp"
 #include "game.hpp"
+#include "plates.hpp"
 #include <DirectXCollision.h>
-#include <imgui.h>
 #include <algorithm>
 #include <cmath>
-#include <cstdio>
+#include <format>
+#include <utility>
 
 namespace sky
 {
-	enum class TownSpot : unsigned char
-	{
-		ground,
-		pilot,
-		endo,
-		arix,
-		lists
-	};
+  enum class TownSpot : unsigned char
+  {
+    ground,
+    pilot,
+    endo,
+    arix,
+    lists
+  };
 
-	namespace
-	{
-		using Spot = TownSpot;
-		constexpr ImVec4 gold{ 1.f, .81f, .34f, 1.f }, aqua{ .34f, .91f, .83f, 1.f };
-		constexpr ImU32 navy = IM_COL32( 5, 21, 33, 238 ), amber = IM_COL32( 255, 206, 87, 255 );
-		// PlayerAvatar.enterWorld sets maxDistance; User.setVehicle clears the NPC caps.
-		constexpr float reach = 10.f;
+  namespace
+  {
+    using Spot = TownSpot;
+    using ui::Plate;
+    using ui::Point;
 
-		Spot identify( const Actor& actor )
-		{
-			if ( actor.scale <= 0 )
-				return Spot::ground;
-			if ( actor.pilot )
-				return Spot::pilot;
-			if ( actor.model == "vendor" )
-				return Spot::endo;
-			if ( actor.model == "vendor_human" )
-				return Spot::arix;
-			if ( actor.model == "console" )
-				return Spot::lists;
-			return Spot::ground;
-		}
+    // PlayerAvatar.enterWorld sets maxDistance; User.setVehicle clears the NPC caps.
+    constexpr float reach = 10.f;
+    constexpr float sheetWidth = 347, sheetHeight = 483;
+    // Values of Town::choice.
+    enum Choice
+    {
+      resume,
+      inventory,
+      endoShop,
+      arixShop,
+      community,
+      races,
+      controls,
+      roster,
+      exitGame
+    };
 
-		const char* name( Spot spot )
-		{
-			switch ( spot )
-			{
-				case Spot::pilot:
-					return "Pilot";
-				case Spot::endo:
-					return "Endo";
-				case Spot::arix:
-					return "Arix";
-				case Spot::lists:
-					return "Lists Console";
-				default:
-					return "Town";
-			}
-		}
+    Spot identify(const Actor& actor)
+    {
+      if (actor.scale <= 0)
+        return Spot::ground;
+      if (actor.pilot)
+        return Spot::pilot;
+      if (actor.model == "vendor")
+        return Spot::endo;
+      if (actor.model == "vendor_human")
+        return Spot::arix;
+      if (actor.model == "console")
+        return Spot::lists;
+      return Spot::ground;
+    }
 
-		float distance2( Vec3 a, Vec3 b )
-		{
-			const float x = a.x - b.x, y = a.y - b.y, z = a.z - b.z;
-			return x * x + y * y + z * z;
-		}
+    const char* name(Spot spot)
+    {
+      switch (spot)
+      {
+        case Spot::pilot:
+          return "Pilot";
+        case Spot::endo:
+          return "Endo";
+        case Spot::arix:
+          return "Arix";
+        case Spot::lists:
+          return "Lists Console";
+        default:
+          return "Town";
+      }
+    }
 
-		// Two Endos share one shop. Never retain pointers into the previous snapshot.
-		const Actor* nearest( const Frame& f, Spot kind )
-		{
-			const Actor* best = nullptr;
-			for ( const auto& a : f.actors )
-			{
-				if ( identify( a ) != kind )
-					continue;
-				if ( !best || distance2( a.position, f.player ) < distance2( best->position, f.player ) )
-					best = &a;
-			}
-			return best;
-		}
+    bool sells(Spot spot)
+    {
+      return spot == Spot::endo || spot == Spot::arix;
+    }
 
-		struct Target
-		{
-			Spot spot = Spot::ground;
-			ImVec2 label;
-		};
+    int shop(Spot spot)
+    {
+      return spot == Spot::endo ? endoShop : arixShop;
+    }
 
-		Target pick( Game& game, const Frame& f, float x, float y )
-		{
-			using namespace DirectX;
-			const auto size = ImGui::GetIO().DisplaySize;
-			if ( x < 0 || y < 0 || x >= size.x || y >= size.y )
-				return {};
-			const View view( f, size.x, size.y );
-			const auto dir = view.ray( x, y );
-			const auto eye = XMVectorSet( view.eye.x, view.eye.y, view.eye.z, 0 );
-			const auto ray = XMVectorSet( dir.x, dir.y, dir.z, 0 );
-			float first = 4800.f;
-			Target hit;
-			for ( const auto& a : f.actors )
-			{
-				const Spot kind = identify( a );
-				if ( kind == Spot::ground || ( a.pilot && f.insidePilot() ) )
-					continue;
-				if ( kind != Spot::pilot )
-				{
-					if ( f.vehicle != "avatar" || distance2( a.position, f.player ) > reach * reach )
-						continue;
-					if ( kind != Spot::lists && blocksPilot( f, a ) )
-						continue;
-				}
-				// The outlying shopkeepers are rolled in the recovered placements.
-				// Transform the whole pick volume, not just the label/feet position.
-				XMFLOAT3 half{ .46f, 1.f, .38f };
-				if ( kind == Spot::endo )
-					half = { .78f, 1.128f, .62f };
-				if ( kind == Spot::arix )
-					half = { .48f, 1.269f, .38f };
-				if ( kind == Spot::lists )
-					half = { 1.14f, 1.532f, .60f };
-				if ( kind == Spot::pilot && f.vehicle != "avatar" )
-					half = { 1.2f, 1.f, 1.7f };
-				const auto rot = XMQuaternionRotationRollPitchYaw( -a.pitch, a.yaw, -a.roll );
-				const auto rise = XMVector3Rotate( XMVectorSet( 0, half.y * a.scale, 0, 0 ), rot );
-				const auto center = XMVectorAdd( XMVectorSet( a.position.x, a.position.y, a.position.z, 0 ), rise );
-				BoundingOrientedBox box;
-				XMStoreFloat3( &box.Center, center );
-				XMStoreFloat4( &box.Orientation, rot );
-				box.Extents = { half.x * a.scale, half.y * a.scale, half.z * a.scale };
-				float t;
-				if ( !box.Intersects( eye, ray, t ) || t < .12f || t >= first )
-					continue;
-				first = t;
-				hit.spot = kind;
-				XMFLOAT3 top;
-				XMStoreFloat3( &top, XMVectorAdd( center, rise ) );
-				float depth;
-				if ( !view.project( { top.x, top.y, top.z }, hit.label.x, hit.label.y, depth ) )
-					hit.label = { x, y };
-			}
-			if ( hit.spot != Spot::ground && hit.spot != Spot::pilot )
-			{
-				const Vec3 end{ view.eye.x + dir.x * first, view.eye.y + dir.y * first, view.eye.z + dir.z * first };
-				float wall;
-				if ( game.collision().ray( view.eye, end, wall ) )
-					return {};
-			}
-			return hit;
-		}
+    bool in_town(const Frame& f)
+    {
+      return f.mode == "world" && !f.custom;
+    }
 
-		void badge( const Target& hit )
-		{
-			if ( hit.spot == Spot::ground || hit.spot == Spot::pilot )
-				return;
-			char text[ 96 ];
-			std::snprintf( text, sizeof( text ), "%s    /    LMB  %s    /    RMB  Actions", name( hit.spot ),
-			               hit.spot == Spot::lists ? "Races" : "Buy & sell" );
-			const auto extent = ImGui::CalcTextSize( text ), size = ImGui::GetIO().DisplaySize;
-			const float x =
-			    std::clamp( hit.label.x - extent.x * .5f, 16.f, std::max( 16.f, size.x - extent.x - 16.f ) );
-			const float y = std::clamp( hit.label.y - extent.y - 20, 12.f, std::max( 12.f, size.y - extent.y - 12.f ) );
-			auto* draw = ImGui::GetBackgroundDrawList();
-			draw->AddRectFilled( { x - 10, y - 6 }, { x + extent.x + 10, y + extent.y + 6 }, navy, 6 );
-			draw->AddText( { x, y }, amber, text );
-		}
+    bool on_foot(const Frame& f)
+    {
+      return f.vehicle == "avatar";
+    }
 
-		void direction( const Frame& f, Spot kind, const Actor& goal )
-		{
-			const Vec3 p = goal.position;
-			const float distance = std::sqrt( distance2( p, f.player ) );
-			char text[ 80 ];
-			// The two shops in the south have overlapping 10 m ranges. G only
-			// opens the nearest, so direct players to the named tab when needed.
-			const char* action = "";
-			if ( distance <= reach )
-			{
-				if ( f.vehicle != "avatar" )
-					action = "   /   E  Dismount";
-				else if ( kind == Spot::lists )
-					action = "   /   L  Races";
-				else
-					action = Town::nearestVendor( f ) == ( kind == Spot::endo ? 0 : 1 ) ? "   /   G  Shop"
-					                                                                    : "   /   RMB  Shops";
-			}
-			std::snprintf( text, sizeof( text ), "%s    %.1f m%s", name( kind ), distance, action );
-			const auto size = ImGui::GetIO().DisplaySize, extent = ImGui::CalcTextSize( text );
-			const float x = ( size.x - extent.x - 34 ) * .5f, y = 88 * std::min( size.x / 1280.f, size.y / 720.f ) + 10;
-			auto* draw = ImGui::GetBackgroundDrawList();
-			draw->AddRectFilled( { x - 6, y - 16 }, { x + extent.x + 44, y + 16 }, navy, 7 );
-			draw->AddText( { x + 34, y - extent.y * .5f }, amber, text );
-			if ( distance < .5f )
-				draw->AddCircleFilled( { x + 12, y }, 5, amber );
-			else
-			{
-				const float angle = std::atan2( p.x - f.player.x, p.z - f.player.z ) - f.heading;
-				const float s = std::sin( angle ), c = std::cos( angle );
-				draw->AddTriangleFilled( { x + 12 + 11 * s, y - 11 * c }, { x + 12 - 7 * s + 7 * c, y + 7 * c + 7 * s },
-				                         { x + 12 - 7 * s - 7 * c, y + 7 * c - 7 * s }, amber );
-			}
-		}
-	} // namespace
+    float distance2(Vec3 a, Vec3 b)
+    {
+      const float x = a.x - b.x, y = a.y - b.y, z = a.z - b.z;
+      return x * x + y * y + z * z;
+    }
 
-	int Town::nearestVendor( const Frame& f )
-	{
-		if ( f.mode != "world" || f.custom || f.vehicle != "avatar" )
-			return -1;
-		float best = reach * reach;
-		int vendor = -1;
-		for ( const auto& a : f.actors )
-		{
-			const auto kind = identify( a );
-			if ( kind != Spot::endo && kind != Spot::arix )
-				continue;
-			const float d = distance2( a.position, f.player );
-			if ( d <= best )
-			{
-				best = d;
-				vendor = kind == Spot::endo ? 0 : 1;
-			}
-		}
-		return vendor;
-	}
+    // Two Endos share one shop. Never retain pointers into the previous snapshot.
+    const Actor* nearest(const Frame& f, Spot kind)
+    {
+      const Actor* best = nullptr;
+      for (const auto& a : f.actors)
+      {
+        if (identify(a) != kind)
+          continue;
+        if (!best || distance2(a.position, f.player) < distance2(best->position, f.player))
+          best = &a;
+      }
+      return best;
+    }
 
-	int Town::use( Game& game, const Frame& f, float x, float y ) const
-	{
-		if ( f.mode != "world" || f.custom || f.vehicle != "avatar" )
-			return 0;
-		switch ( pick( game, f, x, y ).spot )
-		{
-			case Spot::endo:
-				return 2;
-			case Spot::arix:
-				return 3;
-			case Spot::lists:
-				return 5;
-			default:
-				return 0;
-		}
-	}
+    bool selectable(const Frame& f, const Actor& actor, Spot kind)
+    {
+      if (kind == Spot::ground)
+        return false;
+      if (kind == Spot::pilot)
+        return !f.insidePilot();
+      return on_foot(f) && distance2(actor.position, f.player) <= reach * reach && !(sells(kind) && blocks_pilot(f, actor));
+    }
 
-	void Town::hint( Game& game, const Frame& f ) const
-	{
-		if ( f.mode != "world" || f.custom )
-			return;
-		if ( guide != Spot::ground && guidePilot == f.name )
-		{
-			if ( const auto* goal = nearest( f, guide ) )
-				direction( f, guide, *goal );
-		}
-		if ( f.vehicle == "avatar" )
-		{
-			const auto p = ImGui::GetMousePos();
-			badge( pick( game, f, p.x, p.y ) );
-		}
-	}
+    DirectX::XMFLOAT3 half_extents(const Frame& f, Spot kind)
+    {
+      switch (kind)
+      {
+        case Spot::endo:
+          return {.78f, 1.128f, .62f};
+        case Spot::arix:
+          return {.48f, 1.269f, .38f};
+        case Spot::lists:
+          return {1.14f, 1.532f, .60f};
+        default:
+          return on_foot(f) ? DirectX::XMFLOAT3{.46f, 1.f, .38f} : DirectX::XMFLOAT3{1.2f, 1.f, 1.7f};
+      }
+    }
 
-	void Town::reset()
-	{
-		choice = 0;
-		opening = false;
-		page = Page::world;
-		selected = Spot::ground;
-		error.clear();
-	}
+    struct Volume
+    {
+      DirectX::BoundingOrientedBox box;
+      Vec3 top;
+    };
 
-	void Town::open( float x, float y )
-	{
-		reset();
-		anchorX = x;
-		anchorY = y;
-		opening = true;
-	}
+    // The outlying shopkeepers are rolled in the recovered placements, so the
+    // whole volume turns about the feet, not just the label.
+    Volume volume(const Actor& actor, DirectX::XMFLOAT3 half)
+    {
+      using namespace DirectX;
+      const auto turn = XMQuaternionRotationRollPitchYaw(-actor.pitch, actor.yaw, -actor.roll);
+      const auto rise = XMVector3Rotate(XMVectorSet(0, half.y * actor.scale, 0, 0), turn);
+      const auto center = XMVectorAdd(XMVectorSet(actor.position.x, actor.position.y, actor.position.z, 0), rise);
+      Volume v;
+      XMStoreFloat3(&v.box.Center, center);
+      XMStoreFloat4(&v.box.Orientation, turn);
+      v.box.Extents = {half.x * actor.scale, half.y * actor.scale, half.z * actor.scale};
+      XMFLOAT3 top;
+      XMStoreFloat3(&top, XMVectorAdd(center, rise));
+      v.top = {top.x, top.y, top.z};
+      return v;
+    }
 
-	bool Town::draw( Game& game, const Frame& f )
-	{
-		if ( f.mode != "world" || f.custom )
-			return false;
-		const auto size = ImGui::GetIO().DisplaySize;
-		const float w = 360, h = std::min( 326.f, size.y - 16 );
-		const float x = anchorX + w + 24 <= size.x ? anchorX + 16 : anchorX - w - 16;
-		ImGui::SetNextWindowPos( { std::clamp( x, 8.f, std::max( 8.f, size.x - w - 8 ) ),
-		                           std::clamp( anchorY - 40, 8.f, std::max( 8.f, size.y - h - 8 ) ) } );
-		ImGui::SetNextWindowSize( { w, h } );
-		if ( opening )
-		{
-			selected = pick( game, f, anchorX, anchorY ).spot;
-			ImGui::SetNextWindowFocus();
-		}
-		bool keep = true;
-		if ( ImGui::Begin( "Town    /    Actions", &keep,
-		                   ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse |
-		                       ImGuiWindowFlags_NoSavedSettings ) )
-		{
-			if ( !opening && ( ImGui::IsMouseClicked( ImGuiMouseButton_Right ) ||
-			                   ( ImGui::IsMouseClicked( ImGuiMouseButton_Left ) && !ImGui::IsWindowHovered() ) ) )
-				keep = false;
-			const float width = ImGui::GetContentRegionAvail().x;
-			const float gap = ImGui::GetStyle().ItemSpacing.x;
-			const ImVec2 half{ ( width - gap ) * .5f, 30 };
-			const bool foot = f.vehicle == "avatar";
-			const auto button = [ & ]( const char* label, bool enabled = true )
-			{
-				ImGui::BeginDisabled( !enabled );
-				const bool pressed = ImGui::Button( label, half );
-				ImGui::EndDisabled();
-				return pressed;
-			};
-			const auto choose = [ & ]( int result )
-			{
-				choice = result;
-				keep = false;
-			};
-			const auto command = [ & ]( const char* request )
-			{
-				error = game.command( request );
-				if ( error.empty() )
-					choose( 0 );
-			};
-			if ( page == Page::world )
-			{
-				const Actor* target = nullptr;
-				for ( Spot kind : { Spot::pilot, Spot::endo, Spot::arix, Spot::lists } )
-				{
-					const auto* site = nearest( f, kind );
-					if ( kind != Spot::pilot )
-						ImGui::SameLine();
-					ImGui::BeginDisabled( !site );
-					const bool active = selected == kind;
-					if ( active )
-						ImGui::PushStyleColor( ImGuiCol_Button, ImVec4{ .09f, .37f, .42f, 1 } );
-					if ( ImGui::Button( kind == Spot::lists ? "Lists" : name( kind ),
-					                    { ( width - gap * 3 ) / 4, 30 } ) )
-					{
-						selected = kind;
-						error.clear();
-					}
-					if ( active )
-						ImGui::PopStyleColor();
-					ImGui::EndDisabled();
-					if ( selected == kind )
-						target = site;
-				}
-				if ( target && selected != Spot::pilot )
-				{
-					const float distance = std::sqrt( distance2( target->position, f.player ) );
-					const bool ready = foot && distance <= reach;
-					const bool console = selected == Spot::lists;
-					ImGui::TextColored( gold, "%s%s    /    %.1f m", name( selected ), console ? "" : "  (Shopkeeper)",
-					                    distance );
-					if ( console )
-					{
-						if ( button( "Tent City solo", ready ) )
-							command( "track|console|race_1" );
-						ImGui::SameLine();
-						if ( button( "The Tunnels solo", ready ) )
-							command( "track|console|race_2" );
-						if ( button( "Scores & ghosts", ready ) )
-							choose( 5 );
-					}
-					else
-					{
-						if ( button( "Buy & sell", ready ) )
-							choose( selected == Spot::endo ? 2 : 3 );
-					}
-					ImGui::SameLine();
-					const bool guiding = guide == selected && guidePilot == f.name;
-					if ( button( guiding ? "Stop guiding" : "Guide me" ) )
-					{
-						guide = guiding ? Spot::ground : selected;
-						guidePilot = f.name;
-						choose( 0 );
-					}
-					if ( !ready )
-						ImGui::TextDisabled( foot ? "Approach within 10 m to interact." : "Dismount to interact." );
-					else if ( !console )
-						ImGui::TextDisabled( "Trade clothes and gear for gold." );
-				}
-				else
-				{
-					ImGui::TextColored( gold, "%s    /    %s    /    %lld gold",
-					                    selected == Spot::pilot ? "Pilot" : "Town", f.name.c_str(), f.gold );
-					if ( button( foot ? "Ride bike    B" : "Dismount    E" ) )
-					{
-						game.action( foot ? "mount" : "dismount" );
-						choose( 0 );
-					}
-					ImGui::SameLine();
-					if ( button( foot ? "Return home" : "Transform    Q" ) )
-					{
-						game.action( foot ? "home" : "plane" );
-						choose( 0 );
-					}
-					const int vendor = nearestVendor( f );
-					ImGui::BeginDisabled( vendor < 0 );
-					if ( ImGui::Button( vendor < 0    ? "No shop in reach"
-					                    : vendor == 0 ? "Shop at Endo's    G"
-					                                  : "Shop at Arix's    G",
-					                    { width, 30 } ) )
-						choose( vendor + 2 );
-					ImGui::EndDisabled();
-				}
-				ImGui::Separator();
-				if ( button( "Inventory    I", foot ) )
-					choose( 1 );
-				ImGui::SameLine();
-				if ( button( "Community    H" ) )
-					choose( 4 );
-				if ( button( "Gestures", foot ) )
-				{
-					page = Page::gestures;
-					error.clear();
-				}
-				ImGui::SameLine();
-				if ( button( "Races    L" ) )
-					choose( 5 );
-				if ( button( "Options" ) )
-				{
-					const auto rows = game.query( "town" );
-					sound = rows.front()[ 1 ] == "On";
-					page = Page::options;
-					error.clear();
-				}
-				ImGui::SameLine();
-				if ( button( "Resume" ) )
-					choose( 0 );
-			}
-			else if ( page == Page::gestures )
-			{
-				ImGui::TextColored( aqua, "Gestures    /    %s", f.name.c_str() );
-				ImGui::Separator();
-				if ( button( "Take a bow" ) )
-					command( "town|gesture|bowing001" );
-				ImGui::SameLine();
-				if ( button( "Wave hello" ) )
-					command( "town|gesture|wave001" );
-				if ( button( "Fist pump" ) )
-					command( "town|gesture|fistpump001" );
-				ImGui::SameLine();
-				if ( button( "Defeat" ) )
-					command( "town|gesture|defeat001" );
-				if ( ImGui::Button( "Back", { width, 30 } ) )
-				{
-					page = Page::world;
-					error.clear();
-				}
-			}
-			else if ( page == Page::options )
-			{
-				ImGui::TextColored( aqua, "Options" );
-				ImGui::Separator();
-				if ( button( sound ? "Turn sound off" : "Turn sound on" ) )
-				{
-					error = game.command( sound ? "town|sound|Off" : "town|sound|On" );
-					if ( error.empty() )
-						sound = !sound;
-				}
-				ImGui::SameLine();
-				if ( button( "Controls    F1" ) )
-					choose( 6 );
-				if ( button( "Change pilot" ) )
-					choose( 7 );
-				ImGui::SameLine();
-				if ( button( "Quit game" ) )
-					page = Page::quit;
-				if ( ImGui::Button( "Back", { width, 30 } ) )
-				{
-					page = Page::world;
-					error.clear();
-				}
-			}
-			else
-			{
-				ImGui::TextColored( gold, "Quit the game?" );
-				ImGui::Separator();
-				if ( button( "Keep playing" ) )
-					page = Page::options;
-				ImGui::SameLine();
-				if ( button( "Quit" ) )
-					choose( 8 );
-			}
-			if ( !error.empty() )
-				ImGui::TextWrapped( "%s", error.c_str() );
-		}
-		ImGui::End();
-		opening = false;
-		return keep;
-	}
+    struct Target
+    {
+      Spot spot = Spot::ground;
+      Point label;
+    };
+
+    Target pick(Game& game, const Frame& f, float x, float y)
+    {
+      const auto& in = ui::input();
+      if (x < 0 || y < 0 || x >= in.width || y >= in.height)
+        return {};
+      const View view(f, in.width, in.height);
+      const auto dir = view.ray(x, y);
+      const auto eye = DirectX::XMVectorSet(view.eye.x, view.eye.y, view.eye.z, 0);
+      const auto ray = DirectX::XMVectorSet(dir.x, dir.y, dir.z, 0);
+      float first = 4800.f;
+      Target hit;
+      for (const auto& a : f.actors)
+      {
+        const Spot kind = identify(a);
+        if (!selectable(f, a, kind))
+          continue;
+        const auto body = volume(a, half_extents(f, kind));
+        float t;
+        if (!body.box.Intersects(eye, ray, t) || t < .12f || t >= first)
+          continue;
+        first = t;
+        hit.spot = kind;
+        float depth;
+        if (!view.project(body.top, hit.label.x, hit.label.y, depth))
+          hit.label = {x, y};
+      }
+      if (hit.spot != Spot::ground && hit.spot != Spot::pilot)
+      {
+        const Vec3 end{view.eye.x + dir.x * first, view.eye.y + dir.y * first, view.eye.z + dir.z * first};
+        float wall;
+        if (game.collision().ray(view.eye, end, wall))
+          return {};
+      }
+      return hit;
+    }
+
+    float hud_scale()
+    {
+      const auto& in = ui::input();
+      return std::max(.8f, std::min(in.width / 1280, in.height / 720));
+    }
+
+    void badge(const Target& hit)
+    {
+      if (hit.spot == Spot::ground || hit.spot == Spot::pilot)
+        return;
+      const auto& in = ui::input();
+      const float scale = hud_scale(), size = 16 * scale, margin = 12 * scale;
+      const std::string_view who = name(hit.spot);
+      const auto actions = std::format("LMB  {}      RMB  Actions", hit.spot == Spot::lists ? "Races" : "Buy & sell");
+      const float lead = ui::measure(who, size, true) + 18 * scale;
+      const float w = lead + ui::measure(actions, size) + margin * 2, h = 34 * scale;
+      const float x = std::clamp(hit.label.x - w * .5f, 6.f, std::max(6.f, in.width - w - 6));
+      const float y = std::clamp(hit.label.y - h - 14 * scale, 6.f, std::max(6.f, in.height - h - 6));
+      ui::tag({x, y, w, h}, scale);
+      ui::text({x + margin, y, lead, h}, who, ui::gold, size, ui::left, true);
+      ui::text({x + margin + lead, y, w - lead - margin, h}, actions, ui::cream, size);
+    }
+
+    // The two shops in the south have overlapping 10 m ranges. G only opens the
+    // nearest, so players of the other one are sent to its named tab.
+    std::string_view arrival(const Frame& f, Spot kind)
+    {
+      if (!on_foot(f))
+        return "E  Dismount";
+      if (kind == Spot::lists)
+        return "L  Races";
+      return Town::nearestVendor(f) + endoShop == shop(kind) ? "G  Shop" : "RMB  Shops";
+    }
+
+    // Leads the way with the gold arrow of the original lists.
+    void direction(const Frame& f, Spot kind, const Actor& goal)
+    {
+      const auto& in = ui::input();
+      const float distance = std::sqrt(distance2(goal.position, f.player));
+      auto label = std::format("{}    {:.1f} m", name(kind), distance);
+      if (distance <= reach)
+        label.append("      ").append(arrival(f, kind));
+      const float scale = hud_scale(), size = 16 * scale, h = 36 * scale, arrow = 44 * scale;
+      const float w = ui::measure(label, size, true) + arrow + 14 * scale;
+      const float x = (in.width - w) * .5f, y = 80 * std::min(in.width / 1280, in.height / 720);
+      ui::tag({x, y, w, h}, scale);
+      ui::text({x + arrow, y, w - arrow, h}, label, ui::gold, size, ui::left, true);
+      const Point middle{x + arrow * .5f, y + h * .5f};
+      if (distance < .5f)
+      {
+        ui::circle(middle, 5 * scale, ui::gold);
+        return;
+      }
+      const float angle = std::atan2(goal.position.x - f.player.x, goal.position.z - f.player.z) - f.heading;
+      const float aw = 30 * scale, ah = 26 * scale;
+      ui::sprite("lists_up", {middle.x - aw * .5f, middle.y - ah * .5f, aw, ah}, 1, ui::white, angle);
+    }
+
+    // Beside the pointer, on whichever side has room.
+    Plate beside(float x, float y)
+    {
+      const auto& in = ui::input();
+      const float hud = std::max(1.f, std::min(in.width / 1280, in.height / 720));
+      const float scale = std::min({hud, (in.width - 16) / sheetWidth, (in.height - 16) / sheetHeight});
+      const float w = sheetWidth * scale, h = sheetHeight * scale;
+      const float side = x + w + 24 <= in.width ? x + 16 : x - w - 16;
+      return {{std::clamp(side, 8.f, std::max(8.f, in.width - w - 8)), std::clamp(y - 40, 8.f, std::max(8.f, in.height - h - 8))}, scale};
+    }
+
+    bool wide(const Plate& sheet, float y, std::string_view label, bool enabled = true)
+    {
+      return ui::plaque("thick_long", sheet.at(34, y, 279, 42), label, 18 * sheet.scale, enabled);
+    }
+
+    // A captioned picture button, centred on x.
+    bool picture(const Plate& sheet, float x, float y, std::string_view art, std::string_view caption, bool enabled = true)
+    {
+      const bool pressed = ui::icon(art, sheet.at(x - 32, y, 64, 71), enabled);
+      ui::squeeze(sheet.at(x - 48, y + 71, 96, 17), caption, enabled ? ui::cream : ui::muted, 14 * sheet.scale, ui::center);
+      return pressed;
+    }
+  } // namespace
+
+  int Town::nearestVendor(const Frame& f)
+  {
+    if (!in_town(f) || !on_foot(f))
+      return -1;
+    float best = reach * reach;
+    int vendor = -1;
+    for (const auto& a : f.actors)
+    {
+      const auto kind = identify(a);
+      if (!sells(kind))
+        continue;
+      const float d = distance2(a.position, f.player);
+      if (d <= best)
+      {
+        best = d;
+        vendor = shop(kind) - endoShop;
+      }
+    }
+    return vendor;
+  }
+
+  int Town::use(Game& game, const Frame& f, float x, float y) const
+  {
+    if (!in_town(f) || !on_foot(f))
+      return resume;
+    const auto spot = pick(game, f, x, y).spot;
+    return sells(spot) ? shop(spot) : spot == Spot::lists ? races : resume;
+  }
+
+  void Town::hint(Game& game, const Frame& f) const
+  {
+    if (!in_town(f))
+      return;
+    if (m_guide != Spot::ground && m_guide_pilot == f.name)
+    {
+      if (const auto* goal = nearest(f, m_guide))
+        direction(f, m_guide, *goal);
+    }
+    if (on_foot(f))
+      badge(pick(game, f, ui::input().x, ui::input().y));
+  }
+
+  void Town::reset()
+  {
+    choice = resume;
+    m_opening = m_closing = false;
+    m_page = Page::world;
+    m_selected = Spot::ground;
+    m_error.clear();
+  }
+
+  void Town::open(float x, float y)
+  {
+    reset();
+    m_anchor_x = x;
+    m_anchor_y = y;
+    m_opening = true;
+  }
+
+  void Town::turn(Page next)
+  {
+    m_page = next;
+    m_error.clear();
+  }
+
+  void Town::choose(int result)
+  {
+    choice = result;
+    m_closing = true;
+  }
+
+  void Town::command(Game& game, const char* request)
+  {
+    m_error = game.command(request);
+    if (m_error.empty())
+      choose(resume);
+  }
+
+  bool Town::draw(Game& game, const Frame& f)
+  {
+    if (!in_town(f))
+      return false;
+    const auto& in = ui::input();
+    const auto sheet = beside(m_anchor_x, m_anchor_y);
+    const auto frame = sheet.at(0, 0, sheetWidth, sheetHeight);
+    // The click that opened the menu belongs to the world.
+    if (std::exchange(m_opening, false))
+      m_selected = pick(game, f, m_anchor_x, m_anchor_y).spot;
+    else if (in.right_pressed || (in.pressed && !ui::hover(frame)))
+      return false;
+
+    constexpr const char* titles[]{"ACTIONS", "GESTURES", "OPTIONS", "QUIT"};
+    ui::sprite("mainmenu", frame);
+    ui::text(sheet.at(50, 33, 180, 32), titles[static_cast<int>(m_page)], ui::cream, 24 * sheet.scale, ui::center, true);
+    ui::fill(sheet.at(20, 124, 304, 222), ui::well, 8 * sheet.scale);
+    switch (m_page)
+    {
+      case Page::world:
+        world(game, f, sheet);
+        break;
+      case Page::gestures:
+        gestures(game, sheet);
+        break;
+      case Page::options:
+        options(game, sheet);
+        break;
+      case Page::quit:
+        quit(sheet);
+        break;
+    }
+    if (!m_error.empty())
+      ui::paragraph(sheet.at(30, 312, 284, 34), m_error, ui::red, 13 * sheet.scale);
+    if (ui::icon("exit", sheet.at(299, 45, 32, 32)))
+      choose(resume);
+    return !m_closing;
+  }
+
+  void Town::world(Game& game, const Frame& f, const Plate& sheet)
+  {
+    const Actor* target = nullptr;
+    float x = 26;
+    for (Spot kind : {Spot::pilot, Spot::endo, Spot::arix, Spot::lists})
+    {
+      const auto* site = nearest(f, kind);
+      const auto tab = sheet.at(x, 128, 71, 28);
+      if (ui::plaque("thin_short", tab, kind == Spot::lists ? "Lists" : name(kind), 14 * sheet.scale, site != nullptr, m_selected == kind))
+      {
+        m_selected = kind;
+        m_error.clear();
+      }
+      if (m_selected == kind)
+      {
+        target = site;
+        ui::outline(tab, ui::aqua, 2 * sheet.scale, 12 * sheet.scale);
+      }
+      x += 74.5f;
+    }
+    if (target && m_selected != Spot::pilot)
+    {
+      const float distance = std::sqrt(distance2(target->position, f.player));
+      const bool ready = on_foot(f) && distance <= reach;
+      ui::squeeze(
+        sheet.at(30, 160, 284, 22),
+        std::format("{}{}    /    {:.1f} m", name(m_selected), sells(m_selected) ? "  (Shopkeeper)" : "", distance), ui::gold,
+        16 * sheet.scale, ui::left, true
+      );
+      if (sells(m_selected))
+        vendor(sheet, ready);
+      else
+        console(game, sheet, ready);
+      guide_me(f, sheet);
+      const char* advice = !on_foot(f)         ? "Dismount to interact."
+                           : !ready            ? "Approach within 10 m to interact."
+                           : sells(m_selected) ? "Trade clothes and gear for gold."
+                                               : "";
+      if (m_error.empty())
+        ui::text(sheet.at(30, 316, 284, 20), advice, ui::muted, 14 * sheet.scale, ui::center);
+    }
+    else
+      pilot(game, f, sheet);
+    shortcuts(game, f, sheet);
+  }
+
+  void Town::console(Game& game, const Plate& sheet, bool ready)
+  {
+    if (picture(sheet, 74, 184, "race_1", "Tent City solo", ready))
+      command(game, "track|console|race_1");
+    if (picture(sheet, 173, 184, "race_2", "The Tunnels solo", ready))
+      command(game, "track|console|race_2");
+    if (picture(sheet, 272, 184, "check_lb", "Scores & ghosts", ready))
+      choose(races);
+  }
+
+  void Town::vendor(const Plate& sheet, bool ready)
+  {
+    if (picture(sheet, 173, 184, "trade", "Buy & sell", ready))
+      choose(shop(m_selected));
+  }
+
+  void Town::guide_me(const Frame& f, const Plate& sheet)
+  {
+    const bool guiding = m_guide == m_selected && m_guide_pilot == f.name;
+    if (!ui::plaque("thin_long", sheet.at(93, 279, 161, 32), guiding ? "Stop guiding" : "Guide me", 16 * sheet.scale, true, guiding))
+      return;
+    m_guide = guiding ? Spot::ground : m_selected;
+    m_guide_pilot = f.name;
+    choose(resume);
+  }
+
+  void Town::pilot(Game& game, const Frame& f, const Plate& sheet)
+  {
+    const bool foot = on_foot(f);
+    ui::squeeze(
+      sheet.at(30, 160, 284, 22),
+      std::format("{}    /    {}    /    {} gold", m_selected == Spot::pilot ? "Pilot" : "Town", f.name, f.gold), ui::gold,
+      16 * sheet.scale, ui::left, true
+    );
+    if (wide(sheet, 184, foot ? "Ride bike    B" : "Dismount    E"))
+    {
+      game.action(foot ? "mount" : "dismount");
+      choose(resume);
+    }
+    if (wide(sheet, 227, foot ? "Return home" : "Transform    Q"))
+    {
+      game.action(foot ? "home" : "plane");
+      choose(resume);
+    }
+    const int seller = nearestVendor(f);
+    const char* label = seller < 0 ? "No shop in reach" : seller == 0 ? "Shop at Endo's    G" : "Shop at Arix's    G";
+    if (wide(sheet, 270, label, seller >= 0))
+      choose(seller + endoShop);
+  }
+
+  void Town::shortcuts(Game& game, const Frame& f, const Plate& sheet)
+  {
+    float x = 29;
+    // The lower plate, with each hotkey in the corner of its picture.
+    const auto shortcut = [&](const char* art, const char* caption, const char* key, bool enabled = true)
+    {
+      const auto cell = sheet.at(x + 6, 392, 46, 50);
+      const bool pressed = ui::icon(art, cell, enabled);
+      if (*key)
+      {
+        const auto corner = sheet.point(x + 49, 398);
+        ui::circle(corner, 8 * sheet.scale, 0xf0122739);
+        ui::text(
+          {corner.x - 8 * sheet.scale, corner.y - 8 * sheet.scale, 16 * sheet.scale, 16 * sheet.scale}, key, ui::gold, 11 * sheet.scale,
+          ui::center, true
+        );
+      }
+      ui::squeeze(sheet.at(x, 443, 57, 16), caption, enabled ? ui::cream : ui::muted, 12 * sheet.scale, ui::center, true);
+      x += 58;
+      return pressed;
+    };
+    ui::fill(sheet.at(27, 443, 293, 17), ui::well, 5 * sheet.scale);
+    if (shortcut("leftgui_inventory", "Inventory", "I", on_foot(f)))
+      choose(inventory);
+    if (shortcut("leftgui_chat", "Community", "H"))
+      choose(community);
+    if (shortcut("leftgui_actions", "Gestures", "", on_foot(f)))
+      turn(Page::gestures);
+    if (shortcut("check_lb", "Races", "L"))
+      choose(races);
+    if (shortcut("leftgui_main", "Options", ""))
+    {
+      m_sound = game.query("town").front()[1] == "On";
+      turn(Page::options);
+    }
+  }
+
+  void Town::gestures(Game& game, const Plate& sheet)
+  {
+    struct Gesture
+    {
+      const char *art, *caption, *request;
+    };
+    constexpr Gesture moves[]{
+      {"bow", "Take a bow", "town|gesture|bowing001"},
+      {"wave", "Wave hello", "town|gesture|wave001"},
+      {"fistpump", "Fist pump", "town|gesture|fistpump001"},
+      {"defeat", "Defeat", "town|gesture|defeat001"}
+    };
+    for (int i = 0; i < 4; ++i)
+    {
+      const auto& m = moves[i];
+      if (picture(sheet, i % 2 ? 236.f : 110.f, i / 2 ? 221.f : 130.f, m.art, m.caption))
+        command(game, m.request);
+    }
+    if (ui::icon("back", sheet.at(124, 410, 98, 36)))
+      turn(Page::world);
+  }
+
+  void Town::options(Game& game, const Plate& sheet)
+  {
+    if (wide(sheet, 130, m_sound ? "Turn sound off" : "Turn sound on"))
+    {
+      m_error = game.command(m_sound ? "town|sound|Off" : "town|sound|On");
+      if (m_error.empty())
+        m_sound = !m_sound;
+    }
+    if (wide(sheet, 175, "Controls    F1"))
+      choose(controls);
+    if (wide(sheet, 220, "Change pilot"))
+      choose(roster);
+    if (wide(sheet, 265, "Quit game"))
+      turn(Page::quit);
+    if (ui::icon("back", sheet.at(124, 410, 98, 36)))
+      turn(Page::world);
+  }
+
+  void Town::quit(const Plate& sheet)
+  {
+    ui::text(sheet.at(30, 146, 284, 30), "Quit the game?", ui::gold, 21 * sheet.scale, ui::center, true);
+    if (wide(sheet, 194, "Keep playing"))
+      turn(Page::options);
+    if (wide(sheet, 244, "Quit"))
+      choose(exitGame);
+  }
 } // namespace sky

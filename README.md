@@ -1,4 +1,5 @@
 # Storm Hawks: Sky Race
+
 ![Storm Hawks Sky Race](resources/offline.png)
 
 | Playable now | Roadmap |
@@ -11,20 +12,22 @@
 
 # How to run
 
-Windows with Python 3.12 and Visual Studio 2022 (Desktop development with C++ and CMake):
+Requires Visual Studio 2022 (**Desktop development with C++**), CMake, and Windows PowerShell.
 
 ```powershell
-python -I -B client/build.py --play
+.\client\build.ps1 -Play
 ```
 
-After building, run `out/client/SkyRace.exe`. Keep `app/` beside it. You only need a Python installation to build.
+For subsequent launches, run `out/client/SkyRace.exe` directly. Keep `app/` beside it.
 
 # Progress / demo
 
-![Town, character creation, inventory and local chat](resources/progress.png)
+![Character creation](resources/character.png)
 
 ![Flying over Saharr](resources/flight.png)
 
 ![Collecting a crystal in a Saharr time trial](resources/saharr.png)
 
 ![Editing the original town in Map Studio](resources/map-studio.png)
+
+![Earlier offline build](resources/progress.png)

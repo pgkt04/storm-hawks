@@ -1,7 +1,7 @@
 #include "play_ui.hpp"
 #include "debug_menu.hpp"
 #include "track.hpp"
-#include <imgui.h>
+#include "canvas.hpp"
 #include <algorithm>
 #include <cmath>
 #include <format>
@@ -9,541 +9,518 @@
 
 namespace sky
 {
-	void route( Game& game, unsigned key )
-	{
-		switch ( key )
-		{
-			case VK_RETURN:
-				game.action( "play" );
-				break;
-			case 'B':
-				game.action( "mount" );
-				break;
-			case 'Q':
-				game.action( "plane" );
-				break;
-			case 'E':
-				game.action( "dismount" );
-				break;
-			case 'R':
-				game.action( "race" );
-				break;
-			case 'C':
-				game.action( "cave" );
-				break;
-			case 'X':
-				game.action( "quit_race" );
-				break;
-			case VK_F2:
-			case VK_HOME:
-				game.action( "home" );
-				break;
-			case 'T':
-				game.action( "turbo" );
-				break;
-			case VK_SHIFT:
-				game.action( "boost" );
-				break;
-			case VK_SPACE:
-				game.action( "position" );
-				break;
-		}
-	}
+  void route(Game& game, unsigned key)
+  {
+    switch (key)
+    {
+      case VK_RETURN:
+        game.action("play");
+        break;
+      case 'B':
+        game.action("mount");
+        break;
+      case 'Q':
+        game.action("plane");
+        break;
+      case 'E':
+        game.action("dismount");
+        break;
+      case 'R':
+        game.action("race");
+        break;
+      case 'C':
+        game.action("cave");
+        break;
+      case 'X':
+        game.action("quit_race");
+        break;
+      case VK_F2:
+      case VK_HOME:
+        game.action("home");
+        break;
+      case 'T':
+        game.action("turbo");
+        break;
+      case VK_SHIFT:
+        game.action("boost");
+        break;
+      case VK_SPACE:
+        game.action("position");
+        break;
+    }
+  }
 
-	PlayUI::PlayUI( Game& session, Controls& input, bool interactive )
-	    : game( session ), keys( input ), rivalry( interactive ), artwork( game.data() ), studio( game.data() )
-	{
-		DebugMenu::current()->layers = [ this ]( const Frame& f )
-		{
-			draw( f );
-		};
-	}
+  PlayUI::PlayUI(Game& session, Renderer& display, Controls& input)
+      : m_game(session), m_renderer(display), m_keys(input), m_rivalry(true), m_artwork(m_game.data()), m_studio(m_game.data())
+  {
+    m_renderer.setOverlay([this](const Frame& frame) { draw(frame); });
+  }
 
-	PlayUI::~PlayUI()
-	{
-		DebugMenu::current()->layers = {};
-	}
+  PlayUI::~PlayUI()
+  {
+    m_renderer.setOverlay({});
+  }
 
-	void PlayUI::result( std::string error )
-	{
-		if ( error.empty() )
-			return;
-		notice = std::move( error );
-		noticeTime = 3.f;
-	}
+  void PlayUI::result(std::string error)
+  {
+    if (error.empty())
+      return;
+    m_notice = std::move(error);
+    m_notice_time = 3.f;
+  }
 
-	void PlayUI::dismiss()
-	{
-		switch ( panel )
-		{
-			case Panel::pilots:
-				result( game.command( "pilots|cancel" ) );
-				pilots.reset();
-				break;
-			case Panel::town:
-				town.reset();
-				break;
-			case Panel::inventory:
-			case Panel::shop:
-				wardrobe.reset();
-				break;
-			case Panel::social:
-				social.reset();
-				entered.clear();
-				break;
-			case Panel::races:
-				rivalry.reset();
-				break;
-			case Panel::none:
-				return;
-			case Panel::confirmQuit:
-				break;
-		}
-		panel = Panel::none;
-		keys.clear();
-	}
+  void PlayUI::dismiss()
+  {
+    switch (m_panel)
+    {
+      case Panel::pilots:
+        result(m_game.command("pilots|cancel"));
+        m_pilots.reset();
+        break;
+      case Panel::town:
+        m_town.reset();
+        break;
+      case Panel::inventory:
+      case Panel::shop:
+        m_wardrobe.reset();
+        break;
+      case Panel::social:
+        m_social.reset();
+        m_entered.clear();
+        break;
+      case Panel::races:
+        m_rivalry.reset();
+        break;
+      case Panel::none:
+        return;
+      case Panel::confirmQuit:
+        break;
+    }
+    m_panel = Panel::none;
+    m_keys.clear();
+  }
 
-	void PlayUI::select( Panel next )
-	{
-		dismiss();
-		panel = next;
-		keys.clear();
-		noticeTime = 0;
-	}
+  void PlayUI::select(Panel next)
+  {
+    dismiss();
+    m_panel = next;
+    m_keys.clear();
+    m_notice_time = 0;
+  }
 
-	void PlayUI::townAction( int choice, const Frame& f )
-	{
-		switch ( choice )
-		{
-			case 1:
-				select( Panel::inventory );
-				break;
-			case 2:
-			case 3:
-				select( Panel::shop );
-				wardrobe.openShop( choice - 2 );
-				break;
-			case 4:
-				select( Panel::social );
-				break;
-			case 5:
-				select( Panel::races );
-				break;
-			case 6:
-				keys.help = true;
-				break;
-			case 7:
-				result( game.command( "roster" ) );
-				break;
-			case 8:
-				quit = true;
-				break;
-			default:
-				if ( f.mode == "world" && !f.custom )
-					result( "Right-click for actions, or move closer to a shopkeeper." );
-				break;
-		}
-	}
+  void PlayUI::town_action(int choice, const Frame& f)
+  {
+    switch (choice)
+    {
+      case 1:
+        select(Panel::inventory);
+        break;
+      case 2:
+      case 3:
+        select(Panel::shop);
+        m_wardrobe.openShop(choice - 2);
+        break;
+      case 4:
+        select(Panel::social);
+        break;
+      case 5:
+        select(Panel::races);
+        break;
+      case 6:
+        m_keys.help = true;
+        break;
+      case 7:
+        result(m_game.command("roster"));
+        break;
+      case 8:
+        m_quit = true;
+        break;
+      default:
+        if (f.mode == "world" && !f.custom)
+          result("Right-click for actions, or move closer to a shopkeeper.");
+        break;
+    }
+  }
 
-	void PlayUI::pointer( HWND hwnd, const Frame& f )
-	{
-		if ( std::exchange( keys.context, false ) && f.mode == "world" && !f.custom && !keys.pause && !keys.help )
-		{
-			select( Panel::town );
-			town.open( static_cast<float>( keys.clickX ), static_cast<float>( keys.clickY ) );
-			return;
-		}
-		if ( !std::exchange( keys.clicked, false ) )
-			return;
-		RECT r{};
-		GetClientRect( hwnd, &r );
-		const float scale = std::min( r.right / 1280.f, r.bottom / 720.f );
-		if ( scale <= 0 )
-			return;
-		auto& io = ImGui::GetIO();
-		io.DisplaySize = { static_cast<float>( r.right ), static_cast<float>( r.bottom ) };
-		const float x = keys.clickX / scale, y = keys.clickY / scale, w = r.right / scale, h = r.bottom / scale;
-		const auto in = [ & ]( float l, float t, float width, float height )
-		{
-			return x >= l && x < l + width && y >= t && y < t + height;
-		};
-		if ( keys.help )
-			keys.pressed[ VK_ESCAPE ] = true;
-		else if ( keys.pause )
-		{
-			if ( in( w / 2 + 40, h / 2 + 24, 165, 48 ) )
-				keys.pressed[ VK_F1 ] = true;
-			else
-				keys.pressed[ VK_ESCAPE ] = true;
-		}
-		else if ( f.mode == "menu" )
-		{
-			if ( in( 56, h - 121, 425, 66 ) )
-				keys.pressed[ VK_RETURN ] = true;
-			if ( in( 56, h - 253, 425, 118 ) )
-				keys.pressed[ 'N' ] = true;
-			if ( in( w - 327, h - 109, 149, 58 ) )
-				keys.pressed[ VK_F1 ] = true;
-			if ( in( w - 178, h - 109, 150, 58 ) )
-				keys.pressed[ VK_ESCAPE ] = true;
-		}
-		else if ( f.mode == "results" && in( w / 2 - 248, h / 2 + 126, 496, 66 ) )
-			keys.pressed[ VK_RETURN ] = true;
-		else if ( f.mode == "world" && !f.custom )
-		{
-			const unsigned button = Artwork::button( f, x, y );
-			if ( button == VK_RBUTTON )
-			{
-				select( Panel::town );
-				town.open( static_cast<float>( keys.clickX ), static_cast<float>( keys.clickY ) );
-			}
-			else if ( button )
-				keys.pressed[ button ] = true;
-			else if ( in( w - 330, 23, 304, 85 ) )
-				keys.pressed[ x < w - 178 ? 'R' : 'C' ] = true;
-			else if ( in( 26, 23, 296, 85 ) )
-				keys.pressed[ 'I' ] = true;
-			else if ( in( 26, 119, 296, 39 ) )
-				keys.pressed[ x < 123 ? 'H' : x < 224 ? 'L' : VK_F7 ] = true;
-			else
-				townAction( town.use( game, f, static_cast<float>( keys.clickX ), static_cast<float>( keys.clickY ) ),
-				            f );
-		}
-	}
+  void PlayUI::pointer(HWND hwnd, const Frame& f)
+  {
+    if (std::exchange(m_keys.context, false) && f.mode == "world" && !f.custom && !m_keys.pause && !m_keys.help)
+    {
+      select(Panel::town);
+      m_town.open(static_cast<float>(m_keys.clickX), static_cast<float>(m_keys.clickY));
+      return;
+    }
+    if (!std::exchange(m_keys.clicked, false))
+      return;
+    RECT r{};
+    GetClientRect(hwnd, &r);
+    const float scale = std::min(r.right / 1280.f, r.bottom / 720.f);
+    if (scale <= 0)
+      return;
+    const float x = m_keys.clickX / scale, y = m_keys.clickY / scale, w = r.right / scale, h = r.bottom / scale;
+    const auto in = [&](float l, float t, float width, float height)
+    {
+      return x >= l && x < l + width && y >= t && y < t + height;
+    };
+    if (m_keys.help)
+      m_keys.pressed[VK_ESCAPE] = true;
+    else if (m_keys.pause)
+    {
+      if (in(w / 2 + 40, h / 2 + 24, 165, 48))
+        m_keys.pressed[VK_F1] = true;
+      else
+        m_keys.pressed[VK_ESCAPE] = true;
+    }
+    else if (f.mode == "menu")
+    {
+      if (in(56, h - 121, 425, 66))
+        m_keys.pressed[VK_RETURN] = true;
+      if (in(56, h - 253, 425, 118))
+        m_keys.pressed['N'] = true;
+      if (in(w - 327, h - 109, 149, 58))
+        m_keys.pressed[VK_F1] = true;
+      if (in(w - 178, h - 109, 150, 58))
+        m_keys.pressed[VK_ESCAPE] = true;
+    }
+    else if (f.mode == "results" && in(w / 2 - 248, h / 2 + 126, 496, 66))
+      m_keys.pressed[VK_RETURN] = true;
+    else if (f.mode == "world" && !f.custom)
+    {
+      const unsigned button = Artwork::button(f, x, y);
+      if (button == VK_RBUTTON)
+      {
+        select(Panel::town);
+        m_town.open(static_cast<float>(m_keys.clickX), static_cast<float>(m_keys.clickY));
+      }
+      else if (button)
+        m_keys.pressed[button] = true;
+      else if (in(w - 330, 23, 304, 85))
+        m_keys.pressed[x < w - 178 ? 'R' : 'C'] = true;
+      else if (in(26, 23, 296, 85))
+        m_keys.pressed['I'] = true;
+      else if (in(26, 119, 296, 39))
+        m_keys.pressed[x < 123 ? 'H' : x < 224 ? 'L' : VK_F7] = true;
+      else
+        town_action(m_town.use(m_game, f, static_cast<float>(m_keys.clickX), static_cast<float>(m_keys.clickY)), f);
+    }
+  }
 
-	void PlayUI::hotkeys( const Frame& f )
-	{
-		if ( f.mode == "menu" && keys.take( 'N' ) )
-		{
-			select( Panel::pilots );
-			return;
-		}
-		if ( f.mode == "menu" )
-			return;
-		if ( f.mode == "race" || f.custom == track::riding )
-		{
-			for ( int slot = 0; slot < 3; ++slot )
-				if ( keys.take( '1' + slot ) )
-					result( game.command( "track|crystal|" + std::to_string( slot ) ) );
-		}
-		if ( f.custom )
-		{
-			if ( keys.take( 'R' ) && f.custom >= track::riding )
-				result( track::retry( game ) );
-			keys.take( 'C' );
-			keys.take( 'T' );
-			return;
-		}
-		if ( f.mode != "world" )
-			return;
-		if ( keys.take( 'F' ) )
-		{
-			freeCamera = !freeCamera;
-			eye = f.camera;
-			yaw = std::atan2( f.focus.x - eye.x, f.focus.z - eye.z );
-			pitch = std::atan2( f.focus.y - eye.y, std::hypot( f.focus.x - eye.x, f.focus.z - eye.z ) );
-			keys.clear();
-			return;
-		}
-		if ( freeCamera )
-			return;
-		const bool onFoot = f.vehicle == "avatar";
-		if ( keys.take( VK_F7 ) )
-		{
-			if ( !onFoot )
-			{
-				result( "Dismount with E to open the map studio." );
-				return;
-			}
-			try
-			{
-				studio.open( f );
-			}
-			catch ( const std::exception& e )
-			{
-				result( e.what() );
-			}
-			keys.clear();
-		}
-		else if ( keys.take( 'N' ) )
-		{
-			keys.clear();
-			result( game.command( "roster" ) );
-		}
-		else if ( keys.take( 'H' ) || keys.take( VK_RETURN ) )
-			select( Panel::social );
-		else if ( keys.take( 'L' ) )
-			select( Panel::races );
-		else if ( onFoot && keys.take( 'I' ) )
-			select( Panel::inventory );
-		else if ( keys.take( 'G' ) )
-		{
-			const int vendor = Town::nearestVendor( f );
-			if ( vendor < 0 )
-				result( "Approach a shopkeeper on foot to trade." );
-			else
-				townAction( vendor + 2, f );
-		}
-	}
+  void PlayUI::hotkeys(const Frame& f)
+  {
+    if (f.mode == "menu" && m_keys.take('N'))
+    {
+      select(Panel::pilots);
+      return;
+    }
+    if (f.mode == "menu")
+      return;
+    if (f.mode == "race" || f.custom == track::riding)
+    {
+      for (int slot = 0; slot < 3; ++slot)
+        if (m_keys.take('1' + slot))
+          result(m_game.command("track|crystal|" + std::to_string(slot)));
+    }
+    if (f.custom)
+    {
+      if (m_keys.take('R') && f.custom >= track::riding)
+        result(track::retry(m_game));
+      m_keys.take('C');
+      m_keys.take('T');
+      return;
+    }
+    if (f.mode != "world")
+      return;
+    if (m_keys.take('F'))
+    {
+      m_free_camera = !m_free_camera;
+      m_eye = f.camera;
+      m_yaw = std::atan2(f.focus.x - m_eye.x, f.focus.z - m_eye.z);
+      m_pitch = std::atan2(f.focus.y - m_eye.y, std::hypot(f.focus.x - m_eye.x, f.focus.z - m_eye.z));
+      m_keys.clear();
+      return;
+    }
+    if (m_free_camera)
+      return;
+    const bool on_foot = f.vehicle == "avatar";
+    if (m_keys.take(VK_F7))
+    {
+      if (!on_foot)
+      {
+        result("Dismount with E to open the map studio.");
+        return;
+      }
+      try
+      {
+        m_studio.open(f);
+      }
+      catch (const std::exception& e)
+      {
+        result(e.what());
+      }
+      m_keys.clear();
+    }
+    else if (m_keys.take('N'))
+    {
+      m_keys.clear();
+      result(m_game.command("roster"));
+    }
+    else if (m_keys.take('H') || m_keys.take(VK_RETURN))
+      select(Panel::social);
+    else if (m_keys.take('L'))
+      select(Panel::races);
+    else if (on_foot && m_keys.take('I'))
+      select(Panel::inventory);
+    else if (m_keys.take('G'))
+    {
+      const int vendor = Town::nearestVendor(f);
+      if (vendor < 0)
+        result("Approach a shopkeeper on foot to trade.");
+      else
+        town_action(vendor + 2, f);
+    }
+  }
 
-	void PlayUI::fly( Frame& f, float dt )
-	{
-		const auto& d = keys.down;
-		yaw += ( d[ VK_RIGHT ] - d[ VK_LEFT ] ) * dt * 1.8f + .005f * keys.dx;
-		pitch = std::clamp( pitch + ( d[ VK_UP ] - d[ VK_DOWN ] ) * dt * 1.4f - .005f * keys.dy, -1.52f, 1.52f );
-		const float step = dt * ( d[ VK_SHIFT ] ? 60.f : 12.f );
-		const float forward = step * ( d[ 'W' ] - d[ 'S' ] ), side = step * ( d[ 'D' ] - d[ 'A' ] );
-		const auto sy = std::sin( yaw ), cy = std::cos( yaw ), cp = std::cos( pitch ), sp = std::sin( pitch );
-		eye.x += sy * cp * forward + cy * side;
-		eye.z += cy * cp * forward - sy * side;
-		eye.y += sp * forward + step * ( d[ 'E' ] - d[ 'Q' ] );
-		f.camera = eye;
-		f.focus = { eye.x + sy * cp, eye.y + sp, eye.z + cy * cp };
-	}
+  void PlayUI::fly(Frame& f, float dt)
+  {
+    const auto& d = m_keys.down;
+    m_yaw += (d[VK_RIGHT] - d[VK_LEFT]) * dt * 1.8f + .005f * m_keys.dx;
+    m_pitch = std::clamp(m_pitch + (d[VK_UP] - d[VK_DOWN]) * dt * 1.4f - .005f * m_keys.dy, -1.52f, 1.52f);
+    const float step = dt * (d[VK_SHIFT] ? 60.f : 12.f);
+    const float forward = step * (d['W'] - d['S']), side = step * (d['D'] - d['A']);
+    const auto sy = std::sin(m_yaw), cy = std::cos(m_yaw), cp = std::cos(m_pitch), sp = std::sin(m_pitch);
+    m_eye.x += sy * cp * forward + cy * side;
+    m_eye.z += cy * cp * forward - sy * side;
+    m_eye.y += sp * forward + step * (d['E'] - d['Q']);
+    f.camera = m_eye;
+    f.focus = {m_eye.x + sy * cp, m_eye.y + sp, m_eye.z + cy * cp};
+  }
 
-	void PlayUI::update( Frame& f, float dt )
-	{
-		const bool editor = studio.active() && !studio.testing();
-		if ( editor )
-			return;
-		const bool input = panel == Panel::none && !freeCamera && !DebugMenu::current()->typing();
-		if ( input )
-		{
-			for ( unsigned k = 0; k < keys.pressed.size(); ++k )
-				if ( keys.pressed[ k ] )
-					route( game, k );
-		}
-		const auto& d = keys.down;
-		const bool walk = input && d[ 'V' ] && f.vehicle == "avatar" && f.mode == "world";
-		if ( walk != walking )
-		{
-			walking = walk;
-			game.action( walk ? "walk" : "run" );
-		}
-		const bool aiming = input && f.vehicle == "avatar" && f.mode == "world" && keys.looking;
-		const float strafe = aiming ? static_cast<float>( d[ 'D' ] - d[ 'A' ] ) : 0;
-		const float turn = input ? static_cast<float>( ( ( !aiming && d[ 'D' ] ) || d[ VK_RIGHT ] ) -
-		                                               ( ( !aiming && d[ 'A' ] ) || d[ VK_LEFT ] ) )
-		                         : 0;
-		const float look = aiming ? .005f * keys.dx : 0;
-		if ( aiming )
-			tilt = std::clamp( tilt + .005f * keys.dy, -.65f, .95f );
-		else
-			tilt *= std::max( 0.f, 1.f - 8 * dt );
-		const float forward =
-		    input ? static_cast<float>( ( d[ 'W' ] || d[ VK_UP ] ) - ( d[ 'S' ] || d[ VK_DOWN ] ) ) : 0;
-		const float lift = input ? static_cast<float>( d[ 'I' ] - d[ 'K' ] ) : 0;
-		bool jump = input && keys.pressed[ VK_SPACE ];
-		float remaining = dt;
-		while ( remaining > 0 )
-		{
-			const float slice = std::min( remaining, 1.f / 50.f );
-			f = game.update( slice, turn, forward, lift, jump, strafe, look * slice / dt, tilt );
-			jump = false;
-			remaining -= slice;
-		}
-		if ( studio.testing() && f.custom == track::parked )
-		{
-			studio.stopTest();
-			keys.clear();
-		}
-		if ( freeCamera )
-			fly( f, dt );
-		if ( !f.custom )
-			observe( f );
-		else
-			artwork.update( f );
-		if ( f.mode == "world" && !f.custom && entered != f.name )
-		{
-			noticeTime = 0;
-			entered = f.name;
-			mailWaiting = false;
-			const auto mail = game.query( "social" );
-			if ( !mail.empty() && mail.front().size() >= 4 )
-			{
-				const auto& row = mail.front();
-				mailWaiting = row[ 1 ] != "0" || row[ 2 ] != "0" || row[ 3 ] != "0";
-				if ( mailWaiting )
-					result( std::format( "H  /  {} unread messages, {} offers, {} replies", row[ 1 ], row[ 2 ],
-					                     row[ 3 ] ) );
-			}
-		}
-		else if ( f.mode == "menu" )
-		{
-			entered.clear();
-			noticeTime = 0;
-		}
-	}
+  void PlayUI::update(Frame& f, float dt)
+  {
+    const bool editor = m_studio.active() && !m_studio.testing();
+    if (editor)
+      return;
+    const bool input = m_panel == Panel::none && !m_free_camera && !DebugMenu::current()->typing();
+    if (input)
+    {
+      for (unsigned k = 0; k < m_keys.pressed.size(); ++k)
+        if (m_keys.pressed[k])
+          route(m_game, k);
+    }
+    const auto& d = m_keys.down;
+    const bool walk = input && d['V'] && f.vehicle == "avatar" && f.mode == "world";
+    if (walk != m_walking)
+    {
+      m_walking = walk;
+      m_game.action(walk ? "walk" : "run");
+    }
+    const bool aiming = input && f.vehicle == "avatar" && f.mode == "world" && m_keys.looking;
+    const float strafe = aiming ? static_cast<float>(d['D'] - d['A']) : 0;
+    const float turn = input ? static_cast<float>(((!aiming && d['D']) || d[VK_RIGHT]) - ((!aiming && d['A']) || d[VK_LEFT])) : 0;
+    const float look = aiming ? .005f * m_keys.dx : 0;
+    if (aiming)
+      m_tilt = std::clamp(m_tilt + .005f * m_keys.dy, -.65f, .95f);
+    else
+      m_tilt *= std::max(0.f, 1.f - 8 * dt);
+    const float forward = input ? static_cast<float>((d['W'] || d[VK_UP]) - (d['S'] || d[VK_DOWN])) : 0;
+    const float lift = input ? static_cast<float>(d['I'] - d['K']) : 0;
+    bool jump = input && m_keys.pressed[VK_SPACE];
+    float remaining = dt;
+    while (remaining > 0)
+    {
+      const float slice = std::min(remaining, 1.f / 50.f);
+      f = m_game.update(slice, turn, forward, lift, jump, strafe, look * slice / dt, m_tilt);
+      jump = false;
+      remaining -= slice;
+    }
+    if (m_studio.testing() && f.custom == track::parked)
+    {
+      m_studio.stopTest();
+      m_keys.clear();
+    }
+    if (m_free_camera)
+      fly(f, dt);
+    if (!f.custom)
+      observe(f);
+    else
+      m_artwork.update(f);
+    if (f.mode == "world" && !f.custom && m_entered != f.name)
+    {
+      m_notice_time = 0;
+      m_entered = f.name;
+      m_mail_waiting = false;
+      const auto mail = m_game.query("social");
+      if (!mail.empty() && mail.front().size() >= 4)
+      {
+        const auto& row = mail.front();
+        m_mail_waiting = row[1] != "0" || row[2] != "0" || row[3] != "0";
+        if (m_mail_waiting)
+          result(std::format("H  /  {} unread messages, {} offers, {} replies", row[1], row[2], row[3]));
+      }
+    }
+    else if (f.mode == "menu")
+    {
+      m_entered.clear();
+      m_notice_time = 0;
+    }
+  }
 
-	void PlayUI::decorate( Frame& f )
-	{
-		f.paused = keys.pause;
-		f.help = keys.help;
-		f.preview = panel == Panel::pilots;
-		f.panel = panel != Panel::none;
-		f.freeCamera = freeCamera;
-		f.editing = studio.active() && !studio.testing();
-		f.playtest = studio.testing();
-		f.mailWaiting = mailWaiting;
-		if ( f.editing )
-			studio.update( f );
-		if ( panel == Panel::inventory && f.vehicle == "avatar" )
-		{
-			const float x = std::sin( f.heading ), z = std::cos( f.heading );
-			const float shift = 1.55f;
-			f.focus = { f.player.x - shift * z, f.player.y + 1.02f, f.player.z + shift * x };
-			f.camera = { f.focus.x + 3.1f * x, f.player.y + 1.3f, f.focus.z + 3.1f * z };
-			std::erase_if( f.actors, []( const Actor& actor ) { return !actor.pilot; } );
-		}
-		if ( noticeTime > 0 && !f.editing && !f.panel )
-			f.notice = notice;
-		auto& debug = *DebugMenu::current();
-		const bool modal = ( f.panel || f.editing ) && !f.paused && !f.help;
-		if ( modal != debug.modal )
-		{
-			auto& io = ImGui::GetIO();
-			io.ClearEventsQueue();
-			io.ClearInputKeys();
-			io.ClearInputMouse();
-			debug.modal = modal;
-		}
-	}
+  void PlayUI::decorate(Frame& f)
+  {
+    f.paused = m_keys.pause;
+    f.help = m_keys.help;
+    f.preview = m_panel == Panel::pilots;
+    if (f.preview && f.mode == "menu")
+      f.camera.x = f.focus.x = f.player.x + 1.1f;
+    f.panel = m_panel != Panel::none;
+    f.freeCamera = m_free_camera;
+    f.editing = m_studio.active() && !m_studio.testing();
+    f.playtest = m_studio.testing();
+    f.mailWaiting = m_mail_waiting;
+    if (f.editing)
+      m_studio.update(f);
+    if (m_panel == Panel::inventory && f.vehicle == "avatar")
+      Wardrobe::aim(f);
+    if (m_notice_time > 0 && !f.editing && !f.panel)
+      f.notice = m_notice;
+    const bool modal = (f.panel || f.editing) && !f.paused && !f.help;
+    if (modal != m_keys.modal)
+    {
+      ui::clear_input();
+      m_keys.modal = modal;
+    }
+  }
 
-	InputResult PlayUI::advance( HWND hwnd, Frame& f, float dt )
-	{
-		auto& debug = *DebugMenu::current();
-		const bool screenshot = keys.take( VK_F12 );
-		noticeTime -= dt;
-		if ( closing )
-		{
-			dismiss();
-			closing = false;
-			if ( pending )
-				townAction( std::exchange( pending, 0 ), f );
-			if ( launch >= 0 )
-				result( game.command( "track|start|" + std::to_string( std::exchange( launch, -1 ) ) ) );
-		}
-		if ( keys.take( VK_F3 ) && !studio.active() && panel == Panel::none )
-			debug.toggle();
-		if ( !debug.visible() && panel == Panel::none && !studio.active() && !freeCamera )
-			pointer( hwnd, f );
-		if ( keys.take( VK_ESCAPE ) )
-		{
-			if ( debug.visible() )
-				debug.toggle();
-			else if ( keys.help )
-				keys.help = false;
-			else if ( keys.pause )
-				keys.pause = false;
-			else if ( studio.active() )
-				studio.escape();
-			else if ( panel != Panel::none )
-				dismiss();
-			else if ( freeCamera )
-				freeCamera = false;
-			else if ( f.mode == "menu" )
-				select( Panel::confirmQuit );
-			else
-				keys.pause = true;
-			keys.clear();
-		}
-		if ( panel == Panel::confirmQuit && keys.take( VK_RETURN ) )
-			return InputResult::quit;
-		if ( panel == Panel::none && !studio.active() && keys.take( VK_F1 ) )
-			keys.help = !keys.help;
-		if ( debug.typing() )
-			keys.clear();
-		if ( !keys.pause && !keys.help && !debug.frozen() )
-		{
-			if ( studio.active() && keys.take( VK_F7 ) )
-			{
-				if ( studio.testing() )
-					studio.stopTest();
-				else
-					studio.escape();
-				keys.clear();
-			}
-			else if ( panel == Panel::none && ( !studio.active() || studio.testing() ) )
-			{
-				if ( !debug.visible() )
-					hotkeys( f );
-			}
-			studio.apply( game );
-			update( f, dt );
-		}
-		keys.pressed = {};
-		keys.clicked = keys.context = false;
-		keys.dx = keys.dy = 0;
-		decorate( f );
-		if ( quit )
-			return InputResult::quit;
-		return screenshot ? InputResult::screenshot : InputResult::playing;
-	}
+  InputResult PlayUI::advance(HWND hwnd, Frame& f, float dt)
+  {
+    auto& debug = *DebugMenu::current();
+    const bool screenshot = m_keys.take(VK_F12);
+    m_notice_time -= dt;
+    if (m_closing)
+    {
+      dismiss();
+      m_closing = false;
+      if (m_pending)
+        town_action(std::exchange(m_pending, 0), f);
+      if (m_launch >= 0)
+        result(m_game.command("track|start|" + std::to_string(std::exchange(m_launch, -1))));
+    }
+    if (m_keys.take(VK_F3) && !m_studio.active() && m_panel == Panel::none)
+      debug.toggle();
+    if (!debug.visible() && m_panel == Panel::none && !m_studio.active() && !m_free_camera)
+      pointer(hwnd, f);
+    if (m_keys.take(VK_ESCAPE))
+    {
+      if (debug.visible())
+        debug.toggle();
+      else if (m_keys.help)
+        m_keys.help = false;
+      else if (m_keys.pause)
+        m_keys.pause = false;
+      else if (m_studio.active())
+        m_studio.escape();
+      else if (m_panel != Panel::none)
+        dismiss();
+      else if (m_free_camera)
+        m_free_camera = false;
+      else if (f.mode == "menu")
+        select(Panel::confirmQuit);
+      else
+        m_keys.pause = true;
+      m_keys.clear();
+    }
+    if (m_panel == Panel::confirmQuit && m_keys.take(VK_RETURN))
+      return InputResult::quit;
+    if (m_panel == Panel::none && !m_studio.active() && m_keys.take(VK_F1))
+      m_keys.help = !m_keys.help;
+    if (debug.typing())
+      m_keys.clear();
+    if (!m_keys.pause && !m_keys.help && !debug.frozen())
+    {
+      if (m_studio.active() && m_keys.take(VK_F7))
+      {
+        if (m_studio.testing())
+          m_studio.stopTest();
+        else
+          m_studio.escape();
+        m_keys.clear();
+      }
+      else if (m_panel == Panel::none && (!m_studio.active() || m_studio.testing()))
+      {
+        if (!debug.visible())
+          hotkeys(f);
+      }
+      m_studio.apply(m_game);
+      update(f, dt);
+    }
+    m_keys.pressed = {};
+    m_keys.clicked = m_keys.context = false;
+    m_keys.dx = m_keys.dy = 0;
+    decorate(f);
+    if (m_quit)
+      return InputResult::quit;
+    return screenshot ? InputResult::screenshot : InputResult::playing;
+  }
 
-	void PlayUI::draw( const Frame& f )
-	{
-		auto& debug = *DebugMenu::current();
-		if ( f.paused || f.help )
-			return;
-		if ( ImGui::IsMouseReleased( ImGuiMouseButton_Left ) && ( f.panel || f.editing || f.mode == "menu" ) )
-			game.click();
-		if ( studio.active() )
-			studio.draw( f );
-		if ( f.editing || debug.hideHud() )
-			return;
-		if ( !f.panel && !freeCamera )
-		{
-			if ( effects.active( f ) )
-				effects.draw( f );
-			artwork.draw( f );
-		}
-		if ( debug.visible() || studio.active() || freeCamera )
-			return;
-		bool keep = true;
-		switch ( panel )
-		{
-			case Panel::pilots:
-				keep = pilots.draw( game, f );
-				break;
-			case Panel::inventory:
-			case Panel::shop:
-				keep = wardrobe.draw( game, f );
-				break;
-			case Panel::social:
-				keep = social.draw( game, f );
-				break;
-			case Panel::races:
-				keep = rivalry.draw( game, f );
-				if ( !keep )
-					launch = rivalry.choice;
-				break;
-			case Panel::town:
-				keep = town.draw( game, f );
-				if ( !keep )
-					pending = town.choice;
-				break;
-			case Panel::confirmQuit:
-			{
-				const auto size = ImGui::GetIO().DisplaySize;
-				ImGui::SetNextWindowPos( { size.x * .5f, size.y * .5f }, ImGuiCond_Always, { .5f, .5f } );
-				if ( ImGui::Begin( "Leave Sky Race?", nullptr,
-				                   ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoCollapse ) )
-				{
-					ImGui::TextUnformatted( "Exit to the desktop?" );
-					if ( ImGui::Button( "Quit   [Enter]", { 140, 32 } ) )
-						quit = true;
-					ImGui::SameLine();
-					if ( ImGui::Button( "Stay   [Esc]", { 140, 32 } ) )
-						keep = false;
-				}
-				ImGui::End();
-				break;
-			}
-			case Panel::none:
-				if ( f.mode == "world" && !f.custom )
-					town.hint( game, f );
-				break;
-		}
-		closing = !keep;
-	}
+  void PlayUI::draw(const Frame& f)
+  {
+    auto& debug = *DebugMenu::current();
+    if (f.paused || f.help)
+      return;
+    if (ui::input().released && (f.panel || f.editing || f.mode == "menu"))
+      m_game.click();
+    if (m_studio.active())
+      m_studio.draw(f);
+    if (f.editing || debug.hideHud())
+      return;
+    if (!f.panel && !m_free_camera)
+    {
+      if (m_effects.active(f))
+        m_effects.draw(f);
+      m_artwork.draw(f);
+    }
+    if (debug.visible() || m_studio.active() || m_free_camera)
+      return;
+    bool keep = true;
+    switch (m_panel)
+    {
+      case Panel::pilots:
+        keep = m_pilots.draw(m_game, f);
+        break;
+      case Panel::inventory:
+      case Panel::shop:
+        keep = m_wardrobe.draw(m_game, f);
+        break;
+      case Panel::social:
+        keep = m_social.draw(m_game, f);
+        break;
+      case Panel::races:
+        keep = m_rivalry.draw(m_game, f);
+        if (!keep)
+          m_launch = m_rivalry.choice;
+        break;
+      case Panel::town:
+        keep = m_town.draw(m_game, f);
+        if (!keep)
+          m_pending = m_town.choice;
+        break;
+      case Panel::confirmQuit:
+      {
+        const auto& screen = ui::input();
+        const float x = screen.width * .5f - 172, y = screen.height * .5f - 70;
+        ui::panel({x, y, 344, 140}, "Leave Sky Race?");
+        ui::text({x + 16, y + 43, 312, 30}, "Exit to the desktop?", ui::white, 18, ui::center);
+        if (ui::button({x + 16, y + 86, 150, 36}, "Quit   [Enter]"))
+          m_quit = true;
+        if (ui::button({x + 178, y + 86, 150, 36}, "Stay   [Esc]"))
+          keep = false;
+        break;
+      }
+      case Panel::none:
+        if (f.mode == "world" && !f.custom)
+          m_town.hint(m_game, f);
+        break;
+    }
+    m_closing = !keep;
+  }
 }

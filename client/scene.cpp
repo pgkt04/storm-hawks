@@ -3,122 +3,150 @@
 #include <cmath>
 #include <fstream>
 #include <stdexcept>
+#include <string_view>
 
 namespace sky
 {
-	namespace
-	{
-		class Reader
-		{
-			std::ifstream file;
-			uint64_t remaining;
+  namespace
+  {
+    constexpr std::string_view sceneHeader = "SKYSCN01";
+    constexpr uint64_t maxFileSize = 512u << 20;
+    constexpr uint32_t maxVertices = 1000000, maxIndices = 3000000, maxTextureKey = 255;
 
-		public:
-			explicit Reader( const Path& path )
-			    : file( path, std::ios::binary ), remaining( std::filesystem::file_size( path ) )
-			{
-				if ( !file || remaining > ( 512u << 20 ) )
-					throw std::runtime_error( "Missing or oversized scene" );
-			}
+    enum MeshFlags : uint32_t
+    {
+      meshAdditive = 1,
+      meshSolid = 2,
+      meshKnownFlags = meshAdditive | meshSolid
+    };
 
-			void bytes( void* p, size_t count )
-			{
-				if ( count > remaining || !file.read( static_cast<char*>( p ), count ) )
-					throw std::runtime_error( "Truncated scene" );
-				remaining -= count;
-			}
+    // Vertices, indices and instances are stored exactly as they lie in memory.
+    static_assert(sizeof(Vertex) == 32 && sizeof(Transform) == 48 && sizeof(Instance) == 52);
 
-			uint32_t number()
-			{
-				uint32_t n;
-				bytes( &n, sizeof( n ) );
-				return n;
-			}
+    void require(bool ok, const char* what)
+    {
+      if (!ok)
+        throw std::runtime_error(what);
+    }
 
-			uint32_t count( uint32_t limit )
-			{
-				auto n = number();
-				if ( n == 0 || n > limit )
-					throw std::runtime_error( "Invalid scene count" );
-				return n;
-			}
+    class Reader
+    {
+      std::ifstream m_file;
+      uint64_t m_remaining;
 
-			std::string texture()
-			{
-				auto n = number();
-				if ( n == 0 )
-					return {};
-				if ( n > 255 )
-					throw std::runtime_error( "Texture key size" );
-				std::string name( n, '\0' );
-				bytes( name.data(), n );
-				if ( !name.ends_with( ".dds" ) || name[ 0 ] == '/' || name.find( ".." ) != std::string::npos ||
-				     name.find_first_of( ":\\" ) != std::string::npos || name.find( '\0' ) != std::string::npos )
-					throw std::runtime_error( "Invalid texture key" );
-				return name;
-			}
+    public:
+      explicit Reader(const Path& path) : m_file(path, std::ios::binary), m_remaining(std::filesystem::file_size(path))
+      {
+        require(m_file && m_remaining <= maxFileSize, "Missing or oversized scene");
+      }
 
-			void finish() const
-			{
-				if ( remaining )
-					throw std::runtime_error( "Trailing scene data" );
-			}
-		};
+      void bytes(void* out, size_t size)
+      {
+        require(size <= m_remaining && m_file.read(static_cast<char*>(out), size), "Truncated scene");
+        m_remaining -= size;
+      }
 
-		bool valid( Vec3 v )
-		{
-			return std::abs( v.x ) < 1e7f && std::abs( v.y ) < 1e7f && std::abs( v.z ) < 1e7f;
-		}
-	}
+      template <class T> void array(std::vector<T>& out)
+      {
+        bytes(out.data(), out.size() * sizeof(T));
+      }
 
-	Scene loadScene( const Path& path )
-	{
-		static_assert( sizeof( Vertex ) == 32 && sizeof( Transform ) == 48 && sizeof( Instance ) == 52 );
-		Reader file( path );
-		char header[ 8 ];
-		file.bytes( header, sizeof( header ) );
-		if ( std::string_view( header, 8 ) != "SKYSCN01" )
-			throw std::runtime_error( "Unknown scene format" );
-		Scene s;
-		s.meshes.resize( file.count( 65536 ) );
-		s.instances.resize( file.count( 524288 ) );
-		for ( Mesh& mesh : s.meshes )
-		{
-			mesh.texture = file.texture();
-			mesh.color = file.number();
-			const auto flags = file.number();
-			if ( flags > 3 )
-				throw std::runtime_error( "Unknown mesh flags" );
-			mesh.additive = ( flags & 1 ) != 0;
-			mesh.solid = ( flags & 2 ) != 0;
-			mesh.vertices.resize( file.count( 1000000 ) );
-			mesh.indices.resize( file.count( 3000000 ) );
-			file.bytes( mesh.vertices.data(), mesh.vertices.size() * sizeof( Vertex ) );
-			file.bytes( mesh.indices.data(), mesh.indices.size() * sizeof( uint32_t ) );
-			for ( const Vertex& v : mesh.vertices )
-			{
-				if ( !valid( v.position ) || !valid( v.normal ) || !std::isfinite( v.u ) || !std::isfinite( v.v ) )
-					throw std::runtime_error( "Invalid vertex" );
-			}
-			if ( mesh.indices.size() % 3 ||
-			     *std::max_element( mesh.indices.begin(), mesh.indices.end() ) >= mesh.vertices.size() )
-				throw std::runtime_error( "Invalid triangle" );
-		}
-		file.bytes( s.instances.data(), s.instances.size() * sizeof( Instance ) );
-		for ( const Instance& i : s.instances )
-		{
-			const auto& w = i.world;
-			if ( i.mesh >= s.meshes.size() || !valid( w.x ) || !valid( w.y ) || !valid( w.z ) || !valid( w.position ) )
-				throw std::runtime_error( "Invalid placement" );
-		}
-		file.finish();
-		return s;
-	}
+      uint32_t number()
+      {
+        uint32_t n;
+        bytes(&n, sizeof(n));
+        return n;
+      }
 
-	Level::Level( const Path& data, const std::string& key ) : Level( loadScene( data / ( key + ".scene" ) ), key ) {}
+      uint32_t count(uint32_t limit)
+      {
+        const auto n = number();
+        require(n > 0 && n <= limit, "Invalid scene count");
+        return n;
+      }
 
-	Level::Level( Scene source, std::string key )
-	    : name( std::move( key ) ), scene( std::move( source ) ), collision( scene )
-	{
-	}
+      // A relative path below the texture directory, or empty for plain colour.
+      std::string texture()
+      {
+        const auto size = number();
+        if (size == 0)
+          return {};
+        require(size <= maxTextureKey, "Texture key size");
+        std::string key(size, '\0');
+        bytes(key.data(), size);
+        constexpr std::string_view forbidden(":\\\0", 3);
+        require(
+          key.ends_with(".dds") && key[0] != '/' && key.find("..") == key.npos && key.find_first_of(forbidden) == key.npos,
+          "Invalid texture key"
+        );
+        return key;
+      }
+
+      void finish() const
+      {
+        require(m_remaining == 0, "Trailing scene data");
+      }
+    };
+
+    // Also rejects NaN, which fails every comparison.
+    bool valid(Vec3 v)
+    {
+      return std::abs(v.x) < sceneExtent && std::abs(v.y) < sceneExtent && std::abs(v.z) < sceneExtent;
+    }
+
+    bool valid(const Vertex& v)
+    {
+      return valid(v.position) && valid(v.normal) && std::isfinite(v.u) && std::isfinite(v.v);
+    }
+
+    bool valid(const Transform& t)
+    {
+      return valid(t.x) && valid(t.y) && valid(t.z) && valid(t.position);
+    }
+
+    void read_mesh(Reader& file, Mesh& mesh)
+    {
+      mesh.texture = file.texture();
+      mesh.color = file.number();
+      const auto flags = file.number();
+      require((flags & ~meshKnownFlags) == 0, "Unknown mesh flags");
+      mesh.additive = (flags & meshAdditive) != 0;
+      mesh.solid = (flags & meshSolid) != 0;
+
+      mesh.vertices.resize(file.count(maxVertices));
+      mesh.indices.resize(file.count(maxIndices));
+      file.array(mesh.vertices);
+      file.array(mesh.indices);
+      for (const Vertex& v : mesh.vertices)
+        require(valid(v), "Invalid vertex");
+      require(mesh.indices.size() % 3 == 0 && std::ranges::max(mesh.indices) < mesh.vertices.size(), "Invalid triangle");
+    }
+  }
+
+  Scene loadScene(const Path& path)
+  {
+    Reader file(path);
+    char header[sceneHeader.size()];
+    file.bytes(header, sizeof(header));
+    require(std::string_view(header, sizeof(header)) == sceneHeader, "Unknown scene format");
+
+    Scene scene;
+    scene.meshes.resize(file.count(maxSceneMeshes));
+    scene.instances.resize(file.count(maxSceneInstances));
+    for (Mesh& mesh : scene.meshes)
+      read_mesh(file, mesh);
+    file.array(scene.instances);
+    for (const Instance& i : scene.instances)
+      require(i.mesh < scene.meshes.size() && valid(i.world), "Invalid placement");
+    file.finish();
+    return scene;
+  }
+
+  Level::Level(const Path& data, const std::string& key) : Level(loadScene(data / (key + ".scene")), key)
+  {
+  }
+
+  Level::Level(Scene source, std::string key) : name(std::move(key)), scene(std::move(source)), collision(scene)
+  {
+  }
 }

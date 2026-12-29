@@ -6,55 +6,55 @@
 
 namespace sky
 {
-	class Game;
+  class Game;
 
-	struct MapStage
-	{
-		enum class Kind
-		{
-			Preview, // edited map under the studio camera, pilot parked
-			Play,    // same map, pilot at spawn, course started
-			Restore  // shipped map, pilot back where the studio was opened
-		} kind = Kind::Preview;
-		std::string space; // original space key supplying the player's world
-		Scene scene;
-		std::string title;
-		Vec3 spawn{}; // feet
-		float yaw = 0;
-		MapCourse course;
-	};
+  struct MapStage
+  {
+    enum class Kind
+    {
+      Preview, // edited map under the studio camera, pilot parked
+      Play,    // same map, pilot at spawn, course started
+      Restore  // shipped map, pilot back where the studio was opened
+    } kind = Kind::Preview;
+    std::string space; // original space key supplying the player's world
+    Scene scene;
+    std::string title;
+    Vec3 spawn{}; // feet
+    float yaw = 0;
+    MapCourse course;
+  };
 
-	// Apply scene changes after rendering, never inside draw().
-	class MapStudio
-	{
-	public:
-		explicit MapStudio( const Path& data ); // cheap; geometry is loaded by open()
-		~MapStudio();
-		MapStudio( const MapStudio& ) = delete;
-		MapStudio& operator=( const MapStudio& ) = delete;
-		void open( const Frame& f ); // throws with user-readable text, leaving the studio closed
-		bool active() const;         // editing or test driving
-		bool testing() const;        // the pilot is in the edited map; normal game input applies
-		void stopTest();             // back to editing the same document
-		bool escape();               // Esc: true when consumed, false when the studio has closed
-		void close();                // drop the session; apply() then restores the shipped map and pilot
+  // Apply scene changes after rendering, never inside draw().
+  class MapStudio
+  {
+  public:
+    explicit MapStudio(const Path& data); // cheap; geometry is loaded by open()
+    ~MapStudio();
+    MapStudio(const MapStudio&) = delete;
+    MapStudio& operator=(const MapStudio&) = delete;
+    void open(const Frame& f); // throws with user-readable text, leaving the studio closed
+    bool active() const;       // editing or test driving
+    bool testing() const;      // the pilot is in the edited map; normal game input applies
+    void stopTest();           // back to editing the same document
+    bool escape();             // Esc: true when consumed, false when the studio has closed
+    void close();              // drop the session; apply() then restores the shipped map and pilot
 
-		void reset()
-		{
-			close();
-		}
+    void reset()
+    {
+      close();
+    }
 
-		void update( Frame& f );
-		bool draw( const Frame& f );     // false once closed
-		void apply( Game& game );        // never while drawing
-		const MapEdit* document() const; // null while closed
+    void update(Frame& f);
+    bool draw(const Frame& f);       // false once closed
+    void apply(Game& game);          // never while drawing
+    const MapEdit* document() const; // null while closed
 
-		// The two halves of apply().
-		std::optional<MapStage> takeStage();
-		void failed( const std::string& message );
+    // The two halves of apply().
+    std::optional<MapStage> takeStage();
+    void failed(const std::string& message);
 
-	private:
-		struct State;
-		std::unique_ptr<State> state;
-	};
+  private:
+    struct State;
+    std::unique_ptr<State> m_state;
+  };
 }

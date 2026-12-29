@@ -3,35 +3,35 @@
 
 namespace sky
 {
-	// Authored trials run in the pilot's current space on the original pickup
-	// entities. They never reach the original RaceInfo, its payouts or the save.
-	namespace track
-	{
-		// Published every frame as Frame::custom. parked: the pilot is held still
-		// outside a run, e.g. while the map is being edited or after a test is over.
-		enum Phase
-		{
-			idle,
-			parked,
-			riding,
-			countdown,
-			racing,
-			finished,
-			results
-		};
+  // Authored trials run in the pilot's current space on the original pickup
+  // entities. They never reach the original RaceInfo, its payouts or the save.
+  namespace track
+  {
+    // Published every frame as Frame::custom. parked: the pilot is held still
+    // outside a run, e.g. while the map is being edited or after a test is over.
+    enum Phase
+    {
+      idle,
+      parked,
+      riding,
+      countdown,
+      racing,
+      finished,
+      results
+    };
 
-		struct Status
-		{
-			Phase phase = idle;
-			// Outcome of the latest run, kept while parked.
-			bool complete = false;
-			float elapsed = 0;
-			int crystals = 0, boosts = 0;
-		};
+    struct Status
+    {
+      Phase phase = idle;
+      // Outcome of the latest run, kept while parked.
+      bool complete = false;
+      float elapsed = 0;
+      int crystals = 0, boosts = 0;
+    };
 
-		// Call between frames after swapping the scene. An empty string means success.
-		std::string apply( Game& game, const MapStage& stage );
-		std::string retry( Game& game ); // the same course again from its spawn
-		Status status( Game& game );
-	}
+    // Call between frames after swapping the scene. An empty string means success.
+    std::string apply(Game& game, const MapStage& stage);
+    std::string retry(Game& game); // the same course again from its spawn
+    Status status(Game& game);
+  }
 }

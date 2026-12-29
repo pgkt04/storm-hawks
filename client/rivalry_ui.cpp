@@ -1,189 +1,228 @@
 #include "rivalry.hpp"
+#include "plates.hpp"
 #include "route.hpp"
-#include <imgui.h>
 #include <algorithm>
+#include <format>
 
 namespace sky
 {
-	namespace
-	{
-		constexpr ImVec4 gold{ 1.f, .81f, .34f, 1.f }, aqua{ .34f, .91f, .83f, 1.f };
-		constexpr ImVec4 pale{ .77f, .84f, .92f, 1.f }, bronze{ .98f, .65f, .40f, 1.f };
-		constexpr ImVec4 active{ .09f, .37f, .42f, 1.f };
-		constexpr const char* names[]{ "Saharr  /  Tent City", "Cave  /  The Tunnels" };
-		constexpr const char* details[]{ "2 laps   /   Crystals & boosts", "1 lap   /   Mine tunnels" };
-		// Strict cutoffs from RaceInfo.calculateOfflineRank, not leaderboard places.
-		constexpr int limits[][ 3 ]{ { 60, 75, 90 }, { 45, 60, 75 } };
-		constexpr const char* medals[]{ "Gold", "Silver", "Bronze", "Finish" };
-		constexpr ImVec4 ink[]{ gold, pale, bronze, pale };
+  namespace
+  {
+    using ui::Color;
+    using ui::Plate;
+    using ui::Point;
 
-		void circuit( int id, ImVec2 origin, float size )
-		{
-			// Show the same steering line as the cockpit, with its start in gold.
-			const auto path = ridingLine( id == 1 );
-			Vec3 low = path.front(), high = low;
-			for ( const auto& v : path )
-			{
-				low.x = std::min( low.x, v.x );
-				low.z = std::min( low.z, v.z );
-				high.x = std::max( high.x, v.x );
-				high.z = std::max( high.z, v.z );
-			}
-			const float scale = size / std::max( high.x - low.x, high.z - low.z );
-			const auto project = [ & ]( Vec3 v )
-			{
-				return ImVec2( origin.x + ( v.x - ( low.x + high.x ) * .5f ) * scale,
-				               origin.y - ( v.z - ( low.z + high.z ) * .5f ) * scale );
-			};
-			auto* draw = ImGui::GetWindowDrawList();
-			auto last = project( path.front() );
-			for ( const auto& point : path.subspan( 1 ) )
-			{
-				const auto p = project( point );
-				draw->AddLine( last, p, ImGui::GetColorU32( aqua ), 2.f );
-				last = p;
-			}
-			draw->AddCircleFilled( project( path.front() ), 4.f, ImGui::GetColorU32( gold ) );
-		}
+    // The mission console and the race sheet hang side by side on an 820 x 500 stage.
+    constexpr float stageWidth = 820, stageHeight = 500;
+    constexpr float rowHeight = 25.4f; // Three to a printed band of the parchment.
+    constexpr int rowsPerPage = 11;
 
-		bool courseButton( int id, bool selected, float width )
-		{
-			const auto origin = ImGui::GetCursorScreenPos();
-			constexpr float height = 76;
-			ImGui::PushID( id );
-			if ( selected )
-				ImGui::PushStyleColor( ImGuiCol_Button, active );
-			const bool click = ImGui::Button( "##course", { width, height } );
-			if ( selected )
-				ImGui::PopStyleColor();
-			ImGui::PopID();
-			auto* draw = ImGui::GetWindowDrawList();
-			if ( selected )
-				draw->AddRect( origin, { origin.x + width, origin.y + height }, ImGui::GetColorU32( gold ), 5.f, 0,
-				               2.f );
-			draw->AddText( nullptr, ImGui::GetFontSize() * 1.22f, { origin.x + 14, origin.y + 12 },
-			               ImGui::GetColorU32( selected ? gold : aqua ), names[ id ] );
-			draw->AddText( { origin.x + 14, origin.y + 42 }, ImGui::GetColorU32( ImGuiCol_Text ), details[ id ] );
-			circuit( id, { origin.x + width - 45, origin.y + height * .5f }, height - 20 );
-			return click;
-		}
-	}
+    constexpr const char* places[]{"Tent City", "The Tunnels"};
+    constexpr const char* names[]{"Saharr  /  Tent City", "Cave  /  The Tunnels"};
+    constexpr const char* details[]{"2 laps   /   Crystals & boosts", "1 lap   /   Mine tunnels"};
 
-	bool Rivalry::draw( Game&, const Frame& f )
-	{
-		const auto display = ImGui::GetIO().DisplaySize;
-		const ImVec2 size{ std::min( 820.f, display.x - 24 ), std::min( 500.f, display.y - 24 ) };
-		ImGui::SetNextWindowPos( { display.x * .5f, display.y * .5f }, ImGuiCond_Always, { .5f, .5f } );
-		ImGui::SetNextWindowSize( size );
-		bool keep = true;
-		if ( ImGui::Begin( "Time trials    /    Local leaderboard    [L]", &keep,
-		                   ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse ) )
-		{
-			const auto& style = ImGui::GetStyle();
-			const float width = ImGui::GetContentRegionAvail().x;
-			const float half = ( width - style.ItemSpacing.x ) * .5f;
-			for ( int i = 0; i < 2; ++i )
-			{
-				if ( i )
-					ImGui::SameLine();
-				if ( courseButton( i, page == i, half ) )
-				{
-					page = i;
-					row = 0;
-				}
-			}
-			const auto& b = board( page );
-			const float pb = personalBest( page, f.name );
-			for ( int i = 0; i < 3; ++i )
-			{
-				if ( i )
-					ImGui::SameLine( 0, 22 );
-				const auto time = limits[ page ][ i ];
-				ImGui::TextColored( ink[ i ], "%s < %d:%02d", medals[ i ], time / 60, time % 60 );
-			}
-			ImGui::SameLine( 0, 28 );
-			ImGui::TextColored( aqua, "Personal best   %s", pb ? clockText( pb ).c_str() : "--:--.--" );
-			ImGui::SeparatorText( b.bests.empty() ? "Best finish per pilot"
-			                                      : "Best finish per pilot    /    Select a rival" );
-			const float footer = 40.f + ImGui::GetTextLineHeight() + style.ItemSpacing.y * 2;
-			const float height = std::max( 76.f, ImGui::GetContentRegionAvail().y - footer );
-			const bool recorded = !b.bests.empty();
-			ImGui::PushID( page );
-			if ( !recorded )
-			{
-				if ( ImGui::BeginChild( "empty", { 0, height }, ImGuiChildFlags_Borders ) )
-				{
-					ImGui::TextColored( gold, "No finishes on %s yet", names[ page ] );
-					ImGui::TextWrapped(
-					    "Finish a time trial to record a ghost. Race your best or another local pilot's time." );
-				}
-				ImGui::EndChild();
-			}
-			else if ( ImGui::BeginTable( "standings", 6,
-			                             ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY |
-			                                 ImGuiTableFlags_SizingStretchProp,
-			                             { 0, height } ) )
-			{
-				ImGui::TableSetupScrollFreeze( 0, 1 );
-				ImGui::TableSetupColumn( "#", ImGuiTableColumnFlags_WidthFixed, 28 );
-				ImGui::TableSetupColumn( "Pilot", ImGuiTableColumnFlags_WidthStretch );
-				ImGui::TableSetupColumn( "Time", ImGuiTableColumnFlags_WidthFixed, 102 );
-				ImGui::TableSetupColumn( "Medal", ImGuiTableColumnFlags_WidthFixed, 82 );
-				ImGui::TableSetupColumn( "Crystals", ImGuiTableColumnFlags_WidthFixed, 76 );
-				ImGui::TableSetupColumn( "Boosts", ImGuiTableColumnFlags_WidthFixed, 66 );
-				ImGui::TableHeadersRow();
-				for ( int i = 0; i < static_cast<int>( b.bests.size() ); ++i )
-				{
-					const auto& s = b.bests[ i ].score;
-					ImGui::TableNextColumn();
-					if ( ImGui::Selectable( std::to_string( i + 1 ).c_str(), row == i,
-					                        ImGuiSelectableFlags_SpanAllColumns ) )
-						row = i;
-					ImGui::TableNextColumn();
-					ImGui::TextColored( f.name == s.name ? aqua : pale, "%s", s.name );
-					ImGui::TableNextColumn();
-					ImGui::TextUnformatted( clockText( s.time ).c_str() );
-					int medal = 0;
-					while ( medal < 3 && s.time >= limits[ page ][ medal ] )
-						++medal;
-					ImGui::TableNextColumn();
-					ImGui::TextColored( ink[ medal ], "%s", medals[ medal ] );
-					ImGui::TableNextColumn();
-					ImGui::Text( "%d", s.crystals );
-					ImGui::TableNextColumn();
-					ImGui::Text( "%d", s.boosts );
-				}
-				ImGui::EndTable();
-			}
-			ImGui::PopID();
-			const bool ready = f.mode == "world" && f.trackId < 0 && f.gates.empty();
-			if ( !ready )
-				ImGui::TextColored( gold, "Return to town to start a time trial." );
-			else if ( !b.warning.empty() )
-				ImGui::TextColored( bronze, "%s", b.warning.c_str() );
-			else if ( recorded )
-			{
-				const auto& target = b.bests[ row ].score;
-				ImGui::TextColored( aqua, "Ghost: %s   /   %s     Negative split = ahead.", target.name,
-				                    clockText( target.time ).c_str() );
-			}
-			else
-				ImGui::TextDisabled( "Three gates per lap. Follow the arrows and return to the start to finish." );
-			const float button = ( width - 90 - style.ItemSpacing.x * 2 ) * .5f;
-			ImGui::BeginDisabled( !ready );
-			if ( ImGui::Button( "Start time trial", { button, 40 } ) && select( page ) )
-				keep = false;
-			ImGui::SameLine();
-			ImGui::BeginDisabled( !recorded );
-			if ( ImGui::Button( "Race ghost", { button, 40 } ) && select( page, row ) )
-				keep = false;
-			ImGui::EndDisabled();
-			ImGui::EndDisabled();
-			ImGui::SameLine();
-			if ( ImGui::Button( "Close", { 90, 40 } ) )
-				keep = false;
-		}
-		ImGui::End();
-		return keep;
-	}
+    // Strict cutoffs from RaceInfo.calculateOfflineRank, not leaderboard places.
+    constexpr int limits[][3]{{60, 75, 90}, {45, 60, 75}};
+    constexpr const char* medals[]{"Gold", "Silver", "Bronze", "Finish"};
+    constexpr Color metal[]{0xffffc93c, 0xffdfe6ea, 0xffc97a3e, 0xff7f929b};
+
+    int medal_for(int track, float time)
+    {
+      int medal = 0;
+      while (medal < 3 && time >= limits[track][medal])
+        ++medal;
+      return medal;
+    }
+
+    void disc(Point at, int medal, float scale)
+    {
+      ui::circle(at, 6 * scale, ui::umber);
+      ui::circle(at, 4.8f * scale, metal[medal]);
+    }
+
+    // The same steering line as the cockpit, with its start in gold.
+    void circuit(int track, Point middle, float size)
+    {
+      const auto path = ridingLine(track == 1);
+      const auto [west, east] = std::ranges::minmax(path, {}, &Vec3::x);
+      const auto [south, north] = std::ranges::minmax(path, {}, &Vec3::z);
+      const float x = (west.x + east.x) * .5f, z = (south.z + north.z) * .5f;
+      const float scale = size / std::max(east.x - west.x, north.z - south.z);
+      const auto project = [&](Vec3 v)
+      {
+        return Point{middle.x + (v.x - x) * scale, middle.y - (v.z - z) * scale};
+      };
+      for (size_t i = 1; i < path.size(); ++i)
+        ui::line(project(path[i - 1]), project(path[i]), ui::aqua, size * .022f);
+      ui::circle(project(path.front()), size * .042f, ui::gold);
+    }
+
+    // Returns the course of the tab in front.
+    int tabs(const Plate& sheet, int page)
+    {
+      ui::sprite("lb", sheet.at(0, 0, 502, 380), page);
+      for (int i = 0; i < 2; ++i)
+      {
+        const auto tab = sheet.at(8 + 92.f * i, 4, 80, 50);
+        if (i != page && ui::hover(tab))
+          ui::outline(tab, ui::gold, 2 * sheet.scale, 5 * sheet.scale);
+        if (ui::clicked(tab))
+          page = i;
+      }
+      const auto& keys = ui::input().key;
+      return keys[VK_LEFT] ? 0 : keys[VK_RIGHT] ? 1 : page;
+    }
+
+    void header(const Plate& sheet)
+    {
+      const auto title = [&](float x, float w, const char* label, ui::Align align = ui::left)
+      {
+        ui::squeeze(sheet.at(x, 62, w, 24), label, 0xff6b4a1c, 14 * sheet.scale, align, true);
+      };
+      title(18, 26, "#");
+      title(46, 142, "Pilot");
+      title(190, 78, "Time", ui::right);
+      title(282, 66, "Medal");
+      title(344, 48, "Crystals", ui::center);
+      title(396, 46, "Boosts", ui::center);
+    }
+
+    struct Standing
+    {
+      int place;
+      std::string_view pilot;
+      std::string time;
+      int medal, crystals, boosts;
+      bool own;
+    };
+
+    bool standing(const Plate& sheet, int line, const Standing& s, bool selected)
+    {
+      const float y = 61 + rowHeight * (line + 1), size = 16 * sheet.scale;
+      const auto band = sheet.at(13, y, 430, rowHeight);
+      if (selected)
+      {
+        ui::fill(band, 0xb052efdd, 4 * sheet.scale);
+        ui::outline(band, 0xff156a68, 1.5f * sheet.scale, 4 * sheet.scale);
+      }
+      else if (ui::hover(band))
+        ui::fill(band, 0x60fff3d6, 4 * sheet.scale);
+      const auto cell = [&](float x, float w, std::string_view label, ui::Align align = ui::left)
+      {
+        ui::squeeze(sheet.at(x, y, w, rowHeight), label, s.own ? 0xff0b4f5c : ui::umber, size, align, s.own);
+      };
+      cell(18, 26, std::to_string(s.place));
+      cell(46, 142, s.pilot);
+      cell(190, 78, s.time, ui::right);
+      disc(sheet.point(289, y + rowHeight * .5f), s.medal, sheet.scale);
+      cell(300, 48, medals[s.medal]);
+      cell(350, 36, std::to_string(s.crystals), ui::center);
+      cell(400, 36, std::to_string(s.boosts), ui::center);
+      return ui::clicked(band);
+    }
+
+    void unclaimed(const Plate& sheet, int track)
+    {
+      ui::squeeze(
+        sheet.at(24, 150, 400, 26), std::format("No finishes on {} yet", places[track]), ui::umber, 21 * sheet.scale, ui::left, true
+      );
+      ui::paragraph(
+        sheet.at(24, 184, 400, 80), "Finish a time trial to record a ghost. Race your best or another local pilot's time.", ui::umber,
+        17 * sheet.scale
+      );
+    }
+
+    // Moves the selection with the arrows on the sheet, the wheel or the keyboard.
+    int browse(const Plate& sheet, int row, int count)
+    {
+      const auto& in = ui::input();
+      const bool up = ui::icon("lists_up", sheet.at(450, 170, 41, 35), row > 0);
+      const bool down = ui::icon("lists_down", sheet.at(450, 228, 41, 35), row + 1 < count);
+      row -= up || in.wheel > 0 || in.key[VK_UP];
+      row += down || in.wheel < 0 || in.key[VK_DOWN];
+      return std::clamp(row, 0, std::max(0, count - 1));
+    }
+
+    void briefing(const Plate& sheet, int track, const std::string& best)
+    {
+      const float scale = sheet.scale;
+      ui::sprite("mainmenu", sheet.at(0, 0, 347, 483));
+      ui::text(sheet.at(50, 33, 180, 32), "TIME TRIALS", ui::cream, 23 * scale, ui::center, true);
+      ui::fill(sheet.at(20, 94, 304, 214), ui::well, 8 * scale);
+      ui::squeeze(sheet.at(30, 98, 186, 24), names[track], ui::gold, 18 * scale, ui::left, true);
+      ui::text(sheet.at(30, 122, 186, 18), details[track], ui::cream, 13 * scale);
+      circuit(track, sheet.point(94, 204), 104 * scale);
+      for (int i = 0; i < 3; ++i)
+      {
+        const float y = 148 + 23.f * i;
+        const int time = limits[track][i];
+        disc(sheet.point(186, y + 11), i, scale);
+        ui::text(sheet.at(200, y, 60, 22), medals[i], ui::cream, 15 * scale);
+        ui::text(sheet.at(250, y, 64, 22), std::format("< {}:{:02}", time / 60, time % 60), ui::cream, 15 * scale, ui::right);
+      }
+      ui::text(sheet.at(180, 220, 134, 16), "Personal best", ui::muted, 13 * scale);
+      ui::text(sheet.at(180, 236, 134, 24), best, ui::aqua, 20 * scale, ui::left, true);
+    }
+  }
+
+  bool Rivalry::draw(Game&, const Frame& f)
+  {
+    const auto& in = ui::input();
+    const float hud = std::max(1.f, std::min(in.width / 1280, in.height / 720));
+    const float scale = std::min({hud, (in.width - 24) / stageWidth, (in.height - 24) / stageHeight});
+    const Plate stage{{(in.width - stageWidth * scale) * .5f, (in.height - stageHeight * scale) * .5f}, scale};
+    const Plate console{stage.origin, scale * stageHeight / 571};
+    const Plate sheet{console.point(34, 157), console.scale};
+    const Plate brief{stage.point(492, 43), scale * .945f};
+
+    ui::sprite("leaderboard", console.at(0, 0, 560, 571));
+    if (const int tab = tabs(sheet, m_page); tab != m_page)
+    {
+      m_page = tab;
+      m_row = 0;
+    }
+    const auto& b = board(m_page);
+    const int count = static_cast<int>(b.bests.size());
+    m_row = browse(sheet, m_row, count);
+    if (count)
+      header(sheet);
+    else
+      unclaimed(sheet, m_page);
+    // Whole pages, so that a click never moves the list under the pointer.
+    const int first = m_row / rowsPerPage * rowsPerPage;
+    for (int i = first; i < std::min(count, first + rowsPerPage); ++i)
+    {
+      const auto& s = b.bests[i].score;
+      const Standing entry{i + 1, s.name, clock_text(s.time), medal_for(m_page, s.time), s.crystals, s.boosts, f.name == s.name};
+      if (standing(sheet, i - first, entry, m_row == i))
+        m_row = i;
+    }
+
+    const float best = personalBest(m_page, f.name);
+    briefing(brief, m_page, best ? clock_text(best) : "--:--.--");
+    const bool ready = f.mode == "world" && f.trackId < 0 && f.gates.empty();
+    const auto advice = [&](std::string_view words, Color color)
+    {
+      ui::paragraph(brief.at(30, 266, 284, 38), words, color, 14 * brief.scale);
+    };
+    if (!ready)
+      advice("Return to town to start a time trial.", ui::gold);
+    else if (!b.warning.empty())
+      advice(b.warning, ui::red);
+    else if (count)
+    {
+      const auto& target = b.bests[m_row].score;
+      ui::squeeze(
+        brief.at(30, 266, 284, 18), std::format("Ghost: {}   /   {}", target.name, clock_text(target.time)), ui::aqua, 15 * brief.scale
+      );
+      ui::text(brief.at(30, 285, 284, 18), "Negative split = ahead.", ui::muted, 13 * brief.scale);
+    }
+    else
+      advice("Three gates per lap. Follow the arrows and return to the start to finish.", ui::muted);
+
+    const bool solo = ui::plaque("thick_long", brief.at(30, 314, 287, 46), "Start time trial", 20 * brief.scale, ready);
+    const bool ghost = ui::plaque("thick_long", brief.at(29, 406, 287, 46), "Race ghost", 20 * brief.scale, ready && count);
+    const bool close = ui::icon("exit", brief.at(299, 45, 32, 32));
+    return !(close || (solo && select(m_page)) || (ghost && select(m_page, m_row)));
+  }
 }
