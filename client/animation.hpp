@@ -78,6 +78,7 @@ namespace sky
       std::vector<Part> parts;
       std::vector<std::vector<Transform>> poses; // joint -> actor space
       Box box;
+      JetSockets jets;
       bool fading = false;
     };
 

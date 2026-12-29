@@ -21,6 +21,7 @@
 #include <fstream>
 #include <limits>
 #include <memory>
+#include <optional>
 #include <stdexcept>
 #include <iterator>
 #include <unordered_map>
@@ -805,7 +806,8 @@ float4 markerPS(Marker m):SV_Target {
     std::vector<SortedItem> sorted;
     std::vector<uint32_t> pixels;
     DebugMenu debug;
-    std::function<void(const Frame&)> panels;
+    Overlay panels;
+    std::optional<JetSockets> pilot_jets;
 
     State(HWND hwnd, const Path& data, int w, int h);
     void create_pipeline();
@@ -1387,6 +1389,7 @@ float4 markerPS(Marker m):SV_Target {
     for (auto& [piece, pool] : skins)
       pool.used = 0;
     shownCount = 0;
+    pilot_jets.reset();
     for (const Actor& a : f.actors)
     {
       if (a.model.empty() || a.scale == 0 || (a.pilot && f.insidePilot()))
@@ -1399,6 +1402,15 @@ float4 markerPS(Marker m):SV_Target {
         const Transform parent = transform_of(a);
         // Rows come and go with pickups; the pilot and the rival keep their own crossfade.
         Shown& s = figure(f, a, a.pilot ? 0 : a.ghost ? 1 : 2 + static_cast<size_t>(&a - f.actors.data()));
+        if (a.pilot && !a.ghost && (a.model == "bike" || a.model == "plane"))
+        {
+          auto& jets = pilot_jets.emplace();
+          for (size_t i = 0; i < jets.thrust.size(); ++i)
+          {
+            jets.thrust[i] = plus(rotate(s.figure.jets.thrust[i], parent), parent.position);
+            jets.pipe[i] = plus(rotate(s.figure.jets.pipe[i], parent), parent.position);
+          }
+        }
         const Box box = place_box(s.figure.box, parent);
         if (!eye.sees(box) && !sun.sees(box))
           continue;
@@ -1498,7 +1510,7 @@ float4 markerPS(Marker m):SV_Target {
     if (panels)
     {
       ui::begin_paint(pixels.data(), width, height);
-      panels(f);
+      panels(f, pilot_jets ? &*pilot_jets : nullptr);
       ui::end_paint();
     }
     D3D11_MAPPED_SUBRESOURCE mapped{};
@@ -1693,7 +1705,7 @@ float4 markerPS(Marker m):SV_Target {
     m_state->models.insert_or_assign(key, m_state->upload(model));
   }
 
-  void Renderer::setOverlay(std::function<void(const Frame&)> overlay)
+  void Renderer::setOverlay(Overlay overlay)
   {
     m_state->panels = std::move(overlay);
   }

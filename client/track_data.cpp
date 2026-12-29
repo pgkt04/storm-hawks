@@ -1,4 +1,5 @@
 #include "session.hpp"
+#include "route.hpp"
 #include <algorithm>
 #include <cmath>
 #include <iterator>
@@ -45,13 +46,15 @@ namespace sky
       return static_cast<float>(cycles - std::floor(cycles));
     }
 
-    Course circuit(const char* name, const char* space, int laps, Vec3 spawn, std::vector<Vec3> gates)
+    Course circuit(const char* name, const char* space, int laps, Vec3 spawn, Vec3 first_turn, std::vector<Vec3> gates)
     {
       Course course;
       course.name = name;
       course.space = space;
       course.laps = laps;
       course.spawn = spawn;
+      // The gate centre can be beside the road. Face down the opening straight, like the HUD arrow.
+      course.yaw = std::atan2(first_turn.x - spawn.x, first_turn.z - spawn.z);
       course.radii.assign(gates.size(), gate_radius);
       course.gates = std::move(gates);
       return course;
@@ -60,13 +63,12 @@ namespace sky
 
   // RaceInfo._setup and spawncollectables. The first gate is the line: crossing
   // it opens lap one, and crossing it again after the others closes a lap.
-  // Racers are placed with a zero rotation and start mounted on the bike.
   Course stock_course(int index)
   {
     if (index == 0)
     {
       Course course = circuit(
-        "Tent City", "saharr_test_2", 2, {-185.164f, 10.043f, 443.093f},
+        "Tent City", "saharr_test_2", 2, {-185.164f, 10.043f, 443.093f}, saharrLine[1],
         {{-172.994f, 10.043f, 443.093f}, {-30.88f, 26.83f, 78.83f}, {-238.6f, 18.83f, 159.4f}}
       );
       // The script passes 90 radians as the first booster's heading.
@@ -80,7 +82,8 @@ namespace sky
     }
     if (index == 1)
       return circuit(
-        "The Tunnels", "cave_track", 1, {-416, 5, 300}, {{-428, 5, 300}, {447.441f, .797f, -75.214f}, {124.205f, 29.59f, 369.138f}}
+        "The Tunnels", "cave_track", 1, {-416, 5, 300}, caveLine[1],
+        {{-428, 5, 300}, {447.441f, .797f, -75.214f}, {124.205f, 29.59f, 369.138f}}
       );
     return {};
   }

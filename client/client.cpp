@@ -615,8 +615,14 @@ namespace sky
           expect(m_f.vehicle == "bike" && std::abs(pilot_roll()) > .01f, "bike did not bank into turn");
           capture("bike");
           route(m_game, VK_SHIFT);
-          step(0, 1);
+          step(.35f, 1);
           expect(m_f.speed > 40.f, "free ride boost did not reach the vehicle controller");
+          for (int i = 0; i < 8; ++i)
+          {
+            m_renderer.draw(m_f);
+            step(.35f, 1);
+          }
+          capture("boost-turn");
           route(m_game, 'Q');
           start = m_f.player;
           for (int i = 0; i < 114; ++i)
@@ -658,8 +664,14 @@ namespace sky
         tap(cave ? 'C' : 'R');
         input(234);
         expect(m_f.mode == "race" && m_f.gates.size() == 3 && m_f.totalLaps == (cave ? 1 : 2), "did not enter race");
-        capture(cave ? "cave-countdown" : "countdown");
         const auto line = ridingLine(cave);
+        const float start_heading = std::atan2(line[1].x - m_f.player.x, line[1].z - m_f.player.z);
+        const auto aligned = [&]
+        {
+          return std::cos(m_f.heading - start_heading) > .999f && std::cos(pilot().yaw - start_heading) > .999f;
+        };
+        expect(aligned(), "countdown bike faces away from the starting straight");
+        capture(cave ? "cave-countdown" : "countdown");
         size_t corner = 1;
         int last = -1, stalled = 0, crossings = 0;
         bool started = false, takeoff = false, got_crystal = false;
@@ -677,8 +689,11 @@ namespace sky
               ++crossings;
             }
             describe(m_log, m_f);
-            if (last == 1)
+            if (!started && last == 1)
+            {
+              expect(aligned(), "launch changed the bike's heading");
               started = true;
+            }
           }
           if (m_f.target < 0)
           {

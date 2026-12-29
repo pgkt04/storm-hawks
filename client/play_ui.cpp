@@ -53,7 +53,7 @@ namespace sky
   PlayUI::PlayUI(Game& session, Renderer& display, Controls& input)
       : m_game(session), m_renderer(display), m_keys(input), m_rivalry(true), m_artwork(m_game.data()), m_studio(m_game.data())
   {
-    m_renderer.setOverlay([this](const Frame& frame) { draw(frame); });
+    m_renderer.setOverlay([this](const Frame& frame, const JetSockets* jets) { draw(frame, jets); });
   }
 
   PlayUI::~PlayUI()
@@ -462,7 +462,7 @@ namespace sky
     return screenshot ? InputResult::screenshot : InputResult::playing;
   }
 
-  void PlayUI::draw(const Frame& f)
+  void PlayUI::draw(const Frame& f, const JetSockets* jets)
   {
     auto& debug = *DebugMenu::current();
     if (f.paused || f.help)
@@ -476,7 +476,7 @@ namespace sky
     if (!f.panel && !m_free_camera)
     {
       if (m_effects.active(f))
-        m_effects.draw(f);
+        m_effects.draw(f, jets);
       m_artwork.draw(f);
     }
     if (debug.visible() || m_studio.active() || m_free_camera)

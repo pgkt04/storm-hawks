@@ -328,12 +328,6 @@ namespace sky
     return pose.position + Vec3{x * cy + z * sy, lift, z * cy - x * sy};
   }
 
-  // The engines move down and forward as the wings unfold.
-  Vec3 Effects::nozzle(const Mount& mount, float x)
-  {
-    return place(mount.pose, {x, 1.4f - .31f * mount.fold, -1.43f + .085f * mount.fold});
-  }
-
   Vec3 Effects::heart(const Item& item)
   {
     if (item.boost)
@@ -360,13 +354,14 @@ namespace sky
     m_synced = m_shifting = false;
   }
 
-  Effects::Mount Effects::mounted(const Frame& f)
+  Effects::Mount Effects::mounted(const Frame& f, const JetSockets* jets)
   {
     Mount m{{f.player, f.heading}};
     const Actor* pilot = nullptr;
     for (const auto& a : f.actors)
       if (a.pilot && !a.ghost && (!pilot || a.model == f.vehicle))
         pilot = &a;
+    m.jets = jets;
     m.riding = f.vehicle == "bike" || f.vehicle == "plane";
     m.fold = f.vehicle == "plane" ? 1.f : 0.f;
     if (pilot)
@@ -475,8 +470,8 @@ namespace sky
     if (dt <= 0)
       return;
     raise_dust(f, mount, travel);
-    if (f.seconds < m_boost_until)
-      extend_trail(mount, f.seconds);
+    if (mount.jets && f.seconds < m_boost_until)
+      extend_trail(*mount.jets, f.seconds);
   }
 
   void Effects::observe_crystals(const Frame& f, const Travel& travel)
@@ -579,11 +574,11 @@ namespace sky
     m_dust_left = std::min(m_dust_left, step);
   }
 
-  void Effects::extend_trail(const Mount& mount, float now)
+  void Effects::extend_trail(const JetSockets& jets, float now)
   {
     if (m_trail_count && now - wake(0).born < trailLife / static_cast<float>(m_trail.size()))
       return;
-    m_trail[m_trail_next] = {nozzle(mount, -.58f), nozzle(mount, .59f), now};
+    m_trail[m_trail_next] = {jets.thrust, now};
     m_trail_next = (m_trail_next + 1) % m_trail.size();
     m_trail_count = std::min(m_trail_count + 1, m_trail.size());
   }
@@ -657,10 +652,10 @@ namespace sky
   void Effects::paint(Brush& brush, const Mount& mount) const
   {
     paint_dust(brush);
-    for (const float side : {-1.f, 1.f})
+    for (size_t side = 0; side < 2; ++side)
     {
       paint_trail(brush, mount, side);
-      if (mount.riding)
+      if (mount.jets)
         paint_jet(brush, mount, side);
     }
     for (size_t i = 0; i < m_pulse_count; ++i)
@@ -682,19 +677,21 @@ namespace sky
     }
   }
 
-  void Effects::paint_trail(Brush& brush, const Mount& mount, float side) const
+  void Effects::paint_trail(Brush& brush, const Mount& mount, size_t side) const
   {
-    const bool boosting = m_seconds < m_boost_until;
+    if (!m_trail_count)
+      return;
+    const bool boosting = mount.jets && m_seconds < m_boost_until;
     const auto left = [&](float born)
     {
       return 1 - (m_seconds - born) / trailLife;
     };
-    Vec3 newer = nozzle(mount, .585f * side);
+    Vec3 newer = boosting ? mount.jets->thrust[side] : wake(0).points[side];
     float born = m_seconds;
     for (size_t age = 0; age < m_trail_count; ++age)
     {
       const auto& t = wake(age);
-      const Vec3 at = side < 0 ? t.left : t.right;
+      const Vec3 at = t.points[side];
       // A gap in time separates two boosts; it is not a segment to fill.
       if (born - t.born < .2f && (age || boosting))
       {
@@ -708,19 +705,19 @@ namespace sky
     }
   }
 
-  void Effects::paint_jet(Brush& brush, const Mount& mount, float side) const
+  void Effects::paint_jet(Brush& brush, const Mount& mount, size_t side) const
   {
-    const Vec3 from = nozzle(mount, .585f * side);
+    const Vec3 from = mount.jets->thrust[side];
     const Vec3 tail = unit(place(mount.pose, {0, 0, -1}) - mount.pose.position, {0, 0, -1});
     // No depth test here: hide the plume once the body is in front of it.
     const float facing = ramp(-.05f, .3f, dot(unit(brush.view.eye - from, tail), tail));
     const float power = std::min(1.f, m_speed / topSpeed);
-    const float flicker = .88f + .12f * std::sin(m_seconds * 2 * pi * 7.5f + side);
+    const float flicker = .88f + .12f * std::sin(m_seconds * 2 * pi * 7.5f + (side ? 1.f : -1.f));
     const float plume = (.3f + 1.5f * power) * flicker * mount.pose.scale;
     brush.ribbon({from, .15f, jet, facing * (.3f + .4f * power)}, {from + tail * plume, .03f, energy, 0});
     brush.glow(from, .2f + .2f * power, jet, facing * flicker * (.22f + .38f * power));
     if (m_speed > 1)
-      brush.glow(place(mount.pose, {.245f * side, 1.49f, -1.3f}), .1f, jet, facing * flicker * (.15f + .25f * power));
+      brush.glow(mount.jets->pipe[side], .1f, jet, facing * flicker * (.15f + .25f * power));
   }
 
   void Effects::paint_pulse(Brush& brush, const Mount& mount, const Pulse& p) const
@@ -805,7 +802,7 @@ namespace sky
     }
   }
 
-  void Effects::draw(const Frame& f)
+  void Effects::draw(const Frame& f, const JetSockets* jets)
   {
     m_geometry.vertices.clear();
     m_geometry.indices.clear();
@@ -823,7 +820,7 @@ namespace sky
     const bool skipped = screen.frame != m_serial + 1;
     m_serial = screen.frame;
 
-    const Mount mount = mounted(f);
+    const Mount mount = mounted(f, jets);
     look(f);
     if (continuous(f))
     {
@@ -835,7 +832,7 @@ namespace sky
     else
       reset();
     remember(f, mount);
-    if (!m_particle_count && !m_pulse_count && !m_trail_count && !mount.riding)
+    if (!m_particle_count && !m_pulse_count && !m_trail_count && !mount.jets)
       return;
     Brush brush(m_geometry, f, screen.width, screen.height);
     paint(brush, mount);

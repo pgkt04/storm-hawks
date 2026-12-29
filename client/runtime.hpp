@@ -1,4 +1,5 @@
 #pragma once
+#include <array>
 #include <cstdint>
 #include <filesystem>
 #include <functional>
@@ -14,6 +15,11 @@ namespace sky
   struct Vec3
   {
     float x = 0, y = 0, z = 0;
+  };
+
+  struct JetSockets
+  {
+    std::array<Vec3, 2> thrust, pipe;
   };
 
   struct Vertex
@@ -103,7 +109,8 @@ namespace sky
     Renderer& operator=(const Renderer&) = delete;
     void setScene(const Scene& scene, const std::string& space = {});
     void setModel(const std::string& key, const Scene& model);
-    void setOverlay(std::function<void(const Frame&)> overlay);
+    using Overlay = std::function<void(const Frame&, const JetSockets*)>;
+    void setOverlay(Overlay overlay);
     void resize(int width, int height);
     void draw(const Frame& frame, const Path& capture = {});
 

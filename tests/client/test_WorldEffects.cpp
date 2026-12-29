@@ -44,6 +44,8 @@ namespace
   {
     Effects effects;
     Frame f;
+    // Actor-space exhausts, as the bike clip poses them.
+    JetSockets sockets{{{{-.58f, 1.4f, -1.43f}, {.59f, 1.4f, -1.43f}}}, {{{-.24f, 1.49f, -1.14f}, {.25f, 1.49f, -1.14f}}}};
 
     Stage()
     {
@@ -60,6 +62,12 @@ namespace
       f.vehicle = f.actors[0].model = name;
     }
 
+    Vec3 world(Vec3 p) const
+    {
+      const float c = std::cos(f.heading), s = std::sin(f.heading);
+      return {f.player.x + p.x * c + p.z * s, f.player.y + p.y, f.player.z + p.z * c - p.x * s};
+    }
+
     Ink draw()
     {
       f.actors[0].position = f.player;
@@ -67,7 +75,13 @@ namespace
       f.focus = {f.player.x, f.player.y + 1.55f, f.player.z};
       f.camera = {f.focus.x - 8.7f * std::sin(f.heading), f.focus.y + 2.75f, f.focus.z - 8.7f * std::cos(f.heading)};
       ui::begin_input(static_cast<int>(width), static_cast<int>(height));
-      effects.draw(f);
+      JetSockets jets;
+      for (size_t i = 0; i < 2; ++i)
+      {
+        jets.thrust[i] = world(sockets.thrust[i]);
+        jets.pipe[i] = world(sockets.pipe[i]);
+      }
+      effects.draw(f, f.vehicle == "avatar" ? nullptr : &jets);
       ui::end_input();
       return inspect();
     }
@@ -260,6 +274,33 @@ namespace
     require(after <= before, "jet trail outlived the boost");
   }
 
+  // The turn clips swing both exhausts to one side of the entity.
+  void leaning_trail()
+  {
+    Stage s;
+    s.vehicle("bike");
+    s.f.speed = 33;
+    s.draw();
+    s.ride(33);
+    s.sockets.thrust = {{{-1.388f, .609f, -1.426f}, {-.544f, 1.418f, -1.426f}}};
+    for (int i = 0; i < 6; ++i)
+    {
+      s.f.heading -= .02f;
+      s.ride(85 - static_cast<float>(i));
+    }
+    const View view(s.f, width, height);
+    for (const Vec3 socket : s.sockets.thrust)
+    {
+      float x, y, depth;
+      require(view.project(s.world(socket), x, y, depth), "exhaust is off screen");
+      const auto& drawn = s.effects.drawn().vertices;
+      const bool attached = std::any_of(
+        drawn.begin(), drawn.end(), [&](const ui::Vertex& v) { return red(v.color) == 226 && std::hypot(v.x - x, v.y - y) < 1; }
+      );
+      require(attached, "boost trail left its exhaust in a turn");
+    }
+  }
+
   void sand_and_jets()
   {
     Stage s;
@@ -390,6 +431,7 @@ int main()
     crystals();
     surface();
     boosts();
+    leaning_trail();
     sand_and_jets();
     transformation();
     race_events();

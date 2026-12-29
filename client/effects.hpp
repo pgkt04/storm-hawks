@@ -34,7 +34,7 @@ namespace sky
     };
 
     // Call at most once per frame, between ui::begin_paint and ui::end_paint.
-    void draw(const Frame& f);
+    void draw(const Frame& f, const JetSockets* jets);
     // Whether draw() has work.
     bool active(const Frame& f) const;
     void reset();
@@ -57,6 +57,7 @@ namespace sky
     {
       Pose pose;
       float fold = 0;
+      const JetSockets* jets = nullptr; // null while the skimmer is not drawn
       bool riding = false, shifting = false;
     };
 
@@ -103,7 +104,7 @@ namespace sky
 
     struct Wake
     {
-      Vec3 left, right;
+      std::array<Vec3, 2> points;
       float born;
     };
     struct Brush;
@@ -122,9 +123,8 @@ namespace sky
     uint32_t m_serial = 0, m_random = 0x9e3779b9u;
 
     static bool playing(const Frame& f);
-    static Mount mounted(const Frame& f);
+    static Mount mounted(const Frame& f, const JetSockets* jets);
     static Vec3 place(const Pose& pose, Vec3 local);
-    static Vec3 nozzle(const Mount& mount, float x);
     static Vec3 heart(const Item& item);
 
     void look(const Frame& f);
@@ -137,7 +137,7 @@ namespace sky
     void observe_shift(const Frame& f, const Mount& mount);
     void observe_gates(const Frame& f, const Mount& mount, const Travel& travel);
     void raise_dust(const Frame& f, const Mount& mount, const Travel& travel);
-    void extend_trail(const Mount& mount, float now);
+    void extend_trail(const JetSockets& jets, float now);
 
     void advance(float now, float dt);
     void advance_particles(float now, float dt);
@@ -153,8 +153,8 @@ namespace sky
 
     void paint(Brush& brush, const Mount& mount) const;
     void paint_dust(Brush& brush) const;
-    void paint_trail(Brush& brush, const Mount& mount, float side) const;
-    void paint_jet(Brush& brush, const Mount& mount, float side) const;
+    void paint_trail(Brush& brush, const Mount& mount, size_t side) const;
+    void paint_jet(Brush& brush, const Mount& mount, size_t side) const;
     void paint_pulse(Brush& brush, const Mount& mount, const Pulse& p) const;
     void paint_sparks(Brush& brush) const;
   };

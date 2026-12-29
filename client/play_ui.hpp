@@ -89,7 +89,7 @@ namespace sky
     }
 
   private:
-    void draw(const Frame& frame);
+    void draw(const Frame& frame, const JetSockets* jets);
     void dismiss();
     void select(Panel next);
     void result(std::string error);

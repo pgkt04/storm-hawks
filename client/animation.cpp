@@ -630,16 +630,20 @@ namespace sky
       {
         return out.poses[hull][craft.joint(name)];
       };
-      for (const char* name : jets)
+      const auto attach = [&](const char* name, std::array<Vec3, 2>& sockets)
       {
         const Rig& jet = state.rig(name);
         const auto& burning = loop_pose(jet, jet.clips.at("mediumspeed"));
-        for (const char* side : sides)
+        for (size_t i = 0; i < sockets.size(); ++i)
         {
-          const std::string joint = nozzle(name, side);
-          draw(jet, burning, mount(jet, burning, joint, anchor(joint)));
+          const std::string joint = nozzle(name, sides[i]);
+          const Transform socket = anchor(joint);
+          sockets[i] = socket.position;
+          draw(jet, burning, mount(jet, burning, joint, socket));
         }
-      }
+      };
+      attach("pipejet", out.jets.pipe);
+      attach("thrustjet", out.jets.thrust);
       return anchor("HP_base");
     }
 
