@@ -296,7 +296,10 @@ def source_inputs(repo, c):
     need(sha(raw) == c.request['sha256'], 'selected source bytes changed')
     text = raw.replace(b'\r\n', b'\n').replace(b'\r', b'\n')
     text_hash = sha(text if text.endswith(b'\n') else text + b'\n')
-    target = read_file(repo, c.origin, MAX_PYC)
+    # The signed-off manifests retain their historical names. Only translate
+    # the on-disk root, after validating the original three-way identity.
+    path = 'assets/res/' + c.origin[len(ORIGINAL):] if c.origin.startswith(ORIGINAL) else c.origin
+    target = read_file(repo, path, MAX_PYC)
     need(len(target) == c.target_size and sha(target) == c.target_sha, 'original bytes changed')
     need(len(target) >= 8 and target[:4] == MAGIC and int.from_bytes(target[4:8], 'little') == c.request['mtime'],
          'original header differs from selection')

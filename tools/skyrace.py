@@ -13,7 +13,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
-DEV = ROOT / 'Storm Hawks Sky Race/dev'
+DEV = ROOT / 'assets'
 TREE = '82be3a1d98e918ceb5a532cf98c201507d50f5ac'
 RESOURCE_INDEX = '0058202475625c2ebb5887fc2307f4833f99c1da8f9e55bac93ac1fa8e81ad82'
 INITIAL_PILOT = 'b1fee49fad46ac87952048bbd3172df7b28afa28261d6c4032a503a5eaf6179f'
