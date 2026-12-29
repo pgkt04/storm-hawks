@@ -1,0 +1,57 @@
+name: Windows
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  client:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            client
+            tests/client
+            runtime
+            assets/offline
+            assets/res
+            assets/big_res_packed/system
+
+      - name: Configure Win32
+        run: cmake -S client -B out/build-client -G "Visual Studio 17 2022" -A Win32 -DBUILD_TESTING=ON
+
+      - name: Build Release
+        run: cmake --build out/build-client --config Release --parallel 4
+
+      - name: Check the Windows package
+        shell: powershell
+        run: |
+          . .\client\package.ps1
+          $package = (Resolve-Path out\client).Path
+          Test-Package $package
+          Test-Staging (Join-Path $package 'app')
+          $extra = @(Get-Leftovers $package)
+          if ($extra) { throw "Unexpected files: $extra" }
+
+      - name: Run native tests
+        run: ctest --test-dir out/build-client -C Release --output-on-failure --no-tests=error --output-junit "${{ github.workspace }}/out/build-client/tests.xml"
+
+      - name: Save test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-test-results
+          path: out/build-client/tests.xml
+          retention-days: 7
