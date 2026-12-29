@@ -52,6 +52,16 @@ namespace
     return j;
   }
 
+  // One mirror, spelled as level flight and as the plane's turns store it.
+  Joint mirrored(bool level)
+  {
+    Joint j;
+    j.scale = level ? Vec3{-1, 1, 1} : Vec3{1, 1, -1};
+    if (!level)
+      j.turn = {0, 1, 0, 0};
+    return j;
+  }
+
   // Every rig is one root and its hardpoints. Hull and rider seat HP_base at different
   // heights, and the walk clip slides the root along X from 0 to 4 over two frames.
   std::string packet(uint32_t last_joint = 0)
@@ -81,7 +91,8 @@ namespace
     const char* joints[] = {"root", "HP_base", "HP_pipejet_L", "HP_pipejet_R", "HP_thrustjet_L", "HP_thrustjet_R"};
     const char* clips[] = {
       "idle001",        "onbike_idle001", "bike", "fly",           "blades",           "mediumspeed", "anim_wallop_m_idleaction001",
-      "cycle_flippers", "crystal_rotate", "idle", "crystalpickup", "groundboostposts", "vfx",         "walk001"
+      "cycle_flippers", "crystal_rotate", "idle", "crystalpickup", "groundboostposts", "vfx",         "walk001",
+      "rightplane"
     };
     p.word(static_cast<uint32_t>(std::size(rigs)));
     for (const std::string rig : rigs)
@@ -98,15 +109,22 @@ namespace
       for (const std::string clip : clips)
       {
         const bool walk = clip == "walk001";
+        const bool wings = rig == "skimmer" && (clip == "fly" || clip == "rightplane");
         p.text(clip);
         p.put(.5f);
         p.word(walk ? 2 : 1);
-        p.word(1);
+        p.word(wings ? 2 : 1);
         p.word(0);
         p.word(walk ? 2 : 1);
         p.put(at(0, 0, 0));
         if (walk)
           p.put(at(4, 0, 0));
+        if (wings)
+        {
+          p.word(5);
+          p.word(1);
+          p.put(mirrored(clip == "fly"));
+        }
       }
       p.word(3); // body, second hairstyle, trim of item 7
       for (uint32_t option : {0u, 2u, 16u})
@@ -235,6 +253,18 @@ namespace
       same(f.poses.at(0).at(1).position, {0, 2, 0}) && same(f.poses.at(f.parts.back().pose).at(1).position, {0, 2, 0}),
       "rider is not seated on the hull"
     );
+
+    // Banking blends between both spellings of the right engine's mirror. It must not flatten or turn.
+    pilot.model = "plane";
+    pilot.clip = "fly";
+    play.pose(pilot, 0, look, 20, f);
+    pilot.clip = "rightplane";
+    for (const float seconds : {20.1f, 20.2f, 20.35f, 20.5f, 20.7f})
+    {
+      play.pose(pilot, 0, look, seconds, f);
+      const Transform& engine = f.poses.at(0).at(5);
+      require(same(engine.x, {-1, 0, 0}) && same(engine.y, {0, 1, 0}) && same(engine.z, {0, 0, 1}), "right engine twisted while banking");
+    }
 
     const std::string whole = packet();
     rejects(whole.substr(0, whole.size() - 1), "accepted a truncated packet");

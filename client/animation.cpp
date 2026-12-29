@@ -142,6 +142,26 @@ namespace sky
       return out;
     }
 
+    // A mirror can sit on any one axis, given half a turn. Blending two such spellings squashes the
+    // joint flat and turns it over, as it did to the right engine, so every key mirrors along X.
+    void mirror_along_x(Joint& j)
+    {
+      const bool flip_y = j.scale.y < 0, flip_z = j.scale.z < 0;
+      if (!flip_y && !flip_z)
+        return;
+      const auto [x, y, z, w] = j.turn;
+      if (flip_y && flip_z)
+        j.turn = {w, z, -y, -x};
+      else if (flip_z)
+        j.turn = {-z, w, x, -y};
+      else
+        j.turn = {y, -x, w, -z};
+      if (flip_y != flip_z)
+        j.scale.x = -j.scale.x;
+      j.scale.y = std::abs(j.scale.y);
+      j.scale.z = std::abs(j.scale.z);
+    }
+
     Vec3 cross(Vec3 a, Vec3 b)
     {
       return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x};
@@ -238,8 +258,9 @@ namespace sky
       {
         rig.joints.emplace(in.text(), i);
         const int32_t parent = rig.parents.emplace_back(in.read<int32_t>());
-        const Joint& rest = rig.rest.emplace_back(in.read<Joint>());
+        Joint& rest = rig.rest.emplace_back(in.read<Joint>());
         require(parent >= -1 && parent < static_cast<int32_t>(i) && valid(rest), "Invalid joint");
+        mirror_along_x(rest);
       }
     }
 
@@ -260,6 +281,8 @@ namespace sky
         in.bytes(clip.keys.data() + t.first, t.count * sizeof(Joint));
       }
       require(std::all_of(clip.keys.begin(), clip.keys.end(), [](const Joint& j) { return valid(j); }), "Invalid clip key");
+      for (Joint& key : clip.keys)
+        mirror_along_x(key);
     }
 
     // Returns the farthest vertex from a joint it follows.
