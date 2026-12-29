@@ -452,16 +452,8 @@ class Hud {
         row(4, L"B", L"Mount bike", L"HOME", L"Recover position");
         row(5, L"Q", L"Transform bike  /  plane", L"ESC", L"Pause  /  back");
         row(6, L"E", L"Dismount", L"F1", L"Toggle controls");
-        row(7, L"SHIFT", L"Free ride boost", L"F3", L"Toggle statistics");
+        row(7, L"SHIFT", L"Free ride boost", L"F3", L"Debug menu");
         row(8, L"I / K", L"Pitch up  /  down", L"F12", L"Save screenshot");
-    }
-    void diagnostics() {
-        const auto data = std::format(L"{}  |  {}  |  XYZ  {:.1f}  {:.1f}  {:.1f} m  |  "
-                                      L"{:.1f} m/s  |  yaw {:.1f} deg  |  {} actors  |  {} gates",
-                                      wide(f.space), wide(f.vehicle), f.player.x, f.player.y, f.player.z,
-                                      f.speed, f.heading * (180 / pi), f.actors.size(), f.gates.size());
-        box(0, h - 24, w, 24, deep);
-        label(data, 15, h - 13, w - 30, 14, aqua, middle);
     }
 public:
     Hud(Art& resources, Graphics& graphics, const Frame& frame, float width, float height)
@@ -491,7 +483,6 @@ public:
         }
         if (f.help) help();
         else if (f.paused) pause();
-        if (f.debug) diagnostics();
     }
 };
 } // namespace

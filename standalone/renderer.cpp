@@ -1,4 +1,5 @@
 #include "runtime.hpp"
+#include "debug_menu.hpp"
 
 #include <windows.h>
 #include <d3d11.h>
@@ -489,7 +490,7 @@ struct Renderer::State {
     ComPtr<ID3D11VertexShader> sceneVS,shadowVS,screenVS,markerVS;
     ComPtr<ID3D11PixelShader> scenePS,shadowPS,skyPS,hudPS,markerPS,stretchPS;
     ComPtr<ID3D11InputLayout> layout;
-    ComPtr<ID3D11RasterizerState> raster,shadowRaster;
+    ComPtr<ID3D11RasterizerState> raster,shadowRaster,wireRaster;
     ComPtr<ID3D11DepthStencilState> zWrite,zRead,zOff;
     ComPtr<ID3D11BlendState> blend,premul,additive;
     ComPtr<ID3D11SamplerState> sampler,shadowSampler,stretchSampler;
@@ -502,6 +503,7 @@ struct Renderer::State {
     Pass visible,casters,translucent;
     std::vector<SortedItem> sorted;
     std::vector<uint32_t> pixels;
+    DebugMenu debug;
 
     State(HWND hwnd,const Path& data,int w,int h);
     void createPipeline();
@@ -548,6 +550,7 @@ Renderer::State::State(HWND hwnd,const Path& data,int w,int h)
     if(association!=DXGI_ERROR_NOT_CURRENTLY_AVAILABLE)check(association,"associate render window");
     check(dxgi->SetMaximumFrameLatency(1),"set render queue length");
     createPipeline();resize(w,h);
+    debug.init(window,device.Get(),context.Get());
 }
 
 void Renderer::State::createPipeline() {
@@ -574,6 +577,9 @@ void Renderer::State::createPipeline() {
     gateBuffer=makeBuffer(device.Get(),sizeof(DrawCB),D3D11_BIND_CONSTANT_BUFFER,D3D11_USAGE_DEFAULT);
     D3D11_RASTERIZER_DESC rd{};rd.FillMode=D3D11_FILL_SOLID;rd.CullMode=D3D11_CULL_NONE;rd.DepthClipEnable=TRUE;rd.MultisampleEnable=TRUE;
     check(device->CreateRasterizerState(&rd,raster.GetAddressOf()),"create double-sided raster state");
+    rd.FillMode=D3D11_FILL_WIREFRAME;
+    check(device->CreateRasterizerState(&rd,wireRaster.GetAddressOf()),"create wireframe raster state");
+    rd.FillMode=D3D11_FILL_SOLID;
     rd.DepthBias=2;rd.SlopeScaledDepthBias=1.25f;
     check(device->CreateRasterizerState(&rd,shadowRaster.GetAddressOf()),"create sunlight raster state");
     D3D11_DEPTH_STENCIL_DESC zd{};zd.DepthEnable=TRUE;zd.DepthWriteMask=D3D11_DEPTH_WRITE_MASK_ALL;zd.DepthFunc=D3D11_COMPARISON_LESS_EQUAL;
@@ -847,6 +853,11 @@ void Renderer::State::capture(const Path& dest) {
 void Renderer::State::draw(const Frame& f,const Path& dest) {
     if(width<=0 || height<=0){if(!dest.empty())throw std::runtime_error("cannot capture a minimized viewport");return;}
     const FrameCB cb=camera(f);gather(f,cb);
+    if (debug.visible()) {
+        debug.build(f,{width,height,sceneWidth,sceneHeight,software,colorMS?maxSamples:1u,shadowSize,
+                       world.size(),models.size(),visible.transforms.size()+translucent.transforms.size(),
+                       visible.batches.size()+translucent.batches.size(),casters.batches.size()});
+    }
     context->UpdateSubresource(frameBuffer.Get(),0,nullptr,&cb,0,0);
     context->VSSetConstantBuffers(0,1,frameBuffer.GetAddressOf());context->PSSetConstantBuffers(0,1,frameBuffer.GetAddressOf());
     const auto viewport=[&](float w,float h){D3D11_VIEWPORT vp{0,0,w,h,0,1};context->RSSetViewports(1,&vp);};
@@ -858,16 +869,20 @@ void Renderer::State::draw(const Frame& f,const Path& dest) {
     context->VSSetShader(shadowVS.Get(),nullptr,0);geometry(casters,true);
 
     context->OMSetRenderTargets(1,sceneTarget.GetAddressOf(),depth.Get());context->ClearDepthStencilView(depth.Get(),D3D11_CLEAR_DEPTH,1,0);
-    context->RSSetState(raster.Get());viewport(static_cast<float>(sceneWidth),static_cast<float>(sceneHeight));
+    auto* sceneRaster=debug.wireframe()?wireRaster.Get():raster.Get();
+    context->RSSetState(sceneRaster);viewport(static_cast<float>(sceneWidth),static_cast<float>(sceneHeight));
     context->VSSetShader(sceneVS.Get(),nullptr,0);context->PSSetShader(scenePS.Get(),nullptr,0);
     context->PSSetShaderResources(1,1,shadowView.GetAddressOf());geometry(visible);
 
     // Fill only uncovered samples. Sky and geometry share camera basis, so no sky seams on roll/pitch.
+    if (debug.wireframe()) context->RSSetState(raster.Get());
     context->OMSetDepthStencilState(zRead.Get(),0);context->IASetInputLayout(nullptr);
     context->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);context->VSSetShader(screenVS.Get(),nullptr,0);
     context->PSSetShader(skyPS.Get(),nullptr,0);context->Draw(3,0);
+    if (debug.wireframe()) context->RSSetState(sceneRaster);
     context->VSSetShader(sceneVS.Get(),nullptr,0);context->PSSetShader(scenePS.Get(),nullptr,0);geometry(translucent,false,true);
-    markers(f,Frustum(cb.vp));
+    if (debug.wireframe()) context->RSSetState(raster.Get());
+    if (!debug.hideHud()) markers(f,Frustum(cb.vp));
     context->OMSetRenderTargets(0,nullptr,nullptr);
     if(colorMS)context->ResolveSubresource(back.Get(),0,colorMS.Get(),0,DXGI_FORMAT_B8G8R8A8_UNORM);
     if(colorSmall) {
@@ -877,7 +892,11 @@ void Renderer::State::draw(const Frame& f,const Path& dest) {
         context->VSSetShader(screenVS.Get(),nullptr,0);context->PSSetShader(stretchPS.Get(),nullptr,0);
         context->PSSetSamplers(2,1,stretchSampler.GetAddressOf());context->PSSetShaderResources(0,1,smallView.GetAddressOf());context->Draw(3,0);
     }
-    overlay(f);
+    if (!debug.hideHud()) overlay(f);
+    if (debug.visible()) {
+        context->OMSetRenderTargets(1,hudTarget.GetAddressOf(),nullptr);
+        debug.render();
+    }
     if(!dest.empty()){context->OMSetRenderTargets(0,nullptr,nullptr);capture(dest);}
     check(swap->Present(1,0),"present scene");
 }

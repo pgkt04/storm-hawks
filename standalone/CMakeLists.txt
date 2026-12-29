@@ -16,9 +16,23 @@ add_executable(SkyGuard guard.cpp)
 target_link_libraries(SkyGuard PRIVATE advapi32)
 set_target_properties(SkyGuard PROPERTIES RUNTIME_OUTPUT_DIRECTORY_RELEASE "${output}/app")
 
-add_library(SkyView STATIC renderer.cpp hud.cpp)
+# Dear ImGui v1.92.5, ocornut/imgui@6d910d5487d11ca567b61c7824b0c78c569d62f0.
+# Keep the isolated client self-contained, including the two platform backends.
+set(imgui third_party/imgui)
+add_library(DearImGui STATIC
+    ${imgui}/imgui.cpp ${imgui}/imgui_draw.cpp ${imgui}/imgui_tables.cpp ${imgui}/imgui_widgets.cpp
+    ${imgui}/backends/imgui_impl_win32.cpp ${imgui}/backends/imgui_impl_dx11.cpp)
+target_include_directories(DearImGui SYSTEM PUBLIC ${imgui})
+target_compile_definitions(DearImGui PUBLIC IMGUI_DISABLE_DEMO_WINDOWS IMGUI_DISABLE_DEBUG_TOOLS
+    IMGUI_DISABLE_FILE_FUNCTIONS IMGUI_DISABLE_WIN32_FUNCTIONS IMGUI_IMPL_WIN32_DISABLE_GAMEPAD)
+target_link_libraries(DearImGui PRIVATE dwmapi d3dcompiler)
+
+add_library(SkyView STATIC renderer.cpp hud.cpp debug_menu.cpp)
+target_link_libraries(SkyView PRIVATE DearImGui gdi32)
 add_library(SkyWorld STATIC scene.cpp collision.cpp)
 add_executable(SkyClient WIN32 client.cpp game.cpp audio.cpp)
+add_custom_command(TARGET SkyClient POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different
+    "${CMAKE_CURRENT_SOURCE_DIR}/${imgui}/LICENSE.txt" "$<TARGET_FILE_DIR:SkyClient>/imgui-LICENSE.txt")
 target_include_directories(SkyClient PRIVATE "${CMAKE_BINARY_DIR}/generated")
 target_link_libraries(SkyClient PRIVATE SkyView SkyWorld advapi32 winmm)
 target_link_options(SkyClient PRIVATE /LARGEADDRESSAWARE)

@@ -27,7 +27,7 @@ struct Frame {
     Vec3 camera, focus, player, next;
     std::string mode, space, vehicle, name, message, result, notice;
     int gold = 0, laps = 0, totalLaps = 0, crystals = 0, boosts = 0, target = -1;
-    bool paused = false, help = false, debug = false;
+    bool paused = false, help = false;
     std::vector<Actor> actors;
     std::vector<Vec3> gates;
 };

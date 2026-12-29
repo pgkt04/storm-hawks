@@ -2,6 +2,7 @@
 #include "game.hpp"
 #include "route.hpp"
 #include "audio.hpp"
+#include "debug_menu.hpp"
 #include <algorithm>
 #include <array>
 #include <chrono>
@@ -14,7 +15,7 @@ namespace sky {
 namespace {
 struct Controls {
     std::array<bool,256> down{}, pressed{};
-    bool resized = false, pause = false, help = false, debug = false;
+    bool resized = false, pause = false, help = false;
     bool clicked = false;
     int clickX = 0, clickY = 0;
     void input(unsigned k, bool isDown) {
@@ -26,6 +27,8 @@ struct Controls {
 };
 Controls controls;
 LRESULT CALLBACK windowProc(HWND window, UINT msg, WPARAM key, LPARAM arg) {
+    auto* debug=DebugMenu::current();
+    if (debug && debug->message(window,msg,key,arg)) return 1;
     switch(msg) {
     case WM_DESTROY: PostQuitMessage(0); return 0;
     case WM_KEYDOWN: case WM_KEYUP: controls.input(static_cast<unsigned>(key),msg==WM_KEYDOWN); return 0;
@@ -98,7 +101,9 @@ void route(Game& game, unsigned key) {
 enum class InputResult { playing, screenshot, quit };
 
 InputResult advance(HWND hwnd, Game& game, Frame& frame, float remaining) {
-    if (std::exchange(controls.clicked,false)) {
+    auto& debug=*DebugMenu::current();
+    if (controls.take(VK_F3)) debug.toggle();
+    if (std::exchange(controls.clicked,false) && !debug.visible()) {
         RECT r{};
         GetClientRect(hwnd,&r);
         const float scale=std::min(r.right/1280.f,r.bottom/720.f);
@@ -118,15 +123,19 @@ InputResult advance(HWND hwnd, Game& game, Frame& frame, float remaining) {
         }
     }
     if (controls.take(VK_ESCAPE)) {
-        if (controls.help) controls.help=false;
+        if (debug.visible()) debug.toggle();
+        else if (controls.help) controls.help=false;
         else if (controls.pause) controls.pause=false;
         else if (frame.mode=="menu") return InputResult::quit;
         else controls.pause=true;
     }
     if (controls.take(VK_F1)) controls.help=!controls.help;
-    if (controls.take(VK_F3)) controls.debug=!controls.debug;
     const bool screenshot=controls.take(VK_F12);
-    if (!controls.pause && !controls.help) {
+    if (debug.typing()) {
+        controls.down={};
+        controls.pressed={};
+    }
+    if (!controls.pause && !controls.help && !debug.frozen()) {
         for (unsigned k=0;k<controls.pressed.size();++k) if (controls.pressed[k]) route(game,k);
         const auto& d=controls.down;
         const float turn=static_cast<float>((d['D'] || d[VK_RIGHT])-(d['A'] || d[VK_LEFT]));
@@ -143,7 +152,6 @@ InputResult advance(HWND hwnd, Game& game, Frame& frame, float remaining) {
     controls.pressed={};
     frame.paused=controls.pause;
     frame.help=controls.help;
-    frame.debug=controls.debug;
     return screenshot ? InputResult::screenshot : InputResult::playing;
 }
 
@@ -216,6 +224,62 @@ class Driver {
         click(1180,640);
         expect(advance(hwnd,game,f,.01f)==InputResult::quit,"menu quit button ignored");
     }
+    void debugFrame() {
+        input();
+        renderer.draw(f);
+    }
+    void debugClick(int x,int y) {
+        // Client pixels relative to the debug panel's initial top-right dock.
+        RECT area{};
+        GetClientRect(hwnd,&area);
+        const LPARAM pt=MAKELPARAM(area.right-412+x,16+y);
+        // A hidden HWND has no physical hover. Drain any pending WM_MOUSELEAVE
+        // before the gesture rather than between the synthetic move and press.
+        expect(events(),"closed before debug gesture");
+        for (UINT msg:{WM_MOUSEMOVE,WM_LBUTTONDOWN,WM_LBUTTONUP}) {
+            SendMessageW(hwnd,msg,msg==WM_LBUTTONDOWN ? MK_LBUTTON : 0,pt);
+            expect(advance(hwnd,game,f,1.f/60.f)==InputResult::playing,"debug gesture leaked into gameplay");
+            renderer.draw(f);
+        }
+    }
+    void diagnostics() {
+        auto& panel=*DebugMenu::current();
+        tap(VK_F3); debugFrame();
+        expect(panel.visible(),"F3 did not open debug menu");
+        click(1180,76); // would start Cave if it reached the game HUD
+        debugFrame();
+        expect(f.mode=="world","debug click leaked to time trials");
+        tap(VK_F12); input();
+        debugClick(36,150);
+        expect(panel.frozen(),"simulation freeze did not engage");
+        const float stopped=f.seconds;
+        key('W',true); input(5); key('W',false);
+        debugClick(136,150);
+        debugClick(242,150);
+        debugClick(335,193);
+        expect(f.seconds==stopped && panel.hideHud() && panel.wireframe(),"render toggles changed simulation time");
+        capture("debug-render");
+        tap(VK_F3); input();
+        expect(!panel.visible() && !panel.hideHud() && !panel.wireframe() && f.seconds>stopped,
+               "debug settings persisted after closing");
+        tap(VK_F3); debugFrame();
+        debugClick(245,193);
+        debugClick(115,236);
+        expect(panel.typing(),"actor filter not focused");
+        for (char letter:std::string_view("vendor")) {
+            const unsigned code=letter-'a'+'A';
+            key(code,true);
+            SendMessageW(hwnd,WM_CHAR,letter,0);
+            debugFrame();
+            key(code,false);
+            debugFrame();
+        }
+        debugFrame();
+        expect(f.mode=="world" && f.vehicle=="avatar" && f.speed==0,"actor search triggered gameplay");
+        capture("debug-actors");
+        tap(VK_ESCAPE); input();
+        expect(!panel.visible() && !f.paused,"Escape did not dismiss only the debug menu");
+    }
     void travel() {
         const auto origin=f.player;
         const float heading=f.heading;
@@ -227,12 +291,11 @@ class Driver {
         expect(f.seconds==clock && f.paused,"pause leaked simulation time");
         tap(VK_ESCAPE); input(5);
         expect(f.mode=="world" && !f.paused && f.speed==0,"focus lost a key release");
-        tap(VK_F3); tap(VK_F12); input();
-        expect(f.debug,"diagnostics not enabled");
-        tap(VK_F3); key(VK_DOWN,true); input(12); key(VK_DOWN,false);
+        diagnostics();
+        key(VK_DOWN,true); input(12); key(VK_DOWN,false);
         const float back=dist(origin,f.player);
         key('S',true); input(10); key('S',false);
-        expect(!f.debug && back<3 && dist(origin,f.player)<back,"backwards control failed");
+        expect(back<3 && dist(origin,f.player)<back,"backwards control failed");
         key(VK_LEFT,true); input(8); key(VK_LEFT,false);
         expect(f.heading<heading-.1f,"left arrow ignored");
         key(VK_RIGHT,true); input(8); key(VK_RIGHT,false);
@@ -277,6 +340,10 @@ class Driver {
                 input(233);
                 expect(f.message=="Ready" || f.message=="Set","countdown missing");
                 capture("countdown");
+                tap(VK_F3); debugFrame();
+                debugClick(158,193);
+                capture("debug-race");
+                tap(VK_F3); input();
             } else if (attempt==2) {
                 for (int i=0;i<480 && f.target!=1;++i) input();
                 expect(f.target==1 && f.vehicle=="bike","bike not unlocked at starting gate");

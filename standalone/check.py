@@ -27,7 +27,8 @@ CAPTURES = {
     'race': ('race', 'result'),
     'cave': ('cave-countdown', 'cave-race', 'tunnel', 'cave-result', 'returned'),
     'reload': (),
-    'abandon': ('menu', 'world', 'screenshot', 'loading-quit', 'countdown', 'abandoned', 'flight-quit'),
+    'abandon': ('menu', 'world', 'screenshot', 'debug-render', 'debug-actors', 'debug-race',
+                'loading-quit', 'countdown', 'abandoned', 'flight-quit'),
 }
 
 
