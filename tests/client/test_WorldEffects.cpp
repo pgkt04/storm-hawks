@@ -8,265 +8,375 @@
 #include <cstdio>
 #include <stdexcept>
 
-namespace {
-using namespace sky;
-constexpr float width = 1280, height = 720, tick = 1.f / 60;
-void require(bool ok, const char* why) { if (!ok) throw std::runtime_error(why); }
+namespace
+{
+	using namespace sky;
+	constexpr float width = 1280, height = 720, tick = 1.f / 60;
 
-struct Ink { int visible = 0, blue = 0, sand = 0, gold = 0, total = 0; int masked = 0; };
-struct Stage {
-    Effects effects;
-    Frame f;
-    Stage() {
-        ImGui::CreateContext();
-        auto& io = ImGui::GetIO();
-        io.IniFilename = io.LogFilename = nullptr;
-        io.DisplaySize = {width, height};
-        io.BackendFlags |= ImGuiBackendFlags_RendererHasTextures | ImGuiBackendFlags_RendererHasVtxOffset;
-        f.mode = "world"; f.space = "saharr_test_2"; f.vehicle = "avatar"; f.seconds = 10;
-        f.actors.push_back({"avatar", {}});
-        f.actors[0].pilot = true;
-    }
-    ~Stage() {
-        for (auto* texture : ImGui::GetPlatformIO().Textures) {
-            texture->SetTexID(ImTextureID_Invalid);
-            texture->SetStatus(ImTextureStatus_Destroyed);
-        }
-        ImGui::DestroyContext();
-    }
-    Stage(const Stage&) = delete;
-    Stage& operator=(const Stage&) = delete;
-    void vehicle(const char* name) { f.vehicle = f.actors[0].model = name; }
-    Ink draw() {
-        f.actors[0].position = f.player;
-        f.actors[0].yaw = f.heading;
-        f.focus = {f.player.x, f.player.y + 1.55f, f.player.z};
-        f.camera = {f.focus.x - 8.7f * std::sin(f.heading), f.focus.y + 2.75f, f.focus.z - 8.7f * std::cos(f.heading)};
-        ImGui::GetIO().DeltaTime = tick;
-        ImGui::NewFrame();
-        effects.draw(f);
-        Ink ink;
-        const auto* list = ImGui::GetBackgroundDrawList();
-        ink.total = list->VtxBuffer.Size;
-        for (const auto& v : list->VtxBuffer) {
-            require(std::isfinite(v.pos.x) && std::isfinite(v.pos.y), "non-finite effect vertex");
-            if (!(v.col >> IM_COL32_A_SHIFT & 255)) continue;
-            const int r = v.col >> IM_COL32_R_SHIFT & 255, b = v.col >> IM_COL32_B_SHIFT & 255;
-            ++ink.visible;
-            ink.blue += b > r;
-            ink.sand += r == 222;
-            ink.gold += r == 255;
-        }
-        // Rasterization interpolates alpha, so inspect edges and not only vertices.
-        for (int i = 0; i < list->IdxBuffer.Size; ++i) {
-            const auto& a = list->VtxBuffer[list->IdxBuffer[i]];
-            const auto& b = list->VtxBuffer[list->IdxBuffer[i % 3 == 2 ? i - 2 : i + 1]];
-            for (int n = 0; n <= 8; ++n) {
-                const float t = static_cast<float>(n) / 8;
-                const float y = a.pos.y + (b.pos.y - a.pos.y) * t, x = a.pos.x + (b.pos.x - a.pos.x) * t;
-                const float alpha = static_cast<float>(a.col >> 24) * (1 - t) + static_cast<float>(b.col >> 24) * t;
-                if (alpha > 24 && x >= 0 && x < width && (y < 100 || y > height - 106)) ink.masked = std::max(ink.masked, static_cast<int>(alpha));
-            }
-        }
-        ImGui::EndFrame();
-        return ink;
-    }
-    Ink step(float dt = tick) { f.seconds += dt; return draw(); }
-    Ink ride(float speed, float rise = 0) {
-        f.speed = speed;
-        f.player.z += speed * tick;
-        f.player.y += rise;
-        return step();
-    }
-    Actor& item(const char* model, Vec3 at) { f.actors.push_back({model, at}); return f.actors.back(); }
-};
+	void require( bool ok, const char* why )
+	{
+		if ( !ok )
+			throw std::runtime_error( why );
+	}
 
-void projection() {
-    using namespace DirectX;
-    Frame f;
-    f.camera = {4, 9, -3}; f.focus = {-7, 5, 11}; f.heading = -.7f;
-    for (const auto [w, h] : {std::pair{1280.f, 720.f}, {720.f, 900.f}}) {
-        f.vehicle = w > h ? "avatar" : "plane";
-        const View view(f, w, h);
-        const auto forward = XMVector3Normalize(XMVectorSet(-11, -4, 14, 0));
-        const auto eye = XMVectorSet(4, 9, -3, 1);
-        const float lens = f.vehicle=="plane" ? std::tan(.4f) : .55f;
-        const float aspect = w / h, tangent = std::min(1.f, lens * std::max(1.f, 1.2f / aspect));
-        const auto matrix = XMMatrixLookToLH(eye, forward, XMVectorSet(0, 1, 0, 0)) *
-                            XMMatrixPerspectiveFovLH(2 * std::atan(tangent), aspect, .12f, 4800.f);
-        const Vec3 point{-2, 8, 17};
-        XMFLOAT4 clip;
-        XMStoreFloat4(&clip, XMVector4Transform(XMVectorSet(point.x, point.y, point.z, 1), matrix));
-        float x, y, depth;
-        require(view.project(point, x, y, depth), "visible point rejected");
-        require(std::abs(x - w * .5f * (1 + clip.x / clip.w)) < .05f &&
-                std::abs(y - h * .5f * (1 - clip.y / clip.w)) < .05f, "overlay disagrees with the D3D camera");
-        const Vec3 ray = view.ray(x, y);
-        const float range = std::hypot(point.x - 4, point.y - 9, point.z + 3);
-        require(std::hypot(4 + ray.x * range - point.x, 9 + ray.y * range - point.y, -3 + ray.z * range - point.z) < .01f,
-                "picking ray misses the projected point");
-        require(!view.project({15, 13, -17}, x, y, depth), "point behind the camera was projected");
-    }
+	struct Ink
+	{
+		int visible = 0, blue = 0, sand = 0, gold = 0, total = 0;
+		int masked = 0;
+	};
+
+	struct Stage
+	{
+		Effects effects;
+		Frame f;
+
+		Stage()
+		{
+			ImGui::CreateContext();
+			auto& io = ImGui::GetIO();
+			io.IniFilename = io.LogFilename = nullptr;
+			io.DisplaySize = { width, height };
+			io.BackendFlags |= ImGuiBackendFlags_RendererHasTextures | ImGuiBackendFlags_RendererHasVtxOffset;
+			f.mode = "world";
+			f.space = "saharr_test_2";
+			f.vehicle = "avatar";
+			f.seconds = 10;
+			f.actors.push_back( { "avatar", {} } );
+			f.actors[ 0 ].pilot = true;
+		}
+
+		~Stage()
+		{
+			for ( auto* texture : ImGui::GetPlatformIO().Textures )
+			{
+				texture->SetTexID( ImTextureID_Invalid );
+				texture->SetStatus( ImTextureStatus_Destroyed );
+			}
+			ImGui::DestroyContext();
+		}
+
+		Stage( const Stage& ) = delete;
+		Stage& operator=( const Stage& ) = delete;
+
+		void vehicle( const char* name )
+		{
+			f.vehicle = f.actors[ 0 ].model = name;
+		}
+
+		Ink draw()
+		{
+			f.actors[ 0 ].position = f.player;
+			f.actors[ 0 ].yaw = f.heading;
+			f.focus = { f.player.x, f.player.y + 1.55f, f.player.z };
+			f.camera = { f.focus.x - 8.7f * std::sin( f.heading ), f.focus.y + 2.75f,
+			             f.focus.z - 8.7f * std::cos( f.heading ) };
+			ImGui::GetIO().DeltaTime = tick;
+			ImGui::NewFrame();
+			effects.draw( f );
+			Ink ink;
+			const auto* list = ImGui::GetBackgroundDrawList();
+			ink.total = list->VtxBuffer.Size;
+			for ( const auto& v : list->VtxBuffer )
+			{
+				require( std::isfinite( v.pos.x ) && std::isfinite( v.pos.y ), "non-finite effect vertex" );
+				if ( !( v.col >> IM_COL32_A_SHIFT & 255 ) )
+					continue;
+				const int r = v.col >> IM_COL32_R_SHIFT & 255, b = v.col >> IM_COL32_B_SHIFT & 255;
+				++ink.visible;
+				ink.blue += b > r;
+				ink.sand += r == 222;
+				ink.gold += r == 255;
+			}
+			// Rasterization interpolates alpha, so inspect edges and not only vertices.
+			for ( int i = 0; i < list->IdxBuffer.Size; ++i )
+			{
+				const auto& a = list->VtxBuffer[ list->IdxBuffer[ i ] ];
+				const auto& b = list->VtxBuffer[ list->IdxBuffer[ i % 3 == 2 ? i - 2 : i + 1 ] ];
+				for ( int n = 0; n <= 8; ++n )
+				{
+					const float t = static_cast<float>( n ) / 8;
+					const float y = a.pos.y + ( b.pos.y - a.pos.y ) * t, x = a.pos.x + ( b.pos.x - a.pos.x ) * t;
+					const float alpha =
+					    static_cast<float>( a.col >> 24 ) * ( 1 - t ) + static_cast<float>( b.col >> 24 ) * t;
+					if ( alpha > 24 && x >= 0 && x < width && ( y < 100 || y > height - 106 ) )
+						ink.masked = std::max( ink.masked, static_cast<int>( alpha ) );
+				}
+			}
+			ImGui::EndFrame();
+			return ink;
+		}
+
+		Ink step( float dt = tick )
+		{
+			f.seconds += dt;
+			return draw();
+		}
+
+		Ink ride( float speed, float rise = 0 )
+		{
+			f.speed = speed;
+			f.player.z += speed * tick;
+			f.player.y += rise;
+			return step();
+		}
+
+		Actor& item( const char* model, Vec3 at )
+		{
+			f.actors.push_back( { model, at } );
+			return f.actors.back();
+		}
+	};
+
+	void projection()
+	{
+		using namespace DirectX;
+		Frame f;
+		f.camera = { 4, 9, -3 };
+		f.focus = { -7, 5, 11 };
+		f.heading = -.7f;
+		for ( const auto [ w, h ] : { std::pair{ 1280.f, 720.f }, { 720.f, 900.f } } )
+		{
+			f.vehicle = w > h ? "avatar" : "plane";
+			const View view( f, w, h );
+			const auto forward = XMVector3Normalize( XMVectorSet( -11, -4, 14, 0 ) );
+			const auto eye = XMVectorSet( 4, 9, -3, 1 );
+			const float lens = f.vehicle == "plane" ? std::tan( .4f ) : .55f;
+			const float aspect = w / h, tangent = std::min( 1.f, lens * std::max( 1.f, 1.2f / aspect ) );
+			const auto matrix = XMMatrixLookToLH( eye, forward, XMVectorSet( 0, 1, 0, 0 ) ) *
+			                    XMMatrixPerspectiveFovLH( 2 * std::atan( tangent ), aspect, .12f, 4800.f );
+			const Vec3 point{ -2, 8, 17 };
+			XMFLOAT4 clip;
+			XMStoreFloat4( &clip, XMVector4Transform( XMVectorSet( point.x, point.y, point.z, 1 ), matrix ) );
+			float x, y, depth;
+			require( view.project( point, x, y, depth ), "visible point rejected" );
+			require( std::abs( x - w * .5f * ( 1 + clip.x / clip.w ) ) < .05f &&
+			             std::abs( y - h * .5f * ( 1 - clip.y / clip.w ) ) < .05f,
+			         "overlay disagrees with the D3D camera" );
+			const Vec3 ray = view.ray( x, y );
+			const float range = std::hypot( point.x - 4, point.y - 9, point.z + 3 );
+			require( std::hypot( 4 + ray.x * range - point.x, 9 + ray.y * range - point.y,
+			                     -3 + ray.z * range - point.z ) < .01f,
+			         "picking ray misses the projected point" );
+			require( !view.project( { 15, 13, -17 }, x, y, depth ), "point behind the camera was projected" );
+		}
+	}
+
+	void crystals()
+	{
+		for ( const bool air : { false, true } )
+		{
+			Stage s;
+			s.item( air ? "crystal_air" : "crystal", { 0, 0, 3 } );
+			require( !s.draw().visible && !s.step().visible, "idle pilot emitted effects" );
+			if ( air )
+				s.f.actors[ 1 ].model = "crystal_holder";
+			else
+				s.f.actors.pop_back();
+			s.f.crystals = 1;
+			require( s.step().blue > 20, "crystal pickup had no feedback" );
+			s.f.paused = true;
+			require( !s.effects.active( s.f ) && !s.draw().visible, "effects covered the pause screen" );
+			s.f.paused = false;
+			require( s.step().visible > 0, "pausing discarded a live pickup" );
+			int motes = 0;
+			for ( int i = 0; i < 200; ++i )
+			{
+				const auto ink = s.step();
+				if ( i > 80 && i < 110 )
+					motes += ink.visible;
+			}
+			require( motes > 0, "delayed crystal motes missing" );
+			require( !s.step().visible, "pickup never finished" );
+			if ( air )
+				s.f.actors[ 1 ].model = "crystal_air";
+			else
+				s.item( "crystal", { 0, 0, 3 } );
+			require( !s.step().visible, "replenished crystal played a pickup" );
+		}
+		Stage far;
+		far.item( "crystal", { 60, 0, 3 } );
+		far.draw();
+		far.f.actors.pop_back();
+		require( !far.step().visible, "distant crystal removal looked like a pickup" );
+	}
+
+	void boosts()
+	{
+		for ( const char* model : { "boost", "boost_air", "boost_2" } )
+		{
+			int sparks = 0;
+			{
+				Stage none;
+				none.draw();
+				none.f.boosts = 1;
+				sparks = none.step().blue;
+			}
+			Stage s;
+			s.item( model, { 0, 0, 2 } );
+			s.draw();
+			s.f.boosts = 1;
+			require( s.step().blue > sparks, "boost gate did not react" );
+			for ( int i = 0; i < 70; ++i )
+				s.step();
+			require( !s.step().visible, "boost gate never settled" );
+		}
+		Stage s;
+		s.vehicle( "bike" );
+		s.f.speed = 33;
+		s.draw();
+		int before = 0, after = 0;
+		for ( int i = 0; i < 60; ++i )
+			before = std::max( before, s.ride( 33 ).blue );
+		for ( int i = 0; i < 30; ++i )
+			after = s.ride( 85 - static_cast<float>( i ) ).blue;
+		require( after > before + 4, "free ride boost left no jet trail" );
+		for ( int i = 0; i < 60 * 3; ++i )
+			s.ride( 33 );
+		after = 0;
+		for ( int i = 0; i < 60; ++i )
+			after = std::max( after, s.ride( 33 ).blue );
+		require( after <= before, "jet trail outlived the boost" );
+	}
+
+	void sandAndJets()
+	{
+		Stage s;
+		s.vehicle( "bike" );
+		s.draw();
+		require( s.step().blue > 0 && !s.step().sand, "idling bike has no jets or raises sand" );
+		int ground = 0, air = 0, most = 0;
+		for ( int i = 0; i < 120; ++i )
+		{
+			const auto ink = s.ride( 30 );
+			ground = ink.sand;
+			most = std::max( most, ink.total );
+		}
+		require( ground > 0, "moving bike raised no sand" );
+		float fall = 11;
+		for ( int i = 0; i < 140; ++i )
+		{
+			fall -= 45 * tick;
+			air = s.ride( 30, fall * tick ).sand;
+		}
+		require( !air, "airborne bike still raised sand" );
+		s.vehicle( "plane" );
+		for ( int i = 0; i < 60; ++i )
+			most = std::max( most, s.ride( 45 ).total );
+		require( !s.ride( 45 ).sand, "aircraft raised sand" );
+		require( most < 20000, "effects geometry is not bounded" );
+		s.vehicle( "avatar" );
+		s.step();
+		for ( int i = 0; i < 150; ++i )
+			s.step();
+		require( !s.step().visible, "dismounted pilot kept engine effects" );
+	}
+
+	void transformation()
+	{
+		Stage s;
+		s.vehicle( "bike" );
+		s.draw();
+		const int idle = s.step().visible;
+		s.f.actors[ 0 ].clip = "bike_to_fly";
+		int most = 0;
+		for ( int i = 0; i < 30; ++i )
+		{
+			s.f.actors[ 0 ].phase = static_cast<float>( i ) / 30;
+			most = std::max( most, s.step().visible );
+		}
+		require( most > idle + 30, "transformation had no effect" );
+		s.f.actors[ 0 ].clip.clear();
+		s.vehicle( "plane" );
+		for ( int i = 0; i < 3; ++i )
+			require( s.step().visible <= idle + 5, "mode swap repeated the transformation" );
+	}
+
+	void raceEvents()
+	{
+		for ( const bool custom : { false, true } )
+			for ( const bool complete : { false, true } )
+			{
+				Stage s;
+				s.vehicle( "bike" );
+				s.f.mode = "race";
+				s.f.gates = { { 0, 0, 100 }, { 100, 0, 0 } };
+				s.f.target = 0;
+				s.draw();
+				s.f.target = 1;
+				require( s.step().gold > 0, "checkpoint had no feedback" );
+				for ( int i = 0; i < 60; ++i )
+					s.step();
+				s.f.target = -1;
+				s.f.message = complete ? "FINISH!" : "GAVE UP";
+				if ( custom )
+					s.f.custom = track::finished;
+				else
+					s.f.raceFinished = complete;
+				require( ( s.step().gold > 0 ) == complete, "final gate and forfeit feedback are mixed up" );
+			}
+	}
+
+	void lifecycle()
+	{
+		Stage s;
+		require( s.effects.active( s.f ), "gameplay is not observed" );
+		s.item( "crystal", { 0, 0, 3 } );
+		s.draw();
+		s.f.actors.pop_back();
+		s.f.crystals = 1;
+		require( s.step().visible > 0, "control pickup missing" );
+		s.f.player.x += 300;
+		require( !s.step().visible, "teleport carried effects along" );
+		s.item( "crystal", { 300, 0, 3 } );
+		s.step();
+		s.f.editing = true;
+		require( s.effects.active( s.f ) && !s.step().visible, "editor shows gameplay effects" );
+		require( !s.effects.active( s.f ), "effects never go idle" );
+		s.f.editing = false;
+		s.f.actors.pop_back();
+		require( !s.step().visible, "deleting a pickup in the editor collected it" );
+		s.item( "crystal", { 300, 0, 3 } );
+		s.step();
+		s.step();
+		ImGui::NewFrame();
+		ImGui::EndFrame(); // the host hid the HUD for one frame
+		s.f.actors.pop_back();
+		require( !s.step().visible, "change during a hidden frame was replayed" );
+		s.f.mode = "results";
+		require( !s.step().visible, "effects covered the results" );
+	}
+
+	void readouts()
+	{
+		Stage s;
+		s.vehicle( "bike" );
+		s.f.mode = "race";
+		s.f.message = "Go!";
+		for ( int i = 0; i < 120; ++i )
+		{
+			const auto ink = s.ride( i < 60 ? 33.f : 85.f - static_cast<float>( i - 60 ) );
+			require( !ink.masked, "effects masked the cockpit" );
+		}
+	}
 }
 
-void crystals() {
-    for (const bool air : {false, true}) {
-        Stage s;
-        s.item(air ? "crystal_air" : "crystal", {0, 0, 3});
-        require(!s.draw().visible && !s.step().visible, "idle pilot emitted effects");
-        if (air) s.f.actors[1].model = "crystal_holder"; else s.f.actors.pop_back();
-        s.f.crystals = 1;
-        require(s.step().blue > 20, "crystal pickup had no feedback");
-        s.f.paused = true;
-        require(!s.effects.active(s.f) && !s.draw().visible, "effects covered the pause screen");
-        s.f.paused = false;
-        require(s.step().visible > 0, "pausing discarded a live pickup");
-        int motes = 0;
-        for (int i = 0; i < 200; ++i) {
-            const auto ink = s.step();
-            if (i > 80 && i < 110) motes += ink.visible;
-        }
-        require(motes > 0, "delayed crystal motes missing");
-        require(!s.step().visible, "pickup never finished");
-        if (air) s.f.actors[1].model = "crystal_air"; else s.item("crystal", {0, 0, 3});
-        require(!s.step().visible, "replenished crystal played a pickup");
-    }
-    Stage far;
-    far.item("crystal", {60, 0, 3});
-    far.draw();
-    far.f.actors.pop_back();
-    require(!far.step().visible, "distant crystal removal looked like a pickup");
-}
-
-void boosts() {
-    for (const char* model : {"boost", "boost_air", "boost_2"}) {
-        int sparks = 0;
-        {
-            Stage none;
-            none.draw();
-            none.f.boosts = 1;
-            sparks = none.step().blue;
-        }
-        Stage s;
-        s.item(model, {0, 0, 2});
-        s.draw();
-        s.f.boosts = 1;
-        require(s.step().blue > sparks, "boost gate did not react");
-        for (int i = 0; i < 70; ++i) s.step();
-        require(!s.step().visible, "boost gate never settled");
-    }
-    Stage s;
-    s.vehicle("bike");
-    s.f.speed = 33;
-    s.draw();
-    int before = 0, after = 0;
-    for (int i = 0; i < 60; ++i) before = std::max(before, s.ride(33).blue);
-    for (int i = 0; i < 30; ++i) after = s.ride(85 - static_cast<float>(i)).blue;
-    require(after > before + 4, "free ride boost left no jet trail");
-    for (int i = 0; i < 60 * 3; ++i) s.ride(33);
-    after = 0;
-    for (int i = 0; i < 60; ++i) after = std::max(after, s.ride(33).blue);
-    require(after <= before, "jet trail outlived the boost");
-}
-
-void sandAndJets() {
-    Stage s;
-    s.vehicle("bike");
-    s.draw();
-    require(s.step().blue > 0 && !s.step().sand, "idling bike has no jets or raises sand");
-    int ground = 0, air = 0, most = 0;
-    for (int i = 0; i < 120; ++i) { const auto ink = s.ride(30); ground = ink.sand; most = std::max(most, ink.total); }
-    require(ground > 0, "moving bike raised no sand");
-    float fall = 11;
-    for (int i = 0; i < 140; ++i) { fall -= 45 * tick; air = s.ride(30, fall * tick).sand; }
-    require(!air, "airborne bike still raised sand");
-    s.vehicle("plane");
-    for (int i = 0; i < 60; ++i) most = std::max(most, s.ride(45).total);
-    require(!s.ride(45).sand, "aircraft raised sand");
-    require(most < 20000, "effects geometry is not bounded");
-    s.vehicle("avatar");
-    s.step();
-    for (int i = 0; i < 150; ++i) s.step();
-    require(!s.step().visible, "dismounted pilot kept engine effects");
-}
-
-void transformation() {
-    Stage s;
-    s.vehicle("bike");
-    s.draw();
-    const int idle = s.step().visible;
-    s.f.actors[0].clip = "bike_to_fly";
-    int most = 0;
-    for (int i = 0; i < 30; ++i) { s.f.actors[0].phase = static_cast<float>(i) / 30; most = std::max(most, s.step().visible); }
-    require(most > idle + 30, "transformation had no effect");
-    s.f.actors[0].clip.clear();
-    s.vehicle("plane");
-    for (int i = 0; i < 3; ++i) require(s.step().visible <= idle + 5, "mode swap repeated the transformation");
-}
-
-void raceEvents() {
-    for (const bool custom : {false, true}) for (const bool complete : {false, true}) {
-        Stage s;
-        s.vehicle("bike");
-        s.f.mode = "race";
-        s.f.gates = {{0, 0, 100}, {100, 0, 0}};
-        s.f.target = 0;
-        s.draw();
-        s.f.target = 1;
-        require(s.step().gold > 0, "checkpoint had no feedback");
-        for (int i = 0; i < 60; ++i) s.step();
-        s.f.target = -1;
-        s.f.message = complete ? "FINISH!" : "GAVE UP";
-        if (custom) s.f.custom = track::finished; else s.f.raceFinished = complete;
-        require((s.step().gold > 0) == complete, "final gate and forfeit feedback are mixed up");
-    }
-}
-
-void lifecycle() {
-    Stage s;
-    require(s.effects.active(s.f), "gameplay is not observed");
-    s.item("crystal", {0, 0, 3});
-    s.draw();
-    s.f.actors.pop_back();
-    s.f.crystals = 1;
-    require(s.step().visible > 0, "control pickup missing");
-    s.f.player.x += 300;
-    require(!s.step().visible, "teleport carried effects along");
-    s.item("crystal", {300, 0, 3});
-    s.step();
-    s.f.editing = true;
-    require(s.effects.active(s.f) && !s.step().visible, "editor shows gameplay effects");
-    require(!s.effects.active(s.f), "effects never go idle");
-    s.f.editing = false;
-    s.f.actors.pop_back();
-    require(!s.step().visible, "deleting a pickup in the editor collected it");
-    s.item("crystal", {300, 0, 3});
-    s.step(); s.step();
-    ImGui::NewFrame(); ImGui::EndFrame(); // the host hid the HUD for one frame
-    s.f.actors.pop_back();
-    require(!s.step().visible, "change during a hidden frame was replayed");
-    s.f.mode = "results";
-    require(!s.step().visible, "effects covered the results");
-}
-
-void readouts() {
-    Stage s;
-    s.vehicle("bike");
-    s.f.mode = "race";
-    s.f.message = "Go!";
-    for (int i = 0; i < 120; ++i) {
-        const auto ink = s.ride(i < 60 ? 33.f : 85.f - static_cast<float>(i - 60));
-        require(!ink.masked, "effects masked the cockpit");
-    }
-}
-}
-
-int main() {
-    try {
-        projection(); crystals(); boosts(); sandAndJets(); transformation(); raceEvents(); lifecycle(); readouts();
-        return 0;
-    } catch (const std::exception& e) {
-        std::fprintf(stderr, "WorldEffects: %s\n", e.what());
-        return 1;
-    }
+int main()
+{
+	try
+	{
+		projection();
+		crystals();
+		boosts();
+		sandAndJets();
+		transformation();
+		raceEvents();
+		lifecycle();
+		readouts();
+		return 0;
+	}
+	catch ( const std::exception& e )
+	{
+		std::fprintf( stderr, "WorldEffects: %s\n", e.what() );
+		return 1;
+	}
 }

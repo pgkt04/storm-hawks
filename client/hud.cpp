@@ -12,542 +12,737 @@
 
 #include <windows.h>
 #include <objidl.h>
+
 // Some Windows SDK versions use unqualified min/max with NOMINMAX.
-namespace Gdiplus { using std::max; using std::min; }
+namespace Gdiplus
+{
+	using std::max;
+	using std::min;
+}
+
 #include <gdiplus.h>
-#pragma comment(lib, "gdiplus.lib")
+#pragma comment( lib, "gdiplus.lib" )
 
-namespace sky {
-namespace {
-using namespace Gdiplus;
-using Text = std::wstring_view;
-using Ink = uint32_t;
-constexpr Ink navy = 0xff092236, deep = 0xff051521, sea = 0xff10506a;
-constexpr Ink aqua = 0xff55e3d1, ice = 0xffb3dbe4, ivory = 0xfffffae5;
-constexpr Ink gold = 0xffffcb4d, orange = 0xfff17b25;
-constexpr auto middle = StringAlignmentCenter;
-constexpr auto right = StringAlignmentFar;
-constexpr float pi = std::numbers::pi_v<float>;
+namespace sky
+{
+	namespace
+	{
+		using namespace Gdiplus;
+		using Text = std::wstring_view;
+		using Ink = uint32_t;
+		constexpr Ink navy = 0xff092236, deep = 0xff051521, sea = 0xff10506a;
+		constexpr Ink aqua = 0xff55e3d1, ice = 0xffb3dbe4, ivory = 0xfffffae5;
+		constexpr Ink gold = 0xffffcb4d, orange = 0xfff17b25;
+		constexpr auto middle = StringAlignmentCenter;
+		constexpr auto right = StringAlignmentFar;
+		constexpr float pi = std::numbers::pi_v<float>;
 
-std::wstring wide(const std::string& s) {
-    if (s.empty()) return {};
-    // Only a bounded prefix can fit in a HUD label. UTF-8 decodes to at most
-    // one UTF-16 code unit per byte, even with replacement characters.
-    const int n = static_cast<int>(std::min<size_t>(512, s.size()));
-    std::wstring result(n, L'\0');
-    result.resize(MultiByteToWideChar(CP_UTF8, 0, s.data(), n, result.data(), n));
-    return result;
-}
+		std::wstring wide( const std::string& s )
+		{
+			if ( s.empty() )
+				return {};
+			// Only a bounded prefix can fit in a HUD label. UTF-8 decodes to at most
+			// one UTF-16 code unit per byte, even with replacement characters.
+			const int n = static_cast<int>( std::min<size_t>( 512, s.size() ) );
+			std::wstring result( n, L'\0' );
+			result.resize( MultiByteToWideChar( CP_UTF8, 0, s.data(), n, result.data(), n ) );
+			return result;
+		}
 
-std::wstring clockText(float seconds) {
-    // An early abandon can produce a negative script final_time during countdown.
-    const auto t = std::llround(std::abs(seconds) * 100.0);
-    return std::format(L"{}{:02}:{:02}.{:02}", seconds < 0 && t ? L"-" : L"",
-                       t / 6000, t / 100 % 60, t % 100);
-}
+		std::wstring clockText( float seconds )
+		{
+			// An early abandon can produce a negative script final_time during countdown.
+			const auto t = std::llround( std::abs( seconds ) * 100.0 );
+			return std::format( L"{}{:02}:{:02}.{:02}", seconds < 0 && t ? L"-" : L"", t / 6000, t / 100 % 60,
+			                    t % 100 );
+		}
 
-std::wstring area(const Frame& f) {
-    if (f.custom) return L"Test course";
-    if (f.space == "saharr_test_2") return L"Saharr";
-    if (f.space == "cave_track") return L"Cave";
-    return wide(f.space);
-}
+		std::wstring area( const Frame& f )
+		{
+			if ( f.custom )
+				return L"Test course";
+			if ( f.space == "saharr_test_2" )
+				return L"Saharr";
+			if ( f.space == "cave_track" )
+				return L"Cave";
+			return wide( f.space );
+		}
 
-struct Session {
-    ULONG_PTR token{};
-    Session() {
-        GdiplusStartupInput startup;
-        if (GdiplusStartup(&token, &startup, nullptr) != Ok)
-            throw std::runtime_error("Could not initialize HUD graphics");
-    }
-    ~Session() { GdiplusShutdown(token); }
-};
+		struct Session
+		{
+			ULONG_PTR token{};
 
-// Fonts and title outlines survive frame changes but are released before
-// GDI+ shutdown. The renderer always draws on its own calling thread.
-struct Art : Session {
-    FontFamily body{L"Segoe UI"};
-    FontFamily heavy{L"Arial Black"};
-    const bool haveBody = body.GetLastStatus() == Ok;
-    std::map<int, std::unique_ptr<Font>> fonts;
-    GraphicsPath series, title;
+			Session()
+			{
+				GdiplusStartupInput startup;
+				if ( GdiplusStartup( &token, &startup, nullptr ) != Ok )
+					throw std::runtime_error( "Could not initialize HUD graphics" );
+			}
 
-    const FontFamily* regular() const {
-        return haveBody ? &body : FontFamily::GenericSansSerif();
-    }
-    const Font* font(int size) {
-        auto& f = fonts[size];
-        if (!f) f.reset(new Font(regular(), static_cast<float>(size), FontStyleBold, UnitPixel));
-        return f.get();
-    }
-    Art() {
-        const bool black = heavy.GetLastStatus() == Ok;
-        const auto outline = [&](GraphicsPath& path, const wchar_t* text, RectF box) {
-            path.AddString(text, -1, black ? &heavy : regular(),
-                black ? FontStyleRegular : FontStyleBold, 100.f, PointF(0, 0),
-                StringFormat::GenericTypographic());
-            RectF bounds;
-            if (path.GetBounds(&bounds) != Ok || bounds.IsEmptyArea())
-                throw std::runtime_error("Could not load HUD lettering");
-            const float sx = box.Width / bounds.Width, sy = box.Height / bounds.Height;
-            const float tilt = -.18f * sy;
-            Matrix fit(sx, 0, tilt, sy, box.X - bounds.X * sx - bounds.Y * tilt,
-                       box.Y - bounds.Y * sy);
-            path.Transform(&fit);
-        };
-        outline(series, L"STORM HAWKS", {45, 55, 346, 41});
-        outline(title, L"SKY RACE", {24, 108, 391, 71});
-    }
-};
+			~Session()
+			{
+				GdiplusShutdown( token );
+			}
+		};
 
-class Hud {
-    Art& art;
-    Graphics& g;
-    const Frame& f;
-    const float w, h;
-    StringFormat style;
+		// Fonts and title outlines survive frame changes but are released before
+		// GDI+ shutdown. The renderer always draws on its own calling thread.
+		struct Art : Session
+		{
+			FontFamily body{ L"Segoe UI" };
+			FontFamily heavy{ L"Arial Black" };
+			const bool haveBody = body.GetLastStatus() == Ok;
+			std::map<int, std::unique_ptr<Font>> fonts;
+			GraphicsPath series, title;
 
-    void label(Text text, float x, float y, float width, int size, Ink ink,
-               StringAlignment align = StringAlignmentNear) {
-        if (text.empty()) return;
-        const float em = static_cast<float>(size);
-        style.SetAlignment(align);
-        SolidBrush fill{Color(ink)};
-        g.DrawString(text.data(), static_cast<int>(text.size()), art.font(size),
-                     RectF(x, y - em, width, 2 * em), &style, &fill);
-    }
-    void box(float x, float y, float width, float height, Ink ink) {
-        SolidBrush fill{Color(ink)};
-        g.FillRectangle(&fill, x, y, width, height);
-    }
-    void shape(Ink ink, std::initializer_list<PointF> points) {
-        SolidBrush fill{Color(ink)};
-        g.FillPolygon(&fill, points.begin(), static_cast<INT>(points.size()));
-    }
-    void line(float x, float y, float x2, float y2, Ink ink, float thickness = 1.5f) {
-        Pen pen(Color(ink), thickness);
-        g.DrawLine(&pen, x, y, x2, y2);
-    }
-    void disc(float x, float y, float radius, Ink ink) {
-        SolidBrush fill{Color(ink)};
-        g.FillEllipse(&fill, x - radius, y - radius, 2 * radius, 2 * radius);
-    }
-    void ring(float x, float y, float radius, Ink ink, float thickness) {
-        Pen pen(Color(ink), thickness);
-        g.DrawEllipse(&pen, x - radius, y - radius, 2 * radius, 2 * radius);
-    }
-    void plate(float x, float y, float width, float height, Ink ink, float clip = 10) {
-        const float r = x + width, b = y + height;
-        shape(ink, {{x + clip, y}, {r, y}, {r, b - clip}, {r - clip, b}, {x, b}, {x, y + clip}});
-    }
-    void panel(float x, float y, float width, float height, Ink trim = aqua) {
-        plate(x, y + 4, width, height, 0x6003111c);
-        plate(x, y, width, height, 0xee082436);
-        line(x + 10, y, x + width, y, 0xaa77bac7);
-        shape(trim, {{x, y + 10}, {x + 10, y}, {x + 66, y}, {x + 60, y + 5}, {x + 11, y + 5}, {x, y + 16}});
-    }
-    void key(float x, float y, Text name, float width, Ink fill = ivory, Ink ink = navy) {
-        plate(x, y - 11, width, 27, 0x65010512, 5);
-        plate(x, y - 13, width, 26, fill, 5);
-        label(name, x, y - 1, width, 14, ink, middle);
-    }
-    void action(float x, float y, Text name, float width, Text caption, float span) {
-        key(x, y, name, width);
-        label(caption, x + width + 8, y - 1, span - width - 8, 16, ivory);
-    }
-    void launch(float x, float y, float width, Text command) {
-        plate(x, y + 4, width, 62, 0xffa04418);
-        plate(x, y, width, 62, gold);
-        line(x + 10, y + 1, x + width, y + 1, 0xffffecaa, 2);
-        key(x + 18, y + 31, L"ENTER", 69, navy, ivory);
-        label(command, x + 105, y + 29, width - 157, 23, navy);
-        const float edge = x + width - 41 + std::sin(f.seconds * 4) * 3;
-        for (float offset : {0.f, 12.f}) {
-            const float p = edge + offset;
-            shape(navy, {{p, y + 19}, {p + 10, y + 31}, {p, y + 43}, {p + 7, y + 43},
-                         {p + 17, y + 31}, {p + 7, y + 19}});
-        }
-    }
-    void crest(float x, float y, float scale) {
-        // Wing pairs converge on a split tail. Local coordinates are centred
-        // on the badge so it can also be used as a compact pilot insignia.
-        const auto state = g.Save();
-        g.TranslateTransform(x, y);
-        g.ScaleTransform(scale, scale);
-        for (int side : {-1, 1}) {
-            const float s = static_cast<float>(side);
-            shape(ivory, {{s * 48, -17}, {s * 15, -11}, {0, 4}, {0, 19},
-                          {s * 19, 0}, {s * 34, -4}});
-            shape(aqua, {{s * 29, 1}, {s * 20, 4}, {s * 4, 20}, {s * 20, 12}});
-        }
-        shape(gold, {{-13, -6}, {0, -18}, {14, -6}, {0, 8}});
-        shape(navy, {{-5, -8}, {0, -13}, {5, -8}, {0, -3}});
-        g.Restore(state);
-    }
-    void coin(float x, float y, float r) {
-        disc(x, y, r, gold);
-        ring(x, y, r * .72f, 0xffae521c, 1.5f);
-        shape(orange, {{x - r * .36f, y}, {x, y - r * .52f}, {x + r * .36f, y}, {x, y + r * .52f}});
-    }
-    void pickups(float x, float y, float gap) {
-        shape(aqua, {{x - 11, y - 4}, {x - 6, y - 11}, {x + 6, y - 11}, {x + 11, y - 4}, {x, y + 12}});
-        shape(ivory, {{x - 7, y - 5}, {x, y - 10}, {x, y + 7}});
-        label(std::to_wstring(f.crystals), x + 19, y - 2, gap - 38, 22, ivory);
-        x += gap;
-        shape(gold, {{x, y - 13}, {x + 9, y - 13}, {x + 2, y - 3}, {x + 11, y - 3},
-                     {x - 5, y + 14}, {x - 2, y + 3}, {x - 9, y + 3}});
-        label(std::to_wstring(f.boosts), x + 19, y - 2, gap - 38, 22, ivory);
-    }
-    void emblem(float x, float y) {
-        const auto state = g.Save();
-        g.TranslateTransform(x, y);
-        // Layered swept-back fins and a cut-steel outline keep the lettering
-        // readable against moving scenery, even with a bright horizon.
-        shape(0xbc031e2e, {{-15, 59}, {222, 17}, {465, 59}, {432, 114}, {405, 195},
-                           {247, 195}, {210, 218}, {179, 195}, {-1, 195}, {26, 115}});
-        shape(aqua, {{-19, 42}, {135, 58}, {218, 18}, {306, 58}, {458, 42},
-                     {412, 97}, {221, 96}, {24, 97}});
-        shape(sea, {{-5, 49}, {116, 63}, {221, 28}, {341, 63}, {444, 49},
-                    {408, 94}, {25, 94}});
-        shape(navy, {{17, 46}, {219, 39}, {425, 46}, {407, 90}, {436, 90},
-                     {402, 189}, {12, 189}, {29, 90}});
-        shape(orange, {{12, 177}, {406, 177}, {401, 191}, {243, 191},
-                       {210, 207}, {177, 191}, {6, 191}});
-        crest(220, 22, 1.43f);
-        Pen outline(Color(navy), 9.f);
-        outline.SetLineJoin(LineJoinRound);
-        SolidBrush light{Color(ivory)};
-        g.DrawPath(&outline, &art.series);
-        g.FillPath(&light, &art.series);
-        g.DrawPath(&outline, &art.title);
-        LinearGradientBrush shine(PointF(0, 103), PointF(0, 185), Color(0xffffed91), Color(0xffffa730));
-        g.FillPath(&shine, &art.title);
-        g.Restore(state);
-    }
-    void menu() {
-        LinearGradientBrush veil(PointF(0, 0), PointF(582, 0), Color(0xbc041e33), Color(0x00041e33));
-        g.FillRectangle(&veil, 0.f, 0.f, 581.f, h);
-        emblem(56, .10f * h);
-        const float x = 56, y = h - 253;
-        panel(x, y, 425, 118);
-        crest(x + 54, y + 60, .83f);
-        line(x + 109, y + 22, x + 109, y + 96, 0x7355e3d1);
-        label(L"PILOT", x + 131, y + 23, 96, 14, aqua);
-        label(L"N   /   CHANGE OR CREATE", x + 197, y + 23, 202, 14, gold, right);
-        label(wide(f.name), x + 129, y + 53, 280, 30, ivory);
-        coin(x + 143, y + 90, 10);
-        label(std::format(L"{} gold", f.gold), x + 160, y + 89, 244, 17, gold);
-        launch(x, y + 132, 425, L"PLAY");
-        panel(w - 327, h - 109, 299, 58);
-        action(w - 307, h - 80, L"F1", 36, L"Controls", 141);
-        action(w - 159, h - 80, L"ESC", 46, L"Quit", 118);
-    }
-    void pilot() {
-        panel(26, 23, 296, 85);
-        crest(74, 64, .75f);
-        label(wide(f.name), 127, 47, 178, 22, ivory);
-        coin(139, 82, 10);
-        label(std::to_wstring(f.gold), 155, 81, 150, 17, gold);
-        if (f.vehicle=="avatar") label(L"I   Bag", 234, 81, 67, 15, aqua, right);
-        panel(26,119,296,39);
-        label(L"H   Chat",43,139,84,15,ivory);
-        if (f.mailWaiting) disc(114,139,4.5f+1.4f*std::sin(6*f.seconds),gold);
-        label(L"L   Races",131,139,91,15,ivory);
-        label(L"F7   Maps",228,139,88,15,gold);
-    }
-    void trials() {
-        const float x = w - 330;
-        panel(x, 23, 304, 85, gold);
-        label(L"TIME TRIALS", x + 18, 43, 262, 14, gold);
-        action(x + 20, 78, L"R", 29, L"Saharr", 129);
-        action(x + 165, 78, L"C", 29, L"Cave", 128);
-    }
-    void speed() {
-        const float x = 26, y = h - 115;
-        panel(x, y, 264, 87);
-        const bool plane = f.vehicle == "plane", bike = f.vehicle == "bike";
-        const auto pace = std::format(L"{:.0f}", std::abs(f.speed) * 3.6f);
-        label(pace, x + 9, y + 41, 112, 45, ivory, right);
-        line(x + 136, y + 19, x + 136, y + 67, 0x8855e3d1);
-        label(L"KM/H", x + 154, y + 26, 96, 14, aqua);
-        label(plane ? L"FLIGHT" : bike ? L"BIKE" : L"ON FOOT", x + 154, y + 55, 106, 18, ivory);
-    }
-    void controls(bool racing) {
-        const bool foot = f.vehicle != "bike" && f.vehicle != "plane";
-        const bool plane = f.vehicle == "plane";
-        const float span = racing ? 588.f : foot ? 544.f : 638.f;
-        const float x = racing ? (w - span) / 2 : w - 26 - span;
-        const float y = h - 59;
-        panel(x, y - 31, span, 62);
-        if (racing) {
-            action(x + 18, y, L"Q", 28, L"Transform", 134);
-            action(x + 159, y, L"X", 28, L"Give up", 126);
-            if (plane) action(x + 298, y, L"I / K", 49, L"Pitch", 127);
-            else action(x + 298, y, L"W / S", 57, L"Throttle", 151);
-        } else if (foot) {
-            action(x + 18, y, L"WASD", 61, L"Move", 133);
-            action(x + 155, y, L"SPACE", 66, L"Jump", 139);
-            action(x + 301, y, L"B", 28, L"Mount", 110);
-        } else {
-            action(x + 18, y, L"Q", 28, L"Transform", 137);
-            action(x + 157, y, L"E", 28, L"Dismount", 128);
-            action(x + 293, y, L"SHIFT", 58, L"Boost", 122);
-            if (plane) action(x + 420, y, L"I / K", 44, L"Pitch", 100);
-            else action(x + 420, y, L"A / D", 51, L"Steer", 108);
-        }
-        action(x + span - 112, y, L"F1", 36, L"Help", 104);
-    }
-    void compass() {
-        const float cx = w / 2;
-        plate(cx - 135, 23, 270, 50, 0xdf072537);
-        constexpr Text names[]{L"N", L"NE", L"E", L"SE", L"S", L"SW", L"W", L"NW"};
-        // The tape moves left when turning right. Keep bearings positive
-        // through a full turn so a north crossing has no visible seam.
-        const float bearing = std::fmod(f.heading, 2 * pi) * (180 / pi) + 360;
-        const int nearTick = static_cast<int>(std::round(bearing / 15));
-        for (int tick = nearTick - 5; tick <= nearTick + 5; ++tick) {
-            const float offset = (static_cast<float>(tick) * 15 - bearing) * 1.65f;
-            if (std::abs(offset) > 115) continue;
-            const float x = cx + offset;
-            const bool major = tick % 3 == 0;
-            line(x, major ? 47.f : 51.f, x, 57, major ? ivory : ice);
-            if (major) label(names[(tick / 3 + 8) % 8], x - 23, 34, 46, 13, ivory, middle);
-        }
-        shape(gold, {{cx - 7, 73}, {cx, 61}, {cx + 7, 73}});
-    }
-    void arrow(float x, float y, float angle, float size, Ink ink) {
-        const float s = std::sin(angle) * size, c = std::cos(angle) * size;
-        const auto point = [&](float across, float ahead) {
-            return PointF(x + across * c + ahead * s, y + across * s - ahead * c);
-        };
-        shape(ink, {point(0, 1), point(.73f, -.78f), point(0, -.40f), point(-.73f, -.78f)});
-    }
-    bool activeGate() const {
-        return f.target >= 0 && static_cast<size_t>(f.target) < f.gates.size();
-    }
-    void direction() {
-        const Vec3 goal = guidance(f);
-        const float dx = goal.x - f.player.x, dz = goal.z - f.player.z, dy = goal.y - f.player.y;
-        const auto gate = f.gates[f.target];
-        const float distance = std::hypot(gate.x - f.player.x, gate.y - f.player.y, gate.z - f.player.z);
-        const float x = w / 2 - 135;
-        panel(x, 23, 270, 84, gold);
-        disc(x + 45, 65, 31, deep);
-        ring(x + 45, 65, 30, sea, 2);
-        for (float a : {0.f, pi / 2, pi, -pi / 2})
-            disc(x + 45 + 27 * std::sin(a), 65 - 27 * std::cos(a), 1.6f, ice);
-        if (dx != 0 || dz != 0) arrow(x + 45, 65, std::atan2(dx, dz) - f.heading, 21, gold);
-        else disc(x + 45, 65, 5, gold);
-        label(std::format(L"GATE {} / {}", f.target + 1, f.gates.size()), x + 90, 44, 167, 15, gold);
-        label(std::format(L"{:.0f} m", distance), x + 89, 75, 104, 24, ivory);
-        const float delta = std::round(dy);
-        if (delta != 0) {
-            const float s = delta > 0 ? 1.f : -1.f;
-            shape(aqua, {{x + 192, 75 - s * 5}, {x + 197, 75 + s * 4}, {x + 187, 75 + s * 4}});
-            label(std::format(L"{:.0f} m", std::abs(delta)), x + 201, 75, 66, 14, aqua);
-        }
-    }
-    void radar() {
-        // North-up, with the suggested road line and actual script gates separate.
-        const float cx = w - 124, cy = h - 126;
-        disc(cx, cy + 3, 98, 0x80021a28);
-        disc(cx, cy, 96, 0xec082436);
-        ring(cx, cy, 94, aqua, 2);
-        ring(cx, cy, 79, 0x9068b4c0, 1);
-        ring(cx, cy, 40, 0x6055b4c0, 1);
-        line(cx - 88, cy, cx + 88, cy, 0x7055b4c0, 1);
-        line(cx, cy - 78, cx, cy + 88, 0x7055b4c0, 1);
-        label(L"N", cx - 15, cy - 86, 30, 12, ivory, middle);
-        float left = f.player.x, east = left, south = f.player.z, north = south;
-        const auto road = f.trackId>=0 && f.gates.size()==3 ? ridingLine(f.space=="cave_track") : std::span<const Vec3>{};
-        const auto fit = [&](Vec3 p) {
-            left = std::min(left, p.x); east = std::max(east, p.x);
-            south = std::min(south, p.z); north = std::max(north, p.z);
-        };
-        for (const Vec3 p : f.gates) fit(p);
-        for (const Vec3 p : road) fit(p);
-        const float factor = 136 / std::max(1.f, std::hypot(east - left, north - south));
-        const auto locate = [&](Vec3 p) {
-            return PointF(cx + (p.x - (east + left) / 2) * factor,
-                          cy - (p.z - (north + south) / 2) * factor);
-        };
-        const PointF me = locate(f.player);
-        Pen roadPen(Color(aqua), 2.2f);
-        for (size_t i=1;i<road.size();++i)
-            g.DrawLine(&roadPen, locate(road[i-1]), locate(road[i]));
-        if (activeGate()) {
-            const auto goal = locate(guidance(f));
-            Pen guide(Color(gold), 2.5f);
-            g.DrawLine(&guide, me, goal);
-        }
-        for (size_t i = 0; i < f.gates.size(); ++i) {
-            const auto p = locate(f.gates[i]);
-            const bool next = i == static_cast<size_t>(f.target);
-            disc(p.X, p.Y, 6, next ? gold : aqua);
-            disc(p.X, p.Y, 3, navy);
-            if (next) ring(p.X, p.Y, 11 + 1.5f * std::sin(f.seconds * 5), gold, 2);
-        }
-        for (const auto& actor:f.actors) {
-            if (!actor.ghost && !actor.model.starts_with("crystal") && !actor.model.starts_with("boost")) continue;
-            if (actor.model=="crystal_holder") continue;
-            auto point=locate(actor.position);
-            if (std::hypot(point.X-cx,point.Y-cy)>88) continue;
-            if (actor.ghost) arrow(point.X,point.Y,actor.yaw,10,aqua);
-            else disc(point.X,point.Y,3,actor.model.starts_with("boost")?gold:0xff62afff);
-        }
-        arrow(me.X, me.Y, f.heading, 13, deep);
-        arrow(me.X, me.Y, f.heading, 10, ivory);
-    }
-    void holders() {
-        const float x=w-255;
-        panel(x,119,229,44);
-        for (int i=0;i<3;++i) {
-            const float at=x+15+71*i;
-            const bool full=(f.held & (1<<i))!=0;
-            label(std::to_wstring(i+1),at,141,21,18,full?ivory:ice);
-            shape(full?0xff57dfff:sea,{{at+32,128},{at+42,140},{at+32,153},{at+22,140}});
-        }
-    }
-    void race() {
-        panel(26, 23, 337, 84);
-        label(area(f), 43, 44, 183, 16, aqua);
-        label(clockText(f.elapsed), 41, 74, 191, 28, ivory);
-        line(235, 41, 235, 91, 0x8855e3d1);
-        label(L"LAP", 244, 44, 109, 14, aqua, middle);
-        label(std::format(L"{} / {}", f.laps, f.totalLaps), 244, 74, 109, 24, ivory, middle);
-        panel(w - 255, 23, 229, 84, gold);
-        label(L"CRYSTALS", w - 238, 44, 106, 14, aqua);
-        label(L"BOOSTS", w - 133, 44, 99, 14, gold);
-        pickups(w - 225, 77, 105);
-        if (!f.rivalry.empty()) {
-            panel(26,118,383,37);
-            label(wide(f.rivalry),40,136,355,16,ivory);
-        }
-        if (activeGate()) direction();
-        if (!f.gates.empty() && f.trackId<0) radar();
-        if (!f.message.empty()) {
-            const float cy = .29f * h;
-            panel(w / 2 - 164, cy - 46, 328, 92, gold);
-            label(wide(f.message), w / 2 - 153, cy - 4, 306, 50, gold, middle);
-        }
-    }
-    void results() {
-        box(0, 0, w, h, 0x78021425);
-        const float x = w / 2 - 285, y = h / 2 - 218;
-        panel(x, y, 570, 436, gold);
-        crest(x + 285, y + 47, 1.08f);
-        const bool quit=f.message=="GAVE UP";
-        label(quit ? L"RACE ABANDONED" : L"RACE RESULTS", x + 20, y + 94, 530, 32, ivory, middle);
-        label(area(f), x + 20, y + 130, 530, 18, aqua, middle);
-        line(x + 35, y + 161, x + 535, y + 161, 0x8055e3d1);
-        label(wide(f.result), x + 20, y + 199, 530, 29, gold, middle);
-        if (!f.rivalry.empty()) label(wide(f.rivalry),x+20,y+232,530,16,aqua,middle);
-        label(L"TIME", x + 46, y + 260, 175, 14, aqua);
-        label(quit ? L"--:--" : clockText(f.elapsed), x + 44, y + 297, 179, 26, ivory);
-        label(L"CRYSTALS", x + 243, y + 260, 120, 14, aqua);
-        label(L"BOOSTS", x + 398, y + 260, 120, 14, gold);
-        pickups(x + 257, y + 297, 155);
-        launch(x + 37, y + 344, 496, L"RETURN");
-    }
-    void pause() {
-        box(0, 0, w, h, 0x96051628);
-        const float x = w / 2 - 254, y = h / 2 - 135;
-        panel(x, y, 508, 270, gold);
-        crest(x + 254, y + 46, 1.18f);
-        label(L"PAUSED", x + 20, y + 101, 468, 36, ivory, middle);
-        line(x + 41, y + 145, x + 467, y + 145, 0x8055e3d1);
-        action(x + 65, y + 183, L"ESC", 53, L"Resume", 186);
-        action(x + 294, y + 183, L"F1", 41, L"Controls", 165);
-        label(L"ALT + F4    Quit game", x + 20, y + 231, 468, 16, ice, middle);
-    }
-    void help() {
-        box(0, 0, w, h, 0xa0051628);
-        const float x = w / 2 - 440, y = h / 2 - 289;
-        panel(x, y, 880, 578, gold);
-        crest(x + 66, y + 49, .8f);
-        label(L"FLIGHT MANUAL", x + 127, y + 46, 472, 32, ivory);
-        action(x + 726, y + 49, L"ESC", 48, L"Back", 135);
-        line(x + 35, y + 91, x + 845, y + 91, 0x8055e3d1);
-        line(x + 440, y + 127, x + 440, y + 538, 0x6055e3d1);
-        label(L"MOVEMENT", x + 43, y + 126, 360, 18, aqua);
-        label(L"TRIALS  /  SYSTEM", x + 478, y + 126, 360, 18, gold);
-        const auto row = [&](int n, Text a, Text b, Text c, Text d) {
-            const float cy = y + 176 + static_cast<float>(n) * 44;
-            action(x + 43, cy, a, 103, b, 387);
-            action(x + 478, cy, c, 94, d, 387);
-        };
-        row(0, L"WASD", L"Move  /  steer", L"N", L"Choose or create a pilot");
-        row(1, L"V / T", L"Hold to walk  /  turbo", L"I / G", L"Bag  /  nearby shop");
-        row(2, L"SPACE", L"Jump", L"RMB", L"Town actions and emotes");
-        row(3, L"B / E", L"Mount  /  dismount", L"H / L", L"Community  /  race times");
-        row(4, L"Q", L"Transform bike  /  plane", L"R / C", L"Saharr  /  Cave race");
-        row(5, L"I / K", L"Flight pitch up  /  down", L"1 2 3", L"Spend a crystal to boost");
-        row(6, L"SHIFT", L"Free ride boost", L"X", L"Abandon race");
-        row(7, L"F / F2", L"Free camera  /  recover", L"F7", L"Map studio  /  exit test");
-        row(8, L"ENTER", L"Play  /  accept results", L"F3 / F12", L"Debug  /  screenshot");
-        label(L"Hold middle mouse to look and sidestep. In a race, follow the gates back to the start.",x+28,y+548,824,16,ice,middle);
-    }
-public:
-    Hud(Art& resources, Graphics& graphics, const Frame& frame, float width, float height)
-        : art(resources), g(graphics), f(frame), w(width), h(height) {
-        style.SetFormatFlags(StringFormatFlagsNoWrap);
-        style.SetLineAlignment(middle);
-        style.SetTrimming(StringTrimmingEllipsisCharacter);
-    }
-    void draw() {
-        if (f.paused || f.help) {
-            if (f.help) help(); else pause();
-            return;
-        }
-        if (f.panel || f.editing) return;
-        if (f.freeCamera) {
-            plate(w/2-312,h-76,624,44,deep);
-            label(L"FREE CAMERA    WASD  Move     Arrows  Look     Q / E  Height     F  Exit",w/2-302,h-54,604,16,aqua,middle);
-            return;
-        }
-        if (f.mode == "menu") menu();
-        else if (f.mode == "results") results();
-        else if (f.mode == "world" || f.mode == "race") {
-            const bool racing = f.mode == "race";
-            if (racing) race();
-            else if (f.playtest) holders();
-            else {
-                pilot();
-                compass();
-                trials();
-            }
-            speed();
-            controls(racing);
-        }
-        if (!f.notice.empty()) {
-            const float y = f.mode == "menu" || f.mode == "results" ? 42.f : h - 154;
-            plate(w / 2 - 310, y - 25, 620, 50, 0xef051a2c);
-            label(wide(f.notice), w / 2 - 292, y - 1, 584, 18, ivory, middle);
-        }
-    }
-};
-} // namespace
+			const FontFamily* regular() const
+			{
+				return haveBody ? &body : FontFamily::GenericSansSerif();
+			}
 
-void drawHud(const Frame& frame, int width, int height, std::vector<uint32_t>& pixels) {
-    if (width <= 0 || height <= 0) {
-        pixels.clear();
-        return;
-    }
-    static Art art;
-    // A positive stride is top down. PARGB stores exactly the premultiplied
-    // little-endian BGRA bytes consumed by the renderer, no conversion pass.
-    pixels.resize(static_cast<size_t>(width) * static_cast<size_t>(height));
-    Bitmap bitmap(width, height, width * 4, PixelFormat32bppPARGB, reinterpret_cast<BYTE*>(pixels.data()));
-    if (bitmap.GetLastStatus() != Ok) throw std::runtime_error("Could not wrap HUD surface");
-    Graphics graphics(&bitmap);
-    if (graphics.Clear(Color(0u)) != Ok) throw std::runtime_error("Could not clear HUD surface");
-    graphics.SetPageUnit(UnitPixel);
-    graphics.SetSmoothingMode(SmoothingModeAntiAlias);
-    graphics.SetTextRenderingHint(TextRenderingHintAntiAliasGridFit);
-    const float sx = static_cast<float>(width), sy = static_cast<float>(height);
-    const float scale = std::min(sx / 1280, sy / 720);
-    graphics.ScaleTransform(scale, scale);
-    Hud(art, graphics, frame, sx / scale, sy / scale).draw();
-    if (graphics.GetLastStatus() != Ok) throw std::runtime_error("HUD drawing failed");
-}
+			const Font* font( int size )
+			{
+				auto& f = fonts[ size ];
+				if ( !f )
+					f.reset( new Font( regular(), static_cast<float>( size ), FontStyleBold, UnitPixel ) );
+				return f.get();
+			}
+
+			Art()
+			{
+				const bool black = heavy.GetLastStatus() == Ok;
+				const auto outline = [ & ]( GraphicsPath& path, const wchar_t* text, RectF box )
+				{
+					path.AddString( text, -1, black ? &heavy : regular(), black ? FontStyleRegular : FontStyleBold,
+					                100.f, PointF( 0, 0 ), StringFormat::GenericTypographic() );
+					RectF bounds;
+					if ( path.GetBounds( &bounds ) != Ok || bounds.IsEmptyArea() )
+						throw std::runtime_error( "Could not load HUD lettering" );
+					const float sx = box.Width / bounds.Width, sy = box.Height / bounds.Height;
+					const float tilt = -.18f * sy;
+					Matrix fit( sx, 0, tilt, sy, box.X - bounds.X * sx - bounds.Y * tilt, box.Y - bounds.Y * sy );
+					path.Transform( &fit );
+				};
+				outline( series, L"STORM HAWKS", { 45, 55, 346, 41 } );
+				outline( title, L"SKY RACE", { 24, 108, 391, 71 } );
+			}
+		};
+
+		class Hud
+		{
+			Art& art;
+			Graphics& g;
+			const Frame& f;
+			const float w, h;
+			StringFormat style;
+
+			void label( Text text, float x, float y, float width, int size, Ink ink,
+			            StringAlignment align = StringAlignmentNear )
+			{
+				if ( text.empty() )
+					return;
+				const float em = static_cast<float>( size );
+				style.SetAlignment( align );
+				SolidBrush fill{ Color( ink ) };
+				g.DrawString( text.data(), static_cast<int>( text.size() ), art.font( size ),
+				              RectF( x, y - em, width, 2 * em ), &style, &fill );
+			}
+
+			void box( float x, float y, float width, float height, Ink ink )
+			{
+				SolidBrush fill{ Color( ink ) };
+				g.FillRectangle( &fill, x, y, width, height );
+			}
+
+			void shape( Ink ink, std::initializer_list<PointF> points )
+			{
+				SolidBrush fill{ Color( ink ) };
+				g.FillPolygon( &fill, points.begin(), static_cast<INT>( points.size() ) );
+			}
+
+			void line( float x, float y, float x2, float y2, Ink ink, float thickness = 1.5f )
+			{
+				Pen pen( Color( ink ), thickness );
+				g.DrawLine( &pen, x, y, x2, y2 );
+			}
+
+			void disc( float x, float y, float radius, Ink ink )
+			{
+				SolidBrush fill{ Color( ink ) };
+				g.FillEllipse( &fill, x - radius, y - radius, 2 * radius, 2 * radius );
+			}
+
+			void ring( float x, float y, float radius, Ink ink, float thickness )
+			{
+				Pen pen( Color( ink ), thickness );
+				g.DrawEllipse( &pen, x - radius, y - radius, 2 * radius, 2 * radius );
+			}
+
+			void plate( float x, float y, float width, float height, Ink ink, float clip = 10 )
+			{
+				const float r = x + width, b = y + height;
+				shape( ink,
+				       { { x + clip, y }, { r, y }, { r, b - clip }, { r - clip, b }, { x, b }, { x, y + clip } } );
+			}
+
+			void panel( float x, float y, float width, float height, Ink trim = aqua )
+			{
+				plate( x, y + 4, width, height, 0x6003111c );
+				plate( x, y, width, height, 0xee082436 );
+				line( x + 10, y, x + width, y, 0xaa77bac7 );
+				shape( trim, { { x, y + 10 },
+				               { x + 10, y },
+				               { x + 66, y },
+				               { x + 60, y + 5 },
+				               { x + 11, y + 5 },
+				               { x, y + 16 } } );
+			}
+
+			void key( float x, float y, Text name, float width, Ink fill = ivory, Ink ink = navy )
+			{
+				plate( x, y - 11, width, 27, 0x65010512, 5 );
+				plate( x, y - 13, width, 26, fill, 5 );
+				label( name, x, y - 1, width, 14, ink, middle );
+			}
+
+			void action( float x, float y, Text name, float width, Text caption, float span )
+			{
+				key( x, y, name, width );
+				label( caption, x + width + 8, y - 1, span - width - 8, 16, ivory );
+			}
+
+			void launch( float x, float y, float width, Text command )
+			{
+				plate( x, y + 4, width, 62, 0xffa04418 );
+				plate( x, y, width, 62, gold );
+				line( x + 10, y + 1, x + width, y + 1, 0xffffecaa, 2 );
+				key( x + 18, y + 31, L"ENTER", 69, navy, ivory );
+				label( command, x + 105, y + 29, width - 157, 23, navy );
+				const float edge = x + width - 41 + std::sin( f.seconds * 4 ) * 3;
+				for ( float offset : { 0.f, 12.f } )
+				{
+					const float p = edge + offset;
+					shape( navy, { { p, y + 19 },
+					               { p + 10, y + 31 },
+					               { p, y + 43 },
+					               { p + 7, y + 43 },
+					               { p + 17, y + 31 },
+					               { p + 7, y + 19 } } );
+				}
+			}
+
+			void crest( float x, float y, float scale )
+			{
+				// Wing pairs converge on a split tail. Local coordinates are centred
+				// on the badge so it can also be used as a compact pilot insignia.
+				const auto state = g.Save();
+				g.TranslateTransform( x, y );
+				g.ScaleTransform( scale, scale );
+				for ( int side : { -1, 1 } )
+				{
+					const float s = static_cast<float>( side );
+					shape( ivory,
+					       { { s * 48, -17 }, { s * 15, -11 }, { 0, 4 }, { 0, 19 }, { s * 19, 0 }, { s * 34, -4 } } );
+					shape( aqua, { { s * 29, 1 }, { s * 20, 4 }, { s * 4, 20 }, { s * 20, 12 } } );
+				}
+				shape( gold, { { -13, -6 }, { 0, -18 }, { 14, -6 }, { 0, 8 } } );
+				shape( navy, { { -5, -8 }, { 0, -13 }, { 5, -8 }, { 0, -3 } } );
+				g.Restore( state );
+			}
+
+			void coin( float x, float y, float r )
+			{
+				disc( x, y, r, gold );
+				ring( x, y, r * .72f, 0xffae521c, 1.5f );
+				shape( orange, { { x - r * .36f, y }, { x, y - r * .52f }, { x + r * .36f, y }, { x, y + r * .52f } } );
+			}
+
+			void pickups( float x, float y, float gap )
+			{
+				shape( aqua,
+				       { { x - 11, y - 4 }, { x - 6, y - 11 }, { x + 6, y - 11 }, { x + 11, y - 4 }, { x, y + 12 } } );
+				shape( ivory, { { x - 7, y - 5 }, { x, y - 10 }, { x, y + 7 } } );
+				label( std::to_wstring( f.crystals ), x + 19, y - 2, gap - 38, 22, ivory );
+				x += gap;
+				shape( gold, { { x, y - 13 },
+				               { x + 9, y - 13 },
+				               { x + 2, y - 3 },
+				               { x + 11, y - 3 },
+				               { x - 5, y + 14 },
+				               { x - 2, y + 3 },
+				               { x - 9, y + 3 } } );
+				label( std::to_wstring( f.boosts ), x + 19, y - 2, gap - 38, 22, ivory );
+			}
+
+			void emblem( float x, float y )
+			{
+				const auto state = g.Save();
+				g.TranslateTransform( x, y );
+				// Layered swept-back fins and a cut-steel outline keep the lettering
+				// readable against moving scenery, even with a bright horizon.
+				shape( 0xbc031e2e, { { -15, 59 },
+				                     { 222, 17 },
+				                     { 465, 59 },
+				                     { 432, 114 },
+				                     { 405, 195 },
+				                     { 247, 195 },
+				                     { 210, 218 },
+				                     { 179, 195 },
+				                     { -1, 195 },
+				                     { 26, 115 } } );
+				shape( aqua, { { -19, 42 },
+				               { 135, 58 },
+				               { 218, 18 },
+				               { 306, 58 },
+				               { 458, 42 },
+				               { 412, 97 },
+				               { 221, 96 },
+				               { 24, 97 } } );
+				shape( sea,
+				       { { -5, 49 }, { 116, 63 }, { 221, 28 }, { 341, 63 }, { 444, 49 }, { 408, 94 }, { 25, 94 } } );
+				shape( navy, { { 17, 46 },
+				               { 219, 39 },
+				               { 425, 46 },
+				               { 407, 90 },
+				               { 436, 90 },
+				               { 402, 189 },
+				               { 12, 189 },
+				               { 29, 90 } } );
+				shape(
+				    orange,
+				    { { 12, 177 }, { 406, 177 }, { 401, 191 }, { 243, 191 }, { 210, 207 }, { 177, 191 }, { 6, 191 } } );
+				crest( 220, 22, 1.43f );
+				Pen outline( Color( navy ), 9.f );
+				outline.SetLineJoin( LineJoinRound );
+				SolidBrush light{ Color( ivory ) };
+				g.DrawPath( &outline, &art.series );
+				g.FillPath( &light, &art.series );
+				g.DrawPath( &outline, &art.title );
+				LinearGradientBrush shine( PointF( 0, 103 ), PointF( 0, 185 ), Color( 0xffffed91 ),
+				                           Color( 0xffffa730 ) );
+				g.FillPath( &shine, &art.title );
+				g.Restore( state );
+			}
+
+			void menu()
+			{
+				LinearGradientBrush veil( PointF( 0, 0 ), PointF( 582, 0 ), Color( 0xbc041e33 ), Color( 0x00041e33 ) );
+				g.FillRectangle( &veil, 0.f, 0.f, 581.f, h );
+				emblem( 56, .10f * h );
+				const float x = 56, y = h - 253;
+				panel( x, y, 425, 118 );
+				crest( x + 54, y + 60, .83f );
+				line( x + 109, y + 22, x + 109, y + 96, 0x7355e3d1 );
+				label( L"PILOT", x + 131, y + 23, 96, 14, aqua );
+				label( L"N   /   CHANGE OR CREATE", x + 197, y + 23, 202, 14, gold, right );
+				label( wide( f.name ), x + 129, y + 53, 280, 30, ivory );
+				coin( x + 143, y + 90, 10 );
+				label( std::format( L"{} gold", f.gold ), x + 160, y + 89, 244, 17, gold );
+				launch( x, y + 132, 425, L"PLAY" );
+				panel( w - 327, h - 109, 299, 58 );
+				action( w - 307, h - 80, L"F1", 36, L"Controls", 141 );
+				action( w - 159, h - 80, L"ESC", 46, L"Quit", 118 );
+			}
+
+			void pilot()
+			{
+				panel( 26, 23, 296, 85 );
+				crest( 74, 64, .75f );
+				label( wide( f.name ), 127, 47, 178, 22, ivory );
+				coin( 139, 82, 10 );
+				label( std::to_wstring( f.gold ), 155, 81, 150, 17, gold );
+				if ( f.vehicle == "avatar" )
+					label( L"I   Bag", 234, 81, 67, 15, aqua, right );
+				panel( 26, 119, 296, 39 );
+				label( L"H   Chat", 43, 139, 84, 15, ivory );
+				if ( f.mailWaiting )
+					disc( 114, 139, 4.5f + 1.4f * std::sin( 6 * f.seconds ), gold );
+				label( L"L   Races", 131, 139, 91, 15, ivory );
+				label( L"F7   Maps", 228, 139, 88, 15, gold );
+			}
+
+			void trials()
+			{
+				const float x = w - 330;
+				panel( x, 23, 304, 85, gold );
+				label( L"TIME TRIALS", x + 18, 43, 262, 14, gold );
+				action( x + 20, 78, L"R", 29, L"Saharr", 129 );
+				action( x + 165, 78, L"C", 29, L"Cave", 128 );
+			}
+
+			void speed()
+			{
+				const float x = 26, y = h - 115;
+				panel( x, y, 264, 87 );
+				const bool plane = f.vehicle == "plane", bike = f.vehicle == "bike";
+				const auto pace = std::format( L"{:.0f}", std::abs( f.speed ) * 3.6f );
+				label( pace, x + 9, y + 41, 112, 45, ivory, right );
+				line( x + 136, y + 19, x + 136, y + 67, 0x8855e3d1 );
+				label( L"KM/H", x + 154, y + 26, 96, 14, aqua );
+				label( plane ? L"FLIGHT" : bike ? L"BIKE" : L"ON FOOT", x + 154, y + 55, 106, 18, ivory );
+			}
+
+			void controls( bool racing )
+			{
+				const bool foot = f.vehicle != "bike" && f.vehicle != "plane";
+				const bool plane = f.vehicle == "plane";
+				const float span = racing ? 588.f : foot ? 544.f : 638.f;
+				const float x = racing ? ( w - span ) / 2 : w - 26 - span;
+				const float y = h - 59;
+				panel( x, y - 31, span, 62 );
+				if ( racing )
+				{
+					action( x + 18, y, L"Q", 28, L"Transform", 134 );
+					action( x + 159, y, L"X", 28, L"Give up", 126 );
+					if ( plane )
+						action( x + 298, y, L"I / K", 49, L"Pitch", 127 );
+					else
+						action( x + 298, y, L"W / S", 57, L"Throttle", 151 );
+				}
+				else if ( foot )
+				{
+					action( x + 18, y, L"WASD", 61, L"Move", 133 );
+					action( x + 155, y, L"SPACE", 66, L"Jump", 139 );
+					action( x + 301, y, L"B", 28, L"Mount", 110 );
+				}
+				else
+				{
+					action( x + 18, y, L"Q", 28, L"Transform", 137 );
+					action( x + 157, y, L"E", 28, L"Dismount", 128 );
+					action( x + 293, y, L"SHIFT", 58, L"Boost", 122 );
+					if ( plane )
+						action( x + 420, y, L"I / K", 44, L"Pitch", 100 );
+					else
+						action( x + 420, y, L"A / D", 51, L"Steer", 108 );
+				}
+				action( x + span - 112, y, L"F1", 36, L"Help", 104 );
+			}
+
+			void compass()
+			{
+				const float cx = w / 2;
+				plate( cx - 135, 23, 270, 50, 0xdf072537 );
+				constexpr Text names[]{ L"N", L"NE", L"E", L"SE", L"S", L"SW", L"W", L"NW" };
+				// The tape moves left when turning right. Keep bearings positive
+				// through a full turn so a north crossing has no visible seam.
+				const float bearing = std::fmod( f.heading, 2 * pi ) * ( 180 / pi ) + 360;
+				const int nearTick = static_cast<int>( std::round( bearing / 15 ) );
+				for ( int tick = nearTick - 5; tick <= nearTick + 5; ++tick )
+				{
+					const float offset = ( static_cast<float>( tick ) * 15 - bearing ) * 1.65f;
+					if ( std::abs( offset ) > 115 )
+						continue;
+					const float x = cx + offset;
+					const bool major = tick % 3 == 0;
+					line( x, major ? 47.f : 51.f, x, 57, major ? ivory : ice );
+					if ( major )
+						label( names[ ( tick / 3 + 8 ) % 8 ], x - 23, 34, 46, 13, ivory, middle );
+				}
+				shape( gold, { { cx - 7, 73 }, { cx, 61 }, { cx + 7, 73 } } );
+			}
+
+			void arrow( float x, float y, float angle, float size, Ink ink )
+			{
+				const float s = std::sin( angle ) * size, c = std::cos( angle ) * size;
+				const auto point = [ & ]( float across, float ahead )
+				{
+					return PointF( x + across * c + ahead * s, y + across * s - ahead * c );
+				};
+				shape( ink, { point( 0, 1 ), point( .73f, -.78f ), point( 0, -.40f ), point( -.73f, -.78f ) } );
+			}
+
+			bool activeGate() const
+			{
+				return f.target >= 0 && static_cast<size_t>( f.target ) < f.gates.size();
+			}
+
+			void direction()
+			{
+				const Vec3 goal = guidance( f );
+				const float dx = goal.x - f.player.x, dz = goal.z - f.player.z, dy = goal.y - f.player.y;
+				const auto gate = f.gates[ f.target ];
+				const float distance = std::hypot( gate.x - f.player.x, gate.y - f.player.y, gate.z - f.player.z );
+				const float x = w / 2 - 135;
+				panel( x, 23, 270, 84, gold );
+				disc( x + 45, 65, 31, deep );
+				ring( x + 45, 65, 30, sea, 2 );
+				for ( float a : { 0.f, pi / 2, pi, -pi / 2 } )
+					disc( x + 45 + 27 * std::sin( a ), 65 - 27 * std::cos( a ), 1.6f, ice );
+				if ( dx != 0 || dz != 0 )
+					arrow( x + 45, 65, std::atan2( dx, dz ) - f.heading, 21, gold );
+				else
+					disc( x + 45, 65, 5, gold );
+				label( std::format( L"GATE {} / {}", f.target + 1, f.gates.size() ), x + 90, 44, 167, 15, gold );
+				label( std::format( L"{:.0f} m", distance ), x + 89, 75, 104, 24, ivory );
+				const float delta = std::round( dy );
+				if ( delta != 0 )
+				{
+					const float s = delta > 0 ? 1.f : -1.f;
+					shape( aqua, { { x + 192, 75 - s * 5 }, { x + 197, 75 + s * 4 }, { x + 187, 75 + s * 4 } } );
+					label( std::format( L"{:.0f} m", std::abs( delta ) ), x + 201, 75, 66, 14, aqua );
+				}
+			}
+
+			void radar()
+			{
+				// North-up, with the suggested road line and actual script gates separate.
+				const float cx = w - 124, cy = h - 126;
+				disc( cx, cy + 3, 98, 0x80021a28 );
+				disc( cx, cy, 96, 0xec082436 );
+				ring( cx, cy, 94, aqua, 2 );
+				ring( cx, cy, 79, 0x9068b4c0, 1 );
+				ring( cx, cy, 40, 0x6055b4c0, 1 );
+				line( cx - 88, cy, cx + 88, cy, 0x7055b4c0, 1 );
+				line( cx, cy - 78, cx, cy + 88, 0x7055b4c0, 1 );
+				label( L"N", cx - 15, cy - 86, 30, 12, ivory, middle );
+				float left = f.player.x, east = left, south = f.player.z, north = south;
+				const auto road = f.trackId >= 0 && f.gates.size() == 3 ? ridingLine( f.space == "cave_track" )
+				                                                        : std::span<const Vec3>{};
+				const auto fit = [ & ]( Vec3 p )
+				{
+					left = std::min( left, p.x );
+					east = std::max( east, p.x );
+					south = std::min( south, p.z );
+					north = std::max( north, p.z );
+				};
+				for ( const Vec3 p : f.gates )
+					fit( p );
+				for ( const Vec3 p : road )
+					fit( p );
+				const float factor = 136 / std::max( 1.f, std::hypot( east - left, north - south ) );
+				const auto locate = [ & ]( Vec3 p )
+				{
+					return PointF( cx + ( p.x - ( east + left ) / 2 ) * factor,
+					               cy - ( p.z - ( north + south ) / 2 ) * factor );
+				};
+				const PointF me = locate( f.player );
+				Pen roadPen( Color( aqua ), 2.2f );
+				for ( size_t i = 1; i < road.size(); ++i )
+					g.DrawLine( &roadPen, locate( road[ i - 1 ] ), locate( road[ i ] ) );
+				if ( activeGate() )
+				{
+					const auto goal = locate( guidance( f ) );
+					Pen guide( Color( gold ), 2.5f );
+					g.DrawLine( &guide, me, goal );
+				}
+				for ( size_t i = 0; i < f.gates.size(); ++i )
+				{
+					const auto p = locate( f.gates[ i ] );
+					const bool next = i == static_cast<size_t>( f.target );
+					disc( p.X, p.Y, 6, next ? gold : aqua );
+					disc( p.X, p.Y, 3, navy );
+					if ( next )
+						ring( p.X, p.Y, 11 + 1.5f * std::sin( f.seconds * 5 ), gold, 2 );
+				}
+				for ( const auto& actor : f.actors )
+				{
+					if ( !actor.ghost && !actor.model.starts_with( "crystal" ) && !actor.model.starts_with( "boost" ) )
+						continue;
+					if ( actor.model == "crystal_holder" )
+						continue;
+					auto point = locate( actor.position );
+					if ( std::hypot( point.X - cx, point.Y - cy ) > 88 )
+						continue;
+					if ( actor.ghost )
+						arrow( point.X, point.Y, actor.yaw, 10, aqua );
+					else
+						disc( point.X, point.Y, 3, actor.model.starts_with( "boost" ) ? gold : 0xff62afff );
+				}
+				arrow( me.X, me.Y, f.heading, 13, deep );
+				arrow( me.X, me.Y, f.heading, 10, ivory );
+			}
+
+			void holders()
+			{
+				const float x = w - 255;
+				panel( x, 119, 229, 44 );
+				for ( int i = 0; i < 3; ++i )
+				{
+					const float at = x + 15 + 71 * i;
+					const bool full = ( f.held & ( 1 << i ) ) != 0;
+					label( std::to_wstring( i + 1 ), at, 141, 21, 18, full ? ivory : ice );
+					shape( full ? 0xff57dfff : sea,
+					       { { at + 32, 128 }, { at + 42, 140 }, { at + 32, 153 }, { at + 22, 140 } } );
+				}
+			}
+
+			void race()
+			{
+				panel( 26, 23, 337, 84 );
+				label( area( f ), 43, 44, 183, 16, aqua );
+				label( clockText( f.elapsed ), 41, 74, 191, 28, ivory );
+				line( 235, 41, 235, 91, 0x8855e3d1 );
+				label( L"LAP", 244, 44, 109, 14, aqua, middle );
+				label( std::format( L"{} / {}", f.laps, f.totalLaps ), 244, 74, 109, 24, ivory, middle );
+				panel( w - 255, 23, 229, 84, gold );
+				label( L"CRYSTALS", w - 238, 44, 106, 14, aqua );
+				label( L"BOOSTS", w - 133, 44, 99, 14, gold );
+				pickups( w - 225, 77, 105 );
+				if ( !f.rivalry.empty() )
+				{
+					panel( 26, 118, 383, 37 );
+					label( wide( f.rivalry ), 40, 136, 355, 16, ivory );
+				}
+				if ( activeGate() )
+					direction();
+				if ( !f.gates.empty() && f.trackId < 0 )
+					radar();
+				if ( !f.message.empty() )
+				{
+					const float cy = .29f * h;
+					panel( w / 2 - 164, cy - 46, 328, 92, gold );
+					label( wide( f.message ), w / 2 - 153, cy - 4, 306, 50, gold, middle );
+				}
+			}
+
+			void results()
+			{
+				box( 0, 0, w, h, 0x78021425 );
+				const float x = w / 2 - 285, y = h / 2 - 218;
+				panel( x, y, 570, 436, gold );
+				crest( x + 285, y + 47, 1.08f );
+				const bool quit = f.message == "GAVE UP";
+				label( quit ? L"RACE ABANDONED" : L"RACE RESULTS", x + 20, y + 94, 530, 32, ivory, middle );
+				label( area( f ), x + 20, y + 130, 530, 18, aqua, middle );
+				line( x + 35, y + 161, x + 535, y + 161, 0x8055e3d1 );
+				label( wide( f.result ), x + 20, y + 199, 530, 29, gold, middle );
+				if ( !f.rivalry.empty() )
+					label( wide( f.rivalry ), x + 20, y + 232, 530, 16, aqua, middle );
+				label( L"TIME", x + 46, y + 260, 175, 14, aqua );
+				label( quit ? L"--:--" : clockText( f.elapsed ), x + 44, y + 297, 179, 26, ivory );
+				label( L"CRYSTALS", x + 243, y + 260, 120, 14, aqua );
+				label( L"BOOSTS", x + 398, y + 260, 120, 14, gold );
+				pickups( x + 257, y + 297, 155 );
+				launch( x + 37, y + 344, 496, L"RETURN" );
+			}
+
+			void pause()
+			{
+				box( 0, 0, w, h, 0x96051628 );
+				const float x = w / 2 - 254, y = h / 2 - 135;
+				panel( x, y, 508, 270, gold );
+				crest( x + 254, y + 46, 1.18f );
+				label( L"PAUSED", x + 20, y + 101, 468, 36, ivory, middle );
+				line( x + 41, y + 145, x + 467, y + 145, 0x8055e3d1 );
+				action( x + 65, y + 183, L"ESC", 53, L"Resume", 186 );
+				action( x + 294, y + 183, L"F1", 41, L"Controls", 165 );
+				label( L"ALT + F4    Quit game", x + 20, y + 231, 468, 16, ice, middle );
+			}
+
+			void help()
+			{
+				box( 0, 0, w, h, 0xa0051628 );
+				const float x = w / 2 - 440, y = h / 2 - 289;
+				panel( x, y, 880, 578, gold );
+				crest( x + 66, y + 49, .8f );
+				label( L"FLIGHT MANUAL", x + 127, y + 46, 472, 32, ivory );
+				action( x + 726, y + 49, L"ESC", 48, L"Back", 135 );
+				line( x + 35, y + 91, x + 845, y + 91, 0x8055e3d1 );
+				line( x + 440, y + 127, x + 440, y + 538, 0x6055e3d1 );
+				label( L"MOVEMENT", x + 43, y + 126, 360, 18, aqua );
+				label( L"TRIALS  /  SYSTEM", x + 478, y + 126, 360, 18, gold );
+				const auto row = [ & ]( int n, Text a, Text b, Text c, Text d )
+				{
+					const float cy = y + 176 + static_cast<float>( n ) * 44;
+					action( x + 43, cy, a, 103, b, 387 );
+					action( x + 478, cy, c, 94, d, 387 );
+				};
+				row( 0, L"WASD", L"Move  /  steer", L"N", L"Choose or create a pilot" );
+				row( 1, L"V / T", L"Hold to walk  /  turbo", L"I / G", L"Bag  /  nearby shop" );
+				row( 2, L"SPACE", L"Jump", L"RMB", L"Town actions and emotes" );
+				row( 3, L"B / E", L"Mount  /  dismount", L"H / L", L"Community  /  race times" );
+				row( 4, L"Q", L"Transform bike  /  plane", L"R / C", L"Saharr  /  Cave race" );
+				row( 5, L"I / K", L"Flight pitch up  /  down", L"1 2 3", L"Spend a crystal to boost" );
+				row( 6, L"SHIFT", L"Free ride boost", L"X", L"Abandon race" );
+				row( 7, L"F / F2", L"Free camera  /  recover", L"F7", L"Map studio  /  exit test" );
+				row( 8, L"ENTER", L"Play  /  accept results", L"F3 / F12", L"Debug  /  screenshot" );
+				label( L"Hold middle mouse to look and sidestep. In a race, follow the gates back to the start.",
+				       x + 28, y + 548, 824, 16, ice, middle );
+			}
+
+		public:
+			Hud( Art& resources, Graphics& graphics, const Frame& frame, float width, float height )
+			    : art( resources ), g( graphics ), f( frame ), w( width ), h( height )
+			{
+				style.SetFormatFlags( StringFormatFlagsNoWrap );
+				style.SetLineAlignment( middle );
+				style.SetTrimming( StringTrimmingEllipsisCharacter );
+			}
+
+			void draw()
+			{
+				if ( f.paused || f.help )
+				{
+					if ( f.help )
+						help();
+					else
+						pause();
+					return;
+				}
+				if ( f.panel || f.editing )
+					return;
+				if ( f.freeCamera )
+				{
+					plate( w / 2 - 312, h - 76, 624, 44, deep );
+					label( L"FREE CAMERA    WASD  Move     Arrows  Look     Q / E  Height     F  Exit", w / 2 - 302,
+					       h - 54, 604, 16, aqua, middle );
+					return;
+				}
+				if ( f.mode == "menu" )
+					menu();
+				else if ( f.mode == "results" )
+					results();
+				else if ( f.mode == "world" || f.mode == "race" )
+				{
+					const bool racing = f.mode == "race";
+					if ( racing )
+						race();
+					else if ( f.playtest )
+						holders();
+					else
+					{
+						pilot();
+						compass();
+						trials();
+					}
+					speed();
+					controls( racing );
+				}
+				if ( !f.notice.empty() )
+				{
+					const float y = f.mode == "menu" || f.mode == "results" ? 42.f : h - 154;
+					plate( w / 2 - 310, y - 25, 620, 50, 0xef051a2c );
+					label( wide( f.notice ), w / 2 - 292, y - 1, 584, 18, ivory, middle );
+				}
+			}
+		};
+	} // namespace
+
+	void drawHud( const Frame& frame, int width, int height, std::vector<uint32_t>& pixels )
+	{
+		if ( width <= 0 || height <= 0 )
+		{
+			pixels.clear();
+			return;
+		}
+		static Art art;
+		// A positive stride is top down. PARGB stores exactly the premultiplied
+		// little-endian BGRA bytes consumed by the renderer, no conversion pass.
+		pixels.resize( static_cast<size_t>( width ) * static_cast<size_t>( height ) );
+		Bitmap bitmap( width, height, width * 4, PixelFormat32bppPARGB, reinterpret_cast<BYTE*>( pixels.data() ) );
+		if ( bitmap.GetLastStatus() != Ok )
+			throw std::runtime_error( "Could not wrap HUD surface" );
+		Graphics graphics( &bitmap );
+		if ( graphics.Clear( Color( 0u ) ) != Ok )
+			throw std::runtime_error( "Could not clear HUD surface" );
+		graphics.SetPageUnit( UnitPixel );
+		graphics.SetSmoothingMode( SmoothingModeAntiAlias );
+		graphics.SetTextRenderingHint( TextRenderingHintAntiAliasGridFit );
+		const float sx = static_cast<float>( width ), sy = static_cast<float>( height );
+		const float scale = std::min( sx / 1280, sy / 720 );
+		graphics.ScaleTransform( scale, scale );
+		Hud( art, graphics, frame, sx / scale, sy / scale ).draw();
+		if ( graphics.GetLastStatus() != Ok )
+			throw std::runtime_error( "HUD drawing failed" );
+	}
 } // namespace sky

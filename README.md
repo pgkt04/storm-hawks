@@ -1,3 +1,4 @@
+# Storm Hawks: Sky Race
 ![Storm Hawks Sky Race](resources/offline.png)
 
 | Playable now | Roadmap |
@@ -7,8 +8,6 @@
 | Saharr and Cave time trials (crystals, ghosts) | Live multiplayer races |
 | Local preset chat and trades between saved pilots | Live chat and trading |
 | Local map editing and playtesting | Sharing custom courses online |
-
-[Full feature list and controls](FEATURES.md)
 
 # How to run
 
