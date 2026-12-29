@@ -634,8 +634,8 @@ namespace sky
             // Halfway into this bank is where the right engine's flame used to fall off.
             const bool banking = i > 31 && i < 53;
             step(banking ? -.5f : 0, 1, i < 70 ? 1.f : 0.f);
-            if (banking)
-              m_renderer.draw(m_f);
+            // Clip blends start from the last drawn pose, so a skipped frame would bend the wings.
+            m_renderer.draw(m_f);
             if (i == 52)
             {
               expect(pilot().clip == "leftplane" && !m_f.insidePilot(), "banking plane is not in view");
