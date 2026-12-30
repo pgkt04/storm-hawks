@@ -3,6 +3,7 @@
 #include "canvas.hpp"
 #include <array>
 #include <cstdint>
+#include <span>
 
 namespace sky
 {
@@ -106,6 +107,14 @@ namespace sky
       std::array<Vec3, 2> points;
       float born;
     };
+
+    // A corner of the line being drawn, in pixels.
+    struct Joint
+    {
+      float x, y, half;
+      ui::Color color;
+      float alpha;
+    };
     struct Brush;
 
     std::array<Particle, 320> m_particles;
@@ -114,6 +123,7 @@ namespace sky
     size_t m_particle_count = 0, m_pulse_count = 0, m_trail_count = 0, m_trail_next = 0;
     std::vector<Item> m_items, m_seen;
     Geometry m_geometry;
+    std::vector<Joint> m_joints;
     std::string m_space, m_mode, m_vehicle;
     Vec3 m_player;
     float m_seconds = 0, m_speed = 0, m_boost_until = 0, m_shifted_at = -1;

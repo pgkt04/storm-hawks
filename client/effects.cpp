@@ -155,11 +155,13 @@ namespace sky
     };
 
     Geometry& out;
+    std::vector<Joint>& joints;
     View view;
     std::array<Zone, 5> zones;
     size_t zoneCount = 0;
 
-    Brush(Geometry& geometry, const Frame& f, float width, float height) : out(geometry), view(f, width, height)
+    Brush(Geometry& geometry, std::vector<Joint>& line, const Frame& f, float width, float height)
+        : out(geometry), joints(line), view(f, width, height)
     {
       const float s = std::min(width / 1280, height / 720), mid = width / 2;
       // Offscreen vertices count too: their alpha interpolates onto the edge.
@@ -244,53 +246,100 @@ namespace sky
 
     void ribbon(const End& a, const End& b)
     {
-      float x, y, end_x, end_y, depth;
-      if (std::max(a.alpha, b.alpha) <= invisible || !view.project(a.at, x, y, depth) || !view.project(b.at, end_x, end_y, depth))
-        return;
-      // Trails cross several metres near the lens. Sample the readout and
-      // lens fades along the way instead of only at both far ends.
-      const float span = std::hypot(end_x - x, end_y - y);
-      const int pieces = std::clamp(static_cast<int>(std::ceil(span / (view.height * .04f))), 1, 20);
-      End from = a;
-      for (int i = 1; i <= pieces; ++i)
-      {
-        const float t = static_cast<float>(i) / static_cast<float>(pieces);
-        const End to{mix(a.at, b.at, t), mix(a.width, b.width, t), t < .5f ? a.color : b.color, mix(a.alpha, b.alpha, t)};
-        strip(from, to);
-        from = to;
-      }
+      const std::array path{a, b};
+      ribbon(path);
     }
 
-    void strip(const End& a, const End& b)
+    void ribbon(std::span<const End> path)
     {
-      float ax, ay, az, bx, by, bz;
-      if (std::max(a.alpha, b.alpha) <= invisible || !view.project(a.at, ax, ay, az) || !view.project(b.at, bx, by, bz))
-        return;
-      const float dx = bx - ax, dy = by - ay, span = std::hypot(dx, dy);
-      if (span < .01f)
-        return;
-      const float thick = view.height * .06f;
-      const float half_a = std::clamp(view.pixels(a.width, az), .8f, thick), half_b = std::clamp(view.pixels(b.width, bz), .8f, thick),
-                  edge = std::max(half_a, half_b);
-      if (outside(std::min(ax, bx) - edge, std::min(ay, by) - edge, std::max(ax, bx) + edge, std::max(ay, by) + edge))
-        return;
-
-      // Transparent on both sides of an opaque centre line.
-      const uint32_t base = next();
-      const auto across = [&](float x, float y, float half, ui::Color color, float alpha)
+      const End* last = nullptr;
+      float x = 0, y = 0;
+      for (const End& end : path)
       {
-        const float nx = -dy / span * half, ny = dx / span * half;
-        vertex(x - nx, y - ny, color, 0);
-        vertex(x, y, color, alpha);
-        vertex(x + nx, y + ny, color, 0);
-      };
-      across(ax, ay, half_a, a.color, a.alpha * lens(az));
-      across(bx, by, half_b, b.color, b.alpha * lens(bz));
-      for (const uint32_t i : {base, base + 1})
-      {
-        triangle(i, i + 1, i + 4);
-        triangle(i, i + 4, i + 3);
+        float end_x, end_y, depth;
+        if (!view.project(end.at, end_x, end_y, depth))
+        {
+          stroke();
+          last = nullptr;
+          continue;
+        }
+        // Trails cross several metres near the lens. Sample the readout and
+        // lens fades along the way instead of only at the given points.
+        const End& from = last ? *last : end;
+        const float gap = last ? std::hypot(end_x - x, end_y - y) : 0;
+        const int pieces = std::clamp(static_cast<int>(std::ceil(gap / (view.height * .04f))), 1, 20);
+        for (int i = 1; i <= pieces; ++i)
+        {
+          const float t = static_cast<float>(i) / static_cast<float>(pieces);
+          join({mix(from.at, end.at, t), mix(from.width, end.width, t), t < .5f ? from.color : end.color, mix(from.alpha, end.alpha, t)});
+        }
+        last = &end;
+        x = end_x;
+        y = end_y;
       }
+      stroke();
+    }
+
+    void join(const End& end)
+    {
+      float x, y, depth;
+      if (!view.project(end.at, x, y, depth))
+        return;
+      const Joint joint{x, y, std::clamp(view.pixels(end.width, depth), .8f, view.height * .06f), end.color, end.alpha * lens(depth)};
+      // A wide line cannot follow corners much closer together than its width.
+      const size_t count = joints.size();
+      if (count > 1 && std::hypot(joints[count - 1].x - joints[count - 2].x, joints[count - 1].y - joints[count - 2].y) < joint.half * .5f)
+        joints.back() = joint;
+      else
+        joints.push_back(joint);
+    }
+
+    // Unit direction from one joint to the next.
+    ui::Point along(size_t i) const
+    {
+      const float dx = joints[i + 1].x - joints[i].x, dy = joints[i + 1].y - joints[i].y, gap = std::hypot(dx, dy);
+      return gap < .01f ? ui::Point{} : ui::Point{dx / gap, dy / gap};
+    }
+
+    // Transparent on both sides of an opaque centre line.
+    void corner(size_t i)
+    {
+      const Joint& at = joints[i];
+      const ui::Point before = along(i ? i - 1 : 0), after = along(std::min(i, joints.size() - 2));
+      const float x = before.x + after.x, y = before.y + after.y, sum = std::hypot(x, y);
+      // A mitre keeps the width through a bend. Capped, or a sharp one grows a point.
+      const float mitre = sum < .01f ? 0 : at.half * std::min(2 / sum, 1.2f) / sum;
+      vertex(at.x + y * mitre, at.y - x * mitre, at.color, 0);
+      vertex(at.x, at.y, at.color, at.alpha);
+      vertex(at.x - y * mitre, at.y + x * mitre, at.color, 0);
+    }
+
+    // Neighbouring pieces share their corner, so a bend neither tears nor doubles up.
+    void stroke()
+    {
+      bool joined = false;
+      for (size_t i = 0; i + 1 < joints.size(); ++i)
+      {
+        const Joint &a = joints[i], &b = joints[i + 1];
+        const float edge = 1.2f * std::max(a.half, b.half);
+        if (std::max(a.alpha, b.alpha) <= invisible ||
+            outside(std::min(a.x, b.x) - edge, std::min(a.y, b.y) - edge, std::max(a.x, b.x) + edge, std::max(a.y, b.y) + edge))
+        {
+          joined = false;
+          continue;
+        }
+        if (!joined)
+          corner(i);
+        corner(i + 1);
+        joined = true;
+        const uint32_t base = next() - 6;
+        for (const uint32_t v : {base, base + 1})
+        {
+          triangle(v, v + 1, v + 4);
+          triangle(v, v + 4, v + 3);
+        }
+      }
+      joints.clear();
     }
 
     // Ellipse in the pose's local XY plane.
@@ -636,30 +685,29 @@ namespace sky
 
   void Effects::paint_trail(Brush& brush, const Mount& mount, size_t side) const
   {
-    if (!m_trail_count)
-      return;
-    const bool boosting = mount.jets && m_seconds < m_boost_until;
-    const auto left = [&](float born)
+    const auto trace = [&](float metres, ui::Color color, float strength)
     {
-      return 1 - (m_seconds - born) / trailLife;
-    };
-    Vec3 newer = boosting ? mount.jets->thrust[side] : wake(0).points[side];
-    float born = m_seconds;
-    for (size_t age = 0; age < m_trail_count; ++age)
-    {
-      const auto& t = wake(age);
-      const Vec3 at = t.points[side];
-      // A gap in time separates two boosts; it is not a segment to fill.
-      if (born - t.born < .2f && (age || boosting))
+      std::array<Brush::End, std::tuple_size_v<decltype(m_trail)> + 1> path;
+      size_t count = 0;
+      float born = m_seconds;
+      if (mount.jets && m_seconds < m_boost_until)
+        path[count++] = {mount.jets->thrust[side], metres, color, strength};
+      for (size_t age = 0; age < m_trail_count; ++age)
       {
-        const float a = left(born), b = left(t.born);
-        constexpr float halo = trailWidth * 1.6f, core = trailWidth * .5f;
-        brush.ribbon({newer, halo, energy, a * .5f}, {at, halo, energy, b * .5f});
-        brush.ribbon({newer, core, white, a * .75f}, {at, core, white, b * .75f});
+        const auto& t = wake(age);
+        // A gap in time separates two boosts; it is not a segment to fill.
+        if (born - t.born >= .2f)
+        {
+          brush.ribbon({path.data(), count});
+          count = 0;
+        }
+        path[count++] = {t.points[side], metres, color, strength * (1 - (m_seconds - t.born) / trailLife)};
+        born = t.born;
       }
-      newer = at;
-      born = t.born;
-    }
+      brush.ribbon({path.data(), count});
+    };
+    trace(trailWidth * 1.6f, energy, .5f);
+    trace(trailWidth * .5f, white, .75f);
   }
 
   void Effects::paint_jet(Brush& brush, const Mount& mount, size_t side) const
@@ -791,7 +839,7 @@ namespace sky
     remember(f, mount);
     if (!m_particle_count && !m_pulse_count && !m_trail_count && !mount.jets)
       return;
-    Brush brush(m_geometry, f, screen.width, screen.height);
+    Brush brush(m_geometry, m_joints, f, screen.width, screen.height);
     paint(brush, mount);
     ui::mesh(m_geometry.vertices, m_geometry.indices);
   }

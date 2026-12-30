@@ -118,6 +118,27 @@ namespace
       return ink;
     }
 
+    // How many pieces of a trail's halo cover a pixel.
+    int layers(float x, float y) const
+    {
+      const auto& [vertices, indices] = effects.drawn();
+      int count = 0;
+      for (size_t i = 0; i + 2 < indices.size(); i += 3)
+      {
+        int side = 0;
+        bool halo = true;
+        for (size_t n = 0; n < 3; ++n)
+        {
+          const auto& a = vertices[indices[i + n]];
+          const auto& b = vertices[indices[i + (n + 1) % 3]];
+          halo = halo && (a.color & 0xffffff) == 0x00a6e7;
+          side += (b.x - a.x) * (y - a.y) > (b.y - a.y) * (x - a.x) ? 1 : -1;
+        }
+        count += halo && std::abs(side) == 3;
+      }
+      return count;
+    }
+
     Ink step(float dt = tick)
     {
       f.seconds += dt;
@@ -300,6 +321,48 @@ namespace
     }
   }
 
+  // Loose pieces leave a notch outside a bend and paint a spike inside it.
+  void bending_trail()
+  {
+    for (const Vec3 turn : {Vec3{.7f, 0, 0}, Vec3{.4f, 0, .5f}, Vec3{.2f, .3f, 0}})
+    {
+      Stage s;
+      s.vehicle("bike");
+      s.sockets.thrust[1].x = 30; // out of view
+      s.f.speed = 33;
+      s.draw();
+      s.ride(33);
+      // Outlast the sparks of the boost itself.
+      for (int i = 0; i < 45; ++i)
+        s.ride(85);
+      const Vec3 corner = s.world(s.sockets.thrust[0]);
+      for (int i = 0; i < 4; ++i)
+      {
+        s.f.player = {s.f.player.x + turn.x, s.f.player.y + turn.y, s.f.player.z + turn.z};
+        s.step();
+      }
+      const View view(s.f, width, height);
+      float x, y, depth;
+      require(view.project(corner, x, y, depth), "trail corner is off screen");
+      const float radius = .5f * view.pixels(.24f, depth);
+      for (int i = 0; i < 64; ++i)
+      {
+        const float angle = (static_cast<float>(i) + .37f) * DirectX::XM_PI / 32;
+        const int pieces = s.layers(x + radius * std::cos(angle), y + radius * std::sin(angle));
+        require(pieces > 0, "boost trail tears open in a bend");
+        require(pieces == 1, "boost trail doubles up in a bend");
+      }
+      // Stopping stacks the samples, and backing up folds the trail onto itself.
+      s.step();
+      s.step();
+      for (int i = 0; i < 4; ++i)
+      {
+        s.f.player.z -= .5f;
+        s.step();
+      }
+    }
+  }
+
   void jets()
   {
     Stage s;
@@ -418,6 +481,7 @@ int main()
     surface();
     boosts();
     leaning_trail();
+    bending_trail();
     jets();
     transformation();
     race_events();
