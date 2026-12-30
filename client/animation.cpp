@@ -375,6 +375,12 @@ namespace sky
       return model == "avatar" || model == "bike" || model == "plane";
     }
 
+    // Whether a pose is fresh enough to fade from. Time runs backwards when a new session starts.
+    bool recent(float last, float seconds)
+    {
+      return seconds >= last && seconds - last < .5f;
+    }
+
     size_t mood(const std::string& clip)
     {
       if (clip == "wave001" || clip == "fistpump001")
@@ -446,7 +452,17 @@ namespace sky
       float started = 0, last = 0, fade = 0;
     };
 
-    std::vector<std::array<Player, 2>> slots; // vehicle or prop, then rider or walker
+    using Players = std::array<Player, 2>; // vehicle or prop, then rider or walker
+
+    struct Person
+    {
+      uint32_t id;
+      float seen;
+      Players players;
+    };
+
+    std::vector<Players> slots;
+    std::vector<Person> people; // no longer than the most seen within one memory span
     std::vector<Joint> scratch;
 
     const Rig& rig(const std::string& name) const
@@ -459,6 +475,7 @@ namespace sky
 
     void load(const Path& path);
     void check_staged() const;
+    Players& person(uint32_t id, float seconds);
     static bool play(Player& p, const Rig& rig, const std::string& name, float phase, float seconds);
     struct Composer;
   };
@@ -522,11 +539,28 @@ namespace sky
     }
   }
 
+  // A person out of sight for longer than a crossfade remembers gives up their place to the next one.
+  Animator::State::Players& Animator::State::person(uint32_t id, float seconds)
+  {
+    auto it = std::ranges::find(people, id, &Person::id);
+    if (it == people.end())
+    {
+      it = std::ranges::find_if(people, [&](const Person& p) { return !recent(p.seen, seconds); });
+      if (it == people.end())
+        it = people.emplace(it);
+      it->id = id;
+      for (Player& p : it->players)
+        p.rig = nullptr;
+    }
+    it->seen = seconds;
+    return it->players;
+  }
+
   // Leaves the pose in p.now and returns whether a crossfade is still running.
   bool Animator::State::play(Player& p, const Rig& rig, const std::string& name, float phase, float seconds)
   {
     const Clip& clip = rig.clips.at(name);
-    if (p.rig != &rig || !(seconds >= p.last && seconds - p.last < .5f))
+    if (p.rig != &rig || !recent(p.last, seconds))
     {
       p.rig = &rig;
       p.clip = name;
@@ -710,11 +744,19 @@ namespace sky
     return m_state->rigs.size();
   }
 
+  // The authored clips stay within 2.1 by 2.4 metres on foot and 5 by 4.2 with the wings out.
+  Box Animator::around(const std::string& model)
+  {
+    if (model == "avatar")
+      return {{0, 1.1f, 0}, {2.3f, 2.1f, 2.3f}};
+    return {{0, 1.2f, 0}, {5.8f, 4, 4}};
+  }
+
   void Animator::pose(const Actor& actor, size_t slot, const Appearance& look, float seconds, Figure& out)
   {
-    if (m_state->slots.size() <= slot)
+    if (!actor.id && m_state->slots.size() <= slot)
       m_state->slots.resize(slot + 1);
-    auto& [vehicle, body] = m_state->slots[slot];
+    auto& [vehicle, body] = actor.id ? m_state->person(actor.id, seconds) : m_state->slots[slot];
     out.parts.clear();
     out.fading = false;
     State::Composer composer{*m_state, actor, seconds, out};

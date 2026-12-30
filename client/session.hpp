@@ -1,6 +1,8 @@
 #pragma once
 #include "game.hpp"
 #include "audio.hpp"
+#include "rivals.hpp"
+#include "townsfolk.hpp"
 #include <map>
 #include <optional>
 #include <string_view>
@@ -88,43 +90,6 @@ namespace sky
   int item_price(int prototype);
   int item_style(int prototype);
   Rows phrase_tree();
-  struct Rider
-  {
-    Vec3 position{-165, 0, 365}, safe{-165, 0, 365};
-    std::string vehicle = "avatar";
-    double yaw = 0, pitch = 0, roll = 0, speed = 0, vertical = 0, side = 0, steer = 0, boost_until = 0, transform_until = 0,
-           mount_time = -100, gesture_time = 0;
-    bool grounded = false, walking = false, turbo = false;
-    std::string gesture;
-    double throttle = 0, drive_x = 0, drive_z = 0;
-    bool boosting = false;
-  };
-  struct Input
-  {
-    double dt, turn, forward, pitch;
-    bool jump;
-    double strafe, look;
-  };
-  struct Pickup
-  {
-    int kind = 0;
-    Vec3 position{};
-    float yaw = 0;
-    double taken = -1e6;
-    bool inside = false;
-  };
-  struct Course
-  {
-    std::string name, space;
-    int laps = 1;
-    bool circuit = true, plane = false;
-    Vec3 spawn{};
-    float yaw = 0;
-    std::vector<Vec3> gates;
-    std::vector<float> radii;
-    std::vector<Pickup> pickups;
-  };
-  Course stock_course(int index);
   std::vector<Actor> town_actors(double time);
   struct Trial
   {
@@ -168,6 +133,9 @@ namespace sky
     float preview_yaw = 0;
     Rider rider;
     Trial trial;
+    Rivals rivals;
+    Townsfolk town;
+    int chats = 0;
     std::string player_snapshot;
     explicit Session(Audio& sound_device) : audio(sound_device)
     {
@@ -216,6 +184,8 @@ namespace sky
     void race_end(bool abandon);
     void race_frame(Frame&) const;
     bool locked() const;
+    Rows rival_query(const Parts&);
+    std::string rival_command(const Parts&);
     Rows track_query(const Parts&);
     std::string track_command(const Parts&);
     void custom_tick();

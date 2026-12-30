@@ -458,6 +458,49 @@ namespace
     require(!s.step().visible, "effects covered the results");
   }
 
+  // Rivals and townspeople passing by must not trigger, move or tint any of the pilot's own effects.
+  void bystanders()
+  {
+    Stage alone, crowded;
+    for (auto* s : {&alone, &crowded})
+      s->vehicle("bike");
+    for (uint32_t id = 1; id <= 5; ++id)
+    {
+      Actor a;
+      a.id = id;
+      a.look.emplace().gender = static_cast<int>(id % 2);
+      a.sand = Vec3{};
+      crowded.f.actors.push_back(a);
+    }
+    size_t drawn = 0;
+    for (int i = 0; i < 40; ++i)
+    {
+      for (size_t n = 1; n < crowded.f.actors.size(); ++n)
+      {
+        Actor& a = crowded.f.actors[n];
+        a.model = (i + static_cast<int>(n)) % 3 ? "bike" : "plane";
+        a.clip = a.model == "bike" ? "bike_to_fly" : "fly_to_bike";
+        a.position = {static_cast<float>(i), 1, static_cast<float>(n)};
+      }
+      std::rotate(crowded.f.actors.begin() + 1, crowded.f.actors.begin() + 2, crowded.f.actors.end());
+      for (auto* s : {&alone, &crowded})
+      {
+        s->f.boosts = i > 10;
+        s->f.speed = 40;
+        s->f.seconds += tick;
+        s->f.player.z += 40 * tick;
+        s->draw();
+      }
+      const auto &a = alone.effects.drawn().vertices, &b = crowded.effects.drawn().vertices;
+      drawn += a.size();
+      require(
+        std::ranges::equal(a, b, [](const auto& l, const auto& r) { return l.x == r.x && l.y == r.y && l.color == r.color; }),
+        "people around the pilot changed the pilot's effects"
+      );
+    }
+    require(drawn > 0, "the pilot has no effects to compare");
+  }
+
   void readouts()
   {
     Stage s;
@@ -486,6 +529,7 @@ int main()
     transformation();
     race_events();
     lifecycle();
+    bystanders();
     readouts();
     return 0;
   }

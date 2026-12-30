@@ -2,6 +2,7 @@
 #include "effects.hpp"
 #include "game.hpp"
 #include "plates.hpp"
+#include "rivals.hpp"
 #include <DirectXCollision.h>
 #include <algorithm>
 #include <cmath>
@@ -16,7 +17,8 @@ namespace sky
     pilot,
     endo,
     arix,
-    lists
+    lists,
+    person
   };
 
   namespace
@@ -27,6 +29,10 @@ namespace sky
 
     // PlayerAvatar.enterWorld sets maxDistance; User.setVehicle clears the NPC caps.
     constexpr float reach = 10.f;
+    // Townsfolk::talk() turns down anyone past six and a half metres on the level.
+    constexpr float earshot = 6.f;
+    // Close enough to talk to someone without pointing at them.
+    constexpr float beside_me = 3.f;
     constexpr float sheetWidth = 347, sheetHeight = 483;
     // Values of Town::choice.
     enum Choice
@@ -46,6 +52,8 @@ namespace sky
     {
       if (actor.scale <= 0)
         return Spot::ground;
+      if (actor.id)
+        return actor.model == "avatar" || actor.model.starts_with("vendor") ? Spot::person : Spot::ground; // else riding by
       if (actor.pilot)
         return Spot::pilot;
       if (actor.model == "vendor")
@@ -84,6 +92,11 @@ namespace sky
       return spot == Spot::endo ? endoShop : arixShop;
     }
 
+    std::string_view name(const Actor& person)
+    {
+      return person.name.empty() ? std::string_view("Townsperson") : person.name;
+    }
+
     bool in_town(const Frame& f)
     {
       return f.mode == "world" && !f.custom;
@@ -114,19 +127,30 @@ namespace sky
       return best;
     }
 
+    const Actor* find_person(const Frame& f, uint32_t id)
+    {
+      const auto found = std::ranges::find(f.actors, id, &Actor::id);
+      return found == f.actors.end() ? nullptr : &*found;
+    }
+
     bool selectable(const Frame& f, const Actor& actor, Spot kind)
     {
       if (kind == Spot::ground)
         return false;
       if (kind == Spot::pilot)
         return !f.insidePilot();
-      return on_foot(f) && distance2(actor.position, f.player) <= reach * reach && !(sells(kind) && blocks_pilot(f, actor));
+      const float range = kind == Spot::person ? earshot : reach;
+      return on_foot(f) && distance2(actor.position, f.player) <= range * range && !(kind != Spot::lists && blocks_pilot(f, actor));
     }
 
-    DirectX::XMFLOAT3 half_extents(const Frame& f, Spot kind)
+    DirectX::XMFLOAT3 half_extents(const Frame& f, const Actor& actor, Spot kind)
     {
       switch (kind)
       {
+        case Spot::person:
+          return actor.model == "vendor"         ? half_extents(f, actor, Spot::endo)
+                 : actor.model == "vendor_human" ? half_extents(f, actor, Spot::arix)
+                                                 : DirectX::XMFLOAT3{.40f, 1.f, .34f};
         case Spot::endo:
           return {.78f, 1.128f, .62f};
         case Spot::arix:
@@ -162,9 +186,17 @@ namespace sky
       return v;
     }
 
+    // People carry their name here, and the badge covers it.
+    Vec3 crown(const Actor& person)
+    {
+      const float height = person.model == "avatar" ? 2.05f : 2.55f;
+      return {person.position.x, person.position.y + height * person.scale, person.position.z};
+    }
+
     struct Target
     {
       Spot spot = Spot::ground;
+      const Actor* actor = nullptr;
       Point label;
     };
 
@@ -184,14 +216,15 @@ namespace sky
         const Spot kind = identify(a);
         if (!selectable(f, a, kind))
           continue;
-        const auto body = volume(a, half_extents(f, kind));
+        const auto body = volume(a, half_extents(f, a, kind));
         float t;
         if (!body.box.Intersects(eye, ray, t) || t < .12f || t >= first)
           continue;
         first = t;
         hit.spot = kind;
+        hit.actor = &a;
         float depth;
-        if (!view.project(body.top, hit.label.x, hit.label.y, depth))
+        if (!view.project(kind == Spot::person ? crown(a) : body.top, hit.label.x, hit.label.y, depth))
           hit.label = {x, y};
       }
       if (hit.spot != Spot::ground && hit.spot != Spot::pilot)
@@ -204,24 +237,69 @@ namespace sky
       return hit;
     }
 
+    // Someone within arm's reach. A shopkeeper or the console closer by keeps the pilot's attention.
+    Target neighbour(Game& game, const Frame& f)
+    {
+      if (!on_foot(f))
+        return {};
+      const Actor* best = nullptr;
+      float first = beside_me * beside_me;
+      Spot spot = Spot::ground;
+      for (const auto& a : f.actors)
+      {
+        const Spot kind = identify(a);
+        const float d = distance2(a.position, f.player);
+        if (kind == Spot::pilot || d > first || !selectable(f, a, kind))
+          continue;
+        first = d;
+        spot = kind;
+        best = &a;
+      }
+      if (spot != Spot::person)
+        return {};
+      const auto& in = ui::input();
+      const View view(f, in.width, in.height);
+      Target hit{spot, best};
+      float depth;
+      if (!view.project(crown(*best), hit.label.x, hit.label.y, depth))
+        return {};
+      if (hit.label.x < 0 || hit.label.y < 0 || hit.label.x >= in.width || hit.label.y >= in.height)
+        return {};
+      constexpr float chest = 1.2f;
+      const Vec3 from{f.player.x, f.player.y + chest, f.player.z};
+      const Vec3 to{best->position.x, best->position.y + chest, best->position.z};
+      float wall;
+      return game.collision().ray(from, to, wall) ? Target{} : hit;
+    }
+
     float hud_scale()
     {
       const auto& in = ui::input();
       return std::max(.8f, std::min(in.width / 1280, in.height / 720));
     }
 
-    void badge(const Target& hit)
+    void badge(const Target& hit, bool menu)
     {
       if (hit.spot == Spot::ground || hit.spot == Spot::pilot)
         return;
+      const bool person = hit.spot == Spot::person;
+      // Their speech bubble takes this place.
+      if (person && !hit.actor->says.empty())
+        return;
       const auto& in = ui::input();
       const float scale = hud_scale(), size = 16 * scale, margin = 12 * scale;
-      const std::string_view who = name(hit.spot);
-      const auto actions = std::format("LMB  {}      RMB  Actions", hit.spot == Spot::lists ? "Races" : "Buy & sell");
+      const std::string_view who = person ? name(*hit.actor) : name(hit.spot);
+      const auto actions = std::format(
+        "LMB  {}{}",
+        person                    ? "Talk"
+        : hit.spot == Spot::lists ? "Races"
+                                  : "Buy & sell",
+        menu ? "      RMB  Actions" : ""
+      );
       const float lead = ui::measure(who, size, true) + 18 * scale;
       const float w = lead + ui::measure(actions, size) + margin * 2, h = 34 * scale;
       const float x = std::clamp(hit.label.x - w * .5f, 6.f, std::max(6.f, in.width - w - 6));
-      const float y = std::clamp(hit.label.y - h - 14 * scale, 6.f, std::max(6.f, in.height - h - 6));
+      const float y = std::clamp(hit.label.y - h - (person ? 0 : 14 * scale), 6.f, std::max(6.f, in.height - h - 6));
       ui::tag({x, y, w, h}, scale);
       ui::text({x + margin, y, lead, h}, who, ui::gold, size, ui::left, true);
       ui::text({x + margin + lead, y, w - lead - margin, h}, actions, ui::cream, size);
@@ -308,6 +386,16 @@ namespace sky
     return vendor;
   }
 
+  uint32_t Town::person(Game& game, const Frame& f, float x, float y)
+  {
+    if (!in_town(f) || !on_foot(f))
+      return 0;
+    auto hit = pick(game, f, x, y);
+    if (hit.spot == Spot::ground || hit.spot == Spot::pilot)
+      hit = neighbour(game, f);
+    return hit.spot == Spot::person ? hit.actor->id : 0;
+  }
+
   int Town::use(Game& game, const Frame& f, float x, float y) const
   {
     if (!in_town(f) || !on_foot(f))
@@ -325,8 +413,13 @@ namespace sky
       if (const auto* goal = nearest(f, m_guide))
         direction(f, m_guide, *goal);
     }
-    if (on_foot(f))
-      badge(pick(game, f, ui::input().x, ui::input().y));
+    if (!on_foot(f))
+      return;
+    const auto hit = pick(game, f, ui::input().x, ui::input().y);
+    if (hit.spot == Spot::ground || hit.spot == Spot::pilot)
+      badge(neighbour(game, f), hit.spot == Spot::ground);
+    else
+      badge(hit, true);
   }
 
   void Town::reset()
@@ -335,6 +428,8 @@ namespace sky
     m_opening = m_closing = false;
     m_page = Page::world;
     m_selected = Spot::ground;
+    m_person = 0;
+    m_person_name.clear();
     m_error.clear();
   }
 
@@ -374,7 +469,17 @@ namespace sky
     const auto frame = sheet.at(0, 0, sheetWidth, sheetHeight);
     // The click that opened the menu belongs to the world.
     if (std::exchange(m_opening, false))
-      m_selected = pick(game, f, m_anchor_x, m_anchor_y).spot;
+    {
+      auto hit = pick(game, f, m_anchor_x, m_anchor_y);
+      if (hit.spot == Spot::ground)
+        hit = neighbour(game, f);
+      m_selected = hit.spot;
+      if (hit.spot == Spot::person)
+      {
+        m_person = hit.actor->id;
+        m_person_name = name(*hit.actor);
+      }
+    }
     else if (in.right_pressed || (in.pressed && !ui::hover(frame)))
       return false;
 
@@ -424,7 +529,9 @@ namespace sky
       }
       x += 74.5f;
     }
-    if (target && m_selected != Spot::pilot)
+    if (m_selected == Spot::person)
+      resident(game, f, sheet);
+    else if (target && m_selected != Spot::pilot)
     {
       const float distance = std::sqrt(distance2(target->position, f.player));
       const bool ready = on_foot(f) && distance <= reach;
@@ -498,6 +605,38 @@ namespace sky
     const char* label = seller < 0 ? "No shop in reach" : seller == 0 ? "Shop at Endo's    G" : "Shop at Arix's    G";
     if (wide(sheet, 270, label, seller >= 0))
       choose(seller + endoShop);
+  }
+
+  // They walk on while the sheet is open, so every frame looks for them again.
+  void Town::resident(Game& game, const Frame& f, const Plate& sheet)
+  {
+    const auto* person = find_person(f, m_person);
+    const bool racer = find_racer(m_person) != nullptr;
+    const float distance = person ? std::sqrt(distance2(person->position, f.player)) : 0;
+    const bool riding = person && identify(*person) != Spot::person;
+    const bool ready = person && !riding && on_foot(f) && distance <= earshot;
+    ui::squeeze(
+      sheet.at(30, 160, 284, 22),
+      std::format("{}{}    /    {}", m_person_name, racer ? "  (Racer)" : "", person ? std::format("{:.1f} m", distance) : "gone"),
+      ui::gold, 16 * sheet.scale, ui::left, true
+    );
+    if (wide(sheet, 184, "Talk", ready))
+      command(game, std::format("town|talk|{}", m_person).c_str());
+    if (racer)
+    {
+      if (wide(sheet, 227, "Challenge on Saharr", ready))
+        command(game, std::format("rivals|duel|{}|0", m_person).c_str());
+      if (wide(sheet, 270, "Challenge on Cave", ready))
+        command(game, std::format("rivals|duel|{}|1", m_person).c_str());
+    }
+    const char* advice = !person       ? "They have gone. Look around town."
+                         : riding      ? "They are riding. Wait until they stop."
+                         : !on_foot(f) ? "Dismount to talk."
+                         : !ready      ? "Approach within 6 m to talk."
+                         : racer       ? "A duel is just the two of you."
+                                       : "";
+    if (m_error.empty())
+      ui::text(sheet.at(30, 316, 284, 20), advice, ui::muted, 14 * sheet.scale, ui::center);
   }
 
   void Town::shortcuts(Game& game, const Frame& f, const Plate& sheet)

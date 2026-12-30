@@ -70,11 +70,11 @@ namespace sky
     bool m_enabled;
     std::array<Board, 2> m_courses;
     int m_page = 0, m_row = 0;
-    int m_challenge = -1, m_rival = -1;
+    int m_challenge = -1, m_ghost = -1;
     float m_last_world_time = 0;
     bool m_ghost_done = false;
     int m_race = -1, m_passed = 0;
     Run m_current;
-    std::string m_status;
+    std::string m_status, m_fault;
   };
 }

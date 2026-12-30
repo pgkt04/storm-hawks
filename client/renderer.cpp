@@ -639,6 +639,21 @@ float4 markerPS(Marker m):SV_Target {
       }
     };
 
+    // Farther off, a person is a few pixels.
+    constexpr float walker_range = 250, rider_range = 1200;
+
+    // Someone standing on the ground can shade it only a few metres away.
+    Box with_shadow(Box b, Vec3 sun)
+    {
+      const Vec3 half = scale(sun, -6);
+      return {plus(b.center, half), plus(b.extent, {std::abs(half.x), std::abs(half.y), std::abs(half.z)})};
+    }
+
+    const Appearance& worn(const Frame& f, const Actor& a)
+    {
+      return a.look ? *a.look : f.appearance;
+    }
+
     struct Columns
     {
       XMFLOAT4 x, y, z;
@@ -688,6 +703,11 @@ float4 markerPS(Marker m):SV_Target {
       GeometryBatch batch;
       const SkinMaterial* material = nullptr;
       DrawCB constants{};
+    };
+
+    struct Cloth
+    {
+      std::shared_ptr<Texture> color, mask;
     };
 
     struct SkinPool
@@ -803,6 +823,7 @@ float4 markerPS(Marker m):SV_Target {
     std::unordered_map<const SkinPiece*, SkinPool> skins;
     std::vector<Shown> shown; // figures posed this frame; capacity is kept between frames
     size_t shownCount = 0;
+    std::unordered_map<const SkinMaterial*, Cloth> cloths; // kept, or people coming and going would reload them
     Pass visible, casters, translucent;
     std::vector<SortedItem> sorted;
     std::vector<uint32_t> pixels;
@@ -1244,10 +1265,42 @@ float4 markerPS(Marker m):SV_Target {
     return cb;
   }
 
+  namespace
+  {
+    // Whether someone on foot covers any of the pilot, from the ground to the top of the head.
+    bool stands_before_pilot(const Frame& f, const Actor& actor)
+    {
+      constexpr float pilot_tall = 2.1f, overlap = .3f;
+      const bool wallop = actor.model != "avatar";
+      const float tall = (wallop ? 3.07f : 2.1f) * actor.scale;
+      const float width = (wallop ? .8f : .4f) * actor.scale + (f.vehicle == "avatar" ? .35f : 1);
+      const Vec3 ray = minus(f.camera, f.focus), offset = minus(actor.position, f.focus);
+      const float length = std::hypot(ray.x, ray.z);
+      const float along = length > 0 ? (offset.x * ray.x + offset.z * ray.z) / length : 0;
+      if (along < overlap)
+        return false;
+      const float part = std::min(along / length, 1.f);
+      const float side = std::hypot(offset.x - ray.x * part, offset.z - ray.z * part);
+      const float feet = std::lerp(f.player.y, f.camera.y, part), head = std::lerp(f.player.y + pilot_tall, f.camera.y, part);
+      return side < width && actor.position.y + tall > feet && actor.position.y < head;
+    }
+
+    bool holds_camera(const Frame& f, const Actor& rider)
+    {
+      const Vec3 d = minus(f.camera, rider.position);
+      return d.y > -1 && d.y < 3.2f && d.x * d.x + d.z * d.z < 2.7f * 2.7f;
+    }
+  }
+
   // The spawn vendor shares the player's position. As the player walks away,
   // keep the vendor out of the chase view until the camera has passed it.
   bool blocks_pilot(const Frame& f, const Actor& actor)
   {
+    if (actor.id || actor.look)
+    {
+      const bool rides = actor.model == "bike" || actor.model == "plane";
+      return !f.freeCamera && (rides ? holds_camera(f, actor) : stands_before_pilot(f, actor));
+    }
     const auto ray = minus(f.camera, f.focus);
     const auto offset = minus(actor.position, f.focus);
     const float length2 = ray.x * ray.x + ray.z * ray.z;
@@ -1281,8 +1334,11 @@ float4 markerPS(Marker m):SV_Target {
     auto& b = s.batch;
     if (s.material != &material)
     {
-      b.texture = texture(material.texture);
-      b.mask = material.mask.empty() ? nullptr : texture(material.mask, true);
+      const auto [cloth, fresh] = cloths.try_emplace(&material);
+      if (fresh)
+        cloth->second = {texture(material.texture), material.mask.empty() ? nullptr : texture(material.mask, true)};
+      b.texture = cloth->second.color;
+      b.mask = cloth->second.mask;
       s.material = &material;
     }
     const UINT c = material.color;
@@ -1320,15 +1376,16 @@ float4 markerPS(Marker m):SV_Target {
   }
 
   // Idle scenery in one clip frame is identical, so all of its actors share one posed copy.
+  // A person never shares: each keeps a crossfade of their own.
   Shown& Renderer::State::figure(const Frame& f, const Actor& a, size_t slot)
   {
-    const bool scenery = !a.pilot && !a.ghost;
+    const bool scenery = !a.pilot && !a.ghost && !a.id;
     if (scenery)
       for (size_t i = 0; i < shownCount; ++i)
       {
         const Actor& other = *shown[i].actor;
-        if (!shown[i].figure.fading && !other.pilot && !other.ghost && other.model == a.model && other.clip == a.clip &&
-            other.phase == a.phase)
+        if (!shown[i].figure.fading && !other.pilot && !other.ghost && !other.id && other.model == a.model && other.clip == a.clip &&
+            other.phase == a.phase && other.look == a.look)
           return shown[i];
       }
     if (shownCount == shown.size())
@@ -1336,7 +1393,7 @@ float4 markerPS(Marker m):SV_Target {
     Shown& s = shown[shownCount++];
     s.actor = &a;
     s.skins.clear();
-    animator->pose(a, slot, f.appearance, f.seconds, s.figure);
+    animator->pose(a, slot, worn(f, a), f.seconds, s.figure);
     return s;
   }
 
@@ -1347,9 +1404,9 @@ float4 markerPS(Marker m):SV_Target {
     translucent.reset();
     sorted.clear();
     const Frustum eye(cb.vp), sun(cb.light);
-    auto queue = [&](const GeometryBatch& m, const Transform& t, Box b, const LightRef& light)
+    auto queue = [&](const GeometryBatch& m, const Transform& t, Box b, const LightRef& light, bool shades = true)
     {
-      if (!m.blend && sun.sees(b))
+      if (!m.blend && shades && sun.sees(b))
         casters.add(m, t, light);
       if (!eye.sees(b))
         return;
@@ -1392,18 +1449,34 @@ float4 markerPS(Marker m):SV_Target {
       pool.used = 0;
     shownCount = 0;
     pilot_jets.reset();
+    size_t slot = 1;
     for (const Actor& a : f.actors)
     {
+      slot += !a.id; // people come and go without moving the scenery's crossfades
       if (a.model.empty() || a.scale == 0 || (a.pilot && f.insidePilot()))
         continue;
-      if (a.model.starts_with("vendor") && blocks_pilot(f, a))
+      if ((a.look || a.model.starts_with("vendor")) && !a.pilot && !a.ghost && blocks_pilot(f, a))
         continue;
+      const Transform parent = transform_of(a);
+      const bool person = a.look && !a.pilot && !a.ghost;
+      bool shades = true;
+      if (person)
+      {
+        const Box box = place_box(Animator::around(a.model), parent);
+        const bool walks = a.model == "avatar";
+        const Vec3 away = minus(box.center, f.camera);
+        const float range = walks ? walker_range : rider_range;
+        if (dot3(away, away) > range * range)
+          continue;
+        shades = sun.sees(box) && (!walks || eye.sees(with_shadow(box, lighting->sun())));
+        if (!shades && !eye.sees(box))
+          continue;
+      }
       const LightRef light = lighting->actor(a.model, a.position);
       if (animator && animator->plays(a.model))
       {
-        const Transform parent = transform_of(a);
         // Rows come and go with pickups; the pilot and the rival keep their own crossfade.
-        Shown& s = figure(f, a, a.pilot ? 0 : a.ghost ? 1 : 2 + static_cast<size_t>(&a - f.actors.data()));
+        Shown& s = figure(f, a, a.pilot ? 0 : a.ghost ? 1 : slot);
         if (a.pilot && !a.ghost && (a.model == "bike" || a.model == "plane"))
         {
           auto& jets = pilot_jets.emplace();
@@ -1418,15 +1491,14 @@ float4 markerPS(Marker m):SV_Target {
           continue;
         if (s.skins.empty())
           for (const auto& part : s.figure.parts)
-            s.skins.push_back(skin(part, s.figure, f.appearance, a.ghost && !a.pilot));
+            s.skins.push_back(skin(part, s.figure, worn(f, a), a.ghost && !a.pilot));
         for (const Skin* piece : s.skins)
-          queue(piece->batch, parent, box, light);
+          queue(piece->batch, parent, box, light, shades);
         continue;
       }
       auto found = models.find(a.model);
       if (found == models.end())
         throw std::runtime_error("actor model not staged: " + a.model);
-      const Transform parent = transform_of(a);
       for (const auto& m : found->second)
         for (const auto& p : m.placements)
         {
@@ -1643,6 +1715,7 @@ float4 markerPS(Marker m):SV_Target {
     context->PSSetShader(scenePS.Get(), nullptr, 0);
     geometry(translucent, false, true);
     dust.update(f.seconds, f.sand);
+    dust.update(f.seconds, f.actors);
     lighting->effects(context.Get(), f.camera, {cb.forward.x, cb.forward.y, cb.forward.z}, f.seconds, dust);
     if (debug.wireframe())
       context->RSSetState(raster.Get());

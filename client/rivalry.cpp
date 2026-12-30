@@ -39,6 +39,11 @@ namespace sky
       return length > 0 && length <= 15;
     }
 
+    bool contested(const Frame& f)
+    {
+      return !f.standings.empty() || std::ranges::any_of(f.actors, [](const Actor& a) { return a.id != 0; });
+    }
+
     bool plain(HANDLE file)
     {
       BY_HANDLE_FILE_INFORMATION info{};
@@ -203,7 +208,7 @@ namespace sky
       return false;
     choice = track;
     m_challenge = track;
-    m_rival = index;
+    m_ghost = index;
     return true;
   }
 
@@ -211,6 +216,7 @@ namespace sky
   {
     choice = -1;
     m_row = 0;
+    m_fault.clear();
   }
 
   Actor Rivalry::Run::pose(float clock) const
@@ -255,7 +261,7 @@ namespace sky
       if (clock == path.back().clock || (!gate && clock - path.back().clock < .1f))
         return true;
     }
-    const auto pilot = std::find_if(f.actors.begin(), f.actors.end(), [](const Actor& a) { return a.pilot; });
+    const auto pilot = std::find_if(f.actors.begin(), f.actors.end(), [](const Actor& a) { return a.pilot && !a.id; });
     if (pilot == f.actors.end() || path.size() == maxSamples)
       return false;
     const auto model = std::find(std::begin(forms), std::end(forms), pilot->model);
@@ -293,9 +299,9 @@ namespace sky
     }
     auto& b = m_courses[m_race];
     auto old = std::find_if(b.bests.begin(), b.bests.end(), [&](const Run& r) { return f.name == r.score.name; });
-    if (m_rival >= 0)
+    if (m_ghost >= 0)
     {
-      const float delta = score.time - b.bests[m_rival].score.time;
+      const float delta = score.time - b.bests[m_ghost].score.time;
       m_status = delta == 0 ? "Ghost tied" : std::format("{} by {:.2f}s", delta < 0 ? "Won" : "Lost", std::abs(delta));
     }
     else
@@ -325,7 +331,7 @@ namespace sky
 
   void Rivalry::clear_race()
   {
-    m_race = m_challenge = m_rival = -1;
+    m_race = m_challenge = m_ghost = -1;
     m_ghost_done = false;
     m_passed = 0;
     m_current = {};
@@ -337,7 +343,7 @@ namespace sky
     if (!m_enabled)
       return;
     // Frozen frames can be presented again without a fresh Game::update.
-    if (!f.actors.empty() && f.actors.back().ghost)
+    if (!f.actors.empty() && f.actors.back().ghost && !f.actors.back().id)
       f.actors.pop_back();
     f.rivalry.clear();
     const int id = f.trackId;
@@ -359,24 +365,29 @@ namespace sky
         return;
       m_page = m_race = id;
       if (m_challenge != m_race)
-        m_rival = -1;
+        m_ghost = -1;
       m_challenge = -1;
       std::copy(f.name.begin(), f.name.end(), m_current.score.name);
       const auto pb = personalBest(id, f.name);
-      if (m_rival >= 0)
+      if (m_ghost >= 0)
       {
-        const auto& opponent = m_courses[id].bests[m_rival].score;
+        const auto& opponent = m_courses[id].bests[m_ghost].score;
         m_status = std::format("Ghost: {}  {}", opponent.name, clock_text(opponent.time));
       }
       else if (pb > 0)
         m_status = "Personal best  " + clock_text(pb);
+    }
+    if (m_ghost >= 0 && contested(f))
+    {
+      m_ghost = -1;
+      m_status.clear();
     }
     if (m_passed >= 0)
     {
       if (f.target < 0)
       {
         if (!f.raceFinished)
-          m_status = m_rival >= 0 ? "Challenge forfeited" : "";
+          m_status = m_ghost >= 0 ? "Challenge forfeited" : "";
         else if (m_passed == laps[id] * 3 && f.name == m_current.score.name && sample(f, true))
           finish(f);
         else
@@ -410,9 +421,9 @@ namespace sky
               m_current.score.splits[m_passed - 1] = f.raceClock;
             ++m_passed;
           }
-          if (m_rival >= 0 && !m_ghost_done)
+          if (m_ghost >= 0 && !m_ghost_done)
           {
-            const auto& ghost = m_courses[id].bests[m_rival];
+            const auto& ghost = m_courses[id].bests[m_ghost];
             if (f.raceClock < ghost.path.back().clock)
             {
               f.actors.push_back(ghost.pose(f.raceClock));

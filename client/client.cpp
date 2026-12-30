@@ -476,12 +476,85 @@ namespace sky
           tap(VK_RETURN);
           input(104);
           expect(
-            m_f.mode == "world" && m_f.space == "saharr_test_2" && m_f.vehicle == "avatar" && m_f.actors.size() == 5 && m_f.gates.empty() &&
+            m_f.mode == "world" && m_f.space == "saharr_test_2" && m_f.vehicle == "avatar" && fixtures() == 5 && m_f.gates.empty() &&
               m_f.gold == balance,
             "forfeit did not restore a clean hub"
           );
           describe(m_log, m_f);
         }
+      }
+
+      // The console, three shopkeepers and the pilot. People come and go.
+      size_t fixtures() const
+      {
+        return std::ranges::count(m_f.actors, 0u, &Actor::id);
+      }
+
+      const Actor* person(uint32_t id) const
+      {
+        const auto found = std::ranges::find(m_f.actors, id, &Actor::id);
+        return found == m_f.actors.end() ? nullptr : &*found;
+      }
+
+      static bool on_foot(const Actor& actor)
+      {
+        return actor.id && actor.model != "bike" && actor.model != "plane";
+      }
+
+      // Runs toward somebody until they are within earshot.
+      bool approach(uint32_t id)
+      {
+        for (int i = 0; i < 60 * 8; ++i)
+        {
+          const Actor* who = person(id);
+          if (!who)
+            return false;
+          if (dist(who->position, m_f.player) < 3.5f)
+            return true;
+          const float bearing = std::atan2(who->position.x - m_f.player.x, who->position.z - m_f.player.z);
+          const float error = std::remainder(bearing - m_f.heading, 2 * std::numbers::pi_v<float>);
+          step(std::clamp(error * 3.f, -1.f, 1.f), std::abs(error) < .5f ? 1.f : 0.f);
+        }
+        return false;
+      }
+
+      void meet_people()
+      {
+        std::vector<std::pair<float, uint32_t>> people;
+        for (const Actor& actor : m_f.actors)
+          if (on_foot(actor))
+            people.emplace_back(dist(actor.position, m_f.player), actor.id);
+        expect(people.size() >= 8, "town is empty");
+        std::ranges::sort(people);
+        capture("townsfolk");
+        for (const auto& [distance, id] : people)
+        {
+          if (!approach(id))
+            continue;
+          expect(m_game.command("town|talk|" + std::to_string(id)).empty(), "nobody answered");
+          for (int i = 0; i < 50; ++i)
+          {
+            step();
+            m_renderer.draw(m_f);
+          }
+          const Actor* who = person(id);
+          expect(who && !who->says.empty() && !who->name.empty(), "conversation has no reply");
+          capture("talk");
+          return;
+        }
+        throw std::runtime_error("Nobody in town can be reached");
+      }
+
+      // Prize for the player's place among the rivals.
+      int place_prize() const
+      {
+        static constexpr int prizes[] = {100, 75, 50, 25};
+        const auto player = std::ranges::find(m_f.standings, true, &Placing::player);
+        expect(player != m_f.standings.end(), "player missing from the standings");
+        const auto place = static_cast<size_t>(player - m_f.standings.begin());
+        const auto finished = std::ranges::count_if(m_f.standings, [](const Placing& p) { return p.time >= 0; });
+        m_log << "Rivals place=" << place + 1 << " of=" << m_f.standings.size() << " finished=" << finished << std::endl;
+        return place + 1 == m_f.standings.size() ? 25 : prizes[std::min<size_t>(place, 3)];
       }
 
       const Actor& pilot() const
@@ -673,10 +746,14 @@ namespace sky
           capture("home");
           return;
         }
-        const bool cave = test == L"--cave";
-        expect(cave || test == L"--race", "unknown session type");
+        const bool cave = test == L"--cave", rivals = test == L"--rivals";
+        expect(cave || rivals || test == L"--race", "unknown session type");
+        if (rivals)
+          meet_people();
+        expect(m_game.command(rivals ? "rivals|level|normal" : "rivals|solo").empty(), "rivals setting refused");
         tap(cave ? 'C' : 'R');
         input(234);
+        expect(m_f.standings.size() == (rivals ? 6u : 0u), "wrong field of racers");
         expect(m_f.mode == "race" && m_f.gates.size() == 3 && m_f.totalLaps == (cave ? 1 : 2), "did not enter race");
         const auto line = ridingLine(cave);
         const float start_heading = std::atan2(line[1].x - m_f.player.x, line[1].z - m_f.player.z);
@@ -685,9 +762,11 @@ namespace sky
           return std::cos(m_f.heading - start_heading) > .999f && std::cos(pilot().yaw - start_heading) > .999f;
         };
         expect(aligned(), "countdown bike faces away from the starting straight");
-        capture(cave ? "cave-countdown" : "countdown");
+        capture(cave ? "cave-countdown" : rivals ? "grid" : "countdown");
         size_t corner = 1;
         int last = -1, stalled = 0, crossings = 0;
+        // Start late, so the race has to be won by overtaking.
+        int waiting = rivals ? 75 : 0;
         bool started = false, takeoff = false, got_crystal = false;
         int after_finish = 0;
         float nearest = 1e6f;
@@ -719,8 +798,9 @@ namespace sky
             input();
             continue;
           }
-          if (!started)
+          if (!started || waiting > 0)
           {
+            waiting -= started;
             step();
             continue;
           }
@@ -754,9 +834,11 @@ namespace sky
           float lift = std::clamp((goal.y - m_f.player.y) * .085f, -1.f, 1.f);
           float throttle = takeoff && std::abs(error) < .55f ? 1.f : 0.f;
           step(std::abs(error) < .015f ? 0.f : std::clamp(error * 3.f, -1.f, 1.f), throttle, lift);
-          if (i == 180)
+          if (rivals && i % 240 == 0 && i <= 960)
+            capture(("rivals-" + std::to_string(i / 240)).c_str());
+          if (i == 180 && !rivals)
             capture(cave ? "cave-race" : "race");
-          if (!cave && !got_crystal && m_f.crystals > 0)
+          if (!cave && !rivals && !got_crystal && m_f.crystals > 0)
           {
             expect(m_f.held != 0, "no spendable crystal after collection");
             capture("crystal");
@@ -766,7 +848,7 @@ namespace sky
             capture("tunnel");
         }
         input(36); // keep the dialog open beyond the last transform deadline
-        capture(cave ? "cave-result" : "result");
+        capture(cave ? "cave-result" : rivals ? "rivals-result" : "result");
         expect(
           m_f.mode == "results" && m_f.message == "FINISH!" && !m_f.result.empty() && m_f.gold > balance, "finish and reward not observed"
         );
@@ -774,7 +856,11 @@ namespace sky
           expect(m_f.boosts > 0 && m_f.crystals > 0, "course pickups not observed");
         expect(crossings == (cave ? 4 : 7) && m_f.laps == m_f.totalLaps, "wrong race distance");
         const float first = cave ? 45.f : 60.f;
-        const int placement = m_f.elapsed < first ? 100 : m_f.elapsed < first + 15 ? 75 : m_f.elapsed < first + 30 ? 50 : 25;
+        const int placement = rivals                     ? place_prize()
+                              : m_f.elapsed < first      ? 100
+                              : m_f.elapsed < first + 15 ? 75
+                              : m_f.elapsed < first + 30 ? 50
+                                                         : 25;
         expect(m_f.gold - balance == placement + 10 * m_f.crystals + 5 * m_f.boosts, "wrong trial payout");
         m_log << "Trial track=" << m_f.trackId << " laps=" << m_f.laps << " seconds=" << m_f.elapsed << " crystals=" << m_f.crystals
               << " boosts=" << m_f.boosts << " before=" << balance << " after=" << m_f.gold << std::endl;
@@ -783,7 +869,9 @@ namespace sky
         for (int i = 0; i < 105; ++i)
           step();
         expect(m_f.mode == "world" && m_f.space == "saharr_test_2" && m_f.gold == reward, "hub balance not restored");
-        capture("returned");
+        expect(m_f.standings.empty(), "rivals followed the pilot home");
+        if (!rivals)
+          capture("returned");
       }
     };
 

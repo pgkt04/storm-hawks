@@ -1,6 +1,7 @@
 // Link with client/animation.cpp. Builds its own packet; no game resources, window or scripts.
 #include "../../client/animation.hpp"
 #include <windows.h>
+#include <array>
 #include <cmath>
 #include <cstdio>
 #include <fstream>
@@ -190,8 +191,133 @@ namespace
     throw std::runtime_error(why);
   }
 
+  // Everyone fades on their own clock, whatever the list order, and leaves no trace once gone.
+  void crowd(Animator& play)
+  {
+    struct Person
+    {
+      Actor actor;
+      Appearance look;
+      Animator::Figure figure;
+    };
+
+    std::array<Person, 5> people;
+    for (uint32_t i = 0; i < people.size(); ++i)
+    {
+      auto& [actor, look, figure] = people[i];
+      actor.model = i == 4 ? "bike" : "avatar";
+      actor.clip = i % 2 ? "idle001" : "walk001";
+      actor.phase = .25f * static_cast<float>(i);
+      actor.id = 100 + i;
+      look = {static_cast<int>(i % 2), static_cast<int>(i % 3), static_cast<int>(i % 3), static_cast<int>(10 * i)};
+    }
+    const auto show = [&](float seconds, bool backwards)
+    {
+      for (size_t n = 0; n < people.size(); ++n)
+      {
+        auto& p = people[backwards ? people.size() - 1 - n : n];
+        play.pose(p.actor, 2 + n, p.look, seconds, p.figure);
+      }
+    };
+    const auto body = [&](size_t i)
+    {
+      return vertex(people[i].figure, people[i].figure.parts.size() - 1);
+    };
+
+    // The pilot and the scenery hold the same slots meanwhile, and must not disturb anyone or be disturbed.
+    Actor pilot;
+    pilot.model = "avatar";
+    pilot.clip = "walk001";
+    pilot.phase = 1;
+    Animator::Figure own;
+    play.pose(pilot, 2, {}, 100, own);
+    show(100, false);
+    require(same(body(0), {1, 0, 0}) && same(body(1), {1, 0, 0}) && same(body(2), {3, 0, 0}), "people share one pose");
+    for (size_t i = 0; i < people.size(); ++i)
+    {
+      const auto& [actor, look, figure] = people[i];
+      const size_t dressed = i % 3 == 2 ? 2 : 1;
+      if (i < 4)
+        require(figure.parts.size() == dressed, "a person wears someone else's hair");
+      require(same(play.dyes(*figure.parts.back().material, look)[0], {10 * i / 255.f, 1 / 255.f, 0}), "a person has someone else's skin");
+    }
+
+    people[2].actor.clip = "idle001";
+    pilot.clip = "idle001";
+    play.pose(pilot, 2, {}, 100.1f, own);
+    show(100.1f, true);
+    require(people[2].figure.fading && same(body(2), {3, 0, 0}), "a person lost their crossfade when the list was reordered");
+    require(!people[0].figure.fading && !people[1].figure.fading && !people[3].figure.fading, "one person's crossfade spread to another");
+    require(own.fading && same(vertex(own, 0), {5, 0, 0}), "a person took over a numbered slot");
+    show(100.35f, false);
+    require(same(body(2), {2, 0, 0}), "a person's crossfade is not halfway at half its time");
+    show(100.7f, true);
+    require(!people[2].figure.fading && same(body(2), {1, 0, 0}), "a person's crossfade never finished");
+
+    // Stepping out of view for a moment and back keeps the fade; a long absence starts afresh.
+    auto& walker = people[0];
+    walker.actor.phase = 1;
+    play.pose(walker.actor, 0, walker.look, 200, walker.figure);
+    walker.actor.clip = "idle001";
+    play.pose(walker.actor, 7, walker.look, 200.3f, walker.figure);
+    require(walker.figure.fading && same(body(0), {5, 0, 0}), "a person popped after a moment out of view");
+    walker.actor.clip = "walk001";
+    play.pose(walker.actor, 7, walker.look, 260, walker.figure);
+    require(!walker.figure.fading && same(body(0), {5, 0, 0}), "a person faded from a pose nobody saw");
+
+    // A newcomer in a place somebody left must not fade out of their pose.
+    Actor newcomer = walker.actor;
+    for (uint32_t id = 1000; id < 1100; ++id)
+    {
+      newcomer.id = id;
+      newcomer.clip = id % 2 ? "idle001" : "walk001";
+      play.pose(newcomer, 0, walker.look, 260 + static_cast<float>(id - 999) * .1f, walker.figure);
+      require(!walker.figure.fading, "a newcomer faded out of somebody else's pose");
+    }
+  }
+
+  void sight_lines()
+  {
+    Frame f;
+    f.vehicle = "avatar";
+    f.player = {10, 3, 20};
+    f.focus = {10, 4.25f, 20};
+    f.camera = {10, 5.75f, 15.1f};
+    Actor person;
+    person.model = "avatar";
+    person.id = 1;
+    person.look.emplace();
+    const auto hides = [&](Vec3 at)
+    {
+      person.position = at;
+      return blocks_pilot(f, person);
+    };
+    require(hides({10.3f, 3, 18.5f}), "a person stands between the camera and the pilot");
+    require(!hides({10, 3, 21}) && !hides({11, 3, 20}) && !hides({11.5f, 3, 18}), "a person beside or beyond the pilot vanished");
+    require(!hides({10, 3, 13}), "a person behind the camera was tested as if before it");
+    require(!hides({10, 0, 18}) && !hides({10, 9, 18}), "a person on another level vanished");
+    person.model = "vendor";
+    require(hides({10.9f, 3, 18.5f}) && !hides({10, 3, 21}) && !hides({11.1f, 3, 20}), "a passing wallop is not judged by its place");
+    person.model = "avatar";
+    f.freeCamera = true;
+    require(!hides({10.3f, 3, 18.5f}), "the free camera hides people");
+    f.freeCamera = false;
+
+    f.vehicle = person.model = "bike";
+    f.camera = {10, 7.3f, 11.7f};
+    require(!hides({10, 3, 16}), "a rival on the pilot's tail vanished");
+    require(hides({10, 5, 11}), "the camera is inside a rival");
+
+    Actor vendor;
+    vendor.model = "vendor";
+    vendor.position = f.player;
+    f.vehicle = "avatar";
+    require(blocks_pilot(f, vendor), "the spawn vendor hides the pilot");
+  }
+
   void control()
   {
+    sight_lines();
     File file(packet());
     Animator play(file.path);
     Animator::Figure f;
@@ -266,6 +392,7 @@ namespace
       require(same(engine.x, {-1, 0, 0}) && same(engine.y, {0, 1, 0}) && same(engine.z, {0, 0, 1}), "right engine twisted while banking");
     }
 
+    crowd(play);
     const std::string whole = packet();
     rejects(whole.substr(0, whole.size() - 1), "accepted a truncated packet");
     rejects(whole + '\0', "accepted trailing bytes");

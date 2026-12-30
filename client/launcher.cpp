@@ -198,10 +198,11 @@ int wmain(int argc, wchar_t** argv)
 {
   SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
   const std::wstring arg = argc == 2 ? argv[1] : L"";
-  if (argc > 2 || (!arg.empty() && arg != L"--probe" && arg != L"--smoke" && arg != L"--race" && arg != L"--cave" && arg != L"--reload" &&
-                   arg != L"--menu" && arg != L"--abandon" && arg != L"--features" && arg != L"--saved" && arg != L"--ghost"))
+  if (argc > 2 ||
+      (!arg.empty() && arg != L"--probe" && arg != L"--smoke" && arg != L"--race" && arg != L"--cave" && arg != L"--reload" &&
+       arg != L"--menu" && arg != L"--abandon" && arg != L"--features" && arg != L"--saved" && arg != L"--ghost" && arg != L"--rivals"))
   {
-    std::fputs("Use SkyRace.exe [--probe|--menu|--smoke|--race|--cave|--reload|--abandon|--features|--saved|--ghost]\n", stderr);
+    std::fputs("Use SkyRace.exe [--probe|--menu|--smoke|--race|--cave|--reload|--abandon|--features|--saved|--ghost|--rivals]\n", stderr);
     return 2;
   }
   DWORD processes[2];

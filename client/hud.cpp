@@ -1,4 +1,6 @@
 #include "runtime.hpp"
+#include "artwork.hpp"
+#include "name_tags.hpp"
 #include "route.hpp"
 
 #include <algorithm>
@@ -36,6 +38,28 @@ namespace sky
     constexpr auto middle = StringAlignmentCenter;
     constexpr auto right = StringAlignmentFar;
     constexpr float pi = std::numbers::pi_v<float>;
+    constexpr Ink rising = aqua, falling = 0xffff7a4a;
+    constexpr float listWidth = 300, listHead = 56, listRow = 25, listFoot = 7;
+
+    ptrdiff_t player_row(const Frame& f)
+    {
+      return std::ranges::find(f.standings, true, &Placing::player) - f.standings.begin();
+    }
+
+    // The part of the order that fits, always with the player in it.
+    std::span<const Placing> visible_rows(const Frame& f, float room, float row)
+    {
+      const auto total = static_cast<ptrdiff_t>(f.standings.size());
+      const auto count = std::clamp<ptrdiff_t>(static_cast<ptrdiff_t>(room / row), 1, total);
+      const auto first = std::clamp<ptrdiff_t>(player_row(f) - count / 2, 0, total - count);
+      return std::span(f.standings).subspan(static_cast<size_t>(first), static_cast<size_t>(count));
+    }
+
+    std::span<const Placing> live_rows(const Frame& f, float height)
+    {
+      const float top = f.rivalry.empty() ? 118.f : 165.f;
+      return visible_rows(f, height - 125 - top - listHead - listFoot, listRow);
+    }
 
     std::wstring wide(const std::string& s)
     {
@@ -84,6 +108,44 @@ namespace sky
       }
     };
 
+    // The player's last change of place.
+    struct Swing
+    {
+      static constexpr float length = 1.6f;
+      ptrdiff_t row = -1;
+      size_t field = 0;
+      float seconds = 0, elapsed = 0, changed = -length;
+      bool gained = false;
+
+      void observe(const Frame& f)
+      {
+        if (f.mode != "race" || f.standings.empty())
+        {
+          row = -1;
+          return;
+        }
+        const auto now = player_row(f);
+        const bool same_race = row >= 0 && field == f.standings.size() && f.seconds >= seconds && f.elapsed >= elapsed;
+        if (!same_race)
+          changed = f.seconds - length;
+        else if (now != row && f.elapsed > 0)
+        {
+          changed = f.seconds;
+          gained = now < row;
+        }
+        row = now;
+        field = f.standings.size();
+        seconds = f.seconds;
+        elapsed = f.elapsed;
+      }
+
+      // Falls from 1 to 0 after a change.
+      float strength(float now) const
+      {
+        return std::clamp(1 - (now - changed) / length, 0.f, 1.f);
+      }
+    };
+
     // Fonts and title outlines survive frame changes but are released before
     // GDI+ shutdown. The renderer always draws on its own calling thread.
     struct Art : Session
@@ -93,6 +155,7 @@ namespace sky
       const bool haveBody = body.GetLastStatus() == Ok;
       std::map<int, std::unique_ptr<Font>> fonts;
       GraphicsPath series, title;
+      Swing swing;
 
       const FontFamily* regular() const
       {
@@ -501,6 +564,16 @@ namespace sky
           else
             disc(point.X, point.Y, 3, actor.model.starts_with("boost") ? gold : 0xff62afff);
         }
+        for (const auto& actor : m_f.actors)
+        {
+          if (!actor.id)
+            continue;
+          const auto point = locate(actor.position);
+          if (std::hypot(point.X - cx, point.Y - cy) > 88)
+            continue;
+          disc(point.X, point.Y, 6, deep);
+          disc(point.X, point.Y, 4.5f, person_color(actor.id));
+        }
         arrow(me.X, me.Y, m_f.heading, 13, deep);
         arrow(me.X, me.Y, m_f.heading, 10, ivory);
       }
@@ -515,6 +588,66 @@ namespace sky
           const bool full = (m_f.held & (1 << i)) != 0;
           label(std::to_wstring(i + 1), at, 141, 21, 18, full ? ivory : ice);
           shape(full ? 0xff57dfff : sea, {{at + 32, 128}, {at + 42, 140}, {at + 32, 153}, {at + 22, 140}});
+        }
+      }
+
+      static Ink blend(Ink from, Ink to, float amount)
+      {
+        Ink result = 0;
+        for (int shift = 0; shift < 32; shift += 8)
+        {
+          const float a = static_cast<float>(from >> shift & 255), b = static_cast<float>(to >> shift & 255);
+          result |= static_cast<Ink>(a + (b - a) * amount + .5f) << shift;
+        }
+        return result;
+      }
+
+      Ink swatch(const Placing& p) const
+      {
+        if (p.player)
+          return ivory;
+        const auto found = std::ranges::find_if(m_f.actors, [&](const Actor& a) { return a.id && a.name == p.name; });
+        return found == m_f.actors.end() ? ice : person_color(found->id);
+      }
+
+      static ptrdiff_t place(const Frame& f, const Placing& p)
+      {
+        return &p - f.standings.data() + 1;
+      }
+
+      void order()
+      {
+        const ui::Rect area = standings_area(m_f, m_h);
+        const float x = area.x, y = area.y, r = x + area.w;
+        const float accent = m_art.swing.strength(m_f.seconds);
+        const Ink tone = m_art.swing.gained ? rising : falling;
+        panel(x, y, area.w, area.h, blend(gold, tone, accent > 0 ? 1.f : 0.f));
+        label(L"POSITION", x + 17, y + 30, 100, 14, aqua);
+        const Ink ink = blend(ivory, tone, accent);
+        const auto total = std::format(L"/ {}", m_f.standings.size());
+        label(std::to_wstring(player_row(m_f) + 1), x + 128, y + 30, 76, 38, ink, right);
+        label(total, x + 205, y + 32, 80, 24, ivory);
+        if (accent > 0)
+        {
+          const float s = m_art.swing.gained ? 1.f : -1.f, cy = y + 30 - s * 3 * std::sin(m_f.seconds * 12);
+          const float cx = x + 128;
+          shape(blend(tone & 0xffffff, tone, std::min(1.f, accent * 2)), {{cx, cy - s * 10}, {cx + 11, cy + s * 8}, {cx - 11, cy + s * 8}});
+        }
+        line(x + 14, y + listHead - 3, r - 14, y + listHead - 3, 0x7355e3d1);
+        float cy = y + listHead + listRow / 2;
+        for (const Placing& p : live_rows(m_f, m_h))
+        {
+          if (p.player)
+            box(x + 6, cy - listRow / 2 + 1, area.w - 12, listRow - 2, blend(0x3cffcb4d, (tone & 0xffffff) | 0xa0000000, accent));
+          const Ink text = p.player && accent == 0 ? gold : ivory;
+          label(std::to_wstring(place(m_f, p)), x + 8, cy - 1, 32, 17, text, right);
+          disc(x + 53, cy, 5, swatch(p));
+          label(wide(p.name), x + 63, cy - 1, 146, 17, text);
+          if (p.time >= 0)
+            label(clock_text(p.time), x + 205, cy - 1, r - x - 216, 16, aqua, right);
+          else if (p.behind >= .5f)
+            label(std::format(L"+{:.0f} m", p.behind), x + 205, cy - 1, r - x - 216, 16, ice, right);
+          cy += listRow;
         }
       }
 
@@ -535,6 +668,8 @@ namespace sky
           panel(26, 118, 383, 37);
           label(wide(m_f.rivalry), 40, 136, 355, 16, ivory);
         }
+        if (!m_f.standings.empty())
+          order();
         if (active_gate())
           direction();
         if (!m_f.gates.empty() && m_f.trackId < 0)
@@ -547,8 +682,50 @@ namespace sky
         }
       }
 
+      void ranking()
+      {
+        box(0, 0, m_w, m_h, 0x78021425);
+        const float x = m_w / 2 - 310, y = m_h / 2 - 284;
+        panel(x, y, 620, 502, gold);
+        crest(x + 64, y + 48, .8f);
+        const bool quit = m_f.message == "GAVE UP";
+        label(quit ? L"RACE ABANDONED" : L"RACE RESULTS", x + 122, y + 38, 380, 30, ivory);
+        label(area(m_f), x + 123, y + 69, 376, 17, aqua);
+        line(x + 35, y + 94, x + 585, y + 94, 0x8055e3d1);
+        label(wide(m_f.result), x + 20, y + 119, 580, 25, gold, middle);
+        if (!m_f.rivalry.empty())
+          label(wide(m_f.rivalry), x + 20, y + 146, 580, 16, aqua, middle);
+        const float top = y + 163, room = 194;
+        const float row = std::clamp(room / static_cast<float>(m_f.standings.size()), 24.f, 32.f);
+        const int size = row < 28 ? 17 : 19;
+        float cy = top + row / 2;
+        for (const Placing& p : visible_rows(m_f, room, row))
+        {
+          plate(x + 37, cy - row / 2 + 1, 546, row - 2, p.player ? 0xffffcb4d : 0x5010506a, 5);
+          const Ink text = p.player ? navy : ivory;
+          label(std::to_wstring(place(m_f, p)), x + 44, cy - 1, 36, size, text, right);
+          disc(x + 98, cy, 6, p.player ? navy : swatch(p));
+          label(wide(p.name), x + 113, cy - 1, 304, size, text);
+          const bool done = p.time >= 0, out = quit && p.player && !done;
+          const auto time = done ? clock_text(p.time) : std::wstring(out ? L"gave up" : L"still racing");
+          label(time, x + 421, cy - 1, 150, done ? size : 16, p.player ? navy : done ? ivory : ice, right);
+          cy += row;
+        }
+        label(L"TIME", x + 46, y + 384, 60, 14, aqua);
+        label(quit ? L"--:--" : clock_text(m_f.elapsed), x + 98, y + 383, 150, 22, ivory);
+        label(L"CRYSTALS", x + 262, y + 384, 100, 14, aqua);
+        label(L"BOOSTS", x + 441, y + 384, 80, 14, gold);
+        pickups(x + 368, y + 385, 160);
+        launch(x + 62, y + 410, 496, L"RETURN");
+      }
+
       void results()
       {
+        if (!m_f.standings.empty())
+        {
+          ranking();
+          return;
+        }
         box(0, 0, m_w, m_h, 0x78021425);
         const float x = m_w / 2 - 285, y = m_h / 2 - 218;
         panel(x, y, 570, 436, gold);
@@ -672,6 +849,14 @@ namespace sky
     };
   } // namespace
 
+  ui::Rect standings_area(const Frame& f, float height)
+  {
+    if (f.standings.empty())
+      return {};
+    const float rows = static_cast<float>(live_rows(f, height).size());
+    return {26, f.rivalry.empty() ? 118.f : 165.f, listWidth, listHead + rows * listRow + listFoot};
+  }
+
   void drawHud(const Frame& frame, int width, int height, std::vector<uint32_t>& pixels)
   {
     if (width <= 0 || height <= 0)
@@ -680,6 +865,7 @@ namespace sky
       return;
     }
     static Art art;
+    art.swing.observe(frame);
     // A positive stride is top down. PARGB stores exactly the premultiplied
     // little-endian BGRA bytes consumed by the renderer, no conversion pass.
     pixels.resize(static_cast<size_t>(width) * static_cast<size_t>(height));

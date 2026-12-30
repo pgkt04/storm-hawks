@@ -9,6 +9,7 @@ $Captures = @{
     ghost    = 'leaderboard', 'ghost'
     smoke    = 'controls', 'turn', 'walk', 'bike', 'boost-turn', 'deploy', 'flight-turn', 'flight', 'retract', 'home'
     race     = 'race', 'result', 'crystal'
+    rivals   = 'townsfolk', 'talk', 'grid', 'rivals-3', 'rivals-4', 'rivals-result'
     cave     = 'cave-countdown', 'cave-race', 'tunnel', 'cave-result', 'returned'
     abandon  = 'menu', 'world', 'screenshot', 'mounting', 'debug-render', 'debug-actors', 'debug-race',
                'loading-quit', 'countdown', 'abandoned', 'flight-quit'
@@ -22,6 +23,7 @@ $FrameLine = [regex]( '^t=(?<t>\S+) (?<mode>[^ ]*) (?<space>[^ ]*) (?<vehicle>[^
                       ' lap=(?<lap>-?\d+)/(?<laps>-?\d+) target=(?<target>-?\d+) actors=(?<actors>\d+) ?(?<tail>.*)$' )
 $TrialLine = [regex]'(?m)^Trial track=(\d+) laps=(\d+) seconds=([0-9.]+) crystals=(\d+) boosts=(\d+) before=(-?\d+) after=(-?\d+)$'
 $GateLine = [regex]'(?m)^Gate (-?\d+)$'
+$PlaceLine = [regex]'(?m)^Rivals place=(\d+) of=(\d+) finished=(\d+)$'
 $GoldField = [regex]',?\s*u?[''"]gold[''"]\s*:\s*(\d+)L?'
 
 function Get-Stamp( [string]$Folder, [string]$Name )
@@ -203,6 +205,13 @@ function Test-Race( [string]$Track, $Run, [int64]$Balance )
     Assert-That ( $pilot -and ( $pilot.Gold -join ' ' ) -eq "$after" ) 'saved reward differs'
     if ( $character ) { Assert-That ( $pilot.Character -ceq $character ) 'saved appearance or inventory differs' }
     $placement = ( 100, 75, 50, 25 )[ @( $thresholds | Where-Object { $seconds -ge $_ } ).Count ]
+    if ( $Track -eq 'rivals' )
+    {
+        $place = $PlaceLine.Match( $Run.Text ).Groups
+        Assert-That ( $place[ 2 ].Value -eq '6' -and [int]$place[ 3 ].Value -ge 1 ) 'the rivals did not take part'
+        $placement = 25
+        if ( [int]$place[ 1 ].Value -lt 4 ) { $placement = ( 100, 75, 50 )[ [int]$place[ 1 ].Value - 1 ] }
+    }
     Assert-That ( $credit -eq $placement + $crystals * 10 + $boosts * 5 ) 'incorrect placement or pickup payout'
     Set-Variable -Scope Script -Name character -Value $pilot.Character
     [ordered]@{ laps = $laps; target_sequence = $gates; seconds = $seconds; crystals = $crystals; boosts = $boosts
@@ -309,7 +318,7 @@ foreach ( $vehicle in 'avatar', 'bike', 'plane' )
 $checks.movement = [ordered]@{ travelled = [Math]::Round( ( Get-Travel $town ), 2 ); vehicles = Get-Values $town 'Vehicle' }
 Assert-That ( $checks.movement.travelled -gt 10 -and ( Get-Purses $smoke.Frames ) -eq "$balance" ) 'smoke: pilot did not move or purse changed'
 
-foreach ( $track in 'race', 'cave' )
+foreach ( $track in 'race', 'cave', 'rivals' )
 {
     $checks[ $track ] = Test-Race $track ( Invoke-Mode $track ) $balance
     $balance = $checks[ $track ].after

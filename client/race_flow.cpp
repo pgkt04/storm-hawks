@@ -1,10 +1,8 @@
 #include "session.hpp"
 #include "track.hpp"
-#include "triggers.hpp"
 #include <algorithm>
 #include <array>
 #include <cmath>
-#include <tuple>
 
 // Stock time trials, following the supplied RaceInfo script step by step.
 namespace sky
@@ -62,37 +60,10 @@ namespace sky
         finish(s, true);
     }
 
-    struct Edge
-    {
-      float at;
-      size_t gate;
-      bool leaves;
-
-      bool operator<(const Edge& other) const
-      {
-        return std::tie(at, gate, leaves) < std::tie(other.at, other.gate, other.leaves);
-      }
-    };
-
-    // A freshly armed gate has seen no rider yet, so one standing inside it enters.
     void cross_gates(Session& s, bool fresh)
     {
-      const Course& course = s.trial.course;
-      const Vec3 to = s.rider.position, from = fresh ? to : s.trial.previous.value_or(to);
-      std::vector<Edge> edges;
-      for (size_t i = 0; i < course.gates.size(); ++i)
-      {
-        const Vec3& centre = course.gates[i];
-        const float radius = course.radii[i];
-        const bool was_inside = !fresh && sweep_sphere(from, from, centre, radius, false).inside;
-        const Sweep sweep = sweep_sphere(from, to, centre, radius, was_inside);
-        if (sweep.entered)
-          edges.push_back({sweep.enter, i, false});
-        if (sweep.left)
-          edges.push_back({sweep.leave, i, true});
-      }
-      std::sort(edges.begin(), edges.end());
-      for (const Edge& edge : edges)
+      const Vec3 to = s.rider.position;
+      for (const Crossing& edge : gates_crossed(s.trial.course, s.trial.previous.value_or(to), to, fresh))
         hit_gate(s, edge.gate);
     }
 
@@ -131,11 +102,30 @@ namespace sky
         s.audio.stop(loop);
     }
 
+    struct Prize
+    {
+      int gold;
+      std::string title;
+    };
+
+    // Rivals decide the place; a solo trial is measured against the medal times.
+    Prize prize(const Session& s)
+    {
+      static constexpr int gold[] = {100, 75, 50, 25};
+      static constexpr const char* titles[] = {"1st place!", "2nd place!", "3rd place!"};
+      const bool contested = s.rivals.active();
+      const int rank = contested ? s.rivals.place() - 1 : medal(s.trial.finish_time, s.trial.stock);
+      const bool last = contested && rank + 1 == s.rivals.entrants();
+      return {
+        last ? gold[3] : gold[std::min(rank, 3)], rank < 3    ? titles[rank]
+                                                  : contested ? std::to_string(rank + 1) + "th place!"
+                                                              : "Finished!"
+      };
+    }
+
     // showResultsScreen. Gold is credited here, once, and only for a finished run.
     void show_results(Session& s)
     {
-      static constexpr int prizes[] = {100, 75, 50, 25};
-      static constexpr const char* places[] = {"1st place!", "2nd place!", "3rd place!", "Finished!"};
       Trial& t = s.trial;
       dismount(s);
       if (!t.complete)
@@ -143,9 +133,9 @@ namespace sky
         t.result = "No gold awarded";
         return;
       }
-      const int rank = medal(t.finish_time, t.stock);
-      const int earned = prizes[rank] + 10 * t.crystals + 5 * t.boosts;
-      t.result = std::string(places[rank]) + "  |  +" + std::to_string(earned) + " gold";
+      const auto [gold, title] = prize(s);
+      const int earned = gold + 10 * t.crystals + 5 * t.boosts;
+      t.result = title + "  |  +" + std::to_string(earned) + " gold";
       s.current().gold += earned;
       s.save();
     }
@@ -158,6 +148,7 @@ namespace sky
       s.mime = {};
       s.space = hub;
       s.trial = {};
+      s.rivals.stop();
     }
 
     // Runs the scripted step that Trial::began says is due. False once the trial is over.
@@ -176,6 +167,21 @@ namespace sky
       else if (t.target < 0 && t.result.empty())
         show_results(s);
       return true;
+    }
+
+    void run(Session& s)
+    {
+      Trial& t = s.trial;
+      const bool fresh = counting(t) && t.target >= 0 && count_down(s);
+      // A forfeit asked for while loading lands once the display can report it.
+      if (t.abandoned && t.target >= 0 && counting(t))
+        finish(s, false);
+      if (t.abandoned || t.target < 0)
+        return;
+      s.pickups_tick();
+      if (armed(t))
+        cross_gates(s, fresh);
+      t.previous = s.rider.position;
     }
   }
 
@@ -203,6 +209,7 @@ namespace sky
     rider.vehicle = "bike";
     space = course.space;
     trial.course = std::move(course);
+    rivals.start(trial.course, track, static_cast<uint32_t>(now * 1000));
     if (sound)
       audio.play(engines[0]);
   }
@@ -211,17 +218,8 @@ namespace sky
   {
     if (trial.stock < 0 || !advance(*this))
       return;
-    Trial& t = trial;
-    const bool fresh = counting(t) && t.target >= 0 && count_down(*this);
-    // A forfeit asked for while loading lands once the display can report it.
-    if (t.abandoned && t.target >= 0 && counting(t))
-      finish(*this, false);
-    if (t.abandoned || t.target < 0)
-      return;
-    pickups_tick();
-    if (armed(t))
-      cross_gates(*this, fresh);
-    t.previous = rider.position;
+    run(*this);
+    rivals.tick(now, trial, rider, ground);
   }
 
   void Session::race_end(bool abandon)
@@ -267,6 +265,7 @@ namespace sky
     f.result = t.result;
     f.crystals = t.crystals;
     f.boosts = t.boosts;
+    rivals.frame(f, t, now);
   }
 
   bool Session::locked() const

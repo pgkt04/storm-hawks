@@ -1,4 +1,5 @@
 #include "rivalry.hpp"
+#include "game.hpp"
 #include "plates.hpp"
 #include "route.hpp"
 #include <algorithm>
@@ -25,6 +26,18 @@ namespace sky
     constexpr int limits[][3]{{60, 75, 90}, {45, 60, 75}};
     constexpr const char* medals[]{"Gold", "Silver", "Bronze", "Finish"};
     constexpr Color metal[]{0xffffc93c, 0xffdfe6ea, 0xffc97a3e, 0xff7f929b};
+
+    constexpr std::string_view levels[]{"off", "easy", "normal", "hard"};
+    constexpr const char* levelNames[]{"Off", "Easy", "Normal", "Hard"};
+
+    int rival_level(Game& game)
+    {
+      for (const auto& row : game.query("rivals"))
+        if (row.size() > 1 && row[0] == "level")
+          if (const auto found = std::ranges::find(levels, row[1]); found != std::end(levels))
+            return static_cast<int>(found - levels);
+      return 0;
+    }
 
     int medal_for(int track, float time)
     {
@@ -148,24 +161,43 @@ namespace sky
       const float scale = sheet.scale;
       ui::sprite("mainmenu", sheet.at(0, 0, 347, 483));
       ui::text(sheet.at(50, 33, 180, 32), "TIME TRIALS", ui::cream, 23 * scale, ui::center, true);
-      ui::fill(sheet.at(20, 94, 304, 214), ui::well, 8 * scale);
+      ui::fill(sheet.at(20, 94, 304, 217), ui::well, 8 * scale);
       ui::squeeze(sheet.at(30, 98, 186, 24), names[track], ui::gold, 18 * scale, ui::left, true);
       ui::text(sheet.at(30, 122, 186, 18), details[track], ui::cream, 13 * scale);
-      circuit(track, sheet.point(94, 204), 104 * scale);
+      circuit(track, sheet.point(94, 192), 90 * scale);
       for (int i = 0; i < 3; ++i)
       {
-        const float y = 148 + 23.f * i;
+        const float y = 142 + 21.f * i;
         const int time = limits[track][i];
         disc(sheet.point(186, y + 11), i, scale);
         ui::text(sheet.at(200, y, 60, 22), medals[i], ui::cream, 15 * scale);
         ui::text(sheet.at(250, y, 64, 22), std::format("< {}:{:02}", time / 60, time % 60), ui::cream, 15 * scale, ui::right);
       }
-      ui::text(sheet.at(180, 220, 134, 16), "Personal best", ui::muted, 13 * scale);
-      ui::text(sheet.at(180, 236, 134, 24), best, ui::aqua, 20 * scale, ui::left, true);
+      ui::text(sheet.at(180, 206, 134, 15), "Personal best", ui::muted, 13 * scale);
+      ui::text(sheet.at(180, 219, 134, 22), best, ui::aqua, 20 * scale, ui::left, true);
+    }
+
+    // Returns the level the player picked, or the present one.
+    int rivals(const Plate& sheet, int level)
+    {
+      const float scale = sheet.scale;
+      ui::text(sheet.at(28, 282, 66, 26), "Rivals [R]", ui::gold, 13 * scale, ui::left, true);
+      int picked = ui::input().key['R'] ? (level + 1) % 4 : level;
+      for (int i = 0; i < 4; ++i)
+      {
+        const auto cell = sheet.at(97 + 55.f * i, 282, 52, 26);
+        const bool chosen = i == level;
+        ui::fill(cell, chosen ? ui::gold : 0xff2c4152, 5 * scale);
+        ui::outline(cell, chosen || ui::hover(cell) ? ui::cream : 0xff6f8b99, 1.5f * scale, 5 * scale);
+        ui::squeeze(ui::inset(cell, 3 * scale), levelNames[i], chosen ? ui::umber : ui::cream, 14 * scale, ui::center, chosen);
+        if (ui::clicked(cell))
+          picked = i;
+      }
+      return picked;
     }
   }
 
-  bool Rivalry::draw(Game&, const Frame& f)
+  bool Rivalry::draw(Game& game, const Frame& f)
   {
     const auto& in = ui::input();
     const float hud = std::max(1.f, std::min(in.width / 1280, in.height / 720));
@@ -203,9 +235,11 @@ namespace sky
     const bool ready = f.mode == "world" && f.trackId < 0 && f.gates.empty();
     const auto advice = [&](std::string_view words, Color color)
     {
-      ui::paragraph(brief.at(30, 266, 284, 38), words, color, 14 * brief.scale);
+      ui::paragraph(brief.at(30, 242, 284, 38), words, color, 14 * brief.scale);
     };
-    if (!ready)
+    if (!m_fault.empty())
+      advice(m_fault, ui::red);
+    else if (!ready)
       advice("Return to town to start a time trial.", ui::gold);
     else if (!b.warning.empty())
       advice(b.warning, ui::red);
@@ -213,16 +247,25 @@ namespace sky
     {
       const auto& target = b.bests[m_row].score;
       ui::squeeze(
-        brief.at(30, 266, 284, 18), std::format("Ghost: {}   /   {}", target.name, clock_text(target.time)), ui::aqua, 15 * brief.scale
+        brief.at(30, 242, 284, 18), std::format("Ghost: {}   /   {}", target.name, clock_text(target.time)), ui::aqua, 15 * brief.scale
       );
-      ui::text(brief.at(30, 285, 284, 18), "Negative split = ahead.", ui::muted, 13 * brief.scale);
+      ui::text(brief.at(30, 261, 284, 18), "Solo, no rivals. Negative split = ahead.", ui::muted, 13 * brief.scale);
     }
     else
       advice("Three gates per lap. Follow the arrows and return to the start to finish.", ui::muted);
 
-    const bool solo = ui::plaque("thick_long", brief.at(30, 314, 287, 46), "Start time trial", 20 * brief.scale, ready);
+    const int level = rival_level(game);
+    if (const int picked = rivals(brief, level); picked != level)
+      m_fault = game.command(std::format("rivals|level|{}", levels[picked]));
+    const char* start = level ? "Race rivals" : "Start time trial";
+    const bool race = ui::plaque("thick_long", brief.at(30, 314, 287, 46), start, 20 * brief.scale, ready);
     const bool ghost = ui::plaque("thick_long", brief.at(29, 406, 287, 46), "Race ghost", 20 * brief.scale, ready && count);
     const bool close = ui::icon("exit", brief.at(299, 45, 32, 32));
-    return !(close || (solo && select(m_page)) || (ghost && select(m_page, m_row)));
+    if (ghost)
+    {
+      m_fault = game.command("rivals|solo");
+      return !(m_fault.empty() && select(m_page, m_row));
+    }
+    return !(close || (race && select(m_page)));
   }
 }

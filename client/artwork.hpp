@@ -7,6 +7,9 @@
 
 namespace sky
 {
+  // The colour of a computer-controlled person on the map, in the running order and on name tags.
+  ui::Color person_color(uint32_t id);
+
   // The original interface art of data/artwork.bin. ui::sprite draws from the live instance.
   class Artwork
   {

@@ -182,6 +182,13 @@ namespace sky
     }
   }
 
+  ui::Color person_color(uint32_t id)
+  {
+    // Clear of the gold and aqua gates and of the blue crystals.
+    constexpr Color palette[] = {0xffff5a4f, 0xffb78bff, 0xff8fe04a, 0xffff8fd0, 0xffff9a3c, 0xffd8c9a3, 0xff7f9dff, 0xffe06bff};
+    return palette[(id - 1) % std::size(palette)];
+  }
+
   const Artwork* Artwork::live = nullptr;
 
   // Draws in a scaled coordinate system of its own.
@@ -377,7 +384,7 @@ namespace sky
     }
     for (const auto& actor : f.actors)
     {
-      if (actor.pilot || actor.ghost)
+      if (actor.pilot || actor.ghost || actor.id)
         continue;
       if (racing)
       {
@@ -397,6 +404,15 @@ namespace sky
         continue;
       const Point m = locate(actor.position);
       c.centered("dot2", m.x, m.y, 1.25f);
+    }
+    for (const auto& actor : f.actors)
+    {
+      if (!actor.id)
+        continue;
+      if (racing)
+        marker(actor.position, 4.5f, person_color(actor.id));
+      else if (region == town && std::abs(chart(region)(actor.position) - discCenter) < paintedRadius)
+        marker(actor.position, 2, ivory);
     }
     // The original dot does not show a direction, so a pointer goes with it.
     const float s = std::sin(f.heading), k = std::cos(f.heading);

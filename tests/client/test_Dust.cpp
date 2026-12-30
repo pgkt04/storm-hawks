@@ -4,6 +4,8 @@
 #include <cmath>
 #include <cstdio>
 #include <stdexcept>
+#include <utility>
+#include <vector>
 
 namespace
 {
@@ -79,11 +81,76 @@ namespace
     Drive d;
     for (int i = 0; i < 180; ++i)
       d.step(85);
-    require(d.live() == static_cast<int>(Dust::capacity), "sand is not bounded");
+    require(d.live() == static_cast<int>(Dust::pilot_capacity), "sand is not bounded");
     require(
       std::ranges::any_of(d.dust.puffs(), [&](const Dust::Puff& p) { return std::abs(p.position.z - d.at.z) < 1.2f; }),
       "sand fell behind a fast bike"
     );
+  }
+
+  Actor rider(uint32_t id, float x)
+  {
+    Actor a;
+    a.model = "bike";
+    a.id = id;
+    a.sand = Vec3{x, 2, 0};
+    return a;
+  }
+
+  void rivals()
+  {
+    Dust dust;
+    float now = 5;
+    std::vector<Actor> actors{rider(4, 0), rider(9, 50)};
+    const auto near = [&](float x)
+    {
+      return std::ranges::count_if(
+        dust.puffs(), [&](const Dust::Puff& p) { return now - p.born < Dust::life && std::abs(p.position.x - x) < .62f; }
+      );
+    };
+    const auto step = [&](float speed)
+    {
+      now += tick;
+      for (Actor& a : actors)
+        if (a.sand)
+          a.sand->z += speed * tick;
+      std::ranges::reverse(actors);
+      dust.update(now, std::span<const Actor>(actors));
+    };
+    for (int i = 0; i < 61; ++i)
+      step(30);
+    require(std::abs(near(0) - 60) <= 1 && std::abs(near(50) - 60) <= 1, "two rivals changing order do not each leave a trail");
+    require(dust.puffs().size() == Dust::capacity && near(25) == 0, "sand was drawn from one rival to the other");
+
+    // One leaves the ground while the other leaves the race. Coming back must not fill the gap.
+    const auto before = near(0) + near(50);
+    actors.resize(1);
+    const auto contact = std::exchange(actors[0].sand, std::nullopt);
+    step(30);
+    require(near(0) + near(50) <= before, "a rival without contact raised sand");
+    actors[0].sand = Vec3{contact->x, 2, contact->z + 20};
+    step(0);
+    require(near(0) + near(50) <= before, "a landing rival filled in the jump");
+  }
+
+  // More fast rivals than there is sand for must leave the pilot's alone.
+  void crowded()
+  {
+    Drive d;
+    std::vector<Actor> actors;
+    for (uint32_t id = 1; id <= 12; ++id)
+      actors.push_back(rider(id, 100.f * static_cast<float>(id)));
+    for (int i = 0; i < 121; ++i)
+    {
+      for (Actor& a : actors)
+        a.sand->z += 85 * tick;
+      d.step(30);
+      d.dust.update(d.now, std::span<const Actor>(actors));
+    }
+    const auto own = std::ranges::count_if(
+      d.dust.puffs(), [&](const Dust::Puff& p) { return d.now - p.born < Dust::life && std::abs(p.position.x - 10) < .62f; }
+    );
+    require(std::abs(own - 120) <= 2, "rivals took the pilot's sand");
   }
 }
 
@@ -94,6 +161,8 @@ int main()
     driving();
     leaving_the_ground();
     top_speed();
+    rivals();
+    crowded();
     return 0;
   }
   catch (const std::exception& e)

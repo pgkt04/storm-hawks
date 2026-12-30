@@ -217,26 +217,49 @@ namespace sky
       return {stance.clip, stance.phase};
     }
 
-    Pose rider_pose(Session& session)
+    Pose skimmer_pose(const Rider& rider, double now)
     {
-      Rider& rider = session.rider;
-      rider.gesture.clear();
-      session.stance = {};
       const bool plane = rider.vehicle == "plane";
-      if (session.transforming())
+      if (rider.transform_until > now)
       {
-        const double left = (rider.transform_until - session.now) / transformLength;
+        const double left = (rider.transform_until - now) / transformLength;
         return {plane ? "fly_to_bike" : "bike_to_fly", std::clamp(1 - left, 0., 1.)};
       }
-      const double mounted = (session.now - rider.mount_time) * mountRate;
-      if (mounted < 1 && !plane && !session.in_trial() && std::abs(rider.speed) < 1)
-        return {"getonbike001", mounted};
-      rider.mount_time = -100; // riding off ends the climb for good
       if (rider.steer < 0)
         return {plane ? "leftplane" : "left"};
       if (rider.steer > 0)
         return {plane ? "rightplane" : "right"};
       return {plane ? "fly" : "bike"};
+    }
+
+    Pose rider_pose(Session& session)
+    {
+      Rider& rider = session.rider;
+      rider.gesture.clear();
+      session.stance = {};
+      if (!session.transforming())
+      {
+        const double mounted = (session.now - rider.mount_time) * mountRate;
+        if (mounted < 1 && rider.vehicle != "plane" && !session.in_trial() && std::abs(rider.speed) < 1)
+          return {"getonbike001", mounted};
+        rider.mount_time = -100; // riding off ends the climb for good
+      }
+      return skimmer_pose(rider, session.now);
+    }
+
+    void place(Actor& actor, const Rider& rider)
+    {
+      actor.model = rider.vehicle;
+      actor.position = rider.position;
+      actor.yaw = static_cast<float>(rider.yaw);
+      actor.pitch = static_cast<float>(rider.pitch);
+      actor.roll = static_cast<float>(rider.roll);
+    }
+
+    void strike(Actor& actor, Pose pose)
+    {
+      actor.clip = std::move(pose.clip);
+      actor.phase = static_cast<float>(pose.phase);
     }
 
     double random(Mime& mime)
@@ -262,6 +285,14 @@ namespace sky
       }
       return {mime.clip, std::fmod((now - mime.began) / clip_length(mime.clip, male), 1.)};
     }
+  }
+
+  Actor mounted_actor(const Rider& rider, double now)
+  {
+    Actor actor;
+    place(actor, rider);
+    strike(actor, skimmer_pose(rider, now));
+    return actor;
   }
 
   std::string Session::gesture(const std::string& name)
@@ -296,15 +327,10 @@ namespace sky
     }
     else
     {
-      actor.model = rider.vehicle;
-      actor.position = rider.position;
-      actor.yaw = static_cast<float>(rider.yaw);
-      actor.pitch = static_cast<float>(rider.pitch);
-      actor.roll = static_cast<float>(rider.roll);
+      place(actor, rider);
       pose = rider.vehicle == "avatar" ? walker_pose(*this, input.dt, male) : rider_pose(*this);
     }
-    actor.clip = std::move(pose.clip);
-    actor.phase = static_cast<float>(pose.phase);
+    strike(actor, std::move(pose));
     frame.actors.push_back(std::move(actor));
   }
 }

@@ -10,7 +10,7 @@ namespace sky
 
     Path profile_path(std::string_view file)
     {
-      for (auto name : {"player.dat", "social.dat", "sound.dat", "hangar.dat"})
+      for (auto name : {"player.dat", "social.dat", "sound.dat", "hangar.dat", "rivals.dat"})
         if (file == name)
           return name;
       throw std::invalid_argument("Unknown profile stream");

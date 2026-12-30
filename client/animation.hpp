@@ -88,7 +88,10 @@ namespace sky
     Animator& operator=(const Animator&) = delete;
     bool plays(const std::string& model) const;
     size_t rigs() const;
-    // slot keeps the crossfades of concurrent actors apart; reuse one per actor.
+    // Encloses a person in any clip, in actor space, without posing one.
+    static Box around(const std::string& model);
+    // slot keeps the crossfades of concurrent actors apart; reuse one per actor. An actor with an id
+    // ignores slot and keeps its crossfade wherever it stands in the list.
     void pose(const Actor& actor, size_t slot, const Appearance& look, float seconds, Figure& out);
     // sRGB tints of the three mask channels, 0..1.
     std::array<Vec3, 3> dyes(const SkinMaterial& material, const Appearance& look) const;

@@ -37,10 +37,26 @@ namespace sky
     constexpr double planeThrust = 3.5, planeIdleThrust = 2;
     constexpr double thrustToSpeed = 13.5, topSpeed = 85, brakeToSpeed = 6, topReverse = 15;
 
+    enum class Engine
+    {
+      silent,
+      idle,
+      running,
+      skyride
+    };
+
     // What the controller asks of the ripper body for one frame.
     struct Demand
     {
       double thrust = 0, brake = 0;
+      Engine engine = Engine::silent;
+    };
+
+    // What one step of a rider sounds like.
+    struct Noise
+    {
+      Engine engine = Engine::silent;
+      bool jumped = false;
     };
 
     bool riding(const Rider& rider)
@@ -79,18 +95,17 @@ namespace sky
         session.audio.play(key);
     }
 
-    void engines(Session& session, bool idle, bool running, bool skyride)
+    void engines(Session& session, Engine engine)
     {
-      loop(session, engineIdle, idle);
-      loop(session, engineRunning, running);
-      loop(session, engineSkyride, skyride);
+      loop(session, engineIdle, engine == Engine::idle);
+      loop(session, engineRunning, engine == Engine::running);
+      loop(session, engineSkyride, engine == Engine::skyride);
     }
 
     // A fresh controller: no remembered direction and no pending boost. The throttle is
     // shared by every bike the script ever attaches, so it survives.
-    void attach(Session& session, std::string vehicle)
+    void attach(Rider& rider, std::string vehicle)
     {
-      Rider& rider = session.rider;
       const bool keep_body = riding(rider) && vehicle != "avatar";
       rider.vehicle = std::move(vehicle);
       rider.drive_x = rider.drive_z = 0;
@@ -98,41 +113,53 @@ namespace sky
       if (!keep_body)
         rider.steer = rider.side = 0;
       if (rider.vehicle == "avatar")
-      {
         rider.walking = rider.turbo = false;
-        engines(session, false, false, false);
-      }
-      else if (rider.vehicle == "plane")
-        engines(session, false, false, true);
+    }
+
+    void attach(Session& session, std::string vehicle)
+    {
+      attach(session.rider, std::move(vehicle));
+      if (session.rider.vehicle == "avatar")
+        engines(session, Engine::silent);
+      else if (session.rider.vehicle == "plane")
+        engines(session, Engine::skyride);
       else
         loop(session, engineSkyride, false);
     }
 
+    // True once the fold is over and the other vehicle is due.
+    bool transformed(Rider& rider, double now)
+    {
+      if (rider.transform_until <= 0 || now < rider.transform_until)
+        return false;
+      rider.transform_until = 0;
+      return riding(rider);
+    }
+
+    const char* other_vehicle(const Rider& rider)
+    {
+      return rider.vehicle == "bike" ? "plane" : "bike";
+    }
+
     void finish_transform(Session& session)
     {
-      Rider& rider = session.rider;
-      if (rider.transform_until <= 0 || session.now < rider.transform_until)
-        return;
-      rider.transform_until = 0;
-      if (riding(rider))
-        attach(session, rider.vehicle == "bike" ? "plane" : "bike");
+      if (transformed(session.rider, session.now))
+        attach(session, other_vehicle(session.rider));
     }
 
     void transform(Session& session)
     {
-      Rider& rider = session.rider;
-      if (!riding(rider))
+      if (!riding(session.rider))
         return;
-      rider.transform_until = session.now + transformLength;
-      engines(session, false, false, false);
+      begin_transform(session.rider, session.now);
+      engines(session, Engine::silent);
       if (session.sound)
         session.audio.play("effects/transform");
     }
 
     // BikePhysics: the throttle moves by fixed steps per frame, exactly as the script does.
-    Demand drive_bike(Session& session, double lateral, double forward)
+    Demand drive_bike(Rider& rider, double lateral, double forward)
     {
-      Rider& rider = session.rider;
       double& throttle = rider.throttle;
       // A released reverse throttle snaps to the body's thrust, which braking has already zeroed.
       if (forward == 0)
@@ -145,8 +172,7 @@ namespace sky
       else if (!moving)
       {
         rider.steer = 0;
-        engines(session, true, false, false);
-        return {};
+        return {0, 0, Engine::idle};
       }
       if (rider.drive_z > 0)
       {
@@ -159,31 +185,29 @@ namespace sky
       rider.boosting = false;
       const double grip = std::clamp(throttle, 0.0, cruiseThrust) / cruiseThrust;
       rider.steer = rider.drive_x * (0.6 + 3.0 * (1.0 - grip * grip));
-      engines(session, !moving, moving, false);
-      return throttle < 0 ? Demand{0, -throttle} : Demand{throttle, 0};
+      const Engine engine = moving ? Engine::running : Engine::idle;
+      return throttle < 0 ? Demand{0, -throttle, engine} : Demand{throttle, 0, engine};
     }
 
     // PlanePhysics: a boost frame leaves the rudder where it was.
-    Demand drive_plane(Session& session, double lateral, double forward)
+    Demand drive_plane(Rider& rider, double now, double lateral, double forward)
     {
-      Rider& rider = session.rider;
       const bool moving = direct(rider, lateral, forward);
-      engines(session, false, false, !session.transforming());
+      const Engine engine = rider.transform_until > now ? Engine::silent : Engine::skyride;
       if (rider.boosting)
       {
         rider.boosting = false;
-        return {plane.boostThrust, 0};
+        return {plane.boostThrust, 0, engine};
       }
       rider.steer = moving ? rider.drive_x : 0;
       const double thrust = moving ? rider.drive_z * planeThrust : 0;
-      return {thrust > 0 ? thrust : planeIdleThrust, 0};
+      return {thrust > 0 ? thrust : planeIdleThrust, 0, engine};
     }
 
-    void drive_vehicle(Session& session, const Tuning& tuning, const Input& input)
+    Engine drive_vehicle(Rider& rider, const Tuning& tuning, double now, const Input& input)
     {
-      Rider& rider = session.rider;
       const Demand demand =
-        &tuning == &plane ? drive_plane(session, input.turn, input.forward) : drive_bike(session, input.turn, input.forward);
+        &tuning == &plane ? drive_plane(rider, now, input.turn, input.forward) : drive_bike(rider, input.turn, input.forward);
       const double target =
         demand.brake > 0 ? -std::min(topReverse, demand.brake * brakeToSpeed) : std::min(topSpeed, demand.thrust * thrustToSpeed);
       if (demand.thrust >= tuning.boostThrust)
@@ -194,12 +218,12 @@ namespace sky
         rider.speed += change * std::min(1.0, input.dt * (change < 0 ? 2.4 : 3.4));
       }
       rider.side = 0;
+      return demand.engine;
     }
 
     // BipedPhysics: always the full gait speed along the stick; an emote holds the pilot still.
-    void drive_feet(Session& session, const Input& input)
+    void drive_feet(Rider& rider, const Input& input)
     {
-      Rider& rider = session.rider;
       const bool moving = direct(rider, input.strafe, input.forward);
       const double gait = (rider.walking || rider.drive_z < 0 ? walkSpeed : runSpeed) * (rider.turbo ? turboFactor : 1);
       const bool held = !moving || !rider.gesture.empty();
@@ -231,16 +255,59 @@ namespace sky
         rider.vertical = std::max(rider.vertical, (*ground + 1.25 - rider.position.y) * 3);
     }
 
-    void fall(Session& session, const Tuning& tuning, const Input& input)
+    // Returns whether the rider jumped.
+    bool fall(Rider& rider, const Tuning& tuning, const Input& input)
     {
-      Rider& rider = session.rider;
       const bool mounted = &tuning != &foot;
-      if (input.jump && rider.grounded && (mounted || rider.gesture.empty()))
-      {
+      const bool jumped = input.jump && rider.grounded && (mounted || rider.gesture.empty());
+      if (jumped)
         rider.vertical = mounted ? 11 : 8.5;
-        session.audio.play("effects/jump");
-      }
       rider.vertical = std::max(terminalFall, rider.vertical - input.dt * tuning.gravity);
+      return jumped;
+    }
+
+    // False when the rider left the playable volume; its position is then unchanged.
+    bool step(Rider& rider, const Collision* ground, double now, const Input& input, Noise& noise)
+    {
+      const Tuning& tuning = rider.vehicle == "plane" ? plane : rider.vehicle == "bike" ? bike : foot;
+      const bool flying = &tuning == &plane;
+      if (&tuning == &foot)
+        drive_feet(rider, input);
+      else
+        noise.engine = drive_vehicle(rider, tuning, now, input);
+      turn(rider, tuning, input);
+
+      const Vec3 from = rider.position;
+      const double advance = rider.speed * input.dt * (flying ? std::cos(rider.pitch) : 1);
+      const double side = rider.side * input.dt;
+      const double sine = std::sin(rider.yaw), cosine = std::cos(rider.yaw);
+      Vec3 to{
+        static_cast<float>(from.x + advance * sine + side * cosine), from.y, static_cast<float>(from.z + advance * cosine - side * sine)
+      };
+
+      float surface = 0;
+      const bool found = ground && ground->floor(to, 140.f, 1.1f, surface);
+      if (flying)
+        fly(rider, input, found ? &surface : nullptr);
+      else
+        noise.jumped = fall(rider, tuning, input);
+
+      double height = std::min(ceiling, from.y + input.dt * rider.vertical);
+      rider.grounded = false;
+      if (found && !flying && height <= surface + tuning.hover && rider.vertical <= 0)
+      {
+        rider.grounded = true;
+        height = surface + tuning.hover;
+        rider.vertical = 0;
+      }
+      to.y = static_cast<float>(height);
+      const Vec3 reached = ground ? ground->move(from, to, static_cast<float>(tuning.radius), static_cast<float>(tuning.height)) : to;
+      if (reached.y < abyss || std::abs(reached.x) > edge || std::abs(reached.z) > edge)
+        return false;
+      rider.position = reached;
+      if (rider.grounded)
+        rider.safe = reached;
+      return true;
     }
 
     void recover_to_landing(Session& session)
@@ -255,6 +322,19 @@ namespace sky
     }
   }
 
+  bool ride(Rider& rider, const Collision* ground, double now, const Input& input)
+  {
+    if (transformed(rider, now))
+      attach(rider, other_vehicle(rider));
+    Noise unheard;
+    return step(rider, ground, now, input, unheard);
+  }
+
+  void begin_transform(Rider& rider, double now)
+  {
+    rider.transform_until = now + transformLength;
+  }
+
   void Session::move(const Input& input)
   {
     finish_transform(*this);
@@ -263,42 +343,14 @@ namespace sky
       rider.speed = 0;
       return;
     }
-    const Tuning& tuning = rider.vehicle == "plane" ? plane : rider.vehicle == "bike" ? bike : foot;
-    const bool flying = &tuning == &plane;
-    if (&tuning == &foot)
-      drive_feet(*this, input);
-    else
-      drive_vehicle(*this, tuning, input);
-    turn(rider, tuning, input);
-
-    const Vec3 from = rider.position;
-    const double step = rider.speed * input.dt * (flying ? std::cos(rider.pitch) : 1);
-    const double side = rider.side * input.dt;
-    const double sine = std::sin(rider.yaw), cosine = std::cos(rider.yaw);
-    Vec3 to{static_cast<float>(from.x + step * sine + side * cosine), from.y, static_cast<float>(from.z + step * cosine - side * sine)};
-
-    float surface = 0;
-    const bool found = ground && ground->floor(to, 140.f, 1.1f, surface);
-    if (flying)
-      fly(rider, input, found ? &surface : nullptr);
-    else
-      fall(*this, tuning, input);
-
-    double height = std::min(ceiling, from.y + input.dt * rider.vertical);
-    rider.grounded = false;
-    if (found && !flying && height <= surface + tuning.hover && rider.vertical <= 0)
-    {
-      rider.grounded = true;
-      height = surface + tuning.hover;
-      rider.vertical = 0;
-    }
-    to.y = static_cast<float>(height);
-    const Vec3 reached = ground ? ground->move(from, to, static_cast<float>(tuning.radius), static_cast<float>(tuning.height)) : to;
-    if (reached.y < abyss || std::abs(reached.x) > edge || std::abs(reached.z) > edge)
-      return recover_to_landing(*this);
-    rider.position = reached;
-    if (rider.grounded)
-      rider.safe = reached;
+    Noise noise;
+    const bool inside = step(rider, ground, now, input, noise);
+    if (riding(rider))
+      engines(*this, noise.engine);
+    if (noise.jumped)
+      audio.play("effects/jump");
+    if (!inside)
+      recover_to_landing(*this);
   }
 
   void Session::ride_action(std::string_view key)

@@ -72,6 +72,20 @@ namespace sky
     std::string clip;
     float phase = 0;
     bool pilot = false, ghost = false;
+    // Set for computer-controlled people only.
+    uint32_t id = 0;
+    std::optional<Appearance> look;
+    std::string name, says;
+    std::optional<Vec3> sand; // where this rider's rear wheel touches the ground
+  };
+
+  // One line of a race against rivals.
+  struct Placing
+  {
+    std::string name;
+    float time = -1;  // final time, negative while still racing
+    float behind = 0; // metres of track behind the leader
+    bool player = false;
   };
 
   struct Frame
@@ -91,6 +105,7 @@ namespace sky
     bool paused = false, help = false, panel = false, preview = false, editing = false, playtest = false, freeCamera = false;
     std::vector<Actor> actors;
     std::vector<Vec3> gates;
+    std::vector<Placing> standings; // leader first, empty in a solo trial
 
     bool insidePilot() const
     {

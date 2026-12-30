@@ -200,6 +200,8 @@ namespace sky
         m_keys.pressed['I'] = true;
       else if (in(26, 119, 296, 39))
         m_keys.pressed[x < 123 ? 'H' : x < 224 ? 'L' : VK_F7] = true;
+      else if (const auto id = Town::person(m_game, f, static_cast<float>(m_keys.clickX), static_cast<float>(m_keys.clickY)))
+        result(m_game.command("town|talk|" + std::to_string(id)));
       else
         town_action(m_town.use(m_game, f, static_cast<float>(m_keys.clickX), static_cast<float>(m_keys.clickY)), f);
     }
@@ -477,6 +479,14 @@ namespace sky
     {
       if (m_effects.active(f))
         m_effects.draw(f, jets);
+      m_tags.draw(
+        f,
+        [this](Vec3 from, Vec3 to)
+        {
+          float distance;
+          return m_game.collision().ray(from, to, distance);
+        }
+      );
       m_artwork.draw(f);
     }
     if (debug.visible() || m_studio.active() || m_free_camera)

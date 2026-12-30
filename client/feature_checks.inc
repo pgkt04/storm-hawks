@@ -34,7 +34,7 @@ void Driver::features(bool saved)
     expect(m_f.name == name, "selected another pilot");
     tap(VK_RETURN);
     input(70);
-    expect(m_f.mode == "world" && m_f.name == name && m_f.actors.size() == 5, "changed pilot did not reach town");
+    expect(m_f.mode == "world" && m_f.name == name && fixtures() == 5, "changed pilot did not reach town");
   };
   auto item = [&](int slot)
   {
@@ -395,8 +395,7 @@ void Driver::features(bool saved)
   press(VK_ESCAPE);
   input(5);
   expect(
-    !m_f.custom && m_f.mode == "world" && m_f.actors.size() == 5 && m_f.gold == funds + credit - cost,
-    "map edits escaped to the original scene"
+    !m_f.custom && m_f.mode == "world" && fixtures() == 5 && m_f.gold == funds + credit - cost, "map edits escaped to the original scene"
   );
   capture("restored-town");
 }

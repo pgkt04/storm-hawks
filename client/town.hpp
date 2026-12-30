@@ -20,6 +20,8 @@ namespace sky
     bool draw(Game&, const Frame&);
     void hint(Game&, const Frame&) const;
     int use(Game&, const Frame&, float x, float y) const;
+    // Whoever a left click at this point talks to, 0 for nobody.
+    static uint32_t person(Game&, const Frame&, float x, float y);
     static int nearestVendor(const Frame&); // -1 none, 0 Endo, 1 Arix
     int choice = 0;
 
@@ -39,6 +41,7 @@ namespace sky
     void console(Game&, const ui::Plate&, bool ready);
     void vendor(const ui::Plate&, bool ready);
     void pilot(Game&, const Frame&, const ui::Plate&);
+    void resident(Game&, const Frame&, const ui::Plate&);
     void guide_me(const Frame&, const ui::Plate&);
     void shortcuts(Game&, const Frame&, const ui::Plate&);
     void gestures(Game&, const ui::Plate&);
@@ -48,6 +51,7 @@ namespace sky
     float m_anchor_x = 0, m_anchor_y = 0;
     bool m_opening = false, m_closing = false, m_sound = false;
     TownSpot m_selected{}, m_guide{};
-    std::string m_guide_pilot, m_error;
+    uint32_t m_person = 0;
+    std::string m_person_name, m_guide_pilot, m_error;
   };
 } // namespace sky

@@ -30,6 +30,7 @@ namespace sky
         throw std::runtime_error("No valid pilots in player.dat");
       s.sound = s.read("sound.dat") != "Off";
       s.audio.setVolume(s.sound ? 1.f : 0.f);
+      s.rival_query({}); // picks up the saved level before any race
     }
 
     void reset_world(Session& s, bool menu)
@@ -70,6 +71,11 @@ namespace sky
       if (args.size() == 2)
       {
         const auto& value = args[1];
+        if (args[0] == "talk")
+        {
+          const auto id = static_cast<uint32_t>(std::strtoul(value.c_str(), nullptr, 10));
+          return s.town.talk(id, npc_line(id, s.chats++), s.now) ? "" : "Too far away to talk.";
+        }
         if (args[0] == "gesture")
           return s.gesture(value);
         if (args[0] == "sound" && (value == "On" || value == "Off"))
@@ -108,16 +114,15 @@ namespace sky
     }
 
     // The ground under the bike's HP_dirt. Its sand falls at most half a metre, and the bike rides half a metre up.
-    std::optional<Vec3> rear_contact(const Rider& rider, const Collision& ground)
+    std::optional<Vec3> rear_contact(const std::string& vehicle, Vec3 at, double yaw, double pitch, const Collision& ground)
     {
       constexpr double behind = 1.729;
-      if (rider.vehicle != "bike")
+      if (vehicle != "bike")
         return {};
-      const double level = behind * std::cos(rider.pitch);
-      Vec3 at{
-        static_cast<float>(rider.position.x - level * std::sin(rider.yaw)),
-        static_cast<float>(rider.position.y - behind * std::sin(rider.pitch)),
-        static_cast<float>(rider.position.z - level * std::cos(rider.yaw))
+      const double level = behind * std::cos(pitch);
+      at = {
+        static_cast<float>(at.x - level * std::sin(yaw)), static_cast<float>(at.y - behind * std::sin(pitch)),
+        static_cast<float>(at.z - level * std::cos(yaw))
       };
       if (!ground.floor(at, 1, 1.1f, at.y))
         return {};
@@ -136,12 +141,15 @@ namespace sky
       f.vehicle = s.rider.vehicle;
       f.heading = static_cast<float>(s.rider.yaw);
       f.speed = static_cast<float>(std::abs(s.rider.speed));
-      f.sand = rear_contact(s.rider, *s.ground);
+      f.sand = rear_contact(s.rider.vehicle, s.rider.position, s.rider.yaw, s.rider.pitch, *s.ground);
       f.appearance = s.appearance();
       if (s.notice_until > s.now)
         f.notice = s.notice;
       if (!s.menu && !s.in_trial())
+      {
         f.actors = town_actors(s.now);
+        s.town.frame(f);
+      }
       if (s.trial.custom != track::parked)
         s.animate(f, input);
       if (s.trial.stock >= 0)
@@ -153,6 +161,10 @@ namespace sky
       if (f.target >= 0 && static_cast<size_t>(f.target) < f.gates.size())
         f.next = f.gates[f.target];
       follow(f, static_cast<float>(s.rider.pitch), tilt, *s.ground);
+      constexpr float dusty = 120;
+      for (Actor& a : f.actors)
+        if (a.id && std::hypot(a.position.x - f.camera.x, a.position.y - f.camera.y, a.position.z - f.camera.z) < dusty)
+          a.sand = rear_contact(a.model, a.position, a.yaw, a.pitch, *s.ground);
       return f;
     }
   }
@@ -260,6 +272,8 @@ namespace sky
       return s.social_query(r.parts);
     if (r.domain == "track")
       return s.track_query(r.parts);
+    if (r.domain == "rivals")
+      return s.rival_query(r.parts);
     if (r.domain == "town" && r.parts.empty())
       return {{"sound", s.sound ? "On" : "Off"}};
     throw std::invalid_argument("Unknown panel query");
@@ -284,6 +298,8 @@ namespace sky
       return s.social_command(r.parts);
     if (r.domain == "track")
       return s.track_command(r.parts);
+    if (r.domain == "rivals")
+      return s.rival_command(r.parts);
     if (r.domain == "town")
       return town_command(s, r.parts);
     throw std::invalid_argument("Unknown panel command");
@@ -314,6 +330,8 @@ namespace sky
       else if (s.trial.stock >= 0)
         s.race_tick();
       m_impl->load_level();
+      if (!s.in_trial())
+        s.town.update(s.now, dt, *s.ground, s.rider);
     }
     return snapshot(s, input, tilt);
   }

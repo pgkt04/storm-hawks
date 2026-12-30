@@ -4,6 +4,7 @@
 #include "artwork.hpp"
 #include "map_studio.hpp"
 #include "pilots.hpp"
+#include "name_tags.hpp"
 #include "rivalry.hpp"
 #include "social.hpp"
 #include "town.hpp"
@@ -107,6 +108,7 @@ namespace sky
     Social m_social;
     Town m_town;
     Rivalry m_rivalry;
+    NameTags m_tags;
     Effects m_effects;
     Artwork m_artwork;
     MapStudio m_studio;

@@ -40,11 +40,12 @@ configure_file(${imgui}/LICENSE.txt "${app}/imgui-LICENSE.txt" COPYONLY)
 add_library(SkyWorld STATIC scene.cpp collision.cpp map_document.cpp rivalry.cpp)
 add_library(SkyGameplay STATIC
     audio.cpp profile_store.cpp save_codec.cpp catalogue.cpp roster_logic.cpp outfit_logic.cpp trade_logic.cpp
-    ride_motion.cpp pose_logic.cpp track_data.cpp triggers.cpp race_flow.cpp course_logic.cpp)
+    ride_motion.cpp pose_logic.cpp track_data.cpp triggers.cpp race_flow.cpp course_logic.cpp
+    rivals.cpp rival_drive.cpp rival_menu.cpp townsfolk.cpp npc_lines.cpp)
 target_link_libraries(SkyGameplay PUBLIC SkyWorld PRIVATE winmm)
 add_library(SkyView STATIC
     renderer.cpp animation.cpp hud.cpp effects.cpp dust.cpp lighting.cpp scenery.cpp artwork.cpp
-    canvas.cpp canvas_input.cpp debug_menu.cpp)
+    canvas.cpp canvas_input.cpp debug_menu.cpp name_tags.cpp)
 target_link_libraries(SkyView PRIVATE DearImGui gdi32 gdiplus)
 add_executable(SkyClient WIN32 client.cpp game.cpp play_ui.cpp pilots.cpp wardrobe.cpp
     town.cpp social.cpp rivalry_ui.cpp map_studio.cpp track.cpp)
@@ -55,12 +56,20 @@ set_target_properties(SkyClient SkyGuard PROPERTIES RUNTIME_OUTPUT_DIRECTORY_REL
 include(CTest)
 if(BUILD_TESTING)
     foreach(name IN ITEMS WorldCollision SceneDraw Cockpit SoundEvents WorldEffects Dust MapDocument MapStudio
-            Rivalry ActorClips Lighting SaveCodec RosterLogic OutfitLogic TradeLogic CourseLogic PoseLogic Triggers)
+            Rivalry ActorClips Lighting SaveCodec RosterLogic OutfitLogic TradeLogic CourseLogic PoseLogic Triggers
+            NpcLines RivalRace)
         add_executable(check_${name} ../tests/client/test_${name}.cpp)
         target_link_libraries(check_${name} PRIVATE SkyGameplay SkyView winmm)
         add_test(NAME ${name} COMMAND check_${name})
     endforeach()
+    # These ride and walk through the shipped maps.
+    foreach(name IN ITEMS RivalDrive TownLife)
+        add_executable(check_${name} ../tests/client/test_${name}.cpp)
+        target_link_libraries(check_${name} PRIVATE SkyGameplay)
+        add_test(NAME ${name} COMMAND check_${name} "${app}/data")
+    endforeach()
     target_sources(check_MapStudio PRIVATE map_studio.cpp)
+    target_sources(check_Rivalry PRIVATE rivalry_ui.cpp)
     add_test(NAME PackageImports COMMAND powershell.exe -NoProfile -NonInteractive
         -File "${CMAKE_CURRENT_SOURCE_DIR}/../tests/client/test_PackageImports.ps1")
 endif()
