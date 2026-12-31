@@ -1,10 +1,15 @@
 // Synthetic frames only: no window, device, game resources or scripts.
 #include "../../client/effects.hpp"
 #include "../../client/track.hpp"
+#ifdef __APPLE__
+#include "../../client/map_view.hpp"
+#else
 #include <DirectXMath.h>
+#endif
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <numbers>
 #include <stdexcept>
 
 namespace
@@ -162,7 +167,6 @@ namespace
 
   void projection()
   {
-    using namespace DirectX;
     Frame f;
     f.camera = {4, 9, -3};
     f.focus = {-7, 5, 11};
@@ -171,20 +175,30 @@ namespace
     {
       f.vehicle = w > h ? "avatar" : "plane";
       const View view(f, w, h);
-      const auto forward = XMVector3Normalize(XMVectorSet(-11, -4, 14, 0));
-      const auto eye = XMVectorSet(4, 9, -3, 1);
       const float lens = f.vehicle == "plane" ? std::tan(.4f) : .55f;
       const float aspect = w / h, tangent = std::min(1.f, lens * std::max(1.f, 1.2f / aspect));
+      const Vec3 point{-2, 8, 17};
+#ifdef __APPLE__
+      using namespace sky::view;
+      const Vec3 forward = unit(f.focus - f.camera), right = unit(cross({0, 1, 0}, forward)), up = cross(forward, right);
+      const Vec3 offset = point - f.camera;
+      const float span = dot(offset, forward) * tangent;
+      const ui::Point ndc{dot(offset, right) / (span * aspect), dot(offset, up) / span};
+#else
+      using namespace DirectX;
+      const auto forward = XMVector3Normalize(XMVectorSet(-11, -4, 14, 0));
+      const auto eye = XMVectorSet(4, 9, -3, 1);
       const auto matrix =
         XMMatrixLookToLH(eye, forward, XMVectorSet(0, 1, 0, 0)) * XMMatrixPerspectiveFovLH(2 * std::atan(tangent), aspect, .12f, 4800.f);
-      const Vec3 point{-2, 8, 17};
       XMFLOAT4 clip;
       XMStoreFloat4(&clip, XMVector4Transform(XMVectorSet(point.x, point.y, point.z, 1), matrix));
+      const ui::Point ndc{clip.x / clip.w, clip.y / clip.w};
+#endif
       float x, y, depth;
       require(view.project(point, x, y, depth), "visible point rejected");
       require(
-        std::abs(x - w * .5f * (1 + clip.x / clip.w)) < .05f && std::abs(y - h * .5f * (1 - clip.y / clip.w)) < .05f,
-        "overlay disagrees with the D3D camera"
+        std::abs(x - w * .5f * (1 + ndc.x)) < .05f && std::abs(y - h * .5f * (1 - ndc.y)) < .05f,
+        "overlay disagrees with the camera"
       );
       const Vec3 ray = view.ray(x, y);
       const float range = std::hypot(point.x - 4, point.y - 9, point.z + 3);
@@ -347,7 +361,7 @@ namespace
       const float radius = .5f * view.pixels(.24f, depth);
       for (int i = 0; i < 64; ++i)
       {
-        const float angle = (static_cast<float>(i) + .37f) * DirectX::XM_PI / 32;
+        const float angle = (static_cast<float>(i) + .37f) * std::numbers::pi_v<float> / 32;
         const int pieces = s.layers(x + radius * std::cos(angle), y + radius * std::sin(angle));
         require(pieces > 0, "boost trail tears open in a bend");
         require(pieces == 1, "boost trail doubles up in a bend");

@@ -1,8 +1,14 @@
-// Link with client/renderer.cpp and client/hud.cpp. No game resources or scripts.
 #include "../../client/runtime.hpp"
+#ifdef __APPLE__
+#include "../../client/mac_window.hpp"
+#include <chrono>
+#include <unistd.h>
+#else
 #include <windows.h>
+#endif
 #include <array>
 #include <cstdio>
+#include <cstring>
 #include <utility>
 #include <fstream>
 #include <numbers>
@@ -20,8 +26,14 @@ namespace
 
   struct Scratch
   {
+#ifdef __APPLE__
+    Path path = std::filesystem::temp_directory_path() /
+                ("sky-render-control-" + std::to_string(getpid()) + "-" +
+                 std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
+#else
     Path path = std::filesystem::temp_directory_path() /
                 (L"sky-render-control-" + std::to_wstring(GetCurrentProcessId()) + L"-" + std::to_wstring(GetTickCount64()));
+#endif
 
     Scratch()
     {
@@ -38,6 +50,10 @@ namespace
 
   struct Window
   {
+#ifdef __APPLE__
+    MacWindow offscreen;
+    WindowHandle hwnd = &offscreen;
+#else
     HWND hwnd;
 
     Window()
@@ -52,6 +68,7 @@ namespace
     {
       DestroyWindow(hwnd);
     }
+#endif
   };
 
   // One opaque-colored DXT3 diffuse block with a zero-filled legacy spare alpha plane.
@@ -75,16 +92,20 @@ namespace
 
   std::array<int, 3> center(const Path& bmp, int w, int h)
   {
-    BITMAPFILEHEADER header{};
-    BITMAPINFOHEADER dib{};
+    std::array<char, 54> header{};
     std::ifstream in(bmp, std::ios::binary);
-    in.read(reinterpret_cast<char*>(&header), sizeof(header));
-    in.read(reinterpret_cast<char*>(&dib), sizeof(dib));
+    in.read(header.data(), header.size());
+    const auto field = [&](size_t offset)
+    {
+      int32_t value;
+      std::memcpy(&value, header.data() + offset, sizeof(value));
+      return value;
+    };
     require(
-      in && header.bfType == 0x4d42 && dib.biWidth == w && dib.biHeight == -h && dib.biBitCount == 32,
+      in && header[0] == 'B' && header[1] == 'M' && field(18) == w && field(22) == -h && header[28] == 32 && !header[29],
       "capture is not a correctly sized top-down bitmap"
     );
-    in.seekg(header.bfOffBits + 4 * (w * (h / 2) + w / 2));
+    in.seekg(field(10) + 4 * (w * (h / 2) + w / 2));
     std::array<uint8_t, 4> bgra{};
     require(static_cast<bool>(in.read(reinterpret_cast<char*>(bgra.data()), 4)), "short bitmap");
     return {bgra[2], bgra[1], bgra[0]};

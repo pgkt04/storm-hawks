@@ -1,8 +1,12 @@
 #pragma once
 #include "animation.hpp"
 #include "dust.hpp"
+#ifdef __APPLE__
+#import <Metal/Metal.h>
+#else
 #include <d3d11.h>
 #include <wrl/client.h>
+#endif
 #include <cstdint>
 #include <functional>
 #include <memory>
@@ -25,8 +29,13 @@ namespace sky
   class Lighting
   {
   public:
+#ifdef __APPLE__
+    using Textures = std::function<id<MTLTexture>(const std::string& key)>;
+    Lighting(id<MTLDevice> device, const Path& data, Textures textures);
+#else
     using Textures = std::function<Microsoft::WRL::ComPtr<ID3D11ShaderResourceView>(const std::string& key)>;
     Lighting(ID3D11Device* device, const Path& data, Textures textures);
+#endif
     ~Lighting();
     Lighting(const Lighting&) = delete;
     Lighting& operator=(const Lighting&) = delete;
@@ -37,13 +46,19 @@ namespace sky
     LightRef actor(const std::string& model, Vec3 position) const;
     Vec3 sun() const; // unit direction towards it
 
-    // HLSL to put before the scene shaders: objectLight, surfaceLight, domeColour and haze.
-    // It owns b2, s3, VS t3-t5 and PS t6.
     static const char* shader();
+#ifdef __APPLE__
+    // Assign to the scene pass's visibilityResultBuffer before creating the encoder.
+    id<MTLBuffer> probe();
+    void bind(id<MTLRenderCommandEncoder> encoder, Vec3 eye, float seconds);
+    void effects(id<MTLRenderCommandEncoder> encoder, id<MTLCommandBuffer> commands, Vec3 eye, Vec3 forward, float seconds, const Dust& dust);
+#else
+    // Owns b2, s3, VS t3-t5 and PS t6.
     void bind(ID3D11DeviceContext* context, Vec3 eye, float seconds);
     // Smoke and dust, then flares. Needs the renderer's frame constants in b0 and its depth buffer bound;
     // leaves input layout, topology, shaders and blending changed.
     void effects(ID3D11DeviceContext* context, Vec3 eye, Vec3 forward, float seconds, const Dust& dust);
+#endif
 
   private:
     struct State;

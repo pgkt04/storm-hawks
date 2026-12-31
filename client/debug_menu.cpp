@@ -1,14 +1,16 @@
 #include "debug_menu.hpp"
 #include "canvas.hpp"
 #include <imgui.h>
-#include <backends/imgui_impl_dx11.h>
-#include <backends/imgui_impl_win32.h>
 #include <algorithm>
 #include <cmath>
 #include <numbers>
+#ifndef __APPLE__
+#include <backends/imgui_impl_dx11.h>
+#include <backends/imgui_impl_win32.h>
 #include <stdexcept>
 
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND, UINT, WPARAM, LPARAM);
+#endif
 
 namespace sky
 {
@@ -42,6 +44,7 @@ namespace sky
       c[ImGuiCol_TableRowBgAlt] = {.15f, .46f, .52f, .14f};
     }
 
+#ifndef __APPLE__
     // Use the same Windows face as the cockpit, without opening files or shipping fonts.
     void add_font(ImGuiIO& io)
     {
@@ -70,6 +73,7 @@ namespace sky
       }
       DeleteDC(dc);
     }
+#endif
 
     float distance(Vec3 a, Vec3 b)
     {
@@ -136,8 +140,13 @@ namespace sky
 
     void render_stats(const RenderStats& s)
     {
+#ifdef __APPLE__
+      field("Metal");
+      ImGui::TextUnformatted("Hardware");
+#else
       field("Direct3D 11");
       ImGui::TextUnformatted(s.software ? "WARP (software)" : "Hardware");
+#endif
       field("Backbuffer");
       ImGui::Text("%d x %d", s.width, s.height);
       field("Scene target");
@@ -154,22 +163,28 @@ namespace sky
     }
   }
 
-  void DebugMenu::init(HWND window, ID3D11Device* device, ID3D11DeviceContext* context)
+  void DebugMenu::setup()
   {
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
     auto& io = ImGui::GetIO();
     io.UserData = this;
     io.IniFilename = io.LogFilename = nullptr;
-    add_font(io);
     theme();
-    if (!ImGui_ImplWin32_Init(window) || !ImGui_ImplDX11_Init(device, context))
-      throw std::runtime_error("Could not initialize the ImGui debug menu");
   }
 
   DebugMenu* DebugMenu::current()
   {
     return ImGui::GetCurrentContext() ? static_cast<DebugMenu*>(ImGui::GetIO().UserData) : nullptr;
+  }
+
+#ifndef __APPLE__
+  void DebugMenu::init(HWND window, ID3D11Device* device, ID3D11DeviceContext* context)
+  {
+    setup();
+    add_font(ImGui::GetIO());
+    if (!ImGui_ImplWin32_Init(window) || !ImGui_ImplDX11_Init(device, context))
+      throw std::runtime_error("Could not initialize the ImGui debug menu");
   }
 
   DebugMenu::~DebugMenu()
@@ -182,6 +197,7 @@ namespace sky
       ImGui_ImplWin32_Shutdown();
     ImGui::DestroyContext();
   }
+#endif
 
   void DebugMenu::toggle()
   {
@@ -202,6 +218,7 @@ namespace sky
     return m_open && (m_editing || ImGui::GetIO().WantCaptureKeyboard);
   }
 
+#ifndef __APPLE__
   bool DebugMenu::message(HWND hwnd, UINT msg, WPARAM key, LPARAM arg)
   {
     // Consume the release even if the menu closed during a drag.
@@ -221,6 +238,7 @@ namespace sky
       return m_open;
     return msg == WM_KEYDOWN && key != VK_F3 && key != VK_F12 && key != VK_ESCAPE && typing();
   }
+#endif
 
   void DebugMenu::performance()
   {
@@ -274,8 +292,12 @@ namespace sky
 
   void DebugMenu::build(const Frame& f, const RenderStats& stats)
   {
+#ifdef __APPLE__
+    new_frame(stats);
+#else
     ImGui_ImplDX11_NewFrame();
     ImGui_ImplWin32_NewFrame();
+#endif
     ImGui::NewFrame();
     diagnostics(f, stats);
     ImGui::Render();
@@ -344,8 +366,10 @@ namespace sky
       toggle();
   }
 
+#ifndef __APPLE__
   void DebugMenu::render()
   {
     ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
   }
+#endif
 }

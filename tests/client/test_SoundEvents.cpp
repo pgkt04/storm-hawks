@@ -1,6 +1,9 @@
 // Standalone native control: compile this translation unit alone. The sample mixer
 // is exercised directly; no game scripts, device, callbacks or assets are needed.
 #include "../../client/audio.cpp"
+#ifdef __APPLE__
+#include <unistd.h>
+#endif
 
 namespace
 {
@@ -119,8 +122,17 @@ namespace
   // A synthetic sounds.bank beside the other temporary files of this process.
   class BankFile
   {
-    std::filesystem::path m_path =
-      std::filesystem::temp_directory_path() / ("sky-sounds-" + std::to_string(GetCurrentProcessId()) + ".bank");
+    static std::filesystem::path temp_path()
+    {
+#ifdef __APPLE__
+      const auto pid = getpid();
+#else
+      const auto pid = GetCurrentProcessId();
+#endif
+      return std::filesystem::temp_directory_path() / ("sky-sounds-" + std::to_string(pid) + ".bank");
+    }
+
+    std::filesystem::path m_path = temp_path();
     std::string m_body;
     uint32_t m_count{};
 

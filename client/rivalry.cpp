@@ -1,5 +1,8 @@
 #include "rivalry.hpp"
-#include "isolation.hpp"
+#include "storage.hpp"
+#ifdef __APPLE__
+#include <CoreFoundation/CFString.h>
+#endif
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -13,8 +16,13 @@ namespace sky
 {
   namespace
   {
+#ifdef __APPLE__
+    constexpr const char* records[]{"saharr.times", "cave.times"};
+    constexpr const char* staging[]{"saharr.times.new", "cave.times.new"};
+#else
     constexpr const wchar_t* records[]{L"saharr.times", L"cave.times"};
     constexpr const wchar_t* staging[]{L"saharr.times.new", L"cave.times.new"};
+#endif
     constexpr std::string_view spaces[]{"saharr_test_2", "cave_track"};
     constexpr std::string_view forms[]{"avatar", "bike", "plane"};
     constexpr int laps[]{2, 1};
@@ -35,7 +43,18 @@ namespace sky
       for (unsigned char c : name)
         if (c < 32 || c == 127)
           return false;
+#ifdef __APPLE__
+      const auto text = CFStringCreateWithBytesNoCopy(
+        kCFAllocatorDefault, reinterpret_cast<const UInt8*>(name.data()), static_cast<CFIndex>(name.size()), kCFStringEncodingUTF8, false,
+        kCFAllocatorNull
+      );
+      if (!text)
+        return false;
+      const auto length = CFStringGetLength(text);
+      CFRelease(text);
+#else
       const int length = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, name.data(), static_cast<int>(name.size()), nullptr, 0);
+#endif
       return length > 0 && length <= 15;
     }
 
@@ -44,6 +63,10 @@ namespace sky
       return !f.standings.empty() || std::ranges::any_of(f.actors, [](const Actor& a) { return a.id != 0; });
     }
 
+#ifdef __APPLE__
+    using storage::read_block;
+    using storage::write_block;
+#else
     bool plain(HANDLE file)
     {
       BY_HANDLE_FILE_INFORMATION info{};
@@ -62,6 +85,7 @@ namespace sky
       DWORD put = 0;
       return WriteFile(file, data, size, &put, nullptr) && put == size;
     }
+#endif
   }
 
   bool Rivalry::Run::valid(int track) const
@@ -100,15 +124,31 @@ namespace sky
     // link, derive a path from a pilot name or deserialize an object graph.
     static_assert(sizeof(Header) == 12 && sizeof(Score) == 100 && sizeof(Sample) == 56);
     static_assert(std::is_trivially_copyable_v<Score> && std::is_trivially_copyable_v<Sample>);
+#ifdef __APPLE__
+    const storage::File file(records[track]);
+    if (file.h < 0)
+      return errno == ENOENT;
+    struct stat info;
+    if (!file.inspect(info))
+      return false;
+    const auto size = info.st_size;
+#else
     Handle file(CreateFileW(records[track], GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING, FILE_FLAG_OPEN_REPARSE_POINT, nullptr));
     if (file.h == INVALID_HANDLE_VALUE)
       return GetLastError() == ERROR_FILE_NOT_FOUND;
-    LARGE_INTEGER size{};
-    Header header{};
-    if (!plain(file.h) || !GetFileSizeEx(file.h, &size) || !read_block(file.h, &header, sizeof(header)) || header.format != formatId ||
-        header.track != static_cast<uint32_t>(track) || !header.runs || header.runs > maxPilots)
+    LARGE_INTEGER length{};
+    if (!plain(file.h) || !GetFileSizeEx(file.h, &length))
       return false;
-    auto remaining = size.QuadPart - static_cast<LONGLONG>(sizeof(header));
+    const auto size = length.QuadPart;
+#endif
+    constexpr int64_t maxSize = sizeof(Header) + maxPilots * (sizeof(Score) + maxSamples * sizeof(Sample));
+    if (size > maxSize)
+      return false;
+    Header header{};
+    if (!read_block(file.h, &header, sizeof(header)) || header.format != formatId || header.track != static_cast<uint32_t>(track) ||
+        !header.runs || header.runs > maxPilots)
+      return false;
+    auto remaining = size - static_cast<int64_t>(sizeof(header));
     bests.reserve(header.runs);
     for (uint32_t n = 0; n < header.runs; ++n)
     {
@@ -116,8 +156,8 @@ namespace sky
       auto& score = run.score;
       if (!read_block(file.h, &score, sizeof(score)) || score.count < 2 || score.count > maxSamples)
         return false;
-      const auto bytes = static_cast<DWORD>(score.count * sizeof(Sample));
-      remaining -= static_cast<LONGLONG>(sizeof(score)) + bytes;
+      const auto bytes = static_cast<uint32_t>(score.count * sizeof(Sample));
+      remaining -= static_cast<int64_t>(sizeof(score)) + bytes;
       if (remaining < 0)
         return false;
       run.path.resize(score.count);
@@ -136,21 +176,26 @@ namespace sky
 
   bool Rivalry::Board::save(int track) const
   {
-    // Validate before truncating even the staging file. An interrupted save
-    // must not destroy this pilot's old ghost or another pilot's standings.
+    const auto write = [&](auto file)
     {
-      Handle file(CreateFileW(staging[track], GENERIC_READ | GENERIC_WRITE, 0, nullptr, OPEN_ALWAYS, FILE_FLAG_OPEN_REPARSE_POINT, nullptr)
-      );
       const Header header{formatId, static_cast<uint32_t>(track), static_cast<uint32_t>(bests.size())};
-      if (file.h == INVALID_HANDLE_VALUE || !plain(file.h) || !SetEndOfFile(file.h) || !write_block(file.h, &header, sizeof(header)))
+      if (!write_block(file, &header, sizeof(header)))
         return false;
       for (const auto& run : bests)
       {
-        if (!write_block(file.h, &run.score, sizeof(run.score)) ||
-            !write_block(file.h, run.path.data(), static_cast<DWORD>(run.path.size() * sizeof(Sample))))
+        if (!write_block(file, &run.score, sizeof(run.score)) ||
+            !write_block(file, run.path.data(), static_cast<uint32_t>(run.path.size() * sizeof(Sample))))
           return false;
       }
-      if (!FlushFileBuffers(file.h))
+      return true;
+    };
+#ifdef __APPLE__
+    return storage::replace(records[track], staging[track], write);
+#else
+    {
+      Handle file(CreateFileW(staging[track], GENERIC_READ | GENERIC_WRITE, 0, nullptr, OPEN_ALWAYS, FILE_FLAG_OPEN_REPARSE_POINT, nullptr)
+      );
+      if (file.h == INVALID_HANDLE_VALUE || !plain(file.h) || !SetEndOfFile(file.h) || !write(file.h) || !FlushFileBuffers(file.h))
         return false;
     }
     {
@@ -159,6 +204,7 @@ namespace sky
         return false;
     }
     return MoveFileExW(staging[track], records[track], MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH) != FALSE;
+#endif
   }
 
   void Rivalry::Board::rank()

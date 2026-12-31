@@ -1,27 +1,30 @@
 #include "lighting.hpp"
 
+#ifdef __APPLE__
+#include "mac_lighting.hpp"
+#else
 #include <d3dcompiler.h>
+#pragma comment(lib, "d3dcompiler.lib")
+#endif
 
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstddef>
 #include <cstdio>
 #include <cstring>
 #include <fstream>
 #include <map>
+#include <optional>
 #include <span>
 #include <stdexcept>
 #include <type_traits>
 #include <unordered_map>
 
-#pragma comment(lib, "d3dcompiler.lib")
-
 namespace sky
 {
   namespace
   {
-    using Microsoft::WRL::ComPtr;
-
     // The shipped Cave is close to black: its baked light averages a tenth, with no ambient.
     // Lift interiors just enough to steer by. Set to {0,0,0} and 1 for the authored level.
     constexpr Vec3 interiorFill{.075f, .085f, .12f};
@@ -31,6 +34,9 @@ namespace sky
     constexpr float actorReach = 4;    // half the widest actor
     constexpr float coronaRange = 120; // the placed coronas name no range of their own
     constexpr float sunFadeRate = 5;   // per second, as it passes behind something
+
+#ifndef __APPLE__
+    using Microsoft::WRL::ComPtr;
 
     constexpr char prelude[] = R"HLSL(
 cbuffer Environment : register(b2) {
@@ -156,6 +162,8 @@ float4 probePS(Pixel v):SV_Target {return 0;}
       std::snprintf(code, sizeof(code), "0x%08lx", static_cast<unsigned long>(hr));
       throw std::runtime_error(std::string(what) + ": " + code);
     }
+
+#endif
 
     float dot(Vec3 a, Vec3 b)
     {
@@ -608,7 +616,17 @@ float4 probePS(Pixel v):SV_Target {return 0;}
 
   struct Lighting::State
   {
+#ifdef __APPLE__
+    MetalLighting gpu;
+    std::vector<id<MTLTexture>> images;
+    id<MTLCommandBuffer> asked;
+    std::optional<bool> result;
+#else
     ComPtr<ID3D11Device> device;
+    std::vector<ComPtr<ID3D11ShaderResourceView>> images;
+    bool asked = false;
+    size_t capacity = 0;
+#endif
     Textures textures;
     std::vector<Map> maps;
     Map* map = nullptr; // null: a scene of no shipped map
@@ -616,12 +634,10 @@ float4 probePS(Pixel v):SV_Target {return 0;}
     std::vector<uint32_t> lists;                 // lamps of every list, back to back
     std::vector<uint32_t> roomLamps;             // packed list per room, for actors
     std::unordered_map<int64_t, uint32_t> cells; // the same, outdoors
-    std::vector<ComPtr<ID3D11ShaderResourceView>> images;
     std::vector<Item> items;
-    size_t capacity = 0;
     float visible = 0, probed = -1;
-    bool asked = false;
 
+#ifndef __APPLE__
     ComPtr<ID3D11Buffer> constants, sprites;
     ComPtr<ID3D11ShaderResourceView> lampView, listView, bakeView, ramp;
     ComPtr<ID3D11SamplerState> sampler;
@@ -634,11 +650,13 @@ float4 probePS(Pixel v):SV_Target {return 0;}
 
     void pipeline();
     ComPtr<ID3D11ShaderResourceView> buffer(const void* data, size_t bytes, DXGI_FORMAT format, UINT stride) const;
+#endif
     const Room* room(Vec3 p, int32_t* index = nullptr) const;
     template <class Use> uint32_t list(Use use, std::map<std::vector<uint32_t>, uint32_t>& known);
     void emit(Vec3 eye, Vec3 forward, float seconds, const Dust& dust);
   };
 
+#ifndef __APPLE__
   ComPtr<ID3D11ShaderResourceView> Lighting::State::buffer(const void* data, size_t bytes, DXGI_FORMAT format, UINT stride) const
   {
     static constexpr std::array<uint8_t, 16> zero{};
@@ -732,6 +750,7 @@ float4 probePS(Pixel v):SV_Target {return 0;}
     qd.Query = D3D11_QUERY_OCCLUSION_PREDICATE;
     check(device->CreatePredicate(&qd, probe.GetAddressOf()), "create sun probe");
   }
+#endif
 
   const Room* Lighting::State::room(Vec3 p, int32_t* index) const
   {
@@ -775,19 +794,27 @@ float4 probePS(Pixel v):SV_Target {return 0;}
     return at->second;
   }
 
+#ifdef __APPLE__
+  Lighting::Lighting(id<MTLDevice> device, const Path& data, Textures textures) : m_state(std::make_unique<State>())
+#else
   Lighting::Lighting(ID3D11Device* device, const Path& data, Textures textures) : m_state(std::make_unique<State>())
+#endif
   {
     auto& s = *m_state;
-    s.device = device;
     s.textures = std::move(textures);
     std::vector<Path> files;
     for (const auto& entry : std::filesystem::directory_iterator(data))
-      if (entry.path().extension() == L".light")
+      if (entry.path().extension() == ".light")
         files.push_back(entry.path());
     std::sort(files.begin(), files.end());
     for (const auto& file : files)
       s.maps.push_back(load(file));
+#ifdef __APPLE__
+    s.gpu.pipeline(device);
+#else
+    s.device = device;
     s.pipeline();
+#endif
     place({});
   }
 
@@ -996,10 +1023,6 @@ float4 probePS(Pixel v):SV_Target {return 0;}
           }
       }
     }
-    s.lampView = s.buffer(records.data(), records.size() * 16, DXGI_FORMAT_R32G32B32A32_FLOAT, 16);
-    s.listView = s.buffer(s.lists.data(), s.lists.size() * 4, DXGI_FORMAT_R32_UINT, 4);
-    s.bakeView = s.buffer(s.map ? s.map->bake.data() : nullptr, s.map ? s.map->bake.size() * 4 : 0, DXGI_FORMAT_R8G8B8A8_UNORM, 4);
-
     std::vector<uint8_t> plain;
     if (!look)
     {
@@ -1013,6 +1036,13 @@ float4 probePS(Pixel v):SV_Target {return 0;}
         plain[i * 4 + 3] = 255;
       }
     }
+    const uint8_t* gradient = look ? look->ramp.data() : plain.data();
+#ifdef __APPLE__
+    s.gpu.upload(records, s.lists, s.map ? std::span<const uint32_t>(s.map->bake) : std::span<const uint32_t>{}, gradient);
+#else
+    s.lampView = s.buffer(records.data(), records.size() * 16, DXGI_FORMAT_R32G32B32A32_FLOAT, 16);
+    s.listView = s.buffer(s.lists.data(), s.lists.size() * 4, DXGI_FORMAT_R32_UINT, 4);
+    s.bakeView = s.buffer(s.map ? s.map->bake.data() : nullptr, s.map ? s.map->bake.size() * 4 : 0, DXGI_FORMAT_R8G8B8A8_UNORM, 4);
     D3D11_TEXTURE2D_DESC td{};
     td.Width = 256;
     td.Height = 2;
@@ -1020,10 +1050,11 @@ float4 probePS(Pixel v):SV_Target {return 0;}
     td.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
     td.Usage = D3D11_USAGE_IMMUTABLE;
     td.BindFlags = D3D11_BIND_SHADER_RESOURCE;
-    const D3D11_SUBRESOURCE_DATA init{look ? look->ramp.data() : plain.data(), 256 * 4, 0};
+    const D3D11_SUBRESOURCE_DATA init{gradient, 256 * 4, 0};
     ComPtr<ID3D11Texture2D> tex;
     check(s.device->CreateTexture2D(&td, &init, tex.GetAddressOf()), "create sky gradient");
     check(s.device->CreateShaderResourceView(tex.Get(), nullptr, s.ramp.ReleaseAndGetAddressOf()), "create sky gradient view");
+#endif
 
     // The sun's flare belongs to every map; coronas and smoke only to their own.
     s.images.clear();
@@ -1042,6 +1073,10 @@ float4 probePS(Pixel v):SV_Target {return 0;}
     s.items.reserve(sprite_count);
     s.visible = 0;
     s.probed = -1;
+#ifdef __APPLE__
+    s.asked = nil;
+    s.result.reset();
+#else
     if (sprite_count > s.capacity)
     {
       D3D11_BUFFER_DESC desc{};
@@ -1052,6 +1087,7 @@ float4 probePS(Pixel v):SV_Target {return 0;}
       check(s.device->CreateBuffer(&desc, nullptr, s.sprites.ReleaseAndGetAddressOf()), "create sprite buffer");
       s.capacity = sprite_count;
     }
+#endif
     return out;
   }
 
@@ -1079,12 +1115,30 @@ float4 probePS(Pixel v):SV_Target {return 0;}
     return m_state->day.way;
   }
 
+#ifdef __APPLE__
+  id<MTLBuffer> Lighting::probe()
+  {
+    auto& s = *m_state;
+    if (s.asked)
+    {
+      const auto status = s.asked.status;
+      if (status < MTLCommandBufferStatusCompleted)
+        return nil;
+      s.result = status == MTLCommandBufferStatusCompleted && *static_cast<const uint64_t*>(s.gpu.probe.contents) != 0;
+      s.asked = nil;
+    }
+    return s.images.empty() ? nil : s.gpu.probe;
+  }
+
+  void Lighting::bind(id<MTLRenderCommandEncoder> encoder, Vec3 eye, float seconds)
+#else
   const char* Lighting::shader()
   {
     return prelude;
   }
 
   void Lighting::bind(ID3D11DeviceContext* context, Vec3 eye, float seconds)
+#endif
   {
     auto& s = *m_state;
     const Day& d = s.day;
@@ -1094,6 +1148,14 @@ float4 probePS(Pixel v):SV_Target {return 0;}
       {d.ambient.x, d.ambient.y, d.ambient.z, r ? daylight(*r, eye) : 1}, {d.scatter, d.turbidity, d.power, d.sunHeight},
       {interiorFill.x, interiorFill.y, interiorFill.z, interiorGain},     {d.edge, 0, 0, 0}
     };
+#ifdef __APPLE__
+    [encoder setVertexBytes:&c length:sizeof(c) atIndex:10];
+    [encoder setFragmentBytes:&c length:sizeof(c) atIndex:10];
+    [encoder setVertexBuffer:s.gpu.lamps offset:0 atIndex:11];
+    [encoder setVertexBuffer:s.gpu.lists offset:0 atIndex:12];
+    [encoder setVertexBuffer:s.gpu.bake offset:0 atIndex:13];
+    [encoder setFragmentTexture:s.gpu.ramp atIndex:6];
+#else
     context->UpdateSubresource(s.constants.Get(), 0, nullptr, &c, 0, 0);
     context->VSSetConstantBuffers(2, 1, s.constants.GetAddressOf());
     context->PSSetConstantBuffers(2, 1, s.constants.GetAddressOf());
@@ -1101,6 +1163,7 @@ float4 probePS(Pixel v):SV_Target {return 0;}
     context->VSSetShaderResources(3, 3, views);
     context->PSSetShaderResources(6, 1, s.ramp.GetAddressOf());
     context->PSSetSamplers(3, 1, s.sampler.GetAddressOf());
+#endif
   }
 
   void Lighting::State::emit(Vec3 eye, Vec3 forward, float seconds, const Dust& dust)
@@ -1189,16 +1252,29 @@ float4 probePS(Pixel v):SV_Target {return 0;}
     );
   }
 
+#ifdef __APPLE__
+  void Lighting::effects(
+    id<MTLRenderCommandEncoder> encoder, id<MTLCommandBuffer> commands, Vec3 eye, Vec3 forward, float seconds, const Dust& dust
+  )
+#else
   void Lighting::effects(ID3D11DeviceContext* context, Vec3 eye, Vec3 forward, float seconds, const Dust& dust)
+#endif
   {
     auto& s = *m_state;
     if (s.images.empty())
       return;
     // Read last frame's probe without waiting for it.
+#ifdef __APPLE__
+    if (s.result)
+    {
+      const bool seen = *s.result;
+      s.result.reset();
+#else
     BOOL seen = FALSE;
     if (s.asked && context->GetData(s.probe.Get(), &seen, sizeof(seen), D3D11_ASYNC_GETDATA_DONOTFLUSH) == S_OK)
     {
       s.asked = false;
+#endif
       const float step = s.probed < 0 ? 1.f : clamp01((seconds - s.probed) * sunFadeRate);
       s.visible = clamp01(s.visible + (seen ? step : -step));
       s.probed = seconds;
@@ -1211,6 +1287,31 @@ float4 probePS(Pixel v):SV_Target {return 0;}
     if (s.items.empty() && !ask)
       return;
 
+#ifdef __APPLE__
+    static_assert(sizeof(Item) == 60 && offsetof(Item, sprite) == 12);
+    const auto draw = [&](const Item* items, size_t count)
+    {
+      while (count)
+      {
+        const size_t batch = std::min(count, 4096 / sizeof(Item));
+        [encoder setVertexBytes:items length:batch * sizeof(Item) atIndex:14];
+        [encoder drawPrimitives:MTLPrimitiveTypeTriangleStrip vertexStart:0 vertexCount:4 instanceCount:batch];
+        items += batch;
+        count -= batch;
+      }
+    };
+    [encoder setCullMode:MTLCullModeNone];
+    if (ask)
+    {
+      const Item sun{0, Lens, 0, {s.day.way, .012f, {}, 0, 0, 1, 4}};
+      [encoder setRenderPipelineState:s.gpu.hidden];
+      [encoder setDepthStencilState:s.gpu.tested];
+      [encoder setVisibilityResultMode:MTLVisibilityResultModeBoolean offset:0];
+      draw(&sun, 1);
+      [encoder setVisibilityResultMode:MTLVisibilityResultModeDisabled offset:0];
+      s.asked = commands;
+    }
+#else
     ComPtr<ID3D11DepthStencilState> depth_before;
     UINT stencil = 0;
     context->OMGetDepthStencilState(depth_before.GetAddressOf(), &stencil);
@@ -1237,17 +1338,27 @@ float4 probePS(Pixel v):SV_Target {return 0;}
       context->End(s.probe.Get());
       s.asked = true;
     }
+#endif
     for (size_t first = 0, last; first < s.items.size(); first = last)
     {
       const Item& i = s.items[first];
       for (last = first + 1; last < s.items.size() && s.items[last].layer == i.layer && s.items[last].texture == i.texture;)
         ++last;
+#ifdef __APPLE__
+      [encoder setRenderPipelineState:i.layer == Haze ? s.gpu.smoke : s.gpu.flare];
+      [encoder setDepthStencilState:i.layer == Lens ? s.gpu.over : s.gpu.tested];
+      [encoder setFragmentTexture:s.images[i.texture] atIndex:7];
+      draw(&i, last - first);
+#else
       context->PSSetShader(i.layer == Haze ? s.smokePS.Get() : s.flarePS.Get(), nullptr, 0);
       context->OMSetBlendState(i.layer == Haze ? s.blend.Get() : s.additive.Get(), nullptr, 0xffffffffu);
       context->OMSetDepthStencilState(i.layer == Lens ? s.over.Get() : s.tested.Get(), 0);
       context->PSSetShaderResources(0, 1, s.images[i.texture].GetAddressOf());
       context->DrawInstanced(4, static_cast<UINT>(last - first), 0, static_cast<UINT>(first));
+#endif
     }
+#ifndef __APPLE__
     context->OMSetDepthStencilState(depth_before.Get(), stencil);
+#endif
   }
 }

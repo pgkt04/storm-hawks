@@ -13,6 +13,22 @@
 
 # How to run
 
+## macOS
+
+On Apple silicon, use macOS 14 or later, Xcode Command Line Tools, and CMake 3.20 or later.
+
+```sh
+./client/build.sh --play
+```
+
+After the first build, open `out/client/SkyRace.app` in Finder. The app keeps your pilots and maps in its sandbox, outside the build folder.
+
+On a MacBook, hold Option and drag for the middle mouse button. In Map Studio, use Command+I for Insert and Fn+Delete for forward delete. Hold Fn for the function keys if they control brightness or volume.
+
+Run `./client/build.sh --check` for local tests and offline playthroughs with temporary pilots.
+
+## Windows
+
 Requires Visual Studio 2022 (**Desktop development with C++**), CMake, and Windows PowerShell.
 
 ```powershell

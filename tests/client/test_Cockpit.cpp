@@ -8,6 +8,9 @@
 #include <fstream>
 #include <numbers>
 #include <stdexcept>
+#ifdef __APPLE__
+#include <unistd.h>
+#endif
 
 namespace
 {
@@ -233,7 +236,11 @@ namespace
 
   struct Scratch
   {
+#ifdef __APPLE__
+    std::filesystem::path path = std::filesystem::temp_directory_path() / ("sky-cockpit-" + std::to_string(getpid()));
+#else
     std::filesystem::path path = std::filesystem::temp_directory_path() / (L"sky-cockpit-" + std::to_wstring(GetCurrentProcessId()));
+#endif
 
     // An artwork.bin without images leaves only the drawn part of the map.
     Scratch()

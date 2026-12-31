@@ -2,6 +2,7 @@
 #include "canvas.hpp"
 #include "game.hpp"
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <format>
 #include <utility>
@@ -490,7 +491,8 @@ namespace sky
       page.write(field, m_draft.name, 17, ui::left, engraved);
       return;
     }
-    const bool caret = page.live && GetTickCount64() % 1000 < 500;
+    using namespace std::chrono;
+    const bool caret = page.live && duration_cast<milliseconds>(steady_clock::now().time_since_epoch()).count() % 1000 < 500;
     page.write(field, caret ? m_name + "_" : m_name, 17, ui::left, engraved);
     constexpr ui::Rect remark{194, 70, 232, 20};
     const auto wanted = trimmed(m_name);

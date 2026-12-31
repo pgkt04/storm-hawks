@@ -1,13 +1,16 @@
 #include "../../client/lighting.hpp"
 
+#ifdef __APPLE__
+#include <unistd.h>
+#else
 #include <windows.h>
+#pragma comment(lib, "d3d11.lib")
+#endif
 #include <array>
 #include <cmath>
 #include <fstream>
 #include <iostream>
 #include <stdexcept>
-
-#pragma comment(lib, "d3d11.lib")
 
 namespace
 {
@@ -21,7 +24,11 @@ namespace
 
   struct Scratch
   {
+#ifdef __APPLE__
+    Path path = std::filesystem::temp_directory_path() / ("sky-lighting-" + std::to_string(getpid()));
+#else
     Path path = std::filesystem::temp_directory_path() / (L"sky-lighting-" + std::to_wstring(GetCurrentProcessId()));
+#endif
 
     Scratch()
     {
@@ -103,15 +110,21 @@ namespace
     Mesh prop;
     prop.vertices = {{{0, 0, 0}, {0, 1, 0}, 0, 0}, {{1, 0, 0}, {0, 1, 0}, 1, 0}, {{0, 0, 1}, {0, 1, 0}, 0, 1}};
     prop.indices = {0, 1, 2};
-    write(scratch.path / L"fixture.light", prop);
-    Microsoft::WRL::ComPtr<ID3D11Device> device;
+    write(scratch.path / "fixture.light", prop);
+#ifdef __APPLE__
+    id<MTLDevice> device = MTLCreateSystemDefaultDevice();
+    require(device != nil, "no Metal device");
+#else
+    Microsoft::WRL::ComPtr<ID3D11Device> warp;
     require(
       SUCCEEDED(
-        D3D11CreateDevice(nullptr, D3D_DRIVER_TYPE_WARP, nullptr, 0, nullptr, 0, D3D11_SDK_VERSION, device.GetAddressOf(), nullptr, nullptr)
+        D3D11CreateDevice(nullptr, D3D_DRIVER_TYPE_WARP, nullptr, 0, nullptr, 0, D3D11_SDK_VERSION, warp.GetAddressOf(), nullptr, nullptr)
       ),
       "no software device"
     );
-    Lighting lighting(device.Get(), scratch.path, [](const std::string&) { return nullptr; });
+    auto* device = warp.Get();
+#endif
+    Lighting lighting(device, scratch.path, [](const std::string&) { return nullptr; });
 
     Scene map;
     map.meshes = {prop};
@@ -139,11 +152,11 @@ namespace
     require(light[0].sun == 1 && !light[0].lamps && !light[0].bake, "a kit map without shipped pieces inherited a room");
     require(lighting.actor("bike", {10, 0, 10}).sun == 1, "a rider on a kit map is in a room that is not there");
 
-    std::ofstream(scratch.path / L"fixture.light", std::ios::binary | std::ios::app) << 'x';
+    std::ofstream(scratch.path / "fixture.light", std::ios::binary | std::ios::app) << 'x';
     bool refused = false;
     try
     {
-      Lighting broken(device.Get(), scratch.path, [](const std::string&) { return nullptr; });
+      Lighting broken(device, scratch.path, [](const std::string&) { return nullptr; });
     }
     catch (const std::runtime_error&)
     {
@@ -157,7 +170,14 @@ int main()
 {
   try
   {
+#ifdef __APPLE__
+    @autoreleasepool
+    {
+      run();
+    }
+#else
     run();
+#endif
     std::cout << "lighting controls passed\n";
     return 0;
   }

@@ -20,6 +20,12 @@ namespace sky
   {
     Controls controls;
 
+#ifdef __APPLE__
+    bool events()
+    {
+      return pump_events();
+    }
+#else
     LRESULT CALLBACK window_proc(HWND window, UINT msg, WPARAM key, LPARAM arg)
     {
       auto* debug = DebugMenu::current();
@@ -119,6 +125,23 @@ namespace sky
       }
       return true;
     }
+#endif
+
+    struct Extent
+    {
+      int right, bottom;
+    };
+
+    Extent extent(WindowHandle window)
+    {
+#ifdef __APPLE__
+      return {window->width, window->height};
+#else
+      RECT area{};
+      GetClientRect(window, &area);
+      return {static_cast<int>(area.right), static_cast<int>(area.bottom)};
+#endif
+    }
 
     void describe(std::ostream& log, const Frame& f)
     {
@@ -140,7 +163,7 @@ namespace sky
     // as manual play. It cannot set entity coordinates, scores, clocks or gates.
     class Driver
     {
-      HWND m_hwnd;
+      WindowHandle m_hwnd;
       Game& m_game;
       Renderer& m_renderer;
       Audio& m_audio;
@@ -177,10 +200,68 @@ namespace sky
         return std::hypot(p.x - q.x, p.z - q.z);
       }
 
-      // Only the test process's own hidden window receives these messages.
       void key(unsigned k, bool held)
       {
+#ifdef __APPLE__
+        dispatch({held ? EventKind::keyDown : EventKind::keyUp, k});
+#else
         SendMessageW(m_hwnd, held ? WM_KEYDOWN : WM_KEYUP, k, 0);
+#endif
+      }
+
+      void character(unsigned code)
+      {
+#ifdef __APPLE__
+        dispatch({EventKind::text, code});
+#else
+        SendMessageW(m_hwnd, WM_CHAR, code, 0);
+#endif
+      }
+
+      void blur()
+      {
+#ifdef __APPLE__
+        dispatch({EventKind::blur});
+#else
+        SendMessageW(m_hwnd, WM_KILLFOCUS, 0, 0);
+#endif
+      }
+
+      void move_mouse(int x, int y)
+      {
+#ifdef __APPLE__
+        dispatch({EventKind::move, 0, x, y});
+#else
+        SendMessageW(m_hwnd, WM_MOUSEMOVE, controls.looking ? MK_MBUTTON : 0, MAKELPARAM(x, y));
+#endif
+      }
+
+      void button(unsigned code, bool down, int x, int y)
+      {
+#ifdef __APPLE__
+        dispatch({down ? EventKind::press : EventKind::release, code, x, y});
+#else
+        const UINT message = code == VK_LBUTTON ? (down ? WM_LBUTTONDOWN : WM_LBUTTONUP)
+                             : code == VK_MBUTTON ? (down ? WM_MBUTTONDOWN : WM_MBUTTONUP)
+                                                  : (down ? WM_RBUTTONDOWN : WM_RBUTTONUP);
+        const WPARAM flag = code == VK_LBUTTON ? MK_LBUTTON : code == VK_MBUTTON ? MK_MBUTTON : MK_RBUTTON;
+        SendMessageW(m_hwnd, message, down ? flag : 0, MAKELPARAM(x, y));
+#endif
+      }
+
+      void client_click(int x, int y)
+      {
+        const auto advance = [&]
+        {
+          expect(m_ui.advance(m_hwnd, m_f, 1.f / 60.f) == InputResult::playing, "panel click leaked into gameplay");
+          m_renderer.draw(m_f);
+        };
+        move_mouse(x, y);
+        advance();
+        button(VK_LBUTTON, true, x, y);
+        advance();
+        button(VK_LBUTTON, false, x, y);
+        advance();
       }
 
       void tap(unsigned k)
@@ -191,14 +272,13 @@ namespace sky
 
       void click(float x, float y)
       {
-        RECT r{};
-        GetClientRect(m_hwnd, &r);
+        const auto r = extent(m_hwnd);
         const float scale = std::min(r.right / 1280.f, r.bottom / 720.f);
         const auto pixel = [](float p)
         {
           return static_cast<int>(std::lround(p));
         };
-        SendMessageW(m_hwnd, WM_LBUTTONUP, 0, MAKELPARAM(pixel(x * scale), pixel(y * scale)));
+        button(VK_LBUTTON, false, pixel(x * scale), pixel(y * scale));
       }
 
       void input(int frames = 1)
@@ -216,7 +296,7 @@ namespace sky
       void menu()
       {
         const float start = m_f.seconds;
-        SendMessageW(m_hwnd, WM_KILLFOCUS, 0, 0);
+        blur();
         input();
         expect(m_f.paused, "menu did not pause on focus loss");
         capture("paused");
@@ -258,19 +338,8 @@ namespace sky
 
       void debug_click(int x, int y)
       {
-        // Client pixels relative to the debug panel's initial top-right dock.
-        RECT area{};
-        GetClientRect(m_hwnd, &area);
-        const LPARAM pt = MAKELPARAM(area.right - 412 + x, 16 + y);
-        // A hidden HWND has no physical hover. Drain any pending WM_MOUSELEAVE
-        // before the gesture rather than between the synthetic move and press.
         expect(events(), "closed before debug gesture");
-        for (UINT msg : {WM_MOUSEMOVE, WM_LBUTTONDOWN, WM_LBUTTONUP})
-        {
-          SendMessageW(m_hwnd, msg, msg == WM_LBUTTONDOWN ? MK_LBUTTON : 0, pt);
-          expect(m_ui.advance(m_hwnd, m_f, 1.f / 60.f) == InputResult::playing, "debug gesture leaked into gameplay");
-          m_renderer.draw(m_f);
-        }
+        client_click(extent(m_hwnd).right - 412 + x, 16 + y);
       }
 
       void diagnostics()
@@ -309,7 +378,7 @@ namespace sky
         {
           const unsigned code = letter - 'a' + 'A';
           key(code, true);
-          SendMessageW(m_hwnd, WM_CHAR, letter, 0);
+          character(letter);
           debug_frame();
           key(code, false);
           debug_frame();
@@ -329,7 +398,7 @@ namespace sky
         key(VK_UP, true);
         input(20);
         expect(dist(origin, m_f.player) > 1 && m_f.speed > 0, "up arrow did not move");
-        SendMessageW(m_hwnd, WM_KILLFOCUS, 0, 0);
+        blur();
         const float clock = m_f.seconds;
         tap('R');
         input(10);
@@ -573,7 +642,7 @@ namespace sky
     public:
       void features(bool saved);
 
-      Driver(HWND h, Game& g, Renderer& r, Audio& a, std::ostream& l)
+      Driver(WindowHandle h, Game& g, Renderer& r, Audio& a, std::ostream& l)
           : m_hwnd(h), m_game(g), m_renderer(r), m_audio(a), m_log(l), m_ui(g, r, controls)
       {
       }
@@ -629,17 +698,10 @@ namespace sky
           debug_frame();
           expect(m_ui.current() == PlayUI::Panel::races, "time trials panel failed to open");
           capture("leaderboard");
-          RECT r{};
-          GetClientRect(m_hwnd, &r);
+          const auto r = extent(m_hwnd);
           const auto hud = std::max(1.f, std::min(r.right / 1280.f, r.bottom / 720.f));
           const auto scale = std::min({hud, (r.right - 24) / 820.f, (r.bottom - 24) / 500.f});
-          const LPARAM point = MAKELPARAM(int(r.right * .5f + 240 * scale), int(r.bottom * .5f + 198 * scale));
-          for (UINT msg : {WM_MOUSEMOVE, WM_LBUTTONDOWN, WM_LBUTTONUP})
-          {
-            SendMessageW(m_hwnd, msg, msg == WM_LBUTTONDOWN ? MK_LBUTTON : 0, point);
-            expect(m_ui.advance(m_hwnd, m_f, 1.f / 60.f) == InputResult::playing, "ghost button leaked into gameplay");
-            m_renderer.draw(m_f);
-          }
+          client_click(int(r.right * .5f + 240 * scale), int(r.bottom * .5f + 198 * scale));
           input(410);
           expect(
             m_f.mode == "race" && m_f.trackId == 0 && !m_f.actors.empty() && m_f.actors.back().ghost && m_f.rivalry.starts_with("Ghost:"),
@@ -877,27 +939,30 @@ namespace sky
 
 #include "feature_checks.inc"
 
-    void play(HWND hwnd, Game& game, Renderer& renderer, Audio& audio, std::ostream& log)
+    void play(WindowHandle hwnd, Game& game, Renderer& renderer, Audio& audio, std::ostream& log)
     {
       using Clock = std::chrono::steady_clock;
       PlayUI ui(game, renderer, controls);
+#ifndef __APPLE__
       ShowWindow(hwnd, SW_SHOW);
+#endif
       auto now = Clock::now();
       Frame frame = game.update(0.001f, 0, 0, 0, false);
       std::string mode;
       float next_log = 0;
       while (events())
       {
+#ifndef __APPLE__
         if (IsIconic(hwnd))
         {
           WaitMessage();
           now = Clock::now();
           continue;
         }
+#endif
         if (controls.resized)
         {
-          RECT r{};
-          GetClientRect(hwnd, &r);
+          const auto r = extent(hwnd);
           renderer.resize(r.right, r.bottom);
           controls.resized = false;
         }
@@ -919,27 +984,24 @@ namespace sky
       }
     }
   }
-}
 
-int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR args, int)
-{
-  using namespace sky;
-  try
+  void run_client(const Path& data, const std::wstring& test, std::ostream& log)
   {
-    isolatedSession();
-  }
-  catch (...)
-  {
-    return 4;
-  }
-  std::ofstream log("client.log");
-  try
-  {
-    log << "Private AppContainer; network capabilities 0; children denied; checked profile" << std::endl;
-    const auto data = binaryDir() / "data";
-    HWND hwnd = make_window(instance);
-    RECT rect{};
-    GetClientRect(hwnd, &rect);
+#ifdef __APPLE__
+    MacWindow window;
+    struct CloseWindow
+    {
+      ~CloseWindow()
+      {
+        close_window();
+      }
+    } close;
+    open_window(window, controls, !test.empty());
+    auto* hwnd = &window;
+#else
+    HWND hwnd = make_window(GetModuleHandleW(nullptr));
+#endif
+    const auto rect = extent(hwnd);
     log << "window " << rect.right << 'x' << rect.bottom << std::endl;
     Renderer renderer(hwnd, data, rect.right, rect.bottom);
     std::ifstream keys(data / "actors.txt");
@@ -959,12 +1021,34 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR args, int)
     Audio audio(data);
     log << count << " native models; local audio=" << audio.available() << std::endl;
     Game session(data, renderer, audio);
-    if (*args)
-      Driver(hwnd, session, renderer, audio, log).run(args);
+    if (!test.empty())
+      Driver(hwnd, session, renderer, audio, log).run(test);
     else
       play(hwnd, session, renderer, audio, log);
     log << "Session complete" << std::endl;
+#ifndef __APPLE__
     DestroyWindow(hwnd);
+#endif
+  }
+}
+
+#ifndef __APPLE__
+int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR args, int)
+{
+  using namespace sky;
+  try
+  {
+    isolatedSession();
+  }
+  catch (...)
+  {
+    return 4;
+  }
+  std::ofstream log("client.log");
+  try
+  {
+    log << "Private AppContainer; network capabilities 0; children denied; checked profile" << std::endl;
+    run_client(binaryDir() / "data", args, log);
     return 0;
   }
   catch (const std::exception& e)
@@ -975,3 +1059,4 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR args, int)
     return 1;
   }
 }
+#endif

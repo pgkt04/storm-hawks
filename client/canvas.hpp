@@ -4,7 +4,11 @@
 #include <string>
 #include <string_view>
 #include <vector>
+#ifdef __APPLE__
+#include "mac_window.hpp"
+#else
 #include <windows.h>
+#endif
 namespace sky::ui
 {
   using Color = uint32_t;
@@ -34,7 +38,11 @@ namespace sky::ui
   const State& input();
   bool hover(Rect);
   bool clicked(Rect);
+#ifdef __APPLE__
+  void message(const InputEvent&);
+#else
   void message(HWND, UINT, WPARAM, LPARAM);
+#endif
   void clear_input();
   void begin_input(int w, int h);
   void end_input();

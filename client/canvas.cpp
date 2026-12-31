@@ -1,6 +1,6 @@
 // Software painter behind canvas.hpp. Shapes, art and meshes are rasterised
-// straight into the premultiplied BGRA HUD buffer; only glyph coverage comes
-// from GDI+, once per distinct string, and is cached as 8-bit masks.
+// straight into the premultiplied BGRA HUD buffer. Native glyph coverage is
+// cached as an 8-bit mask per distinct string.
 #include "canvas.hpp"
 
 #include <algorithm>
@@ -11,6 +11,10 @@
 #include <unordered_map>
 #include <utility>
 
+#ifdef __APPLE__
+#include "mac_font.hpp"
+#include <stdexcept>
+#else
 // gdiplus.h expects the min/max macros that NOMINMAX removes.
 namespace Gdiplus
 {
@@ -19,6 +23,7 @@ namespace Gdiplus
 } // namespace Gdiplus
 #include <gdiplus.h>
 #pragma comment(lib, "gdiplus.lib")
+#endif
 
 namespace sky::ui
 {
@@ -439,6 +444,9 @@ namespace sky::ui
     class Typesetter
     {
     public:
+#ifdef __APPLE__
+      Typesetter() = default;
+#else
       Typesetter()
       {
         using namespace Gdiplus;
@@ -465,14 +473,17 @@ namespace sky::ui
         m_body.reset();
         Gdiplus::GdiplusShutdown(m_token);
       }
+#endif
 
       Typesetter(const Typesetter&) = delete;
       Typesetter& operator=(const Typesetter&) = delete;
 
       const Run* run(std::string_view value, float size, bool bold, bool draw, uint32_t frame)
       {
+#ifndef __APPLE__
         if (!m_graphics)
           return nullptr;
+#endif
         const int quarter = std::clamp(whole(size * 4 + .5f), 16, 1024);
         m_key.assign(value);
         m_key.push_back('\0');
@@ -483,12 +494,26 @@ namespace sky::ui
         r.used = frame;
         if (fresh || (draw && !r.drawn))
         {
+#ifdef __APPLE__
+          const auto& f = m_fonts.try_emplace(quarter * 2 + bold, quarter / 4., bold).first->second;
+          const auto line = f.line(value);
+          r.drawn = draw;
+          if (line)
+          {
+            CGFloat ascent, descent, leading;
+            r.width = static_cast<float>(CTLineGetTypographicBounds(line.get(), &ascent, &descent, &leading));
+            r.height = static_cast<float>(ascent + descent + leading);
+            if (draw)
+              rasterise(r, line.get(), ascent + leading / 2);
+          }
+#else
           widen(value);
           const Gdiplus::Font& f = font(quarter, bold);
           if (fresh)
             measure(r, f);
           if (draw)
             rasterise(r, f, quarter / 32 + 2);
+#endif
         }
         return &r;
       }
@@ -517,6 +542,31 @@ namespace sky::ui
       static constexpr size_t maskBudget = 4u << 20, runBudget = 4096, fontBudget = 48;
       static constexpr int maxWidth = 4096, maxHeight = 512;
 
+#ifdef __APPLE__
+      void rasterise(Run& r, CTLineRef line, CGFloat baseline)
+      {
+        const CGRect ink = CTLineGetImageBounds(line, nullptr);
+        if (CGRectIsEmpty(ink))
+          return;
+        r.x = whole(std::floor(CGRectGetMinX(ink))) - 1;
+        r.y = whole(std::floor(baseline - CGRectGetMaxY(ink))) - 1;
+        r.w = std::min(whole(std::ceil(CGRectGetMaxX(ink))) + 1 - r.x, maxWidth);
+        r.h = std::min(whole(std::ceil(baseline - CGRectGetMinY(ink))) + 1 - r.y, maxHeight);
+        const size_t size = static_cast<size_t>(r.w) * static_cast<size_t>(r.h);
+        r.mask = std::make_unique<uint8_t[]>(size);
+        const mac::Owned<CGContextRef> context(CGBitmapContextCreate(r.mask.get(), r.w, r.h, 8, r.w, nullptr, kCGImageAlphaOnly));
+        if (!context)
+          throw std::runtime_error("Could not create glyph mask");
+        m_bytes += size;
+        CGContextSetShouldSmoothFonts(context.get(), false);
+        CGContextSetGrayFillColor(context.get(), 1, 1);
+        // Quartz draws upwards from the baseline; bitmap storage begins at the top.
+        CGContextSetTextPosition(context.get(), -r.x, r.h + r.y - baseline);
+        CTLineDraw(line, context.get());
+      }
+
+      std::unordered_map<int, mac::Font> m_fonts;
+#else
       void widen(std::string_view value)
       {
         m_wide.resize(value.size());
@@ -627,10 +677,11 @@ namespace sky::ui
       std::unique_ptr<Gdiplus::Bitmap> m_surface;
       std::unique_ptr<Gdiplus::Graphics> m_graphics;
       std::unordered_map<int, std::unique_ptr<Gdiplus::Font>> m_fonts;
+      std::wstring m_wide;
+#endif
       std::unordered_map<std::string, Run> m_runs;
       size_t m_bytes = 0;
       std::string m_key;
-      std::wstring m_wide;
     };
 
     Typesetter& typesetter()
@@ -642,6 +693,8 @@ namespace sky::ui
     void stamp(const Run& run, int x, int y, Bounds area, uint32_t paint)
     {
       area = intersect(area, {x, y, x + run.w, y + run.h});
+      if (area.empty())
+        return;
       for (int row = area.y0; row < area.y1; ++row)
       {
         const uint8_t* mask = run.mask.get() + static_cast<size_t>(row - y) * static_cast<size_t>(run.w) + static_cast<size_t>(area.x0 - x);

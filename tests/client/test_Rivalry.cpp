@@ -5,7 +5,11 @@
 #include <filesystem>
 #include <stdexcept>
 #include <vector>
+#ifdef __APPLE__
+#include <unistd.h>
+#else
 #include <windows.h>
+#endif
 
 namespace
 {
@@ -45,7 +49,11 @@ namespace
   struct Scratch
   {
     const Path old = fs::current_path();
+#ifdef __APPLE__
+    const Path path = old / ("rivalry-test-" + std::to_string(getpid()));
+#else
     const Path path = old / ("rivalry-test-" + std::to_string(GetCurrentProcessId()));
+#endif
 
     Scratch()
     {
@@ -209,22 +217,35 @@ namespace
       ui::end_input();
     }
 
-    void press(WPARAM key)
+    void press(unsigned key)
     {
+#ifdef __APPLE__
+      ui::message({EventKind::keyDown, key});
+      ui::message({EventKind::keyUp, key});
+#else
       ui::message(nullptr, WM_KEYDOWN, key, 0);
       ui::message(nullptr, WM_KEYUP, key, 0);
+#endif
       tick();
     }
 
     // Offsets from the centre of the window, in design units.
     void click(int x, int y)
     {
+#ifdef __APPLE__
+      for (const auto kind : {EventKind::move, EventKind::press, EventKind::release})
+      {
+        ui::message({kind, kind == EventKind::move ? 0u : VK_LBUTTON, width / 2 + x, height / 2 + y});
+        tick();
+      }
+#else
       const LPARAM at = MAKELPARAM(width / 2 + x, height / 2 + y);
       for (const UINT msg : {WM_MOUSEMOVE, WM_LBUTTONDOWN, WM_LBUTTONUP})
       {
         ui::message(nullptr, msg, msg == WM_LBUTTONDOWN ? MK_LBUTTON : 0, at);
         tick();
       }
+#endif
     }
   };
 

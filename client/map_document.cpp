@@ -1,7 +1,8 @@
 #include "map_document.hpp"
-#include "isolation.hpp"
+#include "parse_number.hpp"
 #include "route.hpp"
 #include "scene.hpp"
+#include "storage.hpp"
 #include <algorithm>
 #include <array>
 #include <charconv>
@@ -9,7 +10,6 @@
 #include <compare>
 #include <cstdio>
 #include <cstring>
-#include <fstream>
 #include <limits>
 #include <map>
 #include <stdexcept>
@@ -226,14 +226,8 @@ namespace sky
       template <class T> T number(T low, T high, int base = 10)
       {
         const auto field = word();
-        const char* const end = field.data() + field.size();
         T value{};
-        std::from_chars_result parsed;
-        if constexpr (std::is_floating_point_v<T>)
-          parsed = std::from_chars(field.data(), end, value);
-        else
-          parsed = std::from_chars(field.data(), end, value, base);
-        require(parsed.ec == std::errc{} && parsed.ptr == end && value >= low && value <= high, "Map data: number out of range");
+        require(parse_number(field, value, base) && value >= low && value <= high, "Map data: number out of range");
         return value;
       }
 
@@ -656,6 +650,18 @@ namespace sky
       return name;
     }
 
+#ifdef __APPLE__
+    bool read_slot(int slot, std::string& text)
+    {
+      text = storage::read_text(slot_file(slot, "map"), maxText);
+      return !text.empty();
+    }
+
+    void discard(const Path& path)
+    {
+      require(storage::discard(path), "Could not remove this map slot");
+    }
+#else
     // The opened handle, not the name, is checked: links to other files are refused
     // before a byte is read or deleted. Returns false only for an absent file.
     bool open_slot(const Path& path, DWORD access, Handle& file, uint64_t& size)
@@ -712,6 +718,7 @@ namespace sky
         "write map save"
       );
     }
+#endif
   }
 
   uint32_t MapEdit::add(MapObject object)
@@ -1042,13 +1049,8 @@ namespace sky
 
   void MapLibrary::add_space(const Path& data, const std::string& name)
   {
-    const auto file = data / (name + ".catalog");
-    plainFile(file);
-    const auto size = std::filesystem::file_size(file);
-    require(size > 0 && size <= maxText, "Map catalog has an invalid size");
-    std::string text(static_cast<size_t>(size), '\0');
-    std::ifstream in(file, std::ios::binary);
-    require(static_cast<bool>(in.read(text.data(), static_cast<std::streamsize>(size))), "Could not read the map catalog");
+    const auto text = storage::read_text(data / (name + ".catalog"), maxText);
+    require(!text.empty(), "Could not read the map catalog");
     m_spaces.push_back(Importer(*this, name, text, loadScene(data / (name + ".scene"))).run());
   }
 
@@ -1437,6 +1439,10 @@ namespace sky
   {
     const auto text = encode(edit);
     const auto file = slot_file(slot, "map"), staged = slot_file(slot, "new");
+#ifdef __APPLE__
+    const auto write = [&](int fd) { return storage::write_block(fd, text.data(), text.size()); };
+    require(storage::replace(file, staged, write), "Could not save this map slot");
+#else
     {
       Handle current;
       uint64_t size = 0;
@@ -1445,6 +1451,7 @@ namespace sky
     discard(staged);
     write_new(staged, text);
     check(MoveFileExW(staged.c_str(), file.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH) != FALSE, "commit map save");
+#endif
   }
 
   MapEdit MapLibrary::load(int slot) const

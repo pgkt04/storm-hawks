@@ -6,7 +6,11 @@
 #include <numbers>
 #include <span>
 #include <stdexcept>
+#ifdef __APPLE__
+#include <cstdio>
+#else
 #include <windows.h>
+#endif
 
 namespace sky
 {
@@ -345,7 +349,11 @@ namespace sky
     }
     catch (const std::exception& error)
     {
+#ifdef __APPLE__
+      std::fprintf(stderr, "[pilots] %s failed: %s\n", parts[0].c_str(), error.what());
+#else
       OutputDebugStringA(std::format("[pilots] {} failed: {}\n", parts[0], error.what()).c_str());
+#endif
       return "The pilot could not be saved. Nothing was changed.";
     }
     return {};

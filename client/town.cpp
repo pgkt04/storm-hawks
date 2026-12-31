@@ -1,9 +1,9 @@
 #include "town.hpp"
 #include "effects.hpp"
 #include "game.hpp"
+#include "map_view.hpp"
 #include "plates.hpp"
 #include "rivals.hpp"
-#include <DirectXCollision.h>
 #include <algorithm>
 #include <cmath>
 #include <format>
@@ -143,14 +143,14 @@ namespace sky
       return on_foot(f) && distance2(actor.position, f.player) <= range * range && !(kind != Spot::lists && blocks_pilot(f, actor));
     }
 
-    DirectX::XMFLOAT3 half_extents(const Frame& f, const Actor& actor, Spot kind)
+    Vec3 half_extents(const Frame& f, const Actor& actor, Spot kind)
     {
       switch (kind)
       {
         case Spot::person:
           return actor.model == "vendor"         ? half_extents(f, actor, Spot::endo)
                  : actor.model == "vendor_human" ? half_extents(f, actor, Spot::arix)
-                                                 : DirectX::XMFLOAT3{.40f, 1.f, .34f};
+                                                 : Vec3{.40f, 1.f, .34f};
         case Spot::endo:
           return {.78f, 1.128f, .62f};
         case Spot::arix:
@@ -158,32 +158,38 @@ namespace sky
         case Spot::lists:
           return {1.14f, 1.532f, .60f};
         default:
-          return on_foot(f) ? DirectX::XMFLOAT3{.46f, 1.f, .38f} : DirectX::XMFLOAT3{1.2f, 1.f, 1.7f};
+          return on_foot(f) ? Vec3{.46f, 1.f, .38f} : Vec3{1.2f, 1.f, 1.7f};
       }
     }
 
-    struct Volume
-    {
-      DirectX::BoundingOrientedBox box;
-      Vec3 top;
-    };
-
     // The outlying shopkeepers are rolled in the recovered placements, so the
     // whole volume turns about the feet, not just the label.
-    Volume volume(const Actor& actor, DirectX::XMFLOAT3 half)
+    bool hit_body(const view::Ray& ray, const Actor& actor, Vec3 half, float& first, Vec3& top)
     {
-      using namespace DirectX;
-      const auto turn = XMQuaternionRotationRollPitchYaw(-actor.pitch, actor.yaw, -actor.roll);
-      const auto rise = XMVector3Rotate(XMVectorSet(0, half.y * actor.scale, 0, 0), turn);
-      const auto center = XMVectorAdd(XMVectorSet(actor.position.x, actor.position.y, actor.position.z, 0), rise);
-      Volume v;
-      XMStoreFloat3(&v.box.Center, center);
-      XMStoreFloat4(&v.box.Orientation, turn);
-      v.box.Extents = {half.x * actor.scale, half.y * actor.scale, half.z * actor.scale};
-      XMFLOAT3 top;
-      XMStoreFloat3(&top, XMVectorAdd(center, rise));
-      v.top = {top.x, top.y, top.z};
-      return v;
+      using namespace view;
+      const Camera pose{.yaw = actor.yaw, .pitch = actor.pitch};
+      const Vec3 forward = pose.forward(), right = pose.right(), up = cross(forward, right);
+      const float c = std::cos(actor.roll), s = std::sin(actor.roll);
+      const Vec3 across = right * c - up * s, rise = right * s + up * c;
+      const Vec3 origin = ray.origin - actor.position;
+      float enter = 0, leave = first;
+      const auto slab = [&](Vec3 axis, float low, float high)
+      {
+        const float start = dot(origin, axis), slope = dot(ray.dir, axis);
+        if (std::abs(slope) <= 1e-20f)
+          return start >= low && start <= high;
+        const float a = (low - start) / slope, b = (high - start) / slope;
+        enter = std::max(enter, std::min(a, b));
+        leave = std::min(leave, std::max(a, b));
+        return enter <= leave;
+      };
+      half = half * actor.scale;
+      if (!slab(across, -half.x, half.x) || !slab(rise, 0, 2 * half.y) || !slab(forward, -half.z, half.z) ||
+          enter < Camera::nearPlane || enter >= first)
+        return false;
+      first = enter;
+      top = actor.position + rise * (2 * half.y);
+      return true;
     }
 
     // People carry their name here, and the badge covers it.
@@ -206,9 +212,7 @@ namespace sky
       if (x < 0 || y < 0 || x >= in.width || y >= in.height)
         return {};
       const View view(f, in.width, in.height);
-      const auto dir = view.ray(x, y);
-      const auto eye = DirectX::XMVectorSet(view.eye.x, view.eye.y, view.eye.z, 0);
-      const auto ray = DirectX::XMVectorSet(dir.x, dir.y, dir.z, 0);
+      const sky::view::Ray ray{view.eye, view.ray(x, y)};
       float first = 4800.f;
       Target hit;
       for (const auto& a : f.actors)
@@ -216,22 +220,20 @@ namespace sky
         const Spot kind = identify(a);
         if (!selectable(f, a, kind))
           continue;
-        const auto body = volume(a, half_extents(f, a, kind));
-        float t;
-        if (!body.box.Intersects(eye, ray, t) || t < .12f || t >= first)
+        Vec3 top;
+        if (!hit_body(ray, a, half_extents(f, a, kind), first, top))
           continue;
-        first = t;
         hit.spot = kind;
         hit.actor = &a;
         float depth;
-        if (!view.project(kind == Spot::person ? crown(a) : body.top, hit.label.x, hit.label.y, depth))
+        if (!view.project(kind == Spot::person ? crown(a) : top, hit.label.x, hit.label.y, depth))
           hit.label = {x, y};
       }
       if (hit.spot != Spot::ground && hit.spot != Spot::pilot)
       {
-        const Vec3 end{view.eye.x + dir.x * first, view.eye.y + dir.y * first, view.eye.z + dir.z * first};
+        using namespace sky::view;
         float wall;
-        if (game.collision().ray(view.eye, end, wall))
+        if (game.collision().ray(ray.origin, ray.origin + ray.dir * first, wall))
           return {};
       }
       return hit;

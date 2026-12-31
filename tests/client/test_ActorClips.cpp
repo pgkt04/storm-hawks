@@ -1,6 +1,10 @@
 // Link with client/animation.cpp. Builds its own packet; no game resources, window or scripts.
 #include "../../client/animation.hpp"
+#ifdef __APPLE__
+#include <unistd.h>
+#else
 #include <windows.h>
+#endif
 #include <array>
 #include <cmath>
 #include <cstdio>
@@ -155,7 +159,11 @@ namespace
 
   struct File
   {
+#ifdef __APPLE__
+    Path path = std::filesystem::temp_directory_path() / ("sky-clips-" + std::to_string(getpid()) + ".anim");
+#else
     Path path = std::filesystem::temp_directory_path() / (L"sky-clips-" + std::to_wstring(GetCurrentProcessId()) + L".anim");
+#endif
 
     explicit File(const std::string& bytes)
     {

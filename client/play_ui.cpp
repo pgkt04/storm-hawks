@@ -142,7 +142,7 @@ namespace sky
     }
   }
 
-  void PlayUI::pointer(HWND hwnd, const Frame& f)
+  void PlayUI::pointer(WindowHandle hwnd, const Frame& f)
   {
     if (std::exchange(m_keys.context, false) && f.mode == "world" && !f.custom && !m_keys.pause && !m_keys.help)
     {
@@ -152,12 +152,17 @@ namespace sky
     }
     if (!std::exchange(m_keys.clicked, false))
       return;
+#ifdef __APPLE__
+    const int screenWidth = hwnd->width, screenHeight = hwnd->height;
+#else
     RECT r{};
     GetClientRect(hwnd, &r);
-    const float scale = std::min(r.right / 1280.f, r.bottom / 720.f);
+    const int screenWidth = r.right, screenHeight = r.bottom;
+#endif
+    const float scale = std::min(screenWidth / 1280.f, screenHeight / 720.f);
     if (scale <= 0)
       return;
-    const float x = m_keys.clickX / scale, y = m_keys.clickY / scale, w = r.right / scale, h = r.bottom / scale;
+    const float x = m_keys.clickX / scale, y = m_keys.clickY / scale, w = screenWidth / scale, h = screenHeight / scale;
     const auto in = [&](float l, float t, float width, float height)
     {
       return x >= l && x < l + width && y >= t && y < t + height;
@@ -393,7 +398,7 @@ namespace sky
     }
   }
 
-  InputResult PlayUI::advance(HWND hwnd, Frame& f, float dt)
+  InputResult PlayUI::advance(WindowHandle hwnd, Frame& f, float dt)
   {
     auto& debug = *DebugMenu::current();
     const bool screenshot = m_keys.take(VK_F12);

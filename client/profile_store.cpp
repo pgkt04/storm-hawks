@@ -1,13 +1,10 @@
 #include "session.hpp"
-#include "isolation.hpp"
-#include <fstream>
+#include "storage.hpp"
 
 namespace sky
 {
   namespace
   {
-    constexpr size_t save_limit = 262144;
-
     Path profile_path(std::string_view file)
     {
       for (auto name : {"player.dat", "social.dat", "sound.dat", "hangar.dat", "rivals.dat"})
@@ -16,12 +13,22 @@ namespace sky
       throw std::invalid_argument("Unknown profile stream");
     }
 
-    void replace_file(const Path& path, const std::string& bytes)
+    void replace_file(const Path& path, const std::string& bytes, auto verify)
     {
-      if (bytes.empty() || bytes.size() > save_limit)
+      if (bytes.empty() || bytes.size() > storage::profile_limit)
         throw std::runtime_error("Invalid save size");
       Path staging = path;
-      staging.replace_extension(L".new");
+      staging.replace_extension(".new");
+#ifdef __APPLE__
+      const auto write = [&](int file)
+      {
+        verify();
+        return storage::write_block(file, bytes.data(), bytes.size());
+      };
+      if (!storage::replace(path, staging, write))
+        throw std::runtime_error("Could not save " + path.string());
+#else
+      verify();
       if (fs::exists(staging))
       {
         plainFile(staging);
@@ -38,30 +45,22 @@ namespace sky
         );
       }
       check(MoveFileExW(staging.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH) != FALSE, "commit private save");
+#endif
     }
   }
 
   std::string Session::read(std::string_view file) const
   {
-    const auto path = profile_path(file);
-    if (!fs::exists(path))
-      return {};
-    plainFile(path);
-    const auto size = fs::file_size(path);
-    if (!size || size > save_limit)
-      throw std::runtime_error("Invalid profile size: " + path.string());
-    std::string bytes(static_cast<size_t>(size), '\0');
-    std::ifstream in(path, std::ios::binary);
-    if (!in.read(bytes.data(), bytes.size()))
-      throw std::runtime_error("Could not read " + path.string());
-    return bytes;
+    return storage::read_text(profile_path(file), storage::profile_limit);
   }
 
   void Session::write(std::string_view file, const std::string& bytes)
   {
-    if (file == "player.dat" && read(file) != player_snapshot)
-      throw std::runtime_error("The pilot file has changed. Reopen the game before saving.");
-    replace_file(profile_path(file), bytes);
+    replace_file(profile_path(file), bytes, [&]
+    {
+      if (file == "player.dat" && read(file) != player_snapshot)
+        throw std::runtime_error("The pilot file has changed. Reopen the game before saving.");
+    });
     if (file == "player.dat")
       player_snapshot = bytes;
   }

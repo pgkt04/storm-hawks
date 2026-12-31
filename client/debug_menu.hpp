@@ -1,10 +1,14 @@
 #pragma once
 #include "runtime.hpp"
-#include <windows.h>
 #include <array>
+#ifdef __APPLE__
+#include "mac_window.hpp"
+#else
+#include <windows.h>
 
 struct ID3D11Device;
 struct ID3D11DeviceContext;
+#endif
 
 namespace sky
 {
@@ -16,8 +20,7 @@ namespace sky
     size_t meshes, models, visible, batches, shadowBatches;
   };
 
-  // Each renderer owns its ImGui context. Win32 sends messages before the device
-  // exists and during teardown, so current() can be null in the window procedure.
+  // Window events may arrive before device creation or during teardown, when current() is null.
   class DebugMenu
   {
   public:
@@ -25,9 +28,16 @@ namespace sky
     DebugMenu(const DebugMenu&) = delete;
     DebugMenu& operator=(const DebugMenu&) = delete;
     ~DebugMenu();
-    void init(HWND window, ID3D11Device* device, ID3D11DeviceContext* context);
     static DebugMenu* current();
+#ifdef __APPLE__
+    void init(void* device);
+    bool message(const InputEvent& event);
+    void render(void* commandBuffer, void* encoder);
+#else
+    void init(HWND window, ID3D11Device* device, ID3D11DeviceContext* context);
     bool message(HWND window, UINT msg, WPARAM key, LPARAM arg);
+    void render();
+#endif
     void toggle();
 
     bool visible() const
@@ -52,7 +62,6 @@ namespace sky
 
     bool typing() const;
     void build(const Frame& frame, const RenderStats& stats);
-    void render();
 
   private:
     enum class Page
@@ -68,6 +77,10 @@ namespace sky
     std::array<float, 120> m_times{};
     int m_next = 0, m_samples = 0;
     float m_total = 0;
+    void setup();
+#ifdef __APPLE__
+    void new_frame(const RenderStats& stats);
+#endif
     void performance();
     void diagnostics(const Frame& f, const RenderStats& stats);
     void actors(const Frame& frame);

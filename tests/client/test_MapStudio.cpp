@@ -9,7 +9,11 @@
 #include <cstring>
 #include <fstream>
 #include <iterator>
+#ifdef __APPLE__
+#include <unistd.h>
+#else
 #include <process.h>
+#endif
 
 // The game side of apply() is not under test; takeStage() is.
 namespace sky
@@ -94,7 +98,7 @@ namespace
 
     static constexpr int width = 1280, height = 720;
     std::vector<uint32_t> pixels = std::vector<uint32_t>(width * height);
-    LPARAM pointer = 0;
+    int x = 0, y = 0;
 
     Screen()
     {
@@ -120,24 +124,38 @@ namespace
       ui::end_input();
     }
 
-    void tap(int key)
+    void tap(unsigned key)
     {
-      ui::message(nullptr, WM_KEYDOWN, static_cast<WPARAM>(key), 0);
-      tick();
-      ui::message(nullptr, WM_KEYUP, static_cast<WPARAM>(key), 0);
-      tick();
+      for (bool down : {true, false})
+      {
+#ifdef __APPLE__
+        ui::message({down ? EventKind::keyDown : EventKind::keyUp, key});
+#else
+        ui::message(nullptr, down ? WM_KEYDOWN : WM_KEYUP, key, 0);
+#endif
+        tick();
+      }
     }
 
     void mouse(view::Pixel p)
     {
-      pointer = MAKELPARAM(std::lround(p.x), std::lround(p.y));
-      ui::message(nullptr, WM_MOUSEMOVE, 0, pointer);
+      x = static_cast<int>(std::lround(p.x));
+      y = static_cast<int>(std::lround(p.y));
+#ifdef __APPLE__
+      ui::message({EventKind::move, 0, x, y});
+#else
+      ui::message(nullptr, WM_MOUSEMOVE, 0, MAKELPARAM(x, y));
+#endif
       tick();
     }
 
     void button(bool down)
     {
-      ui::message(nullptr, down ? WM_LBUTTONDOWN : WM_LBUTTONUP, down ? MK_LBUTTON : 0, pointer);
+#ifdef __APPLE__
+      ui::message({down ? EventKind::press : EventKind::release, VK_LBUTTON, x, y});
+#else
+      ui::message(nullptr, down ? WM_LBUTTONDOWN : WM_LBUTTONUP, down ? MK_LBUTTON : 0, MAKELPARAM(x, y));
+#endif
       tick();
     }
 
@@ -289,7 +307,12 @@ namespace
 int main()
 {
   const auto start = fs::current_path();
-  const auto root = fs::temp_directory_path() / ("sky-studio-check-" + std::to_string(_getpid()));
+#ifdef __APPLE__
+  const auto pid = getpid();
+#else
+  const auto pid = _getpid();
+#endif
+  const auto root = fs::temp_directory_path() / ("sky-studio-check-" + std::to_string(pid));
   fs::create_directories(root / "data");
   fs::current_path(root);
   fixture("saharr_test_2");

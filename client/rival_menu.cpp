@@ -1,7 +1,11 @@
 #include "session.hpp"
 #include <algorithm>
 #include <cmath>
+#ifdef __APPLE__
+#include <cstdio>
+#else
 #include <windows.h>
+#endif
 
 // Commands that touch the profile. Kept out of rivals.cpp so tests can link the race without a save.
 namespace sky
@@ -45,7 +49,11 @@ namespace sky
       }
       catch (const std::exception& error)
       {
+#ifdef __APPLE__
+        std::fprintf(stderr, "[rivals] %s\n", error.what());
+#else
         OutputDebugStringA((std::string("[rivals] ") + error.what() + "\n").c_str());
+#endif
         return "The setting could not be saved.";
       }
       set_level(s.rivals, name);

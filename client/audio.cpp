@@ -1,6 +1,9 @@
 #include "audio.hpp"
 #include "runtime.hpp"
 
+#ifdef __APPLE__
+#include <AudioToolbox/AudioQueue.h>
+#else
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
 #endif
@@ -9,6 +12,9 @@
 #endif
 #include <windows.h>
 #include <mmsystem.h>
+#include <system_error>
+#include <thread>
+#endif
 
 #include <algorithm>
 #include <array>
@@ -20,8 +26,6 @@
 #include <mutex>
 #include <stdexcept>
 #include <string_view>
-#include <system_error>
-#include <thread>
 #include <utility>
 #include <vector>
 
@@ -680,6 +684,14 @@ namespace sky
       }
     };
 
+#ifdef __APPLE__
+    bool succeeded(const char* operation, OSStatus result)
+    {
+      if (result != noErr)
+        std::fprintf(stderr, "Sky Race audio: %s failed (code %d)\n", operation, static_cast<int>(result));
+      return result == noErr;
+    }
+#else
     void audio_error(const char* operation, unsigned long code)
     {
       char text[160]{};
@@ -694,10 +706,19 @@ namespace sky
         audio_error(operation, result);
       return result == MMSYSERR_NOERROR;
     }
+#endif
   }
 
   struct Audio::State
   {
+    std::mutex lock;
+    Mixer mixer;
+    std::atomic<bool> ready{false};
+    bool unknownReported{};
+
+#ifdef __APPLE__
+    AudioQueueRef device{};
+#else
     struct Block
     {
       WAVEHDR header{};
@@ -708,11 +729,9 @@ namespace sky
     size_t prepared{};
     HANDLE wake{};
     HWAVEOUT device{};
-    std::mutex lock;
-    Mixer mixer;
     std::thread feeder;
-    std::atomic<bool> ready{false}, closing{false};
-    bool unknownReported{};
+    std::atomic<bool> closing{false};
+#endif
 
     explicit State(Bank bank) : mixer(std::move(bank))
     {
@@ -727,6 +746,73 @@ namespace sky
       return state;
     }
 
+    bool mix(int16_t* samples)
+    {
+      const std::lock_guard guard(lock);
+      return mixer.render(samples);
+    }
+
+    void change(auto action)
+    {
+      {
+        const std::lock_guard guard(lock);
+        if (!action(mixer))
+          return;
+      }
+#ifndef __APPLE__
+      SetEvent(wake);
+#endif
+    }
+
+#ifdef __APPLE__
+    static constexpr UInt32 blockBytes = blockFrames * 2 * sizeof(int16_t);
+
+    OSStatus enqueue(AudioQueueBufferRef buffer)
+    {
+      auto* samples = static_cast<int16_t*>(buffer->mAudioData);
+      if (!mix(samples))
+        std::fill_n(samples, blockFrames * 2, 0);
+      buffer->mAudioDataByteSize = blockBytes;
+      return AudioQueueEnqueueBuffer(device, buffer, 0, nullptr);
+    }
+
+    static void refill(void* context, AudioQueueRef, AudioQueueBufferRef buffer)
+    {
+      auto& state = *static_cast<State*>(context);
+      if (state.ready && state.enqueue(buffer) != noErr)
+        state.ready = false;
+    }
+
+    bool open()
+    {
+      AudioStreamBasicDescription format{};
+      format.mSampleRate = sampleRate;
+      format.mFormatID = kAudioFormatLinearPCM;
+      format.mFormatFlags = kLinearPCMFormatFlagIsSignedInteger | kLinearPCMFormatFlagIsPacked;
+      format.mBytesPerPacket = format.mBytesPerFrame = 4;
+      format.mFramesPerPacket = 1;
+      format.mChannelsPerFrame = 2;
+      format.mBitsPerChannel = 16;
+      if (!succeeded("AudioQueueNewOutput", AudioQueueNewOutput(&format, refill, this, nullptr, nullptr, 0, &device)))
+        return false;
+      for (int i = 0; i < 3; ++i)
+      {
+        AudioQueueBufferRef buffer;
+        if (!succeeded("AudioQueueAllocateBuffer", AudioQueueAllocateBuffer(device, blockBytes, &buffer)) ||
+            !succeeded("AudioQueueEnqueueBuffer", enqueue(buffer)))
+          return false;
+      }
+      ready = true;
+      return succeeded("AudioQueueStart", AudioQueueStart(device, nullptr));
+    }
+
+    ~State()
+    {
+      ready = false;
+      if (device)
+        succeeded("AudioQueueDispose", AudioQueueDispose(device, true));
+    }
+#else
     bool open()
     {
       wake = CreateEventW(nullptr, FALSE, FALSE, nullptr);
@@ -796,11 +882,8 @@ namespace sky
         Block& block = blocks[next];
         if (block.header.dwFlags & WHDR_INQUEUE)
           return true;
-        {
-          const std::lock_guard guard(lock);
-          if (!mixer.render(block.samples.data()))
-            return true;
-        }
+        if (!mix(block.samples.data()))
+          return true;
         if (!succeeded("waveOutWrite", waveOutWrite(device, &block.header, sizeof(WAVEHDR))))
           return false;
         next = (next + 1) % blocks.size();
@@ -828,6 +911,7 @@ namespace sky
         }
       }
     }
+#endif
   };
 
   Audio::Audio() : m_state(State::start({}))
@@ -852,20 +936,25 @@ namespace sky
     const Cue cue = identify(key);
     if (cue == Cue::music)
       return;
+    m_state->change([&](Mixer& mixer)
     {
-      const std::lock_guard guard(m_state->lock);
       if (cue == Cue::unknown)
       {
         if (!m_state->unknownReported)
         {
           m_state->unknownReported = true;
-          OutputDebugStringA("Sky Race audio: unsupported event (not a file path)\n");
+          constexpr auto message = "Sky Race audio: unsupported event (not a file path)\n";
+#ifdef __APPLE__
+          std::fputs(message, stderr);
+#else
+          OutputDebugStringA(message);
+#endif
         }
-        return;
+        return false;
       }
-      m_state->mixer.play(cue);
-    }
-    SetEvent(m_state->wake);
+      mixer.play(cue);
+      return true;
+    });
   }
 
   void Audio::stop(const std::string& key)
@@ -883,29 +972,22 @@ namespace sky
   {
     if (!available())
       return;
-    bool kick;
-    {
-      const std::lock_guard guard(m_state->lock);
-      kick = m_state->mixer.update(frame);
-    }
-    if (kick)
-      SetEvent(m_state->wake);
+    m_state->change([&](Mixer& mixer) { return mixer.update(frame); });
   }
 
   void Audio::setVolume(float volume)
   {
     if (!available() || !std::isfinite(volume))
       return;
+    m_state->change([&](Mixer& mixer)
     {
-      const std::lock_guard guard(m_state->lock);
-      Mixer& m = m_state->mixer;
       volume = std::clamp(volume, 0.0f, 1.0f);
-      if (m.volume == volume)
-        return;
-      m.volume = volume;
+      if (mixer.volume == volume)
+        return false;
+      mixer.volume = volume;
       if (!volume)
-        m.release_all();
-    }
-    SetEvent(m_state->wake);
+        mixer.release_all();
+      return true;
+    });
   }
 }

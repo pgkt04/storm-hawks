@@ -49,15 +49,19 @@ namespace sky::ui
     struct Device
     {
       unsigned buttons = 0;
+      std::bitset<512> keys, stale; // Stale keys were held through clear_input().
+#ifdef __APPLE__
+      unsigned textKey = 0;
+#else
       bool tracking = false;
       wchar_t surrogate = 0;
-      std::bitset<512> keys, stale; // By scan code. Stale keys were held through clear_input().
       struct
       {
         Point at;
         DWORD time = 0;
         bool valid = false;
       } click;
+#endif
     } device;
 
     bool contains(Rect r, Point p)
@@ -120,6 +124,7 @@ namespace sky::ui
       pending.push_back(e);
     }
 
+#ifndef __APPLE__
     Point point(LPARAM arg)
     {
       return {static_cast<float>(static_cast<short>(LOWORD(arg))), static_cast<float>(static_cast<short>(HIWORD(arg)))};
@@ -168,10 +173,10 @@ namespace sky::ui
         ReleaseCapture();
     }
 
-    void key_down(uint32_t key, LPARAM arg)
+#endif
+
+    void key_down(uint32_t key, size_t scan, bool repeat)
     {
-      const size_t scan = scan_code(arg);
-      const bool repeat = arg & 1 << 30;
       if (!repeat)
         device.stale.reset(scan);
       if (scan && !modifier(key))
@@ -181,15 +186,22 @@ namespace sky::ui
       push({.kind = Kind::keyDown, .code = key});
     }
 
-    void key_up(uint32_t key, LPARAM arg)
+    void key_up(uint32_t key, size_t scan)
     {
-      device.keys.reset(scan_code(arg));
-      device.stale.reset(scan_code(arg));
+      device.keys.reset(scan);
+      device.stale.reset(scan);
       push({.kind = Kind::keyUp, .code = key});
     }
 
-    // WM_CHAR carries UTF-16. Control codes are left to key[].
-    void character(wchar_t unit, LPARAM arg)
+    void character(uint32_t code)
+    {
+      if (code < 0x20 || (code >= 0x7f && code < 0xa0))
+        return;
+      push({.kind = Kind::text, .code = code});
+    }
+
+#ifndef __APPLE__
+    void utf16(wchar_t unit, LPARAM arg)
     {
       if (device.stale[scan_code(arg)])
         return;
@@ -206,16 +218,13 @@ namespace sky::ui
           return;
         code = 0x10000 + ((high - 0xd800u) << 10) + (unit - 0xdc00u);
       }
-      if (code < 0x20 || (code >= 0x7f && code < 0xa0))
-        return;
-      push({.kind = Kind::text, .code = code});
+      character(code);
     }
+#endif
 
-    void lose_focus(HWND window)
+    void lose_focus()
     {
       device.buttons = 0;
-      if (GetCapture() == window)
-        ReleaseCapture();
       device.keys.reset();
       clear_input();
       device.stale.reset();
@@ -366,6 +375,47 @@ namespace sky::ui
     return true;
   }
 
+#ifdef __APPLE__
+  void message(const InputEvent& e)
+  {
+    const Point at{static_cast<float>(e.x), static_cast<float>(e.y)};
+    switch (e.kind)
+    {
+      case EventKind::move:
+        push({Kind::move, at});
+        break;
+      case EventKind::leave:
+        if (!device.buttons)
+          push({Kind::leave});
+        break;
+      case EventKind::press:
+        device.buttons |= 1u << e.code;
+        push({.kind = Kind::press, .at = at, .code = e.code, .again = e.twice});
+        break;
+      case EventKind::release:
+        device.buttons &= ~(1u << e.code);
+        push({Kind::release, at, e.code});
+        break;
+      case EventKind::wheel:
+        push({.kind = Kind::wheel, .at = at, .turns = e.turns});
+        break;
+      case EventKind::keyDown:
+        device.textKey = e.code;
+        key_down(e.code, e.code, e.repeat);
+        break;
+      case EventKind::keyUp:
+        key_up(e.code, e.code);
+        break;
+      case EventKind::text:
+        if (!e.repeat || !device.stale[device.textKey])
+          character(e.code);
+        break;
+      case EventKind::blur:
+        lose_focus();
+        break;
+    }
+  }
+#else
   void message(HWND window, UINT msg, WPARAM key, LPARAM arg)
   {
     switch (msg)
@@ -417,20 +467,23 @@ namespace sky::ui
       }
       case WM_KEYDOWN:
       case WM_SYSKEYDOWN:
-        key_down(static_cast<uint8_t>(key), arg);
+        key_down(static_cast<uint8_t>(key), scan_code(arg), arg & 1 << 30);
         break;
       case WM_KEYUP:
       case WM_SYSKEYUP:
-        key_up(static_cast<uint8_t>(key), arg);
+        key_up(static_cast<uint8_t>(key), scan_code(arg));
         break;
       case WM_CHAR:
-        character(static_cast<wchar_t>(key), arg);
+        utf16(static_cast<wchar_t>(key), arg);
         break;
       case WM_KILLFOCUS:
-        lose_focus(window);
+        lose_focus();
+        if (GetCapture() == window)
+          ReleaseCapture();
         break;
     }
   }
+#endif
 
   // Forgets everything held or queued. The pointer stays where it is, so hover works at once.
   void clear_input()
@@ -440,8 +493,12 @@ namespace sky::ui
     std::fill(std::begin(state.held), std::end(state.held), false);
     pending.clear();
     device.stale |= device.keys;
+#ifdef __APPLE__
+    device.buttons = 0;
+#else
     device.surrogate = 0;
     device.click.valid = false;
+#endif
   }
 
   void begin_input(int w, int h)

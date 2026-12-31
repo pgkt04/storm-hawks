@@ -138,18 +138,7 @@ void Driver::features(bool saved)
   press(VK_ESCAPE);
   expect(m_f.name == "B" && m_f.appearance.item == 3 && m_f.gold == 0, "new pilot did not start in chosen outfit");
   press('N');
-  RECT r{};
-  GetClientRect(m_hwnd, &r);
-  auto client_click = [&](int x, int y)
-  {
-    const LPARAM point = MAKELPARAM(x, y);
-    for (UINT msg : {WM_MOUSEMOVE, WM_LBUTTONDOWN, WM_LBUTTONUP})
-    {
-      SendMessageW(m_hwnd, msg, msg == WM_LBUTTONDOWN ? MK_LBUTTON : 0, point);
-      expect(m_ui.advance(m_hwnd, m_f, 1.f / 60.f) == InputResult::playing, "panel click leaked");
-      m_renderer.draw(m_f);
-    }
-  };
+  const auto r = extent(m_hwnd);
   const float fit = std::min(r.bottom / 614.f, r.right / 760.f);
   const float scale = fit < 1 ? fit : std::max(1.f, std::min(r.right / 1280.f, r.bottom / 720.f));
   auto creator_click = [&](float x, float y)
@@ -162,7 +151,7 @@ void Driver::features(bool saved)
   expect(m_game.query("pilots").at(0).at(1) == "new", "New pilot button did not open creation");
   for (char c : std::string_view("Nova"))
   {
-    SendMessageW(m_hwnd, WM_CHAR, c, 0);
+    character(c);
     debug_frame();
   }
   const auto hair = m_f.appearance.hair;
@@ -250,7 +239,7 @@ void Driver::features(bool saved)
   expect(m_f.appearance.item == 14 && m_f.gold == 0, "equipped trade or per-pilot purse invalid");
   login(0, "Offline");
   expect(item(16) == 3 && m_f.gold == funds + credit - cost, "other pilot did not reload trade");
-  SendMessageW(m_hwnd, WM_RBUTTONUP, 0, MAKELPARAM(24, 24));
+  button(VK_RBUTTON, false, 24, 24);
   debug_frame();
   expect(m_ui.current() == Panel::town, "RMB did not open town actions");
   capture("town-actions");
@@ -277,13 +266,13 @@ void Driver::features(bool saved)
   key('S', false);
   input();
   const float heading = m_f.heading;
-  SendMessageW(m_hwnd, WM_MBUTTONDOWN, MK_MBUTTON, MAKELPARAM(330, 160));
-  SendMessageW(m_hwnd, WM_MOUSEMOVE, MK_MBUTTON, MAKELPARAM(360, 170));
+  button(VK_MBUTTON, true, 330, 160);
+  move_mouse(360, 170);
   key('D', true);
   input(6);
   expect(m_f.heading > heading + .1f && pilot().clip == "sidestepright001", "mouse turn or strafe failed");
   key('D', false);
-  SendMessageW(m_hwnd, WM_MBUTTONUP, 0, MAKELPARAM(360, 170));
+  button(VK_MBUTTON, false, 360, 170);
   tap('T');
   key('W', true);
   input(2);
@@ -319,11 +308,10 @@ void Driver::features(bool saved)
   const View view(m_f, static_cast<float>(r.right), static_cast<float>(r.bottom));
   expect(view.project({console.x, console.y + 2, console.z}, x, y, depth), "lists console off screen");
   expect(x >= 0 && y >= 0 && x < r.right && y < r.bottom, "camera aim no longer reaches the visible race console");
-  const auto at = MAKELPARAM(static_cast<int>(x), static_cast<int>(y));
-  SendMessageW(m_hwnd, WM_MOUSEMOVE, 0, at);
+  move_mouse(static_cast<int>(x), static_cast<int>(y));
   debug_frame();
   capture("console");
-  SendMessageW(m_hwnd, WM_LBUTTONUP, 0, at);
+  button(VK_LBUTTON, false, static_cast<int>(x), static_cast<int>(y));
   debug_frame();
   expect(m_ui.current() == Panel::races, "left click did not use the targeted console");
   press(VK_ESCAPE);

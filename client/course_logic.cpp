@@ -1,8 +1,8 @@
 #include "session.hpp"
+#include "parse_number.hpp"
 #include "track.hpp"
 #include "triggers.hpp"
 #include <algorithm>
-#include <charconv>
 #include <cmath>
 #include <format>
 #include <span>
@@ -48,8 +48,7 @@ namespace sky
     template <typename T> T number(std::string_view text)
     {
       T value{};
-      const auto [end, error] = std::from_chars(text.data(), text.data() + text.size(), value);
-      if (error != std::errc{} || end != text.data() + text.size())
+      if (!parse_number(text, value))
         throw std::invalid_argument("invalid course value");
       return value;
     }

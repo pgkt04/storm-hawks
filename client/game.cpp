@@ -1,10 +1,9 @@
 #include "session.hpp"
-#include "isolation.hpp"
+#include "storage.hpp"
 #include "track.hpp"
 #include <algorithm>
 #include <cmath>
-#include <fstream>
-#include <iterator>
+#include <cstdlib>
 
 namespace sky
 {
@@ -15,10 +14,9 @@ namespace sky
       s.player_snapshot = s.read("player.dat");
       if (s.player_snapshot.empty())
       {
-        const auto file = data / "initial.dat";
-        plainFile(file);
-        std::ifstream in(file, std::ios::binary);
-        std::string seed(std::istreambuf_iterator<char>(in), {});
+        const auto seed = storage::read_text(data / "initial.dat", storage::profile_limit);
+        if (seed.empty())
+          throw std::runtime_error("Missing starter pilot");
         s.pilots = parse_pilots(seed);
         if (s.pilots.size() != 1)
           throw std::runtime_error("Invalid starter pilot");

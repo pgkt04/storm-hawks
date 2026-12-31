@@ -1,4 +1,21 @@
 #pragma once
+#ifdef __APPLE__
+#include <filesystem>
+#include <stdexcept>
+#include <string>
+
+namespace sky
+{
+  namespace fs = std::filesystem;
+
+  inline void plainFile(const fs::path& file)
+  {
+    const auto status = fs::symlink_status(file);
+    if (!fs::is_regular_file(status) && !fs::is_directory(status))
+      throw std::runtime_error("Rejecting link or missing file: " + file.string());
+  }
+}
+#else
 #define WIN32_LEAN_AND_MEAN
 #ifndef NOMINMAX
 #define NOMINMAX
@@ -108,3 +125,4 @@ namespace sky
     check(save.h != INVALID_HANDLE_VALUE, "private storage unavailable");
   }
 }
+#endif

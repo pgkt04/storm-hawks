@@ -7,10 +7,18 @@
 #include <string>
 #include <vector>
 
+#ifndef __APPLE__
 struct HWND__;
+#endif
 
 namespace sky
 {
+#ifdef __APPLE__
+  struct MacWindow;
+  using WindowHandle = MacWindow*;
+#else
+  using WindowHandle = HWND__*;
+#endif
   using Path = std::filesystem::path;
 
   struct Vec3
@@ -120,7 +128,7 @@ namespace sky
   class Renderer
   {
   public:
-    Renderer(HWND__* window, const Path& data, int width, int height);
+    Renderer(WindowHandle window, const Path& data, int width, int height);
     ~Renderer();
     Renderer(const Renderer&) = delete;
     Renderer& operator=(const Renderer&) = delete;

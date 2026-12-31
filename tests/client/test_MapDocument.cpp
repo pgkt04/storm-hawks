@@ -7,7 +7,11 @@
 #include <fstream>
 #include <functional>
 #include <iterator>
+#ifdef __APPLE__
+#include <unistd.h>
+#else
 #include <process.h>
+#endif
 
 namespace
 {
@@ -374,7 +378,12 @@ namespace
 int main()
 {
   const auto start = fs::current_path();
-  const auto root = fs::temp_directory_path() / ("sky-map-check-" + std::to_string(_getpid()));
+#ifdef __APPLE__
+  const auto pid = getpid();
+#else
+  const auto pid = _getpid();
+#endif
+  const auto root = fs::temp_directory_path() / ("sky-map-check-" + std::to_string(pid));
   fs::create_directories(root / "data");
   fs::current_path(root);
   fixture("data", "saharr_test_2", "old_post.model");

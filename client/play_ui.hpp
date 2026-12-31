@@ -71,7 +71,7 @@ namespace sky
     };
     PlayUI(Game& game, Renderer& renderer, Controls& input);
     ~PlayUI();
-    InputResult advance(HWND__* hwnd, Frame& frame, float seconds);
+    InputResult advance(WindowHandle hwnd, Frame& frame, float seconds);
 
     Panel current() const
     {
@@ -96,7 +96,7 @@ namespace sky
     void result(std::string error);
     void town_action(int choice, const Frame& frame);
     void hotkeys(const Frame& frame);
-    void pointer(HWND__* hwnd, const Frame& frame);
+    void pointer(WindowHandle hwnd, const Frame& frame);
     void fly(Frame& f, float dt);
     void update(Frame& f, float dt);
     void decorate(Frame& f);
