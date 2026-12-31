@@ -36,8 +36,9 @@ namespace sky
       bool outfit = false;
     };
 
-    // In the order a pilot row reports them, after class and species.
+    // In the order a pilot row reports them, after class.
     constexpr Trait traits[]{
+      {"species", 3, &Appearance::species},
       {"gender", 2, &Appearance::gender},
       {"hair", 3, &Appearance::hair},
       {"clothes", 3, &Appearance::clothes, true},
@@ -67,9 +68,8 @@ namespace sky
     }
 
     // An equipped shirt covers the base outfit without replacing it.
-    Appearance dressed(const Pilot& pilot)
+    Appearance dressed(Appearance look, const Pilot& pilot)
     {
-      Appearance look = pilot.look;
       look.item = 0;
       if (const ItemNode* shirt = worn_shirt(pilot))
       {
@@ -94,11 +94,15 @@ namespace sky
       return text;
     }
 
-    Row describe(std::string kind, const Pilot& pilot, std::string name, int64_t gold)
+    Row describe(std::string_view kind, std::string_view name, int64_t gold, int job, const Appearance& look)
     {
-      const Appearance look = dressed(pilot);
-      Row row{std::move(kind),           std::move(name),           std::to_string(gold),
-              std::to_string(look.item), std::to_string(pilot.job), std::to_string(pilot.species)};
+      Row row;
+      row.reserve(5 + std::size(traits));
+      row.emplace_back(kind);
+      row.push_back(display_name(name));
+      row.push_back(std::to_string(gold));
+      row.push_back(std::to_string(look.item));
+      row.push_back(std::to_string(job));
       for (const Trait& trait : traits)
         row.push_back(std::to_string(look.*trait.value));
       return row;
@@ -171,36 +175,42 @@ namespace sky
     {
       if (session.pilots.size() >= rosterCap)
         throw Refused(std::format("The roster is full ({} pilots).", rosterCap));
-      session.draft = DraftPilot{.pilot = {.look = newcomer}};
+      session.draft = DraftPilot{.look = newcomer};
     }
 
     void customize(Session& session, Arguments)
     {
-      session.draft = DraftPilot{.pilot = session.current(), .editing = true};
+      const Pilot& pilot = session.current();
+      session.draft = DraftPilot{.look = pilot.look, .job = pilot.job, .editing = true};
     }
 
     void change(Session& session, Arguments args)
     {
       if (!session.draft || args.empty() || args.size() % 2)
         throw Refused("There is no pilot to change.");
-      auto& [pilot, editing] = *session.draft;
-      const bool covered = worn_shirt(pilot) != nullptr;
-      Appearance look = pilot.look;
-      int job = pilot.job;
+      DraftPilot next = *session.draft;
       for (size_t i = 0; i < args.size(); i += 2)
       {
-        const bool is_class = args[i] == "class";
+        if (args[i] == "class")
+        {
+          next.job = choice(args[i + 1], classes);
+          continue;
+        }
         const auto trait = std::ranges::find(traits, args[i], &Trait::key);
-        const bool known = trait != std::end(traits);
-        if (editing && (is_class || (covered && known && trait->outfit)))
-          throw Refused("That setting is fixed for this pilot.");
-        // Species stays unavailable: Merb and Wallop pilots were never released.
-        const int choices = is_class ? classes : known ? trait->choices : 0;
-        int& value = known ? look.*trait->value : job;
-        value = choice(args[i + 1], choices);
+        if (trait == std::end(traits))
+          throw Refused("That setting is not available.");
+        next.look.*trait->value = choice(args[i + 1], trait->choices);
+        if (trait->outfit)
+          next.gear = false;
       }
-      pilot.look = look;
-      pilot.job = job;
+      session.draft = next;
+    }
+
+    void gear(Session& session, Arguments args)
+    {
+      if (!session.draft || !session.draft->editing || !worn_shirt(session.current()))
+        throw Refused("There is no equipped outfit to preview.");
+      session.draft->gear = choice(args[0], 2) != 0;
     }
 
     void turn(Session& session, Arguments args)
@@ -228,16 +238,20 @@ namespace sky
     {
       if (!session.draft)
         throw Refused("There is no pilot to save.");
-      auto roster = session.pilots;
-      size_t index = session.selected;
-      if (session.draft->editing)
-        roster.at(index).look = session.draft->pilot.look;
-      else
-      {
-        const std::string_view name = args.empty() ? std::string_view{} : trimmed(args[0]);
+      const DraftPilot& draft = *session.draft;
+      if (args.size() > 1 || (draft.editing && !args.empty()))
+        throw Refused("Unknown pilot request.");
+      const std::string_view name = args.empty() ? std::string_view{} : trimmed(args[0]);
+      if (!draft.editing)
         require_free_name(session, name);
-        index = roster.size();
-        Pilot& pilot = roster.emplace_back(session.draft->pilot);
+
+      auto roster = session.pilots;
+      const size_t index = draft.editing ? session.selected : roster.size();
+      Pilot& pilot = draft.editing ? roster.at(index) : roster.emplace_back();
+      pilot.look = draft.look;
+      pilot.job = draft.job;
+      if (!draft.editing)
+      {
         pilot.name = name;
         // The account server used to dress a new pilot in the chosen outfit.
         pilot.inventory[shirtSlot] =
@@ -287,14 +301,18 @@ namespace sky
     };
 
     constexpr Verb verbs[]{
-      {"select", select, 1},          {"new", create, 0},      {"edit", customize, 0},  {"set", change, anyCount}, {"turn", turn, 1},
+      {"select", select, 1},          {"new", create, 0},      {"edit", customize, 0},
+      {"set", change, anyCount},      {"gear", gear, 1},       {"turn", turn, 1},
       {"save", save_draft, anyCount}, {"archive", archive, 1}, {"restore", restore, 1},
     };
   }
 
   Appearance Session::appearance() const
   {
-    return dressed(menu && draft ? draft->pilot : current());
+    if (menu && draft)
+      return draft->gear ? dressed(draft->look, current()) : draft->look;
+    const Pilot& pilot = current();
+    return dressed(pilot.look, pilot);
   }
 
   Rows Session::pilot_query(const Parts& parts)
@@ -317,12 +335,27 @@ namespace sky
       return rows;
     }
     const char* mode = !draft ? "" : draft->editing ? "edit" : "new";
-    rows.push_back({"status", mode, std::to_string(selected), std::to_string(rosterCap), std::to_string(std::lround(preview_yaw / degree))}
-    );
+    rows.reserve(1 + draft.has_value() + pilots.size());
+    rows.push_back({
+      "status", mode, std::to_string(selected), std::to_string(rosterCap), std::to_string(std::lround(preview_yaw / degree)),
+      draft && draft->gear ? "1" : "0"
+    });
     if (draft)
-      rows.push_back(describe("draft", draft->pilot, display_name(draft->pilot.name), 0));
+    {
+      // The editor always needs the base sliders and the equipped item ID, regardless of preview mode.
+      Appearance base = draft->look;
+      std::string_view name;
+      if (draft->editing)
+      {
+        const Pilot& pilot = current();
+        name = pilot.name;
+        if (const ItemNode* shirt = worn_shirt(pilot))
+          base.item = shirt->prototype;
+      }
+      rows.push_back(describe("draft", name, 0, draft->job, base));
+    }
     for (const Pilot& pilot : pilots)
-      rows.push_back(describe("pilot", pilot, display_name(pilot.name), pilot.gold));
+      rows.push_back(describe("pilot", pilot.name, pilot.gold, pilot.job, dressed(pilot.look, pilot)));
     return rows;
   }
 

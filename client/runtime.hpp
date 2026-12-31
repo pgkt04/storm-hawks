@@ -68,7 +68,7 @@ namespace sky
 
   struct Appearance
   {
-    int gender = 1, hair = 1, clothes = 1, skin = 255, eyes = 0, hair1 = 77, hair2 = 83, cloth1 = 67, cloth2 = 36, item = 0;
+    int gender = 1, hair = 1, clothes = 1, skin = 255, eyes = 0, hair1 = 77, hair2 = 83, cloth1 = 67, cloth2 = 36, item = 0, species = 0;
     bool operator==(const Appearance&) const = default;
   };
 
@@ -110,7 +110,7 @@ namespace sky
     std::string mode, space, vehicle, name, message, result, notice;
     int64_t gold = 0;
     int laps = 0, totalLaps = 0, crystals = 0, boosts = 0, target = -1;
-    bool paused = false, help = false, panel = false, preview = false, editing = false, playtest = false, freeCamera = false;
+    bool paused = false, help = false, panel = false, preview = false, portrait = false, editing = false, playtest = false, freeCamera = false;
     std::vector<Actor> actors;
     std::vector<Vec3> gates;
     std::vector<Placing> standings; // leader first, empty in a solo trial

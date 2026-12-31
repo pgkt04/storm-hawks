@@ -1,10 +1,12 @@
 #include "pilots.hpp"
 #include "canvas.hpp"
 #include "game.hpp"
+#include "pilot_mesh.hpp"
 #include <algorithm>
 #include <chrono>
 #include <cmath>
 #include <format>
+#include <iterator>
 #include <utility>
 
 namespace sky
@@ -56,6 +58,27 @@ namespace sky
     float pilot_x(float width, float height)
     {
       return width / 2 - .3226f * std::min(height, width / 1.2f);
+    }
+
+    // The painted strip runs slightly past the knob's travel at both ends.
+    void skin_ramp(ui::Rect rect, int kind)
+    {
+      static const auto ramps = []
+      {
+        std::array<std::array<ui::Color, 290>, 2> colours{};
+        for (int i = 0; i < 2; ++i)
+        {
+          for (int x = 0; x < 290; ++x)
+          {
+            const int value = std::clamp(((x - 9) * 255 + 138) / 277, 0, 255);
+            const auto c = species_skin(i + 1, value);
+            const auto channel = [](float v) { return static_cast<uint32_t>(v * 255 + .5f); };
+            colours[i][x] = 0xff000000 | (channel(c.x) << 16) | (channel(c.y) << 8) | channel(c.z);
+          }
+        }
+        return colours;
+      }();
+      ui::bitmap(ramps[kind - 1].data(), 290, 1, {0, 0, 290, 1}, rect, 0xffffffff);
     }
 
     // Matches the names the session accepts, so typing cannot build a bad request.
@@ -203,6 +226,8 @@ namespace sky
     m_selected = -1;
     m_grip = Nothing;
     m_scroll = 0;
+    m_gear = false;
+    m_closeup = false;
     m_stale = true;
     m_ask = Ask::none;
   }
@@ -224,6 +249,7 @@ namespace sky
         m_selected = std::stoi(row.at(2));
         m_cap = std::stoi(row.at(3));
         m_facing = std::stoi(row.at(4));
+        m_gear = row.at(5) == "1";
         continue;
       }
       Pilot p{row.at(1), row.at(2), std::stoi(row.at(3)), {}};
@@ -237,6 +263,7 @@ namespace sky
     // A draft cannot change the archive.
     if (m_mode.empty())
     {
+      m_closeup = false;
       m_archived.clear();
       for (const auto& row : game.query("pilots|archived"))
         m_archived.push_back(row.at(0));
@@ -256,18 +283,25 @@ namespace sky
   }
 
   // Drags send every step, so an accepted one only updates the mirror.
-  void Pilots::adjust(Game& game, int& mirror, int value, const std::string& request)
+  bool Pilots::adjust(Game& game, int& mirror, int value, const std::string& request)
   {
     const bool current = !m_stale;
     if (!send(game, request))
-      return;
+      return false;
     mirror = value;
     m_stale = !current;
+    return true;
   }
 
   void Pilots::set(Game& game, Field field, int value)
   {
-    adjust(game, m_draft.look[field], value, std::format("set|{}|{}", fields[field], value));
+    if (!adjust(game, m_draft.look[field], value, std::format("set|{}|{}", fields[field], value)))
+      return;
+    if (field == Clothes || field == Cloth1 || field == Cloth2)
+    {
+      m_gear = false;
+      m_closeup = false;
+    }
   }
 
   void Pilots::step(Game& game, Field field, int count, int by)
@@ -299,29 +333,29 @@ namespace sky
     const int dye = roll(256);
     add(Hair1, dye);
     add(Hair2, dye);
-    add(Hair, roll(3));
-    if (!m_draft.item)
-    {
-      add(Cloth1, roll(256));
-      add(Cloth2, roll(256));
-      add(Clothes, roll(3));
-    }
+    add(Hair, roll(std::size(hairs)));
+    add(Cloth1, roll(256));
+    add(Cloth2, roll(256));
+    add(Clothes, roll(std::size(outfits)));
     if (everything)
     {
-      add(Class, roll(6));
-      add(Gender, roll(2));
+      add(Class, roll(std::size(classes)));
+      add(Species, roll(std::size(species)));
+      add(Gender, roll(std::size(genders)));
     }
     send(game, request);
   }
 
   void Pilots::save(Game& game)
   {
-    if (m_mode != "new")
-      send(game, "save");
-    else if (listed(trimmed(m_name)) || shelved(trimmed(m_name)))
+    const bool fresh = m_mode == "new";
+    if (fresh && (listed(trimmed(m_name)) || shelved(trimmed(m_name))))
       m_ask = Ask::rename;
-    else if (send(game, "save|" + m_name))
+    else if (send(game, fresh ? "save|" + m_name : "save"))
+    {
       m_name.clear();
+      m_closeup = false;
+    }
   }
 
   void Pilots::type()
@@ -443,7 +477,7 @@ namespace sky
     const float bottom = (in.height - page.y) / page.scale;
     page.write({centre - 123, bottom - 104, 245, 30}, m_pilots[m_selected].name, 27, ui::center);
     const float left = m_archived.empty() ? centre - thinMedium.width / 2 : centre - thinMedium.width - 6;
-    if (page.button(thinMedium, {left, bottom - 54}, "Customize", "Change this pilot's look."))
+    if (page.button(thinMedium, {left, bottom - 54}, "Customize", "Edit this pilot's class, species and appearance."))
       send(game, "edit");
     if (m_archived.empty())
       return;
@@ -522,34 +556,39 @@ namespace sky
       page.image("small_text", {x, y, 140, 28});
       page.write({x + 6, y + 4, 128, 19}, text, 14, ui::center, engraved);
     };
-    const int job = m_draft.look[Class], kind = m_draft.look[Species];
-    const bool fresh = m_mode == "new";
-    ribbon({126, 173, 119, 55}, classIcons, job);
-    caption(118, 239, classes[job]);
-    if (page.button("left", {85, 179, 36, 41}, "Previous class.", fresh))
-      step(game, Class, 6, -1);
-    if (page.button("right", {251, 180, 36, 41}, "Next class.", fresh))
-      step(game, Class, 6, 1);
-    page.explain(
-      {258, 243, 21, 21}, fresh ? "Choose carefully: the class is permanent." : "The class was fixed when this pilot was created."
-    );
+    const auto help = [&](ui::Rect r, Ask topic, std::string_view tip)
+    {
+      if (!page.over(r))
+        return;
+      page.tip = tip;
+      ui::outline(page.at(r), ui::gold, 2 * page.scale, 5 * page.scale);
+      if (ui::clicked(page.at(r)))
+        m_ask = topic;
+    };
+    if (page.button("left", {85, 179, 36, 41}, "Previous class."))
+      step(game, Class, std::size(classes), -1);
+    if (page.button("right", {251, 180, 36, 41}, "Next class."))
+      step(game, Class, std::size(classes), 1);
+    ribbon({126, 173, 119, 55}, classIcons, m_draft.look[Class]);
+    caption(118, 239, classes[m_draft.look[Class]]);
+    help({258, 243, 21, 21}, Ask::job, "You can change your class later with Customize.");
 
-    ribbon({341, 173, 119, 55}, speciesIcons, kind);
-    caption(326, 240, species[kind]);
-    const bool previous = page.button("left", {300, 180, 36, 41}, "Coming Soon!!!");
-    const bool next = page.button("right", {465, 180, 36, 41}, "Coming Soon!!!");
-    if (previous || next)
-      m_ask = Ask::species;
-    page.explain({472, 243, 21, 21}, "Only Human pilots were ever released.");
+    if (page.button("left", {300, 180, 36, 41}, "Previous species."))
+      step(game, Species, std::size(species), -1);
+    if (page.button("right", {465, 180, 36, 41}, "Next species."))
+      step(game, Species, std::size(species), 1);
+    ribbon({341, 173, 119, 55}, speciesIcons, m_draft.look[Species]);
+    caption(326, 240, species[m_draft.look[Species]]);
+    help({472, 243, 21, 21}, Ask::species, "Choose Human, Merb or Wallop. You can change later.");
   }
 
-  // The panel art already holds the colour ramps; the knob is a window onto one.
-  void Pilots::slider(Game& game, Page& page, Field field, float x, float y, float width, bool enabled)
+  void Pilots::slider(Game& game, Page& page, Field field, float x, float y, float width)
   {
     const auto& in = ui::input();
-    const ui::Rect bar{x, y, width, 47};
+    // The knob's outer edges overlap the neighbouring arrows and sliders.
+    const ui::Rect bar{x + 6, y, width - 12, 47};
     const float travel = width - knobWidth;
-    if (enabled && in.pressed && page.over(bar))
+    if (in.pressed && page.over(bar))
       m_grip = field;
     if (m_grip == field)
     {
@@ -559,34 +598,55 @@ namespace sky
         set(game, field, value);
     }
     const float knob = x + travel * static_cast<float>(m_draft.look[field]) / 255;
-    page.image("slider_knob", {knob, y - 1, knobWidth, 49}, 0, enabled);
+    page.image("slider_knob", {knob, y - 1, knobWidth, 49});
   }
 
-  void Pilots::arrows(Game& game, Page& page, Field field, std::span<const char* const> names, float y, std::string_view what, bool enabled)
+  void Pilots::arrows(Game& game, Page& page, Field field, std::span<const char* const> names, float y, std::string_view what)
   {
     const int count = static_cast<int>(names.size());
     const auto tip = std::format("{}: {}", what, names[m_draft.look[field]]);
     page.explain({91, y - 2, 41, 41}, tip);
-    if (page.button("left", {135, y, 36, 41}, tip, enabled))
+    if (page.button("left", {135, y, 36, 41}, tip))
       step(game, field, count, -1);
-    if (page.button("right", {177, y, 36, 41}, tip, enabled))
+    if (page.button("right", {177, y, 36, 41}, tip))
       step(game, field, count, 1);
   }
 
   void Pilots::colours(Game& game, Page& page)
   {
     slider(game, page, Eyes, 138, 288, 249);
+    if (m_draft.look[Species] != 0)
+      skin_ramp(page.at({218, 361, 290, 13}), m_draft.look[Species]);
     slider(game, page, Skin, 212, 345, 307);
     arrows(game, page, Hair, hairs, 404, "Hairstyle");
     slider(game, page, Hair1, 208, 401, 157);
     slider(game, page, Hair2, 362, 401, 157);
-    // An equipped item covers the base outfit.
-    const bool bare = m_draft.item == 0;
-    arrows(game, page, Clothes, outfits, 463, "Outfit", bare);
-    slider(game, page, Cloth1, 208, 461, 157, bare);
-    slider(game, page, Cloth2, 362, 461, 157, bare);
-    if (!bare)
-      page.explain({91, 461, 428, 47}, "Wearing an item: change it from the inventory in town.");
+    arrows(game, page, Clothes, outfits, 463, "Base outfit");
+    slider(game, page, Cloth1, 208, 461, 157);
+    slider(game, page, Cloth2, 362, 461, 157);
+    if (m_draft.item)
+      page.explain({214, 461, 305, 47}, "Dye the base outfit. Your gear stays equipped.");
+  }
+
+  void Pilots::preview(Game& game, Page& page)
+  {
+    const auto& in = ui::input();
+    const float centre = (pilot_x(in.width, in.height) - page.x) / page.scale;
+    const float bottom = (in.height - page.y) / page.scale;
+    if (page.live && in.wheel != 0 && ui::hover({0, 0, page.x, in.height - 130 * page.scale}))
+      m_closeup = in.wheel > 0;
+    const float left = m_draft.item ? centre - thinMedium.width - 6 : centre - thinMedium.width / 2;
+    if (page.button(thinMedium, {left, bottom - 54}, m_closeup ? "Full body" : "Face", "Zoom in or out. You can also scroll over the pilot."))
+      m_closeup = !m_closeup;
+    if (!m_draft.item)
+      return;
+    page.write({centre - 123, bottom - 104, 245, 30}, m_gear ? "Equipped gear" : "Base outfit", 24, ui::center);
+    if (page.button(
+          thinMedium, {centre + 6, bottom - 54}, m_gear ? "Show base" : "Show gear",
+          "Switch previews. Your gear stays equipped either way."
+        ) &&
+        send(game, m_gear ? "gear|0" : "gear|1"))
+      m_closeup = false;
   }
 
   void Pilots::creation(Game& game, Page& page)
@@ -600,14 +660,15 @@ namespace sky
       step(game, Gender, 2, 1);
     kinds(game, page);
     colours(game, page);
-    if (fresh && page.button(thinLong, {354, 5}, "Random Everything", "Randomize everything!"))
+    preview(game, page);
+    if (page.button(thinLong, {354, 5}, "Random Everything", "Randomize class, species, gender and look."))
       randomize(game, true);
     if (page.button(thinMedium, {381, 296}, "Random Look", "Randomize colours, outfit and hairstyle."))
       randomize(game, false);
-    if (page.button(thickShort, {139, 537}, "DONE", fresh ? "Create this character." : "Save the new look.") || page.enter())
+    if (page.button(thickShort, {139, 537}, "DONE", fresh ? "Create this character." : "Save changes and keep gear equipped.") || page.enter())
       save(game);
-    if (page.button(thickShort, {328, 537}, "CANCEL", "Go back to the character selection screen."))
-      send(game, "cancel");
+    if (page.button(thickShort, {328, 537}, "CANCEL", "Discard changes and return to the roster.") && send(game, "cancel"))
+      m_closeup = false;
   }
 
   // The original dialog, positioned as on its 1024 x 768 screen.
@@ -661,8 +722,7 @@ namespace sky
     {
       question,
       failure,
-      warning,
-      plain
+      warning
     };
     const auto& in = ui::input();
     const float scale = art_scale(in.width, in.height);
@@ -683,8 +743,19 @@ namespace sky
       case Ask::notice:
         answer = prompt(page, "SORRY...", m_error, failure, false);
         break;
+      case Ask::job:
+        answer = prompt(
+          page, "CLASS", "Use the arrows to choose a class for your pilot. Every class is available to every species.\n\n"
+                         "You can change your class later with Customize on the roster.",
+          question, false
+        );
+        break;
       case Ask::species:
-        answer = prompt(page, "COMING SOON...", "The other species will be coming soon.", plain, false);
+        answer = prompt(
+          page, "SPECIES", "Use the arrows to try Human, Merb and Wallop. Each has a different build and skin colours.\n\n"
+                           "You can switch species later with Customize and keep your gear.",
+          question, false
+        );
         break;
       case Ask::rename:
         alternative = free_name();

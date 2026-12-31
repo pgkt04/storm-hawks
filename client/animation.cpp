@@ -1,4 +1,5 @@
 #include "animation.hpp"
+#include "pilot_mesh.hpp"
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -286,7 +287,7 @@ namespace sky
     }
 
     // Returns the farthest vertex from a joint it follows.
-    float read_piece(Reader& in, size_t joints, const std::vector<SkinMaterial>& materials, SkinPiece& piece)
+    float read_piece(Reader& in, size_t joints, const std::deque<SkinMaterial>& materials, SkinPiece& piece)
     {
       piece.option = in.read<uint32_t>();
       piece.selector = in.read<uint32_t>();
@@ -324,7 +325,7 @@ namespace sky
       return reach;
     }
 
-    void read_rig(Reader& in, const std::vector<SkinMaterial>& materials, Rig& rig)
+    void read_rig(Reader& in, const std::deque<SkinMaterial>& materials, Rig& rig)
     {
       require(rig.rest.empty(), "Duplicate actor rig");
       read_joints(in, rig);
@@ -440,8 +441,20 @@ namespace sky
   struct Animator::State
   {
     std::array<std::array<Vec3, 256>, paletteCount> palettes;
-    std::vector<SkinMaterial> materials;
+    std::deque<SkinMaterial> materials;
     std::unordered_map<std::string, Rig> rigs;
+    std::array<std::array<std::optional<PilotMesh>, 2>, 2> heads;
+
+    const PilotMesh& head(const Rig& rig, const Appearance& look)
+    {
+      auto& mesh = heads[look.species - 1][look.gender];
+      if (!mesh)
+      {
+        const PilotRig source{look.gender == 0, rig.joints, rig.pieces, materials, rigs.at("vendor").pieces};
+        mesh = look.species == 1 ? merb_mesh(source) : wallop_mesh(source);
+      }
+      return *mesh;
+    }
 
     // One playing skeleton. A clip change fades from whatever pose was on screen.
     struct Player
@@ -624,17 +637,23 @@ namespace sky
     }
 
     // Returns the index of the finished pose.
-    size_t draw(const Rig& rig, const std::vector<Joint>& joints, const Transform& root, const Style& style = {})
+    size_t draw(const Rig& rig, const std::vector<Joint>& joints, const Transform& root, const Style& style = {}, const PilotMesh* head = nullptr)
     {
       auto& pose = next();
       place(rig, joints, root, pose);
       enclose(rig, pose);
-      for (const SkinPiece& piece : rig.pieces)
+      const auto add = [&](const SkinPiece& piece)
       {
         const uint32_t material = piece.materials[piece.selector ? style.mood : style.outfit];
         if (material != none && style.shows(rig, piece.option))
           out.parts.push_back({&piece, &state.materials[material], used});
-      }
+      };
+      for (const SkinPiece& piece : rig.pieces)
+        if (!head || (!piece.selector && piece.option != 1 && piece.option != 2))
+          add(piece);
+      if (head)
+        for (const SkinPiece& piece : head->pieces)
+          add(piece);
       return used++;
     }
 
@@ -709,16 +728,20 @@ namespace sky
       const Rig& human = state.rig(look.gender ? "human_m" : "human_f");
       const bool mounted = actor.model != "avatar";
       Transform root;
-      if (mounted)
-        root = draw_craft(vehicle);
+      if (look.species == 1)
+        root.x.x = .94f;
+      else if (look.species == 2)
+      {
+        root.x.x = mounted ? 1.22f : 1.33f;
+        root.z.z = mounted ? 1.10f : 1.14f;
+      }
       play(body, human, mounted ? "onbike_idle001" : "idle001");
       if (mounted)
-        root = mount(human, body.now, "HP_base", root);
-      draw(
-        human, body.now, root,
-        {static_cast<uint32_t>(std::clamp(look.hair, 0, 2)), static_cast<size_t>(std::clamp(look.clothes, 0, 2)) + 1, mood(body.clip),
-         look.item}
-      );
+        root = mount(human, body.now, "HP_base", compose(root, draw_craft(vehicle)));
+      const Style style{
+        static_cast<uint32_t>(std::clamp(look.hair, 0, 2)), static_cast<size_t>(std::clamp(look.clothes, 0, 2)) + 1, mood(body.clip), look.item
+      };
+      draw(human, body.now, root, style, look.species ? &state.head(human, look) : nullptr);
     }
   };
 
@@ -767,17 +790,19 @@ namespace sky
     out.box = composer.box();
   }
 
+  Vec3 Animator::tint(uint32_t dye, const Appearance& look) const
+  {
+    if (dye >= paletteCount)
+      return {(dye >> 16 & 255) / 255.f, (dye >> 8 & 255) / 255.f, (dye & 255) / 255.f};
+    const std::array<int, paletteCount> chosen{look.eyes, look.skin, look.hair1, look.hair2, look.cloth1, look.cloth2};
+    const int value = std::clamp(chosen[dye], 0, 255);
+    return dye == 1 && look.species ? species_skin(look.species, value) : m_state->palettes[dye][value];
+  }
+
   std::array<Vec3, 3> Animator::dyes(const SkinMaterial& material, const Appearance& look) const
   {
-    const std::array<int, 6> chosen{look.eyes, look.skin, look.hair1, look.hair2, look.cloth1, look.cloth2};
-    std::array<Vec3, 3> out;
-    for (size_t i = 0; i < 3; ++i)
-    {
-      const uint32_t d = material.dyes[i];
-      out[i] = d < chosen.size() ? m_state->palettes[d][static_cast<size_t>(std::clamp(chosen[d], 0, 255))]
-                                 : Vec3{(d >> 16 & 255) / 255.f, (d >> 8 & 255) / 255.f, (d & 255) / 255.f};
-    }
-    return out;
+    const auto& d = material.dyes;
+    return {tint(d[0], look), tint(d[1], look), tint(d[2], look)};
   }
 
   void Animator::skin(const Part& part, std::span<const Transform> pose, Vertex* out)

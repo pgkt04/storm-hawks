@@ -4,12 +4,14 @@
 
 | Playable now | Roadmap |
 | --- | --- |
-| Local pilot creation, gear collection, and shops | Online profiles |
+| Human, Merb and Wallop pilots, gear collection, and shops | Online profiles |
 | Explore on foot, by bike, and in flight | Shared world |
 | Race against computer rivals | Live multiplayer races |
 | Saharr and Cave time trials (crystals, ghosts) | |
 | Local preset chat and trades between saved pilots | Live chat and trading |
 | Local map editing and playtesting | Sharing custom courses online |
+
+Choose **Customize** to change a pilot’s class, species, or appearance. **Face** zooms in for a closer look. If you have gear equipped, **Show gear** and **Show base** switch the preview. Editing the base outfit leaves your gear intact. Merb and Wallop are new playable adaptations of the supplied art.
 
 # How to run
 

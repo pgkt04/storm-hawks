@@ -45,8 +45,12 @@ void Driver::features(bool saved)
   };
   if (saved)
   {
-    expect(m_game.query("pilots").size() == 3, "saved roster missing");
+    const auto roster = m_game.query("pilots");
+    expect(roster.size() == 4 && roster.at(2).at(4) == "5" && roster.at(3).at(4) == "1", "saved roster or class missing");
+    login(2, "Grit");
+    expect(m_f.appearance.species == 2 && m_f.appearance.hair == 1 && item(0) == 2, "Wallop changed after restart");
     login(1, "B");
+    expect(m_f.appearance.species == 1, "Merb changed after restart");
     expect(
       m_f.appearance.gender == 0 && m_f.appearance.hair == 2 && m_f.appearance.item == 14 && item(0) == 14,
       "equipped trade did not survive a restart"
@@ -146,26 +150,86 @@ void Driver::features(bool saved)
     client_click(static_cast<int>(r.right + (x - 519) * scale), static_cast<int>(r.bottom * .5f + (y - 301) * scale));
     debug_frame();
   };
-  client_click(static_cast<int>(r.right - 69 * scale), static_cast<int>(r.bottom * .5f + 193 * scale));
-  debug_frame();
-  expect(m_game.query("pilots").at(0).at(1) == "new", "New pilot button did not open creation");
-  for (char c : std::string_view("Nova"))
+  const float centre = r.right * .5f - .3226f * std::min(float(r.bottom), r.right / 1.2f);
+  const auto stage_click = [&](float x, float from_bottom = 38)
   {
-    character(c);
+    client_click(static_cast<int>(centre + x * scale), static_cast<int>(r.bottom - from_bottom * scale));
     debug_frame();
-  }
+  };
+  const auto new_pilot = [&](std::string_view name)
+  {
+    client_click(static_cast<int>(r.right - 69 * scale), static_cast<int>(r.bottom * .5f + 193 * scale));
+    debug_frame();
+    expect(m_game.query("pilots").at(0).at(1) == "new", "New pilot button did not open creation");
+    for (char c : name)
+    {
+      character(c);
+      debug_frame();
+    }
+  };
+  const auto portrait = [&](const char* name)
+  {
+    move_mouse(0, 0);
+    debug_frame();
+    expect(m_f.portrait && m_f.preview, "face preview lost focus");
+    capture(name);
+  };
+  new_pilot("Nova");
   const auto hair = m_f.appearance.hair;
   creator_click(194, 424);
   expect(m_f.appearance.hair == (hair + 1) % 3, "hair arrow did not update the preview");
   creator_click(213, 310);
   expect(m_f.appearance.eyes > 60 && m_f.appearance.eyes < 80, "eye colour slider did not update the preview");
   capture("creator");
+  stage_click(0);
+  portrait("human-face");
+  creator_click(483, 200);
+  expect(m_f.appearance.species == 1, "next species did not select Merb");
+  creator_click(251, 421);
+  creator_click(405, 421);
+  creator_click(153, 310);
+  portrait("merb-face");
+  creator_click(483, 200);
+  expect(m_f.appearance.species == 2, "next species did not select Wallop");
+  creator_click(194, 424);
+  creator_click(321, 421);
+  creator_click(471, 421);
+  creator_click(256, 310);
+  portrait("wallop-face");
+  stage_click(150, 89);
+  stage_click(150, 89);
+  portrait("wallop-turn");
+  creator_click(194, 424);
+  expect(!m_f.appearance.hair, "Wallop hairstyle did not wrap to bald");
+  portrait("wallop-bald");
+  creator_click(194, 424);
+  creator_click(466, 104);
+  expect(m_f.appearance.gender == 0 && m_f.appearance.species == 2, "switching gender lost the species");
+  portrait("wallop-female");
   creator_click(400, 561);
-  expect(m_f.name == "B" && m_game.query("pilots").size() == 3, "discarded draft persisted");
-  const float centre = r.right * .5f - .3226f * std::min(float(r.bottom), r.right / 1.2f);
-  client_click(static_cast<int>(centre), static_cast<int>(r.bottom - 38 * scale));
-  debug_frame();
+  expect(m_f.name == "B" && !m_f.appearance.species && !m_f.portrait && m_game.query("pilots").size() == 3, "discarded draft persisted");
+  stage_click(0);
   expect(m_game.query("pilots").at(0).at(1) == "edit", "Customize did not open the selected pilot");
+  creator_click(269, 200);
+  creator_click(483, 200);
+  expect(m_f.appearance.species == 1 && m_f.appearance.item == 0, "customization did not preview the base outfit");
+  stage_click(-75);
+  portrait("merb-female");
+  stage_click(-150, 89);
+  stage_click(-150, 89);
+  portrait("merb-turn");
+  stage_click(-75);
+  stage_click(75);
+  expect(!m_f.portrait && m_f.appearance.item == 3, "equipped preview lost the shirt");
+  capture("merb-equipped");
+  creator_click(194, 483);
+  creator_click(241, 485);
+  expect(!m_f.appearance.item && m_f.appearance.clothes == 0 && m_f.appearance.cloth1 < 55, "base outfit edit stayed covered");
+  const int base_dye = m_f.appearance.cloth1;
+  stage_click(75);
+  expect(m_f.appearance.item == 3 && m_f.appearance.cloth1 == 128, "base dye changed the worn shirt");
+  stage_click(75);
+  expect(!m_f.appearance.item && m_f.appearance.cloth1 == base_dye, "swapping previews discarded the base dye");
   creator_click(348, 310);
   const auto eyes = m_f.appearance.eyes;
   expect(eyes > 216, "edited eye colour was not visible");
@@ -176,11 +240,41 @@ void Driver::features(bool saved)
   expect(m_game.query("pilots|archived") == Rows{{"B"}}, "pilot removal lost its backup");
   command("pilots|restore|B");
   expect(m_game.query("pilots|archived").empty(), "restored pilot duplicated");
+  const auto restored = m_game.query("pilots").at(2);
+  expect(restored.at(4) == "5" && restored.at(5) == "1", "restoring a pilot lost the class or species");
+  press('N');
+  new_pilot("Grit");
+  creator_click(318, 200);
+  creator_click(269, 200);
+  creator_click(194, 424);
+  creator_click(194, 483);
+  expect(m_f.appearance.species == 2 && m_f.appearance.hair == 1, "previous species did not wrap to Wallop");
+  creator_click(251, 421);
+  creator_click(405, 421);
+  move_mouse(0, 0);
+  debug_frame();
+  capture("wallop-creator");
+  creator_click(210, 561);
+  press(VK_ESCAPE);
+  const auto ride = [&](int species, const std::string& name)
+  {
+    const auto look = m_f.appearance;
+    expect(look.species == species && m_f.vehicle == "avatar", "wrong pilot entered town");
+    takeoff(name + "-");
+    tap('E');
+    input();
+    tap(VK_HOME);
+    input(5);
+  };
+  login(2, "Grit");
+  ride(2, "wallop");
   login(1, "B");
+  ride(1, "merb");
   expect(m_f.appearance.item == 3 && m_f.appearance.hair == 2, "world lost chosen pilot appearance");
   command("wardrobe|unequip");
   input();
-  expect(item(16) == 3 && !m_f.appearance.item, "unequip did not restore the base outfit");
+  expect(item(16) == 3 && !m_f.appearance.item && m_f.appearance.clothes == 0 && m_f.appearance.cloth1 == base_dye,
+         "unequip did not restore the edited base outfit");
   capture("new-pilot");
   login(0, "Offline");
   const auto funds = m_f.gold;

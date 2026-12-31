@@ -377,7 +377,14 @@ namespace sky
     f.paused = m_keys.pause;
     f.help = m_keys.help;
     f.preview = m_panel == Panel::pilots;
-    if (f.preview && f.mode == "menu")
+    f.portrait = f.preview && m_pilots.closeup();
+    if (f.portrait)
+    {
+      f.camera.x = f.focus.x = f.player.x + .29f;
+      f.camera.y = f.player.y + 1.84f;
+      f.focus.y = f.player.y + 1.76f;
+    }
+    else if (f.preview && f.mode == "menu")
       f.camera.x = f.focus.x = f.player.x + 1.1f;
     f.panel = m_panel != Panel::none;
     f.freeCamera = m_free_camera;

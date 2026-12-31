@@ -96,16 +96,23 @@ namespace
     Menu menu({pilot("O'Brien", true)});
     const auto before = disk;
     menu.run({"new"});
-    menu.run({"set", "gender", "0", "clothes", "2", "clothesColour1", "17"});
-    require(disk == before && menu.session.appearance().clothes == 2, "draft was saved or not shown");
+    menu.run({"set", "class", "5", "species", "1", "gender", "0", "clothes", "2", "clothesColour1", "17"});
+    const Appearance preview = menu.session.appearance();
+    require(disk == before && preview.species == 1 && preview.clothes == 2 && !preview.item, "draft was saved or not shown");
+    menu.refuse({"gear", "1"}, "new pilot previewed another pilot's gear");
     for (const char* name : {"", "   ", "o'bRIEN", "xxxxxxxxxxxxxxxx", "tab\there", "a\"b"})
       menu.refuse({"save", name}, "bad pilot name accepted");
-    menu.refuse({"set", "hair", "1", "species", "1"}, "unreleased species accepted");
-    require(menu.session.appearance().hair == 0, "refused change was partly applied");
+    const Rows draft = menu.session.pilot_query({});
+    menu.refuse({"set", "class", "1", "hair", "1", "species", "3"}, "invalid species accepted");
+    menu.refuse({"set", "species", "2", "class", "6"}, "invalid class accepted");
+    menu.refuse({"set", "species", "-1"}, "negative species accepted");
+    menu.refuse({"set", "species", "2", "class"}, "incomplete batch accepted");
+    menu.refuse({"set", "class", "1", "item", "1"}, "equipment writable through the creator");
+    require(menu.session.pilot_query({}) == draft && menu.session.appearance() == preview, "refused batch partly applied");
     menu.run({"save", " Piper "});
     const auto saved = Menu::saved();
     const auto& made = saved.at(1);
-    require(made.name == "Piper" && made.look.gender == 0 && made.gold == 0, "new pilot saved incorrectly");
+    require(made.name == "Piper" && made.job == 5 && made.look == preview && made.look.gender == 0 && !made.gold, "new pilot saved incorrectly");
     const Item outfit{{.prototype = 3, .colour1 = 17, .colour2 = 128}};
     require(made.inventory == std::map<int, Item>{{0, outfit}}, "new pilot is not wearing the chosen outfit");
     require(saved[0].inventory == menu.session.pilots[0].inventory && saved[0].gold == 410, "creation changed another pilot");
@@ -114,32 +121,83 @@ namespace
 
   void customizing()
   {
-    Menu menu({pilot("One"), pilot("Two", true)});
+    Pilot two = pilot("Two", true);
+    two.inventory[0].push_back({.socket = 2, .prototype = 8, .condition = 10});
+    two.inventory[1] = {{.prototype = 13}};
+    Menu menu({pilot("One"), two});
+    const auto before = disk;
     menu.run({"select", "1"});
+    const Appearance equipped = menu.session.appearance();
+    menu.refuse({"gear", "1"}, "gear enabled outside a draft");
     menu.run({"edit"});
-    menu.run({"set", "eyeColour", "3"});
-    menu.refuse({"set", "clothesColour1", "5"}, "worn outfit was edited");
-    menu.refuse({"set", "class", "1"}, "saved class was edited");
-    const Row row = menu.session.pilot_query({}).at(1);
-    require(row == Row{"draft", "Two", "0", "14", "2", "0", "1", "1", "2", "3", "40", "128", "128", "9", "200"}, "draft row changed");
-    menu.run({"save"});
-    const auto changed = Menu::saved().at(1);
-    require(changed.look.eyes == 3 && changed.look.clothes == 0 && changed.look.cloth1 == 128, "worn item replaced the base outfit");
-    require(changed.inventory.at(0) == Item{shirt} && Menu::saved()[0].look.eyes == 128, "customizing changed gear or another pilot");
+    require(menu.session.appearance() == two.look, "editor did not start on the base outfit");
+    menu.run({"gear", "1"});
+    require(menu.session.appearance() == equipped, "gear preview differs from selection");
+    const Rows rows = menu.session.pilot_query({});
+    menu.refuse({"set", "clothes", "1", "class", "5", "species", "2", "clothesColour2", "256"}, "invalid dye accepted");
+    menu.refuse({"gear", "2"}, "invalid preview mode accepted");
+    menu.refuse({"save", "Renamed"}, "existing pilot renamed");
+    require(menu.session.pilot_query({}) == rows && menu.session.appearance() == equipped, "refusal changed preview or draft");
 
+    menu.run({"set", "class", "1", "species", "2", "eyeColour", "3"});
+    Appearance worn = equipped;
+    worn.species = 2;
+    worn.eyes = 3;
+    require(menu.session.appearance() == worn, "gear hid the other edits");
+    menu.run({"set", "clothes", "1"});
+    require(!menu.session.appearance().item && menu.session.appearance().clothes == 1, "style edit did not reveal the base");
+    menu.run({"gear", "1"});
+    menu.run({"set", "clothesColour1", "5", "clothesColour2", "255"});
+    const Appearance base = menu.session.appearance();
+    require(!base.item && base.cloth1 == 5 && base.cloth2 == 255, "dye edit did not reveal the base");
+    menu.run({"gear", "1"});
+    const Row row = menu.session.pilot_query({}).at(1);
+    require(row == Row{"draft", "Two", "0", "14", "1", "2", "1", "1", "1", "3", "40", "128", "128", "5", "255"}, "gear hid base sliders");
+    menu.run({"gear", "0"});
+    require(menu.session.appearance() == base && disk == before, "preview toggle changed the base outfit or wrote to disk");
+    menu.run({"gear", "1"});
+    menu.run({"save"});
+    const auto saved = Menu::saved();
+    const auto& changed = saved.at(1);
+    require(changed.job == 1 && changed.look == base, "gear preview overwrote the base or lost class");
+    require(changed.inventory == two.inventory && changed.gold == two.gold, "customizing changed equipment, items or gold");
+    require(saved[0].look == pilot("One").look && saved[0].job == 2, "customizing changed another pilot");
+    require(menu.session.appearance() == worn, "saved pilot does not match gear preview");
+    menu.session.menu = false;
+    require(menu.session.appearance() == worn, "gameplay does not match gear preview");
+    menu.session.current().inventory.erase(0);
+    require(menu.session.appearance() == base, "unequipping did not reveal the saved base");
+  }
+
+  void cancelling()
+  {
+    Menu menu({pilot("One"), pilot("Two", true)});
     menu.run({"edit"});
-    menu.run({"set", "skinColour", "200"});
+    menu.refuse({"gear", "1"}, "gear available without a worn shirt");
+    menu.run({"select", "1"});
+    const auto before = disk;
+    const Appearance original = menu.session.appearance();
+    menu.run({"edit"});
+    menu.run({"set", "skinColour", "200", "class", "0", "species", "1", "clothes", "2"});
+    menu.run({"gear", "1"});
     menu.run({"turn", "90"});
-    require(menu.session.pilot_query({}).at(0) == Row{"status", "edit", "1", "5", "90"}, "status changed");
+    require(menu.session.pilot_query({}).at(0) == Row{"status", "edit", "1", "5", "90", "1"}, "preview state not exposed");
     require(std::abs(menu.session.preview_yaw - 1.5707964f) < .0001f, "turntable is not in radians");
     menu.run({"cancel"});
-    require(menu.session.appearance().skin == 40 && menu.session.preview_yaw == 0, "cancelled draft persisted");
+    require(disk == before && menu.session.current().job == 2 && menu.session.appearance() == original, "cancelled edits persisted");
+    require(!menu.session.draft && menu.session.preview_yaw == 0, "cancel left a preview active");
+    menu.run({"edit"});
+    require(menu.session.pilot_query({})[0][5] == "0" && menu.session.appearance() == pilot("Two").look, "cancel leaked preview or base");
   }
 
   void archive()
   {
     Menu menu({pilot("Ash", true), pilot("Sky")});
     menu.refuse({"archive", "Sky"}, "unconfirmed pilot archived");
+    menu.run({"edit"});
+    menu.run({"set", "class", "0", "species", "1", "clothes", "1", "clothesColour1", "244"});
+    const Appearance base = menu.session.appearance();
+    menu.run({"save"});
     menu.run({"archive", "Ash"});
     require(menu.session.pilot_query({"archived"}) == Rows{{"Ash"}} && Menu::saved().size() == 1, "archived pilot is missing");
     menu.refuse({"archive", "Sky"}, "last pilot archived");
@@ -147,11 +205,9 @@ namespace
     menu.refuse({"save", "ASH"}, "archived name reused");
     menu.run({"cancel"});
     menu.run({"restore", "Ash"});
-    require(
-      menu.session.pilot_query({"archived"}).empty() && menu.session.current().name == "Ash" &&
-        Menu::saved().at(1).inventory == pilot("Ash", true).inventory,
-      "restored pilot lost its gear or selection"
-    );
+    const Pilot restored = Menu::saved().at(1);
+    require(menu.session.pilot_query({"archived"}).empty() && menu.session.current().name == "Ash", "restored pilot not selected");
+    require(restored.look == base && restored.job == 0 && restored.inventory == pilot("Ash", true).inventory, "restore lost edits or gear");
     // The older backup is still on disk; archiving again must replace it.
     menu.session.current().gold = 7;
     menu.run({"archive", "Ash"});
@@ -170,6 +226,16 @@ namespace
     require(menu.session.pilots.size() == 2 && menu.session.appearance().hair == 2, "failed save lost the draft or changed the roster");
     full = false;
     menu.run({"save", "Nova"});
+    menu.run({"edit"});
+    menu.run({"set", "class", "4", "species", "2", "clothes", "1"});
+    const Appearance edited = menu.session.appearance();
+    full = true;
+    menu.refuse({"save"}, "failed edit reported success");
+    require(menu.session.current().job == 0 && menu.session.current().look.species == 0, "failed edit changed the roster");
+    require(menu.session.appearance() == edited, "failed edit lost the preview");
+    full = false;
+    menu.run({"save"});
+    require(menu.session.current().job == 4 && Menu::saved().back().look == edited, "retry lost the draft");
 
     disk["hangar.dat"] = "{'name': ";
     require(menu.session.pilot_query({"archived"}).empty(), "damaged archive was listed");
@@ -198,6 +264,7 @@ int main()
   {
     creation();
     customizing();
+    cancelling();
     archive();
     failures();
     large_roster();

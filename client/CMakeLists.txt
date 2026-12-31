@@ -47,7 +47,7 @@ add_library(SkyGameplay STATIC
     rivals.cpp rival_drive.cpp rival_menu.cpp townsfolk.cpp npc_lines.cpp)
 target_link_libraries(SkyGameplay PUBLIC SkyWorld)
 add_library(SkyView STATIC
-    animation.cpp hud.cpp effects.cpp dust.cpp lighting.cpp scenery.cpp artwork.cpp
+    animation.cpp merb.cpp wallop.cpp hud.cpp effects.cpp dust.cpp lighting.cpp scenery.cpp artwork.cpp
     canvas.cpp canvas_input.cpp debug_menu.cpp name_tags.cpp)
 target_link_libraries(SkyView PRIVATE DearImGui)
 set(game client.cpp game.cpp play_ui.cpp pilots.cpp wardrobe.cpp town.cpp social.cpp rivalry_ui.cpp map_studio.cpp track.cpp)
@@ -107,6 +107,9 @@ if(BUILD_TESTING)
         target_link_libraries(check_${name} PRIVATE SkyGameplay)
         add_test(NAME ${name} COMMAND check_${name} "${app}/data")
     endforeach()
+    add_executable(check_PilotModels ../tests/client/test_PilotModels.cpp)
+    target_link_libraries(check_PilotModels PRIVATE SkyView)
+    add_test(NAME PilotModels COMMAND check_PilotModels "${app}/data/actors.anim")
     target_sources(check_MapStudio PRIVATE map_studio.cpp)
     target_sources(check_Rivalry PRIVATE rivalry_ui.cpp)
     if(WIN32)

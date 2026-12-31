@@ -79,7 +79,7 @@ namespace sky
   {
     std::string name;
     Appearance look;
-    int job = 0, species = 0;
+    int job = 0;
     int64_t gold = 0;
     std::map<int, Item> inventory;
     Value::Dict original;
@@ -103,8 +103,9 @@ namespace sky
   };
   struct DraftPilot
   {
-    Pilot pilot;
-    bool editing = false;
+    Appearance look;
+    int job = 0;
+    bool editing = false, gear = false;
   };
   struct Stance
   {

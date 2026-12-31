@@ -13,7 +13,10 @@ $Captures = @{
     cave     = 'cave-countdown', 'cave-race', 'tunnel', 'cave-result', 'returned'
     abandon  = 'menu', 'world', 'screenshot', 'mounting', 'debug-render', 'debug-actors', 'debug-race',
                'loading-quit', 'countdown', 'abandoned', 'flight-quit'
-    features = 'roster', 'creator', 'new-pilot', 'inventory', 'shop', 'community', 'trade', 'town-actions', 'wave',
+    features = 'roster', 'creator', 'human-face', 'merb-face', 'wallop-face', 'wallop-turn', 'wallop-bald',
+               'wallop-female', 'merb-female', 'merb-turn',
+               'merb-equipped', 'wallop-creator', 'wallop-walk', 'wallop-bike', 'wallop-flight-turn', 'wallop-flight',
+               'merb-walk', 'merb-bike', 'merb-flight-turn', 'merb-flight', 'new-pilot', 'inventory', 'shop', 'community', 'trade', 'town-actions', 'wave',
                'walking', 'times', 'console', 'kit-saharr', 'kit-walk', 'kit-course', 'restored-town'
     saved    = 'reload-gear', 'kit-drive', 'kit-pickup', 'kit-finish', 'kit-return'
 }

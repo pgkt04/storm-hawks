@@ -296,10 +296,14 @@ namespace sky
       float distanceSquared;
     };
 
+    float linear_channel(float u)
+    {
+      return u <= 0.04045f ? u / 12.92f : std::pow((u + 0.055f) / 1.055f, 2.4f);
+    }
+
     float linear_color(uint32_t channel)
     {
-      const float u = static_cast<float>(channel & 255u) / 255.f;
-      return u <= 0.04045f ? u / 12.92f : std::pow((u + 0.055f) / 1.055f, 2.4f);
+      return linear_channel(static_cast<float>(channel & 255u) / 255.f);
     }
 
     struct RenderScene
@@ -484,7 +488,7 @@ namespace sky
     const Vec3 up = cross3(forward, right);
     const float aspect = static_cast<float>(width) / static_cast<float>(height);
     // Riding uses the original 0.8 radian view.
-    const float base = f.vehicle == "bike" || f.vehicle == "plane" ? .42279322f : .55f;
+    const float base = f.portrait ? .145f : f.vehicle == "bike" || f.vehicle == "plane" ? .42279322f : .55f;
     const float half_tan = std::min(1.0f, base * std::max(1.f, 1.2f / aspect));
     FrameCB cb{};
     cb.vp = projection(f.camera, right, up, forward, 1.f / (half_tan * aspect), 1.f / half_tan, 0.12f, 4800.f, true);
@@ -592,6 +596,19 @@ namespace sky
       {b.texture->useAlpha && !b.mask ? 1.f : 0.f, material.additive ? 1.f : 0.f, b.mask ? 1.f : 0.f, material.facing ? 1.f : 0.f},
       {}
     };
+    if (material.pigment >= 0)
+    {
+      const auto dye = animator->tint(material.pigment, look);
+      cb.paint.x *= linear_channel(dye.x);
+      cb.paint.y *= linear_channel(dye.y);
+      cb.paint.z *= linear_channel(dye.z);
+      if (material.neutral != 0xffffffff)
+      {
+        cb.paint.x /= linear_color(material.neutral >> 16);
+        cb.paint.y /= linear_color(material.neutral >> 8);
+        cb.paint.z /= linear_color(material.neutral);
+      }
+    }
     if (ghost)
     {
       cb.paint.x *= 0.32f;

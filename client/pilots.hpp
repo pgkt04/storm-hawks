@@ -18,6 +18,10 @@ namespace sky
   public:
     // False once dismissed. Entering the world also dismisses.
     bool draw(Game& game, const Frame& frame);
+    bool closeup() const
+    {
+      return m_closeup;
+    }
     // Forget panel state. The caller drops the draft with "pilots|cancel".
     void reset();
 
@@ -50,6 +54,7 @@ namespace sky
     {
       none,
       notice,
+      job,
       species,
       rename,
       archive,
@@ -79,14 +84,14 @@ namespace sky
     int m_selected = -1, m_cap = 0, m_facing = 0;
     int m_grip = Nothing, m_first_archived = 0, m_chosen_archived = 0;
     float m_grab = 0, m_scroll = 0;
-    bool m_stale = true;
+    bool m_stale = true, m_gear = false, m_closeup = false;
     Ask m_ask = Ask::none;
     std::mt19937 m_random{std::random_device{}()};
 
     // Session
     void refresh(Game& game);
     bool send(Game& game, const std::string& request);
-    void adjust(Game& game, int& mirror, int value, const std::string& request);
+    bool adjust(Game& game, int& mirror, int value, const std::string& request);
     void set(Game& game, Field field, int value);
     void step(Game& game, Field field, int count, int by);
     void turn(Game& game, int degrees);
@@ -111,9 +116,9 @@ namespace sky
     void name_field(Page& page) const;
     void kinds(Game& game, Page& page);
     void colours(Game& game, Page& page);
-    void slider(Game& game, Page& page, Field field, float x, float y, float width, bool enabled = true);
-    void
-    arrows(Game& game, Page& page, Field field, std::span<const char* const> names, float y, std::string_view what, bool enabled = true);
+    void slider(Game& game, Page& page, Field field, float x, float y, float width);
+    void arrows(Game& game, Page& page, Field field, std::span<const char* const> names, float y, std::string_view what);
+    void preview(Game& game, Page& page);
 
     void turntable(Game& game, Page& page);
     void dialog(Game& game);

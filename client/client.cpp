@@ -391,6 +391,63 @@ namespace sky
         expect(!panel.visible() && !m_f.paused, "Escape did not dismiss only the debug menu");
       }
 
+      void takeoff(const std::string& prefix)
+      {
+        const auto look = m_f.appearance;
+        const auto origin = m_f.player;
+        route(m_game, VK_SPACE);
+        for (int i = 0; i < 56; ++i)
+        {
+          step(i < 12 ? .4f : i < 24 ? -.4f : 0, 1, 0, i == 10);
+          expect(pilot_roll() == 0, "running turn tilted pilot");
+        }
+        expect(dist(origin, m_f.player) > 1.f, "player did not move");
+        route(m_game, VK_SPACE);
+        capture((prefix + "walk").c_str());
+        route(m_game, 'B');
+        for (int i = 0; i < 48; ++i)
+        {
+          step(.35f, 1);
+          m_renderer.draw(m_f);
+        }
+        expect(m_f.vehicle == "bike" && std::abs(pilot_roll()) > .01f, "bike did not bank into turn");
+        expect(m_f.appearance == look && !m_f.insidePilot(), "pilot lost on mounting");
+        expect(m_f.sand.has_value(), "driving raises no sand");
+        capture((prefix + "bike").c_str());
+        route(m_game, VK_SHIFT);
+        step(.35f, 1);
+        expect(m_f.speed > 40.f, "free ride boost did not reach the vehicle controller");
+        for (int i = 0; i < 8; ++i)
+        {
+          m_renderer.draw(m_f);
+          step(.35f, 1);
+        }
+        if (prefix.empty())
+          capture("boost-turn");
+        route(m_game, 'Q');
+        const auto start = m_f.player;
+        for (int i = 0; i < 114; ++i)
+        {
+          const bool banking = i > 31 && i < 53;
+          step(banking ? -.5f : 0, 1, i < 70 ? 1.f : 0.f);
+          m_renderer.draw(m_f);
+          if (i == 52)
+          {
+            expect(pilot().clip == "leftplane" && !m_f.insidePilot() && m_f.appearance == look, "banking pilot is not in view");
+            capture((prefix + "flight-turn").c_str());
+          }
+          if (i == 14)
+          {
+            expect(pilot().clip == "bike_to_fly" && pilot().phase > .25f && pilot().phase < .75f, "wing deployment skipped its middle frames");
+            if (prefix.empty())
+              capture("deploy");
+          }
+        }
+        expect(m_f.vehicle == "plane" && m_f.player.y > start.y + 3 && dist(start, m_f.player) > 3, "no lift-off");
+        expect(!m_f.sand, "the plane raises sand");
+        capture((prefix + "flight").c_str());
+      }
+
       void travel()
       {
         const auto origin = m_f.player;
@@ -735,58 +792,7 @@ namespace sky
           for (int i = 0; i < 30; ++i)
             step(-1);
           expect(std::abs(m_f.heading - initial_heading) < .001f && pilot_roll() == 0, "left turn tilted pilot");
-          route(m_game, VK_SPACE);
-          for (int i = 0; i < 56; ++i)
-          {
-            step(i < 12 ? .4f : i < 24 ? -.4f : 0, 1, 0, i == 10);
-            expect(pilot_roll() == 0, "running turn tilted pilot");
-          }
-          expect(dist(start, m_f.player) > 1.f, "player did not move");
-          route(m_game, VK_SPACE);
-          capture("walk");
-          route(m_game, 'B');
-          for (int i = 0; i < 48; ++i)
-          {
-            step(.35f, 1);
-            m_renderer.draw(m_f);
-          }
-          expect(m_f.vehicle == "bike" && std::abs(pilot_roll()) > .01f, "bike did not bank into turn");
-          expect(m_f.sand.has_value(), "driving raises no sand");
-          capture("bike");
-          route(m_game, VK_SHIFT);
-          step(.35f, 1);
-          expect(m_f.speed > 40.f, "free ride boost did not reach the vehicle controller");
-          for (int i = 0; i < 8; ++i)
-          {
-            m_renderer.draw(m_f);
-            step(.35f, 1);
-          }
-          capture("boost-turn");
-          route(m_game, 'Q');
-          start = m_f.player;
-          for (int i = 0; i < 114; ++i)
-          {
-            // Halfway into this bank is where the right engine's flame used to fall off.
-            const bool banking = i > 31 && i < 53;
-            step(banking ? -.5f : 0, 1, i < 70 ? 1.f : 0.f);
-            // Clip blends start from the last drawn pose, so a skipped frame would bend the wings.
-            m_renderer.draw(m_f);
-            if (i == 52)
-            {
-              expect(pilot().clip == "leftplane" && !m_f.insidePilot(), "banking plane is not in view");
-              capture("flight-turn");
-            }
-            if (i == 14)
-            {
-              expect(
-                pilot().clip == "bike_to_fly" && pilot().phase > .25f && pilot().phase < .75f, "wing deployment skipped its middle frames"
-              );
-              capture("deploy");
-            }
-          }
-          expect(m_f.vehicle == "plane" && m_f.player.y > start.y + 3 && dist(start, m_f.player) > 3, "no lift-off");
-          expect(!m_f.sand, "the plane raises sand");
-          capture("flight");
+          takeoff("");
           route(m_game, 'Q');
           for (int j = 0; j < 48; ++j)
           {

@@ -51,6 +51,8 @@ namespace sky
     uint32_t color = 0xffffffff;
     bool additive = false, facing = false;
     std::array<uint32_t, 3> dyes{}; // mask channel tints: opaque ARGB, or an Appearance palette number
+    int pigment = -1;
+    uint32_t neutral = 0xffffffff;
   };
 
   struct SkinPiece
@@ -95,6 +97,7 @@ namespace sky
     void pose(const Actor& actor, size_t slot, const Appearance& look, float seconds, Figure& out);
     // sRGB tints of the three mask channels, 0..1.
     std::array<Vec3, 3> dyes(const SkinMaterial& material, const Appearance& look) const;
+    Vec3 tint(uint32_t dye, const Appearance& look) const;
     static void skin(const Part& part, std::span<const Transform> pose, Vertex* out);
 
   private:

@@ -487,7 +487,7 @@ namespace sky
     };
     constexpr LookField look_fields[] = {
       {"class", 5, 0, &Pilot::job, nullptr},
-      {"species", 2, 0, &Pilot::species, nullptr},
+      {"species", 2, 0, nullptr, &Appearance::species},
       {"gender", 1, 0, nullptr, &Appearance::gender},
       {"hair", 2, 0, nullptr, &Appearance::hair},
       {"clothes", 2, 0, nullptr, &Appearance::clothes},

@@ -110,7 +110,7 @@ namespace
     require(pilots.size() == 2 && pilots[0].name == "A'B\\C", "escaped name or blank lines mishandled");
     const Pilot& first = pilots[0];
     require(
-      first.job == 4 && first.look.hair == 1 && first.look.gender == 0 && first.species == 0,
+      first.job == 4 && first.look.hair == 1 && first.look.gender == 0 && first.look.species == 0,
       "outer field must override nested data, absent styles are 0"
     );
     require(first.look.skin == 128 && first.look.cloth2 == 128 && first.look.item == 0, "absent colours are 128");
@@ -122,10 +122,30 @@ namespace
     require(encode_pilots(pilots) == canonical(one) + canonical(two), "unchanged roster was rewritten");
     require(parse_pilots("").empty() && parse_pilots("\n \r\n").empty() && encode_pilots({}).empty(), "empty archive is not an empty list");
 
-    const std::string flat = "{'name': 'Flat', 'hair': 2, 'eyeColour': 7}";
+    const std::string flat = "{'name': 'Flat', 'hair': 2, 'eyeColour': 7, 'species': 1}";
     const auto loose = parse_pilots(flat);
-    require(loose[0].look.hair == 2 && loose[0].look.eyes == 7 && loose[0].inventory.empty(), "flat record misread");
+    const auto& look = loose[0].look;
+    require(look.species == 1 && look.hair == 2 && look.eyes == 7 && loose[0].inventory.empty(), "flat record misread");
     require(encode_pilots(loose) == canonical(flat), "flat record gained fields");
+  }
+
+  void identity_edits()
+  {
+    const std::string original = "{'name': 'Pilot', 'class': 4, 'species': 2, 'data': {'class': 3, 'species': 1}, "
+                                 "'offline': {'gold': 7, 'inventory_equipped': [" + node(0) + "]}}";
+    auto pilots = parse_pilots(original);
+    require(pilots[0].look.species == 2 && encode_pilots(pilots) == canonical(original), "legacy species override disturbed");
+    pilots[0].job = 5;
+    pilots[0].look.species = 0;
+    pilots[0].look.cloth1 = 21;
+    const std::string text = encode_pilots(pilots);
+    const auto fields = parse_literal(text).dict();
+    const auto& data = fields.at("data").dict();
+    require(fields.at("class").number() == 5 && data.at("class").number() == 5, "class override stale");
+    require(fields.at("species").number() == 0 && data.at("species").number() == 0, "species override stale");
+    require(fields.at("offline") == parse_literal(original).dict().at("offline"), "identity edit rewrote the inventory");
+    const auto loaded = parse_pilots(text);
+    require(loaded[0].job == 5 && loaded[0].look == pilots[0].look, "legacy identity edit failed to round trip");
   }
 
   void edits()
@@ -171,8 +191,8 @@ namespace
     Pilot pilot;
     pilot.name = "Zo\xc3\xab";
     pilot.job = 5;
-    pilot.species = 2;
     pilot.look = {1, 2, 0, 128, 128, 128, 128, 128, 128, 0};
+    pilot.look.species = 2;
     pilot.inventory[0] = {ItemNode{1, 1, 128, 128, 0}};
     const std::string text = encode_pilots({pilot});
     require(text.find(R"('name': u'Zo\xeb')") != text.npos && text.back() == '\n', "name not saved as escaped unicode");
@@ -180,7 +200,7 @@ namespace
     const auto loaded = parse_pilots(text);
     const auto& saved = loaded.at(0).original;
     require(
-      loaded[0].name == pilot.name && loaded[0].look == pilot.look && loaded[0].job == 5 && loaded[0].species == 2,
+      loaded[0].name == pilot.name && loaded[0].look == pilot.look && loaded[0].job == 5 && saved.at("data").dict().at("species").number() == 2,
       "new pilot changed on reload"
     );
     require(
@@ -199,6 +219,12 @@ namespace
     twin = pilot;
     twin.look.hair = 3;
     require(refused([&] { encode_pilots({twin}); }), "out of range style written");
+    twin = pilot;
+    twin.look.species = 3;
+    require(refused([&] { encode_pilots({twin}); }), "out of range species written");
+    twin = pilot;
+    twin.job = -1;
+    require(refused([&] { encode_pilots({twin}); }), "out of range class written");
     twin = pilot;
     twin.inventory[16] = {ItemNode{2, 1, 0, 0, 0}};
     require(refused([&] { encode_pilots({twin}); }), "rootless item written");
@@ -256,6 +282,7 @@ namespace
            "{'name': 'B', 'data': {'name': 'A'}}", "{'name': 'B', 'gender': 2}", "{'name': 'B', 'data': {'id': 17}}", "{'name':\r'B'}",
            "{'name': 'B'", "{'name': 'B', 'data': 3}", "{'name': 'B', 'offline': {'gold': '5'}}", "{'name': '  '}",
            "{'name': 'sixteen letters!'}", "{'name': 7}", "{'class': 1}", "['B']", "{'name': 'B', 'class': 6}", "{'name': 'B', 'pet': 1}",
+           "{'name': 'B', 'species': 3}", "{'name': 'B', 'species': 0, 'data': {'species': -1}}", "{'name': 'B', 'data': {'class': 6}}",
            R"({'name': 'B\x07'})", good + std::string(262144, '\n')
          })
       require(unloadable(text), "damaged roster accepted");
@@ -266,6 +293,7 @@ namespace
   {
     literals();
     legacy_roster();
+    identity_edits();
     edits();
     new_pilot();
     sockets();
